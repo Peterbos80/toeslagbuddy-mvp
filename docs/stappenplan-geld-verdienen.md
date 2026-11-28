@@ -20,9 +20,16 @@ Dit plan zet alles op een rij wat jij zelf moet doen, in een vaste volgorde. Het
 |---|---|---|---|
 | 1 | **Google Search Console** aanmelden en de code in `vindbaar.google` zetten (stap 3 hieronder). Daarna de sitemap indienen: `https://www.toeslagbuddy.nl/sitemap.xml`. | 10 min | Zonder dit weet je niet of Google de site kent, en duurt indexeren veel langer. |
 | 2 | **Bing Webmaster Tools**: kies "Importeren uit Google Search Console". Code in `vindbaar.bing`. | 5 min | Bing voedt ook ChatGPT-zoeken, Copilot en DuckDuckGo. |
-| 3 | **KvK-gegevens** in `bedrijf` zetten (stap 1). | 5 min | Wettelijk verplicht, en partnernetwerken en AdSense keuren je zonder af. |
-| 4 | **Daisycon** (of TradeTracker) aanmelden en een **zorgverzekering-vergelijker** als partner aanvragen. De link in `partners.zorgverzekering.url`. | 20 min | Tot en met 31 december stappen ruim een miljoen mensen over; per overstap betalen vergelijkers vaak tientallen euro's. De pagina [/zorgverzekering-overstappen/](https://www.toeslagbuddy.nl/zorgverzekering-overstappen/) staat klaar, met de echte bedragen voor 2027, en de seizoensbalk op alle toeslagpagina's stuurt bezoekers erheen. |
+| 3 | **Je naam als beheerder** in `bedrijf.naam` (de site staat op *particulier initiatief, geen KvK*). Alleen je naam, nooit je adres of privé-e-mail. | 2 min | De privacyverklaring moet zeggen wie verantwoordelijk is (AVG). |
+| 4 | **Daisycon** (of TradeTracker; beide nemen volgens hun eigen voorwaarden ook particulieren aan, controleer dat bij aanmelden) aanmelden en een **zorgverzekering-vergelijker** als partner aanvragen. De link in `partners.zorgverzekering.url`. | 20 min | Tot en met 31 december stappen ruim een miljoen mensen over; per overstap betalen vergelijkers vaak tientallen euro's. De pagina [/zorgverzekering-overstappen/](https://www.toeslagbuddy.nl/zorgverzekering-overstappen/) staat klaar, met de echte bedragen voor 2027, en de seizoensbalk op alle toeslagpagina's stuurt bezoekers erheen. |
 | 5 | **GoatCounter** (gratis, geen cookiebanner nodig): code in `analytics.goatcounterCode`. | 5 min | Dan zie je welke pagina's bezoekers en kliks opleveren. |
+
+### Zonder KvK: wat wel en niet kan (gekozen op 28 november 2026)
+
+- **Kan:** partnerlinks en advertenties als particulier, zolang het een bijverdienste blijft. Je geeft de inkomsten op in je aangifte inkomstenbelasting als *resultaat uit overige werkzaamheden*. Sommige netwerken rekenen btw over je commissie; vraag bij aanmelden hoe dat bij een particulier gaat.
+- **Kan niet:** betaalde abonnementen (Pro, Familie). Een betaaldienst als Mollie vraagt een KvK-nummer. Die onderdelen blijven demo of wachtlijst.
+- **Let op:** volgens KvK ben je ondernemer als je zelfstandig iets levert, er geld aan verdient (meer dan je kosten) en dat regelmatig doet voor anderen. Groeien de inkomsten tot een vast inkomen, dan is inschrijven waarschijnlijk wel verplicht. Twijfel je: bel KvK (gratis advies). Dit is geen belastingadvies.
+- Zet je later toch een KvK-inschrijving op: `bedrijf.particulier: false` en vul KvK-nummer, btw-id en plaats in. De site past zich vanzelf aan.
 
 Stuur de codes en links gerust naar Claude in een sessie: ze zijn niet geheim, en Claude zet ze erin en controleert de site.
 

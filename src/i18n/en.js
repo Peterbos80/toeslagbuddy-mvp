@@ -103,7 +103,7 @@ export default {
     instagram: (url, account) => `Follow us on <a href="${url}" rel="noopener">Instagram @${account}</a> for tips (in Dutch).`,
     disclaimer: (naam, jaar, datum) =>
       `${naam} is an independent calculator and is <strong>not</strong> part of the Belastingdienst (Dutch Tax Administration), Dienst Toeslagen (Benefits Agency) or the SVB. The results are an estimate, based on the official rules for ${jaar}. You cannot derive any rights from them. Always apply through <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a>. Amounts checked on ${datum}.`,
-    bedrijf: { handelend: 'trading as', gevestigd: 'based in', email: 'email', kvk: 'Chamber of Commerce (KvK)', btw: 'VAT ID' },
+    bedrijf: { particulier: 'is a private initiative, not a company', door: 'by', handelend: 'trading as', gevestigd: 'based in', email: 'email', kvk: 'Chamber of Commerce (KvK)', btw: 'VAT ID' },
     geenJs: 'This calculator only works with JavaScript. Turn on JavaScript in your browser, or use another browser. You can still read the explanation on this page.',
     geenJsAlgemeen: 'This part only works with JavaScript. Turn on JavaScript in your browser to continue.',
     wissel: { naar: 'nl', tekst: 'Nederlands' },

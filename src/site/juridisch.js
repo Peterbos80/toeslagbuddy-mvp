@@ -26,6 +26,15 @@ function wij(config) {
 function gegevensLijst(config) {
   const w = wij(config);
   const rij = (k, v) => `<li><strong>${k}:</strong> ${v ? esc(v) : '<em>volgt</em>'}</li>`;
+  if (config.bedrijf?.particulier) {
+    return `<ul>
+${rij('Beheerder', config.bedrijf.naam)}
+<li><strong>Vorm:</strong> particulier initiatief, geen bedrijf (daarom geen KvK-nummer en geen btw-id)</li>
+<li><strong>E-mail:</strong> ${mail(w.email)}</li>
+<li><strong>Privacyvragen:</strong> ${mail(PRIVACY_MAIL)}</li>
+<li><strong>Beveiligingsproblemen melden:</strong> ${mail(SECURITY_MAIL)}</li>
+</ul>`;
+  }
   return `<ul>
 ${rij('Naam', w.naam)}
 ${w.handelsnaam !== w.naam ? rij('Handelsnaam', w.handelsnaam) : ''}

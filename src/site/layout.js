@@ -94,6 +94,10 @@ export function bedrijfsgegevens(taal = 'nl') {
   const w = teksten(taal).site.bedrijf;
   const naam = b.naam || b.handelsnaam || config.naam;
   const email = b.email || 'info@toeslagbuddy.nl';
+  if (b.particulier) {
+    const p = [`<strong>${esc(b.handelsnaam || config.naam)}</strong> ${w.particulier}${b.naam ? ` ${w.door} ${esc(b.naam)}` : ''}`, `${w.email}: <a href="mailto:${esc(email)}">${esc(email)}</a>`];
+    return `<p class="bedrijf">${p.join(' · ')}</p>`;
+  }
   const delen = [
     `<strong>${esc(naam)}</strong>${b.handelsnaam && b.handelsnaam !== naam ? `, ${w.handelend} ${esc(b.handelsnaam)}` : ''}`,
     b.adres ? esc(b.adres) : b.vestigingsplaats ? `${w.gevestigd} ${esc(b.vestigingsplaats)}` : '',

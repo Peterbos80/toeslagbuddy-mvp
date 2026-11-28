@@ -158,7 +158,7 @@ test('met Supabase: alleen dat domein erbij in connect-src', () => {
 
 test('bedrijfsgegevens in de footer (art. 3:15d BW)', () => {
   const oud = structuredClone(config.bedrijf);
-  Object.assign(config.bedrijf, { naam: 'J. Jansen', handelsnaam: 'ToeslagBuddy', vestigingsplaats: 'Utrecht', kvk: '12345678', btwId: 'NL001234567B01' });
+  Object.assign(config.bedrijf, { particulier: false, naam: 'J. Jansen', handelsnaam: 'ToeslagBuddy', vestigingsplaats: 'Utrecht', kvk: '12345678', btwId: 'NL001234567B01' });
   try {
     const b = bedrijfsgegevens();
     for (const deel of ['J. Jansen', 'handelend onder de naam ToeslagBuddy', 'gevestigd in Utrecht', 'mailto:info@toeslagbuddy.nl', 'KvK 12345678', 'btw-id NL001234567B01']) assert.ok(b.includes(deel), deel);
@@ -167,4 +167,17 @@ test('bedrijfsgegevens in de footer (art. 3:15d BW)', () => {
   }
   // Leeg: in elk geval de naam en info@
   assert.match(bedrijfsgegevens(), /<strong>ToeslagBuddy<\/strong>.*mailto:info@toeslagbuddy\.nl/);
+});
+
+test('particulier initiatief: eerlijk in de footer, zonder KvK of btw', () => {
+  const oud = structuredClone(config.bedrijf);
+  Object.assign(config.bedrijf, { particulier: true, naam: 'J. Jansen', kvk: '', btwId: '' });
+  try {
+    const b = bedrijfsgegevens();
+    assert.match(b, /particulier initiatief, geen bedrijf van J\. Jansen/);
+    assert.doesNotMatch(b, /KvK|btw/);
+    assert.match(b, /mailto:info@toeslagbuddy\.nl/);
+  } finally {
+    Object.assign(config.bedrijf, oud);
+  }
 });

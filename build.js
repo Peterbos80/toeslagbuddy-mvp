@@ -342,7 +342,9 @@ console.log(`✓ ${pages.length} pagina's gebouwd in dist/ (versie ${versie}), p
 {
   const b = config.bedrijf || {};
   const mist = [['kvk', 'KvK-nummer'], ['btwId', 'btw-id'], ['vestigingsplaats', 'vestigingsplaats'], ['naam', 'naam']].filter(([k]) => !b[k]).map(([, n]) => n);
-  if (!b.kvk) console.warn(`⚠ WAARSCHUWING: bedrijfsgegevens niet compleet in site.config.js → bedrijf (ontbreekt: ${mist.join(', ')}). Verplicht vóór livegang (art. 3:15d BW).`);
+  if (b.particulier) {
+    if (!b.naam) console.warn('⚠ WAARSCHUWING: site.config.js → bedrijf.naam (naam van de beheerder) ontbreekt. Nodig in de privacyverklaring (AVG art. 13).');
+  } else if (!b.kvk) console.warn(`⚠ WAARSCHUWING: bedrijfsgegevens niet compleet in site.config.js → bedrijf (ontbreekt: ${mist.join(', ')}). Verplicht vóór livegang (art. 3:15d BW).`);
   else if (mist.length) console.warn(`⚠ WAARSCHUWING: in site.config.js → bedrijf ontbreekt nog: ${mist.join(', ')}.`);
 }
 

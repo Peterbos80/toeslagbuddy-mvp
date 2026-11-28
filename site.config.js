@@ -13,6 +13,11 @@ export default {
   // gebruikt in de footer, de colofon, de privacyverklaring en de Pro-voorwaarden.
   // Een leeg KvK-nummer geeft een waarschuwing bij het bouwen.
   bedrijf: {
+    // true = particulier initiatief zonder KvK-inschrijving (geen bedrijf). Dan geen
+    // KvK/btw/vestiging op de site, maar wel de naam van de beheerder (AVG: wie is
+    // verantwoordelijk voor de gegevens). Betaalde abonnementen (Pro, Familie)
+    // kunnen dan niet: daarvoor vraagt een betaaldienst als Mollie een KvK-nummer.
+    particulier: true,
     naam: '', // naam zoals ingeschreven bij de KvK (bijv. je eenmanszaak)
     handelsnaam: 'ToeslagBuddy',
     vestigingsplaats: '', // bijv. 'Utrecht'

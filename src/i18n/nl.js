@@ -161,7 +161,7 @@ export default {
     instagram: (url, account) => `Volg ons op <a href="${url}" rel="noopener">Instagram @${account}</a> voor toeslag-tips.`,
     disclaimer: (naam, jaar, datum) =>
       `${naam} is een onafhankelijke rekenhulp en hoort <strong>niet</strong> bij de Belastingdienst, Dienst Toeslagen of de SVB. De uitkomsten zijn een indicatie, gebaseerd op de officiële rekenregels voor ${jaar}. Aan de berekening kun je geen rechten ontlenen. Vraag toeslagen altijd aan via <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a>. Bedragen gecontroleerd op ${datum}.`,
-    bedrijf: { handelend: 'handelend onder de naam', gevestigd: 'gevestigd in', email: 'e-mail', kvk: 'KvK', btw: 'btw-id' },
+    bedrijf: { particulier: 'is een particulier initiatief, geen bedrijf', door: 'van', handelend: 'handelend onder de naam', gevestigd: 'gevestigd in', email: 'e-mail', kvk: 'KvK', btw: 'btw-id' },
     geenJs: 'Deze rekenhulp werkt alleen met JavaScript. Zet JavaScript aan in je browser, of gebruik een andere browser. De uitleg op deze pagina kun je wel gewoon lezen.',
     geenJsAlgemeen: 'Dit onderdeel werkt alleen met JavaScript. Zet JavaScript aan in je browser om verder te gaan.',
     // De taalschakelaar in de kop wijst naar de andere taal
