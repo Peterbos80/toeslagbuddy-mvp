@@ -57,3 +57,17 @@ Alle getallen zijn schattingen, geen beloftes.
 1. Google Search Console: voeg `toeslagbuddy.nl` toe met je eigen Google-account, kies *HTML-tag* en plak de code in `site.config.js` → `vindbaar.google`. Dien daarna `https://www.toeslagbuddy.nl/sitemap.xml` in.
 2. Bing Webmaster Tools: importeer de site vanuit Search Console (één klik), of plak de code in `vindbaar.bing`.
 3. Google Bedrijfsprofiel is niet nodig: de site heeft geen bezoekadres.
+
+## Schatting zonder KvK (28 november 2026)
+
+Gekozen: particulier initiatief, geen KvK. Daardoor alleen advertenties en partnerlinks; abonnementen (Pro, Familie, Familie-partners) kunnen niet.
+
+| Bezoekers per maand | Advertenties | Partnerlinks toeslagen | Besparen (productlinks) | Totaal per maand |
+|---|---|---|---|---|
+| 2.000 (eerste maanden) | € 5–15 | € 0–50 | € 0–20 | € 5–85 |
+| 10.000 (na 6–12 maanden) | € 30–100 | € 100–400 | € 50–300 | € 180–800 |
+| 40.000 (na 1–2 jaar, goed gevonden) | € 150–400 | € 400–1.500 | € 500–2.400 | € 1.000–4.300 |
+
+Aannames: 2% van de bezoekers klikt naar een vergelijker, 5% daarvan sluit af, € 15–40 commissie per overstap; advertenties € 3–10 per 1.000 bezoekers. Nog geen echte bezoekerscijfers (statistiek staat uit).
+
+**Volgende meting: eind december 2026**, met de cijfers uit GoatCounter en Search Console (bezoekers, zoekwoorden, klikken op partnerlinks). Dan worden deze aannames vervangen door echte cijfers.
