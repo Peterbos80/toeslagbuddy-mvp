@@ -3,6 +3,7 @@
 import { allesCheck, zorgtoeslag, euro } from '../src/calc/toeslagen.js';
 import { JAAR, HUURTOESLAG as H, ZORGTOESLAG as Z, KINDGEBONDEN_BUDGET as K, KINDEROPVANGTOESLAG as O } from '../src/calc/params.js';
 import { personas } from './personas.js';
+import { seizoen } from '../src/site/seizoen.js';
 
 const NAMEN = {
   zorgtoeslag: 'Zorgtoeslag',
@@ -124,34 +125,112 @@ const feiten = () => [
   },
 ];
 
+// Seizoenspost: hetzelfde moment als de seizoensbalk op de site (src/site/seizoen.js)
+const SEIZOEN_POSTS = {
+  '/zorgverzekering-overstappen/': (j) => ({
+    id: `seizoen-overstappen-${j}`,
+    slides: [
+      { soort: 'haak', titel: `Zorgverzekering ${j + 1}: nog tot 31 december overstappen`, sub: 'Swipe voor de 3 stappen →' },
+      { soort: 'tekst', titel: 'Zo bespaar je', lijst: ['Kijk wat je aanvullend echt gebruikt', 'Vergelijk de basisverzekering: dekking is overal gelijk', 'Laag inkomen? Vraag naar de gemeentepolis'] },
+      { soort: 'tekst', titel: 'Je zorgtoeslag', lijst: ['Loopt gewoon door bij een overstap', 'Hangt af van je inkomen, niet van je verzekeraar', 'Check of je er recht op hebt'] },
+      { soort: 'cta', titel: 'Stappenplan in gewone taal', sub: 'Gratis, zonder account', knop: 'toeslagbuddy.nl' },
+    ],
+    caption: `Overstappen van zorgverzekering kan nog tot en met 31 december. 🩺\n\nDe basisverzekering dekt overal hetzelfde, maar de prijs verschilt flink. En je zorgtoeslag loopt gewoon door: die hangt af van je inkomen, niet van je verzekeraar.\n\n👉 Stappenplan en zorgtoeslag-check via de link in bio.\n\n#zorgverzekering #overstappen #zorgtoeslag #besparen #toeslagbuddy`,
+  }),
+  '/zorgtoeslag-berekenen/': (j) => ({
+    id: `seizoen-voorschot-${j}`,
+    slides: [
+      { soort: 'haak', titel: `Nieuw jaar: klopt je voorschot voor ${j} nog?`, sub: 'Swipe →' },
+      { soort: 'tekst', titel: 'Check het nu', lijst: ['Nieuwe bedragen sinds 1 januari', 'Ander inkomen? Geef het meteen door', 'Te hoog voorschot = later terugbetalen'] },
+      { soort: 'cta', titel: 'Vul in wat je nu krijgt', sub: 'Dan zie je meteen of het klopt', knop: 'toeslagbuddy.nl' },
+    ],
+    caption: `Nieuw jaar, nieuwe bedragen. Klopt je toeslag-voorschot nog? 📅\n\nVul op ToeslagBuddy in wat je nu krijgt. Je ziet meteen of het te hoog of te laag is, en hoeveel dat over het jaar scheelt.\n\n👉 Link in bio. Gratis en anoniem.\n\n#toeslagen #voorschot #zorgtoeslag #huurtoeslag #toeslagbuddy`,
+  }),
+  '/toeslag-terugbetalen/': (j) => ({
+    id: `seizoen-aangifte-${j}`,
+    slides: [
+      { soort: 'haak', titel: 'Aangifte gedaan? Check dan je toeslag', sub: 'Swipe →' },
+      { soort: 'tekst', titel: 'Waarom nu', lijst: ['Je weet nu je echte inkomen', 'Klopt het niet met Mijn toeslagen? Pas het aan', 'Hoe eerder, hoe minder je terugbetaalt'] },
+      { soort: 'cta', titel: 'Zo voorkom je terugbetalen', sub: 'Uitleg in gewone taal', knop: 'toeslagbuddy.nl' },
+    ],
+    caption: `Aangifte inkomstenbelasting gedaan? Dan is dit hét moment om je toeslag te checken. 🧾\n\nKlopt het inkomen in Mijn toeslagen niet meer met je aangifte, pas het dan nu aan. Zo voorkom je dat je straks moet terugbetalen.\n\n👉 Link in bio.\n\n#aangifte #toeslagen #terugbetalen #belastingdienst #toeslagbuddy`,
+  }),
+  '/#check': (j) => ({
+    id: `seizoen-1september-${j}`,
+    slides: [
+      { soort: 'haak', titel: `Nog tot 1 september: toeslag over ${j - 1} aanvragen`, sub: 'Ook met terugwerkende kracht →' },
+      { soort: 'tekst', titel: 'Je krijgt dan alsnog', lijst: ['Zorgtoeslag over het hele jaar', 'Huurtoeslag over het hele jaar', 'Kindgebonden budget over het hele jaar'] },
+      { soort: 'cta', titel: 'Check in 2 minuten', sub: 'Gratis, zonder DigiD', knop: 'toeslagbuddy.nl' },
+    ],
+    caption: `Wist je dat je toeslag over vorig jaar nog kunt aanvragen, tot 1 september? 💸\n\nZorgtoeslag, huurtoeslag en kindgebonden budget krijg je dan met terugwerkende kracht over het hele jaar. Veel mensen laten dit geld liggen.\n\n👉 Check in 2 minuten via de link in bio.\n\n#toeslagen #terugwerkendekracht #zorgtoeslag #huurtoeslag #toeslagbuddy`,
+  }),
+};
+export function seizoenPost(datum) {
+  const z = seizoen(datum);
+  const maak = z && SEIZOEN_POSTS[z.url];
+  return maak ? { type: 'seizoen', ...maak(datum.getFullYear()) } : null;
+}
+
+// Reel: een van de verticale uitlegvideo's (public/video/uitleg/*-verticaal.mp4)
+const VIDEO_TEKST = {
+  toeslagen: ['Op welke toeslagen heb jij recht?', '#toeslagen #zorgtoeslag #huurtoeslag'],
+  zorgtoeslag: ['Zorgtoeslag in 1 minuut', '#zorgtoeslag #zorgverzekering'],
+  zzp: ['Zzp? Voorkom dat je toeslag moet terugbetalen', '#zzp #ondernemen #toeslagen'],
+  familie: ['Samen de zaken van je ouders regelen', '#mantelzorg #ouders #familie'],
+  verpleeghuis: ['Wat kost een verpleeghuis?', '#verpleeghuis #mantelzorg #wlz'],
+  'na-overlijden': ['Wat regel je na een overlijden?', '#overlijden #nalatenschap #familie'],
+  besparen: ['Is die korting wel echt?', '#besparen #korting #deals'],
+  pro: ['Voor bewindvoerders: alle cliënten in één keer gecheckt', '#bewindvoering #budgetcoach'],
+};
+export function videoPost(naam, url) {
+  const [titel, tags] = VIDEO_TEKST[naam] || [naam, ''];
+  return {
+    id: `video-${naam}`,
+    type: 'video',
+    slides: [],
+    video: `${url}/video/uitleg/${naam}-verticaal.mp4`,
+    afbeeldingen: [`${url}/video/uitleg/${naam}-verticaal.jpg`],
+    caption: `${titel} 🎬\n\nUitleg in gewone taal, met ondertitels. Meer weten of het zelf uitrekenen? Link in bio. Gratis en anoniem.\n\nℹ️ ToeslagBuddy is onafhankelijk en geen onderdeel van de overheid.\n\n${tags} #toeslagbuddy`.trim(),
+  };
+}
+export const VIDEOS = Object.keys(VIDEO_TEKST);
+
 /**
- * Bouwt een contentkalender: 3 posts per week (ma: rekenvoorbeeld,
- * wo: feit, za: rekenvoorbeeld) om 19:00. Geen enkele post komt dubbel voor.
+ * Doorlopende contentkalender: 4 posts per week om 19:00.
+ * ma: rekenvoorbeeld · wo: feit (of seizoenspost) · vr: video (Reel) · za: rekenvoorbeeld.
+ * De volgorde loopt rond, dus de kalender stopt nooit. Posts uit
+ * social/extra.json (geschreven door de wekelijkse AI-agent) gaan voor op hun datum.
  * @param {string} startDatum YYYY-MM-DD (een maandag)
- * @param {number} weken
+ * @param {{ van?: string, tot?: string, weken?: number, extra?: object[], url?: string, videos?: string[] }} opties
  */
-export function kalender(startDatum, weken = 6) {
+export function kalender(startDatum, opties = {}) {
+  if (typeof opties === 'number') opties = { weken: opties };
+  const { extra = [], url = 'https://www.toeslagbuddy.nl', videos = VIDEOS } = opties;
+  const start = new Date(`${startDatum}T12:00:00Z`);
+  const dagMs = 864e5;
+  const van = opties.van ? new Date(`${opties.van}T12:00:00Z`) : start;
+  const tot = opties.tot ? new Date(`${opties.tot}T12:00:00Z`) : new Date(start.getTime() + (opties.weken ?? 6) * 7 * dagMs - dagMs);
   const f = feiten();
   const maxRekenvoorbeelden = personas.length * INKOMEN_VARIANT.length;
+  const extraOp = new Map(extra.map((e) => [e.datum, e]));
   const posts = [];
-  let pi = 0;
-  let fi = 0;
-  for (let w = 0; w < weken; w++) {
-    for (const [dag, soort] of [[0, 'persona'], [2, 'feit'], [5, 'persona']]) {
-      const datum = new Date(`${startDatum}T12:00:00Z`);
-      datum.setUTCDate(datum.getUTCDate() + w * 7 + dag);
-      let post = null;
-      if (soort === 'persona' && pi < maxRekenvoorbeelden) {
+  const eersteWeek = Math.max(0, Math.floor((van - start) / (7 * dagMs)));
+  for (let w = eersteWeek; ; w++) {
+    for (const [dag, soort, n] of [[0, 'persona', 0], [2, 'feit', 0], [4, 'video', 0], [5, 'persona', 1]]) {
+      const datum = new Date(start.getTime() + (w * 7 + dag) * dagMs);
+      if (datum > tot) return posts;
+      if (datum < van) continue;
+      const iso = datum.toISOString().slice(0, 10);
+      let post;
+      if (extraOp.has(iso)) post = { type: 'extra', ...extraOp.get(iso) };
+      else if (soort === 'persona') {
+        const pi = (w * 2 + n) % maxRekenvoorbeelden;
         const p = personas[pi % personas.length];
         const ronde = Math.floor(pi / personas.length);
         post = { id: `${p.id}-${ronde + 1}`, ...rekenvoorbeeld(p, ronde) };
-        pi++;
-      } else if (soort === 'feit' && fi < f.length) {
-        post = { type: 'feit', ...f[fi] };
-        fi++;
-      }
-      if (post) posts.push({ datum: datum.toISOString().slice(0, 10), tijd: '19:00', ...post });
+      } else if (soort === 'feit') post = (w % 2 === 0 && seizoenPost(datum)) || { type: 'feit', ...f[w % f.length] };
+      else if (videos.length) post = videoPost(videos[w % videos.length], url);
+      if (post) posts.push({ ...post, datum: iso, tijd: '19:00' });
     }
   }
-  return posts;
 }

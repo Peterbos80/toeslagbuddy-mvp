@@ -16,7 +16,8 @@ if (!existsSync(kalenderBestand)) {
   console.error('Eerst node social/render.js draaien.');
   process.exit(1);
 }
-const posts = JSON.parse(readFileSync(kalenderBestand, 'utf8'));
+// Elke carrousel één keer (de kalender herhaalt posts; video-posts hebben al een video)
+const posts = [...new Map(JSON.parse(readFileSync(kalenderBestand, 'utf8')).filter((p) => p.slides.length).map((p) => [p.id, p])).values()];
 
 let gemaakt = 0;
 for (const post of posts) {

@@ -1,3 +1,27 @@
+# Doorlopend posten op Instagram en Facebook (sinds 28 november 2026)
+
+**Wat er vanzelf gebeurt**
+- **Elke week 4 posts om 19:00:** maandag en zaterdag een rekenvoorbeeld van een persona, woensdag een feit of (om de week, in het seizoen) een seizoenspost, vrijdag een uitlegvideo als Reel.
+- **De kalender stopt nooit:** hij loopt rond en past zich aan het seizoen aan (overstappen zorgverzekering, nieuwe bedragen in januari, aangifte in het voorjaar, 1 september).
+- **Elke maandag schrijft een AI-agent** 1–2 nieuwe posts voor de week erna in `social/extra.json` (actueel, met bedragen uit de rekenmotor) en controleert ze met de tests. Die gaan voor op hun datum.
+- **Bedragen** komen altijd uit de rekenmotor van de site; persona's staan als *fictief* gemarkeerd; nooit logo's of huisstijl van de overheid.
+
+**Eenmalig door jou (ongeveer 30 minuten, gratis)**
+1. Maak een **Facebook-pagina** "ToeslagBuddy" (facebook.com → Pagina's → Nieuwe pagina).
+2. Zet je **Instagram-account om naar een professioneel account** (Instellingen → Accounttype → Zakelijk) en koppel het aan die Facebook-pagina.
+3. Ga naar **developers.facebook.com** → My Apps → Create App → type *Business*. Voeg *Instagram Graph API* en *Facebook Login for Business* toe. Je hoeft de app niet te laten keuren: jij bent beheerder en post alleen op je eigen pagina en account.
+4. Open de **Graph API Explorer**, kies je app, en vraag deze rechten: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`. Klik *Generate Access Token*.
+5. Maak er een **langlevend token** van (Access Token Debugger → *Extend Access Token*). Vraag daarna in de Explorer `me/accounts` op: het `access_token` van je pagina verloopt niet. Het `id` daar is je **FB_PAGE_ID**.
+6. Vraag `{FB_PAGE_ID}?fields=instagram_business_account` op: dat `id` is je **IG_USER_ID**.
+7. Zet vier **GitHub-secrets** (Settings → Secrets and variables → Actions): `FB_PAGE_ID`, `FB_PAGE_TOKEN` (het paginatoken), `IG_USER_ID`, `IG_ACCESS_TOKEN` (hetzelfde paginatoken).
+8. Zet je Instagram-naam in `site.config.js` → `instagram.account` (zonder @). Dan staat de link ook in de footer.
+
+Tokens zijn geheim: **nooit** in de chat of in `site.config.js`, alleen als GitHub-secret. Ontbreekt een kanaal, dan slaat de workflow dat kanaal over; er gaat niets mis.
+
+**Niet automatisch (bewust):** reageren op berichten, volgen, liken, DM's sturen of posten in groepen. Dat zien Instagram en Facebook als spam en kost je account.
+
+---
+
 # Instagram-aanpak ToeslagBuddy
 
 ## Hoe het werkt

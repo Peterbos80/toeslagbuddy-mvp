@@ -1,10 +1,11 @@
-// Plaatst de post(s) van vandaag uit dist/social/kalender.json op Instagram
-// via de officiële Instagram Graph API (Content Publishing).
+// Plaatst de post(s) van vandaag uit dist/social/kalender.json op Instagram en
+// Facebook via de officiële Graph API van Meta (Content Publishing).
 //
-// Nodig (als GitHub-secrets of omgevingsvariabelen):
-//   IG_USER_ID       – ID van je Instagram-zakelijk account
-//   IG_ACCESS_TOKEN  – langlevend toegangstoken met instagram_content_publish
-// Zonder deze waarden draait het script als proef (dry run) en toont het alleen wat het zou doen.
+// Nodig (als GitHub-secrets of omgevingsvariabelen), zie docs/instagram.md:
+//   IG_USER_ID, IG_ACCESS_TOKEN   – Instagram-zakelijk account + token (instagram_content_publish)
+//   FB_PAGE_ID, FB_PAGE_TOKEN     – Facebook-pagina + paginatoken (pages_manage_posts)
+// Ontbreekt een kanaal, dan wordt dat kanaal overgeslagen (proef: alleen tonen).
+// Video-posts (type 'video') gaan als Reel; de rest als carrousel/fotobericht.
 //
 //   node social/post.js                → post van vandaag (Europe/Amsterdam)
 //   node social/post.js --datum 2026-10-05
@@ -14,8 +15,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = `https://graph.facebook.com/${process.env.GRAPH_VERSION || 'v21.0'}`;
-const { IG_USER_ID, IG_ACCESS_TOKEN } = process.env;
-const proef = !IG_USER_ID || !IG_ACCESS_TOKEN || process.argv.includes('--proef');
+const { IG_USER_ID, IG_ACCESS_TOKEN, FB_PAGE_ID, FB_PAGE_TOKEN } = process.env;
+const alleenProef = process.argv.includes('--proef');
+const metInstagram = !!(IG_USER_ID && IG_ACCESS_TOKEN) && !alleenProef;
+const metFacebook = !!(FB_PAGE_ID && FB_PAGE_TOKEN) && !alleenProef;
+const proef = !metInstagram && !metFacebook;
 
 const argDatum = process.argv.indexOf('--datum');
 const vandaag =
@@ -29,11 +33,11 @@ if (!posts.length) {
   process.exit(0);
 }
 
-async function api(pad, params) {
+async function api(pad, params, token = IG_ACCESS_TOKEN) {
   const res = await fetch(`${API}/${pad}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ ...params, access_token: IG_ACCESS_TOKEN }),
+    body: new URLSearchParams({ ...params, access_token: token }),
   });
   const data = await res.json();
   if (!res.ok || data.error) throw new Error(`${pad}: ${JSON.stringify(data.error || data)}`);
@@ -51,23 +55,24 @@ async function wachtTotKlaar(id) {
   throw new Error(`Container ${id} niet op tijd klaar`);
 }
 
-for (const post of posts) {
-  console.log(`\n📅 ${post.datum} – ${post.id} (${post.afbeeldingen.length} afbeeldingen)`);
-  if (proef) {
-    console.log('Proefmodus: niets geplaatst. Afbeeldingen:', post.afbeeldingen.join(', '));
-    console.log(post.caption);
-    continue;
+// Facebook-pagina: video als Reel-achtige video, anders foto('s) in één bericht
+async function naarFacebook(post) {
+  const fb = (pad, params) => api(pad, params, FB_PAGE_TOKEN);
+  if (post.type === 'video') {
+    const v = await fb(`${FB_PAGE_ID}/videos`, { file_url: post.video, description: post.caption });
+    return v.id;
   }
-  // Controleer eerst of de afbeeldingen online staan
-  for (const url of post.afbeeldingen) {
-    const r = await fetch(url, { method: 'HEAD' });
-    if (!r.ok) throw new Error(`Afbeelding niet bereikbaar (${r.status}): ${url}. Is de site gedeployed?`);
-  }
+  const fotos = [];
+  for (const url of post.afbeeldingen) fotos.push((await fb(`${FB_PAGE_ID}/photos`, { url, published: 'false' })).id);
+  const bericht = { message: post.caption };
+  fotos.forEach((id, i) => (bericht[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id })));
+  return (await fb(`${FB_PAGE_ID}/feed`, bericht)).id;
+}
+
+async function naarInstagram(post) {
   let container;
-  const alsReel = (process.env.IG_FORMAT || 'carrousel') === 'reel' && post.video;
+  const alsReel = post.type === 'video' || ((process.env.IG_FORMAT || 'carrousel') === 'reel' && post.video);
   if (alsReel) {
-    const r = await fetch(post.video, { method: 'HEAD' });
-    if (!r.ok) throw new Error(`Video niet bereikbaar (${r.status}): ${post.video}`);
     container = await api(`${IG_USER_ID}/media`, { media_type: 'REELS', video_url: post.video, caption: post.caption, share_to_feed: 'true' });
   } else if (post.afbeeldingen.length === 1) {
     container = await api(`${IG_USER_ID}/media`, { image_url: post.afbeeldingen[0], caption: post.caption });
@@ -81,6 +86,33 @@ for (const post of posts) {
     container = await api(`${IG_USER_ID}/media`, { media_type: 'CAROUSEL', children: kinderen.join(','), caption: post.caption });
   }
   await wachtTotKlaar(container.id);
-  const gepubliceerd = await api(`${IG_USER_ID}/media_publish`, { creation_id: container.id });
-  console.log(`✓ Geplaatst op Instagram (media-id ${gepubliceerd.id})`);
+  return (await api(`${IG_USER_ID}/media_publish`, { creation_id: container.id })).id;
 }
+
+let fouten = 0;
+for (const post of posts) {
+  console.log(`\n📅 ${post.datum} – ${post.id} (${post.type === 'video' ? 'video' : `${post.afbeeldingen.length} afbeeldingen`})`);
+  if (proef) {
+    console.log('Proefmodus: niets geplaatst.', post.type === 'video' ? post.video : post.afbeeldingen.join(', '));
+    console.log(post.caption);
+    continue;
+  }
+  // Controleer eerst of alles online staat
+  for (const url of post.type === 'video' ? [post.video] : post.afbeeldingen) {
+    const r = await fetch(url, { method: 'HEAD' });
+    if (!r.ok) throw new Error(`Niet bereikbaar (${r.status}): ${url}. Is de site gedeployed?`);
+  }
+  for (const [naam, aan, doe] of [['Instagram', metInstagram, naarInstagram], ['Facebook', metFacebook, naarFacebook]]) {
+    if (!aan) {
+      console.log(`– ${naam}: niet gekoppeld, overgeslagen`);
+      continue;
+    }
+    try {
+      console.log(`✓ Geplaatst op ${naam} (id ${await doe(post)})`);
+    } catch (e) {
+      fouten++;
+      console.log(`✗ ${naam}: ${e.message}`);
+    }
+  }
+}
+if (fouten) process.exitCode = 1;

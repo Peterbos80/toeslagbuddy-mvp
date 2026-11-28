@@ -4,7 +4,7 @@
 //
 //   node social/render.js            → kalender + afbeeldingen
 //   node social/render.js --kalender → alleen kalender.json (geen browser nodig)
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from '../site.config.js';
@@ -16,11 +16,20 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UIT = join(ROOT, 'dist/social');
 const alleenKalender = process.argv.includes('--kalender');
 
-const posts = kalender(config.instagram.startDatum, config.instagram.weken).map((p) => ({
-  ...p,
-  afbeeldingen: p.slides.map((_, i) => `${config.url}/social/${p.id}/${i + 1}.jpg`),
-  video: `${config.url}/social/${p.id}/video.mp4`, // gemaakt door social/video.js
-}));
+// Doorlopend: van een week terug tot 4 weken vooruit (de site wordt elke dag opnieuw gebouwd)
+const dag = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
+const extraPad = join(ROOT, 'social/extra.json');
+const extra = existsSync(extraPad) ? JSON.parse(readFileSync(extraPad, 'utf8')) : [];
+const posts = kalender(config.instagram.startDatum, { van: dag(-7), tot: dag(28), extra, url: config.url }).map((p) =>
+  p.type === 'video'
+    ? p
+    : {
+        ...p,
+        afbeeldingen: p.slides.map((_, i) => `${config.url}/social/${p.id}/${i + 1}.jpg`),
+        video: `${config.url}/social/${p.id}/video.mp4`, // gemaakt door social/video.js
+      },
+);
+const uniek = [...new Map(posts.filter((p) => p.slides.length).map((p) => [p.id, p])).values()];
 
 mkdirSync(UIT, { recursive: true });
 writeFileSync(join(UIT, 'kalender.json'), JSON.stringify(posts, null, 2));
@@ -38,7 +47,7 @@ ${updates.map((u) => `<article><p><strong>${esc(u.persona)}</strong> · ${u.teks
 <h2>TikTok-scripts</h2>
 ${tiktokScripts.map((t) => `<article><h3>${esc(t.titel)} (${esc(t.persona)})</h3><p><strong>Hook:</strong> ${esc(t.hook)}</p><ol>${t.beats.map((b) => `<li>${esc(b)}</li>`).join('')}</ol><p><strong>CTA:</strong> ${esc(t.cta)}</p></article>`).join('')}
 <h2>Instagram-kalender</h2>
-${posts.map((p) => `<article><h2>${p.datum} ${p.tijd} · ${esc(p.id)}</h2><div class="s">${p.slides.map((_, i) => `<img src="${p.id}/${i + 1}.jpg" alt="">`).join('')}</div><p><a href="${p.id}/video.mp4" download>Video downloaden (Reels/TikTok)</a></p><pre>${esc(p.caption)}</pre></article>`).join('')}
+${posts.map((p) => `<article><h2>${p.datum} ${p.tijd} · ${esc(p.id)}</h2><div class="s">${p.slides.length ? p.slides.map((_, i) => `<img src="${p.id}/${i + 1}.jpg" alt="">`).join('') : `<img src="${esc(p.afbeeldingen[0].replace(config.url, ''))}" alt="">`}</div><p><a href="${esc((p.video || '').replace(config.url, ''))}" download>Video downloaden (Reels/TikTok)</a></p><pre>${esc(p.caption)}</pre></article>`).join('')}
 <footer>${bedrijfsgegevens()}</footer>
 </body></html>`,
 );
@@ -52,7 +61,7 @@ const { chromium } = await import('playwright');
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 
-for (const post of posts) {
+for (const post of uniek) {
   mkdirSync(join(UIT, post.id), { recursive: true });
   for (const [i, slide] of post.slides.entries()) {
     await page.setContent(slideHtml(slide, i + 1, post.slides.length));
@@ -60,38 +69,55 @@ for (const post of posts) {
   }
 }
 await browser.close();
-console.log(`✓ ${posts.length} posts gerenderd in dist/social/`);
+console.log(`✓ ${uniek.length} posts gerenderd in dist/social/ (${posts.length} in de kalender)`);
+
+// Lettertypes van de site, ingebed (setContent kan geen bestanden van schijf laden)
+
+function fontsCss() {
+  const font = (f) => readFileSync(join(ROOT, 'public/fonts', f)).toString('base64');
+  return (globalThis.__tbFonts ??= `@font-face{font-family:Fraunces;src:url(data:font/woff2;base64,${font('fraunces-latin-soft-normal.woff2')}) format('woff2');font-weight:100 900}
+@font-face{font-family:Figtree;src:url(data:font/woff2;base64,${font('figtree-latin-wght-normal.woff2')}) format('woff2');font-weight:300 900}`);
+}
+
+// De jaarstrook als vast beeldmerk: 12 maanden, de huidige gemarkeerd
+function strook(donker) {
+  const nu = new Date().getMonth();
+  return `<div class="strook">${Array.from({ length: 12 }, (_, m) => `<i class="${m < nu ? 'terug' : m === nu ? 'nu' : ''}"></i>`).join('')}</div>`;
+}
 
 function slideHtml(s, nr, totaal) {
   const donker = s.soort === 'haak' || s.soort === 'totaal' || s.soort === 'cta';
-  const bg = donker ? '#0d7a5f' : '#f7f8f5';
-  const fg = donker ? '#ffffff' : '#1d2521';
+  const bg = donker ? '#154d41' : '#faf7f2';
+  const fg = donker ? '#fbf7ef' : '#1c2826';
   const lijst = (s.lijst || [])
     .map((r) =>
       Array.isArray(r)
         ? `<div class="rij"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`
-        : `<div class="rij"><span>✓&nbsp; ${esc(r)}</span></div>`,
+        : `<div class="rij"><span><em>✓</em>${esc(r)}</span></div>`,
     )
     .join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;background:${bg};color:${fg};font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;padding:96px 90px}
-.logo{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:800}.logo i{font-style:normal;display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:${donker ? '#fff' : '#0d7a5f'};color:${donker ? '#0d7a5f' : '#fff'}}
-main{flex:1;display:flex;flex-direction:column;justify-content:center}
-h1{font-size:${s.soort === 'totaal' ? 120 : s.soort === 'haak' ? 92 : 70}px;line-height:1.08;margin:0 0 30px;letter-spacing:-.01em}
-p{font-size:44px;margin:0;opacity:.9}
-.label{display:inline-block;align-self:flex-start;font-size:30px;font-weight:700;background:#f2b233;color:#231a00;padding:10px 20px;border-radius:12px;margin-bottom:30px}
-.rij{display:flex;justify-content:space-between;gap:20px;font-size:44px;padding:26px 0;border-bottom:3px solid ${donker ? 'rgba(255,255,255,.25)' : '#dfe4de'}}.rij b{color:#0d7a5f;white-space:nowrap}
-.knop{margin-top:50px;align-self:flex-start;background:#f2b233;color:#231a00;font-size:52px;font-weight:800;padding:26px 44px;border-radius:22px}
-footer{display:flex;justify-content:space-between;font-size:28px;opacity:.75}
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss()}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;background:${bg};color:${fg};font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;padding:90px 88px 80px;position:relative;overflow:hidden}
+${donker ? 'body::before{content:"";position:absolute;right:-220px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.28),transparent 65%)}' : ''}
+.logo{display:flex;align-items:center;gap:18px;font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:600;position:relative}.logo i{font-style:normal;font-family:Figtree;display:inline-grid;place-items:center;width:66px;height:66px;border-radius:18px;background:${donker ? '#fbf7ef' : '#1f6b5a'};color:${donker ? '#154d41' : '#fff'};font-weight:800;position:relative}.logo i::after{content:"";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#d9a441}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative}
+h1{font-family:Fraunces,Georgia,serif;font-weight:${s.soort === 'totaal' ? 600 : 560};font-size:${s.soort === 'totaal' ? 128 : s.soort === 'haak' ? 96 : 72}px;line-height:1.04;margin:0 0 30px;letter-spacing:-.02em}
+p{font-size:44px;margin:0;opacity:.9;line-height:1.3}
+.label{display:inline-block;align-self:flex-start;font-size:30px;font-weight:800;background:#fbf1da;color:#7a5a12;border:2px solid #d9a441;padding:10px 22px;border-radius:99px;margin-bottom:30px}
+.rij{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:44px;padding:24px 0;border-bottom:3px solid ${donker ? 'rgba(251,247,239,.22)' : '#e4ded3'}}.rij b{color:${donker ? '#f3d58f' : '#1f6b5a'};white-space:nowrap;font-weight:800}.rij em{font-style:normal;color:${donker ? '#f3d58f' : '#1f6b5a'};font-weight:900;margin-right:20px}
+.knop{margin-top:54px;align-self:flex-start;background:#d9a441;color:#231a00;font-size:52px;font-weight:800;padding:26px 46px;border-radius:99px}
+.strook{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin:0 0 34px;height:70px;align-items:end;position:relative}.strook i{display:block;height:100%;border-radius:10px;background:${donker ? 'rgba(251,247,239,.16)' : '#e2efea'};border:2px solid ${donker ? 'rgba(251,247,239,.3)' : 'rgba(31,107,90,.35)'}}.strook i.terug{background:repeating-linear-gradient(135deg,${donker ? 'rgba(243,213,143,.35)' : '#e3f0e7'} 0 8px,transparent 8px 16px);border-color:${donker ? '#f3d58f' : '#2f6f47'}}.strook i.nu{background:#d9a441;border-color:#d9a441}
+footer{display:flex;justify-content:space-between;font-size:28px;opacity:.75;position:relative}
 </style></head><body>
 <div class="logo"><i>€</i>ToeslagBuddy</div>
 <main>
+${s.soort === 'haak' ? strook(donker) : ''}
 ${s.label ? `<div class="label">${esc(s.label)}</div>` : ''}
 <h1>${esc(s.titel)}</h1>
 ${s.sub ? `<p>${esc(s.sub)}</p>` : ''}
 ${lijst ? `<div style="margin-top:30px">${lijst}</div>` : ''}
-${s.knop ? `<div class="knop">${esc(s.knop)}</div>` : ''}
+${s.knop ? `<div class="knop">${esc(s.knop)} →</div>` : ''}
 </main>
-<footer><span>Indicatie · gebaseerd op officiële regels</span><span>${nr}/${totaal}</span></footer>
+<footer><span>Indicatie · officiële regels · onafhankelijk</span><span>${nr}/${totaal}</span></footer>
 </body></html>`;
 }

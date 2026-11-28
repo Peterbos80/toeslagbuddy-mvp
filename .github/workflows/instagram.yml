@@ -1,4 +1,4 @@
-name: Instagram-post van vandaag
+name: Instagram- en Facebook-post van vandaag
 
 on:
   schedule:
@@ -11,17 +11,19 @@ on:
 
 jobs:
   post:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node social/render.js --kalender
-      - name: Plaatsen via Instagram Graph API
+      - name: Plaatsen op Instagram en Facebook (Graph API van Meta)
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_FORMAT: ${{ vars.IG_FORMAT || 'carrousel' }}
         run: node social/post.js ${{ github.event.inputs.datum && format('--datum {0}', github.event.inputs.datum) || '' }}
       - name: TikTok-concept klaarzetten (je plaatst zelf in de TikTok-app)
