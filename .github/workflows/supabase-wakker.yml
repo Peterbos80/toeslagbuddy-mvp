@@ -1,0 +1,24 @@
+name: Supabase wakker houden (gratis plan)
+
+# Het gratis plan van Supabase pauzeert een project na 7 dagen zonder
+# activiteit. Dit vraagt elke dag één keer iets op met de openbare sleutel uit
+# site.config.js (geen geheimen nodig). Staat Supabase nog niet ingesteld, dan
+# doet deze workflow niets.
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wakker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/supabase-wakker.js

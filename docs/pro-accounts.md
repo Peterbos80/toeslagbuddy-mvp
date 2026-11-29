@@ -17,7 +17,7 @@ Dit stappenplan zet alles live wat in de code klaarstaat:
 
 1. Maak een account op **supabase.com** en zet MFA aan (Account → Security).
 2. Maak een nieuw project. Kies regio **Frankfurt (eu-central-1)**. Zet het databasewachtwoord in je wachtwoordkluis.
-3. Neem het **Pro-plan** (ongeveer $25 per maand) vóór de eerste pilot. Het gratis plan pauzeert na 7 dagen zonder activiteit en maakt geen downloadbare back-ups.
+3. Kies het **gratis plan** (zie [alles-activeren-voor-0-euro.md](alles-activeren-voor-0-euro.md), fase 5): de workflow *Supabase wakker houden* voorkomt dat het na 7 dagen pauzeert. Het gratis plan maakt geen downloadbare back-ups; neem het **Pro-plan** (ongeveer $25 per maand) zodra er betalende klanten zijn.
 4. Leg vast welke versie van de verwerkersovereenkomst (DPA) van Supabase geldt, met de datum. Die geldt door het accepteren van de voorwaarden.
 
 ## Stap 2. Database klaarzetten
