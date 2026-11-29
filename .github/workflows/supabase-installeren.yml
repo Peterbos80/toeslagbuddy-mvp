@@ -1,0 +1,48 @@
+name: Supabase installeren (één klik)
+
+# Eenmalig (en veilig om opnieuw te draaien): database, inloggen, geheimen,
+# Edge Functions en de openbare sleutels in site.config.js. Geen terminal nodig.
+# Benodigde secrets: zie scripts/supabase-installeren.js en
+# docs/alles-activeren-voor-0-euro.md (fase 5).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: supabase-installeren
+  cancel-in-progress: false
+
+jobs:
+  installeren:
+    runs-on: ubuntu-24.04
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      BREVO_SMTP_USER: ${{ secrets.BREVO_SMTP_USER }}
+      BREVO_SMTP_KEY: ${{ secrets.BREVO_SMTP_KEY }}
+      DOORSTUUR_EMAIL: ${{ secrets.DOORSTUUR_EMAIL }}
+      TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Database, inloggen en geheimen
+        run: node scripts/supabase-installeren.js
+      - name: Edge Functions live zetten
+        run: |
+          supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api
+          supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF" --use-api
+      - name: Openbare sleutels in de site zetten
+        run: |
+          git config user.name "toeslagbuddy-installatie"
+          git config user.email "installatie@users.noreply.github.com"
+          git add site.config.js
+          git diff --cached --quiet || (git commit -m "Supabase gekoppeld: openbare url en anon key" && git push)

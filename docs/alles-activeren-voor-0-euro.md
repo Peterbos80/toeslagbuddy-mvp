@@ -1,180 +1,205 @@
-# Alles activeren voor € 0: het volledige implementatieplan
+# Alles activeren voor € 0: stap voor stap, in logische volgorde
 
-*Geschreven op 29 november 2026, voor de eigenaar. Uitgangspunten: geen KvK (particulier initiatief), geen vaste kosten, maximaal 1 uur per week na de opstart. De domeinnaam bij TransIP betaal je al; verder kost niets in dit plan geld.*
+*Bijgewerkt op 29 november 2026. Uitgangspunten: geen KvK (particulier initiatief), geen vaste kosten. De domeinnaam bij TransIP betaal je al; verder kost niets hier geld. De techniek is klaar: jij maakt alleen accounts aan en vult codes in.*
 
-**De techniek is klaar.** Elke functie hieronder is gebouwd en getest. Wat ontbreekt zijn accounts op jouw naam: alleen jij kunt ze aanmaken. Per stap staat precies wat je invult en waar.
+## Drie soorten gegevens: waar laat je ze?
 
-**Twee soorten instellingen:**
-- **Niet geheim** (codes, links, je Instagram-naam): in `site.config.js`, of stuur ze naar Claude in een sessie.
-- **Geheim** (wachtwoorden, API-sleutels, tokens): alleen als GitHub-secret (Settings → Secrets and variables → Actions → *Secrets*) of als Supabase-secret. **Nooit in de chat, nooit in de repo.**
-- **GitHub-variabelen** (aan/uit-schakelaars): Settings → Secrets and variables → Actions → *Variables*.
-
----
-
-## Overzicht
-
-| Fase | Wat | Tijd | Kosten | Levert op |
-|---|---|---|---|---|
-| 1 | E-mailadres info@toeslagbuddy.nl | 20 min | € 0 | Bereikbaar, nodig voor alle accounts hieronder |
-| 2 | Gevonden worden: Search Console, Bing, statistieken, je naam | 25 min | € 0 | Bezoekers en cijfers |
-| 3 | Geld: partnerlinks (zorgverzekering, energie) | 30 min | € 0 | De eerste inkomsten |
-| 4 | Instagram en Facebook automatisch | 30 min | € 0 | Bezoekers via social media |
-| 5 | Supabase + Brevo: formulieren, accounts, beheer | 60 min | € 0 | Contactformulier, nieuwsbrief, inloggen |
-| 6 | Besparen: echte deals, deal-jagers en prijsalarmen | 45 min | € 0 | Productlinks, terugkerende bezoekers |
-| 7 | Familie en Pro als gratis bèta | 10 min | € 0 | Gebruikers en feedback (geen betalingen) |
-| 8 | Optioneel: AdSense, gratis AI-video's | 30 min | € 0 | Kleine extra's |
-
-Doe ze in deze volgorde: elke fase heeft het e-mailadres uit fase 1 nodig.
-
----
-
-## Fase 1. E-mailadres info@toeslagbuddy.nl (20 minuten)
-
-Je hebt één adres nodig waarmee je je overal aanmeldt (Google, Meta, Daisycon, Supabase, Brevo). Gebruik daarvoor **nooit** je privé-adres: dat mag nergens op de site komen.
-
-**Aanbevolen: Zoho Mail, gratis plan (een echte mailbox op je eigen domein, met app voor je telefoon).**
-1. Ga naar zoho.com/mail → *Forever Free* plan. Kies het **EU-datacentrum** (zoho.eu) als je dat gevraagd wordt.
-2. Voeg het domein `toeslagbuddy.nl` toe en maak de mailbox **info@toeslagbuddy.nl**.
-3. Zoho laat zien welke DNS-records je moet toevoegen (een TXT-record om je domein te bevestigen, daarna MX-, SPF- en DKIM-records). Zet ze bij **TransIP → Domeinen → toeslagbuddy.nl → DNS**. Laat de records van de website (A en CNAME) staan.
-4. Maak **privacy@** en **security@** aan als alias (of doorsturing) van info@. Die adressen staan op de site.
-5. Installeer de Zoho Mail-app op je telefoon. Stuur een testmail naar info@ en antwoord erop.
-
-**Alternatief:** alleen doorsturen naar je privé-adres met ImprovMX (gratis). Dat staat in [email.md](email.md). Nadeel: antwoorden vanaf info@ vraagt dan een extra koppeling via Brevo.
-
-Let op: er mag maar **één SPF-record** zijn. Gebruik je later ook Brevo (fase 5), dan voeg je Brevo toe aan hetzelfde SPF-record: `v=spf1 include:zoho.eu include:spf.brevo.com ~all` (gebruik de exacte waarden die Zoho en Brevo tonen).
-
----
-
-## Fase 2. Gevonden worden (25 minuten)
-
-| Stap | Waar | Wat invullen |
+| Soort | Voorbeelden | Waar |
 |---|---|---|
-| 2a. Google Search Console | search.google.com/search-console → *URL-prefix* `https://www.toeslagbuddy.nl` → methode *HTML-tag* | De code achter `content="…"` in `vindbaar.google`. Na publicatie op *Verifiëren* klikken en de sitemap `https://www.toeslagbuddy.nl/sitemap.xml` indienen. |
-| 2b. Bing Webmaster Tools | bing.com/webmasters → *Importeren uit Google Search Console* | Niets: importeren is genoeg. Anders de code in `vindbaar.bing`. Bing voedt ook ChatGPT-zoeken, Copilot en DuckDuckGo. |
-| 2c. Statistieken zonder cookies | goatcounter.com (gratis voor kleine sites; lees hun voorwaarden voor commercieel gebruik) | De code (het deel vóór `.goatcounter.com`) in `analytics.goatcounterCode`. |
-| 2d. Je naam als beheerder | — | Je naam in `bedrijf.naam`. Alleen je naam: nooit je adres. Nodig voor de privacyverklaring (AVG). |
+| **Niet geheim** | verificatiecodes, GoatCounter-code, partnerlinks, je naam, Instagram-naam | Stuur ze naar Claude in een sessie. Claude zet ze in `site.config.js` en controleert de site. |
+| **Geheim** | wachtwoorden, API-sleutels, tokens | **Alleen** als GitHub-secret: https://github.com/Peterbos80/toeslagbuddy-mvp/settings/secrets/actions → *New repository secret* → naam en waarde precies zoals hieronder. **Nooit in de chat.** |
+| **Schakelaar** | `DEALS_JAGER` = `aan` | GitHub-variabele: https://github.com/Peterbos80/toeslagbuddy-mvp/settings/variables/actions → *New repository variable*. |
 
-Wat al automatisch gebeurt: na elke publicatie meldt de site gewijzigde pagina's bij Bing en Yandex (IndexNow), en alle pagina's hebben gestructureerde gegevens en video-gegevens.
-
----
-
-## Fase 3. Geld: partnerlinks (30 minuten, nu het belangrijkst)
-
-Volgens hun eigen informatie nemen deze netwerken ook particulieren aan. Controleer dat bij het aanmelden, en vraag hoe het met btw gaat bij een particulier.
-
-1. Meld je aan bij **Daisycon** (daisycon.com → *Publisher*) of **TradeTracker** (tradetracker.com → *Affiliate*). Geef `https://www.toeslagbuddy.nl` op als site; beschrijf hem als "onafhankelijke toeslagen-rekenhulp met uitleg".
-2. Vraag deelname aan bij campagnes die passen. Elk partnerblok verschijnt pas als de link is ingevuld:
-
-| Campagne (soort) | Instelling in `site.config.js` | Waar het blok staat |
-|---|---|---|
-| Zorgverzekering vergelijken | `partners.zorgverzekering.url` | /zorgverzekering-overstappen/, AOW, toeslagen 2027, na een zorgtoeslag-berekening |
-| Energie vergelijken | `partners.energie.url` | Regelingen bij een laag inkomen, na huurtoeslag |
-| Internet vergelijken | `partners.internet.url` | Toeslagen voor studenten |
-| Hulp bij aangifte | `partners.belastinghulp.url` | Terugbetalen, toetsingsinkomen |
-| Boekhoudprogramma | `partners.boekhouden.url` | Zzp |
-| Kinderopvang vergelijken | `partners.kinderopvang.url` | Alleenstaande ouders, kinderopvangtoeslag |
-
-3. Stuur de links naar Claude, of zet ze zelf in `site.config.js`. Partnerlinks zijn altijd gemarkeerd als *Partnerlink* en hebben `rel="sponsored"`: dat is eerlijk voor bezoekers en wat Google vraagt.
-
-**Inkomsten opgeven:** als particulier bij je aangifte inkomstenbelasting, als *resultaat uit overige werkzaamheden*.
+Je privé-adres en je huisadres komen nergens: niet op de site, niet in de chat, niet in GitHub.
 
 ---
 
-## Fase 4. Instagram en Facebook automatisch (30 minuten)
+## Deel A. Basis (dag 1, ongeveer 1 uur)
 
-Alles staat klaar: 4 posts per week om 19:00, een doorlopende kalender die het seizoen volgt, de uitlegvideo's als Reels, en elke maandag een AI-agent die nieuwe posts voor de week erna schrijft.
+### Stap 1. E-mailadres info@toeslagbuddy.nl (20 min)
 
-De stappen (Facebook-pagina, Instagram zakelijk, Meta-app, paginatoken, vier GitHub-secrets) staan bovenaan [instagram.md](instagram.md). Daarna nog `instagram.account` in `site.config.js` invullen.
+Dit adres gebruik je voor alle accounts hieronder.
 
-**Nooit automatisch** (dat zien Meta en anderen als spam): reageren, volgen, liken, DM's sturen of in groepen posten.
+1. Ga naar **zoho.com/mail** → *Pricing* → *Forever Free* → *Sign up*. Kies het **EU-datacentrum** (zoho.eu) als dat gevraagd wordt.
+2. Kies *Sign up with a domain I already own* → vul `toeslagbuddy.nl` in.
+3. Maak de gebruiker **info** aan (dus info@toeslagbuddy.nl) met een sterk wachtwoord. Zet het wachtwoord in een wachtwoordkluis.
+4. Zoho toont een **TXT-record** om het domein te bevestigen. Open in een tweede tabblad **TransIP → Domeinen → toeslagbuddy.nl → DNS** → *Record toevoegen*: naam `@`, type `TXT`, waarde = de code van Zoho. Opslaan. Klik in Zoho op *Verify* (soms 5–30 minuten wachten).
+5. Zoho toont daarna **MX-records** (meestal `mx.zoho.eu` prioriteit 10, `mx2.zoho.eu` 20, `mx3.zoho.eu` 50), een **SPF-record** en een **DKIM-record**. Zet ze allemaal bij TransIP onder DNS, precies zoals Zoho ze toont. Laat de records van de website (A en CNAME) staan.
+6. Maak in Zoho onder *Settings → Mail Accounts → Email Address* de aliassen **privacy@** en **security@** aan.
+7. Installeer de **Zoho Mail-app** op je telefoon en log in. Stuur vanaf een ander adres een testmail naar info@ en antwoord erop.
 
----
+**Klaar als:** je mail ontvangt en verstuurt als info@toeslagbuddy.nl.
 
-## Fase 5. Supabase + Brevo: formulieren, inloggen en beheer (60 minuten)
+### Stap 2. Google Search Console (10 min)
 
-Hiermee gaan aan: het contactformulier, de wachtlijsten, inloggen met een code per mail, `/beheer/`, de jachten met een account (fase 6) en het delen van een Familie-regelkamer (fase 7).
+1. Ga naar **search.google.com/search-console** en log in met een Google-account (maak er eventueel een met info@).
+2. Kies *Property toevoegen* → **URL-voorvoegsel** → `https://www.toeslagbuddy.nl` → *Doorgaan*.
+3. Kies bij de methoden **HTML-tag**. Kopieer alleen de code tussen de aanhalingstekens bij `content="…"`.
+4. **Stuur die code naar Claude** (niet geheim). Klik nog niet op Verifiëren.
+5. Na het bericht van Claude dat het live staat: klik op **Verifiëren**.
+6. Ga links naar **Sitemaps** → vul `sitemap.xml` in → *Indienen*.
 
-1. **Brevo** (brevo.com, EU, gratis 300 mails per dag): account aanmaken met info@, domein `toeslagbuddy.nl` toevoegen, de DKIM- en DMARC-records bij TransIP zetten en Brevo aan het SPF-record toevoegen (zie fase 1). Maak een API-sleutel.
-2. **Supabase** (supabase.com, gratis plan): volg [pro-accounts.md](pro-accounts.md) stap 1 tot en met 7, met deze twee verschillen:
-   - Kies het **gratis plan** in plaats van Pro. Het gratis plan pauzeert na 7 dagen zonder activiteit; daarom draait elke nacht de workflow *Supabase wakker houden*. Die gebruikt alleen de openbare sleutel en doet niets zolang Supabase niet is ingesteld.
-   - Het gratis plan maakt geen downloadbare back-ups. Bewaar daarom geen gegevens die je niet kwijt mag raken. Pro bewaart sowieso geen cliëntgegevens (alleen tellingen), en Familie bewaart standaard alles op het apparaat van de gebruiker.
-3. Zet `pro.supabaseUrl` en `pro.supabaseAnonKey` in `site.config.js` (die zijn openbaar). Zet de **service_role key nooit in de site, de repo of de chat**: alleen als GitHub-secret `SUPABASE_SERVICE_ROLE_KEY` en Supabase-secret.
-4. **Nieuwsbrief:** maak in Brevo een aanmeldformulier (*Contacts → Forms*), kopieer de form-action-url naar `nieuwsbrief.formAction`. Gratis tot 300 mails per dag.
+### Stap 3. Bing Webmaster Tools (5 min)
 
----
+1. Ga naar **bing.com/webmasters** → log in.
+2. Kies **Importeren uit Google Search Console** en volg de stappen (kan pas na stap 2).
+3. Klaar. Bing levert ook de resultaten voor ChatGPT-zoeken, Copilot en DuckDuckGo.
 
-## Fase 6. Besparen: echte deals, deal-jagers en prijsalarmen (45 minuten)
+### Stap 4. GoatCounter: bezoekers tellen zonder cookies (5 min)
 
-Nu draait Besparen op **demo-gegevens** (verzonnen winkels, overal het label *demo*). Zo zet je het echt aan. De repository is openbaar, dus de GitHub Actions-minuten zijn onbeperkt en gratis.
+1. Ga naar **goatcounter.com** → *Sign up*.
+2. Code: **toeslagbuddy** (bezet? dan bijv. `toeslagbuddynl`). E-mail: info@toeslagbuddy.nl.
+3. Lees de voorwaarden over commercieel gebruik (de site krijgt partnerlinks).
+4. **Stuur de gekozen code naar Claude.**
 
-| Stap | Wat | Instelling |
-|---|---|---|
-| 6a. Productfeeds | Vraag in Daisycon/TradeTracker productfeeds aan van winkels die passen (parfum, elektronica, huishouden). Kopieer de feed-url's. | GitHub-secrets `DAISYCON_FEED_URLS` en/of `TRADETRACKER_FEED_URLS` (meerdere url's op aparte regels). |
-| 6b. Vluchten | Gratis account bij **Travelpayouts**, API-token kopiëren. | Secret `TRAVELPAYOUTS_TOKEN`, variabele `TRAVELPAYOUTS_MARKER` (je partner-ID). |
-| 6c. De deal-jager | De jager bezoekt de winkels uit `data/deals/winkels.json` en houdt zich altijd aan hun robots.txt. | Variabele `DEALS_JAGER` = `aan`. |
-| 6d. Echte gegevens tonen | Pas als er feeds of de jager draaien. | Variabele `DEALS_DEMO` = `uit`. |
-| 6e. Bewijsmail aan jou | Je krijgt een mail als een deal echt goed is (minstens 30 dagen prijsgeschiedenis, 2 winkels). | Secrets `BREVO_API_KEY` en `DEALS_EMAIL` (= info@toeslagbuddy.nl). |
-| 6f. Persoonlijke jagers voor bezoekers | Bezoekers maken een prijsalarm met een account (/deals/jagers/). | Fase 5 klaar, plus secrets `SUPABASE_URL` en `SUPABASE_SERVICE_ROLE_KEY`. |
-| 6g. Live zoeken | Edge Function `deals-zoek` in Supabase deployen (zie [deals-techniek.md](deals-techniek.md)). | Valt binnen het gratis plan. |
+### Stap 5. Je naam als beheerder (1 min)
 
-**Eerlijk:** een echte deal heeft minstens 30 dagen prijsgeschiedenis nodig. De eerste maand verzamelt de jager vooral; daarna verschijnen de echte deals. Productfeeds via een netwerk zijn de nette route (afgesproken met de winkel); de jager is een aanvulling en slaat winkels over die bots weigeren.
+**Stuur je naam naar Claude** (voor- en achternaam, of voorletter en achternaam). Alleen je naam, nooit je adres. De privacyverklaring moet zeggen wie verantwoordelijk is (AVG).
 
----
-
-## Fase 7. Familie en Pro als gratis bèta (10 minuten)
-
-Zonder KvK kun je geen abonnementen laten betalen: een betaaldienst als Mollie vraagt een KvK-nummer. Wat wel kan:
-
-- **Familie:** werkt nu al gratis op het apparaat van de gebruiker. Na fase 5 kunnen families ook samen in één regelkamer werken. Laat de betaalknoppen uit (zo staan ze nu: `betalenActief` is uit) en noem het "gratis bèta".
-- **Pro (bewindvoerders):** de demo werkt. Na fase 5 kunnen kantoren een gratis proefaccount maken. Gebruik dat om feedback en interesse te verzamelen; betaald wordt het pas met een KvK-inschrijving.
-- **Familie-partners (uitvaartondernemers, € 99 per maand):** kan niet zonder KvK (je factureert aan bedrijven). Blijft uit.
+> **Na stap 2, 4 en 5:** stuur de drie gegevens in één bericht. Claude zet ze erin, controleert de site en publiceert. Daarna doe je stap 2.5 en 2.6.
 
 ---
 
-## Fase 8. Optioneel
+## Deel B. Geld verdienen (dag 2, ongeveer 30 min)
 
-- **Google AdSense:** kan als particulier (account type *Individueel*), gratis. Levert weinig op (ongeveer € 3–10 per 1.000 bezoekers) en maakt de site drukker. Verplicht in de EU: zet in AdSense onder *Privacy en berichten* de Europese toestemmingsmelding aan. Code in `adsense.client` en de twee blokken in `adsense.slotInhoud` / `adsense.slotOnder`. Familie en Pro tonen nooit advertenties.
-- **AI-video's met echte mensen, gratis:** via Kaggle (Wan 2.1), zie [ai-video-gratis.md](ai-video-gratis.md). Secrets `KAGGLE_USERNAME` en `KAGGLE_KEY`. Nu draaien de video's op gratis stockbeelden (Pixabay); dat blijft werken.
+### Stap 6. Partnerlinks via Daisycon (of TradeTracker)
+
+1. Ga naar **daisycon.com** → *Aanmelden als publisher*. E-mail: info@toeslagbuddy.nl.
+2. Kies dat je **particulier** bent als dat gevraagd wordt (Daisycon en TradeTracker nemen volgens hun eigen informatie particulieren aan; vraag hoe het met btw gaat).
+3. Media toevoegen: `https://www.toeslagbuddy.nl`, omschrijving "Onafhankelijke rekenhulp voor toeslagen met uitleg in gewone taal". Wacht op goedkeuring (meestal 1–3 werkdagen).
+4. Zoek campagnes en vraag deelname aan, in deze volgorde:
+   1. **zorgverzekering vergelijken** (nu het belangrijkst, tot 31 december);
+   2. **energie vergelijken**;
+   3. **internet vergelijken**;
+   4. **kinderopvang**, **boekhoudprogramma**, **hulp bij aangifte** (als die er zijn).
+5. Kopieer per goedgekeurde campagne de **tracking-link** (deeplink naar de vergelijkingspagina).
+6. **Stuur de links naar Claude**, met erbij voor welk onderwerp ze zijn.
 
 ---
 
-## Wat bewust uit blijft (kost geld of vraagt een KvK)
+## Deel C. Mail en accounts op de site (dag 3, ongeveer 45 min)
 
-| Wat | Waarom |
+### Stap 7. Brevo: mail versturen vanaf de site (20 min)
+
+1. Ga naar **brevo.com** → *Sign up free* met info@toeslagbuddy.nl. Zet daarna MFA aan (*Settings → Security*).
+2. *Senders, Domains & Dedicated IPs* → **Domains** → *Add a domain* → `toeslagbuddy.nl`.
+3. Brevo toont DNS-records. Zet ze bij **TransIP → DNS**:
+   - de **brevo-code** (TXT op `@`);
+   - de **DKIM**-records (zoals Brevo ze toont);
+   - **SPF:** er mag maar één SPF-record zijn. Pas het bestaande SPF-record van Zoho aan, zodat Brevo erbij staat, bijvoorbeeld `v=spf1 include:zoho.eu include:spf.brevo.com ~all` (neem de exacte waarden van Zoho en Brevo over);
+   - **DMARC:** naam `_dmarc`, type TXT, waarde `v=DMARC1; p=none; rua=mailto:info@toeslagbuddy.nl`.
+4. Klik op *Authenticate*. Voeg onder **Senders** het adres info@toeslagbuddy.nl toe en bevestig het.
+5. *SMTP & API*:
+   - tab **API Keys** → *Generate a new API key* → zet hem als GitHub-secret **`BREVO_API_KEY`**;
+   - tab **SMTP** → noteer de *Login* → GitHub-secret **`BREVO_SMTP_USER`**; *Generate a new SMTP key* → GitHub-secret **`BREVO_SMTP_KEY`**.
+6. GitHub-secret **`DOORSTUUR_EMAIL`** = `info@toeslagbuddy.nl` (formulierberichten komen in je Zoho-mailbox).
+7. GitHub-secret **`DEALS_EMAIL`** = `info@toeslagbuddy.nl` (bewijsmails van de deal-jager).
+
+### Stap 8. Supabase: formulieren, inloggen, beheer en delen (20 min, één klik)
+
+1. Ga naar **supabase.com** → *Start your project* → registreer met info@toeslagbuddy.nl. Zet MFA aan (*Account → Security*).
+2. *New project*: naam `toeslagbuddy`, regio **Frankfurt (eu-central-1)**, plan **Free**. Bewaar het databasewachtwoord in je kluis.
+3. Kopieer de **projectcode**: de letters in de projecturl `https://<projectcode>.supabase.co` (ook te zien bij *Project Settings → General → Reference ID*) → GitHub-secret **`SUPABASE_PROJECT_REF`**.
+4. *Account → Access Tokens* (supabase.com/dashboard/account/tokens) → *Generate new token*, naam "GitHub installatie" → GitHub-secret **`SUPABASE_ACCESS_TOKEN`**.
+5. Ga naar **GitHub → Actions → "Supabase installeren (één klik)" → Run workflow**: https://github.com/Peterbos80/toeslagbuddy-mvp/actions/workflows/supabase-installeren.yml
+   - Dit zet de database klaar, stelt inloggen met een code per mail in (via Brevo), zet de geheimen, zet de functies live en zet de openbare sleutels in de site.
+   - Duurt ongeveer 3 minuten. Groen vinkje = klaar. Rood kruis: stuur Claude de naam van de stap die rood is.
+6. Voor de prijsalarmen met account (stap 11): Supabase → *Project Settings → API Keys* → kopieer de **service_role** key → GitHub-secret **`SUPABASE_SERVICE_ROLE_KEY`**, en GitHub-secret **`SUPABASE_URL`** = `https://<projectcode>.supabase.co`. Deze sleutel is zeer geheim: alleen hier, nergens anders.
+7. Laat Claude daarna je beheerdersaccount met MFA instellen (zie [pro-accounts.md](pro-accounts.md), stap 7).
+
+Het gratis plan pauzeert na 7 dagen zonder activiteit; de workflow *Supabase wakker houden* voorkomt dat elke nacht. Het gratis plan maakt geen downloadbare back-ups: Pro bewaart geen cliëntgegevens en Familie bewaart standaard alles op het apparaat van de gebruiker.
+
+### Stap 9. Nieuwsbrief (5 min)
+
+1. Brevo → *Contacts* → *Lists* → maak de lijst "Nieuwsbrief".
+2. Brevo → *Contacts* → *Forms* → *Create a subscription form* → koppel de lijst, zet *double opt-in* aan.
+3. Kies *Share* → *HTML* en kopieer de url achter `action="…"`. **Stuur die naar Claude.**
+
+---
+
+## Deel D. Social media (dag 4, ongeveer 30 min)
+
+### Stap 10. Instagram en Facebook automatisch
+
+1. **Facebook-pagina:** facebook.com → *Pagina's* → *Nieuwe pagina maken* → naam "ToeslagBuddy", categorie "Website" of "Financiële dienst". Profielfoto: het logo (vraag Claude om een bestand).
+2. **Instagram zakelijk:** maak (of gebruik) een Instagram-account "toeslagbuddy" → *Instellingen → Accounttype en tools → Overstappen naar professioneel account → Zakelijk*. Koppel het aan de Facebook-pagina (*Accountcentrum* of in de pagina-instellingen *Gekoppelde accounts*).
+3. **Meta-app:** developers.facebook.com → *My Apps → Create App* → type *Business* (of *Other → Business*). Voeg de producten *Instagram* (Graph API) en *Facebook Login for Business* toe. Keuring is niet nodig: jij bent beheerder en post alleen op je eigen pagina.
+4. **Token:** open de *Graph API Explorer* → kies je app → *Add permissions*: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish` → *Generate Access Token* → inloggen en toestaan.
+5. **Langlevend maken:** *Access Token Debugger* (developers.facebook.com/tools/debug/accesstoken) → plak het token → *Extend Access Token* → kopieer het nieuwe token. Zet het terug in de Explorer en vraag `me/accounts` op.
+6. In het antwoord staat je pagina met een `id` en een `access_token` (dat paginatoken verloopt niet):
+   - GitHub-secret **`FB_PAGE_ID`** = het `id`;
+   - GitHub-secret **`FB_PAGE_TOKEN`** = het `access_token` van de pagina.
+7. Vraag in de Explorer `<FB_PAGE_ID>?fields=instagram_business_account` op:
+   - GitHub-secret **`IG_USER_ID`** = het `id` daarin;
+   - GitHub-secret **`IG_ACCESS_TOKEN`** = hetzelfde paginatoken als bij FB_PAGE_TOKEN.
+8. **Stuur je Instagram-naam naar Claude** (zonder @) voor de link in de footer.
+
+Vanaf dan: elke week 4 posts om 19:00, en elke maandag schrijft een AI-agent nieuwe posts voor de week erna. Testen kan direct: GitHub → Actions → *Instagram- en Facebook-post van vandaag* → *Run workflow*.
+
+---
+
+## Deel E. Besparen: echte deals en deal-jagers (dag 5, ongeveer 30 min)
+
+### Stap 11. Echte prijzen, jagers en alarmen
+
+1. **Vluchten:** registreer gratis bij **travelpayouts.com** → *Profile → API token* → GitHub-secret **`TRAVELPAYOUTS_TOKEN`**. Je partner-ID (*marker*) → GitHub-variabele **`TRAVELPAYOUTS_MARKER`**. Draai daarna stap 8.5 nog één keer (dan krijgt ook live zoeken de sleutel).
+2. **Productfeeds:** vraag in Daisycon/TradeTracker bij winkels in parfum, elektronica en huishouden de **productfeed** aan. Kopieer de feed-url's (één per regel):
+   - Daisycon → GitHub-secret **`DAISYCON_FEED_URLS`**;
+   - TradeTracker → GitHub-secret **`TRADETRACKER_FEED_URLS`**.
+3. **Deal-jager aan:** GitHub-variabele **`DEALS_JAGER`** = `aan`. De jager bezoekt elk uur de winkels uit `data/deals/winkels.json` en houdt zich altijd aan hun robots.txt.
+4. **Demo uit:** pas als stap 2 of 3 draait: GitHub-variabele **`DEALS_DEMO`** = `uit`.
+5. **Prijsalarmen met account** werken vanzelf zodra stap 8 (incl. 8.6) klaar is.
+
+Eerlijk: een echte deal heeft minstens 30 dagen prijsgeschiedenis nodig. De eerste maand verzamelt de jager vooral; daarna verschijnen de echte deals op de site.
+
+---
+
+## Deel F. Familie en Pro (niets te doen)
+
+Na stap 8 werken vanzelf:
+- **Familie:** samen in één regelkamer werken, gratis (betalen staat uit).
+- **Pro:** kantoren kunnen een gratis proefaccount maken. Gebruik dat om interesse te verzamelen.
+
+Betaalde abonnementen, en Familie-partners voor uitvaartondernemers, kunnen pas met een KvK-inschrijving.
+
+---
+
+## Deel G. Optioneel
+
+### Stap 12. Google AdSense (alleen als je het wilt)
+
+Levert weinig op (ongeveer € 3–10 per 1.000 bezoekers) en maakt de site drukker. Familie en Pro tonen nooit advertenties.
+1. adsense.google.com → aanmelden als **Individueel** met info@ → site `toeslagbuddy.nl` toevoegen.
+2. Zet onder *Privacy en berichten* de **Europese toestemmingsmelding** aan (verplicht in de EU).
+3. Na goedkeuring: **stuur Claude je `ca-pub-…`-code** en twee advertentieblok-codes (*Advertenties → Per advertentieblok*).
+
+---
+
+## Na afloop: wat vanzelf doorloopt
+
+| Wanneer | Wat |
 |---|---|
-| Betaalde abonnementen (Pro, Familie, Familie-partners) | Betaaldienst vraagt een KvK-nummer |
-| Supabase Pro (back-ups, nooit pauzeren) | Ongeveer $ 25 per maand |
-| Veo-video's (Google) | Betaald per video |
-| HeyGen-presentatoren | Betaald |
-| Google Ads | Een klik kost vaak meer dan een overstap oplevert |
+| Elke ochtend | Nieuws, site bouwen, alle tests, publiceren, zoekmachines seinen; seizoensbalk en kalender wisselen mee |
+| Elke nacht | Supabase wakker houden |
+| Elk uur | Prijzen verzamelen, deal-jager, alarmen, bewijsmail |
+| 4× per week, 19:00 | Post op Instagram en Facebook |
+| Elke maandag | AI-agent schrijft nieuwe social-posts (pushmelding) |
+| Elke dinsdag | AI-agent controleert de bedragen voor het nieuwe jaar (pushmelding) |
+| 29 december | Nieuwe verdienschatting met echte cijfers |
 
----
-
-## Wat automatisch doorloopt zodra alles aan staat
-
-| Wanneer | Wat | Door |
-|---|---|---|
-| Elke ochtend | Nieuws ophalen, site bouwen, alle tests, publiceren, zoekmachines seinen | GitHub Actions |
-| Elke ochtend | Seizoensbalk en kalender wisselen vanzelf met de datum | Site |
-| Elke nacht | Supabase wakker houden | GitHub Actions |
-| Elk uur | Prijzen verzamelen, deal-jager, alarmen, bewijsmail | GitHub Actions |
-| 4× per week, 19:00 | Post op Instagram en Facebook | GitHub Actions |
-| Elke maandag | Nieuwe social-posts voor volgende week | AI-agent (Claude) |
-| Elke dinsdag | Bedragen voor het nieuwe jaar controleren en bijwerken | AI-agent (Claude) |
-| Elke week | Jaarcheck en bronnencontrole (issue bij wijzigingen) | GitHub Actions |
-| 29 december | Nieuwe verdienschatting met echte cijfers | Claude |
-
-**Jouw vaste uur per week:** de mail van info@ lezen, de pushmeldingen van de AI-agents bekijken, en eens per maand Search Console en de partnercijfers openen.
-
----
+**Jouw vaste uur per week:** de mail van info@ lezen, de pushmeldingen van de AI-agents bekijken, en eens per maand Search Console, GoatCounter en de partnercijfers openen.
 
 ## Checklist
 
-- [ ] Fase 1: info@toeslagbuddy.nl werkt (testmail heen en terug)
-- [ ] Fase 2: Search Console, Bing, GoatCounter, je naam
-- [ ] Fase 3: zorgverzekering-partnerlink (en de andere)
-- [ ] Fase 4: Facebook-pagina, Instagram zakelijk, vier secrets
-- [ ] Fase 5: Brevo, Supabase gratis, sleutels, nieuwsbrief
-- [ ] Fase 6: feeds, Travelpayouts, `DEALS_JAGER`, `DEALS_DEMO`, bewijsmail
-- [ ] Fase 7: Familie en Pro als gratis bèta
-- [ ] Fase 8: optioneel AdSense en Kaggle
+- [ ] 1. info@toeslagbuddy.nl (Zoho)
+- [ ] 2. Google Search Console (code naar Claude, daarna verifiëren en sitemap)
+- [ ] 3. Bing (importeren uit Google)
+- [ ] 4. GoatCounter (code naar Claude)
+- [ ] 5. Je naam (naar Claude)
+- [ ] 6. Daisycon/TradeTracker, partnerlinks (naar Claude)
+- [ ] 7. Brevo + 5 secrets
+- [ ] 8. Supabase + 2 secrets + *Run workflow* (+ 2 secrets voor alarmen)
+- [ ] 9. Nieuwsbrief-url (naar Claude)
+- [ ] 10. Facebook + Instagram + 4 secrets + Instagram-naam (naar Claude)
+- [ ] 11. Travelpayouts, feeds, `DEALS_JAGER`, `DEALS_DEMO`
+- [ ] 12. Optioneel: AdSense

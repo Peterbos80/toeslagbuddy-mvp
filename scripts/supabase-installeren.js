@@ -1,0 +1,148 @@
+// Supabase in één keer instellen vanuit GitHub Actions (workflow "Supabase installeren"),
+// zodat de eigenaar geen terminal nodig heeft. Gebruikt de Management API van Supabase.
+//
+// Nodig als GitHub-secrets (nooit in de repo):
+//   SUPABASE_ACCESS_TOKEN  – persoonlijk toegangstoken (supabase.com → Account → Access Tokens)
+//   SUPABASE_PROJECT_REF   – de projectcode (de letters in https://<ref>.supabase.co)
+//   BREVO_API_KEY          – Brevo API-sleutel (doorsturen van berichten, bewijsmails)
+//   BREVO_SMTP_USER, BREVO_SMTP_KEY – Brevo SMTP-login en -sleutel (inlogcodes)
+//   DOORSTUUR_EMAIL        – waar formulierberichten heen gaan (bijv. info@toeslagbuddy.nl)
+// Optioneel: TRAVELPAYOUTS_TOKEN (live zoeken naar vluchten).
+//
+// Wat het doet (veilig om opnieuw te draaien):
+//  1. pg_cron en pg_net aanzetten;
+//  2. de migraties uit supabase/migrations één keer uitvoeren (bijgehouden in een eigen schema);
+//  3. inloggen met een code per mail instellen (Brevo-SMTP, site-url, sjablonen);
+//  4. geheimen voor de Edge Functions zetten en de database laten weten waar de doorstuurfunctie staat;
+//  5. de openbare url en anon key in site.config.js zetten (nooit de service_role key).
+// De Edge Functions zelf zet de workflow daarna live met de Supabase CLI.
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { randomBytes } from 'node:crypto';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const API = 'https://api.supabase.com/v1';
+
+export function maakApi({ token, ref, haal = fetch }) {
+  const roep = async (methode, pad, body) => {
+    const r = await haal(`${API}${pad}`, {
+      method: methode,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const tekst = await r.text();
+    if (!r.ok) throw new Error(`${methode} ${pad}: ${r.status} ${tekst.slice(0, 300)}`);
+    try {
+      return JSON.parse(tekst);
+    } catch {
+      return tekst;
+    }
+  };
+  return {
+    sql: (query) => roep('POST', `/projects/${ref}/database/query`, { query }),
+    auth: (instellingen) => roep('PATCH', `/projects/${ref}/config/auth`, instellingen),
+    sleutels: () => roep('GET', `/projects/${ref}/api-keys`),
+    geheimen: (lijst) => roep('POST', `/projects/${ref}/secrets`, lijst),
+  };
+}
+
+const sqlTekst = (s) => `'${String(s).replace(/'/g, "''")}'`;
+
+export const VOORBEREIDING = `create extension if not exists pg_cron with schema pg_catalog;
+create extension if not exists pg_net with schema extensions;
+create schema if not exists toeslagbuddy_installatie;
+revoke all on schema toeslagbuddy_installatie from public;
+create table if not exists toeslagbuddy_installatie.migraties (naam text primary key, uitgevoerd timestamptz not null default now());`;
+
+export async function migreer(api, bestanden) {
+  await api.sql(VOORBEREIDING);
+  const gedaan = [];
+  for (const { naam, sql } of bestanden) {
+    const al = await api.sql(`select 1 from toeslagbuddy_installatie.migraties where naam = ${sqlTekst(naam)}`);
+    if (Array.isArray(al) && al.length) continue;
+    await api.sql(sql);
+    await api.sql(`insert into toeslagbuddy_installatie.migraties (naam) values (${sqlTekst(naam)})`);
+    gedaan.push(naam);
+  }
+  return gedaan;
+}
+
+export function authInstellingen({ site, smtpUser, smtpKey, afzender }) {
+  const mail = `<h2>Je inlogcode</h2>
+<p>Vul deze code in op de website:</p>
+<p style="font-size:28px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
+<p>De code is 1 uur geldig. Je kunt ook op deze link klikken: <a href="{{ .ConfirmationURL }}">inloggen</a>.</p>
+<p>Heb je dit niet aangevraagd? Dan kun je deze mail negeren.</p>
+<p>ToeslagBuddy · ${afzender}</p>`;
+  return {
+    site_url: site,
+    uri_allow_list: [`${site}/pro/app/`, `${site}/familie/app/`, `${site}/deals/jagers/`].join(','),
+    external_email_enabled: true,
+    mailer_otp_length: 6,
+    mailer_otp_exp: 3600,
+    smtp_host: 'smtp-relay.brevo.com',
+    smtp_port: '587',
+    smtp_user: smtpUser,
+    smtp_pass: smtpKey,
+    smtp_admin_email: afzender,
+    smtp_sender_name: 'ToeslagBuddy',
+    mailer_subjects_magic_link: 'Je inlogcode voor ToeslagBuddy',
+    mailer_templates_magic_link_content: mail,
+    mailer_subjects_confirmation: 'Je inlogcode voor ToeslagBuddy',
+    mailer_templates_confirmation_content: mail,
+    rate_limit_email_sent: 30,
+  };
+}
+
+// Alleen de openbare anon key; de service_role key komt nooit in de site
+export function zetInConfig(tekst, { url, anon }) {
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)) throw new Error(`Onverwachte Supabase-url: ${url}`);
+  if (!anon || /service_role/.test(Buffer.from(anon.split('.')[1] || '', 'base64').toString())) throw new Error('Geen geldige anon key');
+  return tekst.replace(/supabaseUrl: '[^']*'/, `supabaseUrl: '${url}'`).replace(/supabaseAnonKey: '[^']*'/, `supabaseAnonKey: '${anon}'`);
+}
+
+async function main() {
+  const e = process.env;
+  const ontbreekt = ['SUPABASE_ACCESS_TOKEN', 'SUPABASE_PROJECT_REF', 'BREVO_API_KEY', 'BREVO_SMTP_USER', 'BREVO_SMTP_KEY', 'DOORSTUUR_EMAIL'].filter((k) => !e[k]);
+  if (ontbreekt.length) {
+    console.log(`Ontbrekende GitHub-secrets: ${ontbreekt.join(', ')}. Zie docs/alles-activeren-voor-0-euro.md, fase 5.`);
+    process.exitCode = 1;
+    return;
+  }
+  const { default: config } = await import('../site.config.js');
+  const ref = e.SUPABASE_PROJECT_REF.trim();
+  const url = `https://${ref}.supabase.co`;
+  const api = maakApi({ token: e.SUPABASE_ACCESS_TOKEN, ref });
+
+  const map = join(ROOT, 'supabase/migrations');
+  const bestanden = readdirSync(map).filter((f) => f.endsWith('.sql')).sort().map((naam) => ({ naam, sql: readFileSync(join(map, naam), 'utf8') }));
+  const gedaan = await migreer(api, bestanden);
+  console.log(gedaan.length ? `✓ Migraties uitgevoerd: ${gedaan.join(', ')}` : '✓ Database was al bijgewerkt');
+
+  await api.auth(authInstellingen({ site: config.url, smtpUser: e.BREVO_SMTP_USER, smtpKey: e.BREVO_SMTP_KEY, afzender: config.contactEmail }));
+  console.log('✓ Inloggen met een code per mail ingesteld (via Brevo)');
+
+  const webhook = randomBytes(32).toString('hex');
+  const geheimen = [
+    { name: 'BREVO_API_KEY', value: e.BREVO_API_KEY },
+    { name: 'DOORSTUUR_EMAIL', value: e.DOORSTUUR_EMAIL },
+    { name: 'WEBHOOK_SECRET', value: webhook },
+    { name: 'DEALS_SITE_URL', value: config.url },
+  ];
+  if (e.TRAVELPAYOUTS_TOKEN) geheimen.push({ name: 'TRAVELPAYOUTS_TOKEN', value: e.TRAVELPAYOUTS_TOKEN });
+  await api.geheimen(geheimen);
+  await api.sql(`insert into private.instellingen (sleutel, waarde) values
+  ('doorstuur_url', ${sqlTekst(`${url}/functions/v1/bericht-doorsturen`)}),
+  ('webhook_geheim', ${sqlTekst(webhook)})
+on conflict (sleutel) do update set waarde = excluded.waarde;`);
+  console.log('✓ Geheimen voor de Edge Functions gezet');
+
+  const sleutels = await api.sleutels();
+  const anon = (Array.isArray(sleutels) ? sleutels : []).find((k) => k.name === 'anon')?.api_key;
+  const pad = join(ROOT, 'site.config.js');
+  writeFileSync(pad, zetInConfig(readFileSync(pad, 'utf8'), { url, anon }));
+  console.log('✓ Openbare url en anon key in site.config.js gezet');
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) await main();
