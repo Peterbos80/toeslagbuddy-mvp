@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-02T17:30:55.597Z",
+  "bijgewerkt": "2026-12-03T19:35:35.705Z",
   "demo": true,
   "bronnen": [
     {
@@ -49,7 +49,7 @@
       "actief": true,
       "status": "ok",
       "aantal": 1061,
-      "ms": 11
+      "ms": 6
     }
   ],
   "winkels": {},
