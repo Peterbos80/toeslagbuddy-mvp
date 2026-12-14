@@ -1,6 +1,6 @@
 Bron: https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/erfbelasting
 Titel: Erfbelasting | Belastingdienst
-Opgehaald: 2026-12-07T15:33:17.191Z
+Opgehaald: 2026-12-14T21:00:24.346Z
 
 # Erfbelasting
 
@@ -75,6 +75,8 @@ Lees voor
 - Hoe kan ik erfbelasting betalen?
 
 - Betaal ik belastingrente over de aanslag erfbelasting?
+
+- Ik voldoe niet meer aan de NSW-faciliteit. Wat moet ik doen?
 
 ### Een erfenis krijgen
 

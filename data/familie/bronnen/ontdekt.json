@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-07T15:33:17.191Z",
+ "bijgewerkt": "2026-12-14T21:00:24.346Z",
  "links": [
   {
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/aangifte_doen/praktische_informatie/burgerservicenummer/burgerservicenummer",
@@ -499,6 +499,11 @@
   {
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/nalaten-aan-een-goed-doel-wie-betaalt-erfbelasting",
    "tekst": "Ik laat iets na aan een goed doel, betaalt het goede doel erfbelasting?",
+   "via": "bd-erf"
+  },
+  {
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/niet-voldoen-voorwaarden-natuurschoonwet",
+   "tekst": "Ik voldoe niet meer aan de NSW-faciliteit. Wat moet ik doen?",
    "via": "bd-erf"
   },
   {
