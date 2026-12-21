@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-14T21:00:24.346Z",
+ "bijgewerkt": "2026-12-21T11:55:23.988Z",
  "links": [
   {
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/aangifte_doen/praktische_informatie/burgerservicenummer/burgerservicenummer",
@@ -660,6 +660,11 @@
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/na-een-overlijden/content/moet-ik-een-overlijden-doorgeven-aan-de-belastingdienst",
    "tekst": "Moet ik een overlijden doorgeven?",
    "via": "bd-na-overlijden"
+  },
+  {
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/na-een-overlijden/content/nabestaandenmachtiging-afspraak-wat-neemt-u-mee",
+   "tekst": "afspraak aan de balie",
+   "via": "bd-nabestaandenmachtiging"
   },
   {
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/na-een-overlijden/content/nabestaandenmachtiging-belastingdienst-voor-wie",

@@ -1,16 +1,16 @@
 Bron: https://www.belastingdienst.nl/wps/wcm/connect/nl/na-een-overlijden/content/wat-is-een-nabestaandenmachtiging
 Titel: Wat is een nabestaandenmachtiging? | Belastingdienst
-Opgehaald: 2026-12-14T21:00:24.346Z
+Opgehaald: 2026-12-21T11:55:23.988Z
 
 Lees voor
 
 # Wat kan ik met een nabestaandenmachtiging?
 
-Met de nabestaandenmachtiging kunt u belastingzaken en toeslagzaken van een overledene online regelen. De machtiging is digitaal en wordt aan uw DigiD gekoppeld. Klik tijdens het inloggen op 'Voor iemand anders' en gebruik uw eigen inloggegevens. Zo kunt u bijvoorbeeld in de omgeving van de overledene inloggen op Mijn Belastingdienst, Mijn Belastingdienst Zakelijk, Mijn toeslagen en Overzicht betalen en ontvangen.
+Met de nabestaandenmachtiging kunt u belastingzaken en toeslagzaken van een overledene online regelen. U kunt deze online aanvragen of via een afspraak aan de balie. De machtiging is digitaal en wordt aan uw DigiD gekoppeld. Klik tijdens het inloggen op 'Voor iemand anders' en gebruik uw eigen inloggegevens. Zo kunt u bijvoorbeeld in de omgeving van de overledene inloggen op Mijn Belastingdienst, Mijn Belastingdienst Zakelijk, Mijn toeslagen en Overzicht betalen en ontvangen.
 
 U kunt met de nabestaandenmachtiging onder andere:
 
-- in Mijn Belastingdienst de belastingzaken van de overledene bekijken. Ook kunt u na afloop van het belastingjaar aangifte inkomstenbelasting voor de overledene doen. De vooringevulde aangifte staat vanaf 1 maart klaar.
+- in Mijn Belastingdienst de belastingzaken van de overledene bekijken. Ook kunt u na afloop van het belastingjaar aangifte inkomstenbelasting voor de overledene doen. De vooringevulde aangifte staat vanaf 1 maart klaar. Lukt het niet om voor 1 mei aangifte te doen? Vraag dan uitstel aan.
 
 - in Mijn toeslagen gegevens bekijken en wijzigen
 
