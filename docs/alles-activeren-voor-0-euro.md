@@ -85,7 +85,7 @@ Vanaf dan kiest de **partneragent** elke ochtend zelf passende campagnes (zorgve
 2. Daar staat je **Customer ID** (een getal) → GitHub-secret **`TRADETRACKER_CUSTOMER_ID`**.
 3. Klik op *Creëer sleutel / Create passphrase* en kopieer de **passphrase** → GitHub-secret **`TRADETRACKER_PASSPHRASE`**. Deze is geheim.
 4. Optioneel: het **ID van je site** (Account → Mijn sites) → GitHub-secret **`TRADETRACKER_SITE_ID`**. Zonder neemt de agent de eerste goedgekeurde site.
-5. GitHub → Actions → **Partneragent (campagnes kiezen en aanmelden)** → *Run workflow*. Daarna draait hij elke ochtend vanzelf.
+5. GitHub → Actions → **TradeTracker koppelen (test en eerste ronde)** → *Run workflow* (https://github.com/Peterbos80/toeslagbuddy-mvp/actions/workflows/tradetracker-koppelen.yml). De samenvatting van de run laat zien of de koppeling werkt. Daarna draait de partneragent elke ochtend vanzelf.
 
 Adverteerders beoordelen elke aanmelding zelf; dat duurt een paar dagen. Pas na goedkeuring verschijnt de link op de site. Een link die je zelf in `site.config.js` zet, gaat altijd voor.
 

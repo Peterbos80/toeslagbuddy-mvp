@@ -1,0 +1,65 @@
+name: TradeTracker koppelen (test en eerste ronde)
+
+# Kan vanaf je telefoon. Vooraf (één keer), als GitHub-secrets:
+#   - TRADETRACKER_CUSTOMER_ID  (TradeTracker → Account → Web services → Customer ID)
+#   - TRADETRACKER_PASSPHRASE   (zelfde pagina → Passphrase; geheim)
+#   - optioneel TRADETRACKER_SITE_ID (Account → My Sites)
+# Daarna: Run workflow. De samenvatting van de run laat zien of de koppeling werkt
+# en welke site gebruikt wordt. Kies 'eerste ronde' om meteen campagnes te kiezen
+# en aan te melden; daarna gaat dat elke ochtend vanzelf (workflow 'Partneragent').
+
+on:
+  workflow_dispatch:
+    inputs:
+      eerste_ronde:
+        description: 'Meteen campagnes kiezen en aanmelden'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: partners
+  cancel-in-progress: false
+
+jobs:
+  koppelen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TRADETRACKER_CUSTOMER_ID: ${{ secrets.TRADETRACKER_CUSTOMER_ID }}
+      TRADETRACKER_PASSPHRASE: ${{ secrets.TRADETRACKER_PASSPHRASE }}
+      TRADETRACKER_SITE_ID: ${{ secrets.TRADETRACKER_SITE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Geheimen aanwezig?
+        run: |
+          if [ -z "$TRADETRACKER_CUSTOMER_ID" ] || [ -z "$TRADETRACKER_PASSPHRASE" ]; then
+            echo "### TradeTracker: geheimen ontbreken" >> "$GITHUB_STEP_SUMMARY"
+            echo "Zet TRADETRACKER_CUSTOMER_ID en TRADETRACKER_PASSPHRASE als GitHub-secret (Settings → Secrets and variables → Actions)." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Koppeling testen
+        run: node scripts/partners/tradetracker.js --test | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Eerste ronde (campagnes kiezen en aanmelden)
+        if: inputs.eerste_ronde
+        run: |
+          echo "### Eerste ronde" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/partners/tradetracker.js | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Links bewaren
+        if: always() && inputs.eerste_ronde
+        run: |
+          git config user.name "toeslagbuddy-partners"
+          git config user.email "partners@users.noreply.github.com"
+          git add data/partners
+          git diff --cached --quiet && { echo "Niets te bewaren"; exit 0; }
+          git commit -q -m "Partners: TradeTracker-links bijgewerkt"
+          for poging in 1 2 3 4 5; do
+            git pull --rebase -q origin "${{ github.ref_name }}" && git push && exit 0
+            sleep $((poging * 10))
+          done
+          exit 1

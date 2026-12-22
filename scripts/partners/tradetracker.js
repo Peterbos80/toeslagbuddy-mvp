@@ -7,9 +7,10 @@
 // Geheimen (alleen als GitHub-secret): TRADETRACKER_CUSTOMER_ID, TRADETRACKER_PASSPHRASE.
 // Optioneel: TRADETRACKER_SITE_ID (anders de eerste goedgekeurde site).
 //
-//   node scripts/partners/tradetracker.js [--droog] [--feeds]
+//   node scripts/partners/tradetracker.js [--droog] [--feeds] [--test]
 //   --droog  alleen tonen wat het zou doen (niets aanmelden, niets schrijven)
 //   --feeds  de url's van goedgekeurde productfeeds afdrukken (voor DealBuddy), één per regel
+//   --test   alleen controleren of inloggen werkt en welke sites er zijn
 //
 // Bewust NIET: opbrengsten of transacties opslaan (de repository is openbaar),
 // en nooit campagnes over leningen, gokken, crypto of beleggen (doelgroep: lage inkomens).
@@ -220,6 +221,16 @@ async function main() {
   const sites = (await tt.sites()) || [];
   const site = siteVast ? Number(siteVast) : Number((sites.find((s) => s.info?.status === 'accepted') || sites[0])?.ID);
   if (!site) throw new Error('Geen site gevonden in TradeTracker. Is toeslagbuddy.nl al toegevoegd en goedgekeurd?');
+  if (process.argv.includes('--test')) {
+    // Alleen controleren: geen aanmeldingen, niets schrijven. Geen bedragen of geheimen in de uitvoer.
+    const regels = ['### TradeTracker: koppeling werkt ✓', '', `Gebruikte site: **${site}**${siteVast ? ' (uit TRADETRACKER_SITE_ID)' : ''}`, '', '| Site-ID | Naam | Status |', '|---|---|---|'];
+    for (const st of sites) regels.push(`| ${st.ID} | ${String(st.name || st.URL || '').replace(/[|<>]/g, '')} | ${st.info?.status || '?'} |`);
+    let aantal = 0;
+    for (const o of Object.values(ONDERWERPEN)) aantal += ((await tt.campagnes(site, { query: o.zoek[0], limit: 100 })) || []).length;
+    regels.push('', `Gevonden campagnes voor de onderwerpen: ${aantal}`);
+    console.log(regels.join('\n'));
+    return;
+  }
 
   if (alleenFeeds) {
     for (const f of (await tt.feeds(site)) || []) if (veiligeLink(f.URL) || /^http:\/\/pf\.tradetracker\.net\//.test(f.URL || '')) console.log(f.URL);
