@@ -50,9 +50,14 @@ jobs:
         run: node scripts/supabase-installeren.js
       - name: Edge Functions live zetten
         if: ${{ !inputs.alleen_testen }}
+        # --yes: geen vraag (er is geen terminal). De uitvoer gaat door een filter:
+        # de CLI noemt de naam van je Supabase-organisatie, en dit log is openbaar.
         run: |
-          supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api || supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
-          supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF" --use-api || supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF"
+          set -o pipefail
+          verberg() { grep -vE '^(Target|Confirmation|Warning: --project-ref)' | sed -E 's/project [^()]*\(/project (/g'; }
+          deploy() { supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes --use-api 2>&1 | verberg || supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes 2>&1 | verberg; }
+          deploy bericht-doorsturen --no-verify-jwt
+          deploy deals-zoek
       - name: Openbare sleutels in de site zetten
         if: ${{ !inputs.alleen_testen }}
         run: |
