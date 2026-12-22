@@ -33,15 +33,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Vaste versie: 'latest' vraagt de GitHub-API en loopt soms tegen een limiet aan
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.4.0
       - name: Database, inloggen en geheimen
         run: node scripts/supabase-installeren.js
       - name: Edge Functions live zetten
         run: |
-          supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api
-          supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF" --use-api
+          supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api || supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
+          supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF" --use-api || supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF"
       - name: Openbare sleutels in de site zetten
         run: |
           git config user.name "toeslagbuddy-installatie"
