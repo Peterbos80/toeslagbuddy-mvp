@@ -102,6 +102,21 @@ Dezelfde partneragent werkt ook met Daisycon: passende programma's kiezen, aanme
 
 Opnieuw koppelen (stap 4–6) is alleen nodig als de dagelijkse run langer dan 30 dagen niet gelukt is, of als je `DAISYCON_SLEUTEL` verandert. De koppeling staat alleen versleuteld in de repo.
 
+### Stap 6d. bol.com partnerprogramma (15 min, voor Besparen)
+
+1. Meld je aan als particulier op **https://partner.bol.com** (het partnerprogramma, níet "verkopen bij bol"). Site: `https://www.toeslagbuddy.nl`. Vraagt bol toch om een KvK-nummer: stop en laat het Claude weten.
+2. Je **site-ID** (getal bij Account) → GitHub-**variabele** **`BOL_SITE_ID`** (niet geheim).
+3. Maak in het partnerdashboard onder *API / Open API* sleutels aan → **secret** **`BOL_CLIENT_ID`** en **secret** **`BOL_CLIENT_SECRET`**.
+4. Draai daarna *Supabase installeren* nog één keer (dan krijgt live zoeken de sleutels ook). DealBuddy haalt elk uur zelf bol-prijzen op.
+5. Controle: open één partnerlink uit je bol-dashboard en vergelijk die met een link op /deals/. Wijkt het formaat af, laat het Claude weten.
+
+### Stap 6e. Awin (20 min, borg van ongeveer € 1–5 die je terugkrijgt; o.a. Coolblue)
+
+1. Aanmelden als particulier: **https://ui.awin.com/publisher-signup/nl/awin/step1**. Zelfde site en omschrijving als bij Daisycon.
+2. Na goedkeuring: vraag deelname aan bij Coolblue en vergelijkers voor zorg, energie en internet (*Advertisers → Join*). Via de API kan aanmelden niet; de partneragent noemt elke ochtend nieuwe kandidaten in de log.
+3. Token maken op **https://ui.awin.com/awin-api** → **secret** **`AWIN_API_TOKEN`**.
+4. Optioneel: publisher-ID (getal in de url van ui.awin.com) → **variabele** **`AWIN_PUBLISHER_ID`**; feed-sleutel (*Toolbox → Create-a-Feed*) → **secret** **`AWIN_FEED_SLEUTEL`**.
+
 ---
 
 ## Deel C. Mail en accounts op de site (dag 3, ongeveer 45 min)

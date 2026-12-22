@@ -26,6 +26,8 @@ jobs:
       BREVO_SMTP_KEY: ${{ secrets.BREVO_SMTP_KEY }}
       DOORSTUUR_EMAIL: ${{ secrets.DOORSTUUR_EMAIL }}
       TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+      BOL_CLIENT_ID: ${{ secrets.BOL_CLIENT_ID }}
+      BOL_CLIENT_SECRET: ${{ secrets.BOL_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

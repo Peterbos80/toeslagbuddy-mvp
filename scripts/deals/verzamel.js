@@ -19,10 +19,11 @@ import { bron as daisycon } from './bronnen/daisycon.js';
 import { bron as tradetracker } from './bronnen/tradetracker.js';
 import { bron as awin } from './bronnen/awin.js';
 import { bron as travelpayouts } from './bronnen/travelpayouts.js';
+import { bron as bol } from './bronnen/bol.js';
 import { bron as jsonld } from './bronnen/jsonld.js';
 import { bron as demo } from './bronnen/demo.js';
 
-export const BRONNEN = [daisycon, tradetracker, awin, travelpayouts, jsonld];
+export const BRONNEN = [daisycon, tradetracker, awin, travelpayouts, bol, jsonld];
 const isVlucht = (a) => a.soort === 'vlucht' || (a.van && a.naar && a.vertrek);
 
 // Ruwe aanbiedingen in de historie zetten. Zonder EAN eerst proberen te

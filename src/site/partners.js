@@ -11,7 +11,9 @@ const veilig = (u) => /^https:\/\/[\w.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(u ||
 export function koppelPartners(config, map = MAP) {
   if (!existsSync(map)) return [];
   const gekoppeld = [];
-  for (const f of readdirSync(map).filter((x) => x.endsWith('.json')).sort()) {
+  const VOORKEUR = ['daisycon.json', 'tradetracker.json', 'awin.json'];
+  const rang = (f) => (VOORKEUR.includes(f) ? VOORKEUR.indexOf(f) : VOORKEUR.length);
+  for (const f of readdirSync(map).filter((x) => x.endsWith('.json')).sort((a, b) => rang(a) - rang(b) || a.localeCompare(b))) {
     const { links = {} } = JSON.parse(readFileSync(join(map, f), 'utf8'));
     for (const [k, l] of Object.entries(links)) {
       const p = config.partners[k];

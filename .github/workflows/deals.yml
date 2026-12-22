@@ -101,11 +101,26 @@ jobs:
             node scripts/partners/daisycon.js --feeds || true
             echo 'EINDE_FEEDS'
           } >> "$GITHUB_ENV"
+      - name: Productfeeds van aangesloten Awin-adverteerders (via de API)
+        continue-on-error: true
+        env:
+          AWIN_FEED_SLEUTEL: ${{ secrets.AWIN_FEED_SLEUTEL }}
+        run: |
+          {
+            echo 'AW_API_FEEDS<<EINDE_FEEDS'
+            node scripts/partners/awin.js --feeds || true
+            echo 'EINDE_FEEDS'
+          } >> "$GITHUB_ENV"
       - name: Verzamelen (feeds, vluchten, jager; demo zolang er geen echte bron is)
         env:
           DAISYCON_FEED_URLS: ${{ secrets.DAISYCON_FEED_URLS || env.DC_API_FEEDS }}
           TRADETRACKER_FEED_URLS: ${{ secrets.TRADETRACKER_FEED_URLS || env.TT_API_FEEDS }}
-          AWIN_FEED_URLS: ${{ secrets.AWIN_FEED_URLS }}
+          AWIN_FEED_URLS: ${{ secrets.AWIN_FEED_URLS || env.AW_API_FEEDS }}
+          BOL_CLIENT_ID: ${{ secrets.BOL_CLIENT_ID }}
+          BOL_CLIENT_SECRET: ${{ secrets.BOL_CLIENT_SECRET }}
+          BOL_SITE_ID: ${{ vars.BOL_SITE_ID }}
+          BOL_ZOEKTERMEN: ${{ vars.BOL_ZOEKTERMEN }}
+          BOL_MAX_VERZOEKEN: ${{ vars.BOL_MAX_VERZOEKEN }}
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           TRAVELPAYOUTS_MARKER: ${{ vars.TRAVELPAYOUTS_MARKER }}
           JSONLD_WINKELS: ${{ vars.JSONLD_WINKELS }}

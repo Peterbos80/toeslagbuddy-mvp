@@ -131,6 +131,7 @@ async function main() {
     { name: 'DEALS_SITE_URL', value: config.url },
   ];
   if (e.TRAVELPAYOUTS_TOKEN) geheimen.push({ name: 'TRAVELPAYOUTS_TOKEN', value: e.TRAVELPAYOUTS_TOKEN });
+  if (e.BOL_CLIENT_ID && e.BOL_CLIENT_SECRET) geheimen.push({ name: 'BOL_CLIENT_ID', value: e.BOL_CLIENT_ID }, { name: 'BOL_CLIENT_SECRET', value: e.BOL_CLIENT_SECRET });
   await api.geheimen(geheimen);
   await api.sql(`insert into private.instellingen (sleutel, waarde) values
   ('doorstuur_url', ${sqlTekst(`${url}/functions/v1/bericht-doorsturen`)}),
