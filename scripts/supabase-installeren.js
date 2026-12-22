@@ -112,8 +112,45 @@ export function zetInConfig(tekst, { url, anon }) {
   return tekst.replace(/supabaseUrl: '[^']*'/, `supabaseUrl: '${url}'`).replace(/supabaseAnonKey: '[^']*'/, `supabaseAnonKey: '${anon}'`);
 }
 
+// Alleen controleren welke onderdelen van de Management API dit token mag gebruiken (verandert niets)
+async function test(e) {
+  const ref = e.SUPABASE_PROJECT_REF.trim();
+  const kop = { Authorization: `Bearer ${e.SUPABASE_ACCESS_TOKEN}`, 'Content-Type': 'application/json' };
+  const proef = async (naam, methode, pad, body) => {
+    try {
+      const r = await fetch(`${API}${pad}`, { method: methode, headers: kop, body: body ? JSON.stringify(body) : undefined });
+      const t = await r.text();
+      console.log(`${r.ok ? '✓' : '✗'} ${naam}: HTTP ${r.status}${r.ok ? '' : ` ${t.slice(0, 160)}`}`);
+      return r.ok ? t : null;
+    } catch (x) {
+      console.log(`✗ ${naam}: ${x.message}`);
+      return null;
+    }
+  };
+  await proef('organisaties', 'GET', '/organizations');
+  const project = await proef('project', 'GET', `/projects/${ref}`);
+  if (project) {
+    try {
+      const p = JSON.parse(project);
+      console.log(`  project: status ${p.status}, regio ${p.region}, organisatie ${p.organization_id ? 'ja' : '?'}`);
+    } catch {
+      /* geen json */
+    }
+  }
+  await proef('sleutels (api-keys)', 'GET', `/projects/${ref}/api-keys`);
+  await proef('inloginstellingen lezen', 'GET', `/projects/${ref}/config/auth`);
+  await proef('pooler (databaseverbinding)', 'GET', `/projects/${ref}/config/database/pooler`);
+  await proef('database-query (select 1)', 'POST', `/projects/${ref}/database/query`, { query: 'select 1 as een' });
+  await proef('database-query alleen lezen', 'POST', `/projects/${ref}/database/query/read-only`, { query: 'select 1 as een' });
+  await proef('geheimen lezen', 'GET', `/projects/${ref}/secrets`);
+}
+
 async function main() {
   const e = process.env;
+  if (process.argv.includes('--test')) {
+    if (!e.SUPABASE_ACCESS_TOKEN || !e.SUPABASE_PROJECT_REF) return console.log('SUPABASE_ACCESS_TOKEN of SUPABASE_PROJECT_REF ontbreekt.');
+    return test(e);
+  }
   const nodig = ['SUPABASE_ACCESS_TOKEN', 'SUPABASE_PROJECT_REF'].filter((k) => !e[k]);
   if (nodig.length) {
     console.log(`Ontbrekende GitHub-secrets: ${nodig.join(', ')}. Zie docs/alles-activeren-voor-0-euro.md, stap 8.`);

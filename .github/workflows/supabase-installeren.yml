@@ -7,6 +7,11 @@ name: Supabase installeren (één klik)
 
 on:
   workflow_dispatch:
+    inputs:
+      alleen_testen:
+        description: 'Alleen testen wat het token mag (verandert niets)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,13 +42,19 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: 3.4.0
+      - name: Test welke onderdelen het token mag gebruiken
+        if: inputs.alleen_testen
+        run: node scripts/supabase-installeren.js --test
       - name: Database, inloggen en geheimen
+        if: ${{ !inputs.alleen_testen }}
         run: node scripts/supabase-installeren.js
       - name: Edge Functions live zetten
+        if: ${{ !inputs.alleen_testen }}
         run: |
           supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api || supabase functions deploy bericht-doorsturen --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
           supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF" --use-api || supabase functions deploy deals-zoek --project-ref "$SUPABASE_PROJECT_REF"
       - name: Openbare sleutels in de site zetten
+        if: ${{ !inputs.alleen_testen }}
         run: |
           git config user.name "toeslagbuddy-installatie"
           git config user.email "installatie@users.noreply.github.com"
