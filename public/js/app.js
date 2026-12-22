@@ -249,6 +249,29 @@ function jaarstrookBlok(calc, d) {
   return r && r.recht ? strookBlokHtml([[calc, r.perMaand]]) : '';
 }
 
+// Meer overhouden: geld erbij (deze uitkomst) én kosten omlaag (Besparen)
+function perMaandVan(calc, d) {
+  try {
+    const r = RUW[calc] ? RUW[calc](d) : null;
+    if (!r) return 0;
+    if (calc === 'alles') return r.totaalPerMaand || 0;
+    return r.recht ? r.perMaand || 0 : 0;
+  } catch {
+    return 0;
+  }
+}
+function meerOverhouden(calc, d, perMaand) {
+  if (![...MET_VOORSCHOT, 'alles', 'kinderbijslag'].includes(calc)) return '';
+  const kinderen = (d.kinderen || []).length > 0 || ['kindgebondenBudget', 'kinderopvangtoeslag', 'kinderbijslag'].includes(calc);
+  const erbij = perMaand > 0 ? T.moErbij(euro(perMaand, 0)) : T.moErbijGeen;
+  return `<section class="meer-overhouden" aria-labelledby="mo-kop"><h3 id="mo-kop">${T.moKop}</h3>
+<div class="mo-raster">
+<div class="mo-tegel mo-erbij"><span class="mo-label">${T.moLabelErbij}</span><p>${erbij}</p>${perMaand > 0 ? '' : `<a href="/#check">${T.moCheck} →</a>`}</div>
+<a class="mo-tegel mo-omlaag" href="/zorgverzekering-overstappen/"><span class="mo-label">${T.moLabelOmlaag}</span><p>${T.moZorg}</p><span class="mo-actie">${T.moZorgKnop} →</span></a>
+<a class="mo-tegel mo-omlaag" href="/deals/?cat=${kinderen ? 'speelgoed' : 'huis'}"><span class="mo-label">${T.moLabelSlim}</span><p>${kinderen ? T.moDealsKind : T.moDeals}</p><span class="mo-actie">${T.moDealsKnop} →</span></a>
+</div></section>`;
+}
+
 function voorschotBlok(calc, d) {
   if (!MET_VOORSCHOT.includes(calc) || !(d.voorschot > 0)) return '';
   const r = RUW[calc](d);
@@ -427,7 +450,7 @@ function render(form, { focus = false } = {}) {
     uit.innerHTML = `<p class="melding">${T.vulInkomen}</p>`;
     return false;
   }
-  uit.innerHTML = reken[calc](d) + jaarstrookBlok(calc, d) + voorschotBlok(calc, d) + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
+  uit.innerHTML = reken[calc](d) + jaarstrookBlok(calc, d) + voorschotBlok(calc, d) + meerOverhouden(calc, d, perMaandVan(calc, d)) + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
   // Persoonlijke uitleg door een persona, direct onder de eerste uitkomst
   const eerste = uit.querySelector('.resultaat');
   if (eerste && RUW[calc]) {

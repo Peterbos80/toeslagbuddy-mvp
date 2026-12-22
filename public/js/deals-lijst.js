@@ -18,6 +18,12 @@ if (form && raster) {
   const leeg = document.querySelector('[data-leeg]');
   const echtEl = document.querySelector('[data-teller-echt]');
   let cat = chips.find((c) => c.getAttribute('aria-pressed') === 'true')?.dataset.cat || '';
+  // Komt de bezoeker via een link met ?cat= (bijv. vanaf een toeslag-uitkomst), kies die categorie
+  const gevraagd = new URLSearchParams(location.search).get('cat');
+  if (gevraagd && chips.some((c) => c.dataset.cat === gevraagd)) {
+    cat = gevraagd;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.cat === gevraagd)));
+  }
 
   const prijs = (k) => parseFloat(k.querySelector('.totaal')?.textContent.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
 
@@ -28,14 +34,15 @@ if (form && raster) {
     let n = 0;
     let echt = 0;
     for (const k of kaarten) {
-      const ok = (!cat || k.dataset.categorie === cat) && Number(k.dataset.korting) >= drempel && woorden.every((w) => k.dataset.zoek.includes(w));
+      // Schuif op 0%: alles tonen, ook producten die we pas kort volgen (nog geen gangbare prijs)
+      const ok = (!cat || k.dataset.categorie === cat) && (drempel === 0 || Number(k.dataset.korting) >= drempel) && woorden.every((w) => k.dataset.zoek.includes(w));
       k.hidden = !ok;
       if (ok) n++;
       if (ok && Number(k.dataset.korting) >= 10 && !('nep' in k.dataset)) echt++;
     }
     if (echtEl) echtEl.textContent = String(echt);
     teller.textContent = String(n);
-    tellerTekst.textContent = n === 1 ? 'deal gevonden' : 'deals gevonden';
+    tellerTekst.textContent = n === 1 ? 'product' : 'producten';
     leeg.hidden = n > 0;
     const volgorde =
       sorteer.value === 'korting' ? kaarten.slice().sort((a, b) => b.dataset.korting - a.dataset.korting) : sorteer.value === 'prijs' ? kaarten.slice().sort((a, b) => prijs(a) - prijs(b)) : origineel;

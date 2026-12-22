@@ -564,33 +564,33 @@ body.spiekbriefje .js-balk { animation: none; }
 
 /* Buddy als coach bij de uitkomst: licht, onderdeel van het resultaat (geen losse speler) */
 .uitleg-blok { margin: 16px 0; }
-.uitleg-blok .speler:not(.speler-video) { background: var(--vlak); color: var(--tekst); border: 1px solid var(--lijn); box-shadow: var(--schaduw); padding: 18px 20px; border-radius: var(--radius); }
-.uitleg-blok .speler:not(.speler-video)::before { display: none; }
-.uitleg-blok .speler:not(.speler-video) .speler-scherm { grid-template-columns: 92px minmax(0, 1fr); min-height: 0; gap: 6px 16px; align-items: end; }
-.uitleg-blok .speler:not(.speler-video) .speler-avatar { grid-row: span 2; align-self: end; opacity: 1; }
-.uitleg-blok .speler:not(.speler-video) .speler-avatar .avatar { filter: none; }
-.uitleg-blok .speler:not(.speler-video) .speler-scherm > * { filter: none !important; }
-.uitleg-blok .speler:not(.speler-video) .speler-ballon { background: var(--merk-licht); color: var(--tekst); box-shadow: none; min-height: 0; border: 1px solid color-mix(in srgb, var(--merk) 22%, transparent); }
-.uitleg-blok .speler:not(.speler-video) .speler-titel { color: var(--merk-donker); }
-.uitleg-blok .speler:not(.speler-video) .speler-start { position: static; transform: none; animation: none; grid-column: 2; justify-self: start; width: auto; height: auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; min-height: 44px; border-radius: 99px; font-size: .98rem; background: var(--merk-vast); color: #fff; box-shadow: none; }
-.uitleg-blok .speler:not(.speler-video) .speler-start:hover { background: var(--merk-vast-hover); }
-.uitleg-blok .speler:not(.speler-video) .speler-start span { font-size: .9rem; }
-.uitleg-blok .speler:not(.speler-video) .speler-start small { display: inline; margin: 0; font-size: .85rem; opacity: .85; }
-.uitleg-blok .speler:not(.speler-video) .speler-knop { background: var(--vlak-2); color: var(--tekst); }
-.uitleg-blok .speler:not(.speler-video) .speler-knop:hover { background: var(--lijn); }
-.uitleg-blok .speler:not(.speler-video) .speler-voortgang { background: var(--vlak-2); }
-.uitleg-blok .speler:not(.speler-video) .speler-voortgang i { background: var(--merk); }
-.uitleg-blok .speler:not(.speler-video) .speler-label { color: var(--zacht); opacity: 1; font-size: max(.85rem, 15px); }
-.uitleg-blok .speler:not(.speler-video) .speler-tekstversie summary { color: var(--merk-donker); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) { background: var(--vlak); color: var(--tekst); border: 1px solid var(--lijn); box-shadow: var(--schaduw); padding: 18px 20px; border-radius: var(--radius); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video)::before { display: none; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-scherm { grid-template-columns: 92px minmax(0, 1fr); min-height: 0; gap: 6px 16px; align-items: end; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-avatar { grid-row: span 2; align-self: end; opacity: 1; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-avatar .avatar { filter: none; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-scherm > * { filter: none !important; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-ballon { background: var(--merk-licht); color: var(--tekst); box-shadow: none; min-height: 0; border: 1px solid color-mix(in srgb, var(--merk) 22%, transparent); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-titel { color: var(--merk-donker); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-start { position: static; transform: none; animation: none; grid-column: 2; justify-self: start; width: auto; height: auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; min-height: 44px; border-radius: 99px; font-size: .98rem; background: var(--merk-vast); color: #fff; box-shadow: none; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-start:hover { background: var(--merk-vast-hover); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-start span { font-size: .9rem; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-start small { display: inline; margin: 0; font-size: .85rem; opacity: 1; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-knop { background: var(--vlak-2); color: var(--tekst); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-knop:hover { background: var(--lijn); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-voortgang { background: var(--vlak-2); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-voortgang i { background: var(--merk); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-label { color: var(--zacht); opacity: 1; font-size: max(.85rem, 15px); }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-tekstversie summary { color: var(--merk-donker); }
 @media (max-width: 520px) {
-  .uitleg-blok .speler:not(.speler-video) .speler-scherm { grid-template-columns: 56px minmax(0, 1fr); }
-  .uitleg-blok .speler:not(.speler-video) .speler-avatar { grid-row: auto; }
-  .uitleg-blok .speler:not(.speler-video) .speler-start { grid-column: 1 / -1; justify-self: stretch; justify-content: center; white-space: nowrap; }
+  :is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-scherm { grid-template-columns: 56px minmax(0, 1fr); }
+  :is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-avatar { grid-row: auto; }
+  :is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-start { grid-column: 1 / -1; justify-self: stretch; justify-content: center; white-space: nowrap; }
 }
 
 /* Jaarstrook en kleuren ook op papier (spiekbriefje) */
 .jaarstrook, .strook-legenda, .voorschot-check, .strook-blok { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.uitleg-blok .speler:not(.speler-video) .speler-start { margin: 0; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-start { margin: 0; }
 /* Verdeling per toeslag in de kleuren van het ontwerpsysteem */
 .balken .balk-zorgtoeslag b { background: var(--merk); }
 .balken .balk-huurtoeslag b { background: var(--blauw); }
@@ -603,3 +603,55 @@ body.spiekbriefje .js-balk { animation: none; }
 .seizoen .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding-top: 10px; padding-bottom: 10px; }
 .seizoen p { margin: 0; color: var(--tekst); }
 .seizoen a { font-weight: 800; color: var(--merk-donker); white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ── Eén lijn: geld erbij én kosten omlaag ── */
+/* Besparen in dezelfde huisstijl als de rest van de site (geen aparte donkere wereld) */
+.deals-hero { background: var(--vlak); color: var(--tekst); border: 1px solid var(--lijn); box-shadow: var(--schaduw); padding: clamp(22px, 4vw, 40px); }
+.deals-hero h1 { color: var(--tekst); }
+.deals-hero .intro, .deals-hero .teller { color: var(--zacht); }
+.deals-hero .teller strong, .deals-hero .teller-getal { color: var(--tekst); }
+.deals-hero .teller-getal { background: var(--merk-licht); color: var(--merk-donker); }
+.db-accent { color: var(--merk); }
+.db-merk { color: var(--merk-donker); }
+.db-logo { background: var(--goud); color: #231a00; }
+.pijlers { list-style: none; margin: 22px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.pijlers a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 14px 16px; border-radius: var(--radius-s); background: var(--bg); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
+.pijlers a:hover { border-color: var(--merk); }
+.pijlers strong { color: var(--merk-donker); }
+.pijlers span { color: var(--zacht); font-size: .95rem; }
+.brug { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 18px 0; padding: 14px 18px; border-radius: var(--radius); background: var(--goud-licht); border: 1px solid color-mix(in srgb, var(--goud) 45%, transparent); }
+.brug p { margin: 0; flex: 1 1 260px; }
+.brug-icoon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--merk-vast); color: #fff; font-weight: 800; flex: none; }
+.deal-nieuw { color: var(--zacht); font-size: .92rem; }
+
+/* Home: de visie in twee pijlers */
+.visie { margin: 8px 0 34px; }
+.visie-intro { max-width: 60ch; color: var(--zacht); font-size: 1.08rem; }
+.visie-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.pijler { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: var(--radius-l); text-decoration: none; color: var(--tekst); border: 1px solid var(--lijn); box-shadow: var(--schaduw); background: var(--vlak); transition: border-color .15s var(--ease); }
+.pijler:hover { border-color: var(--merk); }
+.pijler strong { font-family: var(--font-kop); font-size: 1.45rem; font-weight: 560; line-height: 1.15; }
+.pijler > span:not(.pijler-label):not(.pijler-actie) { color: var(--zacht); }
+.pijler-label { align-self: flex-start; font-size: .82rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; }
+.pijler-erbij .pijler-label { background: var(--merk-licht); color: var(--merk-donker); }
+.pijler-omlaag .pijler-label { background: var(--goud-licht); color: var(--goud-tekst); }
+.pijler-actie { margin-top: auto; font-weight: 800; color: var(--merk-donker); display: inline-flex; align-items: center; gap: 6px; }
+
+/* Na elke uitkomst: meer overhouden */
+.meer-overhouden { margin-top: 18px; }
+.meer-overhouden h3 { margin: 0 0 12px; font-size: 1.2rem; }
+.mo-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.mo-tegel { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
+a.mo-tegel:hover { border-color: var(--merk); }
+.mo-tegel p { margin: 0; }
+.mo-label { align-self: flex-start; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; background: var(--goud-licht); color: var(--goud-tekst); }
+.mo-erbij { background: var(--merk-licht); border-color: color-mix(in srgb, var(--merk) 25%, transparent); }
+.mo-erbij .mo-label { background: var(--vlak); color: var(--merk-donker); }
+.mo-actie { margin-top: auto; font-weight: 800; color: var(--merk-donker); }
+
+/* Zijbalk: kosten omlaag, en meescrollen op desktop (geen lege kolom) */
+aside.zij .blok-omlaag { background: var(--goud-licht); border-color: color-mix(in srgb, var(--goud) 45%, transparent); }
+aside.zij .blok-omlaag p { margin: 0 0 12px; }
+@media (min-width: 900px) { aside.zij { position: sticky; top: calc(var(--kop-hoogte) + 64px); align-self: start; max-height: calc(100vh - var(--kop-hoogte) - 80px); overflow-y: auto; } }
+.deals-hero .deal-cat { color: var(--merk-donker); }
+.buddy-los .speler:not(.speler-video) .avatar .hand { display: none; }

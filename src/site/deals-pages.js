@@ -19,7 +19,15 @@ const SUBNAV = [
   ['/deals/volglijst/', 'Volglijst'],
   ['/deals/over/', 'Zo werkt het'],
 ];
-const START = 'parfum';
+// Start: alles; categorieën in de volgorde die voor huishoudens het meest telt
+const START = '';
+const VOLGORDE = ['huis', 'speelgoed', 'elektronica', 'beauty', 'parfum', 'sport', 'vliegtickets', 'overig'];
+const rangCat = (k) => (VOLGORDE.includes(k) ? VOLGORDE.indexOf(k) : VOLGORDE.length);
+// Brug naar toeslagen: eerst geld erbij, dan kosten omlaag
+function toeslagBrug(categorie = '') {
+  const kind = categorie === 'speelgoed';
+  return `<aside class="brug" aria-label="Geld erbij"><span class="brug-icoon" aria-hidden="true">€</span><p>${kind ? '<strong>Kinderen?</strong> Misschien heb je recht op kindgebonden budget: vaak meer dan € 100 per maand.' : '<strong>Eerst geld erbij.</strong> Veel mensen laten toeslag liggen. Check in 20 seconden of jij recht hebt.'}</p><a class="knop-licht" href="${kind ? '/kindgebonden-budget-berekenen/' : '/#check'}">${kind ? 'Bereken het' : 'Doe de snelcheck'} →</a></aside>`;
+}
 const KRUIMEL = (slugPad, naam, tussen = []) => [['/', 'Home'], ['/deals/', 'Besparen'], ...tussen, [slugPad, naam]];
 
 function subnav(actief) {
@@ -45,27 +53,33 @@ function hubPagina({ deals, status, nu }) {
     const b = vluchtBeste.get(d.route);
     if (!b || (d.echteKorting ?? -1) > (b.echteKorting ?? -1)) vluchtBeste.set(d.route, d);
   }
-  // Parfum is de startcategorie: eerst in de lijst en standaard gekozen
-  const eerst = (d) => (d.categorie === START ? 0 : 1);
-  const kaarten = [...deals.filter((d) => d.soort === 'product'), ...vluchtBeste.values()].sort((a, b) => eerst(a) - eerst(b) || b.score - a.score || a.id.localeCompare(b.id));
-  const cats = CATEGORIEEN.filter(([k]) => kaarten.some((d) => d.categorie === k)).sort((a, b) => (a[0] === START ? -1 : b[0] === START ? 1 : 0));
-  const start = cats.some(([k]) => k === START) ? START : '';
+  // Echte deals eerst (met gangbare prijs), dan op score
+  const kaarten = [...deals.filter((d) => d.soort === 'product'), ...vluchtBeste.values()].sort((a, b) => (b.gangbaar ? 1 : 0) - (a.gangbaar ? 1 : 0) || b.score - a.score || a.id.localeCompare(b.id));
+  const cats = CATEGORIEEN.filter(([k]) => kaarten.some((d) => d.categorie === k)).sort((a, b) => rangCat(a[0]) - rangCat(b[0]));
+  const start = START;
   const echt = kaarten.filter((d) => (d.echteKorting ?? 0) >= 0.1 && !d.nep).length;
   return `
 <section class="deals-hero">
 <div class="deals-hero-deco" aria-hidden="true"><span></span><span></span><span></span></div>
 ${merk}
-<h1>Echte deals, <span class="db-accent">eerlijk berekend</span></h1>
-<p class="intro">We vergelijken de prijs van vandaag met de <strong>gangbare prijs</strong>: wat een product de afgelopen 90 dagen meestal kostte, inclusief verzendkosten. Zo zie je meteen of een korting echt is.</p>
-<p class="teller" aria-live="polite"><span class="teller-getal" data-teller>${kaarten.length}</span> <span data-teller-tekst>deals gevonden</span>, waarvan <strong data-teller-echt>${echt}</strong> minstens 10% onder de gangbare prijs · laatst bijgewerkt <time datetime="${esc(status.bijgewerkt || '')}">${esc(tijdTekst(status.bijgewerkt))}</time>${verouderd(status, nu) ? ' <span class="badge badge-let">niet actueel</span>' : ''}</p>
+<h1>Kosten omlaag, <span class="db-accent">eerlijk berekend</span></h1>
+<p class="intro">Toeslagen geven je geld erbij; hier hou je meer over. We volgen de prijzen bij ruim 15 Nederlandse winkels en vergelijken die met de <strong>gangbare prijs</strong>, inclusief verzendkosten. Zo zie je meteen of een korting echt is.</p>
+<ul class="pijlers" aria-label="Zo bespaar je">
+<li><a href="/zorgverzekering-overstappen/"><strong>Vaste lasten</strong><span>Zorgverzekering, energie en internet vergelijken</span></a></li>
+<li><a href="#deals-zoek"><strong>Slim kopen</strong><span>Echte prijzen, geen nep-korting</span></a></li>
+<li><a href="/deals/jagers/"><strong>Laat zoeken</strong><span>Een jager meldt het als je prijs bereikt is</span></a></li>
+</ul>
+<p class="teller" aria-live="polite"><span class="teller-getal" data-teller>${kaarten.length}</span> <span data-teller-tekst>producten</span>, waarvan <strong data-teller-echt>${echt}</strong> met minstens 10% echte korting · laatst bijgewerkt <time datetime="${esc(status.bijgewerkt || '')}">${esc(tijdTekst(status.bijgewerkt))}</time>${verouderd(status, nu) ? ' <span class="badge badge-let">niet actueel</span>' : ''}</p>
 ${subnav('/deals/')}
 </section>
 ${demoBanner(status)}
+${toeslagBrug()}
 <form class="deals-filter" role="search" data-filter>
 <div class="zoek-rij"><label for="deals-zoek">Zoek een product, merk of bestemming</label>
 <div class="zoek-veld"><input id="deals-zoek" name="q" type="search" placeholder="Bijv. parfum, koptelefoon of Lissabon" autocomplete="off"><button type="submit" class="knop">Zoeken</button></div></div>
 <fieldset class="chips"><legend>Categorie</legend>
-${cats.map(([k, n], i) => `${i === 1 || (i === 0 && k !== START) ? `<button type="button" class="chip" data-cat="" aria-pressed="${!start}">Alles</button>\n` : ''}<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === start}">${n}</button>`).join('\n')}
+<button type="button" class="chip" data-cat="" aria-pressed="${!start}">Alles</button>
+${cats.map(([k, n]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === start}">${n}</button>`).join('\n')}
 </fieldset>
 <div class="schuif"><label for="deals-min">Toon alleen deals van minstens <output for="deals-min" data-min-uit>0</output>% onder de gangbare prijs</label>
 <input id="deals-min" name="min" type="range" min="0" max="60" step="5" value="0" aria-describedby="deals-min-hint">
@@ -129,13 +143,14 @@ ${merk}
 ${subnav('')}
 </section>
 ${demoBanner(status)}
+${toeslagBrug(deal.categorie)}
 ${nep}
 <section class="deal-blok" aria-labelledby="kop-verloop"><h2 id="kop-verloop">Prijsverloop per winkel${gd.demo ? ' <span class="badge badge-demo">demo</span>' : ''}</h2>
 ${prijsGrafiek(gd)}
 <div class="tegels">${tegels.map(([k, v, s]) => `<div class="tegel"><p class="tegel-kop">${esc(k)}</p><p class="tegel-waarde">${esc(v)}</p><p class="tegel-sub">${esc(s)}</p></div>`).join('')}</div>
 </section>
 <section class="deal-blok" aria-labelledby="kop-winkels"><h2 id="kop-winkels">Prijzen per winkel</h2>
-<div class="tabel-scroll" tabindex="0" role="region" aria-labelledby="kop-winkels"><table class="deals-tabel"><thead><tr><th scope="col">Winkel</th><th scope="col">Prijs</th><th scope="col">Verzending</th><th scope="col">Totaal</th><th scope="col">Gezien</th><th scope="col"><span class="skip">Link</span></th></tr></thead><tbody>${winkels}</tbody></table></div>
+<div class="tabel-scroll" tabindex="0" role="region" aria-label="Tabel met prijzen per winkel (scroll opzij voor alle kolommen)"><table class="deals-tabel"><thead><tr><th scope="col">Winkel</th><th scope="col">Prijs</th><th scope="col">Verzending</th><th scope="col">Totaal</th><th scope="col">Gezien</th><th scope="col"><span class="skip">Link</span></th></tr></thead><tbody>${winkels}</tbody></table></div>
 <p class="hint">Prijzen kunnen veranderen. Controleer altijd de prijs en verzendkosten in de winkel. <a href="/deals/bewijs/${esc(deal.paginaSlug)}/">Bekijk het volledige bewijs</a>.</p>
 </section>
 <section class="deal-blok alarm-blok" aria-labelledby="kop-alarm"><h2 id="kop-alarm">Zet een prijsalarm</h2>
@@ -343,7 +358,9 @@ export function bouwDeals({ dist, versie, layout, map = DATA }) {
     paginas.push({ slug: pad, ...page });
   };
 
-  schrijf('/deals/', { title: 'Deals onder de gangbare prijs – ToeslagBuddy Besparen', h1: 'Deals', kort: 'Deals', description: 'Echte deals op parfum, elektronica, huis, speelgoed en vliegtickets. We vergelijken met de gangbare prijs van 90 dagen, inclusief verzendkosten.', script: ['deals-lijst.js', 'deals-live.js'], kruimel: [['/', 'Home'], ['/deals/', 'Deals']] }, hubPagina({ deals: index.deals, status, nu }));
+  // Draait de site op echte prijzen, dan geen verzonnen demo-producten op de overzichtspagina
+  const hubDeals = status.demo ? index.deals : index.deals.filter((d) => !d.demo);
+  schrijf('/deals/', { title: 'Besparen: echte deals en lagere vaste lasten | ToeslagBuddy', h1: 'Deals', kort: 'Deals', description: 'Kosten omlaag: echte prijzen bij ruim 15 winkels, vergeleken met de gangbare prijs van 90 dagen inclusief verzending, plus zorgverzekering en energie vergelijken.', script: ['deals-lijst.js', 'deals-live.js'], kruimel: [['/', 'Home'], ['/deals/', 'Deals']] }, hubPagina({ deals: hubDeals, status, nu }));
   for (const { deal, ov } of index.producten) {
     const pad = `/deals/p/${deal.paginaSlug}/`;
     const record = producten.get(deal.id);

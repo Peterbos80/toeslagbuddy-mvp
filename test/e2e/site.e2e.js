@@ -171,7 +171,7 @@ test('persona-uitleg: juiste persona, ondertitels en bediening', async () => {
   const speler = p.locator('[data-uitleg] .speler');
   assert.equal(await speler.getAttribute('data-persona'), 'buddy');
   await p.click('[data-uitleg] [data-start]', { force: true });
-  assert.match(await tekst(p.locator('[data-uitleg] .speler-teller')), /^1\//);
+  await p.waitForFunction(() => /^1\//.test(document.querySelector('[data-uitleg] .speler-teller')?.textContent || ''));
   await p.click('[data-uitleg] [data-volgende]');
   await p.waitForTimeout(600);
   assert.match(await tekst(p.locator('[data-uitleg] .speler-tekst')), /Goed nieuws/);
@@ -394,6 +394,25 @@ test('jaarstrook: bij de complete check en in het spiekbriefje', async () => {
   await briefje.waitForLoadState();
   assert.equal(await briefje.locator('.jaarstrook li').count(), 12);
   assert.equal(await briefje.locator('.speler').count(), 0);
+  await ctx.close();
+});
+
+test('meer overhouden: na de uitkomst geld erbij én kosten omlaag, met de juiste dealcategorie', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/kindgebonden-budget-berekenen/', fouten);
+  await p.locator('form[data-calc] [name=inkomen]').fill('24000');
+  const kids = p.locator('form[data-calc] [name=aantalKinderen]');
+  if (await kids.count()) {
+    await kids.fill('1');
+    await kids.dispatchEvent('input');
+  }
+  await p.locator('form[data-calc] button[type=submit]').click();
+  const mo = p.locator('.meer-overhouden');
+  await mo.waitFor();
+  assert.match(await tekst(mo), /geld erbij/i);
+  assert.match(await tekst(mo), /kosten omlaag/i);
+  assert.equal(await mo.locator('a[href^="/deals/?cat="]').getAttribute('href'), '/deals/?cat=speelgoed');
+  assert.equal(await mo.locator('a[href="/zorgverzekering-overstappen/"]').count(), 1);
   await ctx.close();
 });
 

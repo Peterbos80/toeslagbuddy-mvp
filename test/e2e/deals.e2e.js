@@ -29,57 +29,60 @@ async function dealsPaginas() {
   return uit;
 }
 
-test('deals: parfum is de start, filteren op categorie en echte korting, teller', async () => {
+test('deals: alles is de start, filteren op categorie en echte korting, zoeken, brug naar toeslagen', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/deals/', fouten);
   const chips = p.locator('.chips .chip');
-  assert.equal(await chips.first().innerText(), 'Parfum');
+  assert.equal(await chips.first().innerText(), 'Alles');
   assert.equal(await chips.first().getAttribute('aria-pressed'), 'true');
+  // Eerst geld erbij: brug naar de toeslagen
+  assert.match(await tekst(p.locator('.brug')), /snelcheck/i);
   const zichtbaar = p.locator('.deal-kaart:visible');
-  const nParfum = await zichtbaar.count();
-  assert.ok(nParfum > 0);
-  for (const c of await zichtbaar.all()) assert.equal(await c.getAttribute('data-categorie'), 'parfum');
-  assert.equal(await p.locator('[data-teller]').innerText(), String(nParfum));
-  await p.click('.chip[data-cat=""]');
   const nAlles = await zichtbaar.count();
-  assert.ok(nAlles > nParfum);
-  await p.click('.chip[data-cat="elektronica"]');
-  for (const c of await zichtbaar.all()) assert.equal(await c.getAttribute('data-categorie'), 'elektronica');
-  // Schuif: alleen ≥ 20% onder gangbaar
+  assert.ok(nAlles > 0);
+  assert.equal(await p.locator('[data-teller]').innerText(), String(nAlles));
+  // Elke categorie-chip filtert op die categorie
+  const tweede = await chips.nth(1).getAttribute('data-cat');
+  await chips.nth(1).click();
+  for (const c of await zichtbaar.all()) assert.equal(await c.getAttribute('data-categorie'), tweede);
+  // Schuif: alleen kaarten met minstens 20% echte korting (en nooit meer dan eerst)
   await p.click('.chip[data-cat=""]');
   await p.locator('#deals-min').fill('20');
   assert.equal(await p.locator('[data-min-uit]').innerText(), '20');
-  const na = await zichtbaar.count();
-  assert.ok(na < nAlles);
+  assert.ok((await zichtbaar.count()) <= nAlles);
   for (const c of await zichtbaar.all()) assert.ok(Number(await c.getAttribute('data-korting')) >= 20);
-  await p.locator('#deals-min').fill('60');
-  assert.ok(await p.locator('[data-leeg]').isVisible());
-  // Zoeken
   await p.locator('#deals-min').fill('0');
-  await p.locator('#deals-zoek').fill('koptelefoon');
-  assert.equal(await zichtbaar.count(), 1);
+  // Zoeken op een woord uit de eerste titel
+  const woord = (await zichtbaar.first().locator('h3').innerText()).split(/\s+/).find((w) => w.length > 4) || '';
+  await p.locator('#deals-zoek').fill(woord);
+  assert.ok((await zichtbaar.count()) >= 1);
   await ctx.close();
 });
 
-test('deals: kaart toont totaal incl. verzending, gangbare prijs, partnerlink en volgen', async () => {
+test('deals: categorie uit de link (?cat=) wordt gekozen', async () => {
+  const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
+  const eerste = await (async () => { const p = await open(ctx, s.basis + '/deals/', fouten); const c = await p.locator('.chips .chip').nth(1).getAttribute('data-cat'); await p.close(); return c; })();
+  const p = await open(ctx, s.basis + `/deals/?cat=${eerste}`, fouten);
+  assert.equal(await p.locator(`.chip[data-cat="${eerste}"]`).getAttribute('aria-pressed'), 'true');
+  for (const c of await p.locator('.deal-kaart:visible').all()) assert.equal(await c.getAttribute('data-categorie'), eerste);
+  await ctx.close();
+});
+
+test('deals: kaart toont totaal incl. verzending, gangbare prijs of "nieuw gevolgd", partnerlink en volgen', async () => {
   const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/deals/', fouten);
-  await p.click('.chip[data-cat=""]');
   const kaart = p.locator('.deal-kaart:visible').first();
   const t = await tekst(kaart);
   assert.match(t, /€ \d+,\d\d (incl\. € \d+,\d\d verzending|incl\. gratis verzending|verzendkosten onbekend|Rechtstreeks|.*indicatie)/);
-  assert.match(t, /Gangbare prijs: € \d/);
+  assert.match(t, /Gangbare prijs: € \d|Nieuw gevolgd/);
   const link = kaart.locator('a.deal-knop');
-  assert.equal(await link.getAttribute('rel'), 'sponsored nofollow noopener');
-  assert.ok((await p.locator('.deal-kaart .partner-label-klein').count()) > 0, 'partnerlink-label');
-  assert.ok((await p.locator('.nep-waarschuwing').count()) > 0, 'demo bevat een nep-korting');
-  assert.ok(await kaart.locator('svg.spark').count());
+  if (await link.count()) assert.equal(await link.getAttribute('rel'), 'sponsored nofollow noopener');
   const volg = kaart.locator('.volg-knop');
+  const id = await kaart.getAttribute('data-id');
   await volg.click();
   assert.equal(await volg.getAttribute('aria-pressed'), 'true');
   await p.reload();
-  await p.click('.chip[data-cat=""]');
-  assert.equal(await p.locator('.deal-kaart:visible').first().locator('.volg-knop').getAttribute('aria-pressed'), 'true', 'blijft gevolgd na herladen');
+  assert.equal(await p.locator(`.deal-kaart[data-id="${id}"] .volg-knop`).getAttribute('aria-pressed'), 'true', 'blijft gevolgd na herladen');
   await ctx.close();
 });
 

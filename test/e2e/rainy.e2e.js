@@ -270,7 +270,7 @@ test('R9: alleen netwerkstemmen: voorleesknop verborgen, persona met alleen onde
   await p.waitForSelector('[data-uitleg] .speler');
   assert.equal(await p.locator('[data-uitleg] [data-geluid]').count(), 0, 'geen geluidsknop');
   await p.click('[data-uitleg] [data-start]', { force: true });
-  assert.match(await tekst(p.locator('[data-uitleg] .speler-teller')), /^1\//);
+  await p.waitForFunction(() => /^1\//.test(document.querySelector('[data-uitleg] .speler-teller')?.textContent || ''));
   assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /€ 129 per maand/);
   await ctx.close();
 });

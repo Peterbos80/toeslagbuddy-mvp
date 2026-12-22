@@ -34,7 +34,7 @@ export default {
     sectiemenu: 'Menu van dit onderdeel',
     groterLezen: 'Groter lezen',
     hulplijnen: 'Geen overheid. Gratis hulp: BelastingTelefoon <a href="tel:08000543">0800 0543</a> · Geldfit <a href="tel:08008115">0800 8115</a>',
-    merkregel: 'Geld- en regelzaken, helder gemaakt. Onafhankelijk, in gewone taal.',
+    merkregel: 'Meer overhouden van je maand: geld erbij en kosten omlaag. Onafhankelijk, in gewone taal.',
     // Knop rechts in de kop, per onderdeel: [url, tekst]
     kopActie: {
       toeslagen: ['/#check', 'Start de check'],
@@ -204,6 +204,9 @@ export default {
     rekenhulp: 'Rekenhulp',
     faqKop: 'Veelgestelde vragen',
     zijbalk: {
+      besparenKop: 'Ook: kosten omlaag',
+      besparenTekst: 'Toeslag is geld erbij. Met een goedkopere zorgverzekering of energie hou je nog meer over.',
+      besparenKnop: 'Naar Besparen',
       meer: 'Meer rekenhulpen',
       links: [
         ['/', 'Alle toeslagen in één check'],
@@ -337,6 +340,18 @@ export default {
     gekopieerd: 'Link gekopieerd ✓',
     perMaand: 'per maand',
     perJaarIndicatie: (bedrag, jaar) => `${bedrag} per jaar (indicatie ${jaar})`,
+    moKop: 'Meer overhouden van je maand',
+    moLabelErbij: 'Geld erbij',
+    moLabelOmlaag: 'Kosten omlaag',
+    moLabelSlim: 'Slim kopen',
+    moErbij: (b) => `Je krijgt naar schatting <strong>${b} per maand</strong> aan toeslag.`,
+    moErbijGeen: 'Geen recht op deze toeslag? Misschien wel op een andere.',
+    moCheck: 'Check alle toeslagen',
+    moZorg: 'De goedkoopste en duurste basisverzekering schelen ruim <strong>€ 50 per maand</strong>, voor dezelfde dekking.',
+    moZorgKnop: 'Zorgverzekering vergelijken',
+    moDeals: 'Echte prijzen bij ruim 15 winkels, inclusief verzending. Geen nep-korting.',
+    moDealsKind: 'Speelgoed en spullen voor je kinderen: echte prijzen bij ruim 15 winkels, geen nep-korting.',
+    moDealsKnop: 'Naar Besparen',
     strookKop: (jaar) => `Jouw toeslagjaar ${jaar}`,
     strookNu: 'nu',
     strookTerug: (n, bedrag) => `Krijg je deze toeslag nog niet? Vraag hem nu aan. Dan krijg je ook de <strong>${n} maanden die al voorbij zijn: samen ongeveer ${bedrag}</strong>.`,

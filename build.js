@@ -69,6 +69,7 @@ const zijbalk = (slug, S) => {
   const z = S.zijbalk;
   const links = z.links.filter(([u]) => u !== slug);
   return `<aside class="zij">
+${z.besparenKop ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/deals/">${z.besparenKnop} →</a></div>` : ''}
 <div class="blok"><h2>${z.meer}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
 <div class="blok"><h2>${z.bijgewerkt(params.JAAR)}</h2><p>${z.bronnen}</p></div>
 <div class="blok"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst}</p></div>
@@ -124,12 +125,18 @@ function snelcheckHtml(taal) {
 function onderdelenHtml() {
   const o = (klasse, url, ico, titel, tekst, meer, nieuw = '') =>
     `<a class="onderdeel o-${klasse}" href="${url}">${nieuw ? `<span class="o-nieuw">${nieuw}</span>` : ''}<span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
-  return `<section class="onderdelen" aria-labelledby="onderdelen-kop">
-<h2 id="onderdelen-kop">Meer dan toeslagen</h2>
-<p>ToeslagBuddy helpt je met alles rond geld en regelzaken. Onafhankelijk, in gewone taal, en je gegevens blijven van jou.</p>
+  return `<section class="visie" aria-labelledby="visie-kop">
+<h2 id="visie-kop">Meer overhouden van je maand</h2>
+<p class="visie-intro">Er zijn twee knoppen waar je aan kunt draaien: <strong>geld erbij</strong> en <strong>kosten omlaag</strong>. ToeslagBuddy helpt met allebei: onafhankelijk, in gewone taal, en je gegevens blijven van jou.</p>
+<div class="visie-raster">
+<a class="pijler pijler-erbij" href="#check"><span class="pijler-label">Geld erbij</span><strong>Toeslagen die je laat liggen</strong><span>Zorgtoeslag, huurtoeslag en geld voor je kinderen. Ook met terugwerkende kracht, tot 1 september van het jaar erna.</span><span class="pijler-actie">Check in 2 minuten ${icoon('pijl', 'klein')}</span></a>
+<a class="pijler pijler-omlaag" href="/deals/"><span class="pijler-label">Kosten omlaag</span><strong>Vaste lasten en slim kopen</strong><span>Zorgverzekering, energie en internet vergelijken, en echte prijzen bij ruim 15 winkels: geen nep-korting.</span><span class="pijler-actie">Naar Besparen ${icoon('pijl', 'klein')}</span></a>
+</div>
+</section>
+<section class="onderdelen" aria-labelledby="onderdelen-kop">
+<h2 id="onderdelen-kop">Ook voor</h2>
 <div class="onderdelen-raster">
 ${o('familie', '/familie/', 'familie', 'Samen de zaken van je ouders regelen', 'Eén gedeelde regelkamer voor de familie: termijnen, brieven, geld en afspraken. Tot en met de afwikkeling na een overlijden.', 'Naar Familie', 'Nieuw')}
-${o('deals', '/deals/', 'label', 'Echte deals, eerlijk berekend', 'We vergelijken de prijs van vandaag met wat een product meestal kost, inclusief verzendkosten. Met bewijs.', 'Naar Besparen')}
 ${o('pro', '/pro/', 'koffer', 'Voor bewindvoerders en budgetcoaches', 'Controleer in één keer voor al je cliënten of ze toeslagen missen of moeten terugbetalen.', 'Naar Professionals')}
 ${o('pro', '/zzp-toeslagen/', 'grafiek', 'Toeslagbewaker voor zzp’ers', 'Wisselend inkomen? Zie per maand of je toeslagen nog kloppen en voorkom terugbetalen.', 'Naar Zzp')}
 </div>

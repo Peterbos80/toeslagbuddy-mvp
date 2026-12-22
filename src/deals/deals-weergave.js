@@ -149,7 +149,7 @@ export function kaartHtml(d, nu = Date.now()) {
 <h3><a href="${esc(d.pagina)}">${titel}</a></h3>
 <p class="deal-winkel">${vlucht ? 'met' : 'bij'} <strong>${esc(d.winkel || '–')}</strong>${d.winkelsNu > 1 ? ` · ${d.winkelsNu} winkels vergeleken` : ''}</p>
 <p class="deal-prijs"><span class="totaal">${esc(euroTekst(d.totaal))}</span> ${verzend}</p>
-<p class="deal-gangbaar">Gangbare prijs: <strong>${esc(euroTekst(d.gangbaar))}</strong>${d.laagste30 ? ` · laagste 30 dagen ${esc(euroTekst(d.laagste30))}` : ''}</p>
+${d.gangbaar ? `<p class="deal-gangbaar">Gangbare prijs: <strong>${esc(euroTekst(d.gangbaar))}</strong>${d.laagste30 ? ` · laagste 30 dagen ${esc(euroTekst(d.laagste30))}` : ''}</p>` : `<p class="deal-gangbaar deal-nieuw">Nieuw gevolgd${d.dagen ? ` (${d.dagen} dag${d.dagen === 1 ? '' : 'en'})` : ''}: na een week zie je of dit een echte deal is.</p>`}
 <div class="deal-badges">${kortingBadge(d)}${d.verdacht ? '<span class="badge badge-let">Verdacht laag: check de winkel</span>' : ''}</div>
 ${nep}
 ${sparklineSvg(d.spark, { gangbaar: d.gangbaar })}

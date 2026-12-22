@@ -57,5 +57,9 @@ export const axeBron = await readFile(require.resolve('axe-core/axe.min.js'), 'u
 export async function paginas() {
   const xml = await readFile(join(DIST, 'sitemap.xml'), 'utf8');
   const extra = ['/instagram/', '/404.html', '/pro/aanmelden/', '/pro/inloggen/', '/pro/app/', '/pro/voorwaarden/', '/beheer/'];
-  return [...xml.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]).concat(extra);
+  const alle = [...xml.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  // DealBuddy-productpagina's (honderden, allemaal hetzelfde sjabloon): een vaste steekproef
+  const producten = alle.filter((u) => u.startsWith('/deals/p/'));
+  const steek = producten.length <= 12 ? producten : Array.from({ length: 12 }, (_, i) => producten[Math.floor((i * producten.length) / 12)]);
+  return alle.filter((u) => !u.startsWith('/deals/p/')).concat(steek, extra);
 }
