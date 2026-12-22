@@ -188,8 +188,8 @@ Vanaf dan: elke week 4 posts om 19:00, en elke maandag schrijft een AI-agent nie
 2. **Productfeeds:** vraag in Daisycon/TradeTracker bij winkels in parfum, elektronica en huishouden de **productfeed** aan. Kopieer de feed-url's (één per regel):
    - Daisycon → GitHub-secret **`DAISYCON_FEED_URLS`**;
    - TradeTracker → GitHub-secret **`TRADETRACKER_FEED_URLS`**.
-3. **Deal-jager aan:** GitHub-variabele **`DEALS_JAGER`** = `aan`. De jager bezoekt elk uur de winkels uit `data/deals/winkels.json` en houdt zich altijd aan hun robots.txt.
-4. **Demo uit:** pas als stap 2 of 3 draait: GitHub-variabele **`DEALS_DEMO`** = `uit`.
+3. **Deal-jager:** staat sinds 22 december standaard aan. Hij bezoekt elk uur de winkels uit `data/deals/winkels.json` en houdt zich altijd aan hun robots.txt. Uitzetten kan met GitHub-variabele **`DEALS_JAGER`** = `uit`.
+4. **Demo:** gaat vanzelf uit zodra de jager of een feed echte prijzen levert.
 5. **Prijsalarmen met account** werken vanzelf zodra stap 8 (incl. 8.6) klaar is.
 
 Eerlijk: een echte deal heeft minstens 30 dagen prijsgeschiedenis nodig. De eerste maand verzamelt de jager vooral; daarna verschijnen de echte deals op de site.

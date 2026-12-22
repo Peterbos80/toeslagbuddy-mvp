@@ -1,6 +1,6 @@
 name: DealBuddy-agents (prijzen verzamelen)
 
-# Elk uur: de jager (8 shards, alleen als repo-variabele DEALS_JAGER = 'aan'),
+# Elk uur: de jager (8 shards; staat aan, tenzij repo-variabele DEALS_JAGER = 'uit'),
 # een verse check van alarm-producten, dan verzamelen (feeds, vluchten, demo),
 # bewijsmail (meld.js) en de jachten met account. De historie gaat naar git;
 # de site wordt om de paar uur opnieuw gepubliceerd (met alle tests).
@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   jager:
-    if: vars.DEALS_JAGER == 'aan'
+    if: vars.DEALS_JAGER != 'uit'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
