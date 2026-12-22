@@ -15,6 +15,10 @@ on:
         description: 'Meteen campagnes kiezen en aanmelden'
         type: boolean
         default: true
+      afmelden:
+        description: 'Optioneel: afmelden voor campagnes (namen of ID''s, komma''s ertussen)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -47,6 +51,14 @@ jobs:
         run: |
           set -o pipefail
           node scripts/partners/tradetracker.js --test | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Afmelden voor campagnes die niet passen
+        if: inputs.afmelden != ''
+        env:
+          AFMELDEN: ${{ inputs.afmelden }}
+        run: |
+          set -o pipefail
+          echo "### Afmelden" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/partners/tradetracker.js --afmelden "$AFMELDEN" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Eerste ronde (campagnes kiezen en aanmelden)
         if: inputs.eerste_ronde
         run: |

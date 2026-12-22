@@ -25,12 +25,15 @@ export const UIT = join(ROOT, 'data/partners/tradetracker.json');
 
 // ── Welke campagnes passen bij welk partnerblok ──
 export const ONDERWERPEN = {
-  zorgverzekering: { zoek: ['zorgverzekering', 'zorgverzekeringen'], past: /zorgverzeker|zorgpolis|ziektekosten|basisverzekering|zorgvergelijk/i },
-  energie: { zoek: ['energie', 'energieleverancier'], past: /energie|stroom|energiecontract|groene stroom/i },
-  internet: { zoek: ['internet', 'glasvezel'], past: /internet|glasvezel|tv[- ]?abonnement|wifi/i },
-  kinderopvang: { zoek: ['kinderopvang'], past: /kinderopvang|gastouder|bso\b|buitenschoolse/i },
-  boekhouden: { zoek: ['boekhouden', 'boekhoudprogramma'], past: /boekhoud|facturatie|facturen|administratie/i },
-  belastinghulp: { zoek: ['belastingaangifte', 'aangifte'], past: /aangifte|belastingaangifte|belastinghulp|belastingadvies/i },
+  // past: moet in naam, url of categorie staan; staat het alleen in de omschrijving,
+  // dan moet ook de categorie bij 'branche' passen (anders tellen webshops die
+  // toevallig 'energie' of 'internet' noemen ook mee)
+  zorgverzekering: { zoek: ['zorgverzekering', 'zorgverzekeringen'], past: /zorgverzeker|zorgpolis|ziektekosten|basisverzekering|zorgvergelijk/i, branche: /verzeker|insurance|zorg|financ|vergelijk/i },
+  energie: { zoek: ['energie', 'energieleverancier'], past: /energie|stroom|energiecontract|groene stroom/i, branche: /energie|nuts|utilit|vergelijk|duurzaam/i },
+  internet: { zoek: ['internet', 'glasvezel'], past: /internet|glasvezel|tv[- ]?abonnement|wifi/i, branche: /telecom|internet|mobiel|telefo|tv\b|vergelijk/i },
+  kinderopvang: { zoek: ['kinderopvang'], past: /kinderopvang|gastouder|bso\b|buitenschoolse/i, branche: /kinderopvang|opvang|onderwijs|gezin/i },
+  boekhouden: { zoek: ['boekhouden', 'boekhoudprogramma'], past: /boekhoud|facturatie|facturen|administratie/i, branche: /software|zakelijk|b2b|financ|administratie/i },
+  belastinghulp: { zoek: ['belastingaangifte', 'aangifte'], past: /aangifte|belastingaangifte|belastinghulp|belastingadvies/i, branche: /financ|belasting|advies|dienst/i },
 };
 // Nooit, ook niet als de commissie hoog is
 export const UITGESLOTEN = /casino|gokken|\bgok|wedden|betting|poker|loterij|lening|krediet|geld lenen|flitskrediet|minilening|creditcard|crypto|bitcoin|forex|trading|beleggen|aandelen|dating|erotiek|adult|sexy/i;
@@ -164,6 +167,7 @@ export function maakClient({ customerID, passphrase, haal = fetch, url = 'https:
     sites: () => roep('getAffiliateSites', { options: {} }, true),
     campagnes: (siteID, opties) => roep('getCampaigns', { affiliateSiteID: siteID, options: opties }, true),
     aanmelden: (siteID, campaignID) => roep('changeCampaignSubscription', { affiliateSiteID: siteID, campaignID, subscriptionAction: 'subscribe' }),
+    afmelden: (siteID, campaignID) => roep('changeCampaignSubscription', { affiliateSiteID: siteID, campaignID, subscriptionAction: 'unsubscribe' }),
     feeds: (siteID) => roep('getFeeds', { affiliateSiteID: siteID, options: { assignmentStatus: 'accepted' } }, true),
   };
 }
@@ -176,6 +180,17 @@ export const vergoeding = (c) => {
   return Math.max(getal(k.leadCommission), getal(k.saleCommissionFixed), getal(k.fixedCommission), getal(k.saleCommissionVariable));
 };
 const tekstVanCampagne = (c) => [c.name, c.URL, c.info?.campaignDescription, c.info?.shopDescription, c.info?.targetGroup, c.info?.category?.name].filter(Boolean).join(' ');
+const categorieVan = (c) => {
+  const sub = c.info?.subCategories;
+  const subs = Array.isArray(sub) ? sub.map((x) => x?.name) : sub && typeof sub === 'object' ? Object.values(sub).map((x) => x?.name || x) : [];
+  return [c.info?.category?.name, ...subs].filter((x) => typeof x === 'string').join(' ');
+};
+// Past de campagne bij het onderwerp? Eerst naam, url en categorie; alleen-in-de-omschrijving telt pas als de branche klopt
+export function pastBij(c, o) {
+  const kern = [c.name, c.URL, categorieVan(c)].filter(Boolean).join(' ');
+  if (o.past.test(kern)) return true;
+  return o.past.test(tekstVanCampagne(c)) && !!o.branche && o.branche.test(categorieVan(c));
+}
 export function actief(c, vandaag = new Date()) {
   const stop = c.info?.stopDate;
   return !stop || new Date(stop) >= vandaag;
@@ -185,7 +200,7 @@ export function actief(c, vandaag = new Date()) {
 export function kies(campagnes, onderwerp, vandaag = new Date()) {
   const o = ONDERWERPEN[onderwerp];
   return campagnes
-    .filter((c) => c && c.ID && o.past.test(tekstVanCampagne(c)) && !UITGESLOTEN.test(tekstVanCampagne(c)) && actief(c, vandaag))
+    .filter((c) => c && c.ID && pastBij(c, o) && !UITGESLOTEN.test(tekstVanCampagne(c)) && actief(c, vandaag))
     .sort((a, b) => vergoeding(b) - vergoeding(a) || String(a.name).localeCompare(String(b.name)));
 }
 
@@ -232,6 +247,23 @@ async function main() {
     return;
   }
 
+  // Afmelden voor campagnes die toch niet passen: --afmelden "Naam A,Naam B" (of campagne-ID's)
+  const ai = process.argv.indexOf('--afmelden');
+  if (ai > -1) {
+    const wie = String(process.argv[ai + 1] || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const gezien = new Map();
+    for (const st of ['pending', 'accepted']) for (const c of (await tt.campagnes(site, { assignmentStatus: st, limit: 100 })) || []) gezien.set(String(c.ID), c);
+    for (const c of gezien.values()) {
+      if (!wie.includes(String(c.ID)) && !wie.includes(String(c.name).toLowerCase())) continue;
+      try {
+        await tt.afmelden(site, Number(c.ID));
+        console.log(`✓ Afgemeld: ${c.name} (campagne ${c.ID})`);
+      } catch (e) {
+        console.log(`✗ ${c.name}: ${e.message}`);
+      }
+    }
+    return;
+  }
   if (alleenFeeds) {
     for (const f of (await tt.feeds(site)) || []) if (veiligeLink(f.URL) || /^http:\/\/pf\.tradetracker\.net\//.test(f.URL || '')) console.log(f.URL);
     return;
@@ -252,7 +284,7 @@ async function main() {
     }
     try {
       await tt.aanmelden(site, a.id);
-      console.log(`✓ Aangemeld: ${a.naam} [${a.onderwerp}]`);
+      console.log(`✓ Aangemeld: ${a.naam} (campagne ${a.id}) [${a.onderwerp}]`);
     } catch (e) {
       console.log(`✗ ${a.naam}: ${e.message}`);
     }

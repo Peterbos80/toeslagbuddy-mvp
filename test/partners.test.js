@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { envelop, naarObject, ontleed, lijstVan, wsdlInfo, maakClient, kies, plan, vergoeding, veiligeLink } from '../scripts/partners/tradetracker.js';
+import { envelop, naarObject, ontleed, lijstVan, wsdlInfo, maakClient, pastBij, ONDERWERPEN, kies, plan, vergoeding, veiligeLink } from '../scripts/partners/tradetracker.js';
 import { koppelPartners } from '../src/site/partners.js';
 
 const camp = (ID, name, status = 'notsignedup', extra = {}) => ({ ID: String(ID), name, URL: `https://${name.toLowerCase().replace(/\W/g, '')}.example`, info: { campaignDescription: extra.omschrijving || '', assignmentStatus: status, trackingURL: status === 'accepted' ? `https://tc.tradetracker.net/?c=${ID}&m=0&a=1&r=&u=` : '', commission: { leadCommission: String(extra.lead || 0) }, stopDate: extra.stop || '' } });
@@ -83,4 +83,13 @@ test('partneragent: gevonden links vullen de site aan; een eigen link gaat voor'
   assert.equal(config.partners.zorgverzekering.url, 'https://eigen.example/link');
   assert.equal(config.partners.internet.url, '');
   assert.deepEqual(uit, ['energie (tradetracker)']);
+});
+
+test('partneragent: een webshop die toevallig "energie" of "kinderopvang" noemt telt niet mee', () => {
+  const c = (name, cat, omschrijving) => ({ ID: '9', name, URL: 'https://x.example', info: { category: { name: cat }, campaignDescription: omschrijving } });
+  assert.equal(pastBij(c('Loxam.nl', 'Zakelijk & Bouw', 'Verhuur van aggregaten voor energie op de bouwplaats'), ONDERWERPEN.energie), false);
+  assert.equal(pastBij(c('Sunweb Winter', 'Reizen', 'Wintersport met kinderopvang in het hotel'), ONDERWERPEN.kinderopvang), false);
+  assert.equal(pastBij(c('heritage-hype.com', 'Mode', 'Bestel snel via internet'), ONDERWERPEN.internet), false);
+  assert.equal(pastBij(c('Energiek.nl', 'Energie', ''), ONDERWERPEN.energie), true);
+  assert.equal(pastBij(c('Overstappen.nl', 'Energie & Telecom', 'Vergelijk internet en energie'), ONDERWERPEN.internet), true);
 });
