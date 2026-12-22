@@ -1,0 +1,211 @@
+// Partneragent voor TradeTracker: zoekt passende campagnes, meldt de site
+// daarvoor aan, en zet de links van goedgekeurde campagnes in
+// data/partners/tradetracker.json. De site gebruikt die links in de
+// partnerblokken (een link die je zelf in site.config.js zet, gaat altijd voor).
+//
+// Gebruikt de officiële SOAP-API voor affiliates (https://ws.tradetracker.com/soap/affiliate).
+// Geheimen (alleen als GitHub-secret): TRADETRACKER_CUSTOMER_ID, TRADETRACKER_PASSPHRASE.
+// Optioneel: TRADETRACKER_SITE_ID (anders de eerste goedgekeurde site).
+//
+//   node scripts/partners/tradetracker.js [--droog] [--feeds]
+//   --droog  alleen tonen wat het zou doen (niets aanmelden, niets schrijven)
+//   --feeds  de url's van goedgekeurde productfeeds afdrukken (voor DealBuddy), één per regel
+//
+// Bewust NIET: opbrengsten of transacties opslaan (de repository is openbaar),
+// en nooit campagnes over leningen, gokken, crypto of beleggen (doelgroep: lage inkomens).
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ontsnap } from '../deals/xml.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const NS = 'https://ws.tradetracker.com/soap/affiliate';
+export const UIT = join(ROOT, 'data/partners/tradetracker.json');
+
+// ── Welke campagnes passen bij welk partnerblok ──
+export const ONDERWERPEN = {
+  zorgverzekering: { zoek: ['zorgverzekering', 'zorgverzekeringen'], past: /zorgverzeker|zorgpolis|ziektekosten|basisverzekering|zorgvergelijk/i },
+  energie: { zoek: ['energie', 'energieleverancier'], past: /energie|stroom|energiecontract|groene stroom/i },
+  internet: { zoek: ['internet', 'glasvezel'], past: /internet|glasvezel|tv[- ]?abonnement|wifi/i },
+  kinderopvang: { zoek: ['kinderopvang'], past: /kinderopvang|gastouder|bso\b|buitenschoolse/i },
+  boekhouden: { zoek: ['boekhouden', 'boekhoudprogramma'], past: /boekhoud|facturatie|facturen|administratie/i },
+  belastinghulp: { zoek: ['belastingaangifte', 'aangifte'], past: /aangifte|belastingaangifte|belastinghulp|belastingadvies/i },
+};
+// Nooit, ook niet als de commissie hoog is
+export const UITGESLOTEN = /casino|gokken|\bgok|wedden|betting|poker|loterij|lening|krediet|geld lenen|flitskrediet|minilening|creditcard|crypto|bitcoin|forex|trading|beleggen|aandelen|dating|erotiek|adult|sexy/i;
+const MAX_PER_ONDERWERP = 2;
+const MAX_AANMELDINGEN_PER_RUN = 8;
+
+// ── SOAP ──
+const xmlEsc = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]);
+function waarde(naam, v) {
+  if (v === undefined || v === null) return '';
+  if (typeof v === 'object') return `<${naam}>${Object.entries(v).map(([k, x]) => waarde(k, x)).join('')}</${naam}>`;
+  return `<${naam}>${xmlEsc(v)}</${naam}>`;
+}
+export function envelop(methode, params) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="${NS}" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><SOAP-ENV:Body><ns1:${methode}>${Object.entries(params).map(([k, v]) => waarde(k, v)).join('')}</ns1:${methode}></SOAP-ENV:Body></SOAP-ENV:Envelope>`;
+}
+
+// Kleine XML-lezer die hoofdletters bewaart (SOAP-velden heten bijv. assignmentStatus).
+// Geen DTD's of entiteiten van buiten.
+export function ontleed(xml) {
+  const wortel = { naam: '#wortel', kinderen: [], tekst: '' };
+  const stapel = [wortel];
+  const re = /<!\[CDATA\[([\s\S]*?)\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>|<\/\s*([\w:.-]+)\s*>|<([\w:.-]+)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|([^<]+)/g;
+  let m;
+  while ((m = re.exec(String(xml)))) {
+    const top = stapel.at(-1);
+    if (m[1] !== undefined) top.tekst += m[1];
+    else if (m[2]) {
+      const naam = m[2].split(':').pop();
+      const i = stapel.map((k) => k.naam).lastIndexOf(naam);
+      if (i > 0) stapel.length = i;
+    } else if (m[3]) {
+      const k = { naam: m[3].split(':').pop(), kinderen: [], tekst: '' };
+      top.kinderen.push(k);
+      if (!m[5]) stapel.push(k);
+    } else if (m[6] !== undefined) top.tekst += ontsnap(m[6]);
+  }
+  return wortel;
+}
+const zoek = (k, naam) => {
+  if (k.naam === naam) return k;
+  for (const c of k.kinderen) {
+    const r = zoek(c, naam);
+    if (r) return r;
+  }
+  return null;
+};
+
+// SOAP-knoop → gewoon object; arrays (met <item>) → lijst
+export function naarObject(k) {
+  if (!k) return null;
+  const items = k.kinderen.filter((c) => c.naam === 'item');
+  if (items.length && items.length === k.kinderen.length) return items.map(naarObject);
+  if (!k.kinderen.length) return k.tekst.trim();
+  const uit = {};
+  for (const c of k.kinderen) uit[c.naam] = naarObject(c);
+  return uit;
+}
+
+export function maakClient({ customerID, passphrase, haal = fetch, url = 'https://ws.tradetracker.com/soap/affiliate' }) {
+  let koekje = '';
+  const roep = async (methode, params = {}) => {
+    const r = await haal(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/xml; charset=utf-8', SOAPAction: `"${NS}/${methode}"`, ...(koekje ? { Cookie: koekje } : {}) },
+      body: envelop(methode, params),
+    });
+    const tekst = await r.text();
+    const zet = r.headers?.get?.('set-cookie');
+    if (zet) koekje = zet.split(',').map((c) => c.split(';')[0].trim()).filter((c) => c.includes('=')).join('; ');
+    const doc = ontleed(tekst);
+    const fout = zoek(doc, 'Fault');
+    if (fout || !r.ok) throw new Error(`TradeTracker ${methode}: ${fout ? (zoek(fout, 'faultstring')?.tekst || '').trim() : `HTTP ${r.status}`}`.replaceAll(passphrase || '\u0000', '…'));
+    const antwoord = zoek(doc, `${methode}Response`);
+    return antwoord && antwoord.kinderen[0] ? naarObject(antwoord.kinderen[0]) : null;
+  };
+  return {
+    inloggen: () => roep('authenticate', { customerID, passphrase, sandbox: 'false', locale: 'nl_NL', demo: 'false' }),
+    sites: () => roep('getAffiliateSites', {}),
+    campagnes: (siteID, opties) => roep('getCampaigns', { affiliateSiteID: siteID, options: opties }),
+    aanmelden: (siteID, campaignID) => roep('changeCampaignSubscription', { affiliateSiteID: siteID, campaignID, subscriptionAction: 'subscribe' }),
+    feeds: (siteID) => roep('getFeeds', { affiliateSiteID: siteID, options: { assignmentStatus: 'accepted' } }),
+  };
+}
+
+// ── Keuze ──
+const getal = (x) => Number(String(x ?? '').replace(',', '.')) || 0;
+// Vaste vergoeding per lead of verkoop telt het zwaarst; een percentage telt als € 1 per procent
+export const vergoeding = (c) => {
+  const k = c?.info?.commission || {};
+  return Math.max(getal(k.leadCommission), getal(k.saleCommissionFixed), getal(k.fixedCommission), getal(k.saleCommissionVariable));
+};
+const tekstVanCampagne = (c) => [c.name, c.URL, c.info?.campaignDescription, c.info?.shopDescription, c.info?.targetGroup, c.info?.category?.name].filter(Boolean).join(' ');
+export function actief(c, vandaag = new Date()) {
+  const stop = c.info?.stopDate;
+  return !stop || new Date(stop) >= vandaag;
+}
+
+/** Per onderwerp de beste campagnes: passend, niet uitgesloten, actief, hoogste vergoeding eerst. */
+export function kies(campagnes, onderwerp, vandaag = new Date()) {
+  const o = ONDERWERPEN[onderwerp];
+  return campagnes
+    .filter((c) => c && c.ID && o.past.test(tekstVanCampagne(c)) && !UITGESLOTEN.test(tekstVanCampagne(c)) && actief(c, vandaag))
+    .sort((a, b) => vergoeding(b) - vergoeding(a) || String(a.name).localeCompare(String(b.name)));
+}
+
+/** Wat te doen: welke aanmelden, en welke link per onderwerp (goedgekeurd, hoogste vergoeding). */
+export function plan(campagnes, vandaag = new Date()) {
+  const aanmelden = [];
+  const links = {};
+  for (const onderwerp of Object.keys(ONDERWERPEN)) {
+    const passend = kies(campagnes, onderwerp, vandaag);
+    const goed = passend.filter((c) => c.info?.assignmentStatus === 'accepted' && c.info?.trackingURL);
+    if (goed.length) links[onderwerp] = { url: goed[0].info.trackingURL, campagne: goed[0].name, id: Number(goed[0].ID) };
+    const lopend = passend.filter((c) => ['accepted', 'pending'].includes(c.info?.assignmentStatus)).length;
+    for (const c of passend.filter((c) => (c.info?.assignmentStatus || 'notsignedup') === 'notsignedup').slice(0, Math.max(0, MAX_PER_ONDERWERP - lopend))) {
+      if (!aanmelden.some((a) => a.id === Number(c.ID))) aanmelden.push({ id: Number(c.ID), naam: c.name, onderwerp });
+    }
+  }
+  return { aanmelden: aanmelden.slice(0, MAX_AANMELDINGEN_PER_RUN), links };
+}
+
+// Alleen https-links van TradeTracker zelf of van de adverteerder; nooit iets vreemds in de site
+export const veiligeLink = (u) => /^https:\/\/[\w.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(u || '');
+
+async function main() {
+  const droog = process.argv.includes('--droog');
+  const alleenFeeds = process.argv.includes('--feeds');
+  const { TRADETRACKER_CUSTOMER_ID: id, TRADETRACKER_PASSPHRASE: sleutel, TRADETRACKER_SITE_ID: siteVast } = process.env;
+  if (!id || !sleutel) {
+    if (!alleenFeeds) console.log('Geen TRADETRACKER_CUSTOMER_ID/TRADETRACKER_PASSPHRASE: niets gedaan.');
+    return;
+  }
+  const tt = maakClient({ customerID: id, passphrase: sleutel });
+  await tt.inloggen();
+  const sites = (await tt.sites()) || [];
+  const site = siteVast ? Number(siteVast) : Number((sites.find((s) => s.info?.status === 'accepted') || sites[0])?.ID);
+  if (!site) throw new Error('Geen site gevonden in TradeTracker. Is toeslagbuddy.nl al toegevoegd en goedgekeurd?');
+
+  if (alleenFeeds) {
+    for (const f of (await tt.feeds(site)) || []) if (veiligeLink(f.URL) || /^http:\/\/pf\.tradetracker\.net\//.test(f.URL || '')) console.log(f.URL);
+    return;
+  }
+
+  // Alle campagnes per zoekwoord (TradeTracker zoekt op naam en omschrijving)
+  const gezien = new Map();
+  for (const o of Object.values(ONDERWERPEN)) {
+    for (const q of o.zoek) for (const c of (await tt.campagnes(site, { query: q, limit: 100 })) || []) gezien.set(String(c.ID), c);
+  }
+  const campagnes = [...gezien.values()];
+  const p = plan(campagnes);
+  console.log(`${campagnes.length} campagnes bekeken voor site ${site}`);
+  for (const a of p.aanmelden) {
+    if (droog) {
+      console.log(`(droog) zou aanmelden: ${a.naam} [${a.onderwerp}]`);
+      continue;
+    }
+    try {
+      await tt.aanmelden(site, a.id);
+      console.log(`✓ Aangemeld: ${a.naam} [${a.onderwerp}]`);
+    } catch (e) {
+      console.log(`✗ ${a.naam}: ${e.message}`);
+    }
+  }
+  const links = Object.fromEntries(Object.entries(p.links).filter(([, l]) => veiligeLink(l.url)));
+  for (const [k, l] of Object.entries(links)) console.log(`→ ${k}: ${l.campagne}`);
+  if (droog) return;
+  const oud = existsSync(UIT) ? JSON.parse(readFileSync(UIT, 'utf8')) : {};
+  if (JSON.stringify(oud.links || {}) === JSON.stringify(links)) {
+    console.log('Links ongewijzigd.');
+    return;
+  }
+  mkdirSync(dirname(UIT), { recursive: true });
+  writeFileSync(UIT, JSON.stringify({ bijgewerkt: new Date().toISOString().slice(0, 10), links }, null, 1) + '\n');
+  console.log('✓ data/partners/tradetracker.json bijgewerkt');
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) await main();

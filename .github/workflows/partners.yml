@@ -1,0 +1,40 @@
+name: Partneragent (campagnes kiezen en aanmelden)
+
+# Elke dag: passende campagnes zoeken bij TradeTracker, de site aanmelden,
+# en de links van goedgekeurde campagnes in data/partners/ zetten. Daarna
+# bouwt en publiceert de site zichzelf (met alle tests).
+# Geheimen: TRADETRACKER_CUSTOMER_ID, TRADETRACKER_PASSPHRASE (optioneel TRADETRACKER_SITE_ID).
+# Zonder geheimen doet deze workflow niets.
+
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: partners
+  cancel-in-progress: false
+
+jobs:
+  partners:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: TradeTracker
+        env:
+          TRADETRACKER_CUSTOMER_ID: ${{ secrets.TRADETRACKER_CUSTOMER_ID }}
+          TRADETRACKER_PASSPHRASE: ${{ secrets.TRADETRACKER_PASSPHRASE }}
+          TRADETRACKER_SITE_ID: ${{ secrets.TRADETRACKER_SITE_ID }}
+        run: node scripts/partners/tradetracker.js
+      - name: Nieuwe links bewaren
+        run: |
+          git config user.name "toeslagbuddy-partners"
+          git config user.email "partners@users.noreply.github.com"
+          git add data/partners
+          git diff --cached --quiet || (git commit -m "Partners: links bijgewerkt $(date +%F)" && git push)

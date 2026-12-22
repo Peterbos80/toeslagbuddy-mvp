@@ -79,10 +79,22 @@ jobs:
         with:
           pattern: deals-*
           path: uit-jager
+      - name: Productfeeds van goedgekeurde TradeTracker-campagnes (via de API)
+        continue-on-error: true
+        env:
+          TRADETRACKER_CUSTOMER_ID: ${{ secrets.TRADETRACKER_CUSTOMER_ID }}
+          TRADETRACKER_PASSPHRASE: ${{ secrets.TRADETRACKER_PASSPHRASE }}
+          TRADETRACKER_SITE_ID: ${{ secrets.TRADETRACKER_SITE_ID }}
+        run: |
+          {
+            echo 'TT_API_FEEDS<<EINDE_FEEDS'
+            node scripts/partners/tradetracker.js --feeds
+            echo 'EINDE_FEEDS'
+          } >> "$GITHUB_ENV"
       - name: Verzamelen (feeds, vluchten, jager; demo zolang er geen echte bron is)
         env:
           DAISYCON_FEED_URLS: ${{ secrets.DAISYCON_FEED_URLS }}
-          TRADETRACKER_FEED_URLS: ${{ secrets.TRADETRACKER_FEED_URLS }}
+          TRADETRACKER_FEED_URLS: ${{ secrets.TRADETRACKER_FEED_URLS || env.TT_API_FEEDS }}
           AWIN_FEED_URLS: ${{ secrets.AWIN_FEED_URLS }}
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           TRAVELPAYOUTS_MARKER: ${{ vars.TRAVELPAYOUTS_MARKER }}

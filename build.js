@@ -5,6 +5,9 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from './site.config.js';
+import { koppelPartners } from './src/site/partners.js';
+// Automatisch gevonden partnerlinks (data/partners) aanvullen vóór het bouwen
+const partnersGekoppeld = koppelPartners(config);
 import * as params from './src/calc/params.js';
 import { pages as pagesNl, nieuws } from './src/site/pages.js';
 import { pagesEn } from './src/site/pages-en.js';
@@ -328,6 +331,7 @@ AddType text/javascript .js
 `,
 );
 
+if (partnersGekoppeld.length) console.log(`✓ Partnerlinks van de partneragent: ${partnersGekoppeld.join(', ')}`);
 console.log(`✓ ${pages.length} pagina's gebouwd in dist/ (versie ${versie}), plus ${deals.paginas.length} DealBuddy-pagina's met ${deals.aantal} deals en ${familie.paginas.length} Familie-pagina's (${familie.regels} regels, ${familie.gidsen} gidsen)`);
 
 // security.txt (RFC 9116) moet een geldige 'Expires' hebben

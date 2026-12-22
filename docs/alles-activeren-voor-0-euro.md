@@ -77,6 +77,20 @@ Dit adres gebruik je voor alle accounts hieronder.
 
 ---
 
+### Stap 6b. TradeTracker automatisch laten werken (5 min, na goedkeuring van je site)
+
+Vanaf dan kiest de **partneragent** elke ochtend zelf passende campagnes (zorgverzekering, energie, internet, kinderopvang, boekhouden, aangifte), meldt de site aan en zet de links van goedgekeurde campagnes in de site. Nooit campagnes over leningen, gokken, crypto of beleggen. Productfeeds van goedgekeurde winkels gaan automatisch naar Besparen.
+
+1. Log in op **https://affiliate.tradetracker.com** → menu **Account** (of **Tools**) → **Web Services** (in het Engels: *Web Services*).
+2. Daar staat je **Customer ID** (een getal) → GitHub-secret **`TRADETRACKER_CUSTOMER_ID`**.
+3. Klik op *Creëer sleutel / Create passphrase* en kopieer de **passphrase** → GitHub-secret **`TRADETRACKER_PASSPHRASE`**. Deze is geheim.
+4. Optioneel: het **ID van je site** (Account → Mijn sites) → GitHub-secret **`TRADETRACKER_SITE_ID`**. Zonder neemt de agent de eerste goedgekeurde site.
+5. GitHub → Actions → **Partneragent (campagnes kiezen en aanmelden)** → *Run workflow*. Daarna draait hij elke ochtend vanzelf.
+
+Adverteerders beoordelen elke aanmelding zelf; dat duurt een paar dagen. Pas na goedkeuring verschijnt de link op de site. Een link die je zelf in `site.config.js` zet, gaat altijd voor.
+
+---
+
 ## Deel C. Mail en accounts op de site (dag 3, ongeveer 45 min)
 
 ### Stap 7. Brevo: mail versturen vanaf de site (20 min)
