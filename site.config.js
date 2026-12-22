@@ -37,6 +37,10 @@ export default {
     indexnowSleutel: '32a0a0b283390f0207c2e4ff52850c18',
     google: '', // Search Console → HTML-tag → de waarde van content="…"
     bing: '', // Bing Webmaster Tools → de waarde van content="…"
+    // Overige verificatie-meta-tags (bijv. van een partnernetwerk), op de startpagina
+    extra: [
+      { name: '7a487fee3dd8d74', content: '1379a1855ad3155a2c71bd281ccd3445' }, // partnernetwerk, 22-12-2026
+    ],
   },
 
   // Statistieken zonder cookies (geen cookiebanner nodig).

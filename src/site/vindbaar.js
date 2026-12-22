@@ -64,7 +64,9 @@ export function vingerafdruk(html) {
 export function verificatie(config) {
   const v = config.vindbaar || {};
   const veilig = (s) => /^[\w-]{10,100}$/.test(s || '');
-  return `${veilig(v.google) ? `\n<meta name="google-site-verification" content="${v.google}">` : ''}${veilig(v.bing) ? `\n<meta name="msvalidate.01" content="${v.bing}">` : ''}`;
+  // Overige verificaties (bijv. een partnernetwerk): alleen veilige namen en waarden
+  const extra = (v.extra || []).filter((m) => /^[\w.-]{3,64}$/.test(m.name || '') && veilig(m.content));
+  return `${veilig(v.google) ? `\n<meta name="google-site-verification" content="${v.google}">` : ''}${veilig(v.bing) ? `\n<meta name="msvalidate.01" content="${v.bing}">` : ''}${extra.map((m) => `\n<meta name="${m.name}" content="${m.content}">`).join('')}`;
 }
 
 export const sleutelGeldig = (s) => /^[a-f0-9]{8,128}$/.test(s || '');

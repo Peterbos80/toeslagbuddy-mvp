@@ -45,6 +45,9 @@ test('verificatie: alleen een nette code komt in de pagina', () => {
   assert.equal(verificatie(cfg), '');
   assert.equal(verificatie({ vindbaar: { google: 'abc_DEF-1234567890' } }), '\n<meta name="google-site-verification" content="abc_DEF-1234567890">');
   assert.equal(verificatie({ vindbaar: { google: '"><script>alert(1)</script>', bing: 'kort' } }), '');
+  // Overige verificaties (partnernetwerk): alleen veilige naam en waarde
+  assert.equal(verificatie({ vindbaar: { extra: [{ name: '7a487fee3dd8d74', content: '1379a1855ad3155a2c71bd281ccd3445' }] } }), '\n<meta name="7a487fee3dd8d74" content="1379a1855ad3155a2c71bd281ccd3445">');
+  assert.equal(verificatie({ vindbaar: { extra: [{ name: 'x"><script>', content: '1379a1855ad3155a2c71bd281ccd3445' }, { name: 'ok-naam', content: '<b>' }] } }), '');
   assert.equal(sleutelGeldig('32a0a0b283390f0207c2e4ff52850c18'), true);
   assert.equal(sleutelGeldig('../geheim'), false);
 });
