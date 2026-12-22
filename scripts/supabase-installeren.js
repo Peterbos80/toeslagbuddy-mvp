@@ -114,12 +114,16 @@ export function zetInConfig(tekst, { url, anon }) {
 
 async function main() {
   const e = process.env;
-  const ontbreekt = ['SUPABASE_ACCESS_TOKEN', 'SUPABASE_PROJECT_REF', 'BREVO_API_KEY', 'BREVO_SMTP_USER', 'BREVO_SMTP_KEY', 'DOORSTUUR_EMAIL'].filter((k) => !e[k]);
-  if (ontbreekt.length) {
-    console.log(`Ontbrekende GitHub-secrets: ${ontbreekt.join(', ')}. Zie docs/alles-activeren-voor-0-euro.md, fase 5.`);
+  const nodig = ['SUPABASE_ACCESS_TOKEN', 'SUPABASE_PROJECT_REF'].filter((k) => !e[k]);
+  if (nodig.length) {
+    console.log(`Ontbrekende GitHub-secrets: ${nodig.join(', ')}. Zie docs/alles-activeren-voor-0-euro.md, stap 8.`);
     process.exitCode = 1;
     return;
   }
+  // Brevo (mail) is optioneel: zonder Brevo komen database, live zoeken en de sleutels al
+  // klaar; inloggen per mail en het doorsturen van berichten volgen bij een volgende run.
+  const brevoMist = ['BREVO_API_KEY', 'BREVO_SMTP_USER', 'BREVO_SMTP_KEY', 'DOORSTUUR_EMAIL'].filter((k) => !e[k]);
+  const metBrevo = brevoMist.length === 0;
   const { default: config } = await import('../site.config.js');
   const ref = e.SUPABASE_PROJECT_REF.trim();
   const url = `https://${ref}.supabase.co`;
@@ -130,24 +134,31 @@ async function main() {
   const gedaan = await migreer(api, bestanden);
   console.log(gedaan.length ? `✓ Migraties uitgevoerd: ${gedaan.join(', ')}` : '✓ Database was al bijgewerkt');
 
-  await api.auth(authInstellingen({ site: config.url, smtpUser: e.BREVO_SMTP_USER, smtpKey: e.BREVO_SMTP_KEY, afzender: config.contactEmail }));
-  console.log('✓ Inloggen met een code per mail ingesteld (via Brevo)');
+  if (metBrevo) {
+    await api.auth(authInstellingen({ site: config.url, smtpUser: e.BREVO_SMTP_USER, smtpKey: e.BREVO_SMTP_KEY, afzender: config.contactEmail }));
+    console.log('✓ Inloggen met een code per mail ingesteld (via Brevo)');
+  } else {
+    const a = authInstellingen({ site: config.url, smtpUser: '', smtpKey: '', afzender: config.contactEmail });
+    await api.auth({ site_url: a.site_url, uri_allow_list: a.uri_allow_list, external_email_enabled: true, mailer_otp_length: a.mailer_otp_length, mailer_otp_exp: a.mailer_otp_exp });
+    console.log(`– Inloggen per mail nog zonder Brevo (ontbreekt: ${brevoMist.join(', ')}). Draai deze workflow opnieuw zodra die secrets er zijn.`);
+  }
 
-  const webhook = randomBytes(32).toString('hex');
-  const geheimen = [
-    { name: 'BREVO_API_KEY', value: e.BREVO_API_KEY },
-    { name: 'DOORSTUUR_EMAIL', value: e.DOORSTUUR_EMAIL },
-    { name: 'WEBHOOK_SECRET', value: webhook },
-    { name: 'DEALS_SITE_URL', value: config.url },
-  ];
+  const geheimen = [{ name: 'DEALS_SITE_URL', value: config.url }];
+  let webhook = null;
+  if (metBrevo) {
+    webhook = randomBytes(32).toString('hex');
+    geheimen.push({ name: 'BREVO_API_KEY', value: e.BREVO_API_KEY }, { name: 'DOORSTUUR_EMAIL', value: e.DOORSTUUR_EMAIL }, { name: 'WEBHOOK_SECRET', value: webhook });
+  }
   if (e.TRAVELPAYOUTS_TOKEN) geheimen.push({ name: 'TRAVELPAYOUTS_TOKEN', value: e.TRAVELPAYOUTS_TOKEN });
   if (e.BOL_CLIENT_ID && e.BOL_CLIENT_SECRET) geheimen.push({ name: 'BOL_CLIENT_ID', value: e.BOL_CLIENT_ID }, { name: 'BOL_CLIENT_SECRET', value: e.BOL_CLIENT_SECRET });
   await api.geheimen(geheimen);
-  await api.sql(`insert into private.instellingen (sleutel, waarde) values
+  if (webhook) {
+    await api.sql(`insert into private.instellingen (sleutel, waarde) values
   ('doorstuur_url', ${sqlTekst(`${url}/functions/v1/bericht-doorsturen`)}),
   ('webhook_geheim', ${sqlTekst(webhook)})
 on conflict (sleutel) do update set waarde = excluded.waarde;`);
-  console.log('✓ Geheimen voor de Edge Functions gezet');
+  }
+  console.log(`✓ Geheimen voor de Edge Functions gezet${metBrevo ? '' : ' (zonder mail)'}`);
 
   const sleutels = await api.sleutels();
   const anon = (Array.isArray(sleutels) ? sleutels : []).find((k) => k.name === 'anon')?.api_key;
