@@ -47,7 +47,7 @@ export default {
   // Vul bijvoorbeeld je Plausible-domein in, of je GoatCounter-code.
   analytics: {
     plausibleDomain: '',
-    goatcounterCode: '',
+    goatcounterCode: 'toeslagbuddy',
   },
 
   // Google AdSense. Laat leeg tot je account is goedgekeurd.

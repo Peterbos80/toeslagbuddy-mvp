@@ -57,8 +57,18 @@ create table if not exists toeslagbuddy_installatie.migraties (naam text primary
 
 export async function migreer(api, bestanden) {
   await api.sql(VOORBEREIDING);
+  // Heeft de GitHub-koppeling van Supabase een migratie al uitgevoerd? Dan staat
+  // die in supabase_migrations.schema_migrations (versie = het getal vóór '_').
+  let doorSupabase = [];
+  try {
+    const r = await api.sql(`select version from supabase_migrations.schema_migrations`);
+    doorSupabase = (Array.isArray(r) ? r : []).map((x) => String(x.version));
+  } catch {
+    /* geen GitHub-koppeling gebruikt */
+  }
   const gedaan = [];
   for (const { naam, sql } of bestanden) {
+    if (doorSupabase.includes(naam.split('_')[0])) continue;
     const al = await api.sql(`select 1 from toeslagbuddy_installatie.migraties where naam = ${sqlTekst(naam)}`);
     if (Array.isArray(al) && al.length) continue;
     await api.sql(sql);

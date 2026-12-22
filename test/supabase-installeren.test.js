@@ -44,3 +44,11 @@ test('supabase-installatie: Management API met token en juiste paden', async () 
   assert.equal(verzoeken[0][1].headers.Authorization, 'Bearer t');
   assert.equal(verzoeken[1][0], 'https://api.supabase.com/v1/projects/abc/secrets');
 });
+
+test('supabase-installatie: migraties die de GitHub-koppeling van Supabase al deed, worden overgeslagen', async () => {
+  const vragen = [];
+  const api = { sql: async (q) => (vragen.push(q), /schema_migrations/.test(q) ? [{ version: '20260930' }] : []) };
+  const uit = await migreer(api, [{ naam: '20260930_suite.sql', sql: 'SUITE' }, { naam: '20261108_deals.sql', sql: 'DEALS' }]);
+  assert.deepEqual(uit, ['20261108_deals.sql']);
+  assert.ok(!vragen.includes('SUITE'));
+});
