@@ -43,9 +43,32 @@ function waarde(naam, v) {
   if (typeof v === 'object') return `<${naam}>${Object.entries(v).map(([k, x]) => waarde(k, x)).join('')}</${naam}>`;
   return `<${naam}>${xmlEsc(v)}</${naam}>`;
 }
-export function envelop(methode, params) {
+// Twee SOAP-stijlen: de oude (SOAP 1.1 rpc/encoded) en de huidige
+// (SOAP 1.2 document/literal wrapped, WS-I). Welke het is, lezen we uit de WSDL.
+export function wsdlInfo(xml) {
+  const t = String(xml);
+  const tns = (t.match(/<(?:wsdl:)?definitions\b[^>]*\btargetNamespace="([^"]+)"/) || [])[1] || NS;
+  const acties = Object.fromEntries([...t.matchAll(/<(?:wsdl:)?operation\s+name="(\w+)"\s*>\s*<soap(?:12)?:operation\s+soapAction="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+  return {
+    soap12: /schemas\.xmlsoap\.org\/wsdl\/soap12\//.test(t) && /<soap12:binding/.test(t),
+    document: /<soap(?:12)?:binding[^>]*style="document"/.test(t),
+    tns,
+    gekwalificeerd: /elementFormDefault="qualified"/.test(t),
+    adres: (t.match(/<soap(?:12)?:address\s+location="([^"]+)"/) || [])[1] || null,
+    acties,
+  };
+}
+
+export function envelop(methode, params, info = null) {
+  const inhoud = Object.entries(params).map(([k, v]) => waarde(k, v)).join('');
+  if (!info || !info.document) {
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="${NS}" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><SOAP-ENV:Body><ns1:${methode}>${inhoud}</ns1:${methode}></SOAP-ENV:Body></SOAP-ENV:Envelope>`;
+  }
+  const env = info.soap12 ? 'http://www.w3.org/2003/05/soap-envelope' : 'http://schemas.xmlsoap.org/soap/envelope/';
+  const lichaam = info.gekwalificeerd ? `<${methode} xmlns="${info.tns}">${inhoud}</${methode}>` : `<ns1:${methode} xmlns:ns1="${info.tns}">${inhoud}</ns1:${methode}>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
-<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="${NS}" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><SOAP-ENV:Body><ns1:${methode}>${Object.entries(params).map(([k, v]) => waarde(k, v)).join('')}</ns1:${methode}></SOAP-ENV:Body></SOAP-ENV:Envelope>`;
+<env:Envelope xmlns:env="${env}"><env:Body>${lichaam}</env:Body></env:Envelope>`;
 }
 
 // Kleine XML-lezer die hoofdletters bewaart (SOAP-velden heten bijv. assignmentStatus).
@@ -79,6 +102,18 @@ const zoek = (k, naam) => {
   return null;
 };
 
+// De elementen van een lijst-antwoord, met of zonder omhullend element
+// (<campaigns><item>…</item></campaigns>, <campaigns><campaign>…, of los <campaign>…)
+const allemaalZelfdeNaam = (ks) => ks.length > 0 && ks.every((k) => k.naam === ks[0].naam);
+export function lijstVan(antwoord) {
+  const c = antwoord?.kinderen || [];
+  if (!c.length) return [];
+  if (c.length === 1 && !c[0].kinderen.length) return [];
+  if (c.length === 1 && allemaalZelfdeNaam(c[0].kinderen) && c[0].kinderen.every((k) => k.kinderen.length)) return c[0].kinderen.map(naarObject);
+  if (allemaalZelfdeNaam(c) && c.every((k) => k.kinderen.length)) return c.map(naarObject);
+  return [];
+}
+
 // SOAP-knoop → gewoon object; arrays (met <item>) → lijst
 export function naarObject(k) {
   if (!k) return null;
@@ -92,27 +127,43 @@ export function naarObject(k) {
 
 export function maakClient({ customerID, passphrase, haal = fetch, url = 'https://ws.tradetracker.com/soap/affiliate' }) {
   let koekje = '';
-  const roep = async (methode, params = {}) => {
-    const r = await haal(url, {
+  let info;
+  const stijl = async () => {
+    if (info !== undefined) return info;
+    try {
+      const r = await haal(`${url}?wsdl`, { method: 'GET' });
+      info = r.ok ? wsdlInfo(await r.text()) : null;
+    } catch {
+      info = null;
+    }
+    return info;
+  };
+  const roep = async (methode, params = {}, lijst = false) => {
+    const i = await stijl();
+    const actie = i?.acties?.[methode] || `${i?.tns || NS}/${methode}`;
+    const kop = i?.soap12 ? { 'Content-Type': `application/soap+xml; charset=utf-8; action="${actie}"` } : { 'Content-Type': 'text/xml; charset=utf-8', SOAPAction: `"${actie}"` };
+    const r = await haal(i?.adres && /^https:\/\/[\w.-]*tradetracker\.com\//.test(i.adres) ? i.adres : url, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/xml; charset=utf-8', SOAPAction: `"${NS}/${methode}"`, ...(koekje ? { Cookie: koekje } : {}) },
-      body: envelop(methode, params),
+      headers: { ...kop, ...(koekje ? { Cookie: koekje } : {}) },
+      body: envelop(methode, params, i),
     });
     const tekst = await r.text();
     const zet = r.headers?.get?.('set-cookie');
     if (zet) koekje = zet.split(',').map((c) => c.split(';')[0].trim()).filter((c) => c.includes('=')).join('; ');
     const doc = ontleed(tekst);
     const fout = zoek(doc, 'Fault');
-    if (fout || !r.ok) throw new Error(`TradeTracker ${methode}: ${fout ? (zoek(fout, 'faultstring')?.tekst || '').trim() : `HTTP ${r.status}`}`.replaceAll(passphrase || '\u0000', '…'));
+    const reden = fout ? (zoek(fout, 'faultstring')?.tekst || zoek(fout, 'Text')?.tekst || '').trim() : `HTTP ${r.status}`;
+    if (fout || !r.ok) throw new Error(`TradeTracker ${methode}: ${reden}`.replaceAll(passphrase || '\u0000', '…'));
     const antwoord = zoek(doc, `${methode}Response`);
+    if (lijst) return lijstVan(antwoord);
     return antwoord && antwoord.kinderen[0] ? naarObject(antwoord.kinderen[0]) : null;
   };
   return {
     inloggen: () => roep('authenticate', { customerID, passphrase, sandbox: 'false', locale: 'nl_NL', demo: 'false' }),
-    sites: () => roep('getAffiliateSites', {}),
-    campagnes: (siteID, opties) => roep('getCampaigns', { affiliateSiteID: siteID, options: opties }),
+    sites: () => roep('getAffiliateSites', {}, true),
+    campagnes: (siteID, opties) => roep('getCampaigns', { affiliateSiteID: siteID, options: opties }, true),
     aanmelden: (siteID, campaignID) => roep('changeCampaignSubscription', { affiliateSiteID: siteID, campaignID, subscriptionAction: 'subscribe' }),
-    feeds: (siteID) => roep('getFeeds', { affiliateSiteID: siteID, options: { assignmentStatus: 'accepted' } }),
+    feeds: (siteID) => roep('getFeeds', { affiliateSiteID: siteID, options: { assignmentStatus: 'accepted' } }, true),
   };
 }
 

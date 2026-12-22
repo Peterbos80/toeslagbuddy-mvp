@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { envelop, naarObject, ontleed, maakClient, kies, plan, vergoeding, veiligeLink } from '../scripts/partners/tradetracker.js';
+import { envelop, naarObject, ontleed, lijstVan, wsdlInfo, maakClient, kies, plan, vergoeding, veiligeLink } from '../scripts/partners/tradetracker.js';
 import { koppelPartners } from '../src/site/partners.js';
 
 const camp = (ID, name, status = 'notsignedup', extra = {}) => ({ ID: String(ID), name, URL: `https://${name.toLowerCase().replace(/\W/g, '')}.example`, info: { campaignDescription: extra.omschrijving || '', assignmentStatus: status, trackingURL: status === 'accepted' ? `https://tc.tradetracker.net/?c=${ID}&m=0&a=1&r=&u=` : '', commission: { leadCommission: String(extra.lead || 0) }, stopDate: extra.stop || '' } });
@@ -20,9 +20,31 @@ test('partneragent: SOAP-antwoord met items wordt een lijst', () => {
   assert.equal(r[0].info.assignmentStatus, 'accepted');
 });
 
+test('partneragent: huidige API (SOAP 1.2 document/literal) uit de WSDL, en lijsten in alle vormen', async () => {
+  const wsdl = `<definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="https://ws.tradetracker.com/soap/affiliate"><types><xsd:schema elementFormDefault="qualified"/></types><binding><soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/><operation name="getCampaigns"><soap12:operation soapAction="https://ws.tradetracker.com/soap/affiliate/getCampaigns"/></operation></binding><service><port><soap12:address location="https://ws.tradetracker.com/soap/affiliate"/></port></service></definitions>`;
+  const i = wsdlInfo(wsdl);
+  assert.deepEqual([i.soap12, i.document, i.gekwalificeerd], [true, true, true]);
+  assert.match(envelop('getCampaigns', { affiliateSiteID: 5 }, i), /<env:Envelope xmlns:env="http:\/\/www\.w3\.org\/2003\/05\/soap-envelope"><env:Body><getCampaigns xmlns="https:\/\/ws\.tradetracker\.com\/soap\/affiliate"><affiliateSiteID>5<\/affiliateSiteID><\/getCampaigns>/);
+  const verzoeken = [];
+  const haal = async (u, o) => {
+    verzoeken.push([u, o]);
+    if (u.endsWith('?wsdl')) return { ok: true, text: async () => wsdl };
+    return { ok: true, status: 200, headers: { get: () => null }, text: async () => '<e:Envelope><e:Body><getCampaignsResponse><campaigns><campaign><ID>1</ID><name>A</name></campaign><campaign><ID>2</ID><name>B</name></campaign></campaigns></getCampaignsResponse></e:Body></e:Envelope>' };
+  };
+  const lijst = await maakClient({ customerID: 1, passphrase: 'x', haal }).campagnes(5, { limit: 1 });
+  assert.deepEqual(lijst.map((c) => c.ID), ['1', '2']);
+  assert.match(verzoeken[1][1].headers['Content-Type'], /application\/soap\+xml; charset=utf-8; action="https:\/\/ws\.tradetracker\.com\/soap\/affiliate\/getCampaigns"/);
+  // Andere vormen: los element, één item, leeg
+  const w = (x) => ontleed(`<r>${x}</r>`).kinderen[0];
+  assert.equal(lijstVan(w('<campaign><ID>7</ID><name>X</name></campaign>')).length, 1);
+  assert.equal(lijstVan(w('<campaigns><item><ID>7</ID><name>X</name></item></campaigns>')).length, 1);
+  assert.deepEqual(lijstVan(w('<campaigns/>')), []);
+});
+
 test('partneragent: inloggen bewaart de sessie en fouten lekken de sleutel niet', async () => {
   const verzoeken = [];
   const haal = async (u, o) => {
+    if (u.endsWith('?wsdl')) return { ok: false, text: async () => '' };
     verzoeken.push(o);
     if (o.body.includes('authenticate')) return { ok: true, status: 200, headers: { get: () => 'PHPSESSID=abc; path=/' }, text: async () => '<Envelope><Body><authenticateResponse/></Body></Envelope>' };
     return { ok: false, status: 500, headers: { get: () => null }, text: async () => '<Envelope><Body><Fault><faultstring>Ongeldig: geheim123</faultstring></Fault></Body></Envelope>' };
