@@ -88,12 +88,22 @@ jobs:
         run: |
           {
             echo 'TT_API_FEEDS<<EINDE_FEEDS'
-            node scripts/partners/tradetracker.js --feeds
+            node scripts/partners/tradetracker.js --feeds || true
+            echo 'EINDE_FEEDS'
+          } >> "$GITHUB_ENV"
+      - name: Productfeeds van goedgekeurde Daisycon-programma's (uit het versleutelde bestand)
+        continue-on-error: true
+        env:
+          DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
+        run: |
+          {
+            echo 'DC_API_FEEDS<<EINDE_FEEDS'
+            node scripts/partners/daisycon.js --feeds || true
             echo 'EINDE_FEEDS'
           } >> "$GITHUB_ENV"
       - name: Verzamelen (feeds, vluchten, jager; demo zolang er geen echte bron is)
         env:
-          DAISYCON_FEED_URLS: ${{ secrets.DAISYCON_FEED_URLS }}
+          DAISYCON_FEED_URLS: ${{ secrets.DAISYCON_FEED_URLS || env.DC_API_FEEDS }}
           TRADETRACKER_FEED_URLS: ${{ secrets.TRADETRACKER_FEED_URLS || env.TT_API_FEEDS }}
           AWIN_FEED_URLS: ${{ secrets.AWIN_FEED_URLS }}
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}

@@ -1,0 +1,85 @@
+name: Daisycon koppelen (eenmalig)
+
+# Koppelt de Daisycon-API aan de partneragent. Kan vanaf je telefoon.
+# Vooraf (één keer):
+#   - Repo-variabele DAISYCON_CLIENT_ID (Settings → Secrets and variables → Actions → Variables)
+#   - Secret DAISYCON_SLEUTEL: een zelfgekozen lang wachtwoord (min. 16 tekens). Kwijt = opnieuw koppelen.
+#   - Secret DAISYCON_CLIENT_SECRET: alleen als Daisycon je een client secret gaf.
+# Stap 1: Run workflow met het veld 'code' LEEG. Open de link in de samenvatting van de run.
+# Stap 2: Log in bij Daisycon, kopieer de code, Run workflow opnieuw met die code.
+#
+# Veiligheid (openbare repo): de geheime PKCE-verifier en de refresh token staan
+# alleen versleuteld in de repo (data/partners/*.enc). De code uit stap 2 is
+# eenmalig, verloopt snel en is zonder de verifier niets waard.
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: 'Stap 1: leeg laten. Stap 2: plak hier de code die Daisycon liet zien.'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+# Zelfde groep als de dagelijkse partneragent: nooit tegelijk met de refresh token bezig
+concurrency:
+  group: partners
+  cancel-in-progress: false
+
+jobs:
+  koppelen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stap 1 – koppellink maken
+        if: inputs.code == ''
+        env:
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
+        run: node scripts/partners/daisycon.js --koppel-start
+
+      - name: Stap 2 – code inwisselen
+        if: inputs.code != ''
+        env:
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_SECRET: ${{ secrets.DAISYCON_CLIENT_SECRET }}
+          DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
+        # De code via het event-bestand lezen (niet via env:, want die waarden staan in de log)
+        run: |
+          DAISYCON_CODE="$(jq -r '.inputs.code // ""' "$GITHUB_EVENT_PATH" | tr -d '[:space:]')"
+          echo "::add-mask::$DAISYCON_CODE"
+          export DAISYCON_CODE
+          node scripts/partners/daisycon.js --koppel-af
+
+      - name: Meteen een eerste ronde (programma's kiezen en aanmelden)
+        if: inputs.code != ''
+        continue-on-error: true
+        env:
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_SECRET: ${{ secrets.DAISYCON_CLIENT_SECRET }}
+          DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
+          DAISYCON_PUBLISHER_ID: ${{ vars.DAISYCON_PUBLISHER_ID }}
+          DAISYCON_MEDIA_ID: ${{ vars.DAISYCON_MEDIA_ID }}
+        run: node scripts/partners/daisycon.js
+
+      - name: Versleutelde koppeling bewaren
+        if: always()
+        run: |
+          git config user.name "toeslagbuddy-partners"
+          git config user.email "partners@users.noreply.github.com"
+          git add data/partners
+          git diff --cached --quiet && { echo "Niets te bewaren"; exit 0; }
+          git commit -q -m "Partners: Daisycon-koppeling bijgewerkt"
+          for poging in 1 2 3 4 5; do
+            git pull --rebase -q origin "${{ github.ref_name }}" && git push && exit 0
+            echo "Push mislukt (poging $poging), opnieuw over $((poging * 10)) s"; sleep $((poging * 10))
+          done
+          exit 1

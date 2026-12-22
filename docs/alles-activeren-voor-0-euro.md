@@ -89,6 +89,19 @@ Vanaf dan kiest de **partneragent** elke ochtend zelf passende campagnes (zorgve
 
 Adverteerders beoordelen elke aanmelding zelf; dat duurt een paar dagen. Pas na goedkeuring verschijnt de link op de site. Een link die je zelf in `site.config.js` zet, gaat altijd voor.
 
+### Stap 6c. Daisycon automatisch laten werken (10 min, eenmalig koppelen)
+
+Dezelfde partneragent werkt ook met Daisycon: passende programma's kiezen, aanmelden, links in de site, productfeeds naar Besparen.
+
+1. **OAuth-app aanmaken** bij Daisycon (uitleg: https://www.daisycon.com/en/developers/api/authentication/create-app/). Redirect-URI: `https://login.daisycon.com/oauth/cli`. Noteer de **client-id** (en de client secret als je die krijgt).
+2. GitHub → Settings → Secrets and variables → Actions → tab **Variables** → **`DAISYCON_CLIENT_ID`** = de client-id (een variabele, géén secret).
+3. Tab **Secrets**: **`DAISYCON_SLEUTEL`** = een zelfgekozen lang wachtwoord (minimaal 16 tekens; bewaar het in je wachtwoordkluis). Eventueel **`DAISYCON_CLIENT_SECRET`**.
+4. GitHub → Actions → **Daisycon koppelen (eenmalig)** → *Run workflow* met het veld **code leeg**. Open de run en tik op de inloglink in de samenvatting (op de telefoon zo nodig de desktopweergave van GitHub gebruiken).
+5. Log in bij Daisycon, geef toestemming en kopieer de **code** die Daisycon toont.
+6. Binnen een paar minuten: opnieuw *Run workflow*, nu met die code in het veld. Klaar: daarna loopt alles elke ochtend vanzelf.
+
+Opnieuw koppelen (stap 4–6) is alleen nodig als de dagelijkse run langer dan 30 dagen niet gelukt is, of als je `DAISYCON_SLEUTEL` verandert. De koppeling staat alleen versleuteld in de repo.
+
 ---
 
 ## Deel C. Mail en accounts op de site (dag 3, ongeveer 45 min)

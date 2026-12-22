@@ -1,9 +1,9 @@
 name: Partneragent (campagnes kiezen en aanmelden)
 
-# Elke dag: passende campagnes zoeken bij TradeTracker, de site aanmelden,
+# Elke dag: passende campagnes zoeken bij Daisycon en TradeTracker, de site aanmelden,
 # en de links van goedgekeurde campagnes in data/partners/ zetten. Daarna
 # bouwt en publiceert de site zichzelf (met alle tests).
-# Geheimen: TRADETRACKER_CUSTOMER_ID, TRADETRACKER_PASSPHRASE (optioneel TRADETRACKER_SITE_ID).
+# Geheimen: zie docs/alles-activeren-voor-0-euro.md (stap 6b en 6c).
 # Zonder geheimen doet deze workflow niets.
 
 on:
@@ -26,15 +26,33 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Daisycon
+        continue-on-error: true
+        env:
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_SECRET: ${{ secrets.DAISYCON_CLIENT_SECRET }}
+          DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
+          DAISYCON_PUBLISHER_ID: ${{ vars.DAISYCON_PUBLISHER_ID }}
+          DAISYCON_MEDIA_ID: ${{ vars.DAISYCON_MEDIA_ID }}
+        run: node scripts/partners/daisycon.js
       - name: TradeTracker
+        continue-on-error: true
         env:
           TRADETRACKER_CUSTOMER_ID: ${{ secrets.TRADETRACKER_CUSTOMER_ID }}
           TRADETRACKER_PASSPHRASE: ${{ secrets.TRADETRACKER_PASSPHRASE }}
           TRADETRACKER_SITE_ID: ${{ secrets.TRADETRACKER_SITE_ID }}
         run: node scripts/partners/tradetracker.js
-      - name: Nieuwe links bewaren
+      # Altijd bewaren: de versleutelde Daisycon-token is na elke run vervangen
+      - name: Nieuwe links en koppeling bewaren
+        if: always()
         run: |
           git config user.name "toeslagbuddy-partners"
           git config user.email "partners@users.noreply.github.com"
           git add data/partners
-          git diff --cached --quiet || (git commit -m "Partners: links bijgewerkt $(date +%F)" && git push)
+          git diff --cached --quiet && { echo "Niets te bewaren"; exit 0; }
+          git commit -q -m "Partners: links bijgewerkt $(date +%F)"
+          for poging in 1 2 3 4 5; do
+            git pull --rebase -q origin "${{ github.ref_name }}" && git push && exit 0
+            echo "Push mislukt (poging $poging), opnieuw over $((poging * 10)) s"; sleep $((poging * 10))
+          done
+          exit 1
