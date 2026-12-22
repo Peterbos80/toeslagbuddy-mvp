@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "toeslagbuddy-partners"
           git config user.email "partners@users.noreply.github.com"
-          git add data/partners
+          mkdir -p data/partners && git add -A -- data/partners
           git diff --cached --quiet && { echo "Niets te bewaren"; exit 0; }
           git commit -q -m "Partners: TradeTracker-links bijgewerkt"
           for poging in 1 2 3 4 5; do
