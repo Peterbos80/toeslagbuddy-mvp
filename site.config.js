@@ -35,7 +35,7 @@ export default {
   // de verificatiecode uit je eigen account (alleen de code, niet de hele tag).
   vindbaar: {
     indexnowSleutel: '32a0a0b283390f0207c2e4ff52850c18',
-    google: '', // Search Console → HTML-tag → de waarde van content="…"
+    google: '_cxvcMJdG-eH64iHGru2SlNocNiMWsetwad0n1HzAEw', // Search Console → HTML-tag → de waarde van content="…"
     bing: '', // Bing Webmaster Tools → de waarde van content="…"
     // Overige verificatie-meta-tags (bijv. van een partnernetwerk), op de startpagina
     extra: [
