@@ -6,13 +6,14 @@
   "description": "ToeslagBuddy – bereken al je toeslagen in één keer",
   "scripts": {
     "build": "node build.js",
-    "test": "node --test test/*.test.js test/db/*.test.js",
+    "test": "TB_ZONDER_SUPABASE=1 node --test test/*.test.js test/db/*.test.js",
+    "build:test": "TB_ZONDER_SUPABASE=1 node build.js",
     "serve": "node serve.js",
     "dev": "node build.js && node serve.js",
     "deploy": "bash scripts/deploy.sh",
     "social": "node social/render.js",
     "post": "node social/post.js",
-    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.e2e.js",
+    "test:e2e": "TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/*.e2e.js",
     "check": "node build.js && node scripts/og-paginas.js && node --test test/*.test.js test/db/*.test.js && node --test --test-concurrency=1 test/e2e/*.e2e.js"
   },
   "engines": {

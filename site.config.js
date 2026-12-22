@@ -1,7 +1,7 @@
 // Instellingen van de site. Pas dit bestand aan voordat je live gaat.
 // Lege waarden ('') betekenen: uitgeschakeld. Er wordt dan niets getoond of geladen.
 
-export default {
+const config = {
   naam: 'ToeslagBuddy',
   // Je eigen domein bij TransIP, zonder slash aan het eind.
   url: 'https://www.toeslagbuddy.nl',
@@ -143,3 +143,12 @@ export default {
     emailVeld: 'email',
   },
 };
+
+// De tests draaien altijd op een site zónder Supabase; waar een test Supabase
+// nodig heeft, bootst hij het zelf na. Zet TB_ZONDER_SUPABASE=1 (zie package.json).
+if (typeof process !== 'undefined' && process.env && process.env.TB_ZONDER_SUPABASE === '1') {
+  config.pro.supabaseUrl = '';
+  config.pro.supabaseAnonKey = '';
+}
+
+export default config;
