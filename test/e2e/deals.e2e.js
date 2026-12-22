@@ -17,9 +17,15 @@ after(async () => {
   assert.deepEqual(fouten, [], 'geen JavaScript-fouten');
 });
 
+// Alle vaste pagina's, en van de product- en bewijspagina's (honderden, allemaal
+// hetzelfde sjabloon) een vaste steekproef verspreid over de lijst.
+const steekproef = (lijst, n = 12) => (lijst.length <= n ? lijst : Array.from({ length: n }, (_, i) => lijst[Math.floor((i * lijst.length) / n)]));
 async function dealsPaginas() {
   const uit = ['/deals/', '/deals/vluchten/', '/deals/volglijst/', '/deals/jagers/', '/deals/over/'];
-  for (const map of ['p', 'bewijs']) for (const d of await readdir(join(DIST, 'deals', map))) uit.push(`/deals/${map}/${d}/`);
+  for (const map of ['p', 'bewijs']) {
+    const alle = (await readdir(join(DIST, 'deals', map))).sort();
+    for (const d of steekproef(alle)) uit.push(`/deals/${map}/${d}/`);
+  }
   return uit;
 }
 
@@ -147,7 +153,8 @@ test('vluchten: prijskalender, andere route kiezen, route volgen', async () => {
 test('volglijst: exporteren en importeren als JSON', async () => {
   const ctx = await s.browser.newContext({ acceptDownloads: true, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/deals/volglijst/', fouten);
-  assert.match(await tekst(p.locator('[data-volglijst]')), /Je volgt nog niets/);
+  // Wachten tot de (echte, dus grotere) prijsindex geladen is
+  await p.waitForFunction(() => /Je volgt nog niets/.test(document.querySelector('[data-volglijst]').textContent));
   const bestand = JSON.stringify({ soort: 'dealbuddy-volglijst', regels: [{ type: 'vlucht', waarde: 'AMS-BCN', minKorting: 15 }, { type: 'categorie', waarde: 'parfum', minKorting: 10 }, { type: 'onzin' }] });
   await p.locator('[data-import]').setInputFiles({ name: 'v.json', mimeType: 'application/json', buffer: Buffer.from(bestand) });
   await p.waitForFunction(() => /2 regel\(s\) geïmporteerd/.test(document.querySelector('[data-volg-status]').textContent));
@@ -265,8 +272,12 @@ test('live zoeken: index direct, daarna live bronnen samengevoegd, chips en time
   assert.match(chips, /bol\.com ✓ 0,8 s/);
   assert.match(chips, /winkels nagekeken ✓ 1,2 s/);
   assert.match(chips, /Winkel X ✗ time-out/);
-  // Gesorteerd op totaal: bol.com eerst en 'nieuwe laagste prijs' niet (ander product)
-  assert.match(await tekst(lijst.first()), /bol\.com/);
+  // Live resultaat staat erin, en alles is gesorteerd op totaalprijs (laag → hoog).
+  // Niet afhankelijk van de inhoud van de index: die verandert elk uur.
+  assert.match(await tekst(p.locator('[data-live-lijst]')), /bol\.com/);
+  const prijzen = (await lijst.allInnerTexts()).map((t) => Number((t.replace(/\s+/g, ' ').match(/€ ([\d.]+,\d{2})(?!.*€)/) || [])[1]?.replace(/\./g, '').replace(',', '.'))).filter((n) => Number.isFinite(n));
+  assert.ok(prijzen.length >= 2, 'prijzen in de lijst');
+  assert.deepEqual(prijzen, [...prijzen].sort((a, b) => a - b), `gesorteerd op prijs: ${prijzen.join(', ')}`);
   assert.match(await tekst(p.locator('[data-live-lijst]')), /nu geverifieerd \d\d:\d\d/);
   assert.equal(await p.locator('.live-regel.skelet').count(), 0);
   await ctx.close();
@@ -300,7 +311,8 @@ test('alle deals-pagina’s: toegankelijk (axe), niet breder dan het scherm, gee
   // Ook in donkere modus de hoofdpagina's
   const donker = await s.browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce', bypassCSP: true });
   const d = await donker.newPage();
-  for (const pad of ['/deals/', '/deals/p/eau-de-parfum-bloesem-50-ml/', '/deals/vluchten/', '/deals/jagers/']) {
+  const eersteProduct = (await readdir(join(DIST, 'deals', 'p'))).sort()[0];
+  for (const pad of ['/deals/', `/deals/p/${eersteProduct}/`, '/deals/vluchten/', '/deals/jagers/']) {
     await d.goto(s.basis + pad);
     await d.addScriptTag({ content: axeBron });
     const r = await d.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations);

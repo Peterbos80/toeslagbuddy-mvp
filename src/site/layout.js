@@ -116,7 +116,7 @@ function analytics(page) {
     s += `<script defer data-domain="${esc(a.plausibleDomain)}" src="https://plausible.io/js/script.js"></script>\n`;
   }
   if (a.goatcounterCode) {
-    s += `<script data-goatcounter="https://${esc(a.goatcounterCode)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n`;
+    s += `<script data-goatcounter="https://${esc(a.goatcounterCode)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n`;
   }
   return s;
 }

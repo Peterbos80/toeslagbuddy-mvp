@@ -25,6 +25,13 @@ export async function start() {
   const basis = `http://localhost:${server.address().port}`;
   const opties = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
   const browser = await chromium.launch(opties);
+  // Statistieken (GoatCounter) nooit echt laden in tests: geen telling, geen netwerk
+  const nieuw = browser.newContext.bind(browser);
+  browser.newContext = async (...a) => {
+    const ctx = await nieuw(...a);
+    await ctx.route(/^https?:\/\/(gc\.zgo\.at|[\w-]+\.goatcounter\.com)\//, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    return ctx;
+  };
   return {
     basis,
     browser,
