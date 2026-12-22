@@ -44,11 +44,14 @@ jobs:
             exit 1
           fi
       - name: Koppeling testen
-        run: node scripts/partners/tradetracker.js --test | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          node scripts/partners/tradetracker.js --test | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Eerste ronde (campagnes kiezen en aanmelden)
         if: inputs.eerste_ronde
         run: |
           echo "### Eerste ronde" >> "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
           node scripts/partners/tradetracker.js | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Links bewaren
         if: always() && inputs.eerste_ronde

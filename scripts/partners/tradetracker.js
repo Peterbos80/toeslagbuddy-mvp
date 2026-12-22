@@ -161,7 +161,7 @@ export function maakClient({ customerID, passphrase, haal = fetch, url = 'https:
   };
   return {
     inloggen: () => roep('authenticate', { customerID, passphrase, sandbox: 'false', locale: 'nl_NL', demo: 'false' }),
-    sites: () => roep('getAffiliateSites', {}, true),
+    sites: () => roep('getAffiliateSites', { options: {} }, true),
     campagnes: (siteID, opties) => roep('getCampaigns', { affiliateSiteID: siteID, options: opties }, true),
     aanmelden: (siteID, campaignID) => roep('changeCampaignSubscription', { affiliateSiteID: siteID, campaignID, subscriptionAction: 'subscribe' }),
     feeds: (siteID) => roep('getFeeds', { affiliateSiteID: siteID, options: { assignmentStatus: 'accepted' } }, true),
