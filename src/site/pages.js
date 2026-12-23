@@ -20,7 +20,19 @@ import {
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage } from '../calc/toeslagen.js';
 import { stappenPaginas } from './stappen.js';
 import { ZORGTOESLAG_2027_ALLEEN, ZORGTOESLAG_2027_PARTNER, HUURTOESLAG_2027, BRON_ZORGTOESLAG_2027, BRON_HUURTOESLAG_2027, zorgtoeslag2027 } from '../calc/officieel-2027.js';
+import { NIEUWSTE_JAAR } from '../calc/params-officieel.js';
 import { ZORGTOESLAG_2027 as Z27, HUURTOESLAG_2027 as H27, KINDEROPVANGTOESLAG_2027 as K27, GECONTROLEERD_2027 } from '../calc/params-2027.js';
+// Inkomen waarboven je geen zorgtoeslag meer krijgt, met de rekenmotor (die de officiële tabel volgt), afgerond op € 100
+const maxInkomenZorg = (jaar, partner) => {
+  let laag = 0;
+  let hoog = 200000;
+  while (hoog - laag > 1) {
+    const m = Math.floor((laag + hoog) / 2);
+    if (zorgtoeslag({ inkomen: m, partner, jaar }).perJaar > 0) laag = m;
+    else hoog = m;
+  }
+  return Math.round(laag / 100) * 100;
+};
 const datumNL = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' });
 const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
@@ -76,9 +88,9 @@ export const pages = [
   // ───────────────────────────── HOME ─────────────────────────────
   {
     slug: '/',
-    title: `Toeslagen berekenen ${JAAR} in 2 minuten | ToeslagBuddy`,
-    description: `Bereken gratis en anoniem al je toeslagen voor ${JAAR}: zorgtoeslag, huurtoeslag, kindgebonden budget, kinderopvangtoeslag en kinderbijslag. Met de nieuwste bedragen en regels.`,
-    h1: `Op welke toeslagen heb jij recht in ${JAAR}?`,
+    title: `Toeslagen berekenen ${NIEUWSTE_JAAR} in 2 minuten | ToeslagBuddy`,
+    description: `Bereken gratis en anoniem al je toeslagen voor ${NIEUWSTE_JAAR}: zorgtoeslag, huurtoeslag, kindgebonden budget, kinderopvangtoeslag en kinderbijslag. Met de officiële bedragen, elke 6 uur gecontroleerd.`,
+    h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
     intro: 'Tik drie antwoorden aan en zie meteen bij welke toeslagen je een kans maakt. Daarna reken je precies uit hoeveel je krijgt: zorgtoeslag, huurtoeslag en geld voor je kinderen.',
     calc: 'alles',
     anker: 'check',
@@ -123,22 +135,23 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
   {
     slug: '/zorgtoeslag-berekenen/',
     kort: 'Zorgtoeslag berekenen',
-    title: `Zorgtoeslag berekenen ${JAAR} en tabel ${JAAR + 1}`,
-    description: `Bereken je zorgtoeslag ${JAAR} in 1 minuut. Maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand (alleen) of ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} (samen). Inkomensgrens ${euro(Z.maxInkomenAlleen)}. Met tabel per inkomen.`,
-    h1: `Zorgtoeslag berekenen ${JAAR}`,
-    intro: `Zorgtoeslag is een bijdrage in de kosten van je zorgverzekering. Vul je inkomen in en zie direct hoeveel je per maand krijgt.`,
+    title: `Zorgtoeslag berekenen ${JAAR + 1} – rekenhulp en officiële tabel`,
+    description: `Bereken je zorgtoeslag ${JAAR + 1} in 1 minuut, met de officiële bedragen. Maximaal ${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand (alleen) of ${euro(ZORGTOESLAG_2027_PARTNER[0][1])} (samen). Ook voor ${JAAR}, voor terugwerkende kracht.`,
+    h1: `Zorgtoeslag berekenen ${JAAR + 1}`,
+    intro: `Zorgtoeslag is een bijdrage in de kosten van je zorgverzekering. Vul je inkomen in en zie direct hoeveel je per maand krijgt. Je rekent met de officiële bedragen van ${JAAR + 1}; kies ${JAAR} als je een eerder jaar wilt nakijken.`,
     calc: 'zorgtoeslag',
     partner: 'zorgverzekering',
     body: () => `
-<h2>Zorgtoeslag ${JAAR} in het kort</h2>
+<h2>Zorgtoeslag ${JAAR + 1} in het kort</h2>
 <div class="tabel-scroll"><table><thead><tr><td></td><th scope="col">Alleenstaand</th><th scope="col">Met toeslagpartner</th></tr></thead><tbody>
-<tr><th scope="row">Maximale zorgtoeslag per maand</th><td>${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))}</td><td>${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))}</td></tr>
-<tr><th scope="row">Maximaal inkomen</th><td>${euro(Z.maxInkomenAlleen)}</td><td>${euro(Z.maxInkomenPartner)}</td></tr>
-<tr><th scope="row">Maximaal vermogen</th><td>${euro(Z.vermogensgrensAlleen)}</td><td>${euro(Z.vermogensgrensPartner)}</td></tr>
+<tr><th scope="row">Maximale zorgtoeslag per maand</th><td>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])}</td><td>${euro(ZORGTOESLAG_2027_PARTNER[0][1])}</td></tr>
+<tr><th scope="row">Maximaal inkomen (ongeveer)</th><td>${euro(maxInkomenZorg(JAAR + 1, false))}</td><td>${euro(maxInkomenZorg(JAAR + 1, true))}</td></tr>
+<tr><th scope="row">Maximaal vermogen</th><td>${euro(Z27.vermogensgrensAlleen)}</td><td>${euro(Z27.vermogensgrensPartner)}</td></tr>
 </tbody></table></div>
+<p class="subtiel">Officiële bedragen van Dienst Toeslagen, automatisch gecontroleerd op ${datumNL(GECONTROLEERD_2027)}. In ${JAAR} was het maximum ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} (alleen) en ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} (samen) per maand.</p>
 
 <h2 id="zorgtoeslag-2027">Zorgtoeslag 2027: de nieuwe bedragen</h2>
-<p>Vanaf 1 januari 2027 krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner. De rekenhulp hierboven rekent nog met ${JAAR}; zoek je bedrag voor 2027 op in de officiële tabel:</p>
+<p>Vanaf 1 januari 2027 krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner. De rekenhulp hierboven rekent met deze bedragen. Dit is de volledige tabel van Dienst Toeslagen:</p>
 ${zorg2027Tabel()}
 
 <h2>Voorwaarden voor zorgtoeslag</h2>
@@ -149,8 +162,8 @@ ${zorg2027Tabel()}
 <li>Je inkomen en vermogen zijn niet te hoog (zie de tabel hierboven).</li>
 </ul>
 
-<h2>Zorgtoeslag per inkomen (${JAAR})</h2>
-<p>In deze tabel zie je hoeveel zorgtoeslag je per maand krijgt bij verschillende inkomens.</p>
+<h2>Zorgtoeslag per inkomen in ${JAAR}</h2>
+<p>Wil je ${JAAR} nakijken, bijvoorbeeld voor je definitieve berekening of een aanvraag met terugwerkende kracht? In deze tabel zie je hoeveel zorgtoeslag je in ${JAAR} per maand kreeg bij verschillende inkomens.</p>
 ${zorgtoeslagTabel()}
 
 <h2>Zo wordt zorgtoeslag berekend</h2>
@@ -163,8 +176,9 @@ ${zorgtoeslagTabel()}
 <p class="let-op"><strong>Besparen:</strong> zorgtoeslag dekt maar een deel van je premie. Tussen 12 november en 31 december kun je overstappen naar een goedkopere zorgverzekering. <a href="/zorgverzekering-overstappen/">Zo stap je over</a>.</p>
 ${alleCheckLink}`,
     faq: [
+      [`Hoeveel zorgtoeslag krijg ik in ${JAAR + 1}?`, `Maximaal ${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand als alleenstaande en ${euro(ZORGTOESLAG_2027_PARTNER[0][1])} met een toeslagpartner. Je krijgt zorgtoeslag tot een inkomen van ongeveer ${euro(maxInkomenZorg(JAAR + 1, false))} (alleen) of ${euro(maxInkomenZorg(JAAR + 1, true))} (samen). Dat zijn de officiële bedragen van Dienst Toeslagen.`],
       [`Hoeveel zorgtoeslag krijg ik in ${JAAR}?`, `Maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand als alleenstaande en ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} met een toeslagpartner. Hoe hoger je inkomen boven ${euro(Z.drempelinkomen)}, hoe minder je krijgt.`],
-      [`Wat is de inkomensgrens voor zorgtoeslag in ${JAAR}?`, `${euro(Z.maxInkomenAlleen)} per jaar voor alleenstaanden en ${euro(Z.maxInkomenPartner)} voor jou en je toeslagpartner samen.`],
+      [`Wat is de inkomensgrens voor zorgtoeslag in ${JAAR + 1}?`, `Ongeveer ${euro(maxInkomenZorg(JAAR + 1, false))} per jaar voor alleenstaanden en ${euro(maxInkomenZorg(JAAR + 1, true))} voor jou en je toeslagpartner samen. In ${JAAR} was dat ${euro(Z.maxInkomenAlleen)} en ${euro(Z.maxInkomenPartner)}.`],
       ['Krijgen studenten zorgtoeslag?', 'Ja, vanaf 18 jaar. Studiefinanciering telt niet als inkomen, een bijbaan wel. Let op: verdien je in het jaar dat je afstudeert veel, dan moet je misschien terugbetalen. Geef een nieuw inkomen dus op tijd door.'],
       ['Wanneer wordt zorgtoeslag uitbetaald?', 'Dienst Toeslagen betaalt elke maand een voorschot, meestal rond de 20e van de maand, voor de maand erna.'],
       ['Moet ik zorgtoeslag terugbetalen als mijn inkomen stijgt?', 'Ja, als je inkomen hoger uitvalt dan je hebt doorgegeven. Geef veranderingen daarom meteen door via Mijn toeslagen.'],

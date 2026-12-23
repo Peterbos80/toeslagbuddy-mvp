@@ -19,6 +19,7 @@ import { teksten } from './src/i18n/i18n.js';
 import { STAP_OP, stappenbalk, stappenHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { schrijfIndex } from './src/site/vraagbaak-index.js';
+import { NIEUWSTE_JAAR } from './src/calc/params-officieel.js';
 
 // Alle pagina's, Nederlands en Engels, met hreflang-paren en taalschakelaar
 const pages = koppel([...pagesNl, ...pagesEn]);
@@ -72,7 +73,7 @@ const zijbalk = (slug, S) => {
   return `<aside class="zij">
 ${z.besparenKop ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}
 <div class="blok"><h2>${z.meer}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
-<div class="blok"><h2>${z.bijgewerkt(params.JAAR)}</h2><p>${z.bronnen}</p></div>
+<div class="blok"><h2>${z.bijgewerkt(NIEUWSTE_JAAR)}</h2><p>${z.bronnen}</p></div>
 <div class="blok"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst}</p></div>
 </aside>`;
 };
@@ -229,7 +230,7 @@ for (const page of pages) {
 <div class="hero">
 <div class="hero-deco" aria-hidden="true"><span class="munt"></span><span class="munt"></span><span class="munt"></span><span class="munt"></span></div>
 <div class="hero-grid${home ? ' hero-home' : ''}"><div${home ? ' class="hero-tekst"' : ''}>
-${page.calc ? `<span class="bijgewerkt">${S.bijgewerkt(params.JAAR)}</span>` : ''}
+${page.calc ? `<span class="bijgewerkt">${S.bijgewerkt(NIEUWSTE_JAAR)}</span>` : ''}
 <h1>${home ? esc(page.h1).replace(S.accent, `<span class="accent">${S.accent}</span>`) : esc(page.h1)}</h1>
 <p class="intro">${esc(page.intro)}</p>
 ${home ? `</div>\n<div class="hero-check">${snelcheckHtml(page.taal)}</div>\n<div class="hero-meer">` : ''}
