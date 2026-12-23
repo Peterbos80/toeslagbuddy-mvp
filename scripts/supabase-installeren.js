@@ -143,6 +143,25 @@ async function test(e) {
   await proef('database-query (select 1)', 'POST', `/projects/${ref}/database/query`, { query: 'select 1 as een' });
   await proef('database-query alleen lezen', 'POST', `/projects/${ref}/database/query/read-only`, { query: 'select 1 as een' });
   await proef('geheimen lezen', 'GET', `/projects/${ref}/secrets`);
+  await diagnose(maakApi({ token: e.SUPABASE_ACCESS_TOKEN, ref }));
+}
+
+// Waarom komt een formulierbericht niet aan? Alleen aantallen, statussen en
+// foutcodes: nooit de inhoud, namen of e-mailadressen van berichten.
+export const DIAGNOSE = [
+  ['berichten', `select count(*)::int as totaal, count(*) filter (where doorgestuurd)::int as doorgestuurd, coalesce(max(pogingen), 0)::int as max_pogingen, to_char(max(aangemaakt) at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI') as laatste from public.berichten`],
+  ['instellingen', `select string_agg(sleutel, ', ' order by sleutel) as aanwezig from private.instellingen where sleutel in ('doorstuur_url', 'webhook_geheim')`],
+  ['pg_net', `select count(*)::int as geinstalleerd from pg_extension where extname = 'pg_net'`],
+  ['doorstuurpogingen', `select status_code, left(regexp_replace(coalesce(content::text, ''), '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+', '[adres]', 'g'), 200) as antwoord, left(coalesce(error_msg, ''), 160) as fout, to_char(created at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI') as tijd from net._http_response order by created desc limit 5`],
+];
+async function diagnose(api) {
+  for (const [naam, query] of DIAGNOSE) {
+    try {
+      console.log(`• ${naam}: ${JSON.stringify(await api.sql(query))}`);
+    } catch (x) {
+      console.log(`• ${naam}: ${String(x.message).slice(0, 200)}`);
+    }
+  }
 }
 
 async function main() {
