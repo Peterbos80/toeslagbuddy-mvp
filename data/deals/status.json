@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-23T02:36:09.043Z",
+  "bijgewerkt": "2026-12-23T07:28:22.214Z",
   "demo": false,
   "bronnen": [
     {
@@ -64,7 +64,7 @@
       "soort": "crawl",
       "actief": true,
       "status": "ok",
-      "aantal": 943
+      "aantal": 956
     }
   ],
   "winkels": {
@@ -73,21 +73,21 @@
       "platform": "html",
       "paginas": 40,
       "prijzen": 195,
-      "tijd": "2026-12-23T02:30:16.286Z"
+      "tijd": "2026-12-23T07:22:53.020Z"
     },
     "fonq.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 40,
       "prijzen": 23,
-      "tijd": "2026-12-23T02:30:16.286Z"
+      "tijd": "2026-12-23T07:22:53.020Z"
     },
     "etos.nl": {
       "status": "robots",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "coolblue.nl": {
@@ -95,14 +95,14 @@
       "platform": "html",
       "paginas": 40,
       "prijzen": 33,
-      "tijd": "2026-12-23T02:30:17.749Z"
+      "tijd": "2026-12-23T07:22:55.589Z"
     },
     "mediamarkt.nl": {
       "status": "geblokkeerd",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "HTTP 403"
     },
     "azerty.nl": {
@@ -110,7 +110,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "ikea.com": {
@@ -118,7 +118,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "HTTP 403"
     },
     "action.com": {
@@ -126,7 +126,7 @@
       "platform": "html",
       "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "geblokkeerd"
     },
     "wehkamp.nl": {
@@ -134,7 +134,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "kwantum.nl": {
@@ -142,14 +142,14 @@
       "platform": "html",
       "paginas": 2,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z"
+      "tijd": "2026-12-23T07:22:55.589Z"
     },
     "praxis.nl": {
       "status": "robots",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "bartsmit.com": {
@@ -157,7 +157,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.749Z",
+      "tijd": "2026-12-23T07:22:55.589Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "alternate.nl": {
@@ -165,28 +165,28 @@
       "platform": "html",
       "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:20.722Z"
+      "tijd": "2026-12-23T07:22:55.425Z"
     },
     "bcc.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 40,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:20.722Z"
+      "tijd": "2026-12-23T07:22:55.425Z"
     },
     "expert.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 40,
       "prijzen": 27,
-      "tijd": "2026-12-23T02:30:20.722Z"
+      "tijd": "2026-12-23T07:22:55.425Z"
     },
     "krefel.be": {
       "status": "robots",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:20.722Z",
+      "tijd": "2026-12-23T07:22:55.425Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "blokker.nl": {
@@ -194,14 +194,14 @@
       "platform": "html",
       "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:20.722Z"
+      "tijd": "2026-12-23T07:22:55.425Z"
     },
     "douglas.nl": {
       "status": "robots",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:21.187Z",
+      "tijd": "2026-12-23T07:22:50.593Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "rituals.com": {
@@ -209,57 +209,56 @@
       "platform": "html",
       "paginas": 40,
       "prijzen": 30,
-      "tijd": "2026-12-23T02:30:21.187Z"
+      "tijd": "2026-12-23T07:22:50.593Z"
     },
     "megekko.nl": {
       "status": "ok",
       "platform": "html",
-      "paginas": 18,
-      "prijzen": 5,
-      "tijd": "2026-12-23T02:30:21.187Z"
+      "paginas": 40,
+      "prijzen": 15,
+      "tijd": "2026-12-23T07:22:50.593Z"
     },
     "belsimpel.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 40,
       "prijzen": 21,
-      "tijd": "2026-12-23T02:30:21.187Z"
+      "tijd": "2026-12-23T07:22:50.593Z"
     },
     "vandenborre.be": {
       "status": "ok",
       "platform": "html",
       "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:21.187Z"
+      "tijd": "2026-12-23T07:22:50.593Z"
     },
     "hema.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 40,
       "prijzen": 38,
-      "tijd": "2026-12-23T02:30:21.187Z"
+      "tijd": "2026-12-23T07:22:50.593Z"
     },
     "intertoys.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 40,
       "prijzen": 37,
-      "tijd": "2026-12-23T02:30:21.187Z"
+      "tijd": "2026-12-23T07:22:50.593Z"
     },
     "lobbes.nl": {
-      "status": "geblokkeerd",
-      "platform": "auto",
-      "paginas": 0,
+      "status": "ok",
+      "platform": "html",
+      "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:21.187Z",
-      "reden": "HTTP 403"
+      "tijd": "2026-12-23T07:22:50.593Z"
     },
     "top1toys.nl": {
       "status": "robots",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:21.187Z",
+      "tijd": "2026-12-23T07:22:50.593Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "dreamland.be": {
@@ -267,7 +266,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:21.187Z",
+      "tijd": "2026-12-23T07:22:50.593Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "iciparisxl.nl": {
@@ -275,7 +274,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:14.437Z",
+      "tijd": "2026-12-23T07:22:53.860Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "kruidvat.nl": {
@@ -283,7 +282,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:14.437Z",
+      "tijd": "2026-12-23T07:22:53.860Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "decathlon.nl": {
@@ -291,7 +290,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:14.437Z",
+      "tijd": "2026-12-23T07:22:53.860Z",
       "reden": "HTTP 403"
     },
     "bever.nl": {
@@ -299,14 +298,14 @@
       "platform": "html",
       "paginas": 40,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:14.437Z"
+      "tijd": "2026-12-23T07:22:53.860Z"
     },
     "plutosport.nl": {
       "status": "robots",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:14.437Z",
+      "tijd": "2026-12-23T07:22:53.860Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "notino.nl": {
@@ -314,7 +313,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:20.601Z",
+      "tijd": "2026-12-23T07:23:08.128Z",
       "reden": "HTTP 403"
     },
     "boozyshop.nl": {
@@ -322,14 +321,14 @@
       "platform": "shopify",
       "paginas": 3,
       "prijzen": 242,
-      "tijd": "2026-12-23T02:30:20.601Z"
+      "tijd": "2026-12-23T07:23:08.128Z"
     },
     "gamma.nl": {
       "status": "robots",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:20.601Z",
+      "tijd": "2026-12-23T07:23:08.128Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "karwei.nl": {
@@ -337,7 +336,7 @@
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:20.601Z",
+      "tijd": "2026-12-23T07:23:08.128Z",
       "reden": "robots.txt staat bots niet toe"
     },
     "leenbakker.nl": {
@@ -345,35 +344,35 @@
       "platform": "html",
       "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:17.997Z"
+      "tijd": "2026-12-23T07:22:55.015Z"
     },
     "parfumdreams.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 40,
-      "prijzen": 112,
-      "tijd": "2026-12-23T02:30:16.798Z"
+      "prijzen": 113,
+      "tijd": "2026-12-23T07:22:51.540Z"
     },
     "deloox.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:16.798Z"
+      "tijd": "2026-12-23T07:22:51.540Z"
     },
     "paradigit.nl": {
       "status": "ok",
       "platform": "html",
       "paginas": 1,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:16.798Z"
+      "tijd": "2026-12-23T07:22:51.540Z"
     },
     "fnac.be": {
       "status": "geblokkeerd",
       "platform": "auto",
       "paginas": 0,
       "prijzen": 0,
-      "tijd": "2026-12-23T02:30:16.798Z",
+      "tijd": "2026-12-23T07:22:51.540Z",
       "reden": "HTTP 403"
     },
     "xenos.nl": {
@@ -381,10 +380,10 @@
       "platform": "html",
       "paginas": 40,
       "prijzen": 13,
-      "tijd": "2026-12-23T02:30:16.798Z"
+      "tijd": "2026-12-23T07:22:51.540Z"
     }
   },
-  "producten": 943,
+  "producten": 956,
   "routes": 8,
   "vluchten": 0,
   "weg": 0,
