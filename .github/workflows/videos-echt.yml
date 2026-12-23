@@ -52,8 +52,8 @@ jobs:
       zonder_gezicht: ${{ steps.p.outputs.zonder_gezicht }}
       delen: ${{ steps.p.outputs.delen }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - id: p
@@ -88,7 +88,7 @@ jobs:
     env:
       HF_HOME: ${{ github.workspace }}/.video-cache/hf
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: matrix.persona != '-'
       - uses: ./.github/actions/video-omgeving
         if: matrix.persona != '-'
@@ -99,7 +99,7 @@ jobs:
         run: |
           mkdir -p uit-video/gezichten
           python scripts/video/gezichten.py --persona "${{ matrix.persona }}" --uit uit-video/gezichten --gewichten .sadtalker/gfpgan/weights
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: matrix.persona != '-'
         with:
           name: video-gezicht-${{ matrix.persona }}
@@ -120,15 +120,15 @@ jobs:
       VIDEO_CACHE: ${{ github.workspace }}/.video-cache
       HF_HOME: ${{ github.workspace }}/.video-cache/hf
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - uses: ./.github/actions/video-omgeving
         with:
           sadtalker-commit: ${{ env.SADTALKER_COMMIT }}
       - name: Nieuw gemaakt gezicht ophalen
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         continue-on-error: true
         with:
           name: video-gezicht-${{ matrix.persona }}
@@ -156,7 +156,7 @@ jobs:
         id: naam
         if: always()
         run: echo "naam=video-${{ matrix.persona }}-$(echo '${{ matrix.deel }}' | tr '/' 'v')" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: ${{ steps.naam.outputs.naam }}
@@ -169,11 +169,11 @@ jobs:
     if: always() && needs.clips.result != 'cancelled' && needs.clips.result != 'skipped'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: video-*
           path: artefacten

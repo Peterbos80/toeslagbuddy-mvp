@@ -23,8 +23,8 @@ jobs:
   bouwen:
     runs-on: ubuntu-24.04 # Playwright 1.56 ondersteunt Ubuntu 26.04 (ubuntu-latest) nog niet
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -57,8 +57,8 @@ jobs:
           mv "$RUNNER_TEMP/social" dist/social
           node scripts/og-paginas.js
           grep -q '"supabaseUrl":"https://' dist/index.html || { echo "Supabase-instelling ontbreekt in de gebouwde site"; exit 1; }
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist
 
@@ -69,15 +69,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Vorige stand van de pagina's onthouden (voor IndexNow)
         run: node scripts/indexnow.js --bewaar /tmp/oud.json
         continue-on-error: true
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Gewijzigde pagina's melden bij zoekmachines (IndexNow)
         run: node scripts/indexnow.js --oud /tmp/oud.json
         continue-on-error: true
