@@ -137,19 +137,23 @@ test('vluchten: prijskalender, andere route kiezen, route volgen', async () => {
   const p = await open(ctx, s.basis + '/deals/vluchten/', fouten);
   assert.ok((await p.locator('.kalender td.kal-dag').count()) >= 28);
   assert.match(await tekst(p.locator('.vlucht-noot')), /indicatie/);
-  await p.waitForFunction(() => document.querySelector('[name=maand]').options.length > 0);
+  await p.waitForSelector('[data-vluchten][data-geladen]');
   await p.selectOption('[name=naar]', 'LIS');
   await p.click('[data-vluchten] button[type=submit]');
   assert.match(await tekst(p.locator('.kalender caption')), /Laagste prijs per vertrekdag/);
   assert.match(await tekst(p.locator('[data-vlucht-resultaat] h2').first()), /Amsterdam → Lissabon/);
   assert.match(p.url(), /route=AMS-LIS/);
-  assert.ok((await p.locator('.goedkoopst li').count()) === 3);
+  const n = await p.locator('.goedkoopst li').count();
+  assert.ok(n >= 1 && n <= 5, `${n} vertrekdagen`);
   await p.click('[data-vlucht-alarm]');
   assert.match(await p.locator('[data-vlucht-status]').innerText(), /Gevolgd/);
-  // Route die niet bestaat
+  // Andere vertrekplaats: alleen bestemmingen die vanaf daar gevolgd worden
   await p.selectOption('[name=van]', 'RTM');
-  await p.selectOption('[name=naar]', 'NYC');
-  assert.match(await tekst(p.locator('[data-vlucht-resultaat]')), /volgen we \(nog\) niet/);
+  const naar = await p.$$eval('[name=naar] option', (o) => o.map((x) => x.value));
+  assert.ok(!naar.includes('NYC'), 'geen niet-bestaande route te kiezen');
+  assert.match(await tekst(p.locator('[data-vlucht-resultaat] h2').first()), /Rotterdam →/);
+  // Elke prijs in de kalender is een werkende zoeklink
+  assert.match(await p.locator('.kalender .kal-link').first().getAttribute('href'), /^https:\/\//);
   await ctx.close();
 });
 

@@ -68,6 +68,7 @@ if (form && uit) {
       maanden();
       if (q.get('maand')) maand.value = q.get('maand');
       if (q.get('route')) toon();
+      form.dataset.geladen = '1';
     })
     .catch(() => {
       /* zonder data blijft het voorgerenderde resultaat staan */
