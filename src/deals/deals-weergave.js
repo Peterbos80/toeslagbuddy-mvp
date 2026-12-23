@@ -108,7 +108,16 @@ export function kortingBadge(d) {
 }
 
 // Prijskalender als tabel (ma–zo), niveau 0–4 voor de kleur
-export function kalenderHtml(kalender, { gangbaar = null } = {}) {
+// Zonder partnerlink (geen Travelpayouts-sleutel of voorbeeldprijzen) toch een werkende
+// knop: de zoekopdracht voor die dag en route bij Google Vluchten, enkele reis, in euro's.
+export function vluchtZoekUrl(van, naar, datum) {
+  const q = `Vluchten van ${van} naar ${naar} op ${datum} enkele reis`;
+  return `https://www.google.com/travel/flights?${new URLSearchParams({ q, hl: 'nl', curr: 'EUR' })}`;
+}
+const vandaagIso = (nu) => new Date(nu ?? Date.now()).toISOString().slice(0, 10);
+
+export function kalenderHtml(kalender, { gangbaar = null, nu = null, route = null } = {}) {
+  const vandaag = vandaagIso(nu);
   const eerste = new Date(kalender.maand + '-01T00:00:00Z');
   const leeg = (eerste.getUTCDay() + 6) % 7;
   const cellen = [...Array(leeg).fill(null), ...kalender.dagen];
@@ -118,9 +127,14 @@ export function kalenderHtml(kalender, { gangbaar = null } = {}) {
   const td = (c) => {
     if (!c) return '<td class="kal-leeg"></td>';
     const dagNr = Number(c.datum.slice(8));
-    if (c.prijs === null) return `<td class="kal-dag kal-geen"><span class="kal-nr">${dagNr}</span><span class="kal-prijs">–</span></td>`;
+    // Vertrekdagen in het verleden: geen prijs meer tonen
+    if (c.prijs === null || c.datum < vandaag) return `<td class="kal-dag kal-geen"><span class="kal-nr">${dagNr}</span><span class="kal-prijs">–</span></td>`;
     const onder = gangbaar && c.prijs < gangbaar;
-    return `<td class="kal-dag niveau-${c.niveau}${onder ? ' kal-onder' : ''}" data-datum="${esc(c.datum)}"><span class="kal-nr">${dagNr}</span><span class="kal-prijs">${esc(euroTekst(c.prijs, 0))}</span></td>`;
+    const inhoud = `<span class="kal-nr">${dagNr}</span><span class="kal-prijs">${esc(euroTekst(c.prijs, 0))}</span>`;
+    const link = route ? c.url || vluchtZoekUrl(route.van, route.naar, c.datum) : null;
+    return `<td class="kal-dag niveau-${c.niveau}${onder ? ' kal-onder' : ''}" data-datum="${esc(c.datum)}">${
+      link ? `<a class="kal-link" href="${esc(link)}" rel="${c.url ? 'sponsored ' : ''}nofollow noopener" target="_blank">${inhoud}<span class="skip"> zoek vluchten op ${esc(datumTekst(c.datum, true))} (opent nieuw venster)</span></a>` : inhoud
+    }</td>`;
   };
   return `<table class="kalender"><caption>Laagste prijs per vertrekdag in ${esc(maandTekst(kalender.maand))}</caption>
 <thead><tr>${['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead>
@@ -172,20 +186,26 @@ export const ouderdom = (iso, ref) => {
 
 // Resultaat voor één route en maand (voorgerenderd en in de browser)
 export function vluchtResultaat(r, m, nu) {
-  const top = m.goedkoopste;
+  const vandaag = vandaagIso(nu);
+  const top = (m.goedkoopste || []).filter((d) => d.datum >= vandaag);
+  const korting = m.echteKorting;
+  const kortingTegel = Number.isFinite(korting) && korting > 0
+    ? `<p class="tegel-waarde">${esc(procentTekst(korting))}</p><p class="tegel-sub">goedkoopste dag</p>`
+    : `<p class="tegel-waarde">geen</p><p class="tegel-sub">nu niet goedkoper dan normaal</p>`;
+  if (!top.length) return `<p class="geen-resultaat">Voor ${esc(maandTekst(m.maand))} zijn er geen vertrekdagen meer met een prijs. Kies een latere maand.</p>`;
   return `<div class="tegels">
 <div class="tegel"><p class="tegel-kop">Goedkoopst in ${esc(maandTekst(m.maand))}</p><p class="tegel-waarde">${esc(euroTekst(top[0]?.prijs ?? null, 0))}</p><p class="tegel-sub">${esc(top[0] ? datumTekst(top[0].datum, true) : '')}</p></div>
 <div class="tegel"><p class="tegel-kop">Gangbare prijs</p><p class="tegel-waarde">${esc(euroTekst(m.gangbaar, 0))}</p><p class="tegel-sub">mediaan, 90 dagen gemeten</p></div>
-<div class="tegel"><p class="tegel-kop">Echte korting</p><p class="tegel-waarde">${esc(procentTekst(m.echteKorting))}</p><p class="tegel-sub">goedkoopste dag</p></div>
+<div class="tegel"><p class="tegel-kop">Echte korting</p>${kortingTegel}</div>
 </div>
 <h2>Prijskalender ${esc(plaats(r.van))} → ${esc(plaats(r.naar))}</h2>
-<div class="tabel-scroll" tabindex="0" role="region" aria-label="Prijskalender">${kalenderHtml(m.kalender, { gangbaar: m.gangbaar })}</div>
+<div class="tabel-scroll" tabindex="0" role="region" aria-label="Prijskalender">${kalenderHtml(m.kalender, { gangbaar: m.gangbaar, nu, route: r })}</div>
 <p class="legenda"><span class="lg niveau-0"></span> goedkoop <span class="lg niveau-2"></span> gemiddeld <span class="lg niveau-4"></span> duur</p>
 <h2>Goedkoopste vertrekdagen</h2>
-<ol class="goedkoopst">${top
+<ol class="goedkoopst">${top.slice(0, 5)
     .map(
       (d) => `<li><strong>${esc(datumTekst(d.datum, true))}</strong> – ${esc(euroTekst(d.prijs, 0))} met ${esc(d.maatschappij)}${d.stops === 0 ? ', rechtstreeks' : d.stops ? `, ${d.stops} overstap` : ''} <span class="hint">(${esc(ouderdom(d.tijd, nu))})</span>${
-        d.url ? ` <a href="${esc(d.url)}" rel="sponsored nofollow noopener" target="_blank">Bekijk<span class="skip"> vlucht op ${esc(datumTekst(d.datum, true))} (opent nieuw venster)</span></a>` : ''
+        ` <a href="${esc(d.url || vluchtZoekUrl(r.van, r.naar, d.datum))}" rel="${d.url ? 'sponsored ' : ''}nofollow noopener" target="_blank">${d.url ? 'Bekijk' : 'Zoek vlucht'}<span class="skip"> op ${esc(datumTekst(d.datum, true))} (opent nieuw venster)</span></a>`
       }</li>`,
     )
     .join('')}</ol>

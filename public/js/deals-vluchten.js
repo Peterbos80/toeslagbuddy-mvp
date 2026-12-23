@@ -11,6 +11,17 @@ if (form && uit) {
   const maand = form.querySelector('[name=maand]');
   let data = { routes: [] };
   const route = () => data.routes.find((r) => r.van === van.value && r.naar === naar.value);
+  // Namen van bestemmingen uit de voorgerenderde lijst, zodat we de lijst per vertrekplaats kunnen filteren
+  const alle = form.querySelector('template[data-alle-bestemmingen]');
+  const namen = Object.fromEntries([...naar.options, ...(alle ? alle.content.querySelectorAll('option') : [])].map((o) => [o.value, o.textContent]));
+  // Alleen bestemmingen tonen die vanaf de gekozen luchthaven echt gevolgd worden
+  function bestemmingen() {
+    const oud = naar.value;
+    const codes = data.routes.filter((r) => r.van === van.value).map((r) => r.naar);
+    if (!codes.length) return;
+    naar.innerHTML = codes.map((c) => `<option value="${esc(c)}">${esc(namen[c] || c)}</option>`).join('');
+    naar.value = codes.includes(oud) ? oud : codes[0];
+  }
 
   function maanden() {
     const r = route();
@@ -38,7 +49,7 @@ if (form && uit) {
     if (s) s.textContent = 'Gevolgd ✓ – staat in je volglijst.';
     b.disabled = true;
   });
-  van.addEventListener('change', () => (maanden(), toon()));
+  van.addEventListener('change', () => (bestemmingen(), maanden(), toon()));
   naar.addEventListener('change', () => (maanden(), toon()));
   maand.addEventListener('change', toon);
   form.addEventListener('submit', (e) => {
@@ -51,10 +62,9 @@ if (form && uit) {
       data = j;
       const q = new URLSearchParams(location.search);
       const [qv, qn] = (q.get('route') || '').split('-');
-      if (qv && data.routes.some((r) => r.van === qv && r.naar === qn)) {
-        van.value = qv;
-        naar.value = qn;
-      }
+      if (qv && data.routes.some((r) => r.van === qv && r.naar === qn)) van.value = qv;
+      bestemmingen();
+      if (qv && data.routes.some((r) => r.van === qv && r.naar === qn)) naar.value = qn;
       maanden();
       if (q.get('maand')) maand.value = q.get('maand');
       if (q.get('route')) toon();

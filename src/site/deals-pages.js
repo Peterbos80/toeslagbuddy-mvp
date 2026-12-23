@@ -219,8 +219,10 @@ ${deal.demo ? '<p class="demo-banner" role="note"><strong>Demo-gegevens:</strong
 // ── /deals/vluchten/ ──
 function vluchtenPagina({ routes, status, nu }) {
   const van = [...new Set(routes.map((r) => r.van))];
-  const naar = [...new Set(routes.map((r) => r.naar))];
   const eerste = routes[0];
+  // Eerst alleen de bestemmingen vanaf de voorgeselecteerde luchthaven; het script filtert bij elke keuze
+  const naar = [...new Set(routes.filter((r) => r.van === eerste?.van).map((r) => r.naar))];
+  const alleNaar = [...new Set(routes.map((r) => r.naar))];
   const maand = eerste?.beste?.maand || eerste?.maanden[0]?.maand;
   const m = eerste?.maanden.find((x) => x.maand === maand);
   const oudste = routes.flatMap((r) => r.maanden.flatMap((x) => x.kalender.dagen.filter((d) => d.tijd).map((d) => d.tijd))).sort()[0];
@@ -235,12 +237,13 @@ ${subnav('/deals/vluchten/')}
 ${demoBanner(status)}
 <form class="vlucht-form" data-vluchten>
 <div class="veld"><label for="v-van">Van</label><select id="v-van" name="van">${van.map((c) => `<option value="${c}"${c === eerste?.van ? ' selected' : ''}>${esc(plaats(c))} (${c})</option>`).join('')}</select></div>
-<div class="veld"><label for="v-naar">Naar</label><select id="v-naar" name="naar">${naar.map((c) => `<option value="${c}"${c === eerste?.naar ? ' selected' : ''}>${esc(plaats(c))} (${c})</option>`).join('')}</select></div>
+<div class="veld"><label for="v-naar">Naar</label><select id="v-naar" name="naar">${naar.map((c) => `<option value="${c}"${c === eerste?.naar ? ' selected' : ''}>${esc(plaats(c))} (${c})</option>`).join('')}</select><template data-alle-bestemmingen>${alleNaar.map((c) => `<option value="${c}">${esc(plaats(c))} (${c})</option>`).join('')}</template></div>
 <div class="veld"><label for="v-maand">Maand</label><select id="v-maand" name="maand">${(eerste?.maanden || []).map((x) => `<option value="${x.maand}"${x.maand === maand ? ' selected' : ''}>${esc(maandTekst(x.maand))}</option>`).join('')}</select></div>
 <button type="submit" class="knop">Toon prijzen</button>
 </form>
 <p class="hint vlucht-noot">Prijzen zijn een <strong>indicatie</strong>: ze komen uit zoekresultaten van de afgelopen dagen${oudste ? ` (de oudste is ${esc(ouderdom(oudste, nu))})` : ''}. Enkele reis per persoon, inclusief belastingen. Bagage en de echte prijs zie je pas bij het boeken.</p>
-<div class="vlucht-resultaat" data-vlucht-resultaat aria-live="polite">${m ? vluchtResultaat(eerste, m, nu) : '<p>Nog geen vluchtprijzen.</p>'}</div>`;
+<div class="vlucht-resultaat" data-vlucht-resultaat aria-live="polite">${m ? vluchtResultaat(eerste, m, nu) : '<p>Nog geen vluchtprijzen.</p>'}</div>
+<p class="hint">${eerste?.demo ? '<strong>Let op: dit zijn voorbeeldprijzen</strong> zolang er nog geen echte vluchtdata binnenkomt. De knoppen zoeken wel echte vluchten op die dag bij Google Vluchten. ' : ''}Klik op een dag in de kalender om vluchten op die dag te zoeken.</p>`;
 }
 
 // ── /deals/volglijst/ ──

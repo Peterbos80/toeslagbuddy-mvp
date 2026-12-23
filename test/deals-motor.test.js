@@ -470,3 +470,18 @@ test('rapport: verschillen tussen rapporten en wanneer melden', () => {
   assert.ok(!meldenswaard(nieuw, nieuw));
   assert.deepEqual(verschil(null, maakRapport(c, [])), []);
 });
+
+test('vluchten: verleden dagen weg, altijd een zoeklink, geen negatieve korting', async () => {
+  const { vluchtResultaat, vluchtZoekUrl } = await import('../src/deals/deals-weergave.js');
+  const dagen = ['2027-03-01', '2027-03-20'].map((datum, i) => ({ datum, prijs: 50 + i, niveau: 0, tijd: '2027-03-01T00:00:00Z' }));
+  const r = { route: 'AMS-BCN', van: 'AMS', naar: 'BCN' };
+  const m = { maand: '2027-03', gangbaar: 40, echteKorting: -0.3, goedkoopste: dagen.map((d) => ({ ...d, maatschappij: 'X', stops: 0 })), kalender: { maand: '2027-03', dagen } };
+  const html = vluchtResultaat(r, m, Date.parse('2027-03-10T12:00:00Z'));
+  assert.ok(!html.includes('1 maart'), 'verleden dag niet in de lijst');
+  assert.match(html, /google\.com\/travel\/flights/);
+  assert.match(html, />geen</);
+  assert.ok(!html.includes('-30%'));
+  assert.match(vluchtZoekUrl('AMS', 'BCN', '2027-03-20'), /2027-03-20/);
+  const leeg = vluchtResultaat(r, { ...m, goedkoopste: [dagen[0]] }, Date.parse('2027-03-10T12:00:00Z'));
+  assert.match(leeg, /Kies een latere maand/);
+});

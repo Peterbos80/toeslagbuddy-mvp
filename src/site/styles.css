@@ -664,6 +664,8 @@ h1, h2, .inhoud p, .inhoud li { overflow-wrap: break-word; }
 .kalender caption { text-align: left; font-weight: 750; margin-bottom: 4px; }
 .kalender th { font-size: .78rem; color: var(--zacht); font-weight: 700; }
 .kal-dag { border-radius: 10px; padding: 4px 2px; text-align: center; vertical-align: middle; height: 52px; }
+.kal-link { display: block; color: inherit; text-decoration: none; border-radius: 8px; }
+.kal-link:hover .kal-prijs, .kal-link:focus-visible .kal-prijs { text-decoration: underline; }
 .kal-nr { display: block; font-size: .72rem; }
 .kal-prijs { display: block; font-weight: 800; font-size: .8rem; white-space: nowrap; }
 @media (min-width: 600px) { .kal-prijs { font-size: .95rem; } }
