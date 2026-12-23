@@ -34,12 +34,17 @@ export const initialen = (t) =>
     .join('');
 
 // Sparkline: klein prijsverloop met stippellijn op de gangbare prijs
+export const MIN_SPARK = 7;
 export function sparklineSvg(punten, { gangbaar = null, breedte = 120, hoogte = 36 } = {}) {
   const p = (punten || []).filter(Number.isFinite);
-  if (p.length < 2) return '';
+  // Pas na een week prijzen: met 2 of 3 punten suggereert een lijn een trend die er niet is
+  if (p.length < MIN_SPARK) return '';
   const alle = gangbaar ? [...p, gangbaar] : p;
-  const min = Math.min(...alle);
-  const max = Math.max(...alle);
+  // Minstens 10% bereik, zodat een paar cent verschil er niet uitziet als een sprong
+  const midden = (Math.min(...alle) + Math.max(...alle)) / 2;
+  const bereik = Math.max(Math.max(...alle) - Math.min(...alle), midden * 0.1);
+  const min = midden - bereik / 2;
+  const max = midden + bereik / 2;
   const y = (v) => (max === min ? hoogte / 2 : 3 + (hoogte - 6) * (1 - (v - min) / (max - min)));
   const x = (i) => (i * (breedte - 6)) / (p.length - 1) + 3;
   const lijn = p.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');

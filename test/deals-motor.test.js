@@ -302,7 +302,11 @@ test('grafiek: reeksen per winkel, traplijn, tooltip-prijzen en SVG', () => {
 test('weergave: escapen, sparkline, grafiek en kaart', () => {
   assert.equal(esc('<a href="x">\'</a>'), '&lt;a href=&quot;x&quot;&gt;&#39;&lt;/a&gt;');
   assert.equal(sparklineSvg([1]), '');
-  assert.match(sparklineSvg([1, 2, 3], { gangbaar: 2 }), /spark-gangbaar/);
+  assert.equal(sparklineSvg([1, 2, 3]), '', 'te weinig dagen voor een lijn');
+  assert.match(sparklineSvg([1, 2, 3, 2, 1, 2, 3], { gangbaar: 2 }), /spark-gangbaar/);
+  // Een paar cent verschil is geen sprong van onder naar boven
+  const ys = [...sparklineSvg([45.9, 45.9, 45.9, 45.9, 45.9, 45.9, 45.95]).matchAll(/,(\d+\.\d)/g)].map((m) => Number(m[1]));
+  assert.ok(Math.max(...ys) - Math.min(...ys) < 3, 'kleine prijsverandering blijft een vlakke lijn');
   assert.match(grafiekSvg([{ datum: '2026-11-01', totaal: 10 }, { datum: '2026-11-05', totaal: 12 }], { nu: NU, gangbaar: 11, laagste30: 10 }), /gangbaar € 11,00/);
   const k = kaartHtml({ ...deal({ titel: '<script>x</script>', url: 'https://w.example/p', winkel: 'W', affiliate: true, verzendkosten: 3.95, verzendBekend: true }), spark: [1, 2] });
   assert.ok(!k.includes('<script>x'));
