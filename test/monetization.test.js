@@ -8,10 +8,16 @@ import { layout, advertentie, partnerBlok, partnersJson } from '../src/site/layo
 const pagina = { slug: '/test/', title: 'Test', description: 'd', h1: 'Test', versie: 'x', calc: 'zorgtoeslag' };
 
 test('zonder instellingen: geen advertenties of partnerlinks', () => {
-  const html = layout(pagina, '');
-  assert.ok(!html.includes('adsbygoogle'));
-  assert.equal(advertentie('slotInhoud'), '');
-  assert.equal(partnerBlok('zorgverzekering'), '');
+  const oud = structuredClone(config.adsense);
+  config.adsense.client = '';
+  try {
+    const html = layout(pagina, '');
+    assert.ok(!html.includes('adsbygoogle'));
+    assert.equal(advertentie('slotInhoud'), '');
+    assert.equal(partnerBlok('zorgverzekering'), '');
+  } finally {
+    Object.assign(config.adsense, oud);
+  }
 });
 
 test('met AdSense-ID: verificatie, script en advertentieblok', () => {

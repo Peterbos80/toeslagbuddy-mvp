@@ -30,6 +30,8 @@ export async function start() {
   browser.newContext = async (...a) => {
     const ctx = await nieuw(...a);
     await ctx.route(/^https?:\/\/(gc\.zgo\.at|[\w-]+\.goatcounter\.com)\//, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    // AdSense: in tests niets van Google laden (geen echte advertenties, geen netwerk)
+    await ctx.route(/^https?:\/\/([\w-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google)\//, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     return ctx;
   };
   return {

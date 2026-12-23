@@ -55,7 +55,7 @@ const config = {
   // toestemmingsmelding (CMP) verplicht. Zet in AdSense onder
   // 'Privacy en berichten' de Europese toestemmingsmelding aan.
   adsense: {
-    client: '', // bijv. 'ca-pub-1234567890123456'
+    client: 'ca-pub-8075619682136205', // AdSense-uitgevers-ID (niet geheim)
     slotInhoud: '', // advertentieblok halverwege de pagina
     slotOnder: '', // advertentieblok onder de uitleg
   },
