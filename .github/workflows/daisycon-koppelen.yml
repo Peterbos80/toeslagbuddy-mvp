@@ -42,14 +42,14 @@ jobs:
       - name: Stap 1 – koppellink maken
         if: inputs.code == ''
         env:
-          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID || secrets.DAISYCON_CLIENT_ID }}
           DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
         run: node scripts/partners/daisycon.js --koppel-start
 
       - name: Stap 2 – code inwisselen
         if: inputs.code != ''
         env:
-          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID || secrets.DAISYCON_CLIENT_ID }}
           DAISYCON_CLIENT_SECRET: ${{ secrets.DAISYCON_CLIENT_SECRET }}
           DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
         # De code via het event-bestand lezen (niet via env:, want die waarden staan in de log)
@@ -63,7 +63,7 @@ jobs:
         if: inputs.code != ''
         continue-on-error: true
         env:
-          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID || secrets.DAISYCON_CLIENT_ID }}
           DAISYCON_CLIENT_SECRET: ${{ secrets.DAISYCON_CLIENT_SECRET }}
           DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
           DAISYCON_PUBLISHER_ID: ${{ vars.DAISYCON_PUBLISHER_ID }}

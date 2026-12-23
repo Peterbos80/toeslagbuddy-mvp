@@ -29,7 +29,7 @@ jobs:
       - name: Daisycon
         continue-on-error: true
         env:
-          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_ID: ${{ vars.DAISYCON_CLIENT_ID || secrets.DAISYCON_CLIENT_ID }}
           DAISYCON_CLIENT_SECRET: ${{ secrets.DAISYCON_CLIENT_SECRET }}
           DAISYCON_SLEUTEL: ${{ secrets.DAISYCON_SLEUTEL }}
           DAISYCON_PUBLISHER_ID: ${{ vars.DAISYCON_PUBLISHER_ID }}
