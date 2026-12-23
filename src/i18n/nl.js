@@ -216,6 +216,8 @@ export default {
 
   // ── Formulieren van de rekenhulpen (src/site/forms.js) ──
   forms: {
+    jaarKop: 'Voor welk jaar reken je?',
+    jaarHint: (vorig) => `Kies ${vorig} als je wilt weten of je over dat jaar moet terugbetalen of nog iets kunt aanvragen.`,
     ja: 'Ja',
     nee: 'Nee',
     bereken: 'Bereken',
@@ -330,6 +332,7 @@ export default {
     gekopieerd: 'Link gekopieerd ✓',
     perMaand: 'per maand',
     perJaarIndicatie: (bedrag, jaar) => `${bedrag} per jaar (indicatie ${jaar})`,
+    bedragenVan: (jaar, van) => `De bedragen voor ${jaar} zijn nog niet bekend; dit is gerekend met de bedragen van ${van}.`,
     moKop: 'Meer overhouden van je maand: je volgende stappen',
     moLabelErbij: 'Stap 1 · Geld erbij',
     moLabelOmlaag: 'Stap 3 · Vaste lasten omlaag',

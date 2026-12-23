@@ -92,10 +92,13 @@ if (lees) {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[rel~="sponsored"]');
   if (!a) return;
-  const naam = (a.closest('.partner')?.querySelector('h4')?.textContent || a.hostname).trim();
+  const blok = a.closest('[data-partner]');
+  const naam = (blok?.dataset.partner || a.hostname).trim();
+  const plek = blok?.dataset.plek || 'pagina';
   try {
-    if (window.plausible) window.plausible('Partnerklik', { props: { partner: naam, pagina: location.pathname } });
-    if (window.goatcounter?.count) window.goatcounter.count({ path: `partner-${naam}`, title: 'Partnerklik', event: true });
+    if (window.plausible) window.plausible('Partnerklik', { props: { partner: naam, plek, pagina: location.pathname } });
+    // Per partner, plek en pagina: zo zien we welke plek het best werkt
+    if (window.goatcounter?.count) window.goatcounter.count({ path: `partner-${naam}-${plek}${location.pathname.replace(/\/$/, '').replace(/\//g, '-')}`, title: `Partnerklik ${naam}`, event: true });
   } catch {
     /* meten mag de link nooit blokkeren */
   }

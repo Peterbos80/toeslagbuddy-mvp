@@ -2,6 +2,7 @@
 // (public/js/app.js) met dezelfde rekenmotor als de tests. Teksten per taal
 // staan in src/i18n (forms); elke rekenhulp krijgt de taal mee: forms.x('en').
 import { teksten } from '../i18n/i18n.js';
+import { REKENJAREN } from '../calc/toeslagen.js';
 
 // Teksten voor de rekenhulp die nu wordt opgebouwd
 let F = teksten('nl').forms;
@@ -64,7 +65,28 @@ function opvang() {
 </div>`;
 }
 
+// Rekenhulpen voor toeslagen: eerst het jaar kiezen (nieuwste jaar staat aan;
+// het vorige jaar voor terugbetalen of alsnog aanvragen)
+const MET_JAAR = ['zorgtoeslag', 'huurtoeslag', 'kindgebondenBudget', 'kinderopvangtoeslag', 'kinderbijslag', 'alles'];
+function jaarKeuze() {
+  const knoppen = REKENJAREN.map((j, n) => {
+    const i = id('jaar');
+    return `<input type="radio" id="${i}" name="jaar" value="${j}"${n === 0 ? ' checked' : ''}><label for="${i}">${j}</label>`;
+  }).join('\n    ');
+  return `<fieldset class="veld jaar-keuze">
+  <legend>${F.jaarKop}</legend>
+  <p class="hint">${F.jaarHint(REKENJAREN[1])}</p>
+  <div class="keuze">
+    ${knoppen}
+  </div>
+</fieldset>`;
+}
+
 function formulier(calc, inhoud, knop = F.bereken) {
+  if (MET_JAAR.includes(calc)) {
+    const stap = inhoud.indexOf('</h2>');
+    inhoud = inhoud.startsWith('<div class="stap">') && stap > 0 ? `${inhoud.slice(0, stap + 5)}\n${jaarKeuze()}${inhoud.slice(stap + 5)}` : `${jaarKeuze()}\n${inhoud}`;
+  }
   return `<form class="rekenhulp" data-calc="${calc}" novalidate>
 ${inhoud}
 <button type="submit" class="knop">${knop}</button>

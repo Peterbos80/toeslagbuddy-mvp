@@ -86,7 +86,7 @@ test('R2: opslag geblokkeerd: rekenen werkt, toeslagbewaker meldt dat opslaan ni
   const z = await open(ctx, s.basis + '/zorgtoeslag-berekenen/');
   await z.locator('[name=inkomen]').fill('20000');
   await z.locator('button[type=submit]').click();
-  assert.match(await tekst(z.locator('[data-result]')), /€ 129 per maand/);
+  assert.match(await tekst(z.locator('[data-result]')), /€ 140 per maand/);
   const p = await open(ctx, s.basis + '/zzp-toeslagen/');
   assert.match(await tekst(p.locator('[data-opslag-uit]')), /Opslaan is niet mogelijk/);
   const f = p.locator('form[data-calc=zzp]');
@@ -201,7 +201,7 @@ test('R7: negatief of absurd inkomen en leeftijd 200 geven een melding in gewone
   // Verbeterd: de uitkomst komt vanzelf terug en de fout verdwijnt
   await inkomen.fill('20000');
   await p.waitForTimeout(400);
-  assert.match(await tekst(uit), /€ 129 per maand/);
+  assert.match(await tekst(uit), /€ 140 per maand/);
   assert.equal(await inkomen.getAttribute('aria-invalid'), null);
   assert.equal(await p.locator('.veld-fout').count(), 0);
 
@@ -271,7 +271,7 @@ test('R9: alleen netwerkstemmen: voorleesknop verborgen, persona met alleen onde
   assert.equal(await p.locator('[data-uitleg] [data-geluid]').count(), 0, 'geen geluidsknop');
   await p.click('[data-uitleg] [data-start]', { force: true });
   await p.waitForFunction(() => /^1\//.test(document.querySelector('[data-uitleg] .speler-teller')?.textContent || ''));
-  assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /€ 129 per maand/);
+  assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /€ 140 per maand/);
   await ctx.close();
 });
 

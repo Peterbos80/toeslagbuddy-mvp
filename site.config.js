@@ -68,18 +68,23 @@ const config = {
       titel: 'Bespaar op je zorgverzekering',
       tekst: 'Vergelijk alle zorgverzekeringen voor 2027. Overstappen kan tot 31 december.',
       knop: 'Vergelijk zorgverzekeringen',
+      punten: ['Het basispakket is bij elke verzekeraar hetzelfde', 'Je nieuwe verzekeraar zegt je oude verzekering voor je op', 'Vergelijken is gratis en zonder verplichtingen'],
+      voet: 'Kies je ook een ander eigen risico? Reken het eerst na met onze rekenhulp eigen risico.',
     },
     energie: {
       url: '',
       titel: 'Vaste lasten omlaag',
       tekst: 'Huurders besparen vaak honderden euro’s per jaar door van energieleverancier te wisselen.',
       knop: 'Vergelijk energie',
+      punten: ['Vergelijken is gratis en zonder verplichtingen', 'Je nieuwe leverancier zegt je oude contract voor je op', 'Je stroom en gas lopen gewoon door'],
+      voet: 'Heb je een vast contract? Kijk eerst of er een opzegvergoeding geldt.',
     },
     internet: {
       url: '',
       titel: 'Goedkoper internet en tv',
       tekst: 'Check of je bij een andere aanbieder minder betaalt voor hetzelfde abonnement.',
       knop: 'Vergelijk internet',
+      punten: ['Vergelijken is gratis en zonder verplichtingen', 'Je nieuwe aanbieder regelt de overstap', 'Let op de prijs na de actieperiode'],
     },
     belastinghulp: {
       url: '',

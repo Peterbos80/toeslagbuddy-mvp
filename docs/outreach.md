@@ -1,0 +1,178 @@
+# Outreach: andere sites laten linken naar ToeslagBuddy
+
+Dit doe jij, want een mail van een mens werkt beter en komt niet als spam over.
+Het kost ongeveer 30 minuten per week.
+
+## Werkwijze (elke maandag)
+
+1. Kies 5 organisaties uit de lijst hieronder die je nog niet hebt gemaild.
+2. Zoek op hun site de pagina **Contact**. Gebruik het algemene adres of het
+   contactformulier, nooit een privé-adres van een medewerker.
+3. Kopieer de mail die bij de groep hoort. Vul de naam van de organisatie
+   (en van de plaats) in en verstuur hem vanaf **info@toeslagbuddy.nl**.
+4. Zet de datum in de tabel onderaan.
+5. Na 14 dagen geen antwoord? Stuur één keer de korte herinnering. Daarna
+   niet meer.
+
+Spelregels:
+- Altijd persoonlijk: noem de organisatie en waarom het past.
+- Nooit massamail, nooit meerdere mails per week naar dezelfde organisatie.
+- Bied iets aan (gratis rekenhulp, uitleg bij brieven). Vraag om één ding: een
+  link op hun pagina met handige links of hulpmiddelen.
+
+## Wat je aanbiedt
+
+- Gratis en zonder account. Gegevens blijven op het apparaat van de bezoeker.
+- Bedragen uit officiële bronnen (Dienst Toeslagen, Rijksoverheid), 2026 én 2027.
+- Pagina's om naar te linken:
+  - Complete check: https://www.toeslagbuddy.nl/
+  - Brief van Toeslagen uitgelegd: https://www.toeslagbuddy.nl/brief-van-toeslagen/
+  - Toeslagen 2027: https://www.toeslagbuddy.nl/toeslagen-2027/
+  - Voor hulpverleners (cliëntenlijst in één keer): https://www.toeslagbuddy.nl/hulpverleners/
+
+## Wie je mailt (beste eerst)
+
+### Groep A: vrijwilligers die helpen met geld en papieren
+| Organisatie | Website | Lokaal? |
+|---|---|---|
+| SchuldHulpMaatje | schuldhulpmaatje.nl | ja, per plaats een eigen locatie |
+| Humanitas (Thuisadministratie) | humanitas.nl | ja, per afdeling |
+| Formulierenbrigade / formulierenhulp | zoek: "formulierenbrigade" + plaatsnaam | ja |
+| Informatiepunt Digitale Overheid (bibliotheek) | zoek: "Informatiepunt Digitale Overheid" + plaatsnaam | ja, in de bibliotheek |
+| Sociaal raadslieden | zoek: "sociaal raadslieden" + plaatsnaam | ja |
+| Voedselbank | voedselbankennederland.nl, daarna de lokale voedselbank | ja |
+| Geldfit | geldfit.nl | landelijk |
+
+### Groep B: huurders
+| Organisatie | Website |
+|---|---|
+| Woonbond | woonbond.nl |
+| Huurdersverenigingen | zoek: "huurdersvereniging" + plaatsnaam of woningcorporatie |
+
+### Groep C: ouderen
+| Organisatie | Website |
+|---|---|
+| KBO-PCOB (belastingservice, vrijwilligers) | kbo-pcob.nl, daarna de lokale afdeling |
+| ANBO | anbo.nl |
+
+### Groep D: studenten
+| Organisatie | Website |
+|---|---|
+| LSVb | lsvb.nl |
+| ISO | iso.nl |
+| Studentenverenigingen en studieverenigingen | zoek per stad |
+
+### Groep E: lokale media en blogs
+- Lokale nieuwssites en huis-aan-huisbladen (tip over de nieuwe bedragen 2027).
+- Blogs over geld besparen, gezinnen en studeren (gastblog of link bij een artikel).
+
+## Mails
+
+### A. Hulporganisaties
+
+Onderwerp: Gratis rekenhulp voor toeslagen voor jullie vrijwilligers
+
+Beste team van [organisatie],
+
+Ik ben Peter Bos en maak ToeslagBuddy, een gratis site die uitlegt welke
+toeslagen iemand kan krijgen, hoe je terugbetalen voorkomt en wat een brief van
+Dienst Toeslagen betekent: https://www.toeslagbuddy.nl
+
+Ik denk dat het jullie vrijwilligers tijd kan schelen:
+- de complete check rekent zorgtoeslag, huurtoeslag, kindgebonden budget en
+  kinderopvangtoeslag in één keer uit, voor 2026 en 2027;
+- bij "Brief van Toeslagen gekregen?" staat per soort brief wat je moet doen en
+  voor wanneer;
+- er is geen account nodig en de gegevens blijven op het eigen apparaat.
+
+Zouden jullie de site willen noemen op jullie pagina met handige links of
+hulpmiddelen? Laat het me gerust weten als iets niet klopt of beter kan.
+
+Met vriendelijke groet,
+Peter Bos
+ToeslagBuddy – info@toeslagbuddy.nl
+
+### B. Huurders
+
+Onderwerp: Huurtoeslag 2027 uitrekenen: gratis hulpmiddel voor jullie leden
+
+Beste [huurdersvereniging],
+
+Per 1 januari 2027 veranderen de grenzen van de huurtoeslag (de huurgrens wordt
+€ 959,71). Op ToeslagBuddy kunnen huurders gratis uitrekenen wat ze in 2027
+krijgen, en of hun voorschot nog klopt:
+https://www.toeslagbuddy.nl/huurtoeslag-berekenen/
+
+Er is geen account nodig en er gaan geen gegevens naar ons toe. Misschien is het
+handig voor jullie nieuwsbrief of linkpagina?
+
+Met vriendelijke groet,
+Peter Bos – ToeslagBuddy
+
+### C. Ouderen
+
+Onderwerp: Hulpmiddel voor jullie belastinginvullers: toeslagen 2027
+
+Beste [afdeling],
+
+Jullie vrijwilligers helpen veel ouderen met aangifte en toeslagen. ToeslagBuddy
+rekent gratis uit op welke toeslagen iemand recht heeft (ook met AOW), en legt
+brieven van Dienst Toeslagen in gewone taal uit:
+https://www.toeslagbuddy.nl/brief-van-toeslagen/
+
+Mag ik vragen of jullie het willen delen met de vrijwilligers, of noemen op de
+site?
+
+Met vriendelijke groet,
+Peter Bos – ToeslagBuddy
+
+### D. Studenten
+
+Onderwerp: Zorgtoeslag en huurtoeslag voor studenten: gratis check
+
+Beste [vereniging],
+
+Veel studenten laten zorgtoeslag liggen of moeten achteraf terugbetalen omdat
+hun bijbaan meer opleverde. Op ToeslagBuddy staat in gewone taal hoe het zit,
+met een rekenhulp: https://www.toeslagbuddy.nl/toeslagen-student/
+
+Misschien leuk voor jullie nieuwsbrief of introductie-informatie?
+
+Met vriendelijke groet,
+Peter Bos – ToeslagBuddy
+
+### E. Lokale media (tip)
+
+Onderwerp: Tip: zorgtoeslag 2027 omlaag, vermogensgrens fors lager
+
+Beste redactie,
+
+Per 1 januari 2027 krijgen alleenstaanden met een laag inkomen maximaal € 140
+zorgtoeslag per maand, en de vermogensgrens voor zorgtoeslag daalt van € 146.011
+naar € 119.122 (bron: Dienst Toeslagen). Wie te veel vermogen heeft en dat niet
+doorgeeft, moet later terugbetalen.
+
+Op https://www.toeslagbuddy.nl/toeslagen-2027/ staan alle bedragen op een rij,
+met gratis rekenhulpen. Ik help graag met cijfers of uitleg.
+
+Met vriendelijke groet,
+Peter Bos – ToeslagBuddy, info@toeslagbuddy.nl
+
+### Herinnering (één keer, na 14 dagen)
+
+Onderwerp: Re: [oorspronkelijk onderwerp]
+
+Beste [naam/organisatie],
+
+Ik stuurde u twee weken geleden een bericht over ToeslagBuddy. Ik begrijp dat
+het druk is; als het niet past, hoor ik dat ook graag. Dan stuur ik geen
+berichten meer.
+
+Met vriendelijke groet,
+Peter Bos
+
+## Bijhouden
+
+| Datum | Organisatie | Groep | Herinnering | Resultaat |
+|---|---|---|---|---|
+| | | | | |

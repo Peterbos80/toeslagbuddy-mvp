@@ -8,6 +8,12 @@ import {
   euro as euroTaal,
 } from './toeslagen.js';
 import { JAAR, KINDEROPVANGTOESLAG } from './params.js';
+import { KINDEROPVANGTOESLAG_2027 } from './params-2027.js';
+import { partnerKaart } from './partnerkaart.js';
+
+// Het jaar van de laatste berekening (keuze bovenaan de rekenhulp)
+let REKENJAAR = JAAR;
+const kotVan = (jaar) => (Number(jaar) === 2027 ? KINDEROPVANGTOESLAG_2027 : KINDEROPVANGTOESLAG);
 import { zzpCheck, herinneringIcs } from './zzp.js';
 import { uitlegBijResultaat } from './persona.js';
 import { CONFIG } from './config.js';
@@ -47,6 +53,7 @@ function lees(form) {
   }));
   return {
     taal: TAAL,
+    jaar: d.jaar ? getal(d.jaar) : undefined,
     partner: ja('partner'),
     inkomen: getal(d.inkomen),
     voorschot: getal(d.voorschot),
@@ -82,27 +89,32 @@ function lees(form) {
 const TIPS = T.tips;
 const NAMEN = T.namen;
 
+// Na de uitkomst: de volgende stap is je vaste lasten omlaag (stap 3).
+// Per rekenhulp in volgorde van belang; we tonen er hooguit twee.
 const PARTNER_BIJ = {
-  zorgtoeslag: ['zorgverzekering'],
+  zorgtoeslag: ['zorgverzekering', 'energie', 'internet'],
   huurtoeslag: ['energie', 'internet'],
-  kindgebondenBudget: ['belastinghulp'],
-  kinderopvangtoeslag: ['kinderopvang'],
-  kinderbijslag: ['belastinghulp'],
-  alles: ['zorgverzekering', 'energie'],
-  toetsingsinkomen: ['belastinghulp'],
-  zzp: ['belastinghulp'],
+  kindgebondenBudget: ['energie', 'internet', 'belastinghulp'],
+  kinderopvangtoeslag: ['kinderopvang', 'energie', 'internet'],
+  kinderbijslag: ['energie', 'internet', 'belastinghulp'],
+  alles: ['energie', 'zorgverzekering', 'internet'],
+  toetsingsinkomen: ['belastinghulp', 'energie'],
+  zzp: ['boekhouden', 'belastinghulp'],
+};
+// Kop die aansluit op wat je net hebt uitgerekend
+const PARTNER_KOP = {
+  energie: 'Toeslag geregeld? Haal nu ook je energierekening omlaag',
+  internet: 'Betaal je niet te veel voor internet en mobiel?',
+  zorgverzekering: 'Zorgtoeslag geregeld? Check ook je zorgpremie',
 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function partnerBlokken(calc) {
   return (PARTNER_BIJ[calc] || [])
-    .map((k) => PARTNERS[k])
-    .filter(Boolean)
-    .map(
-      (p) => `<aside class="partner" aria-label="Partnerlink"><p class="partner-label">Partnerlink</p><h4>${esc(p.titel)}</h4><p>${esc(p.tekst)}</p>
-<a class="knop-licht" href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(p.knop)} →</a></aside>`,
-    )
+    .filter((k) => PARTNERS[k] && PARTNERS[k].url)
+    .slice(0, 2)
+    .map((k) => partnerKaart(PARTNERS[k], { sleutel: k, plek: `uitkomst-${calc}`, kop: PARTNER_KOP[k] }))
     .join('');
 }
 
@@ -131,7 +143,7 @@ function spiekbriefje(knop) {
 <body class="spiekbriefje"><main class="wrap" style="max-width:720px;padding:32px 24px">
 <p style="font-weight:800;font-size:1.2rem">€ ToeslagBuddy</p>
 <h1 style="font-size:1.8rem;margin:8px 0 4px">${esc(titel)}</h1>
-<p class="subtiel">${esc(T.spiekDatum(datum, JAAR))}</p>
+<p class="subtiel">${esc(T.spiekDatum(datum, REKENJAAR))}</p>
 ${kopie.innerHTML}
 <p class="subtiel" style="margin-top:24px">${esc(T.spiekVoet)}</p>
 </main></body></html>`);
@@ -139,6 +151,8 @@ ${kopie.innerHTML}
   w.addEventListener('load', () => w.print());
 }
 
+// Bedragen van het gekozen jaar nog niet gepubliceerd? Dan zeggen we dat.
+const bedragenNoot = (r) => (r && r.bedragenVan && r.jaar && r.jaar !== r.bedragenVan ? `<p class="subtiel">${T.bedragenVan(r.jaar, r.bedragenVan)}</p>` : '');
 function kaart(naam, r, extra = '') {
   if (!r) return '';
   if (!r.recht) {
@@ -146,7 +160,7 @@ function kaart(naam, r, extra = '') {
   }
   return `<div class="resultaat"><h3>${naam}</h3>
 <p class="bedrag"><span data-telop="${r.perMaand}" data-dec="${Number.isInteger(r.perMaand) ? 0 : 2}">${euro(r.perMaand, Number.isInteger(r.perMaand) ? 0 : 2)}</span> <small>${T.perMaand}</small></p>
-<p class="subtiel">${T.perJaarIndicatie(euro(r.perJaar), JAAR)}</p>${extra}</div>`;
+<p class="subtiel">${T.perJaarIndicatie(euro(r.perJaar), r.jaar || REKENJAAR)}</p>${bedragenNoot(r)}${extra}</div>`;
 }
 
 // Geanimeerde balken: welk deel van het totaal komt uit welke toeslag
@@ -184,7 +198,7 @@ const RUW = {
   zorgtoeslag: (d) => zorgtoeslag(d),
   huurtoeslag: (d) => huurtoeslag(d),
   kindgebondenBudget: (d) => kindgebondenBudget(d),
-  kinderopvangtoeslag: (d) => kinderopvangtoeslag({ inkomen: d.inkomen, kinderen: d.opvang, taal: TAAL }),
+  kinderopvangtoeslag: (d) => kinderopvangtoeslag({ inkomen: d.inkomen, kinderen: d.opvang, taal: TAAL, jaar: d.jaar }),
   kinderbijslag: (d) => kinderbijslag(d),
   alles: (d) => allesCheck({ ...d, opvang: d.gebruiktOpvang ? d.opvang : [] }),
   zzp: (d) => zzpCheck(d),
@@ -203,7 +217,7 @@ export function vergelijkVoorschot(nu, verwacht) {
 }
 // De jaarstrook: 12 maanden, met wat al voorbij is en wat nog komt
 const LOCALE = TAAL === 'en' ? 'en-GB' : 'nl-NL';
-const maandNaam = (m, vorm) => new Intl.DateTimeFormat(LOCALE, { month: vorm }).format(new Date(JAAR, m, 15));
+const maandNaam = (m, vorm) => new Intl.DateTimeFormat(LOCALE, { month: vorm }).format(new Date(REKENJAAR, m, 15));
 function strookHtml(js, klasse = '') {
   return `<ol class="jaarstrook ${klasse}" aria-hidden="true">${js.maanden
     .map((x, i) => `<li class="js-${x.status}" style="--i:${i}" title="${maandNaam(x.m, 'long')}"><span class="js-balk"></span><span class="js-maand">${maandNaam(x.m, 'narrow')}</span>${x.status === 'nu' ? `<span class="js-nu-label">${T.strookNu}</span>` : ''}</li>`)
@@ -215,7 +229,7 @@ function datumTekst(iso) {
 // Eén strook voor één of meer toeslagen: een maand telt als "nog te krijgen"
 // zodra één van de toeslagen die maand nog met terugwerkende kracht kan.
 function strookVoor(delen) {
-  const per = delen.map(([soort, perMaand]) => jaarstrook({ soort, perMaand, jaar: JAAR }));
+  const per = delen.map(([soort, perMaand]) => jaarstrook({ soort, perMaand, jaar: REKENJAAR }));
   const rang = { terug: 3, nu: 4, komend: 2, verloren: 1 };
   const maanden = per[0].maanden.map((_, m) => ({ m, status: per.map((x) => x.maanden[m].status).sort((a, b) => rang[b] - rang[a])[0] }));
   return {
@@ -236,8 +250,8 @@ function strookBlokHtml(delen, meer = false) {
     .filter(([s]) => js.maanden.some((x) => x.status === s))
     .map(([s, t]) => `<li><i class="js-${s}"></i>${t}</li>`)
     .join('');
-  const voet = [js.deadline ? T.strookDeadline(JAAR, datumTekst(js.deadline)) : '', js.metKot ? T.strookKot : ''].filter(Boolean).join(' ');
-  return `<section class="strook-blok" aria-labelledby="strook-kop"><h3 id="strook-kop">${T.strookKop(JAAR)}</h3>
+  const voet = [js.deadline ? T.strookDeadline(REKENJAAR, datumTekst(js.deadline)) : '', js.metKot ? T.strookKot : ''].filter(Boolean).join(' ');
+  return `<section class="strook-blok" aria-labelledby="strook-kop"><h3 id="strook-kop">${T.strookKop(REKENJAAR)}</h3>
 <p class="strook-tekst">${kop}</p>
 ${strookHtml(js)}
 <ul class="strook-legenda">${legenda}</ul>
@@ -283,7 +297,7 @@ function voorschotBlok(calc, d) {
   const jaar = euro(Math.abs(verschil) * 12, 0);
   const tekst = status === 'klopt' ? T.voorschotKlopt : status === 'te-hoog' ? T.voorschotTeHoog(mnd, jaar) : T.voorschotTeLaag(mnd, jaar);
   const actie = status === 'te-hoog' ? T.voorschotTeHoogActie : status === 'te-laag' ? T.voorschotTeLaagActie : '';
-  const js = jaarstrook({ soort: calc, perMaand: verwacht, jaar: JAAR, voorschot: d.voorschot });
+  const js = jaarstrook({ soort: calc, perMaand: verwacht, jaar: REKENJAAR, voorschot: d.voorschot });
   const voorbij = js.maanden.filter((x) => x.status === 'voorbij').length;
   const strook = status === 'klopt' ? '' : `${strookHtml(js, status)}${voorbij === 0 ? '' : `<p class="strook-tekst">${(status === 'te-hoog' ? T.strookTeHoog : T.strookTeLaag)(voorbij, euro(Math.abs(verschil) * voorbij, 0), js.resterend, euro(Math.abs(verschil) * js.resterend, 0))}</p>`}`;
   return `<section class="voorschot-check ${status}" aria-labelledby="vc-kop"><h3 id="vc-kop">${T.voorschotKop}</h3>
@@ -315,13 +329,13 @@ const reken = {
     return kaart(NAMEN.kindgebondenBudget[0], r, extra);
   },
   kinderopvangtoeslag(d) {
-    const r = kinderopvangtoeslag({ inkomen: d.inkomen, kinderen: d.opvang, taal: TAAL });
+    const r = kinderopvangtoeslag({ inkomen: d.inkomen, kinderen: d.opvang, taal: TAAL, jaar: d.jaar });
     let extra = '';
     if (r.recht) {
       extra = `<ul class="uitleg">${r.perKind
         .map(
           (k, i) =>
-            `<li>${T.kotRegel(i + 1, T.soortNaam[k.soort], Math.round(k.percentage * 1000) / 10, euro(k.vergoedbaar, 2), k.uren, euro(k.toeslagPerMaand, 2))}${k.uurprijs > k.vergoedbaar ? T.kotBoven(euro(KINDEROPVANGTOESLAG.maxUurprijs[k.soort], 2)) : ''}</li>`,
+            `<li>${T.kotRegel(i + 1, T.soortNaam[k.soort], Math.round(k.percentage * 1000) / 10, euro(k.vergoedbaar, 2), k.uren, euro(k.toeslagPerMaand, 2))}${k.uurprijs > k.vergoedbaar ? T.kotBoven(euro(kotVan(r.jaar).maxUurprijs[k.soort], 2)) : ''}</li>`,
         )
         .join('')}</ul><p>${T.kotEigen(euro(r.eigenBijdragePerMaand, 2))}</p>${aanvragen}`;
     }
@@ -351,11 +365,12 @@ const reken = {
       .map(([titel, tekst, url]) => `<li><a href="${url}"${T.tipsTaal ? ` hreflang="${T.tipsTaal}"` : ''}><strong>${titel}</strong></a>${T.tipsNoot} – ${tekst}</li>`)
       .join('');
     return `<div class="resultaat totaal">
-<h3>${T.jouwToeslagen(JAAR)}</h3>
+<h3>${T.jouwToeslagen(r.jaar || REKENJAAR)}</h3>
 <p class="bedrag"><span data-telop="${r.totaalPerMaand}" data-dec="0">${euro(r.totaalPerMaand)}</span> <small>${T.perMaand}</small></p>
 <p class="subtiel">${T.ongeveerJaar(euro(r.totaalPerJaar))}</p>
 ${balken(r)}
 <table class="overzicht"><tbody>${rijen}</tbody></table>
+${bedragenNoot([r.kindgebondenBudget, r.kinderbijslag].find((x) => x && x.recht && x.bedragenVan && x.jaar !== x.bedragenVan))}
 ${r.totaalPerJaar > 0 ? aanvragen : ''}
 </div>
 ${strookBlokHtml(MET_VOORSCHOT.filter((k) => r[k] && r[k].recht).map((k) => [k, r[k].perMaand]), true)}
@@ -445,6 +460,7 @@ function render(form, { focus = false } = {}) {
     return false;
   }
   const d = lees(form);
+  REKENJAAR = d.jaar || JAAR;
   const inkomenVeld = form.querySelector('[name=inkomen]');
   if (inkomenVeld && !inkomenVeld.value.trim()) {
     uit.innerHTML = `<p class="melding">${T.vulInkomen}</p>`;
@@ -489,7 +505,7 @@ function kidsWidget(root) {
 
 function opvangWidget(root) {
   const lijst = root.querySelector('[data-opvang-lijst]');
-  const max = KINDEROPVANGTOESLAG.maxUurprijs;
+  const max = kotVan(2027).maxUurprijs;
   const rij = () => {
     const div = document.createElement('div');
     div.className = 'opvang-rij';

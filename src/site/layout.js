@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import config from '../../site.config.js';
 import { JAAR, GECONTROLEERD_OP } from '../calc/params.js';
+import { partnerKaart } from '../../public/js/partnerkaart.js';
 import { teksten } from '../i18n/i18n.js';
 import { verificatie } from './vindbaar.js';
 import { ogAfbeelding, OG_MAAT } from './og.js';
@@ -200,11 +201,8 @@ export function uitlegVideo(id, { kop = '' } = {}) {
 }
 
 // Partnerblok in de pagina zelf (niet alleen na een berekening)
-export function partnerBlok(sleutel) {
-  const p = config.partners[sleutel];
-  if (!p || !p.url) return '';
-  return `<aside class="partner" aria-label="Partnerlink"><p class="partner-label">Partnerlink</p><h4>${esc(p.titel)}</h4><p>${esc(p.tekst)}</p>
-<a class="knop-licht" href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(p.knop)} →</a></aside>`;
+export function partnerBlok(sleutel, plek = 'pagina') {
+  return partnerKaart(config.partners[sleutel], { sleutel, plek });
 }
 
 // Instellingen voor de browser als JSON (geen inline script: werkt met een strikte CSP).

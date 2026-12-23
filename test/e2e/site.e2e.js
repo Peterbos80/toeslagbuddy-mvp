@@ -7,6 +7,11 @@ import { start, open, axeBron, paginas } from './helpers.js';
 let s;
 // Tekst ophalen met alle soorten spaties (ook vaste spaties in bedragen) als één spatie
 const tekst = async (loc) => (await loc.innerText()).replace(/\s+/g, ' ');
+// Jaar kiezen bovenaan een rekenhulp (standaard staat het nieuwste jaar aan)
+const kiesJaar = async (scope, jaar) => {
+  await scope.locator('.jaar-keuze label', { hasText: String(jaar) }).click();
+  assert.ok(await scope.locator(`input[name=jaar][value="${jaar}"]`).isChecked(), `jaar ${jaar} gekozen`);
+};
 const fouten = [];
 before(async () => (s = await start()));
 after(async () => {
@@ -18,6 +23,8 @@ test('home: stappenplan van de complete check', async () => {
   const p = await open(ctx, s.basis + '/', fouten);
   const f = p.locator('form[data-calc=alles]');
   assert.equal(await tekst(f.locator('.voortgang-tekst')), 'Stap 1 van 4');
+  assert.ok(await f.locator('input[name=jaar][value="2027"]').isChecked(), 'nieuwste jaar staat aan');
+  await kiesJaar(f, 2026);
   await f.locator('[name=leeftijd]').fill('30');
   await f.locator('[data-volgende]').click();
   // Zonder inkomen mag je niet verder
@@ -51,6 +58,7 @@ test('rekenhulpen geven de officiële voorbeeldbedragen', async () => {
   for (const [pad, velden, verwacht] of gevallen) {
     const p = await open(ctx, s.basis + pad, fouten);
     const f = p.locator('form[data-calc]');
+    await kiesJaar(f, 2026);
     for (const [k, v] of Object.entries(velden)) await f.locator(`[name=${k}]`).fill(v);
     await f.locator('button[type=submit]').click();
     assert.match(await tekst(p.locator('[data-result]')), verwacht, pad);
@@ -58,6 +66,7 @@ test('rekenhulpen geven de officiële voorbeeldbedragen', async () => {
   }
   // Kinderopvang: uurprijs boven maximum wordt afgetopt
   const k = await open(ctx, s.basis + '/kinderopvangtoeslag-berekenen/', fouten);
+  await kiesJaar(k.locator('form[data-calc]'), 2026);
   await k.locator('[name=inkomen]').fill('50000');
   await k.locator('[name=uren]').fill('100');
   await k.locator('[name=uurprijs]').fill('12,50');
@@ -177,7 +186,7 @@ test('persona-uitleg: juiste persona, ondertitels en bediening', async () => {
   await p.click('[data-uitleg] [data-volgende]');
   await p.waitForTimeout(600);
   assert.match(await tekst(p.locator('[data-uitleg] .speler-tekst')), /Goed nieuws/);
-  assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /€ 129 per maand/);
+  assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /€ 140 per maand/);
   // Met leeftijd 70 in de complete check: Henk
   const h = await open(ctx, s.basis + '/', fouten);
   const f = h.locator('form[data-calc=alles]');
@@ -279,7 +288,7 @@ test('realistische AI-video: clips met persoonlijke ondertitels en AI-label', as
   await p.click('.speler-video [data-start]', { force: true });
   assert.equal(await tekst(p.locator('.speler-video .speler-teller')), '1/5');
   await p.click('.speler-video [data-volgende]');
-  assert.match(await tekst(p.locator('.video-ondertitel')), /€ 129 per maand/);
+  assert.match(await tekst(p.locator('.video-ondertitel')), /€ 140 per maand/);
   assert.match(await p.locator('.speler-video video').getAttribute('src'), /\/video\/buddy\/ja\.webm$/);
   await ctx.close();
 });
@@ -287,6 +296,7 @@ test('realistische AI-video: clips met persoonlijke ondertitels en AI-label', as
 test('voorschotcheck: te hoog, klopt en te laag', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/zorgtoeslag-berekenen/', fouten);
+  await kiesJaar(p.locator('form[data-calc]'), 2026);
   const reken = async (voorschot) => {
     await p.locator('form[data-calc] [name=inkomen]').fill('32000');
     await p.locator('form[data-calc] [name=voorschot]').fill(voorschot);
@@ -336,6 +346,7 @@ test('jaarstrook: bij de complete check en in het spiekbriefje', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/', fouten);
   const F = 'form[data-calc=alles]';
+  await kiesJaar(p.locator(F), 2026);
   await p.locator(`${F} [name=leeftijd]`).fill('36');
   await p.locator(`${F} [data-volgende]`).click();
   await p.locator(`${F} [name=inkomen]`).fill('26000');
@@ -504,6 +515,38 @@ test('eigen risico: snelkeuze, winst en verlies', async () => {
   await ctx.close();
 });
 
+test('jaarkeuze: 2027 met de officiële tabellen, 2026 voor terugbetalen', async () => {
+  const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/zorgtoeslag-berekenen/', fouten);
+  const f = p.locator('form[data-calc]');
+  await f.locator('[name=inkomen]').fill('30500');
+  await f.locator('button[type=submit]').click();
+  // Officiële tabel 2027 (Dienst Toeslagen): tot € 30.500 alleenstaand € 140
+  assert.match(await tekst(p.locator('[data-result] .resultaat').first()), /€ 140 per maand .*indicatie 2027/);
+  await kiesJaar(f, 2026);
+  await f.locator('button[type=submit]').click();
+  assert.match(await tekst(p.locator('[data-result] .resultaat').first()), /indicatie 2026/);
+  await p.close();
+  // Kinderopvang 2027: maximale uurprijs dagopvang € 11,60, tot € 71.903 96%
+  const k = await open(ctx, s.basis + '/kinderopvangtoeslag-berekenen/', fouten);
+  const kf = k.locator('form[data-calc]');
+  await kf.locator('[name=inkomen]').fill('40000');
+  const rij = kf.locator('[data-opvang-rij]').first();
+  if (!(await rij.count())) await kf.locator('[data-opvang-erbij]').click();
+  await kf.locator('[data-opvang-rij] [name=uren]').first().fill('100');
+  await kf.locator('[data-opvang-rij] [name=uurprijs]').first().fill('12');
+  await kf.locator('button[type=submit]').click();
+  assert.match(await tekst(k.locator('[data-result] .resultaat').first()), /€ 1\.113,60 per maand/);
+  // Kindgebonden budget 2027: bedragen nog niet bekend, dat staat erbij
+  const g = await open(ctx, s.basis + '/kindgebonden-budget-berekenen/', fouten);
+  const gf = g.locator('form[data-calc]');
+  await gf.locator('[name=inkomen]').fill('25000');
+  await gf.locator('[name=aantalKinderen]').fill('1');
+  await gf.locator('button[type=submit]').click();
+  assert.match(await tekst(g.locator('[data-result]')), /bedragen voor 2027 zijn nog niet bekend/);
+  await ctx.close();
+});
+
 test('geen JavaScript-fouten tijdens de tests', () => {
   assert.deepEqual(fouten, []);
 });
@@ -515,6 +558,7 @@ test('groter lezen blijft aan en het spiekbriefje bevat uitkomst en volgende sta
   assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).fontSize), '20px');
   await p.reload();
   assert.equal(await p.getAttribute('header.site > .wrap > .groter-knop', 'aria-pressed'), 'true');
+  await kiesJaar(p.locator('form[data-calc]'), 2026);
   await p.locator('form[data-calc] [name=inkomen]').fill('32000');
   await p.locator('form[data-calc] button[type=submit]').click();
   const [briefje] = await Promise.all([ctx.waitForEvent('page'), p.click('[data-spiek]')]);

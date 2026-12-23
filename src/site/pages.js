@@ -653,7 +653,9 @@ ${zorg2027Tabel()}
 <p class="bron">Bron: <a href="${BRON_HUURTOESLAG_2027}" rel="noopener">Belastingdienst, hoeveel huurtoeslag</a> (gecontroleerd op 23 december 2026).</p>
 <p class="let-op"><strong>Nog niet overal definitief:</strong> de punten hieronder komen uit de Prinsjesdagstukken. We werken ze bij zodra de Belastingdienst de definitieve bedragen publiceert. Onze rekenhulpen rekenen nog met ${JAAR}.</p>
 <h2>Lagere vermogensgrens voor zorgtoeslag en kindgebonden budget</h2>
-<p>Het kabinet wil de vermogensgrens voor zorgtoeslag en kindgebonden budget verlagen. Volgens de plannen wordt de grens ongeveer € 119.122 voor alleenstaanden en € 158.748 voor partners (nu ${euro(Z.vermogensgrensAlleen)} en ${euro(Z.vermogensgrensPartner)}). Heb je veel spaargeld? Controleer dan op 1 januari ${VOLGEND} of je nog onder de grens zit.</p>
+<p>De vermogensgrens voor zorgtoeslag en kindgebonden budget gaat omlaag. Op 1 januari ${VOLGEND} mag je vermogen niet hoger zijn dan € 119.122 als je alleen bent, en € 158.748 samen met je toeslagpartner (in ${JAAR}: ${euro(Z.vermogensgrensAlleen)} en ${euro(Z.vermogensgrensPartner)}). Voor huurtoeslag wordt de grens € 39.480 per persoon. Heb je meer, geef dat dan vóór 1 januari door in Mijn toeslagen, anders moet je later terugbetalen. <span class="bron">Bron: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-vermogen-zorgtoeslag" rel="noopener">Dienst Toeslagen</a></span></p>
+<h2>Kinderopvangtoeslag ${VOLGEND}</h2>
+<p>De maximale uurprijs die meetelt wordt € 11,60 voor dagopvang, € 10,31 voor buitenschoolse opvang en € 8,77 voor gastouderopvang. Tot een toetsingsinkomen van € 71.903 krijg je 96% vergoed. <a href="/kinderopvangtoeslag-berekenen/">Reken je kinderopvangtoeslag ${VOLGEND} uit</a>. <span class="bron">Bron: <a href="https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2027" rel="noopener">Rijksoverheid</a></span></p>
 <h2>Kindgebonden budget en kinderbijslag</h2>
 <p>Het kabinet wil het kindgebonden budget voor hogere inkomens sneller afbouwen. Daartegenover staat een voorgenomen verhoging van de kinderbijslag.</p>
 <h2>Belangrijke data</h2>
@@ -663,7 +665,8 @@ ${tabel(['Wanneer', 'Wat'], [
   ['Begin december', `Brief met je voorschot voor ${VOLGEND}`],
   [`1 januari ${VOLGEND}`, 'Nieuwe bedragen gaan in; peildatum voor je vermogen'],
 ])}
-${alleCheckLink}`,
+${alleCheckLink}
+${partnerBlok('energie', 'toeslagen-2027')}`,
     faq: [
       [`Hoeveel zorgtoeslag krijg ik in ${VOLGEND}?`, `Maximaal € ${ZORGTOESLAG_2027_ALLEEN[0][1]} per maand als je alleen bent en € ${ZORGTOESLAG_2027_PARTNER[0][1]} met een toeslagpartner. Hoeveel jij krijgt, hangt af van je inkomen: zie de officiële tabel op deze pagina.`],
       [`Wat is de maximale huur voor huurtoeslag in ${VOLGEND}?`, 'Over het deel van je huur boven € 959,71 krijg je geen huurtoeslag. Is iedereen in je huis jonger dan 21, dan is die grens € 517,14.'],

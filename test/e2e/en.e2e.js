@@ -41,10 +41,10 @@ test('/en/: complete check in het Engels, met euro-bedragen en een Engelse perso
   await f.locator('button[type=submit]').click();
   const uitkomst = p.locator('[data-result]');
   const uit = await tekst(uitkomst);
-  // Dezelfde bedragen als de Nederlandse check (site.e2e.js), in Engelse notatie
-  assert.match(uit, /Your allowances in 2026/);
-  assert.match(uit, /Healthcare allowance €129 p\/m/);
-  assert.match(uit, /Rent allowance €396 p\/m/);
+  // Standaard het nieuwste jaar (2027), in Engelse notatie
+  assert.match(uit, /Your allowances in 2027/);
+  assert.match(uit, /Healthcare allowance €140 p\/m/);
+  assert.match(uit, /Rent allowance €392 p\/m/);
   assert.match(uit, /Child budget €765 p\/m/);
   assert.match(uit, /Remission of municipal taxes/);
   assert.match(uit, /€[\d,]+ per month/);
@@ -73,8 +73,8 @@ test('/en/: invoerfout in het Engels', async () => {
   assert.match(uit, /The income is not a number/);
   await p.locator('[name=inkomen]').fill('20000');
   await p.locator('button[type=submit]').click();
-  assert.match(await tekst(p.locator('[data-result]')), /Healthcare allowance €129 per month/);
-  assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /Good news: you will probably get about €129 per month in healthcare allowance/);
+  assert.match(await tekst(p.locator('[data-result]')), /Healthcare allowance €140 per month/);
+  assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /Good news: you will probably get about €140 per month in healthcare allowance/);
   await ctx.close();
 });
 
@@ -154,7 +154,7 @@ test('alle Engelse pagina’s staan in de sitemap (dus ook in de axe- en mobielt
   await p.locator('[name=kaleHuur]').fill('710');
   await p.locator('[name=inkomen]').fill('29000');
   await p.locator('button[type=submit]').click();
-  assert.match(await tekst(p.locator('[data-result]')), /Rent allowance €307 per month/);
+  assert.match(await tekst(p.locator('[data-result]')), /Rent allowance €320 per month/);
   await p.addScriptTag({ content: axeBron });
   const r = await p.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations);
   assert.deepEqual(r.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.nodes[0]?.target}`), []);

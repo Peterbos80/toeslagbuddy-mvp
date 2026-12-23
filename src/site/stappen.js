@@ -108,6 +108,8 @@ ${tegel('/energie-besparen/', 'bliksem', 'Energie', 'Vergelijk je contract, zet 
 ${tegel('/eigen-risico-berekenen/', 'rekenmachine', 'Eigen risico', 'Een vrijwillig eigen risico geeft premiekorting, maar kost je meer als je zorg nodig hebt. Reken uit wat voor jou slim is.', 'Kies je eigen risico vóór 1 januari')}
 ${tegel('/internet-en-mobiel-besparen/', 'telefoon', 'Internet en mobiel', 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing.', 'Na de contractperiode: maandelijks opzegbaar')}
 </div>
+${partnerBlok('energie', 'besparen')}
+${partnerBlok('internet', 'besparen')}
 <h2>Waarom staat dit op ToeslagBuddy?</h2>
 <p>ToeslagBuddy helpt je in drie stappen meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
 <h2>Wanneer kun je overstappen?</h2>
@@ -135,7 +137,7 @@ ${eerlijk}
     h1: 'Energie goedkoper',
     intro: 'Drie dingen die je zelf kunt doen: je contract vergelijken, je maandbedrag laten kloppen en kijken of je gemeente helpt.',
     body: () => `
-${partnerBlok('energie')}
+${partnerBlok('energie', 'energie-besparen')}
 <h2>In het kort</h2>
 <ul>
 <li><strong>Variabel contract?</strong> Dan kun je altijd overstappen, met een opzegtermijn van hoogstens 30 dagen. Je nieuwe leverancier zegt je oude contract voor je op.</li>
@@ -170,7 +172,7 @@ ${eerlijk}`,
     h1: 'Internet en mobiel goedkoper',
     intro: 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing, zeker als je toestel al is afbetaald.',
     body: () => `
-${partnerBlok('internet')}
+${partnerBlok('internet', 'internet-besparen')}
 <h2>In het kort</h2>
 <ul>
 <li><strong>Eerste contractperiode voorbij?</strong> Dan loopt je abonnement door, maar mag je opzeggen met een opzegtermijn van hoogstens 1 maand.</li>

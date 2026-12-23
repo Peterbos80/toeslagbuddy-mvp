@@ -161,6 +161,8 @@ export default {
   },
 
   forms: {
+    jaarKop: 'Which year are you calculating for?',
+    jaarHint: (vorig) => `Choose ${vorig} to check whether you have to pay back for that year or can still apply.`,
     ja: 'Yes',
     nee: 'No',
     bereken: 'Calculate',
@@ -272,6 +274,7 @@ export default {
     gekopieerd: 'Link copied ✓',
     perMaand: 'per month',
     perJaarIndicatie: (bedrag, jaar) => `${bedrag} per year (estimate for ${jaar})`,
+    bedragenVan: (jaar, van) => `The amounts for ${jaar} have not been published yet; this uses the amounts of ${van}.`,
     moKop: 'Keep more of your month: your next steps',
     moLabelErbij: 'Step 1 · More money in',
     moLabelOmlaag: 'Step 3 · Lower fixed costs',
