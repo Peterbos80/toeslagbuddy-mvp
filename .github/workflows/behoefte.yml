@@ -1,0 +1,41 @@
+name: Behoeftescan
+
+# Elke maandag: waar zoeken mensen naar, en waar ontbreekt een antwoord?
+# Leest de gebouwde site, het nieuws en (met de secret GOATCOUNTER_TOKEN)
+# welke onderwerpen Helder niet kon beantwoorden. Werkt één vast issue bij;
+# de dagelijkse werksessie pakt de punten op. Er worden geen
+# persoonsgegevens gebruikt: Helder telt alleen onderwerpen uit een vaste lijst.
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: behoefte
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: claude/toeslagbuddy-mvp
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Nieuws ophalen
+        run: node scripts/nieuws.js || true
+      - name: Site bouwen
+        run: node build.js
+      - name: Behoefte scannen
+        run: node scripts/behoefte.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}

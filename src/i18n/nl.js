@@ -57,6 +57,7 @@ export default {
         ['/kinderopvangtoeslag-berekenen/', 'Kinderopvangtoeslag'],
         ['/toeslag-terugbetalen/', 'Niet terugbetalen'],
         ['/brief-van-toeslagen/', 'Brief gekregen?'],
+        ['/brief-maken/', 'Bezwaarbrief maken'],
         ['/alle-regelingen/', 'Alle regelingen'],
       ],
       familie: [
@@ -78,6 +79,7 @@ export default {
         ['/hulpverleners/', 'Voor hulpverleners'],
         ['/hulpverleners/#check', 'Cliëntenlijst controleren'],
         ['/brief-van-toeslagen/', 'Brief van Toeslagen uitleggen'],
+        ['/brief-maken/', 'Bezwaarbrief maken'],
       ],
       buddy: [],
       zzp: [
@@ -117,6 +119,7 @@ export default {
       ['2. Betaal niets terug', [
         ['/toeslag-terugbetalen/', 'Terugbetalen voorkomen'],
         ['/brief-van-toeslagen/', 'Brief van Toeslagen: wat nu?'],
+        ['/brief-maken/', 'Bezwaar of herziening: brief maken'],
         ['/toetsingsinkomen/', 'Toetsingsinkomen berekenen'],
         ['/zzp-toeslagen/', 'Zzp’ers: toeslagbewaker'],
         ['/inkomensgrenzen-toeslagen/', `Inkomensgrenzen ${JAAR}`],

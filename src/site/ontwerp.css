@@ -842,3 +842,38 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .hb-melding { font-size: .85rem; margin: 0; }
 .helder-groot .hb-gesprek { max-height: none; }
 @media (max-width: 480px) { .hb-stuur { padding-inline: 14px; } }
+
+/* ── Brievenmaker (/brief-maken/) ── */
+.bm-app { gap: 20px; }
+.bm-app .mb-veld select, .bm-app .mb-veld textarea { min-height: 44px; padding: 8px 12px; border: 1px solid var(--veld-rand); border-radius: 12px; font: inherit; background: var(--vlak); color: var(--tekst); width: 100%; }
+.bm-app .mb-veld textarea { min-height: 88px; resize: vertical; }
+.bm-app .mb-veld small { font-size: .85rem; }
+.bm-breed { grid-column: 1 / -1; }
+.bm-vink { display: flex !important; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; }
+.bm-vink input { width: 22px !important; min-height: 22px !important; height: 22px; accent-color: var(--merk-vast); flex: none; }
+.bm-afzender { margin-top: 14px; }
+.bm-afzender summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.bm-advies { padding: 18px 20px; border-radius: 18px; background: var(--vlak-2); border: 1px solid var(--lijn); }
+.bm-advies h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.bm-advies h4 { margin: 18px 0 8px; font-size: 1rem; }
+.bm-brief { white-space: pre-wrap; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; line-height: 1.55; padding: 22px 24px; border-radius: 12px; background: #fff; color: #1a1a1a; border: 1px solid var(--lijn); box-shadow: 0 1px 2px rgb(0 0 0 / .06); max-height: 520px; overflow: auto; }
+.bm-brief:focus-visible { outline: 3px solid color-mix(in srgb, var(--merk) 40%, transparent); outline-offset: 2px; }
+.bm-melding { min-height: 1.4em; margin: 4px 0 0; color: var(--merk-vast); font-weight: 600; }
+.bh-acties { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+#bm-print { display: none; }
+@media print {
+  body.bm-print > *:not(#bm-print) { display: none !important; }
+  body.bm-print #bm-print { display: block; white-space: pre-wrap; font: 11pt/1.5 Georgia, 'Times New Roman', serif; color: #000; margin: 0; }
+}
+@media (max-width: 480px) { .bm-advies { padding: 14px; } .bm-brief { padding: 14px; font-size: .95rem; } }
+
+/* Stappenbalk op de telefoon: drie compacte tegels naast elkaar, zodat de rekenhulp of het invulscherm hoger in beeld staat */
+@media (max-width: 639px) {
+  .stappenbalk { padding: 10px 12px; margin-bottom: 18px; }
+  .sb-kop { font-size: .88rem; margin-bottom: 8px; }
+  .stappenbalk ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .sb-stap a { flex-direction: column; text-align: center; gap: 4px; padding: 8px 4px; min-height: 44px; }
+  .sb-stap small { display: none; }
+  .sb-stap strong { font-size: .82rem; line-height: 1.25; }
+  .sb-nr { width: 26px; height: 26px; font-size: .9rem; }
+}

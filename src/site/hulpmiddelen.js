@@ -8,6 +8,7 @@ import { partnerBlok, icoon } from './layout.js';
 import { tabel } from './tabellen.js';
 import { BRIEVEN, RENTE, MAX_MAANDEN } from '../calc/terugbetalen.js';
 import { VERPLICHT, JAAR_ER, VRIJWILLIG } from '../calc/eigenrisico.js';
+import { BRONNEN as BRIEF_BRON, ADRES } from '../calc/brieven.js';
 
 const procent = (r) => `${String(Math.round(r * 1000) / 10).replace('.', ',')}%`;
 const BRON_BD = 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/kan-ik-een-betalingsregeling-krijgen';
@@ -40,7 +41,7 @@ export const hulpPaginas = [
 <li><strong>Geen verzonnen antwoorden.</strong> Helder is geen chatbot die zelf tekst bedenkt. Helder zoekt het best passende antwoord in de teksten van deze site. Die teksten zijn gecontroleerd en verwijzen naar de officiële bron.</li>
 <li><strong>Direct uitgerekend.</strong> Noem je je inkomen, huur, partner of kinderen, dan rekent Helder met dezelfde rekenmotor als onze rekenhulpen. Je ziet welke gegevens Helder heeft gebruikt, zodat je kunt controleren of het klopt.</li>
 <li><strong>Altijd de officiële bedragen.</strong> De bedragen worden elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO.</li>
-<li><strong>Privé.</strong> Je vraag blijft op je eigen apparaat. We slaan niets op en je hebt geen account nodig. Typ nooit je BSN in; Helder waarschuwt als je dat per ongeluk doet.</li>
+<li><strong>Privé.</strong> Je vraag blijft op je eigen apparaat. We slaan niets op en je hebt geen account nodig. Kan Helder je vraag niet beantwoorden, dan tellen we alleen het onderwerp uit een vaste lijst (zoals ‘thuisbatterij’), zodat we weten welk antwoord ontbreekt. Je vraag zelf gaat nergens heen. Typ nooit je BSN in; Helder waarschuwt als je dat per ongeluk doet.</li>
 <li><strong>Inspreken.</strong> Tik op de microfoon en zeg je vraag. Je browser zet je stem om in tekst; in Chrome gebeurt dat via Google. Helder leest het antwoord dan ook voor. Liever niet? Typ je vraag gewoon.</li>
 <li><strong>Een automatische vraagbaak, geen mens.</strong> Helder geeft informatie, geen persoonlijk advies. Alleen Dienst Toeslagen beslist hoeveel toeslag je krijgt.</li>
 </ul>
@@ -86,6 +87,7 @@ export const hulpPaginas = [
 
 <h2>Bezwaar maken of een wijziging doorgeven?</h2>
 <p>Gaat het over je toeslag van dit jaar of vorig jaar, en heb je nog geen definitieve berekening? Dan hoef je meestal geen bezwaar te maken. Geef een wijziging door in Mijn toeslagen of de app Toeslagen. Heb je wél een definitieve berekening en klopt die niet? Maak dan bezwaar binnen 6 weken na de datum op de brief.</p>
+<p><a class="knop" href="/brief-maken/">Maak je bezwaarbrief in 2 minuten →</a></p>
 <h2>Te laat met betalen: zo snel gaat het</h2>
 ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaalt'], [
   ['Betalingsherinnering', '10 werkdagen', 'Je krijgt een aanmaning, met kosten'],
@@ -102,6 +104,61 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
       ['Kan ik een toeslag in delen terugbetalen?', `Ja, in maximaal ${MAX_MAANDEN} maanden. Je hoeft niet te bellen: maak het eerste maandbedrag over vóór de datum in de brief. Lukt ${MAX_MAANDEN} maanden niet, vraag dan een persoonlijke betalingsregeling aan.`],
       ['Betaal ik rente als ik in delen terugbetaal?', `Ja. Sinds 1 januari 2026 is de invorderingsrente ${procent(RENTE)} per jaar, over het bedrag dat nog openstaat. Aan het einde van de regeling krijg je een brief over de rente.`],
       ['Wat gebeurt er als ik een aanmaning niet betaal?', 'Dan volgt een dwangbevel. Daarna heb je nog 2 dagen; betaal je dan niet, dan kan het geld van je rekening worden gehaald of komt er beslag. Bel daarom zo snel mogelijk 0800 0543.'],
+    ],
+  },
+  {
+    slug: '/brief-maken/',
+    kort: 'Brief maken',
+    title: 'Bezwaar maken tegen je toeslag: brief maken in 2 minuten (gratis)',
+    description: 'Bezwaar, herziening of ingebrekestelling bij Dienst Toeslagen? Kies je situatie, vul in en print je brief. Met de juiste termijn, het adres en wat je meestuurt. Niets wordt opgeslagen.',
+    h1: 'Brief aan Dienst Toeslagen maken',
+    intro: 'Klopt je toeslag niet, of wacht je te lang op een beslissing? Kies wat je wilt regelen. Je ziet meteen of je een brief nodig hebt, tot wanneer het kan, en je brief staat klaar om te printen.',
+    script: ['brief-maken.js'],
+    body: () => `
+<section class="rekenkaart bh-app bm-app" data-brief-maken aria-label="Brievenmaker">
+<p class="subtiel">De brievenmaker wordt geladen… Werkt hij niet? Hieronder staat alles wat in je brief moet.</p>
+</section>
+
+<h2>Eerst: heb je wel een brief nodig?</h2>
+${tabel(['Je situatie', 'Wat je doet'], [
+  ['Je inkomen, huur of opvanguren zijn veranderd', 'Geef een wijziging door in Mijn toeslagen of de app Toeslagen. Geen bezwaar nodig.'],
+  ['Je kunt het bedrag niet in één keer terugbetalen', 'Betalingsregeling: betaal het eerste maandbedrag vóór de datum in de brief. Geen brief nodig.'],
+  ['Je houdt te weinig over om in 24 maanden terug te betalen', 'Vraag een persoonlijke betalingsregeling aan, online of met een formulier.'],
+  ['De definitieve berekening klopt niet', 'Bel eerst de BelastingTelefoon. Lukt het niet? Bezwaar binnen 6 weken, met het officiële formulier.'],
+  ['Een brief over terugbetalen klopt niet', 'Bezwaar met een brief, binnen 6 weken na de datum op de brief.'],
+  ['De 6 weken zijn voorbij', 'Vraag om de beslissing te herzien. Dat kan tot 5 jaar na het einde van het toeslagjaar.'],
+  ['Dienst Toeslagen beslist te laat', 'Stel ze in gebreke. Ze krijgen dan nog 2 weken.'],
+])}
+
+<h2>Wat moet er in een bezwaar?</h2>
+<ul class="vinkjes">
+<li>Je naam, adres en een telefoonnummer waarop je overdag bereikbaar bent.</li>
+<li>Het beschikkingsnummer. Dat staat bovenaan de eerste bladzijde van de brief.</li>
+<li>Waar je bezwaar tegen maakt, bijvoorbeeld je inkomen of je toeslagpartner.</li>
+<li>Waarom je het er niet mee eens bent, met kopieën die dat laten zien (zoals je jaaropgaaf). Zet op elke bladzijde het beschikkingsnummer.</li>
+<li>De datum en je handtekening.</li>
+</ul>
+<p>Stuur je bezwaar per post naar <strong>${ADRES.join(', ').replace(/\s+/g, ' ')}</strong>. Mailen kan niet. Je brief moet binnen 6 weken na de datum op de beschikking binnen zijn. Stuur hem daarom een paar dagen eerder, het liefst aangetekend.</p>
+
+<h2>Na je bezwaar</h2>
+<p>Binnen ongeveer 5 werkdagen krijg je een ontvangstbevestiging. Soms word je uitgenodigd voor een gesprek (een hoorzitting). Dienst Toeslagen moet binnen 12 weken na de datum van de brief waartegen je bezwaar maakte beslissen. Dat mag één keer met 6 weken worden verlengd; dan krijg je een brief. Gebeurt er daarna niets? Dan kun je ze in gebreke stellen.</p>
+<p><strong>Uitstel van betaling:</strong> heb je bezwaar gemaakt tegen een brief over terugbetalen, dan krijg je meestal uitstel van betaling tot je bezwaar is beoordeeld. Niet als je zelf verkeerde gegevens doorgaf of een boete kreeg. Krijg je geen gelijk, dan betaal je alsnog, met ${procent(RENTE)} rente.</p>
+
+<h2>Te laat voor bezwaar?</h2>
+<p>Vraag Dienst Toeslagen dan om de beslissing te <strong>herzien</strong>. Zet bovenaan je brief "Verzoek om een beslissing te herzien", met het beschikkingsnummer, je burgerservicenummer, naam, adres en telefoonnummer, en waarom het niet klopt. Zet je BSN rechtsboven op elke bijlage. Dat kan tot 5 jaar na het einde van het jaar waarover de beslissing gaat. Je krijgt binnen 8 weken antwoord.</p>
+
+<h2>Waarom verstuurt ToeslagBuddy de brief niet voor je?</h2>
+<p>Dienst Toeslagen neemt bezwaar alleen aan per post of via hun eigen formulieren, met jouw handtekening. Wij zien en bewaren je gegevens ook niet: de brief wordt op je eigen apparaat gemaakt. Je burgerservicenummer vul je met de hand in.</p>
+<p class="bron">Bronnen: Belastingdienst, <a href="${BRIEF_BRON.terugvordering}" rel="noopener">bezwaar tegen terugbetalen</a>, <a href="${BRIEF_BRON.definitief}" rel="noopener">bezwaar tegen de definitieve berekening</a>, <a href="${BRIEF_BRON.voorschot}" rel="noopener">bezwaar tegen een voorschot</a>, <a href="${BRIEF_BRON.herziening}" rel="noopener">verzoek om herziening</a>, <a href="${BRIEF_BRON.ingebrekestelling}" rel="noopener">in gebreke stellen</a> en <a href="${BRIEF_BRON.persoonlijk}" rel="noopener">persoonlijke betalingsregeling</a>. Gecontroleerd op 23 december 2026.</p>`,
+    faq: [
+      ['Hoe maak ik bezwaar tegen mijn toeslag?', 'Stuur binnen 6 weken na de datum op de brief een brief naar Dienst Toeslagen, Postbus 4510, 6401 JA Heerlen. Zet erin: je naam, adres, telefoonnummer, het beschikkingsnummer, waarom je het niet eens bent, kopieën als bewijs, de datum en je handtekening. Tegen een definitieve berekening gebruik je het officiële bezwaarformulier. Met de brievenmaker op deze pagina staat je brief in 2 minuten klaar.'],
+      ['Kan ik bezwaar per e-mail sturen?', 'Nee. Dienst Toeslagen neemt bezwaar alleen aan per post. Print je brief, onderteken hem en stuur hem op, het liefst aangetekend.'],
+      ['Ik ben te laat voor bezwaar. Kan ik nog iets doen?', 'Ja. Vraag om de beslissing te herzien. Dat kan tot 5 jaar na het einde van het jaar waarover de beslissing gaat. Je krijgt binnen 8 weken antwoord.'],
+      ['Krijg ik uitstel van betaling als ik bezwaar maak?', 'Meestal wel: je hoeft dan niet te betalen tot je bezwaar is beoordeeld. Niet als je zelf verkeerde gegevens doorgaf of een boete kreeg. Krijg je geen gelijk, dan betaal je alsnog, met rente.'],
+      ['Hoe lang duurt het voordat ik antwoord krijg op mijn bezwaar?', 'Dienst Toeslagen moet binnen 12 weken na de datum van de brief beslissen. Dat mag met 6 weken worden verlengd. Hoor je daarna niets, dan kun je ze in gebreke stellen: ze krijgen dan nog 2 weken.'],
+      ['Wat is een ingebrekestelling?', 'Een brief waarin je Dienst Toeslagen laat weten dat ze te laat zijn met beslissen en vraagt om binnen 2 weken alsnog te beslissen. Dat kan pas als hun beslistermijn voorbij is.'],
+      ['Moet ik bezwaar maken als mijn inkomen is veranderd?', 'Meestal niet. Geef het nieuwe inkomen door in Mijn toeslagen of de app Toeslagen. Bezwaar is pas nodig als je een definitieve berekening hebt gekregen die niet klopt.'],
+      ['Kan ik uitstel van betaling krijgen als ik niet kan betalen?', 'Met een betalingsregeling betaal je in maximaal 24 maanden terug. Lukt dat niet, omdat je dan te weinig overhoudt om van te leven? Vraag een persoonlijke betalingsregeling aan. Zolang je aanvraag loopt, hoef je niet terug te betalen. Heb je een huis dat je niet zomaar kunt verkopen, dan kan het uitstel tot 72 maanden duren.'],
     ],
   },
   {

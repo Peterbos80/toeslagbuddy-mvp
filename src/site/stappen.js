@@ -32,6 +32,7 @@ export const STAP_OP = {
   '/toeslagen-aow/': 1,
   '/toeslag-terugbetalen/': 2,
   '/brief-van-toeslagen/': 2,
+  '/brief-maken/': 2,
   '/toetsingsinkomen/': 2,
   '/zzp-toeslagen/': 2,
   '/besparen/': 3,
@@ -238,7 +239,7 @@ ${eerlijk}`,
 </ol>
 ${clientenCheck()}
 <h2>Cliënt met een brief van Dienst Toeslagen?</h2>
-<p>Met de <a href="/brief-van-toeslagen/">uitleg per brief</a> zie je samen met je cliënt wat een brief betekent, wat er moet gebeuren en vóór welke datum. Er zit ook een rekenhulp voor de betalingsregeling bij (maximaal 24 maanden, met rente). De datum zet je met één klik in de agenda.</p>
+<p>Met de <a href="/brief-van-toeslagen/">uitleg per brief</a> zie je samen met je cliënt wat een brief betekent, wat er moet gebeuren en vóór welke datum. Er zit ook een rekenhulp voor de betalingsregeling bij (maximaal 24 maanden, met rente). De datum zet je met één klik in de agenda. Moet er bezwaar komen, of een verzoek om herziening of een ingebrekestelling? Met de <a href="/brief-maken/">brievenmaker</a> staat de brief in 2 minuten klaar, met de termijn en wat je meestuurt.</p>
 <h2>Privacy</h2>
 <ul>
 <li>De controle draait helemaal in je eigen browser. De lijst gaat niet naar ToeslagBuddy of naar iemand anders.</li>

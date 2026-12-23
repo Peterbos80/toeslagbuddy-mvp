@@ -1,0 +1,94 @@
+// Behoeftescanner: waar hebben mensen behoefte aan, en waar ontbreekt een
+// antwoord op de site? Vier signalen, zonder persoonsgegevens:
+//   1. Helder: onbeantwoorde vragen, alleen als onderwerp uit een vaste lijst (GoatCounter)
+//   2. Nieuws over toeslagen (data/nieuws.json): kan Helder de kop beantwoorden?
+//   3. Het jaar: welke momenten komen eraan, en staat de pagina klaar?
+//   4. Versheid: pagina's met een oud jaartal in de titel
+import { beantwoord, maakZoeker } from '../src/calc/vraagbaak.js';
+import { onderwerpenIn } from '../src/calc/onderwerpen.js';
+
+// Vaste momenten in het toeslagenjaar (maand 1-12) en de pagina die dan klaar moet staan
+export const KALENDER = [
+  { maanden: [12, 1], onderwerp: 'Voorschot controleren aan het begin van het jaar', pagina: '/toeslag-terugbetalen/' },
+  { maanden: [11, 12], onderwerp: 'Zorgverzekering overstappen (tot en met 31 december)', pagina: '/zorgverzekering-overstappen/' },
+  { maanden: [12, 1, 2], onderwerp: 'Bedragen van het nieuwe jaar', pagina: '/toeslagen-{jaar}/' },
+  { maanden: [3, 4, 5], onderwerp: 'Belastingaangifte en toetsingsinkomen', pagina: '/toetsingsinkomen/' },
+  { maanden: [6, 7], onderwerp: 'Huurverhoging per 1 juli doorgeven', pagina: '/huurtoeslag-berekenen/' },
+  { maanden: [7, 8, 9], onderwerp: 'Definitieve berekening en terugbetalen', pagina: '/brief-van-toeslagen/' },
+  { maanden: [7, 8, 9, 10], onderwerp: 'Bezwaar tegen de definitieve berekening', pagina: '/brief-maken/' },
+  { maanden: [9, 10], onderwerp: 'Prinsjesdag: bedragen van volgend jaar', pagina: '/toeslagen-{volgend}/' },
+];
+
+const PERIODE_DAGEN = 30;
+
+/**
+ * @param {object} p
+ * @param {Array} p.index           vraagbaak-index.json
+ * @param {Array} p.nieuws          items uit data/nieuws.json
+ * @param {Array} p.hits            GoatCounter-hits [{ path, count }] (mag leeg)
+ * @param {Map<string,string>} p.titels  slug → <title> van de gebouwde pagina's
+ * @param {number} p.nieuwsteJaar   nieuwste jaar met officiële bedragen
+ * @param {Date} p.nu
+ */
+export function analyseer({ index, nieuws = [], hits = [], titels = new Map(), nieuwsteJaar, nu = new Date() }) {
+  const zoeker = maakZoeker(index);
+
+  // 1. Helder: onderwerpen zonder (goed) antwoord
+  const helder = new Map();
+  for (const h of hits) {
+    const m = String(h.path || '').match(/^helder-(geen-antwoord|twijfel)\/([a-z0-9-]+)$/);
+    if (!m) continue;
+    for (const ow of m[2].split('-')) {
+      const x = helder.get(ow) || { onderwerp: ow, geen: 0, twijfel: 0 };
+      x[m[1] === 'twijfel' ? 'twijfel' : 'geen'] += Number(h.count) || 0;
+      helder.set(ow, x);
+    }
+  }
+  const helderLijst = [...helder.values()].sort((a, b) => b.geen * 2 + b.twijfel - (a.geen * 2 + a.twijfel));
+
+  // 2. Nieuws van de afgelopen 30 dagen dat Helder niet goed kan beantwoorden
+  const grens = nu.getTime() - PERIODE_DAGEN * 86400000;
+  const nieuwsGaten = [];
+  for (const n of nieuws) {
+    if (!n?.titel || Date.parse(n.datum) < grens) continue;
+    const r = beantwoord(n.titel, zoeker, {}, nu);
+    if (r.soort === 'antwoord' && !r.brief) continue;
+    nieuwsGaten.push({ titel: n.titel, link: n.link, bron: n.bron, datum: String(n.datum).slice(0, 10), onderwerpen: onderwerpenIn(`${n.titel} ${n.samenvatting || ''}`, 4), beste: r.beste?.u || null, soort: r.soort });
+  }
+
+  // 3. Momenten van deze en volgende maand, en of de pagina klaarstaat
+  const maand = nu.getMonth() + 1;
+  const volgende = (maand % 12) + 1;
+  const jaar = nu.getFullYear();
+  const momenten = KALENDER.filter((k) => k.maanden.includes(maand) || k.maanden.includes(volgende)).map((k) => {
+    const pagina = k.pagina.replace('{jaar}', String(maand >= 9 ? jaar + 1 : jaar)).replace('{volgend}', String(jaar + 1));
+    return { onderwerp: k.onderwerp, pagina, bestaat: titels.has(pagina) };
+  });
+
+  // 4. Versheid: een ouder jaartal in de titel, zonder het nieuwste jaar
+  const oud = [];
+  for (const [slug, titel] of titels) {
+    const jaren = [...String(titel).matchAll(/\b(20\d\d)\b/g)].map((m) => Number(m[1]));
+    if (jaren.length && !jaren.includes(nieuwsteJaar) && Math.max(...jaren) < nieuwsteJaar) oud.push({ slug, titel });
+  }
+
+  return { gemaakt: nu.toISOString().slice(0, 10), helder: helderLijst.slice(0, 25), nieuws: nieuwsGaten.slice(0, 20), momenten, oud: oud.sort((a, b) => a.slug.localeCompare(b.slug)) };
+}
+
+/** Het rapport als Markdown, voor het GitHub-issue. */
+export function rapportMarkdown(r, { metHelder }) {
+  const regels = [`Automatische behoeftescan van ${r.gemaakt}. Dit issue wordt elke week bijgewerkt; de werksessie pakt de punten op en voegt antwoorden toe met officiële bronnen.`, ''];
+  regels.push('## 1. Vragen die Helder niet kon beantwoorden (afgelopen 7 dagen)');
+  if (!metHelder) regels.push('_Nog geen gegevens: zet een GoatCounter API-sleutel als secret `GOATCOUNTER_TOKEN`._');
+  else if (!r.helder.length) regels.push('Geen onbeantwoorde onderwerpen.');
+  else for (const h of r.helder) regels.push(`- [ ] **${h.onderwerp}**: ${h.geen}× geen antwoord, ${h.twijfel}× twijfel`);
+  regels.push('', '## 2. Nieuws waar de site nog geen goed antwoord op heeft');
+  if (!r.nieuws.length) regels.push('Alles gedekt.');
+  else for (const n of r.nieuws) regels.push(`- [ ] ${n.datum} · [${n.titel}](${n.link}) (${n.bron})${n.onderwerpen.length ? ` · onderwerpen: ${n.onderwerpen.join(', ')}` : ''}${n.beste ? ` · dichtstbij: ${n.beste}` : ''}`);
+  regels.push('', '## 3. Momenten van deze en volgende maand');
+  for (const m of r.momenten) regels.push(`- [${m.bestaat ? 'x' : ' '}] ${m.onderwerp}: \`${m.pagina}\`${m.bestaat ? '' : ' **ontbreekt**'}`);
+  regels.push('', '## 4. Pagina\'s met een oud jaartal in de titel');
+  if (!r.oud.length) regels.push('Alles actueel.');
+  else for (const o of r.oud) regels.push(`- [ ] \`${o.slug}\`: ${o.titel}`);
+  return regels.join('\n');
+}

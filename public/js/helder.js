@@ -4,6 +4,8 @@
 // zet de browser zelf spraak om in tekst (in Chrome gebeurt dat via Google).
 import { maakZoeker, beantwoord } from './vraagbaak.js';
 import { euro } from './toeslagen.js';
+import { datumTekst } from './buddy.js';
+import { onderwerpenIn } from './onderwerpen.js';
 
 const versie = new URL(import.meta.url).searchParams.get('v') || '';
 const NAMEN = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebondenBudget: 'Kindgebonden budget', kinderbijslag: 'Kinderbijslag' };
@@ -51,6 +53,17 @@ function bronHtml(d) {
   return `<p class="hb-bron">${delen.join('<br>')}</p>`;
 }
 
+// Bezwaar, herziening of in gebreke stellen: de termijn en een knop naar de brievenmaker
+function briefHtml(b) {
+  if (!b) return '';
+  if (b.wat === 'traag') return `<div class="hb-reken"><p class="hb-reken-kop">Dienst Toeslagen te laat?</p><p>Is hun beslistermijn voorbij, dan kun je ze <strong>in gebreke stellen</strong>. Ze krijgen dan nog 2 weken. De brievenmaker rekent uit of het al mag en maakt de brief.</p><p><a class="knop" href="${esc(b.url)}">Maak je brief →</a></p></div>`;
+  let termijn = '<p>Bezwaar maken kan tot <strong>6 weken na de datum op de brief</strong>. Noem de datum van je brief, dan reken ik uit tot wanneer.</p>';
+  if (b.uiterlijk && !b.verlopen) termijn = `<p>Je brief is van <strong>${datumTekst(b.datum)}</strong>. Bezwaar maken kan tot en met <strong>${datumTekst(b.uiterlijk)}</strong> (${b.dagenOver === 0 ? 'vandaag' : `nog ${b.dagenOver} dagen`}). Verstuur je brief een paar dagen eerder.</p>`;
+  if (b.uiterlijk && b.verlopen) termijn = `<p>Je brief is van <strong>${datumTekst(b.datum)}</strong>. De 6 weken voor bezwaar zijn voorbij. Je kunt Dienst Toeslagen wel vragen de beslissing te <strong>herzien</strong>: dat kan tot 5 jaar na het einde van het toeslagjaar.</p>`;
+  const extra = b.brief === 'voorschot' ? '<p class="subtiel">Klopt je voorschot niet door je inkomen, huur of opvang? Dan is geen bezwaar nodig: geef het door in Mijn toeslagen.</p>' : b.brief === 'definitief' ? '<p class="subtiel">Tegen een definitieve berekening gebruik je het officiële bezwaarformulier. De brievenmaker geeft je de tekst om in te vullen.</p>' : '';
+  return `<div class="hb-reken"><p class="hb-reken-kop">Bezwaar of herziening</p>${termijn}${extra}<p><a class="knop" href="${esc(b.url)}">Maak je brief in 2 minuten →</a></p></div>`;
+}
+
 function antwoordHtml(r) {
   if (r.soort === 'bsn') return '<p><strong>Let op: typ nooit je BSN in.</strong> Ik heb je vraag niet gebruikt. Je hebt je BSN hier niet nodig.</p>';
   if (r.soort === 'praat') {
@@ -58,7 +71,7 @@ function antwoordHtml(r) {
     if (r.praat === 'dank') return '<p>Graag gedaan! Nog een vraag? Typ of zeg hem gewoon.</p>';
     return '<p>Ik ben Helder, een <strong>automatische vraagbaak</strong> en geen mens. Mijn antwoorden komen uit de gecontroleerde teksten van ToeslagBuddy, met de officiële bron erbij, en ik reken met dezelfde rekenmotor als de rekenhulpen. Ik verzin niets en bewaar niets.</p>';
   }
-  const delen = [berekeningHtml(r.berekening, r.situatie)];
+  const delen = [briefHtml(r.brief), berekeningHtml(r.berekening, r.situatie)];
   // Alleen een situatie verteld en uitgerekend: geen los tekstantwoord erachter, wel verder lezen
   const alleenSom = r.berekening.length && !r.vraagt;
   const meer = alleenSom && r.beste ? [r.beste, ...(r.meer || [])].slice(0, 3) : r.meer;
@@ -147,7 +160,9 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     el.querySelector('.hb-lees')?.addEventListener('click', () => spreek(voorleesTekst(el)));
     el.querySelector('.hb-wis')?.addEventListener('click', () => { situatie = {}; gesprek.innerHTML = ''; invoer.focus(); });
     if (voorlezen) spreek(voorleesTekst(el));
-    tel(r.soort === 'onbekend' && !r.berekening.length ? 'helder-geen-antwoord' : `helder-${r.berekening.length ? 'berekening' : r.soort}${r.beste ? r.beste.u.replace(/#.*$/, '').replace(/\/$/, '').replace(/\//g, '-') : ''}`);
+    // Geen antwoord: tel alleen onderwerpen uit een vaste lijst, nooit de vraag zelf
+    const ow = onderwerpenIn(tekst).join('-');
+    tel(r.soort === 'onbekend' && !r.berekening.length && !r.brief ? `helder-geen-antwoord${ow ? `/${ow}` : ''}` : r.soort === 'twijfel' && ow ? `helder-twijfel/${ow}` : `helder-${r.berekening.length ? 'berekening' : r.soort}${r.beste ? r.beste.u.replace(/#.*$/, '').replace(/\/$/, '').replace(/\//g, '-') : ''}`);
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); vraag(invoer.value); });

@@ -7,6 +7,7 @@
 //
 // Werkt in Node (tests, bouwen) en in de browser (plat in /js/).
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kinderbijslag, REKENJAREN } from './toeslagen.js';
+import { termijn, leesDatum } from './brieven.js';
 
 // ── Tekst ─────────────────────────────────────────────────────────────────
 
@@ -21,6 +22,7 @@ const DELEN = ['kinderopvang', 'opvang', 'toeslag', 'zorg', 'huur', 'kind', 'bud
 
 // Woorden die mensen gebruiken → woorden die in de teksten staan
 const SYNONIEMEN = {
+  snap: 'betekent', snapt: 'betekent', snappen: 'betekent', begrijp: 'betekent', begrijpen: 'betekent', bezwaarbrief: 'bezwaar brief maken', voorbeeldbrief: 'brief maken', herziening: 'herzien', ingebrekestelling: 'ingebrekestelling gebreke',
   bezwaarschrift: 'bezwaar', studeer: 'student studiefinanciering', studeren: 'student', kamers: 'huur huurtoeslag kamer',
   bijstand: 'bijstand uitkering laag inkomen', bijstandsuitkering: 'bijstand uitkering laag inkomen', uitkering: 'uitkering laag inkomen',
   huren: 'huur', huurwoning: 'huur huurtoeslag', kamer: 'huur huurtoeslag kamer', woning: 'huur', appartement: 'huur', huisbaas: 'huur',
@@ -121,6 +123,8 @@ export function maakZoeker(index) {
     zoek(vraag, n = 5) {
       const q = [...new Set(woorden(vraag, { synoniemen: true }))];
       const watIs = /^(wat (is|zijn|betekent|houdt)|wat is een|uitleg)\b/.test(normaliseer(vraag));
+      // Zelfde soort vraag ("hoe…", "wanneer…", "kan ik…"): die veelgestelde vraag past meestal beter
+      const vraagwoord = normaliseer(vraag).match(/^(hoe lang|hoe|wanneer|waarom|waar|wat|welke|kan ik|kun ik|moet ik|mag ik|krijg ik)\b/)?.[1];
       if (!q.length) return [];
       const k1 = 1.2;
       const b = 0.75;
@@ -138,6 +142,7 @@ export function maakZoeker(index) {
         s *= 1 + 0.6 * inKop;
         // Een veelgestelde vraag is een kant-en-klaar antwoord: iets voorrang
         if (d.s === 'faq') s *= 1.15;
+        if (vraagwoord && d.s === 'faq' && normaliseer(d.v).startsWith(vraagwoord)) s *= 1.12;
         if (watIs && d.s === 'pagina') s *= 1.6;
         // Korte beschrijvingen in het overzicht van alle regelingen: iets minder
         if (d.u.startsWith('/alle-regelingen/') && d.s === 'sectie') s *= 0.7;
@@ -297,7 +302,23 @@ export const ZEKER = 6; // score waarboven Helder het antwoord stellig geeft
  * @returns {{soort:'praat'|'antwoord'|'twijfel'|'onbekend'|'bsn', praat?:string, beste?:object, meer?:object[],
  *   situatie:object, berekening:object[], vraagNaar?:string[]}}
  */
-export function beantwoord(vraag, zoeker, eerder = {}) {
+// Brief aan Dienst Toeslagen: bezwaar, herziening of in gebreke stellen.
+// Met een datum in de vraag rekent Helder de termijn uit en verwijst door
+// naar de brievenmaker, al ingevuld.
+export function briefActie(vraag, nu = new Date()) {
+  const t = normaliseer(vraag);
+  const traag = /\b(in gebreke|ingebrekestelling|te laat met beslissen|nog (steeds |altijd )?(geen|niks|niets) (antwoord|reactie|beslissing|gehoord)|hoor (maar )?(niets|niks)|duurt (zo |veel te |te )?lang)\b/.test(t);
+  const bezwaar = /\b(bezwaar|bezwaarschrift|beroep|niet eens|oneens|klopt niet|klopt het niet|onterecht|onjuist|herzien|herziening)\b/.test(t);
+  if (!traag && !bezwaar) return null;
+  if (traag && !/\bbezwaar (maken|indienen)\b/.test(t)) return { wat: 'traag', url: '/brief-maken/?wat=traag' };
+  const brief = /\bvoorschot/.test(t) ? 'voorschot' : /\b(definitieve?|eindafrekening|jaarafrekening)\b/.test(t) ? 'definitief' : /\b(terug ?betal|terugvorder|terug moet|moet .*terug)/.test(t) ? 'terugbetalen' : '';
+  const datum = leesDatum(vraag, nu);
+  const uit = { wat: 'klopt', brief, datum, url: `/brief-maken/?wat=klopt${brief ? `&brief=${brief}` : ''}${datum ? `&datum=${datum}` : ''}` };
+  if (datum) Object.assign(uit, termijn('bezwaar-terugvordering', { briefdatum: datum }, nu));
+  return uit;
+}
+
+export function beantwoord(vraag, zoeker, eerder = {}, nu = new Date()) {
   const tekst = normaliseer(vraag);
   if (lijktBsn(vraag)) return { soort: 'bsn', situatie: eerder, berekening: [] };
   for (const [re, soort] of PRAAT) if (re.test(tekst)) return { soort: 'praat', praat: soort, situatie: eerder, berekening: [] };
@@ -325,7 +346,9 @@ export function beantwoord(vraag, zoeker, eerder = {}) {
   if (beste && ((beste.s >= ZEKER && beste.dekking >= 0.34) || (beste.dekking === 1 && beste.inKop === 1 && beste.s >= 1))) soort = 'antwoord';
   else if (beste && beste.s >= ZEKER / 2) soort = 'twijfel';
   if (berekening.length && soort === 'onbekend') soort = 'antwoord';
+  const brief = briefActie(vraag, nu);
+  if (brief && soort === 'onbekend') soort = 'antwoord';
   // Een echte vraag, of alleen een situatie ("ik verdien 2000 en huur 800")?
   const vraagt = /\?|^(wat|hoe|wanneer|waar|waarom|welke|welk|wie|moet|moeten|kan|kun|kunnen|mag|krijg|heb|is|zijn|telt|tellen|geldt)\b/.test(tekst);
-  return { soort, beste: beste?.d, score: beste?.s || 0, meer, situatie, berekening, vraagNaar, vraagt };
+  return { soort, beste: beste?.d, score: beste?.s || 0, meer, situatie, berekening, vraagNaar, vraagt, brief };
 }
