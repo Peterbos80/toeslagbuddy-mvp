@@ -36,7 +36,7 @@ const config = {
   vindbaar: {
     indexnowSleutel: '32a0a0b283390f0207c2e4ff52850c18',
     google: '_cxvcMJdG-eH64iHGru2SlNocNiMWsetwad0n1HzAEw', // Search Console → HTML-tag → de waarde van content="…"
-    bing: '', // Bing Webmaster Tools → de waarde van content="…"
+    bing: 'F72FF4C8311F35E3F5ACE9E0629CA2AD', // Bing Webmaster Tools → de waarde van content="…"
     // Overige verificatie-meta-tags (bijv. van een partnernetwerk), op de startpagina
     extra: [
       { name: '7a487fee3dd8d74', content: '1379a1855ad3155a2c71bd281ccd3445' }, // partnernetwerk, 22-12-2026
