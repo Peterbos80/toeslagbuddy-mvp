@@ -65,6 +65,7 @@ function privacyBody({ config }) {
     ['Rekenhulpen en toeslagcheck', 'Wat je invult: inkomen, huur, vermogen, kinderen en leeftijd', 'De berekening maken', 'Niemand. De berekening gebeurt op je eigen apparaat. Wij krijgen deze gegevens niet', 'Niet bij ons'],
     ['Toeslagbewaker voor zzp’ers', 'Je bewaarde checks (winst, inkomen, datum)', 'Je eigen overzicht, alleen als je op ‘Bewaar’ klikt', 'Niemand. Het staat alleen in de opslag van je eigen browser', 'Tot je het zelf wist'],
     ['Mijn Buddy', 'Wat je aanklikt: of je huurt, toeslag krijgt of een wisselend inkomen hebt, geboortemaand en bijnaam van je kinderen, einddatum van je contracten en wat je hebt afgevinkt', 'Je eigen tijdlijn en agendabestand maken', 'Niemand. Het staat alleen in de opslag van je eigen browser', 'Tot je het zelf wist'],
+    ['Documentenkluis', 'De documenten die je toevoegt, met naam, soort en jaar', 'Je eigen papieren bewaren', 'Niemand. Ze worden met je wachtwoord versleuteld en staan alleen in de opslag van je eigen browser. Wij kunnen er niet bij', 'Tot je ze zelf verwijdert of je browsergegevens wist'],
     ['Cliëntenlijst (voor hulpverleners)', 'De cliëntgegevens die een hulpverlener inleest', 'De controle voor de hulpverlener', 'Niemand. De controle draait in de browser van de hulpverlener en er wordt niets verstuurd. De hulpverlener is zelf verantwoordelijk voor deze gegevens', 'Niet bij ons'],
     [
       'Berichten via het contactformulier',

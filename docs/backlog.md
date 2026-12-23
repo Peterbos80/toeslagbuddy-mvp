@@ -113,7 +113,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B11 | Herinneringen per e-mail: `/herinneringen/` (toeslagen, zorgverzekering, vaste lasten), dubbele opt-in via Brevo, adres alleen bij Brevo, limiet tegen misbruik (hash per uur), dagelijkse workflow verstuurt de mails op de vaste momenten | 5.1 | ✅ |
 | B12 | Exposure: widget voor andere sites (`/widget/`, iframe zonder cookies of tracking), WhatsApp-delen (na elke uitkomst), outreach (`docs/outreach.md` met widgetcode). Mails versturen doet de eigenaar | 8.2 | ✅ |
 | B13 | AbonnementenBuddy (lokaal): `/abonnementen-overzicht/` met totaal per maand en jaar, uiterste opzegdatum, herinnering en bespaartips | 3 | ✅ |
-| B14 | Documentenkluis (lokaal, versleuteld op het apparaat) | 5.1 | 🔜 |
+| B14 | Documentenkluis: `/documentenkluis/`, AES-256 met sleutel uit je wachtwoord, alleen op het apparaat, vergrendelt vanzelf, versleutelde kopie, bewaartermijn uit Belastingdienst-bronnen, prijsproef 'op al je apparaten' | 5.1 | ✅ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

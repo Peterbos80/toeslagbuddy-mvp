@@ -150,6 +150,7 @@ export default {
         ['/abonnementen-overzicht/', 'Abonnementen op een rij'],
         ['/mijn-buddy/', 'Mijn Buddy: je momenten en herinneringen'],
         ['/herinneringen/', 'Herinneringen per e-mail'],
+        ['/documentenkluis/', 'Documentenkluis'],
       ]],
       ['ToeslagBuddy', [
         ['/over/', 'Over ons'],

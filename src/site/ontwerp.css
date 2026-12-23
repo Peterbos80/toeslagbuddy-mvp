@@ -1003,3 +1003,8 @@ body.widget .snelcheck { margin: 0; }
 .mb-veld .hr-keuze input { width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--merk-vast); }
 .hr-keuze label { cursor: pointer; }
 .hr-keuze label span { display: block; font-size: .94rem; color: var(--zacht); }
+
+/* Documentenkluis */
+.kl-balk { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kl-balk h2 { margin: 0; }
+.kluis .mb-veld input[type=file] { padding: 10px; min-height: 48px; }

@@ -6,7 +6,7 @@
 // hulpverleners doet stap 1 en 2 voor een hele cliëntenlijst tegelijk.
 // Elke pagina die bij een stap hoort, toont de stappenbalk, zodat een
 // bezoeker ziet waarom een onderdeel op de site staat.
-import { icoon, partnerBlok, formulier } from './layout.js';
+import { icoon, partnerBlok, formulier, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN } from '../calc/pro.js';
 import { JAAR } from '../calc/params.js';
@@ -47,6 +47,7 @@ export const STAP_OP = {
   '/eigen-risico-berekenen/': 3,
   '/mijn-buddy/': 0,
   '/herinneringen/': 0,
+  '/documentenkluis/': 0,
   '/hulpverleners/': 0,
 };
 
@@ -457,6 +458,49 @@ ${jaaroverzicht().map((m) => `<li><strong>${m.wanneer}</strong> (${LIJSTEN[m.lij
 <li><a href="/mijn-buddy/">Mijn Buddy</a>: zet ook je persoonlijke momenten, zoals het einde van je contracten, in je agenda.</li>
 <li><a href="/brief-uitleggen/">Brief gekregen?</a> Plak hem in BriefBuddy en zie wat je moet doen.</li>
 </ul>`,
+  },
+  {
+    slug: '/documentenkluis/',
+    kort: 'Documentenkluis',
+    title: 'Documentenkluis: je toeslag- en belastingpapieren veilig op je telefoon',
+    description: 'Bewaar je definitieve berekeningen, jaaropgaven, huurcontract en zorgpolis versleuteld op je eigen apparaat. Gratis, zonder account, niets naar een server. Met bewaartermijnen.',
+    h1: 'Documentenkluis',
+    intro: 'Je belangrijke papieren op één plek: versleuteld op je eigen telefoon of computer, beveiligd met je eigen wachtwoord. Wij kunnen er niet bij, en er gaat niets naar een server.',
+    script: ['kluis-app.js', 'interesse.js'],
+    body: () => `
+<section class="helder-blok kluis" data-kluis aria-label="Je kluis">
+<div data-kl-scherm><p class="subtiel">De kluis wordt geladen…</p></div>
+<div data-kl-status aria-live="polite"></div>
+</section>
+<h2>Wat bewaar je erin?</h2>
+<ul>
+<li>De <strong>definitieve berekening</strong> van je toeslagen, en brieven van Dienst Toeslagen</li>
+<li>Je <strong>jaaropgaven</strong> en de <strong>aangifte</strong> inkomstenbelasting</li>
+<li>Je <strong>huurcontract</strong> en brieven over huurverhoging</li>
+<li>Je <strong>zorgpolis</strong> en de jaaropgave van je zorgverzekeraar</li>
+<li>Contracten voor energie, internet en mobiel</li>
+</ul>
+<h2>Hoe lang bewaar je papieren over toeslagen en belasting?</h2>
+<p>Ons advies: <strong>minstens 5 jaar na het jaar waar ze over gaan.</strong> Daarom:</p>
+<ul>
+<li>Je kunt Dienst Toeslagen tot <strong>5 jaar na het einde van het toeslagjaar</strong> vragen een beslissing te herzien (<a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/hoe_werken_toeslagen/niet_met_ons_eens_toeslagen/verzoek-om-een-beslissing-over-een-toeslag-te-herzien" rel="noopener">Belastingdienst</a>).</li>
+<li>De Belastingdienst kan tot <strong>5 jaar na het einde van het belastingjaar</strong> een navorderingsaanslag opleggen, bij vermogen in het buitenland tot 12 jaar (<a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/navorderingsaanslag" rel="noopener">Belastingdienst</a>).</li>
+</ul>
+<p>Vul je bij een document in over welk jaar het gaat, dan zet de kluis erbij tot wanneer je het bewaart.</p>
+<h2>Hoe veilig is het?</h2>
+<ul>
+<li>Je documenten worden <strong>op je eigen apparaat versleuteld</strong> (AES-256), met een sleutel uit je wachtwoord. Je wachtwoord verlaat je apparaat nooit.</li>
+<li>Er gaat <strong>niets naar een server</strong>: niet naar ons en niet naar een cloud.</li>
+<li>De kluis <strong>vergrendelt vanzelf</strong> na 10 minuten zonder activiteit, en als je de pagina sluit.</li>
+<li><strong>Let op:</strong> vergeet je je wachtwoord, of wis je de gegevens van je browser, dan zijn de documenten weg. Maak daarom af en toe een kopie (die is ook versleuteld).</li>
+</ul>
+${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten werkt?', 'Dan staan je documenten versleuteld op je telefoon én je computer, en ben je ze niet kwijt als je telefoon kapotgaat. Nu blijft alles op dit ene apparaat.')}`,
+    faq: [
+      ['Kan ToeslagBuddy mijn documenten zien?', 'Nee. Ze worden versleuteld op je eigen apparaat en gaan nergens naartoe. Zonder je wachtwoord kan niemand ze openen, ook wij niet.'],
+      ['Ik ben mijn wachtwoord vergeten. Wat nu?', 'Dan kan niemand de documenten nog openen. Je kunt de kluis wissen en opnieuw beginnen. Bewaar je wachtwoord daarom ergens veilig, bijvoorbeeld in een wachtwoordmanager.'],
+      ['Hoe zet ik mijn kluis op een ander apparaat?', 'Kies in de geopende kluis “Maak een kopie”. Open die kopie op je andere apparaat met “Zet een kopie terug” en gebruik hetzelfde wachtwoord.'],
+      ['Hoe lang moet ik mijn toeslagpapieren bewaren?', 'Ons advies is minstens 5 jaar na het jaar waar ze over gaan. Je kunt Dienst Toeslagen tot 5 jaar na het einde van het toeslagjaar vragen een beslissing te herzien, en de Belastingdienst kan tot 5 jaar terug een navorderingsaanslag opleggen.'],
+    ],
   },
   {
     slug: '/hulpverleners/',
