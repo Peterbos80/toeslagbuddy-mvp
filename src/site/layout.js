@@ -232,7 +232,7 @@ function seizoenHtml(page) {
 }
 
 // Stap 3 (vaste lasten): deze pagina's horen bij het onderdeel Besparen
-export const BESPAREN = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/einde-salderen-thuisbatterij/', '/internet-en-mobiel-besparen/', '/eigen-risico-berekenen/'];
+export const BESPAREN = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/einde-salderen-thuisbatterij/', '/internet-en-mobiel-besparen/', '/verhuizen-checklist/', '/eigen-risico-berekenen/'];
 export function sectieVan(page) {
   if (page.sectie) return page.sectie;
   const s = page.slug || '';

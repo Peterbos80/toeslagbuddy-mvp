@@ -1,7 +1,8 @@
-// Checklist na een overlijden: afvinken, voortgang en printen. De vinkjes
+// Checklists (na een overlijden, verhuizen): afvinken, voortgang en printen. De vinkjes
 // blijven op dit apparaat (localStorage); er gaat niets naar een server.
-const SLEUTEL = 'tb-familie-checklist-v1';
 const blok = document.querySelector('[data-checklist]');
+// Elke checklist bewaart zijn vinkjes onder een eigen sleutel (data-checklist="...").
+const SLEUTEL = blok?.dataset.checklist || 'tb-familie-checklist-v1';
 if (blok) {
   let gedaan = {};
   try {

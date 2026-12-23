@@ -40,6 +40,7 @@ export const STAP_OP = {
   '/zorgverzekering-overstappen/': 3,
   '/energie-besparen/': 3,
   '/einde-salderen-thuisbatterij/': 3,
+  '/verhuizen-checklist/': 3,
   '/internet-en-mobiel-besparen/': 3,
   '/eigen-risico-berekenen/': 3,
   '/mijn-buddy/': 0,
@@ -269,6 +270,67 @@ ${eerlijk}`,
     faq: [
       ['Kan ik tussentijds opzeggen tijdens mijn eerste contractperiode?', 'Meestal niet zonder kosten. Dan betaal je vaak de rest van de contractperiode of het restant van je toestel. Na de eerste contractperiode kun je elke maand opzeggen.'],
       ['Wat gebeurt er met mijn toestel als ik overstap?', 'Je toestel is van jou als het is afbetaald. Is het nog niet afbetaald, dan betaal je het restant. Kijk in je contract of in de app van je aanbieder.'],
+    ],
+  },
+  {
+    slug: '/verhuizen-checklist/',
+    kort: 'Verhuizen',
+    title: 'Verhuizen: checklist met data voor gemeente, toeslagen, energie en internet',
+    description: 'Vul je verhuisdatum in en zie wanneer je wat moet regelen: gemeente, huurtoeslag, energie, internet en meterstanden. Met agendalinks en een afvinklijst. Gratis.',
+    h1: 'Verhuizen: wat regel je wanneer?',
+    intro: 'Vul je verhuisdatum in. Dan zie je de uiterste data voor de gemeente en Dienst Toeslagen, en wat je verder moet regelen. Alles blijft op je apparaat.',
+    script: ['verhuizen-app.js', 'familie-checklist.js'],
+    body: () => `
+<section class="helder-blok" data-verhuizen aria-labelledby="vh-kop">
+<h2 id="vh-kop">Jouw verhuisdata</h2>
+<form class="bm-app" novalidate>
+<div class="mb-velden">
+<div class="mb-veld"><label for="vh-datum">Op welke dag verhuis je?</label><input id="vh-datum" name="datum" type="date" required></div>
+</div>
+<p><button class="knop" type="submit">Laat mijn data zien</button></p>
+</form>
+<div data-vh-uitkomst aria-live="polite"></div>
+</section>
+
+<h2>Checklist: wat moet je regelen?</h2>
+<p>Vink af wat klaar is. Dat onthoudt alleen je eigen apparaat.</p>
+<div class="vh-lijst" data-checklist="tb-verhuizen-v1">
+<div class="vh-voortgang"><strong data-check-tekst>0 van 12 gedaan</strong><div class="vh-balk" role="img" aria-label="Voortgang"><i data-check-balk></i></div><button type="button" class="knop-licht" data-check-print>Print</button></div>
+<section class="vh-fase"><h3>Voor de verhuizing</h3>
+<div class="vh-stap"><input type="checkbox" id="vh-huurcheck" data-stap="huurcheck"><div><label for="vh-huurcheck">Check of je in je nieuwe woning huurtoeslag kunt krijgen</label><p>Dat hangt af van je nieuwe huur, je inkomen en je vermogen. <a href="/huurtoeslag-berekenen/">Reken het uit</a>.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-oud" data-stap="oud"><div><label for="vh-oud">Zeg je oude huur op, of regel de verkoop</label><p>Kijk in je huurcontract hoe lang je opzegtermijn is.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-energie" data-stap="energie"><div><label for="vh-energie">Neem je energiecontract mee, of kies een nieuw contract</label><p>Een verhuizing is een goed moment om te vergelijken. <a href="/energie-besparen/">Zo bespaar je op energie</a>.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-internet" data-stap="internet"><div><label for="vh-internet">Regel internet op je nieuwe adres</label><p>Niet elk adres heeft dezelfde aansluiting. Neem je abonnement mee of stap over. <a href="/internet-en-mobiel-besparen/">Internet en mobiel vergelijken</a>.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-gemeente" data-stap="gemeente"><div><label for="vh-gemeente">Geef je verhuizing door aan je nieuwe gemeente</label><p>Dat kan vanaf 4 weken voor de verhuizing en moet uiterlijk 5 dagen erna. Meestal online met DigiD, op de website van je nieuwe gemeente.</p></div></div>
+</section>
+<section class="vh-fase"><h3>Op de verhuisdag</h3>
+<div class="vh-stap"><input type="checkbox" id="vh-meters" data-stap="meters"><div><label for="vh-meters">Noteer de meterstanden in je oude en je nieuwe woning</label><p>Stroom, gas en water. Maak er een foto van, met de datum.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-opname" data-stap="opname"><div><label for="vh-opname">Loop de woning door en leg gebreken vast</label><p>Maak foto&#39;s van schade of gebreken in je oude en je nieuwe woning, en geef ze aan de verhuurder of verkoper.</p></div></div>
+</section>
+<section class="vh-fase"><h3>Na de verhuizing: binnen 4 weken</h3>
+<div class="vh-stap"><input type="checkbox" id="vh-huur" data-stap="huur"><div><label for="vh-huur">Geef je nieuwe huur door in Mijn toeslagen</label><p>Heb je huurtoeslag? Dan moet je je nieuwe huur zelf doorgeven, binnen 4 weken. Je adres krijgt Dienst Toeslagen van de gemeente.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-partner" data-stap="partner"><div><label for="vh-partner">Woon je nu samen of met anderen? Geef het door</label><p>Een toeslagpartner of medebewoner telt mee voor je toeslagen. <a href="/toeslagpartner/">Wie is je toeslagpartner?</a></p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-aanvragen" data-stap="aanvragen"><div><label for="vh-aanvragen">Nog geen huurtoeslag? Vraag hem aan</label><p>Over dit jaar kan dat nog tot 1 september volgend jaar, in Mijn toeslagen.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-adres" data-stap="adres"><div><label for="vh-adres">Geef je nieuwe adres door aan bank, werkgever, verzekeraars en abonnementen</label><p>Ook aan school, huisarts en tandarts. Overheidsinstanties zoals Dienst Toeslagen en de Belastingdienst krijgen je adres van de gemeente.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-buddy" data-stap="buddy"><div><label for="vh-buddy">Zet de einddata van je nieuwe contracten in Mijn Buddy</label><p>Dan krijg je op tijd een seintje om te vergelijken. <a href="/mijn-buddy/">Naar Mijn Buddy</a>.</p></div></div>
+</section>
+</div>
+${partnerBlok('energie', 'verhuizen')}
+${partnerBlok('internet', 'verhuizen')}
+<h2>Toeslagen en verhuizen</h2>
+<ul>
+<li><strong>Je adres</strong> hoef je niet aan Dienst Toeslagen door te geven: dat krijgen ze van de gemeente.</li>
+<li><strong>Je nieuwe huur, medebewoners of een nieuwe toeslagpartner</strong> geef je wel zelf door, binnen 4 weken, in Mijn toeslagen of de app Toeslagen. Doe je dat niet, dan krijg je te veel of te weinig toeslag, en moet je later misschien terugbetalen.</li>
+<li><strong>Zorgtoeslag en kindgebonden budget</strong> veranderen niet door de verhuizing zelf, wel als je gaat samenwonen of je inkomen verandert.</li>
+</ul>
+<p class="bron">Bronnen: <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven" rel="noopener">Belastingdienst, wijzigingen doorgeven voor uw toeslag</a>; <a href="https://www.rijksoverheid.nl/themas/overheid-en-democratie/privacy-en-persoonsgegevens/basisregistratie-personen-brp/vraag-en-antwoord/privacy-en-persoonsgegevens/waarvoor-gebruiken-organisaties-mijn-brp-gegevens" rel="noopener">Rijksoverheid, waarvoor organisaties je BRP-gegevens gebruiken</a>; <a href="https://wetten.overheid.nl/BWBR0033715/" rel="noopener">Wet basisregistratie personen, artikel 2.39</a>. Gecontroleerd op 23 december 2026.</p>
+${buddyTip('je verhuisdatum en de einddata van je nieuwe contracten')}
+${eerlijk}`,
+    faq: [
+      ['Moet ik mijn verhuizing doorgeven aan Dienst Toeslagen?', 'Je adres niet: dat krijgen ze van de gemeente. Je nieuwe huur, medebewoners of een nieuwe toeslagpartner geef je wel zelf door, binnen 4 weken, in Mijn toeslagen.'],
+      ['Wanneer moet ik mijn verhuizing doorgeven aan de gemeente?', 'Vanaf 4 weken voor de verhuizing, en uiterlijk 5 dagen erna. Je geeft het door aan je nieuwe gemeente, meestal online met DigiD.'],
+      ['Verandert mijn zorgtoeslag als ik verhuis?', 'Niet door de verhuizing zelf. Wel als je gaat samenwonen met een toeslagpartner of als je inkomen verandert.'],
+      ['Kan ik huurtoeslag krijgen in mijn nieuwe woning?', 'Dat hangt af van je huur, je inkomen, je vermogen en wie er bij je woont. Reken het uit met de rekenhulp voor huurtoeslag. Je kunt huurtoeslag over dit jaar nog aanvragen tot 1 september volgend jaar.'],
     ],
   },
   {

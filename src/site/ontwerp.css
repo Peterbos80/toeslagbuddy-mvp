@@ -960,3 +960,25 @@ fieldset.mb-veld legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
 }
 .mb-veld .keuze { position: relative; flex-wrap: wrap; }
 .mb-veld .keuze input { left: 0; top: 0; }
+
+/* VerhuisBuddy: tijdlijn en checklist */
+.vh-tijdlijn { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+.vh-tijdlijn li { display: grid; gap: 2px; padding: 10px 14px; border-left: 4px solid var(--merk); background: var(--vlak-2); border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+.vh-tijdlijn li strong { text-transform: capitalize; }
+.vh-tijdlijn li.vh-voorbij { border-left-color: var(--lijn-sterk); opacity: .75; }
+.vh-tijdlijn li a { justify-self: start; }
+.vh-lijst { margin: 18px 0 32px; }
+.vh-voortgang { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 8px; }
+.vh-balk { flex: 1 1 160px; height: 10px; border-radius: 999px; background: var(--vlak-2); overflow: hidden; }
+.vh-balk i { display: block; height: 100%; width: 0; background: var(--merk); transition: width .2s; }
+.vh-fase h3 { margin: 22px 0 8px; }
+.vh-stap { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--lijn); }
+.vh-stap input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--merk-vast); }
+.vh-stap label { font-weight: 600; cursor: pointer; }
+.vh-stap p { margin: 2px 0 0; color: var(--zacht); }
+.vh-stap input:checked + div label { text-decoration: line-through; color: var(--zacht); }
+@media (prefers-reduced-motion: reduce) { .vh-balk i { transition: none; } }
+@media print {
+  body.sectie-deals [data-verhuizen], body.sectie-deals .partner, body.sectie-deals .kruis, body.sectie-deals .let-op { display: none !important; }
+  .vh-stap { break-inside: avoid; }
+}

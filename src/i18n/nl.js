@@ -82,6 +82,7 @@ export default {
         ['/energie-besparen/', 'Energie'],
         ['/einde-salderen-thuisbatterij/', 'Einde salderen'],
         ['/internet-en-mobiel-besparen/', 'Internet en mobiel'],
+        ['/verhuizen-checklist/', 'Verhuizen'],
       ],
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
@@ -143,6 +144,7 @@ export default {
         ['/energie-besparen/', 'Energie goedkoper'],
         ['/einde-salderen-thuisbatterij/', 'Einde salderen en thuisbatterij'],
         ['/internet-en-mobiel-besparen/', 'Internet en mobiel goedkoper'],
+        ['/verhuizen-checklist/', 'Verhuizen: checklist met data'],
         ['/mijn-buddy/', 'Mijn Buddy: je momenten en herinneringen'],
       ]],
       ['ToeslagBuddy', [
