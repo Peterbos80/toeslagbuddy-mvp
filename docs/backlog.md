@@ -112,7 +112,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B10 | VerhuisBuddy: checklist bij verhuizen (gemeente, toeslagen, energie, internet): `/verhuizen-checklist/` met data, agendalinks en afvinklijst | 3 | ✅ |
 | B11 | Herinneringen per e-mail (Brevo gratis, dubbele opt-in) | 5.1 | 🔜 |
 | B12 | Exposure: widget voor andere sites (`/widget/`, iframe zonder cookies of tracking), WhatsApp-delen (na elke uitkomst), outreach (`docs/outreach.md` met widgetcode). Mails versturen doet de eigenaar | 8.2 | ✅ |
-| B13 | AbonnementenBuddy (lokaal): opzegtermijnen en prijsverhogingen bijhouden | 3 | 🔜 |
+| B13 | AbonnementenBuddy (lokaal): `/abonnementen-overzicht/` met totaal per maand en jaar, uiterste opzegdatum, herinnering en bespaartips | 3 | ✅ |
 | B14 | Documentenkluis (lokaal, versleuteld op het apparaat) | 5.1 | 🔜 |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,

@@ -5,7 +5,10 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const OVERSLAAN = /^\/(en|beheer|stijl|instagram|pro|deals|wizard|familie\/app|familie\/prijzen|familie\/partner|familie\/voorwaarden|familie\/privacy|blog)\b/;
+// Nieuws komt uit externe feeds en verandert dagelijks: geen gecontroleerde
+// tekst, en het zou de antwoorden van Helder per dag laten verschuiven.
+// De widget is een kopie van de snelcheck.
+const OVERSLAAN = /^\/(en|beheer|stijl|instagram|pro|deals|wizard|nieuws|widget\/snelcheck|familie\/app|familie\/prijzen|familie\/partner|familie\/voorwaarden|familie\/privacy|blog)\b/;
 const ZONDER_KOPJES = /^\/(bronnen|familie\/bronnen|familie\/gids|familie|privacy|colofon|disclaimer|toegankelijkheid|contact|over)\/$/;
 const OFFICIEEL = /^https:\/\/(www\.)?(belastingdienst\.nl|rijksoverheid\.nl|svb\.nl|overtoeslagen\.nl|duo\.nl|uwv\.nl|nibud\.nl|wetten\.overheid\.nl|juridischloket\.nl|geldfit\.nl|zorginstituutnederland\.nl|volkshuisvestingnederland\.nl|hetcak\.nl|government\.nl|toeslagen\.nl)\b/;
 

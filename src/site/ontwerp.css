@@ -990,3 +990,10 @@ body.widget .snelcheck { margin: 0; }
 @media (max-width: 640px) { body.widget .snelcheck { grid-template-columns: 1fr; } }
 .widget-voorbeeld { display: block; width: 100%; max-width: 720px; border: 1px dashed var(--lijn-sterk); border-radius: var(--radius-l); background: var(--vlak); }
 .code-blok { overflow-x: auto; padding: 14px 16px; border-radius: var(--radius-s); background: var(--vlak-2); border: 1px solid var(--lijn); font-size: .9rem; white-space: pre-wrap; word-break: break-all; }
+
+/* AbonnementenBuddy */
+.ab-lijst { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+.ab-lijst li { padding: 12px 14px; border-radius: var(--radius-s); background: var(--vlak-2); }
+.ab-lijst p { margin: 4px 0 0; }
+.ab-kop { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mb-veld select { min-height: 48px; }

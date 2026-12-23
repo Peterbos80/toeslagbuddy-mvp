@@ -56,7 +56,7 @@ export const VRAGEN = [
   ['Wat is een voorschotbeschikking?', ['/brief-van-toeslagen/']],
   ['Wat betekent definitieve berekening?', ['/brief-van-toeslagen/']],
   ['Hoe maak ik bezwaar?', ['/brief-maken/', '/brief-van-toeslagen/']],
-  ['Hoe lang heb ik om bezwaar te maken?', ['/brief-van-toeslagen/']],
+  ['Hoe lang heb ik om bezwaar te maken?', ['/brief-van-toeslagen/', '/brief-uitleggen/']],
   ['Ik ben het niet eens met mijn toeslag', ['/brief-maken/', '/brief-van-toeslagen/']],
   ['De berekening van toeslagen klopt niet', ['/brief-maken/', '/brief-van-toeslagen/']],
   ['Kan Helder een bericht naar de Belastingdienst sturen?', ['/vraag/']],
@@ -116,7 +116,7 @@ export const VRAGEN = [
   ['erfbelasting berekenen', ['/familie/checklist/na-overlijden/', '/familie/']],
   ['erfenis verwerpen', ['/familie/checklist/na-overlijden/', '/familie/']],
   ['administratie van mijn ouders regelen', ['/familie/gids/administratie-ouders-regelen/']],
-  ['zonnepanelen salderen 2027', ['/energie-besparen/']],
+  ['zonnepanelen salderen 2027', ['/einde-salderen-thuisbatterij/', '/energie-besparen/']],
   ['zorgkosten aftrekken', ['/familie/rekenhulp/zorgkosten/']],
   ['Wat moet ik regelen na een overlijden?', ['/familie/checklist/na-overlijden/', '/familie/gids/toeslagen-na-overlijden-partner/']],
   // Mijn Buddy, hulpverleners, overig
@@ -133,7 +133,7 @@ export const VRAGEN = [
   ['kinder bijslag', ['/kinderbijslag-berekenen/']],
   ['kind gebonden budget', ['/kindgebonden-budget-berekenen/']],
   ['ik moet geld terug geven aan de belastingdienst', ['/toeslag-terugbetalen/', '/brief-van-toeslagen/']],
-  ['brief belastingdienst toeslag snap ik niet', ['/brief-van-toeslagen/']],
+  ['brief belastingdienst toeslag snap ik niet', ['/brief-van-toeslagen/', '/brief-uitleggen/']],
   // Brievenmaker
   ['Kan ik bezwaar maken per mail?', ['/brief-maken/']],
   ['Ik ben te laat met mijn bezwaar', ['/brief-maken/']],

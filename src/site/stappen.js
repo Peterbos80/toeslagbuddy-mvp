@@ -41,6 +41,7 @@ export const STAP_OP = {
   '/energie-besparen/': 3,
   '/einde-salderen-thuisbatterij/': 3,
   '/verhuizen-checklist/': 3,
+  '/abonnementen-overzicht/': 3,
   '/internet-en-mobiel-besparen/': 3,
   '/eigen-risico-berekenen/': 3,
   '/mijn-buddy/': 0,
@@ -331,6 +332,51 @@ ${eerlijk}`,
       ['Wanneer moet ik mijn verhuizing doorgeven aan de gemeente?', 'Vanaf 4 weken voor de verhuizing, en uiterlijk 5 dagen erna. Je geeft het door aan je nieuwe gemeente, meestal online met DigiD.'],
       ['Verandert mijn zorgtoeslag als ik verhuis?', 'Niet door de verhuizing zelf. Wel als je gaat samenwonen met een toeslagpartner of als je inkomen verandert.'],
       ['Kan ik huurtoeslag krijgen in mijn nieuwe woning?', 'Dat hangt af van je huur, je inkomen, je vermogen en wie er bij je woont. Reken het uit met de rekenhulp voor huurtoeslag. Je kunt huurtoeslag over dit jaar nog aanvragen tot 1 september volgend jaar.'],
+    ],
+  },
+  {
+    slug: '/abonnementen-overzicht/',
+    kort: 'Abonnementen',
+    title: 'Abonnementen overzicht: wat kost het samen, en wanneer kun je opzeggen?',
+    description: 'Zet al je abonnementen op een rij en zie wat ze samen per maand en per jaar kosten, en wanneer je uiterlijk moet opzeggen. Met herinneringen. Gratis en zonder account.',
+    h1: 'Al je abonnementen op een rij',
+    intro: 'Streaming, sportschool, krant, telefoon, apps: kleine bedragen tellen op. Zet ze hier op een rij en zie wat ze samen kosten, en wanneer je uiterlijk moet opzeggen. Je lijst blijft op je eigen apparaat.',
+    script: ['abonnementen-app.js'],
+    body: () => `
+<section class="helder-blok" data-abonnementen aria-labelledby="ab-kop">
+<h2 id="ab-kop">Voeg een abonnement toe</h2>
+<form class="bm-app" novalidate>
+<div class="mb-velden">
+<div class="mb-veld"><label for="ab-naam">Naam</label><input id="ab-naam" name="naam" autocomplete="off" required maxlength="60" placeholder="bijv. Streaming"></div>
+<div class="mb-veld"><label for="ab-bedrag">Bedrag (€)</label><input id="ab-bedrag" name="bedrag" inputmode="decimal" autocomplete="off" required placeholder="bijv. 12,99"></div>
+<div class="mb-veld"><label for="ab-per">Per</label><select id="ab-per" name="per"><option value="maand">maand</option><option value="jaar">jaar</option></select></div>
+<div class="mb-veld"><label for="ab-tot">Vast tot <small>(optioneel)</small></label><input id="ab-tot" name="tot" type="date"><small>Einde van je eerste contractperiode, als die er is.</small></div>
+<div class="mb-veld"><label for="ab-termijn">Opzegtermijn</label><select id="ab-termijn" name="termijn"><option value="0">geen</option><option value="1" selected>1 maand</option><option value="2">2 maanden</option><option value="3">3 maanden</option></select></div>
+</div>
+<p><button class="knop" type="submit">Toevoegen</button></p>
+</form>
+<div data-ab-melding aria-live="polite"></div>
+<div data-ab-lijst></div>
+</section>
+<h2>Opzeggen: dit zijn de regels</h2>
+<ul>
+<li><strong>Tijdens de eerste periode</strong> zit je vast aan het contract. Kijk in je contract hoe lang die periode is en wat de opzegtermijn is.</li>
+<li><strong>Na de eerste periode</strong> mag een abonnement alleen stilzwijgend doorlopen voor onbepaalde tijd. Je kunt het dan opzeggen met een opzegtermijn van <strong>hooguit 1 maand</strong>. Dat staat in het Burgerlijk Wetboek, <a href="https://wetten.overheid.nl/BWBR0005289/" rel="noopener">artikel 6:236 onder j</a>.</li>
+<li>Zeg je per mail of online op? Bewaar de bevestiging.</li>
+</ul>
+<h2>Kijk eerst naar de grote bedragen</h2>
+<p>De grootste vaste lasten zijn meestal je zorgverzekering, energie en internet met mobiel. Daar levert vergelijken vaak meer op dan een streamingdienst opzeggen.</p>
+<ul>
+<li><a href="/zorgverzekering-overstappen/">Zorgverzekering vergelijken</a></li>
+<li><a href="/energie-besparen/">Energie vergelijken</a></li>
+<li><a href="/internet-en-mobiel-besparen/">Internet en mobiel vergelijken</a></li>
+</ul>
+${partnerBlok('internet', 'abonnementen')}
+${buddyTip('de einddata van je grote contracten (energie, internet, mobiel)')}
+${eerlijk}`,
+    faq: [
+      ['Hoe lang is de opzegtermijn van een abonnement?', 'Tijdens de eerste periode staat dat in je contract. Daarna mag het abonnement alleen doorlopen voor onbepaalde tijd, en mag de opzegtermijn hooguit 1 maand zijn (artikel 6:236 onder j, Burgerlijk Wetboek).'],
+      ['Wordt mijn abonnementenlijst ergens opgeslagen?', 'Alleen op je eigen apparaat, in je browser. ToeslagBuddy ziet je lijst niet. Wis je je browsergegevens, dan is de lijst weg.'],
     ],
   },
   {
