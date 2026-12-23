@@ -2,6 +2,8 @@
 // uitleg en rekenhulp nooit uit elkaar lopen.
 // Elke tabel heeft een taal ('nl' of 'en'); de koppen staan in src/i18n (tabellen).
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, euro as euroNl } from '../calc/toeslagen.js';
+import { HUURTOESLAG } from '../calc/params.js';
+import { huurtoeslagParams } from '../calc/params-officieel.js';
 import { teksten } from '../i18n/i18n.js';
 
 function tabel(kop, rijen) {
@@ -38,26 +40,26 @@ export function zorgtoeslagTabel(taal = 'nl') {
   );
 }
 
-export function huurtoeslagTabel(personen = 1, taal = 'nl') {
+export function huurtoeslagTabel(personen = 1, taal = 'nl', jaar = undefined) {
   const { euro, t, m } = opmaak(taal);
-  const huren = [450, 550, 650, 750, 850, 932.93];
+  const huren = [450, 550, 650, 750, 850, ((jaar && huurtoeslagParams(jaar)) || HUURTOESLAG).maximaleHuurgrens];
   const inkomens = [15000, 20000, 25000, 30000, 35000, 40000];
   return tabel(
     [t.inkomenHuur, ...huren.map((h) => euro(h))],
-    inkomens.map((i) => [euro(i), ...huren.map((h) => m(huurtoeslag({ kaleHuur: h, inkomen: i, personen, volwassenen: Math.min(personen, 2) })))]),
+    inkomens.map((i) => [euro(i), ...huren.map((h) => m(huurtoeslag({ kaleHuur: h, inkomen: i, personen, volwassenen: Math.min(personen, 2), jaar })))]),
   );
 }
 
-export function huurtoeslagGrensTabel(taal = 'nl') {
+export function huurtoeslagGrensTabel(taal = 'nl', jaar = undefined) {
   const { euro, t } = opmaak(taal);
-  const huren = [500, 600, 700, 800, 932.93];
+  const huren = [500, 600, 700, 800, ((jaar && huurtoeslagParams(jaar)) || HUURTOESLAG).maximaleHuurgrens];
   return tabel(
     [t.kaleHuur, t.alleenstaand, t.tweePersonen, t.drieOfMeer],
     huren.map((h) => [
       euro(h, h % 1 ? 2 : 0),
-      euro(maxInkomen(huurtoeslag, { kaleHuur: h, personen: 1 })),
-      euro(maxInkomen(huurtoeslag, { kaleHuur: h, personen: 2, volwassenen: 2 })),
-      euro(maxInkomen(huurtoeslag, { kaleHuur: h, personen: 3, volwassenen: 2 })),
+      euro(maxInkomen(huurtoeslag, { kaleHuur: h, personen: 1, jaar })),
+      euro(maxInkomen(huurtoeslag, { kaleHuur: h, personen: 2, volwassenen: 2, jaar })),
+      euro(maxInkomen(huurtoeslag, { kaleHuur: h, personen: 3, volwassenen: 2, jaar })),
     ]),
   );
 }

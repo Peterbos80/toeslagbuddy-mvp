@@ -1,5 +1,116 @@
 # Backlog
 
+Legenda: ✅ live en getest · ◐ gedeeltelijk · 🔜 volgende · 💡 later · ⛔ geblokkeerd (staat erbij waardoor)
+
+Bijgewerkt op 23 december 2026. Het **strategisch businessplan** (23-12-2026) is hierin verwerkt.
+Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek in de volgorde.
+
+## Uitgangspunten (vast)
+
+- **Geen KvK.** ToeslagBuddy is een particulier initiatief. Alles wat een onderneming vereist
+  (abonnementen, licenties, facturen, betaalprovider, zichtbaar vestigingsadres) staat op ⛔.
+- **Alles gratis** voor bezoekers en zonder betaalde diensten voor de beheerder.
+- **Geld komt van** partnerlinks (Daisycon, TradeTracker, later bol en Awin) en AdSense, altijd
+  zichtbaar als "Partnerlink" (Reclamecode). Commissie bepaalt nooit welk advies we geven.
+- **Privacy by design:** berekeningen, brieven en Mijn Buddy draaien op het apparaat; er is geen
+  account. Statistieken (GoatCounter) zonder cookies en zonder vraagteksten.
+- **Geen generatieve AI** die geld-advies verzint. Helder en de brievenhulp werken met vaste,
+  gecontroleerde teksten en officiële bronnen.
+- **Besluiten uit hoofdstuk 15 van het plan:** doel = € 5.000 **omzet** per maand (scenario, niet
+  beloofd); tijd beheerder ≈ 1 uur per week; doelgroepen voor validatie: (1) consumenten met een
+  brief- of regelvraag, (2) hulpverleners. Validatie zonder persoonsgegevens: anonieme interessevragen
+  op de site en de onbeantwoorde onderwerpen van Helder (behoeftescan).
+
+## Inventaris per pijler (plan hoofdstuk 5)
+
+### Mijn Buddy (consumenten)
+
+| Functie uit het plan | Status | Waar |
+|---|---|---|
+| Persoonlijk overzicht | ✅ | `/mijn-buddy/`: momenten van de komende 12 maanden, naar je agenda |
+| Toeslagen- en regelingencheck | ✅ | check op `/`, 2027 en 2026, 34 regelingen op `/alle-regelingen/` |
+| BriefBuddy: brief uitleggen, acties en termijnen | ◐ | toeslagbrieven (`/brief-van-toeslagen/`), bezwaar en herziening (`/brief-maken/`), vragen (`/vraag/`); **andere afzenders nog niet** → B1 |
+| Herinneringen en deadlines | ◐ | agenda-bestand en Google Agenda; **geen e-mail** → B11 |
+| Documentenkluis | 💡 | alleen lokaal op het apparaat, na prijsproef → B14 |
+| Abonnementen en contracten | ◐ | vaste lasten: energie, internet, zorgverzekering; opzegtermijnen volgen → B13 |
+| Subsidies en gemeentelijke regelingen | ◐ | landelijke regelingen live; verduurzaming en gemeenten → B8 |
+| Gezinsdeling | ◐ | Ouders en zorg (`/familie/`), zonder gedeelde accounts |
+
+### Buddy Zakelijk (hulpverleners)
+
+| Functie uit het plan | Status | Waar |
+|---|---|---|
+| Smalle workflow: lijst controleren en signaleren | ✅ | `/hulpverleners/`: gratis lijstcontrole in de browser, geen cliëntgegevens naar ons |
+| Zakelijke pagina: voor wie, probleem, privacy, pilot | ◐ | pagina bestaat; pilotaanmelding en werkwijze scherper → B6 |
+| Cliëntoverzicht, rollen, audittrail, export | ⛔ | vereist accounts, verwerkersovereenkomst en licenties → KvK |
+| Licenties Zakelijk Start/Pro (€ 99–299) | ⛔ | KvK |
+
+### Buddy Besparen (partners)
+
+| Functie uit het plan | Status | Waar |
+|---|---|---|
+| Partnerpagina's energie, internet, mobiel, verzekeringen | ✅ | `/besparen/`, `/energie-besparen/`, `/internet-en-mobiel-besparen/`, `/zorgverzekering-overstappen/` |
+| Tonen op behoefte, niet op hoogste commissie | ✅ | partnerkaart per onderwerp, alleen NL-campagnes, automatisch gekozen |
+| Transparant over vergoeding | ✅ | label "Partnerlink" en uitleg; aparte pagina "zo verdienen we geld" → B7 |
+| Klikken meten per partner | ◐ | event `Partnerklik`; per partner en goedgekeurde conversies → B4 |
+| Alternatieve partner als aanbod wegvalt | ✅ | partneragent controleert dagelijks en vervangt |
+
+### Verdienmodel (plan hoofdstuk 6)
+
+| Aanbod uit het plan | Status |
+|---|---|
+| Gratis | ✅ |
+| Partnerinkomsten | ✅ Daisycon en TradeTracker goedgekeurd; bol wacht op goedkeuring; Awin ⛔ aanmelden |
+| AdSense | ◐ script en ads.txt live; wacht op goedkeuring door Google |
+| Buddy Plus / Buddy Familie (abonnement) | ⛔ KvK, vestigingsadres op de site (art. 3:15d BW), voorwaarden, herroepingsrecht, betaalprovider |
+| Zakelijk Start / Pro, gemeente, werkgever | ⛔ KvK |
+| **Prijsproef zonder betaling** (interesse meten) | 🔜 B5: anoniem, zonder te verkopen |
+
+## Volgorde (wat ik nu bouw)
+
+| # | Wat | Uit het plan | Status |
+|---|---|---|---|
+| B0 | Titels en bedragen naar 2027 (huurtoeslag, kinderopvangtoeslag, vermogens- en inkomensgrenzen) | 7 Resultaat: bron en datum | ✅ |
+| B1 | **BriefBuddy voor alle afzenders:** plak de tekst van een brief (of kopieer hem met de camera van je telefoon) → afzender, soort brief, bedragen, data, uiterste datum, wat je moet doen, en direct door naar bezwaarbrief, agenda of rekenhulp. Alles op het apparaat. | 3 Kans 1 (zeer hoog), 5.1 | 🔜 |
+| B2 | Navigatie op behoefte: Toeslagen · Brieven · Vaste lasten · Mijn Buddy · Hulpverleners | 7 Navigatie | 🔜 |
+| B3 | Homepage: één belofte, één primaire knop ("Start gratis check"), voorbeeldresultaat met bron | 7.1 | 🔜 |
+| B4 | Meetplan: events voor check gestart/voltooid, brief uitgelegd/gemaakt, partnerklik per partner; wekelijks KPI-overzicht in het behoeftescan-issue | 10 KPI-dashboard | 🔜 (KPI-cijfers ⛔ GOATCOUNTER_TOKEN) |
+| B5 | Prijsproef zonder betaling: "Zou je hiervoor betalen?" bij herinneringen per mail, documentenkluis en gezinsdeling (anoniem geteld) | 4, 6, 9 week 3–4 | 🔜 |
+| B6 | Hulpverleners: voor wie, welk probleem, gratis lijstcontrole, privacy, pilot aanmelden | 5.2, 7 Zakelijke pagina | 🔜 |
+| B7 | Pagina "Wat kost het? Niets. Zo verdienen we geld" (de prijzenpagina uit het plan) | 7 Prijzen, 11 Affiliate | 🔜 |
+| B8 | SubsidieBuddy, één categorie: verduurzaming (thuisbatterij en einde salderen, ISDE) | 3, 4 | 💡 |
+| B9 | Vermogensgrens-check 2027 en het voorstel voor 2028 | marktonderzoek | 💡 |
+| B10 | VerhuisBuddy: checklist bij verhuizen (gemeente, toeslagen, energie, internet) | 3 | 💡 |
+| B11 | Herinneringen per e-mail (Brevo, dubbele opt-in), alleen als B5 interesse laat zien | 5.1 | 💡 |
+| B12 | Exposure: widget voor andere sites, WhatsApp-delen, outreach | 8.2 | 💡 |
+| B13 | AbonnementenBuddy (lokaal): opzegtermijnen en prijsverhogingen bijhouden | 3 | 💡 |
+| B14 | Documentenkluis (lokaal, versleuteld op het apparaat), alleen na B5 | 5.1 | 💡 |
+
+Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
+geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.
+
+## Wacht op jou (⛔)
+
+- **KvK-inschrijving** als je abonnementen of zakelijke licenties wilt (plan hoofdstuk 6). Zonder KvK blijven die uit.
+- **GoatCounter-sleutel** als GitHub-secret `GOATCOUNTER_TOKEN` (GoatCounter → Settings → API → read statistics): dan komen bezoekers, onbeantwoorde vragen en KPI's elke maandag in het behoeftescan-issue.
+- **Interviews** (plan bijlage B): 10 korte gesprekken met hulpverleners; de vragen en mails staan in [validatie-bewindvoerders.md](validatie-bewindvoerders.md) en [outreach.md](outreach.md).
+- bol: API-sleutels zodra de site is goedgekeurd. Awin: aanmelden.
+
+## Checklist website-audit (plan bijlage A)
+
+- ✅ Navigatie en oude URL's (28 doorverwijzingen, sitemap, test op kapotte links)
+- ✅ Geen betaalde prijzen of proefperiodes meer op de site (alles gratis)
+- ✅ Productclaims kloppen met werkende functies (e2e-tests bij elke publicatie)
+- ✅ Bronnen en datum van controle bij berekeningen en regelingen
+- ✅ Mobiel: hoofdtaken getest op 390 px, toegankelijkheid (axe, WCAG 2.1 AA)
+- ✅ Privacyverklaring, contact (info@), particulier initiatief zonder KvK
+- ✅ Partnerrelaties zichtbaar ("Partnerlink")
+- ◐ Analytics-events voor start, voltooiing, CTA en lead → B4
+- — Betaalproces: niet van toepassing (alles gratis)
+- ✅ Back-ups (Git), toegang (MFA), datalekprocedure ([datalekprocedure.md](datalekprocedure.md))
+
+## Archief: backlog september 2026
+
 Legenda: ✅ klaar en getest · 🔜 volgende · 💡 idee · ⛔ wacht op jou (account of keuze nodig)
 
 ## Klaar in deze ronde (29 september 2026)
