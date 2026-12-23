@@ -240,6 +240,7 @@ export function sectieVan(page) {
   if (BESPAREN.includes(s)) return 'deals';
   if (s.startsWith('/hulpverleners/') || s.startsWith('/beheer/')) return 'pro';
   if (s.startsWith('/mijn-buddy/')) return 'buddy';
+  if (['/brief-uitleggen/', '/brief-van-toeslagen/', '/brief-maken/'].includes(s)) return 'brieven';
   if (s.startsWith('/vraag/')) return 'vraag';
   if (s.startsWith('/zzp')) return 'zzp';
   if (s.startsWith('/nieuws/')) return 'nieuws';
@@ -399,3 +400,15 @@ ${page.calc ? `<script type="module" src="/js/app.js?v=${page.versie}"></script>
 </html>
 `;
 }
+
+// Prijsproef zonder verkoop (businessplan, week 2): we vragen of mensen voor een
+// uitbreiding zouden betalen en tellen alleen de gekozen knop. Niets wordt verkocht.
+export function interesseBlok(id, vraag, uitleg, opties = [['ja-299', 'Ja, voor € 2,99 per maand'], ['alleen-gratis', 'Alleen als het gratis is'], ['nee', 'Nee, niet nodig']]) {
+  return `<aside class="interesse" data-interesse="${id}" aria-label="Korte vraag">
+<div data-interesse-vraag><p class="interesse-kop"><strong>${vraag}</strong></p><p class="subtiel">${uitleg}</p>
+<p class="interesse-knoppen">${opties.map(([k, t]) => `<button type="button" class="knop-licht" data-keuze="${k}">${t}</button>`).join(' ')}</p>
+<p class="subtiel interesse-klein">Je koopt niets. We tellen alleen hoe vaak elke knop wordt gekozen, zonder iets over jou.</p></div>
+<p data-interesse-dank hidden tabindex="-1"><strong>Dank je!</strong> We bouwen dit alleen als genoeg mensen het willen.</p>
+</aside>`;
+}
+

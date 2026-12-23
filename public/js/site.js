@@ -150,3 +150,28 @@ if (lijst) {
 
 // Formulieren (contact, pilot, wachtlijst)
 if (document.querySelector('form[data-formulier]')) import('./formulier.js');
+
+// Meetplan (businessplan, hoofdstuk 10): elke stap van de klantreis één keer
+// per bezoek tellen, anoniem en zonder cookies. Nooit ingevulde gegevens.
+const gemeten = new Set();
+function meet(stap) {
+  if (gemeten.has(stap)) return;
+  gemeten.add(stap);
+  try {
+    if (window.goatcounter?.count) window.goatcounter.count({ path: `funnel-${stap}`, title: `Stap ${stap}`, event: true });
+  } catch {
+    /* meten mag nooit iets blokkeren */
+  }
+}
+window.tbMeet = meet;
+const STAPPEN = [
+  ['[data-bm-print], [data-bm-kopieer], [data-bm-download]', 'brief-gemaakt'],
+  ['[data-mb-ics]', 'buddy-agenda'],
+  ['[data-bu-ics], [data-bh-ics], [data-bm-ics], a[href*="calendar.google.com"]', 'agenda'],
+  ['[data-sc-verder], a[href="#check"]', 'check-verder'],
+  ['a[href^="/brief-uitleggen/"]', 'naar-briefbuddy'],
+];
+document.addEventListener('click', (e) => {
+  for (const [sel, stap] of STAPPEN) if (e.target.closest(sel)) meet(stap);
+});
+document.querySelector('.hero-check form')?.addEventListener('change', () => meet('snelcheck-start'), { once: true });

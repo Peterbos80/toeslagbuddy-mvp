@@ -1,0 +1,97 @@
+// BriefBuddy: plak de tekst van een brief en zie van wie hij is, wat het
+// betekent, vóór welke datum je iets moet doen en wat. Alles op het apparaat:
+// de tekst gaat nergens heen. We tellen alleen welke soort brief het was
+// (uit een vaste lijst), nooit de tekst zelf.
+import { leesBrief } from './brieflezer.js';
+import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
+import { euro } from './toeslagen.js';
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const bedrag = (n) => euro(n, Number.isInteger(n) ? 0 : 2);
+const app = document.querySelector('[data-brief-uitleggen]');
+
+function tel(pad) {
+  try {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pad, title: 'BriefBuddy', event: true });
+  } catch (e) {
+    /* statistieken mogen nooit de hulp breken */
+  }
+}
+
+function download(naam, inhoud, type) {
+  const url = URL.createObjectURL(new Blob([inhoud], { type }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: naam });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+let laatste = null;
+
+function wanneer(d) {
+  if (d < 0) return '<strong class="bh-te-laat">Deze datum is voorbij.</strong> Neem vandaag contact op met de afzender.';
+  if (d === 0) return '<strong>Dat is vandaag.</strong>';
+  if (d === 1) return 'Dat is <strong>morgen</strong>.';
+  return `Nog <strong>${d} dagen</strong>.`;
+}
+
+const moment = (r, t) => ({
+  id: `brief-${r.soort?.id || 'onbekend'}-${t.datum}`,
+  datum: t.datum,
+  stap: 2,
+  titel: `${t.label}: ${r.soort?.naam || 'brief'}`,
+  tekst: `${r.soort?.naam || 'Brief'}${r.afzender ? ` van ${r.afzender.naam}` : ''}. Uitleg: toeslagbuddy.nl/brief-uitleggen/`,
+});
+
+function uitkomst(r) {
+  if (r.leeg) return '<p class="melding" role="alert">Plak eerst de tekst van je brief (minstens een paar zinnen).</p>';
+  const kop = r.soort
+    ? `<h2 tabindex="-1" data-bu-kop>${esc(r.soort.naam)}${r.afzender ? ` <span class="bu-van">van ${esc(r.afzender.naam)}</span>` : ''}</h2>`
+    : `<h2 tabindex="-1" data-bu-kop>${r.afzender ? `Brief van ${esc(r.afzender.naam)}` : 'We herkennen deze brief niet zeker'}</h2>`;
+  const twijfel = r.zekerheid !== 'hoog' ? `<p class="subtiel">${r.soort ? 'Waarschijnlijk' : 'Niet zeker'}: controleer de titel bovenaan je brief. Klopt dit niet, plak dan meer van de brief (vooral het begin).</p>` : '';
+  const feiten = [];
+  if (r.dagtekening) feiten.push(['Datum van de brief', datumTekst(r.dagtekening)]);
+  for (const b of r.bedragen) feiten.push([b.label ? b.label[0].toUpperCase() + b.label.slice(1) : 'Bedrag', bedrag(b.bedrag)]);
+  for (const k of r.kenmerken) feiten.push([k.soort[0].toUpperCase() + k.soort.slice(1), k.waarde]);
+  const termijnen = r.termijnen.map((t) => `<div class="bh-datum${t.dagenOver <= 3 ? ' dringend' : ''}"><p>${esc(t.label)} <strong>${datumTekst(t.datum)}</strong>. ${wanneer(t.dagenOver)}</p>
+${t.dagenOver >= 0 ? `<p class="mb-knoppen"><a class="knop-licht" href="${esc(googleAgendaUrl(moment(r, t), location.origin))}" target="_blank" rel="noopener">In Google Agenda<span class="skip"> (opent nieuw venster)</span></a> <button type="button" class="knop-licht" data-bu-ics="${esc(t.datum)}">Agenda-bestand (.ics)</button></p>` : ''}</div>`).join('');
+  return `<div class="bu-uitkomst${r.soort?.spoed ? ' spoed' : ''}">
+${kop}
+${twijfel}
+${r.soort?.spoed ? '<p class="bh-spoed"><strong>Snel handelen.</strong> Wacht niet: hoe eerder je reageert, hoe minder extra kosten.</p>' : ''}
+${r.soort ? `<p>${esc(r.soort.betekenis)}</p>` : ''}
+${feiten.length ? `<dl class="bu-feiten">${feiten.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
+<h3>Wat moet je doen?</h3>
+<ol>${(r.soort ? r.soort.doen : r.algemeen).map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
+<h3>Vóór welke datum?</h3>
+${termijnen || `<p>${esc(r.soort?.termijnTekst || 'We vonden geen datum in de tekst. Kijk op de brief of er staat "vóór" of "uiterlijk", en zet die datum in je agenda.')}</p>`}
+${r.acties.length || r.soort?.links.length ? `<p class="mb-knoppen">${[...r.acties, ...(r.soort?.links || [])].map(([u, t], i) => `<a class="${i === 0 && r.acties.length ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)} →</a>`).join(' ')}</p>` : ''}
+<p class="subtiel">Dit is een automatische uitleg met vaste teksten, geen persoonlijk advies. Twijfel je? Bel de afzender; het nummer staat op de brief.</p>
+</div>`;
+}
+
+if (app) {
+  const form = app.querySelector('form');
+  const vak = app.querySelector('textarea');
+  const uit = app.querySelector('[data-bu-uitkomst]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    laatste = leesBrief(vak.value);
+    uit.innerHTML = uitkomst(laatste);
+    uit.querySelector('[data-bu-kop]')?.focus();
+    if (!laatste.leeg) tel(`briefbuddy-${laatste.afzender?.id || 'onbekend'}-${laatste.soort?.id || 'onbekend'}`);
+  });
+  app.querySelector('[data-bu-wis]')?.addEventListener('click', () => {
+    vak.value = '';
+    uit.innerHTML = '';
+    laatste = null;
+    vak.focus();
+  });
+  uit.addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-bu-ics]');
+    if (!knop || !laatste) return;
+    const t = laatste.termijnen.find((x) => x.datum === knop.dataset.buIcs);
+    if (t) download(`brief-${t.datum}.ics`, ics([moment(laatste, t)], { basis: location.origin }), 'text/calendar;charset=utf-8');
+  });
+}

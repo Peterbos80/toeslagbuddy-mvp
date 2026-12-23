@@ -34,6 +34,7 @@ if (blok) {
       return;
     }
     const lijst = snelcheck({ ...a, partner: a.partner === 'ja', klasse: Number(a.klasse) });
+    window.tbMeet?.('snelcheck-klaar');
     uit.innerHTML = `<h3>${T.uitkomstKop}</h3>
 <ul class="sc-lijst">${lijst.map((r) => `<li class="sc-${r.kans}"><a href="${T.urls[r.id]}"><span class="sc-naam">${T.namen[r.id]}</span><span class="sc-kans">${T.kans[r.kans]}</span></a></li>`).join('')}</ul>
 <p><a class="knop" href="#check" data-sc-verder>${T.verder} →</a></p>

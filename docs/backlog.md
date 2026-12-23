@@ -21,6 +21,32 @@ Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek i
   brief- of regelvraag, (2) hulpverleners. Validatie zonder persoonsgegevens: anonieme interessevragen
   op de site en de onbeantwoorde onderwerpen van Helder (behoeftescan).
 
+## 30-dagenplan (vanaf 23 december 2026): commerciëler, niet groter
+
+**Doel:** eerst bewijzen dat de bestaande basis **€ 1.000–1.500 per maand** oplevert. Bovengrens voorlopig
+**€ 18.000–19.000 omzet per jaar** (onder de KOR-grens van € 20.000). **Feature-stop:** geen nieuwe onderdelen
+tot er betalende vraag is aangetoond; alleen afmaken wat getest wordt (BriefBuddy) en wat verkoopt.
+
+| Week | Wat | Wie | Status |
+|---|---|---|---|
+| 1 | Homepage aanscherpen (BriefBuddy op de homepage, menu op behoefte) | Claude | ✅ |
+| 1 | Prijzen consistent: alles gratis, geen oude proefperiodes of abonnementen meer zichtbaar; transparantiepagina `/over/` | Claude | ✅ |
+| 1 | Actualiteit: 2027 op alle pagina's met officiële bedragen, automatische controle elke 6 uur | Claude | ✅ |
+| 1 | Analytics: stappen in de klantreis (`funnel-…`), partnerklik per partner en plek, BriefBuddy per soort brief | Claude | ✅ (cijfers in het weekrapport ⛔ `GOATCOUNTER_TOKEN`) |
+| 2 | BriefBuddy testen: live op `/brief-uitleggen/` met prijsproef "€ 2,99 per maand?" | Claude | ✅ |
+| 2 | Familie testen: prijsproef op `/familie/` (gedeelde administratie voor familie) | Claude | 🔜 |
+| 2 | Betaalde interesse meten: knoppen `interesse-…` in GoatCounter | Claude | ✅ |
+| 3 | 20 bewindvoerders en budgetcoaches benaderen, demo aanbieden | **jij** (mails staan klaar in [outreach.md](outreach.md) en [validatie-bewindvoerders.md](validatie-bewindvoerders.md)) | ⛔ |
+| 3 | Pilotaanmelding op `/hulpverleners/#pilot` (gratis pilot, met peiling "wat is het je waard?") | Claude | ✅ |
+| 3 | Betaalde pilots | ⛔ vereist facturen, dus KvK (zie hieronder) |
+| 4 | Beslissen: welke dienst krijgt belangstelling, waarvoor willen mensen betalen, wat levert de meeste omzet per uur? | jij + Claude (rapport uit GoatCounter en pilotaanmeldingen) | 🔜 29 januari 2027 |
+
+**KOR en KvK, om mee te wegen.** De kleineondernemersregeling (KOR) is een btw-regeling voor ondernemers.
+Om haar te gebruiken meld je je aan bij de Belastingdienst als btw-ondernemer; abonnementen en betaalde pilots
+verkopen betekent in de praktijk ook inschrijven bij de KvK. Zolang er geen KvK is, blijven abonnementen en
+betaalde pilots uit en komt omzet alleen uit partnerlinks en advertenties. Of die inkomsten zelf al btw-plichtig
+zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of een adviseur nagaan.
+
 ## Inventaris per pijler (plan hoofdstuk 5)
 
 ### Mijn Buddy (consumenten)

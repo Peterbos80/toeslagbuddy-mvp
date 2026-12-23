@@ -25,12 +25,12 @@ export default {
     // Hoofdmenu: de onderdelen van de site. [sleutel, url, tekst]
     secties: [
       ['toeslagen', '/', 'Toeslagen'],
+      ['brieven', '/brief-uitleggen/', 'Brieven'],
       ['deals', '/besparen/', 'Vaste lasten'],
       ['familie', '/familie/', 'Ouders en zorg'],
-      ['zzp', '/zzp-toeslagen/', 'Zzp'],
       ['buddy', '/mijn-buddy/', 'Mijn Buddy'],
       ['vraag', '/vraag/', 'Vraag het Helder'],
-      ['nieuws', '/nieuws/', 'Nieuws'],
+      ['pro', '/hulpverleners/', 'Hulpverleners'],
     ],
     sectiemenu: 'Menu van dit onderdeel',
     groterLezen: 'Groter lezen',
@@ -42,6 +42,7 @@ export default {
       familie: ['/familie/rekenhulp/wmo/', 'Bereken de eigen bijdrage'],
       deals: ['/zorgverzekering-overstappen/', 'Vergelijk premies'],
       pro: ['/hulpverleners/#check', 'Lijst controleren'],
+      brieven: ['/brief-uitleggen/', 'Brief uitleggen'],
       zzp: ['/zzp-toeslagen/', 'Open de toeslagbewaker'],
       buddy: ['/#check', 'Start de check'],
       vraag: ['/#check', 'Start de check'],
@@ -56,9 +57,15 @@ export default {
         ['/kindgebonden-budget-berekenen/', 'Kindgebonden budget'],
         ['/kinderopvangtoeslag-berekenen/', 'Kinderopvangtoeslag'],
         ['/toeslag-terugbetalen/', 'Niet terugbetalen'],
-        ['/brief-van-toeslagen/', 'Brief gekregen?'],
-        ['/brief-maken/', 'Bezwaarbrief maken'],
         ['/alle-regelingen/', 'Alle regelingen'],
+        ['/zzp-toeslagen/', 'Zzp'],
+        ['/nieuws/', 'Nieuws'],
+      ],
+      brieven: [
+        ['/brief-uitleggen/', 'Brief uitleggen'],
+        ['/brief-van-toeslagen/', 'Brief van Toeslagen'],
+        ['/brief-maken/', 'Bezwaarbrief maken'],
+        ['/vraag/', 'Vraag het Helder'],
       ],
       familie: [
         ['/familie/', 'Overzicht'],
@@ -78,7 +85,7 @@ export default {
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
         ['/hulpverleners/#check', 'Cliëntenlijst controleren'],
-        ['/brief-van-toeslagen/', 'Brief van Toeslagen uitleggen'],
+        ['/brief-uitleggen/', 'Brief uitleggen'],
         ['/brief-maken/', 'Bezwaarbrief maken'],
       ],
       buddy: [],
@@ -118,6 +125,7 @@ export default {
       ]],
       ['2. Betaal niets terug', [
         ['/toeslag-terugbetalen/', 'Terugbetalen voorkomen'],
+        ['/brief-uitleggen/', 'Brief gekregen? Laat hem uitleggen'],
         ['/brief-van-toeslagen/', 'Brief van Toeslagen: wat nu?'],
         ['/brief-maken/', 'Bezwaar of herziening: brief maken'],
         ['/toetsingsinkomen/', 'Toetsingsinkomen berekenen'],

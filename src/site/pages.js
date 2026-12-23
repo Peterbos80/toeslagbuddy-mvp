@@ -973,16 +973,42 @@ ${bronnen}
   {
     slug: '/over/',
     kort: 'Over ToeslagBuddy',
-    title: 'Over ToeslagBuddy',
-    description: 'ToeslagBuddy is een onafhankelijke, gratis rekenhulp die iedereen helpt om te zien op welke toeslagen hij of zij recht heeft.',
+    title: 'Over ToeslagBuddy: wie zit erachter, wat kost het en hoe verdienen we geld',
+    description: 'ToeslagBuddy is gratis en onafhankelijk. Lees wie erachter zit, hoe de site geld verdient (partnerlinks en advertenties), hoe we de bedragen controleren en waar je terechtkunt met een klacht.',
     h1: 'Over ToeslagBuddy',
-    intro: 'Wij vinden dat niemand geld moet laten liggen omdat de regels te ingewikkeld zijn.',
+    intro: 'Wij vinden dat niemand geld moet laten liggen of moet terugbetalen omdat de regels te ingewikkeld zijn. Hier lees je eerlijk hoe ToeslagBuddy werkt.',
     body: ({ config }) => `
-<p>ToeslagBuddy is een onafhankelijke, gratis rekenhulp. In één check zie je op welke toeslagen en regelingen je recht hebt, in gewone taal en zonder dat je gegevens je apparaat verlaten.</p>
-<h2>Onafhankelijk</h2>
-<p>We zijn geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen. De site wordt betaald met advertenties en partnerlinks. Die zijn altijd duidelijk herkenbaar en hebben geen invloed op de berekening.</p>
-<h2>Contact</h2>
-<p>Vragen, tips of een fout gevonden? Gebruik ons <a href="/contact/">contactformulier</a>. Let op: wij kunnen niet in je persoonlijke toeslagdossier kijken. Daarvoor bel je de BelastingTelefoon Toeslagen.</p>`,
+<p>ToeslagBuddy is een onafhankelijke, gratis hulp bij toeslagen, brieven en vaste lasten. In gewone taal, zonder account, en je gegevens blijven op je eigen apparaat.</p>
+<h2>Wie zit erachter?</h2>
+<p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
+<h2>Wat kost het? Niets.</h2>
+${tabel(['Wat', 'Prijs'], [
+  ['Alle rekenhulpen en de toeslagencheck', 'Gratis'],
+  ['BriefBuddy en de brievenmaker', 'Gratis'],
+  ['Mijn Buddy (je deadlines in je agenda)', 'Gratis'],
+  ['Helder (vraag het in gewone taal)', 'Gratis'],
+  ['Cliëntenlijst controleren voor hulpverleners', 'Gratis'],
+])}
+<p>Er zijn geen abonnementen, geen proefperiodes en geen betaalde versies. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
+<h2>Hoe verdienen we geld?</h2>
+<ul>
+<li><strong>Partnerlinks.</strong> Op pagina's over vaste lasten staan links naar vergelijkers en aanbieders van bijvoorbeeld energie, internet en zorgverzekeringen. Sluit je via zo'n link iets af, dan krijgen wij een vergoeding van die partner. Jij betaalt daar niets extra voor. Zulke links staan altijd bij het woord <strong>Partnerlink</strong>.</li>
+<li><strong>Advertenties</strong> van Google AdSense, herkenbaar als advertentie. Niet op de pagina's voor ouders en zorg.</li>
+</ul>
+<p>Partners hebben <strong>geen invloed</strong> op de berekeningen, op de uitleg of op welke tips je krijgt. We kiezen partners op onderwerp, niet op de hoogste vergoeding, en we tonen geen partners bij toeslagen zelf.</p>
+<h2>Hoe controleren we de bedragen?</h2>
+<p>De officiële bedragen halen we automatisch op bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO, en we controleren ze elke 6 uur. Elke rekenregel is getest met voorbeelden uit de officiële tabellen. Bij elke berekening staat de bron. Alle bronnen staan op de pagina <a href="/bronnen/">bronnen</a>.</p>
+<h2>Klopt er iets niet, of heb je een klacht?</h2>
+<ol>
+<li>Meld het via het <a href="/contact/">contactformulier</a>. We reageren meestal binnen één werkdag en passen fouten zo snel mogelijk aan.</li>
+<li>Gaat het over een advertentie of partnerlink? Dan kun je ook een klacht indienen bij de <a href="https://www.reclamecode.nl/" rel="noopener">Stichting Reclame Code</a>.</li>
+<li>Gaat het over je persoonsgegevens? Lees de <a href="/privacy/">privacyverklaring</a>; je kunt ook terecht bij de Autoriteit Persoonsgegevens.</li>
+</ol>
+<p class="let-op"><strong>Let op:</strong> wij kunnen niet in je persoonlijke toeslagdossier kijken. Daarvoor bel je de BelastingTelefoon Toeslagen: <a href="tel:08000543">0800 0543</a> (gratis).</p>`,
+    faq: [
+      ['Is ToeslagBuddy van de overheid?', 'Nee. ToeslagBuddy is een onafhankelijk, particulier initiatief. Je toeslag aanvragen of wijzigen doe je altijd zelf bij Dienst Toeslagen.'],
+      ['Waarom is ToeslagBuddy gratis?', 'De site wordt betaald met partnerlinks en advertenties, die altijd herkenbaar zijn. Je betaalt nooit iets aan ToeslagBuddy.'],
+    ],
   },
   {
     slug: '/contact/',

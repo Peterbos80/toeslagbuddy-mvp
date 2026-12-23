@@ -4,11 +4,12 @@
 //   stap 3: /eigen-risico-berekenen/ loont een vrijwillig eigen risico?
 // De inhoud staat ook zonder JavaScript op de pagina (voor zoekmachines en
 // voor wie JavaScript uit heeft); het script voegt de keuzehulp toe.
-import { partnerBlok, icoon } from './layout.js';
+import { partnerBlok, icoon, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
 import { BRIEVEN, RENTE, MAX_MAANDEN } from '../calc/terugbetalen.js';
 import { VERPLICHT, JAAR_ER, VRIJWILLIG } from '../calc/eigenrisico.js';
 import { BRONNEN as BRIEF_BRON, ADRES } from '../calc/brieven.js';
+import { AFZENDERS, SOORTEN as BRIEFSOORTEN } from '../calc/brieflezer.js';
 
 const procent = (r) => `${String(Math.round(r * 1000) / 10).replace('.', ',')}%`;
 const BRON_BD = 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/kan-ik-een-betalingsregeling-krijgen';
@@ -104,6 +105,54 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
       ['Kan ik een toeslag in delen terugbetalen?', `Ja, in maximaal ${MAX_MAANDEN} maanden. Je hoeft niet te bellen: maak het eerste maandbedrag over vóór de datum in de brief. Lukt ${MAX_MAANDEN} maanden niet, vraag dan een persoonlijke betalingsregeling aan.`],
       ['Betaal ik rente als ik in delen terugbetaal?', `Ja. Sinds 1 januari 2026 is de invorderingsrente ${procent(RENTE)} per jaar, over het bedrag dat nog openstaat. Aan het einde van de regeling krijg je een brief over de rente.`],
       ['Wat gebeurt er als ik een aanmaning niet betaal?', 'Dan volgt een dwangbevel. Daarna heb je nog 2 dagen; betaal je dan niet, dan kan het geld van je rekening worden gehaald of komt er beslag. Bel daarom zo snel mogelijk 0800 0543.'],
+    ],
+  },
+  {
+    slug: '/brief-uitleggen/',
+    kort: 'Brief uitleggen',
+    title: 'Brief gekregen? Laat hem gratis uitleggen: van wie, wat en vóór wanneer',
+    description: 'Plak de tekst van een brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente, zorgverzekeraar, energieleverancier of incassobureau. Je ziet wat hij betekent, vóór welke datum je iets moet doen en wat. De tekst blijft op je apparaat.',
+    h1: 'Brief gekregen? Plak hem hier',
+    intro: 'BriefBuddy zegt van wie je brief is, wat hij betekent, vóór welke datum je iets moet doen en wat je moet doen. De tekst blijft op je eigen apparaat: er gaat niets naar ons of naar een AI-dienst.',
+    script: ['brief-uitleggen.js', 'interesse.js'],
+    body: () => `
+<section class="rekenkaart bu-app" data-brief-uitleggen aria-label="BriefBuddy">
+<form novalidate>
+<div class="mb-veld"><label for="bu-tekst">Tekst van je brief</label>
+<textarea id="bu-tekst" rows="9" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld: Belastingdienst. Datum 4 november 2026. Aanslag inkomstenbelasting 2025. Te betalen € 340,00 vóór 4 januari 2027."></textarea></div>
+<details class="bu-tip"><summary>Brief op papier? Zo kopieer je de tekst met je telefoon</summary>
+<ul>
+<li><strong>iPhone:</strong> open de Camera en richt op de brief. Tik op het tekst-icoon rechtsonder en daarna op <em>Kopieer alles</em>. Plak het hierboven.</li>
+<li><strong>Android:</strong> open de Camera of Google Lens, kies <em>Tekst</em>, selecteer alles en tik op <em>Kopiëren</em>. Plak het hierboven.</li>
+<li>Je burgerservicenummer (BSN) is niet nodig. Laat het gerust weg.</li>
+</ul></details>
+<p class="mb-knoppen"><button type="submit" class="knop">Leg mijn brief uit</button> <button type="button" class="knop-licht" data-bu-wis>Wissen</button></p>
+</form>
+<div data-bu-uitkomst aria-live="polite"></div>
+</section>
+
+${interesseBlok('briefbuddy', 'Zou je betalen voor BriefBuddy met foto en herinnering?', 'Je maakt een foto van je brief, BriefBuddy leest hem op je telefoon, en je krijgt een herinnering per e-mail een paar dagen vóór de uiterste datum.')}
+
+<h2>Welke brieven herkent BriefBuddy?</h2>
+${tabel(['Van', 'Brieven'], [
+  ['Dienst Toeslagen', 'Voorschot, definitieve berekening, terugbetalen, verrekenen, herinnering, aanmaning, dwangbevel, vraag om gegevens'],
+  ...AFZENDERS.filter((a) => a.id !== 'toeslagen').map((a) => [a.naam[0].toUpperCase() + a.naam.slice(1), BRIEFSOORTEN.filter((s) => s.afzender === a.id).map((s) => s.naam).join(', ')]).filter(([, b]) => b),
+])}
+<p>Staat je brief er niet bij, of herkent BriefBuddy hem niet zeker? Dan zie je wat bijna altijd geldt: de datum op de brief, de bezwaartermijn van 6 weken bij de overheid, en wie je kunt bellen.</p>
+
+<h2>Zo werkt het</h2>
+<ol>
+<li><strong>Herkennen.</strong> BriefBuddy zoekt naar vaste woorden van elke afzender, zoals ‘voorlopige aanslag’, ‘aanmaning’ of ‘bestuursrechtelijke premie’.</li>
+<li><strong>Datums en bedragen.</strong> De datum van de brief, de datum waarvóór je moet betalen, en de bedragen. Bij overheidsbesluiten rekent BriefBuddy de bezwaartermijn uit: 6 weken na de datum op de brief.</li>
+<li><strong>Wat je doet.</strong> Vaste, gecontroleerde teksten per soort brief, met links naar de officiële uitleg. Zet de datum met één tik in je agenda.</li>
+</ol>
+<p class="let-op"><strong>Geen persoonlijk advies.</strong> BriefBuddy is een automatische hulp, geen mens en geen jurist. Twijfel je, bel dan de afzender of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek, je gemeente (schuldhulp) of Het Juridisch Loket.</p>`,
+    faq: [
+      ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst wordt op je eigen apparaat gelezen en gaat niet naar ToeslagBuddy of naar een AI-dienst. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
+      ['Welke brieven kan BriefBuddy uitleggen?', 'Brieven van Dienst Toeslagen, de Belastingdienst (voorlopige aanslag, aanslag, aangifte), het CJIB, het CAK, de SVB, DUO, UWV, je gemeente of waterschap, je zorgverzekeraar, je energieleverancier, incassobureaus, deurwaarders en pensioenfondsen.'],
+      ['Hoe lang heb ik om bezwaar te maken?', 'Tegen een besluit van de overheid maak je bezwaar binnen 6 weken na de datum op de brief. Tegen een verkeersboete stel je binnen 6 weken beroep in bij de officier van justitie. Bij een zorgverzekeraar of bedrijf is er geen bezwaar; je dient dan een klacht in.'],
+      ['Wat als ik een brief van een deurwaarder krijg?', 'Reageer altijd vóór de datum in de brief, ook als je het eens bent met de schuld. Bel je gemeente voor gratis schuldhulp of Het Juridisch Loket voor gratis juridisch advies.'],
+      ['Is dit advies?', 'Nee. BriefBuddy geeft algemene uitleg met vaste teksten. Voor je eigen situatie bel je de afzender of een hulporganisatie.'],
     ],
   },
   {

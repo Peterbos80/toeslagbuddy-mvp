@@ -176,10 +176,10 @@ function onderdelenHtml() {
     `<a class="onderdeel o-${klasse}" href="${url}"><span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
   return `${stappenHome()}
 <section class="onderdelen" aria-labelledby="onderdelen-kop">
-<h2 id="onderdelen-kop">Speciaal voor</h2>
+<h2 id="onderdelen-kop">Ook handig</h2>
 <div class="onderdelen-raster">
+${o('buddy', '/brief-uitleggen/', 'brief', 'Brief gekregen?', 'Plak de tekst en zie van wie hij is, wat hij betekent en vóór welke datum je iets moet doen. Van Belastingdienst tot incassobureau.', 'Laat je brief uitleggen')}
 ${o('familie', '/familie/', 'zorg', 'Ouderen en mantelzorgers', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.', 'Naar ouders en zorg')}
-${o('pro', '/zzp-toeslagen/', 'grafiek', 'Zzp’ers met wisselend inkomen', 'Zie per maand of je toeslagen nog kloppen, zodat je niets hoeft terug te betalen.', 'Naar de toeslagbewaker')}
 ${o('pro', '/hulpverleners/', 'koffer', 'Hulpverleners', 'Bewindvoerders en budgetcoaches: controleer gratis een hele cliëntenlijst op gemiste toeslagen.', 'Naar voor hulpverleners')}
 </div>
 ${uitlegVideo('toeslagen')}

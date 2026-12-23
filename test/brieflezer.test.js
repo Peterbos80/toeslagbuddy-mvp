@@ -1,0 +1,84 @@
+// BriefBuddy: brieven van verschillende afzenders herkennen, met termijnen,
+// bedragen en vervolgstappen. Alles lokaal; vaste teksten.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { leesBrief, datumsIn, bedragenIn, kenmerkenIn, SOORTEN, AFZENDERS } from '../src/calc/brieflezer.js';
+
+const NU = new Date(2026, 11, 23);
+const VOORBEELDEN = [
+  ['toeslagen', 'toeslagen-definitief', 'Belastingdienst/Toeslagen\nDatum 2 december 2026\nBeschikkingsnummer 1234.56.789\nDefinitieve berekening zorgtoeslag 2025\nU moet € 412 terugbetalen.'],
+  ['toeslagen', 'toeslagen-aanmaning', 'Dienst Toeslagen\nDatum 1 december 2026\nAanmaning\nU heeft het bedrag van € 230 nog niet betaald. Betaal vóór 15 december 2026.'],
+  ['belastingdienst', 'ib-voorlopig', 'Belastingdienst\nDatum: 15 december 2026\nVoorlopige aanslag inkomstenbelasting 2027\nAanslagnummer 1234.56.789.H.76\nU moet € 1.200,00 betalen in 11 termijnen. Eerste termijn vóór 28 februari 2027.'],
+  ['belastingdienst', 'ib-aanslag', 'Belastingdienst\nDagtekening 4 november 2026\nAanslag inkomstenbelasting 2025\nAanslagnummer 9876.54.321.H.56\nTe betalen € 340,00. Uiterste betaaldatum vóór 4 januari 2027.'],
+  ['cjib', 'cjib-aanmaning', 'CJIB Centraal Justitieel Incassobureau\nDatum 1 december 2026\nEerste aanmaning\nEr is een verhoging van 50% bijgekomen. Te betalen: € 165,00. Betaal vóór 29 december 2026.'],
+  ['cjib', 'cjib-boete', 'CJIB\nDatum 10 december 2026\nBeschikking verkeersboete, kenteken AB-123-C. Boete € 110,00. Betaal vóór 21 januari 2027.'],
+  ['gemeente', 'gemeente-aanslag', 'Gemeente Utrecht\nAanslagbiljet gemeentelijke belastingen 2027\nDagtekening 28 februari 2027\nOZB, afvalstoffenheffing, rioolheffing. WOZ-waarde € 310.000. Totaal te betalen € 812,40'],
+  ['zorgverzekeraar', 'zorg-achterstand', 'Zilveren Kruis\nDatum 10-12-2026\nHerinnering: u heeft een achterstand in de betaling van uw zorgverzekering van € 286,50. Betaal uiterlijk 24-12-2026.'],
+  ['zorgverzekeraar', 'zorg-polis', 'CZ\nUw nieuwe polis voor 2027. Uw premie wordt in 2027 € 148,95 per maand. Uw eigen risico is € 385.'],
+  ['zorgverzekeraar', 'zorg-eigen-risico', 'VGZ zorgverzekering\nDatum 1 december 2026\nNota eigen risico: wij hebben € 120,00 van uw eigen risico verrekend voor ziekenhuiszorg. Betaal vóór 31 december 2026.'],
+  ['incasso', 'incasso', 'Incassobureau Voorbeeld BV\nDatum 5 december 2026\nVordering namens Telefoonbedrijf. Openstaand € 89,95 plus buitengerechtelijke kosten € 40,00. Uiterlijk 19 december 2026 betalen.'],
+  ['incasso', 'deurwaarder', 'Gerechtsdeurwaarderskantoor Jansen\nDatum 8 december 2026\nDagvaarding. U wordt opgeroepen te verschijnen voor de kantonrechter op 20 januari 2027.'],
+  ['energie', 'energie-jaarafrekening', 'Energieleverancier Stroomt\nJaarafrekening elektriciteit en gas\nUw verbruik: 2.450 kWh en 980 m3. U moet € 145,20 bijbetalen. Uw nieuwe termijnbedrag is € 132 per maand.'],
+  ['cak', 'cak-eigen-bijdrage', 'Het CAK\nDatum 3 november 2026\nEigen bijdrage Wmo huishoudelijke hulp. U betaalt € 21,80 per vier weken.'],
+  ['cak', 'cak-wanbetaler', 'Het CAK\nDatum 1 december 2026\nU betaalt een bestuursrechtelijke premie omdat uw zorgverzekeraar u heeft aangemeld.'],
+  ['duo', 'duo-aflossen', 'DUO Dienst Uitvoering Onderwijs\nDatum 1 november 2026\nU gaat uw studieschuld terugbetalen. Uw maandbedrag is € 94,12.'],
+  ['uwv', 'uwv-besluit', 'UWV\nDatum 20 november 2026\nBesluit over uw WW-uitkering. U krijgt vanaf 1 december 2026 een uitkering.'],
+  ['svb', 'svb-kinderbijslag', 'Sociale Verzekeringsbank\nDatum 1 december 2026\nUw kinderbijslag voor het eerste kwartaal 2027 is € 291,66.'],
+  ['pensioen', 'pensioen-overzicht', 'Pensioenfonds Zorg\nUniform pensioenoverzicht 2026. Uw opgebouwd pensioen is € 4.210 per jaar.'],
+];
+
+test('herkent afzender en soort van 19 voorbeeldbrieven', () => {
+  for (const [afzender, soort, tekst] of VOORBEELDEN) {
+    const r = leesBrief(tekst, NU);
+    assert.equal(r.afzender?.id, afzender, `afzender bij ${soort}`);
+    assert.equal(r.soort?.id, soort, `soort bij ${soort}`);
+    assert.ok(r.soort.doen.length >= 2, `acties bij ${soort}`);
+    assert.ok(r.soort.betekenis.length > 40);
+  }
+});
+
+test('termijnen: bezwaar 6 weken na de datum van de brief, betalen op de datum in de brief', () => {
+  const def = leesBrief(VOORBEELDEN[0][2], NU);
+  assert.deepEqual(def.termijnen.map((t) => t.datum), ['2027-01-13']);
+  assert.equal(def.termijnen[0].dagenOver, 21);
+  const ib = leesBrief(VOORBEELDEN[3][2], NU);
+  assert.deepEqual(ib.termijnen.map((t) => t.datum), ['2026-12-16', '2027-01-04']); // bezwaar en betalen
+  const cjib = leesBrief(VOORBEELDEN[4][2], NU);
+  assert.equal(cjib.termijnen[0].datum, '2026-12-29');
+  const incasso = leesBrief(VOORBEELDEN[10][2], NU);
+  assert.ok(incasso.termijnen[0].dagenOver < 0, 'verlopen datum wordt herkend');
+});
+
+test('toeslagbrieven leiden door naar de brievenmaker en de brieven-uitleg', () => {
+  const r = leesBrief(VOORBEELDEN[0][2], NU);
+  assert.ok(r.acties.some(([u]) => u === '/brief-maken/?wat=klopt&brief=definitief&datum=2026-12-02'));
+  const a = leesBrief(VOORBEELDEN[1][2], NU);
+  assert.ok(a.soort.links.every(([u]) => !u.startsWith('#')), 'geen losse ankers buiten de toeslagpagina');
+  assert.ok(a.acties.some(([u]) => u === '/toeslag-terugbetalen/'));
+});
+
+test('datums, bedragen en kenmerken', () => {
+  const d = datumsIn('op 3 december 2026 en 04-01-2027, niet 31-02-2027').map((x) => x.iso).sort();
+  assert.deepEqual(d, ['2026-12-03', '2027-01-04']);
+  const b = bedragenIn('Totaal te betalen € 1.234,56. Je krijgt terug € 12. Bedrag 99,00 euro.');
+  assert.deepEqual(b.map((x) => x.bedrag), [1234.56, 12, 99]);
+  assert.equal(b[0].label, 'te betalen');
+  assert.equal(kenmerkenIn('Burgerservicenummer 123456789\nBetalingskenmerk 1234 5678 9012 3456')[0].waarde, '1234 5678 9012 3456');
+  assert.ok(!kenmerkenIn('BSN kenmerk 123456789').some((k) => k.waarde === '123456789'), 'BSN wordt niet als kenmerk getoond');
+});
+
+test('onbekende brief: algemene tips, geen gok', () => {
+  const r = leesBrief('Beste meneer, hierbij sturen wij u informatie over onze nieuwe dienstverlening. Met vriendelijke groet.', NU);
+  assert.equal(r.soort, null);
+  assert.equal(r.zekerheid, 'laag');
+  assert.ok(r.algemeen.some((t) => /6 weken/.test(t)));
+  assert.ok(leesBrief('kort', NU).leeg);
+});
+
+test('alle soorten hebben een afzender, bronlinks zonder http en zonder losse ankers', () => {
+  const ids = new Set(AFZENDERS.map((a) => a.id));
+  for (const s of SOORTEN) {
+    assert.ok(ids.has(s.afzender), s.id);
+    for (const [u] of s.links) assert.ok(u.startsWith('https://') || u.startsWith('/'), `${s.id}: ${u}`);
+  }
+});

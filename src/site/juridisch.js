@@ -77,7 +77,7 @@ function privacyBody({ config }) {
     ['Bezoek aan de website (hosting)', 'IP-adres, opgevraagde pagina, browser en tijdstip in het serverlogboek', 'De website veilig laten werken. Grondslag: gerechtvaardigd belang (f)', `${hosting[0]}. ${hosting[1]}`, 'Bepaald door de hostingpartij; wij gebruiken deze logboeken niet'],
     [
       'Bezoekersstatistieken',
-      stats ? 'Anonieme totalen: bezochte pagina, verwijzende site, land, soort apparaat, klikken op partnerlinks. Bij Helder: welk soort antwoord je kreeg en, als er geen antwoord was, het onderwerp uit een vaste woordenlijst (nooit je vraag zelf). Geen cookies, geen IP-adres opgeslagen' : '–',
+      stats ? 'Anonieme totalen: bezochte pagina, verwijzende site, land, soort apparaat, klikken op partnerlinks. Bij Helder: welk soort antwoord je kreeg en, als er geen antwoord was, het onderwerp uit een vaste woordenlijst (nooit je vraag zelf). Bij BriefBuddy: welke soort brief het was, uit een vaste lijst (nooit de tekst). Bij een korte vraag als ‘Zou je hiervoor betalen?’: welke knop je koos. Geen cookies, geen IP-adres opgeslagen' : '–',
       stats ? 'Zien welke pagina’s helpen. Grondslag: gerechtvaardigd belang (f)' : 'We gebruiken nu geen statistieken',
       stats ? `${stats}. Niet op de pagina voor hulpverleners en de beheerpagina` : '–',
       stats ? 'Alleen totalen' : '–',

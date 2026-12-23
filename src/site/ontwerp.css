@@ -102,7 +102,7 @@
 .sectie-familie { --sectie: var(--accent); --sectie-licht: var(--accent-licht); --sectie-tekst: var(--accent-tekst); }
 .sectie-deals { --sectie: var(--pruim); --sectie-licht: var(--pruim-licht); --sectie-tekst: var(--pruim); }
 .sectie-pro, .sectie-zzp { --sectie: var(--blauw); --sectie-licht: var(--blauw-licht); --sectie-tekst: var(--blauw); }
-.sectie-buddy { --sectie: var(--merk); --sectie-licht: var(--merk-licht); --sectie-tekst: var(--merk-donker); }
+.sectie-buddy, .sectie-brieven { --sectie: var(--merk); --sectie-licht: var(--merk-licht); --sectie-tekst: var(--merk-donker); }
 
 /* ── 2. Basis ── */
 html { scroll-behavior: smooth; }
@@ -326,6 +326,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--m
 .onderdeel.o-familie { --o: var(--accent); --o-licht: var(--accent-licht); }
 .onderdeel.o-deals { --o: var(--pruim); --o-licht: var(--pruim-licht); }
 .onderdeel.o-pro { --o: var(--blauw); --o-licht: var(--blauw-licht); }
+.onderdeel.o-buddy { --o: var(--merk); --o-licht: var(--merk-licht); }
 .onderdeel.o-toeslagen { --o: var(--merk); --o-licht: var(--merk-licht); }
 .onderdeel .o-icoon { width: 52px; height: 52px; border-radius: 16px; background: var(--o-licht); color: var(--o); display: grid; place-items: center; margin-bottom: 8px; }
 .onderdeel .o-icoon svg { width: 28px; height: 28px; }
@@ -876,4 +877,26 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
   .sb-stap small { display: none; }
   .sb-stap strong { font-size: .82rem; line-height: 1.25; }
   .sb-nr { width: 26px; height: 26px; font-size: .9rem; }
+}
+
+/* ── BriefBuddy en de prijsproef ── */
+.bu-app textarea { width: 100%; min-height: 11rem; font: inherit; line-height: 1.5; padding: 12px 14px; border: 2px solid var(--rand, #cfd8d3); border-radius: 12px; background: var(--wit, #fff); color: inherit; }
+.bu-app textarea:focus { outline: 3px solid var(--focus, #1d6fdc); outline-offset: 2px; }
+.bu-tip { margin: 10px 0 4px; }
+.bu-tip summary { cursor: pointer; font-weight: 700; }
+.bu-tip ul { margin: 8px 0 0; padding-left: 1.2rem; }
+.bu-uitkomst { margin-top: 22px; padding: 20px 22px; border-radius: 16px; background: var(--sectie-licht, #eef7f2); border-left: 6px solid var(--sectie, #1a7f55); }
+.bu-uitkomst.spoed { border-left-color: #b3261e; }
+.bu-uitkomst h2 { margin-top: 0; font-size: 1.35rem; }
+.bu-van { display: block; font-size: 1rem; font-weight: 600; color: var(--zacht, #4a5a52); }
+.bu-feiten { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+.bu-feiten div { background: var(--wit, #fff); border-radius: 12px; padding: 10px 12px; }
+.bu-feiten dt { font-size: .85rem; color: var(--zacht, #4a5a52); }
+.bu-feiten dd { margin: 2px 0 0; font-weight: 800; overflow-wrap: anywhere; }
+.interesse { margin: 28px 0; padding: 18px 20px; border-radius: 16px; border: 2px dashed var(--sectie, #1a7f55); background: var(--wit, #fff); }
+.interesse-kop { margin: 0 0 4px; font-size: 1.1rem; }
+.interesse-knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.interesse-klein { font-size: .85rem; margin: 0; }
+@media (prefers-color-scheme: dark) {
+  .bu-app textarea, .bu-feiten div, .interesse { background: var(--kaart-donker, #1d2622); }
 }

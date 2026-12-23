@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import config from '../../site.config.js';
-import { esc, icoon, uitlegVideo } from './layout.js';
+import { esc, icoon, uitlegVideo, interesseBlok } from './layout.js';
 import { FASES } from '../familie/checklist.js';
 import { RELATIES } from '../familie/erfbelasting.js';
 import { euro, actueel } from '../familie/regels.js';
@@ -136,7 +136,8 @@ ${GIDSEN.map((g) => kaart([`/familie/gids/${g.slug}/`, g.icoon, esc(g.kort), esc
     h1: 'Ouders en zorg',
     kort: 'Ouders en zorg',
     kruimel: [],
-    html,
+    script: ['interesse.js'],
+    html: html + `<section class="f-sectie" style="max-width:860px">${interesseBlok('familie', 'Zou je betalen voor een gedeelde familie-administratie?', 'Met je broers, zussen of partner samen de zaken van je ouders bijhouden: taken, deadlines, contracten en documenten op één plek, veilig gedeeld en met herinneringen.', [['ja-999', 'Ja, voor € 9,99 per maand voor de hele familie'], ['alleen-gratis', 'Alleen als het gratis is'], ['nee', 'Nee, niet nodig']])}</section>`,
     faq: [
       ['Is dit van de overheid?', 'Nee. ToeslagBuddy is onafhankelijk en hoort niet bij het CAK, de Belastingdienst of een gemeente. We leggen officiële regels uit en verwijzen naar de bron.'],
       ['Moet ik een account maken of betalen?', 'Nee. Alle rekenhulpen, gidsen en de checklist zijn gratis en werken zonder account. Wat je invult, blijft op je eigen apparaat.'],

@@ -6,7 +6,7 @@
 // hulpverleners doet stap 1 en 2 voor een hele cliëntenlijst tegelijk.
 // Elke pagina die bij een stap hoort, toont de stappenbalk, zodat een
 // bezoeker ziet waarom een onderdeel op de site staat.
-import { icoon, partnerBlok } from './layout.js';
+import { icoon, partnerBlok, formulier } from './layout.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN } from '../calc/pro.js';
 import { JAAR } from '../calc/params.js';
@@ -33,6 +33,7 @@ export const STAP_OP = {
   '/toeslag-terugbetalen/': 2,
   '/brief-van-toeslagen/': 2,
   '/brief-maken/': 2,
+  '/brief-uitleggen/': 2,
   '/toetsingsinkomen/': 2,
   '/zzp-toeslagen/': 2,
   '/besparen/': 3,
@@ -252,6 +253,15 @@ ${clientenCheck()}
 <li><strong>Mijn Buddy:</strong> zet samen met je cliënt de deadlines in zijn of haar agenda, zoals het einde van de aanvraagtermijn en de belastingaangifte. <a href="/mijn-buddy/">Open Mijn Buddy</a>.</li>
 <li><strong>Ouders en zorg:</strong> eigen bijdrage Wmo en verpleeghuis, aftrek zorgkosten. <a href="/familie/">Naar ouders en zorg</a>.</li>
 </ul>
+<h2 id="pilot">Doe mee met de pilot (gratis)</h2>
+<p>We zoeken bewindvoerders, budgetcoaches en schuldhulpverleners die de controle vier weken in hun werk gebruiken en ons vertellen wat beter moet. Wat je krijgt:</p>
+<ul>
+<li>een korte online demo van 15 minuten;</li>
+<li>hulp bij het inlezen van de export uit je eigen systeem;</li>
+<li>als eerste toegang tot nieuwe onderdelen, zoals een seintje als een cliënt opnieuw gecontroleerd moet worden.</li>
+</ul>
+<p>We vragen alleen je naam en e-mailadres om contact op te nemen. Stuur geen gegevens van cliënten mee.</p>
+${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Ongeveer hoeveel cliënten heb je?', 'text', false], ['tijd', 'Welk deel van je werk rond toeslagen kost je nu de meeste tijd?', 'textarea', false], ['waarde', 'Wat zou zo’n controle je na de pilot per maand waard zijn? (alleen een peiling)', 'text', false]], 'Meld je aan voor de pilot')}
 <p>Mis je iets, of wil je de controle in je eigen werkwijze inpassen? Laat het weten via het <a href="/contact/">contactformulier</a>.</p>`,
     faq: [
       ['Kost dit iets?', `Nee. De controle is gratis, zonder account en zonder abonnement. Rekenregels ${JAAR}.`],

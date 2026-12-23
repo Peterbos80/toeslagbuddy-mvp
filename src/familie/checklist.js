@@ -19,7 +19,7 @@ export const FASES = [
       { id: 'bank', titel: 'Meld het overlijden bij de bank', tekst: 'De bank vertelt wat er met de rekeningen gebeurt en of je een verklaring van erfrecht nodig hebt.', bron: 'ro-verklaring-erfrecht' },
       { id: 'verklaring', titel: 'Verklaring van erfrecht bij de notaris (als de bank die vraagt)', tekst: 'Daarin staat wie de erfgenamen zijn. Bij veel erfgenamen kan dit weken duren.', bron: 'ro-verklaring-erfrecht' },
       { id: 'contactpersoon', titel: 'Geef een contactpersoon door aan de Belastingdienst', tekst: 'Bij de condoleancebrief zit een formulier. Zo komt de post op het goede adres.', bron: 'bd-toeslagen-partner' },
-      { id: 'opzeggen', titel: 'Zeg contracten en abonnementen op, of zet ze over', tekst: 'Energie, telefoon, verzekeringen, abonnementen, loterijen. In de regelkamer maken we de brieven voor je.' },
+      { id: 'opzeggen', titel: 'Zeg contracten en abonnementen op, of zet ze over', tekst: 'Energie, telefoon, verzekeringen, abonnementen, loterijen. Vaak kan opzeggen online, met een kopie van de akte van overlijden; vraag anders de organisatie om hun opzegformulier.' },
       { id: 'machtiging', titel: 'Vraag een nabestaandenmachtiging aan', tekst: 'Daarmee regel je online de belasting- en toeslagzaken van de overledene, met je eigen DigiD.', bron: 'bd-nabestaandenmachtiging' },
     ],
   },

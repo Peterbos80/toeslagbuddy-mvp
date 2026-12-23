@@ -39,6 +39,7 @@ export default {
       vraag: ['/en/#check', 'Start the check'],
       zzp: ['/en/#check', 'Start the check'],
       nieuws: ['/en/#check', 'Start the check'],
+      brieven: ['/en/#check', 'Start the check'],
     },
     sub: {
       toeslagen: [
@@ -52,6 +53,7 @@ export default {
       familie: [],
       deals: [],
       pro: [],
+      brieven: [],
       buddy: [],
       zzp: [],
       nieuws: [],
