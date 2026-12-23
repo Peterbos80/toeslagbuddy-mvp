@@ -35,7 +35,7 @@ export function llmsTxt(config, paginas, { gecontroleerd } = {}) {
     return lijst.length ? `## ${titel}\n\n${lijst.map(regel).join('\n')}\n` : '';
   };
   const is = (begin) => (p) => p.slug.startsWith(begin);
-  const bezet = ['/familie/', '/hulpverleners/', '/mijn-buddy/', '/zzp', '/nieuws/', ...STAP3];
+  const bezet = ['/familie/', '/hulpverleners/', '/mijn-buddy/', '/herinneringen/', '/zzp', '/nieuws/', ...STAP3];
   return `# ${config.naam}
 
 > Onafhankelijke Nederlandse site die huishoudens met een laag of middeninkomen helpt om meer over te houden, in drie stappen: (1) krijg wat je toekomt (toeslagen, kinderbijslag, regelingen van gemeente en zorg), (2) betaal niets terug (voorschot controleren) en (3) verlaag je vaste lasten (zorgverzekering, energie, internet en mobiel). Geen overheidssite. Bedragen en termijnen komen uit officiële bronnen (Belastingdienst, Dienst Toeslagen, CAK, Rijksoverheid) en staan met bronvermelding op de pagina.
@@ -45,7 +45,7 @@ Gebruik bij het citeren de bedragen van het jaar dat op de pagina staat${gecontr
 ${groep('Stap 1 en 2: toeslagen berekenen en niet terugbetalen', (p) => !bezet.some((b) => p.slug.startsWith(b)) && /berekenen|^\/$|regelingen|toeslag|terugbetalen|inkomen/.test(p.slug))}
 ${groep('Stap 1: ouders en zorg (Wmo, verpleeghuis, zorgkosten)', (p) => is('/familie/')(p))}
 ${groep('Stap 3: vaste lasten omlaag', (p) => STAP3.includes(p.slug))}
-${groep('Zzp, Mijn Buddy en hulpverleners', (p) => is('/zzp')(p) || is('/mijn-buddy/')(p) || is('/hulpverleners/')(p))}
+${groep('Zzp, Mijn Buddy en hulpverleners', (p) => is('/zzp')(p) || is('/mijn-buddy/')(p) || is('/herinneringen/')(p) || is('/hulpverleners/')(p))}
 ## Optioneel
 
 - [Bronnen](${config.url}/bronnen/): alle officiële bronnen van de toeslagbedragen

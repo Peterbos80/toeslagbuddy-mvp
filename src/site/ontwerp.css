@@ -997,3 +997,9 @@ body.widget .snelcheck { margin: 0; }
 .ab-lijst p { margin: 4px 0 0; }
 .ab-kop { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .mb-veld select { min-height: 48px; }
+
+/* Herinneringen per e-mail: keuzes met uitleg */
+.hr-keuze { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin: 8px 0; border-radius: var(--radius-s); background: var(--vlak-2); }
+.mb-veld .hr-keuze input { width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--merk-vast); }
+.hr-keuze label { cursor: pointer; }
+.hr-keuze label span { display: block; font-size: .94rem; color: var(--zacht); }

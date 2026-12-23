@@ -4,7 +4,7 @@
 // Nodig als GitHub-secrets (nooit in de repo):
 //   SUPABASE_ACCESS_TOKEN  – persoonlijk toegangstoken (supabase.com → Account → Access Tokens)
 //   SUPABASE_PROJECT_REF   – de projectcode (de letters in https://<ref>.supabase.co)
-//   BREVO_API_KEY          – Brevo API-sleutel (doorsturen van berichten, bewijsmails)
+//   BREVO_API_KEY          – Brevo API-sleutel (doorsturen van berichten, bewijsmails, herinneringen)
 //   BREVO_SMTP_USER, BREVO_SMTP_KEY – Brevo SMTP-login en -sleutel (inlogcodes)
 //   DOORSTUUR_EMAIL        – waar formulierberichten heen gaan (bijv. info@toeslagbuddy.nl)
 // Optioneel: TRAVELPAYOUTS_TOKEN (live zoeken naar vluchten).
@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
+import { maakBrevo, zorgVoorLijsten, zorgVoorSjabloon } from './brevo.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.supabase.com/v1';
@@ -214,6 +215,19 @@ async function main() {
   if (metBrevo) {
     webhook = randomBytes(32).toString('hex');
     geheimen.push({ name: 'BREVO_API_KEY', value: e.BREVO_API_KEY }, { name: 'DOORSTUUR_EMAIL', value: e.DOORSTUUR_EMAIL }, { name: 'WEBHOOK_SECRET', value: webhook });
+  }
+  // Herinneringen per e-mail: lijsten en bevestigingssjabloon in Brevo (idempotent)
+  if (e.BREVO_API_KEY) {
+    try {
+      const roep = maakBrevo({ sleutel: e.BREVO_API_KEY });
+      const lijsten = await zorgVoorLijsten(roep);
+      const sjabloon = await zorgVoorSjabloon(roep, { afzender: { email: config.contactEmail, name: config.naam }, basis: config.url });
+      geheimen.push({ name: 'BREVO_LIJSTEN', value: JSON.stringify(lijsten) }, { name: 'BREVO_DOI_SJABLOON', value: String(sjabloon) });
+      if (!metBrevo) geheimen.push({ name: 'BREVO_API_KEY', value: e.BREVO_API_KEY });
+      console.log(`✓ Herinneringen per mail ingericht in Brevo (${Object.keys(lijsten).length} lijsten, bevestigingssjabloon ${sjabloon})`);
+    } catch (err) {
+      console.log(`– Herinneringen per mail nog niet ingericht: ${err.message}`);
+    }
   }
   if (e.TRAVELPAYOUTS_TOKEN) geheimen.push({ name: 'TRAVELPAYOUTS_TOKEN', value: e.TRAVELPAYOUTS_TOKEN });
   if (e.BOL_CLIENT_ID && e.BOL_CLIENT_SECRET) geheimen.push({ name: 'BOL_CLIENT_ID', value: e.BOL_CLIENT_ID }, { name: 'BOL_CLIENT_SECRET', value: e.BOL_CLIENT_SECRET });

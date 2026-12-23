@@ -73,6 +73,15 @@ function privacyBody({ config }) {
       'Supabase (Frankfurt) en Brevo (Frankrijk), die het bericht doorstuurt naar onze mailbox',
       'In de database 90 dagen. In onze mailbox zolang nodig om je vraag af te handelen, maximaal 12 maanden',
     ],
+    ...(config.pro.supabaseUrl
+      ? [[
+        'Herinneringen per e-mail (alleen als je je aanmeldt)',
+        'Je e-mailadres en de onderwerpen die je kiest (toeslagen, zorgverzekering, vaste lasten). Of je een mail opent of op een link klikt, telt Brevo als je dat in je mailprogramma toestaat',
+        'Je op vaste momenten in het jaar een herinnering sturen. Grondslag: toestemming (a), die je bevestigt via de link in de eerste mail',
+        'Brevo (Sendinblue SAS, Frankrijk) bewaart je adres en verstuurt de mails. Wij bewaren je adres zelf niet; tegen misbruik tellen we per uur een onherkenbare code (hash) van je adres in Supabase (Frankfurt)',
+        'Tot je je afmeldt, met de link onderaan elke mail. Bevestig je de eerste mail niet, dan krijg je niets. De telling tegen misbruik geldt één uur',
+      ]]
+      : []),
     ['E-mail aan info@, privacy@ of security@', 'Je e-mailadres en je bericht', 'Je vraag beantwoorden. Grondslag: gerechtvaardigd belang (f)', 'Onze e-mailprovider (doorsturen naar onze mailbox)', 'Maximaal 12 maanden'],
     ['Bezoek aan de website (hosting)', 'IP-adres, opgevraagde pagina, browser en tijdstip in het serverlogboek', 'De website veilig laten werken. Grondslag: gerechtvaardigd belang (f)', `${hosting[0]}. ${hosting[1]}`, 'Bepaald door de hostingpartij; wij gebruiken deze logboeken niet'],
     [
@@ -101,6 +110,7 @@ function privacyBody({ config }) {
 <li><strong>Wat je invult in de rekenhulpen, blijft op je eigen apparaat.</strong> Wij krijgen het niet.</li>
 <li><strong>Je hebt geen account nodig.</strong> Ook Mijn Buddy en de controle voor hulpverleners bewaren alles alleen op je eigen apparaat.</li>
 <li><strong>Wel verwerken wij berichten</strong> die je ons via het contactformulier of per e-mail stuurt. Die staan in de EU.</li>
+${config.pro.supabaseUrl ? '<li><strong>Herinneringen per e-mail krijg je alleen als je je aanmeldt</strong> en dat bevestigt. Je adres staat dan bij onze mailprovider Brevo (EU); afmelden kan in elke mail.</li>' : ''}
 <li><strong>Geen trackingcookies van ons.</strong> Op de pagina voor hulpverleners en de beheerpagina draaien geen scripts van andere partijen.</li>
 </ul>
 

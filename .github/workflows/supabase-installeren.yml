@@ -57,6 +57,7 @@ jobs:
           verberg() { { grep -vE '^(Target|Confirmation|Warning: --project-ref)' || true; } | sed -E 's/project [^()]*\(/project (/g'; }
           deploy() { supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes --use-api 2>&1 | verberg || supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes 2>&1 | verberg; }
           deploy bericht-doorsturen --no-verify-jwt
+          deploy herinnering-aanmelden --no-verify-jwt
           deploy deals-zoek
       - name: Openstaande berichten opnieuw versturen
         if: ${{ !inputs.alleen_testen }}

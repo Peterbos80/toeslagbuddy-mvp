@@ -149,6 +149,7 @@ export default {
         ['/verhuizen-checklist/', 'Verhuizen: checklist met data'],
         ['/abonnementen-overzicht/', 'Abonnementen op een rij'],
         ['/mijn-buddy/', 'Mijn Buddy: je momenten en herinneringen'],
+        ['/herinneringen/', 'Herinneringen per e-mail'],
       ]],
       ['ToeslagBuddy', [
         ['/over/', 'Over ons'],

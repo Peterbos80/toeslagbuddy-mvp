@@ -1,0 +1,42 @@
+name: Herinneringen per e-mail
+
+# Elke ochtend: verstuurt de herinneringen van die dag (zie
+# src/calc/herinneringen.js) via Brevo naar wie zich heeft aangemeld en dat
+# heeft bevestigd. Op de meeste dagen is er niets te versturen. Idempotent:
+# dezelfde herinnering gaat hoogstens één keer de deur uit.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      datum:
+        description: 'Datum (jjjj-mm-dd); leeg = vandaag'
+        required: false
+        default: ''
+      droog:
+        description: 'Alleen laten zien wat er verstuurd zou worden'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: herinneringen
+  cancel-in-progress: false
+
+jobs:
+  versturen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Herinneringen van vandaag versturen
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          DATUM: ${{ inputs.datum }}
+          DROOG: ${{ inputs.droog && '--droog' || '' }}
+        run: node scripts/herinneringen-versturen.js ${DATUM:+--datum=$DATUM} $DROOG

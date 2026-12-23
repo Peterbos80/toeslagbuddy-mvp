@@ -10,6 +10,7 @@ import { icoon, partnerBlok, formulier } from './layout.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN } from '../calc/pro.js';
 import { JAAR } from '../calc/params.js';
+import { LIJSTEN, jaaroverzicht } from '../calc/herinneringen.js';
 
 export const STAPPEN = [
   { nr: 1, url: '/#check', kop: 'Krijg wat je toekomt', sub: 'Toeslagen en regelingen', ico: 'euro' },
@@ -45,6 +46,7 @@ export const STAP_OP = {
   '/internet-en-mobiel-besparen/': 3,
   '/eigen-risico-berekenen/': 3,
   '/mijn-buddy/': 0,
+  '/herinneringen/': 0,
   '/hulpverleners/': 0,
 };
 
@@ -401,9 +403,60 @@ ${eerlijk}`,
 </ol>`,
     faq: [
       ['Waar worden mijn gegevens bewaard?', 'Alleen in de browser op dit apparaat. Wij ontvangen niets. Maak je de browsergegevens leeg, dan is het weg. Met “Bewaar als bestand” kun je een kopie maken en die later terugzetten.'],
-      ['Krijg ik een e-mail of melding van jullie?', 'Nee. Je zet de momenten in je eigen agenda. Die geeft je een herinnering, ook als je ToeslagBuddy niet opent.'],
+      ['Krijg ik een e-mail of melding van jullie?', 'Alleen als je dat wilt. Je kunt je aanmelden voor herinneringen per e-mail op de vaste momenten van het jaar. Je persoonlijke momenten, zoals het einde van je contracten, zet je in je eigen agenda; die herinnert je, ook als je ToeslagBuddy niet opent.'],
       ['Kan ik Mijn Buddy op een ander apparaat gebruiken?', 'Ja. Kies “Bewaar als bestand” en open dat bestand op het andere apparaat met “Zet bestand terug”.'],
     ],
+  },
+  {
+    slug: '/herinneringen/',
+    kort: 'Herinneringen per e-mail',
+    title: 'Herinneringen per e-mail: toeslagen, zorgverzekering en vaste lasten',
+    description: 'Gratis een mail op de momenten die ertoe doen: nieuwe toeslagbedragen, de definitieve berekening, de laatste dag om toeslag aan te vragen en om over te stappen van zorgverzekering. Afmelden met één klik.',
+    h1: 'Herinneringen per e-mail',
+    intro: 'Een paar keer per jaar een korte mail op het moment dat het ertoe doet. Gratis, en afmelden kan in elke mail met één klik.',
+    script: ['herinneringen-app.js'],
+    body: () => `
+<section class="helder-blok" aria-labelledby="hr-kop">
+<h2 id="hr-kop">Meld je aan</h2>
+<form class="bm-app" data-herinneringen novalidate>
+<div data-hr-velden>
+<div class="mb-veld"><label for="hr-email">Je e-mailadres</label><input id="hr-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+<fieldset class="mb-veld"><legend>Waarover wil je een herinnering?</legend>
+${Object.entries(LIJSTEN).map(([k, l]) => `<div class="hr-keuze"><input type="checkbox" id="hr-${k}" name="onderwerp" value="${k}"${k === 'vastelasten' ? '' : ' checked'}><label for="hr-${k}"><strong>${l.naam}</strong><span>${l.uitleg}</span></label></div>`).join('\n')}
+</fieldset>
+<div class="skip" aria-hidden="true"><label for="hr-website">Laat dit veld leeg</label><input id="hr-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="subtiel">Je krijgt eerst een mail om je aanmelding te bevestigen. Je adres staat alleen bij onze mailprovider Brevo (EU), niet bij ons. Zie de <a href="/privacy/">privacyverklaring</a>.</p>
+<p><button class="knop" type="submit">Aanmelden</button></p>
+</div>
+<div data-hr-status aria-live="polite"></div>
+</form>
+</section>
+<h2>Wanneer krijg je een mail?</h2>
+<ul>
+${jaaroverzicht().map((m) => `<li><strong>${m.wanneer}</strong> (${LIJSTEN[m.lijst].naam.toLowerCase()}): ${m.kort}</li>`).join('\n')}
+</ul>
+<p>Dat zijn alle mails: geen reclame tussendoor. Liever geen mail? Zet de momenten dan in je eigen agenda met <a href="/mijn-buddy/">Mijn Buddy</a>.</p>`,
+    faq: [
+      ['Wat kost het?', 'Niets. ToeslagBuddy verdient geld met partnerlinks op de site, niet met je e-mailadres. Je adres verkopen of delen we nooit.'],
+      ['Hoe meld ik me af?', 'Onderaan elke mail staat een link om je af te melden. Eén klik is genoeg; daarna krijg je niets meer.'],
+      ['Ik heb geen bevestigingsmail gekregen', 'Kijk ook bij spam of ongewenst. Staat hij daar niet, meld je dan over een uur opnieuw aan. Zonder bevestiging sturen we je niets.'],
+    ],
+  },
+  {
+    slug: '/herinneringen/bevestigd/',
+    kort: 'Aanmelding bevestigd',
+    title: 'Je aanmelding is bevestigd',
+    description: 'Je aanmelding voor herinneringen per e-mail van ToeslagBuddy is bevestigd.',
+    h1: 'Gelukt: je aanmelding is bevestigd',
+    intro: 'Je krijgt vanaf nu op de vaste momenten een korte herinnering. Afmelden kan in elke mail met één klik.',
+    noindex: true,
+    body: () => `
+<h2>Alvast iets doen?</h2>
+<ul>
+<li><a href="/#check">Doe de toeslagencheck</a>: zie in een paar minuten waar je recht op hebt.</li>
+<li><a href="/mijn-buddy/">Mijn Buddy</a>: zet ook je persoonlijke momenten, zoals het einde van je contracten, in je agenda.</li>
+<li><a href="/brief-uitleggen/">Brief gekregen?</a> Plak hem in BriefBuddy en zie wat je moet doen.</li>
+</ul>`,
   },
   {
     slug: '/hulpverleners/',

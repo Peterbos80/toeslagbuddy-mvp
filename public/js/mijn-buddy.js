@@ -109,6 +109,7 @@ ${contractenHtml()}
 <h2 id="mb-a-kop"><span class="mb-nr" aria-hidden="true">3</span> Zet het in je agenda</h2>
 <p>Download alle momenten in één keer. Open het bestand en je agenda zet ze erin: Outlook, de agenda op je iPhone of Mac, en Google Agenda (via Instellingen, Importeren).</p>
 <p class="mb-knoppen"><button type="button" class="knop" data-mb-ics>Alles in mijn agenda (.ics)</button></p>
+<p>Liever een mail? Meld je aan voor <a href="/herinneringen/">herinneringen per e-mail</a> op de vaste momenten van het jaar.</p>
 <details class="mb-meer"><summary>Bewaren, verhuizen of wissen</summary>
 <p>Mijn Buddy staat alleen in deze browser. Maak een kopie om het op een ander apparaat te openen.</p>
 <p class="mb-knoppen"><button type="button" class="knop-licht" data-mb-export>Bewaar als bestand</button>

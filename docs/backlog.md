@@ -93,7 +93,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | AdSense | ◐ script en ads.txt live; wacht op goedkeuring door Google |
 | Buddy Plus / Buddy Familie (abonnement) | ⛔ KvK, vestigingsadres op de site (art. 3:15d BW), voorwaarden, herroepingsrecht, betaalprovider |
 | Zakelijk Start / Pro, gemeente, werkgever | ⛔ KvK |
-| **Prijsproef zonder betaling** (interesse meten) | 🔜 B5: anoniem, zonder te verkopen |
+| **Prijsproef zonder betaling** (interesse meten) | ✅ B5: anoniem, zonder te verkopen |
 
 ## Volgorde (wat ik nu bouw)
 
@@ -101,16 +101,16 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 |---|---|---|---|
 | B0 | Titels en bedragen naar 2027 (huurtoeslag, kinderopvangtoeslag, vermogens- en inkomensgrenzen) | 7 Resultaat: bron en datum | ✅ |
 | B1 | **BriefBuddy voor alle afzenders:** plak de tekst van een brief (of kopieer hem met de camera van je telefoon) → afzender, soort brief, bedragen, data, uiterste datum, wat je moet doen, en direct door naar bezwaarbrief, agenda of rekenhulp. Alles op het apparaat. | 3 Kans 1 (zeer hoog), 5.1 | 🔜 |
-| B2 | Navigatie op behoefte: Toeslagen · Brieven · Vaste lasten · Mijn Buddy · Hulpverleners | 7 Navigatie | 🔜 |
-| B3 | Homepage: één belofte, één primaire knop ("Start gratis check"), voorbeeldresultaat met bron | 7.1 | 🔜 |
-| B4 | Meetplan: events voor check gestart/voltooid, brief uitgelegd/gemaakt, partnerklik per partner; wekelijks KPI-overzicht in het behoeftescan-issue | 10 KPI-dashboard | 🔜 (KPI-cijfers ⛔ GOATCOUNTER_TOKEN) |
-| B5 | Prijsproef zonder betaling: "Zou je hiervoor betalen?" bij herinneringen per mail, documentenkluis en gezinsdeling (anoniem geteld) | 4, 6, 9 week 3–4 | 🔜 |
-| B6 | Hulpverleners: voor wie, welk probleem, gratis lijstcontrole, privacy, pilot aanmelden | 5.2, 7 Zakelijke pagina | 🔜 |
-| B7 | Pagina "Wat kost het? Niets. Zo verdienen we geld" (de prijzenpagina uit het plan) | 7 Prijzen, 11 Affiliate | 🔜 |
+| B2 | Navigatie op behoefte: Toeslagen · Brieven · Vaste lasten · Mijn Buddy · Hulpverleners | 7 Navigatie | ✅ |
+| B3 | Homepage: één belofte, één primaire knop ("Start gratis check"), voorbeeldresultaat met bron | 7.1 | ✅ |
+| B4 | Meetplan: events voor check gestart/voltooid, brief uitgelegd/gemaakt, partnerklik per partner; wekelijks KPI-overzicht in het behoeftescan-issue | 10 KPI-dashboard | ✅ (KPI-cijfers ⛔ GOATCOUNTER_TOKEN) |
+| B5 | Prijsproef zonder betaling: "Zou je hiervoor betalen?" bij herinneringen per mail, documentenkluis en gezinsdeling (anoniem geteld) | 4, 6, 9 week 3–4 | ✅ |
+| B6 | Hulpverleners: voor wie, welk probleem, gratis lijstcontrole, privacy, pilot aanmelden | 5.2, 7 Zakelijke pagina | ✅ |
+| B7 | Pagina "Wat kost het? Niets. Zo verdienen we geld" (de prijzenpagina uit het plan) | 7 Prijzen, 11 Affiliate | ✅ |
 | B8 | SubsidieBuddy, één categorie: verduurzaming (thuisbatterij en einde salderen, ISDE): `/einde-salderen-thuisbatterij/` met rekenhulp | 3, 4 | ✅ |
 | B9 | Vermogensgrens-check 2027 en het voorstel voor 2028: vermogenscheck op `/vermogensgrens-toeslagen/` (2027 en 2026, met herinnering eind november). Voor 2028 is nog niets officieel; de dagelijkse controle zet nieuwe grenzen er vanzelf in | marktonderzoek | ✅ |
 | B10 | VerhuisBuddy: checklist bij verhuizen (gemeente, toeslagen, energie, internet): `/verhuizen-checklist/` met data, agendalinks en afvinklijst | 3 | ✅ |
-| B11 | Herinneringen per e-mail (Brevo gratis, dubbele opt-in) | 5.1 | 🔜 |
+| B11 | Herinneringen per e-mail: `/herinneringen/` (toeslagen, zorgverzekering, vaste lasten), dubbele opt-in via Brevo, adres alleen bij Brevo, limiet tegen misbruik (hash per uur), dagelijkse workflow verstuurt de mails op de vaste momenten | 5.1 | ✅ |
 | B12 | Exposure: widget voor andere sites (`/widget/`, iframe zonder cookies of tracking), WhatsApp-delen (na elke uitkomst), outreach (`docs/outreach.md` met widgetcode). Mails versturen doet de eigenaar | 8.2 | ✅ |
 | B13 | AbonnementenBuddy (lokaal): `/abonnementen-overzicht/` met totaal per maand en jaar, uiterste opzegdatum, herinnering en bespaartips | 3 | ✅ |
 | B14 | Documentenkluis (lokaal, versleuteld op het apparaat) | 5.1 | 🔜 |

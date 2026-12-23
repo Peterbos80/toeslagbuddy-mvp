@@ -240,7 +240,7 @@ export function sectieVan(page) {
   if (s.startsWith('/familie/')) return 'familie';
   if (BESPAREN.includes(s)) return 'deals';
   if (s.startsWith('/hulpverleners/') || s.startsWith('/beheer/')) return 'pro';
-  if (s.startsWith('/mijn-buddy/')) return 'buddy';
+  if (s.startsWith('/mijn-buddy/') || s.startsWith('/herinneringen/')) return 'buddy';
   if (['/brief-uitleggen/', '/brief-van-toeslagen/', '/brief-maken/'].includes(s)) return 'brieven';
   if (s.startsWith('/vraag/')) return 'vraag';
   if (s.startsWith('/zzp')) return 'zzp';

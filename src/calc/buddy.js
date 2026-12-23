@@ -103,6 +103,10 @@ function contractMomenten(p, vandaag) {
   return m;
 }
 
+// De vaste momenten van één jaar voor iemand die toeslag krijgt, zonder
+// persoonlijke gegevens (voor de herinneringsmails)
+export const vasteMomenten = (j) => vanJaar(j, { ...PROFIEL_LEEG, toeslag: true });
+
 // De momenten van vandaag tot en met 12 maanden later, op datum
 export function momenten(profiel = PROFIEL_LEEG, nu = new Date()) {
   const p = { ...PROFIEL_LEEG, ...profiel, contracten: { ...PROFIEL_LEEG.contracten, ...(profiel?.contracten || {}) } };
