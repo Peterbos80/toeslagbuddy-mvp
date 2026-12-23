@@ -87,6 +87,7 @@ export default {
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
         ['/hulpverleners/#check', 'Cliëntenlijst controleren'],
+        ['/widget/', 'Widget voor je website'],
         ['/brief-uitleggen/', 'Brief uitleggen'],
         ['/brief-maken/', 'Bezwaarbrief maken'],
       ],

@@ -408,4 +408,38 @@ ${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'nam
       ['Hoe nauwkeurig is de controle?', 'De controle gebruikt dezelfde rekenregels als de rekenhulpen op de site, met de officiële bedragen. Het is een indicatie: Dienst Toeslagen beslist.'],
     ],
   },
+  {
+    slug: '/widget/',
+    sectie: 'pro',
+    kort: 'Widget voor je website',
+    title: 'Gratis toeslagen-snelcheck voor je eigen website (widget)',
+    description: 'Zet de gratis toeslagen-snelcheck van ToeslagBuddy op de website van je organisatie. Eén regel code, geen cookies, geen tracking, niets opgeslagen.',
+    h1: 'De toeslagen-snelcheck op je eigen website',
+    intro: 'Werk je bij een wijkteam, bibliotheek, schuldhulp, studentenvereniging of ouderenbond? Zet de snelcheck op je eigen website. Bezoekers zien in een paar klikken op welke toeslagen ze misschien recht hebben.',
+    frameZelf: true,
+    body: () => `
+<h2>Zo ziet het eruit</h2>
+<iframe class="widget-voorbeeld" src="/widget/snelcheck/" title="Voorbeeld: toeslagen-snelcheck van ToeslagBuddy" width="100%" height="640" loading="lazy"></iframe>
+
+<h2>Zo zet je hem op je website</h2>
+<p>Kopieer deze code en plak hem op de plek waar de snelcheck moet komen. In de meeste websitebouwers heet dat een HTML-blok of embed.</p>
+<pre class="code-blok"><code id="widget-code">&lt;iframe src="https://www.toeslagbuddy.nl/widget/snelcheck/" title="Toeslagen-snelcheck van ToeslagBuddy" width="100%" height="640" style="border:0;max-width:720px" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+<p><button type="button" class="knop" data-kopieer-van="widget-code">Kopieer de code</button></p>
+
+<h2>Waarom het veilig is voor je bezoekers</h2>
+<ul>
+<li><strong>Gratis, zonder account.</strong> Je hoeft je nergens voor aan te melden.</li>
+<li><strong>Geen cookies, geen tracking, geen advertenties</strong> in de widget. Wat bezoekers aanklikken, blijft op hun eigen apparaat.</li>
+<li><strong>Officiële bedragen.</strong> De snelcheck rekent met de grenzen van Dienst Toeslagen; we controleren ze elke dag.</li>
+<li><strong>Altijd actueel.</strong> Veranderen de regels, dan verandert de widget vanzelf mee. Je hoeft niets bij te werken.</li>
+<li>Klikt iemand door, dan opent ToeslagBuddy in een nieuw tabblad, met de volledige check, uitleg en bronnen.</li>
+</ul>
+<p>Vragen, of liever een andere versie? Mail naar <a href="mailto:info@toeslagbuddy.nl">info@toeslagbuddy.nl</a>.</p>
+<p>Wil je voor een hele cliëntenlijst tegelijk controleren of de toeslagen kloppen? Gebruik dan <a href="/hulpverleners/">ToeslagBuddy voor hulpverleners</a>.</p>`,
+    faq: [
+      ['Kost de widget iets?', 'Nee. De widget is gratis, ook voor organisaties.'],
+      ['Verzamelt de widget gegevens van mijn bezoekers?', 'Nee. De widget gebruikt geen cookies, geen statistieken en geen advertenties. De antwoorden blijven op het apparaat van de bezoeker.'],
+      ['Moet ik de widget bijwerken als de bedragen veranderen?', 'Nee. De widget haalt alles van ToeslagBuddy, dus nieuwe bedragen staan er vanzelf in.'],
+    ],
+  },
 ];

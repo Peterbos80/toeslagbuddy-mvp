@@ -5,6 +5,12 @@ import { teksten, paginaTaal } from './i18n.js';
 
 const T = teksten(paginaTaal()).site.snelcheck;
 const blok = document.querySelector('[data-snelcheck]');
+// In de widget (iframe op een andere site) openen links ToeslagBuddy zelf, in een nieuw tabblad.
+const widget = !!blok?.hasAttribute('data-widget');
+const BASIS = 'https://www.toeslagbuddy.nl';
+const naar = (pad) => (widget ? `${BASIS}${pad.replace(/#.*$/, '')}?ref=widget${pad.includes('#') ? pad.slice(pad.indexOf('#')) : ''}` : pad);
+const doel = widget ? ' target="_blank" rel="noopener"' : '';
+const nieuw = widget ? '<span class="skip"> (opent in nieuw tabblad)</span>' : '';
 
 if (blok) {
   const form = blok.querySelector('form');
@@ -36,8 +42,8 @@ if (blok) {
     const lijst = snelcheck({ ...a, partner: a.partner === 'ja', klasse: Number(a.klasse) });
     window.tbMeet?.('snelcheck-klaar');
     uit.innerHTML = `<h3>${T.uitkomstKop}</h3>
-<ul class="sc-lijst">${lijst.map((r) => `<li class="sc-${r.kans}"><a href="${T.urls[r.id]}"><span class="sc-naam">${T.namen[r.id]}</span><span class="sc-kans">${T.kans[r.kans]}</span></a></li>`).join('')}</ul>
-<p><a class="knop" href="#check" data-sc-verder>${T.verder} →</a></p>
+<ul class="sc-lijst">${lijst.map((r) => `<li class="sc-${r.kans}"><a href="${naar(T.urls[r.id])}"${doel}><span class="sc-naam">${T.namen[r.id]}</span><span class="sc-kans">${T.kans[r.kans]}</span>${nieuw}</a></li>`).join('')}</ul>
+<p><a class="knop" href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>${T.verder} →${nieuw}</a></p>
 <p class="sc-voet">${T.voet}</p>`;
   };
 

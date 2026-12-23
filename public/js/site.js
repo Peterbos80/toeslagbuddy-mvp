@@ -172,6 +172,26 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
   });
 }
 
+// Kopieerknoppen: <button data-kopieer-van="id"> kopieert de tekst van dat element
+document.addEventListener('click', (e) => {
+  const knop = e.target.closest('[data-kopieer-van]');
+  if (!knop) return;
+  const bron = document.getElementById(knop.dataset.kopieerVan);
+  if (!bron) return;
+  const klaar = () => {
+    const oud = knop.textContent;
+    knop.textContent = 'Gekopieerd';
+    setTimeout(() => { knop.textContent = oud; }, 2000);
+  };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(bron.textContent).then(klaar, () => {});
+  else {
+    const r = document.createRange();
+    r.selectNodeContents(bron);
+    getSelection().removeAllRanges();
+    getSelection().addRange(r);
+  }
+});
+
 // Formulieren (contact, pilot, wachtlijst)
 if (document.querySelector('form[data-formulier]')) import('./formulier.js');
 

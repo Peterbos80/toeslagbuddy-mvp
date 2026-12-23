@@ -111,7 +111,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B9 | Vermogensgrens-check 2027 en het voorstel voor 2028: vermogenscheck op `/vermogensgrens-toeslagen/` (2027 en 2026, met herinnering eind november). Voor 2028 is nog niets officieel; de dagelijkse controle zet nieuwe grenzen er vanzelf in | marktonderzoek | ✅ |
 | B10 | VerhuisBuddy: checklist bij verhuizen (gemeente, toeslagen, energie, internet): `/verhuizen-checklist/` met data, agendalinks en afvinklijst | 3 | ✅ |
 | B11 | Herinneringen per e-mail (Brevo gratis, dubbele opt-in) | 5.1 | 🔜 |
-| B12 | Exposure: widget voor andere sites, WhatsApp-delen, outreach | 8.2 | 🔜 |
+| B12 | Exposure: widget voor andere sites (`/widget/`, iframe zonder cookies of tracking), WhatsApp-delen (na elke uitkomst), outreach (`docs/outreach.md` met widgetcode). Mails versturen doet de eigenaar | 8.2 | ✅ |
 | B13 | AbonnementenBuddy (lokaal): opzegtermijnen en prijsverhogingen bijhouden | 3 | 🔜 |
 | B14 | Documentenkluis (lokaal, versleuteld op het apparaat) | 5.1 | 🔜 |
 

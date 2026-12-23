@@ -982,3 +982,11 @@ fieldset.mb-veld legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
   body.sectie-deals [data-verhuizen], body.sectie-deals .partner, body.sectie-deals .kruis, body.sectie-deals .let-op { display: none !important; }
   .vh-stap { break-inside: avoid; }
 }
+
+/* Widget (iframe op andere sites) */
+body.widget { margin: 0; padding: 8px; }
+body.widget .snelcheck { margin: 0; }
+.widget-voet { margin: 10px 4px 0; font-size: .9rem; color: var(--zacht); }
+@media (max-width: 640px) { body.widget .snelcheck { grid-template-columns: 1fr; } }
+.widget-voorbeeld { display: block; width: 100%; max-width: 720px; border: 1px dashed var(--lijn-sterk); border-radius: var(--radius-l); background: var(--vlak); }
+.code-blok { overflow-x: auto; padding: 14px 16px; border-radius: var(--radius-s); background: var(--vlak-2); border: 1px solid var(--lijn); font-size: .9rem; white-space: pre-wrap; word-break: break-all; }

@@ -29,6 +29,15 @@ Spelregels:
   - Brief van Toeslagen uitgelegd: https://www.toeslagbuddy.nl/brief-van-toeslagen/
   - Toeslagen 2027: https://www.toeslagbuddy.nl/toeslagen-2027/
   - Voor hulpverleners (cliëntenlijst in één keer): https://www.toeslagbuddy.nl/hulpverleners/
+  - Brief van wie dan ook uitgelegd (BriefBuddy): https://www.toeslagbuddy.nl/brief-uitleggen/
+  - Verhuischecklist met data: https://www.toeslagbuddy.nl/verhuizen-checklist/
+- **De snelcheck op hun eigen website (widget).** Eén regel code, geen cookies,
+  geen tracking, altijd actuele bedragen. Uitleg en code:
+  https://www.toeslagbuddy.nl/widget/
+
+  ```html
+  <iframe src="https://www.toeslagbuddy.nl/widget/snelcheck/" title="Toeslagen-snelcheck van ToeslagBuddy" width="100%" height="640" style="border:0;max-width:720px" loading="lazy"></iframe>
+  ```
 
 ## Wie je mailt (beste eerst)
 
@@ -86,7 +95,11 @@ Ik denk dat het jullie vrijwilligers tijd kan schelen:
 - er is geen account nodig en de gegevens blijven op het eigen apparaat.
 
 Zouden jullie de site willen noemen op jullie pagina met handige links of
-hulpmiddelen? Laat het me gerust weten als iets niet klopt of beter kan.
+hulpmiddelen? Of zet de snelcheck direct op jullie eigen website: dat is één
+regel code, zonder cookies of tracking, en de bedragen blijven vanzelf
+actueel. Code en uitleg: https://www.toeslagbuddy.nl/widget/
+
+Laat het me gerust weten als iets niet klopt of beter kan.
 
 Met vriendelijke groet,
 Peter Bos

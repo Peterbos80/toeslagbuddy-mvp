@@ -265,6 +265,35 @@ ${zijbalk(page.slug, S)}
   if (!page.noindex) sitemap.push(page);
 }
 
+// Widget: de snelcheck los, om in een iframe op een andere site te zetten
+// (bibliotheek, wijkteam, budgetcoach). Geen kop, geen voet, geen cookies,
+// geen statistieken of advertenties; links openen ToeslagBuddy in een nieuw tabblad.
+{
+  const sc = snelcheckHtml('nl').replace('data-snelcheck hidden', 'data-snelcheck data-widget hidden');
+  const cspWidget = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
+  mkdirSync(join(DIST, 'widget', 'snelcheck'), { recursive: true });
+  writeFileSync(join(DIST, 'widget', 'snelcheck', 'index.html'), `<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${cspWidget}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Toeslagen-snelcheck | ${config.naam}</title>
+<link rel="canonical" href="${config.url}/widget/">
+<link rel="stylesheet" href="/css/site.css?v=${versie}">
+</head>
+<body class="widget">
+<main id="main">
+${sc}
+<p class="widget-voet">Gratis van <a href="${config.url}/?ref=widget" target="_blank" rel="noopener">${config.naam}<span class="skip"> (opent in nieuw tabblad)</span></a>. Je antwoorden blijven op je apparaat.</p>
+</main>
+<script type="module" src="/js/snelcheck.js?v=${versie}"></script>
+</body>
+</html>
+`);
+}
+
 // Oude adressen doorverwijzen (niet in de sitemap)
 for (const [van, naar] of Object.entries(DOORVERWIJZINGEN)) {
   mkdirSync(join(DIST, van), { recursive: true });

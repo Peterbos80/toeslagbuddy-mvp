@@ -71,6 +71,7 @@ export function csp(page) {
     }
     if (config.nieuwsbrief.formAction && origin(config.nieuwsbrief.formAction)) formAction.push(origin(config.nieuwsbrief.formAction));
   }
+  if (page.frameZelf) frame.push("'self'");
   const regels = {
     'default-src': ["'self'"],
     'script-src': script,

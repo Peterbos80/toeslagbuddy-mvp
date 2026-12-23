@@ -77,7 +77,8 @@ test('alleen info@, privacy@ en security@toeslagbuddy.nl staan in de site', { sk
   }
   assert.deepEqual(gevonden, []);
   // En de footer toont info@ op elke pagina
-  for (const f of html) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
+  // (behalve de widget: een losse snelcheck in een iframe op een andere site, zonder kop en voet)
+  for (const f of html.filter((x) => !pad(x).startsWith('/widget/snelcheck/'))) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
 });
 
 test('geen geheime Supabase-sleutel (service_role) in de site', { skip }, () => {
