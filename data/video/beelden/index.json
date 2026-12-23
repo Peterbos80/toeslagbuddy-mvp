@@ -184,5 +184,32 @@
   "fotograaf": "SYG_Anime",
   "fotograafUrl": "https://pixabay.com/users/SYG_Anime-7158719/",
   "gemaakt": "2026-11-28"
+ },
+ "besparen-4": {
+  "bron": "pixabay",
+  "hash": "7d3eefd23dc9",
+  "id": 388479,
+  "url": "https://pixabay.com/videos/id-388479/",
+  "fotograaf": "Suraajm20",
+  "fotograafUrl": "https://pixabay.com/users/Suraajm20-48017103/",
+  "gemaakt": "2026-12-23"
+ },
+ "toeslagen-1": {
+  "bron": "pixabay",
+  "hash": "889c8137fa90",
+  "id": 27094,
+  "url": "https://pixabay.com/videos/id-27094/",
+  "fotograaf": "chuduyen215",
+  "fotograafUrl": "https://pixabay.com/users/chuduyen215-13161249/",
+  "gemaakt": "2026-12-23"
+ },
+ "zorgtoeslag-2": {
+  "bron": "pixabay",
+  "hash": "18e164a12618",
+  "id": 34484,
+  "url": "https://pixabay.com/videos/id-34484/",
+  "fotograaf": "rec_muns",
+  "fotograafUrl": "https://pixabay.com/users/rec_muns-15787888/",
+  "gemaakt": "2026-12-23"
  }
 }

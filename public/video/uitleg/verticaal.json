@@ -5,7 +5,7 @@
   "poster": "/video/uitleg/familie-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 51,
+  "duur": 52,
   "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
   "ai": false,
   "credits": [
@@ -40,7 +40,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "40778b43eb75"
+  "hash": "5827dbc5a78c"
  },
  "besparen": {
   "titel": "Is die korting echt?",
@@ -48,7 +48,7 @@
   "poster": "/video/uitleg/besparen-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 40.2,
+  "duur": 39.9,
   "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
   "ai": false,
   "credits": [
@@ -63,9 +63,15 @@
     "fotograafUrl": "https://pixabay.com/users/elchao-230475/",
     "url": "https://pixabay.com/videos/id-736/",
     "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "Suraajm20",
+    "fotograafUrl": "https://pixabay.com/users/Suraajm20-48017103/",
+    "url": "https://pixabay.com/videos/id-388479/",
+    "platform": "Pixabay"
    }
   ],
-  "hash": "55c004589d42"
+  "hash": "ddb44466c9a4"
  },
  "toeslagen": {
   "titel": "Mis je toeslag?",
@@ -73,10 +79,16 @@
   "poster": "/video/uitleg/toeslagen-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 31.1,
+  "duur": 33.2,
   "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
   "ai": false,
   "credits": [
+   {
+    "fotograaf": "chuduyen215",
+    "fotograafUrl": "https://pixabay.com/users/chuduyen215-13161249/",
+    "url": "https://pixabay.com/videos/id-27094/",
+    "platform": "Pixabay"
+   },
    {
     "fotograaf": "RainMeditateHub",
     "fotograafUrl": "https://pixabay.com/users/RainMeditateHub-51172146/",
@@ -90,7 +102,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "010b43007453"
+  "hash": "98b265b4e879"
  },
  "pro": {
   "titel": "Alle cliënten in één keer gecontroleerd",
@@ -98,7 +110,7 @@
   "poster": "/video/uitleg/pro-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 32.2,
+  "duur": 33,
   "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
   "ai": false,
   "credits": [
@@ -121,7 +133,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "3c05a8959d2e"
+  "hash": "c912f228ffb8"
  },
  "zzp": {
   "titel": "Toeslagbewaker voor zzp’ers",
@@ -146,7 +158,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "4c1b7d8b689f"
+  "hash": "151d9848676a"
  },
  "zorgtoeslag": {
   "titel": "Zorgtoeslag in 1 minuut",
@@ -154,7 +166,7 @@
   "poster": "/video/uitleg/zorgtoeslag-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 21.5,
+  "duur": 23.3,
   "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
   "ai": false,
   "credits": [
@@ -163,9 +175,15 @@
     "fotograafUrl": "https://pixabay.com/users/Life-Of-Vids-1282862/",
     "url": "https://pixabay.com/videos/id-197/",
     "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "rec_muns",
+    "fotograafUrl": "https://pixabay.com/users/rec_muns-15787888/",
+    "url": "https://pixabay.com/videos/id-34484/",
+    "platform": "Pixabay"
    }
   ],
-  "hash": "fabe73b613c7"
+  "hash": "2693ab73ae9a"
  },
  "verpleeghuis": {
   "titel": "Wat kost het verpleeghuis?",
@@ -173,7 +191,7 @@
   "poster": "/video/uitleg/verpleeghuis-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 35.7,
+  "duur": 36.6,
   "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
   "ai": false,
   "credits": [
@@ -190,7 +208,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "bc8265a6e73c"
+  "hash": "11d3bca0b865"
  },
  "na-overlijden": {
   "titel": "Na een overlijden: wat moet er geregeld?",
@@ -198,7 +216,7 @@
   "poster": "/video/uitleg/na-overlijden-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 23.7,
+  "duur": 24.8,
   "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
   "ai": false,
   "credits": [
@@ -215,6 +233,6 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "00d68e052a98"
+  "hash": "f615c340ef8d"
  }
 }
