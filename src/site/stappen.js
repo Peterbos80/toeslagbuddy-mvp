@@ -39,6 +39,7 @@ export const STAP_OP = {
   '/besparen/': 3,
   '/zorgverzekering-overstappen/': 3,
   '/energie-besparen/': 3,
+  '/einde-salderen-thuisbatterij/': 3,
   '/internet-en-mobiel-besparen/': 3,
   '/eigen-risico-berekenen/': 3,
   '/mijn-buddy/': 0,
@@ -149,7 +150,7 @@ ${partnerBlok('energie', 'energie-besparen')}
 <h2>Je maandbedrag: hetzelfde principe als je toeslag</h2>
 <p>Bij toeslagen voorkom je terugbetalen door je voorschot te laten kloppen met je inkomen. Bij energie werkt het net zo: kijk een paar keer per jaar naar je verbruik in de app van je leverancier. Verbruik je meer dan verwacht, verhoog dan je maandbedrag. Zo krijg je geen schrik bij de jaarafrekening.</p>
 <h2>Zonnepanelen: salderen stopt op 1 januari 2027</h2>
-<p>Vanaf 1 januari 2027 mag je de stroom die je teruglevert niet meer wegstrepen tegen de stroom die je gebruikt. Wat je teruglevert, levert dan minder op, en sommige leveranciers rekenen terugleverkosten. Vergelijk daarom niet alleen de prijs per kWh, maar ook de terugleververgoeding en eventuele terugleverkosten. Gebruik je stroom zo veel mogelijk zelf als de zon schijnt.</p>
+<p>Vanaf 1 januari 2027 mag je de stroom die je teruglevert niet meer wegstrepen tegen de stroom die je gebruikt. Wat je teruglevert, levert dan minder op, en sommige leveranciers rekenen terugleverkosten. Vergelijk daarom niet alleen de prijs per kWh, maar ook de terugleververgoeding en eventuele terugleverkosten. Gebruik je stroom zo veel mogelijk zelf als de zon schijnt. <a href="/einde-salderen-thuisbatterij/">Reken uit wat het einde van salderen jou kost</a>, en lees of een thuisbatterij slim is.</p>
 <h2>Besparen zonder over te stappen</h2>
 <ul>
 <li>Zet de verwarming lager als je slaapt of weg bent.</li>
@@ -164,6 +165,82 @@ ${eerlijk}`,
     faq: [
       ['Wat is beter: een vast of een variabel contract?', 'Een vast contract geeft zekerheid over de prijs, maar je zit eraan vast. Een variabel contract kun je altijd opzeggen, maar de prijs kan stijgen en dalen. Vergelijk de totale kosten per jaar voor jouw verbruik.'],
       ['Telt een hogere energierekening mee voor mijn huurtoeslag?', 'Nee. Voor de huurtoeslag tellen alleen de kale huur en een paar servicekosten mee, zoals schoonmaak van gemeenschappelijke ruimtes. Energie telt niet mee.'],
+    ],
+  },
+  {
+    slug: '/einde-salderen-thuisbatterij/',
+    kort: 'Einde salderen',
+    title: 'Einde salderen 2027: wat kost het je, en is een thuisbatterij slim?',
+    description: 'Op 1 januari 2027 stopt de salderingsregeling. Reken uit wat dat jou kost, lees waar je op let bij terugleverkosten en wanneer een thuisbatterij of zelf meer stroom gebruiken loont. Met de officiële regels.',
+    h1: 'Einde salderen: wat betekent het voor jou?',
+    intro: 'Op 1 januari 2027 stopt de salderingsregeling. Wat je met je zonnepanelen teruglevert, mag je dan niet meer wegstrepen tegen wat je gebruikt. Reken hier uit wat dat jou kost, en wat je eraan kunt doen.',
+    script: ['salderen-app.js'],
+    body: () => `
+<section class="helder-blok" data-salderen aria-labelledby="sal-kop">
+<h2 id="sal-kop">Reken uit wat het einde van salderen jou kost</h2>
+<p>Pak je laatste jaarafrekening en je (nieuwe) energiecontract erbij. Alles wat je invult, blijft op je apparaat.</p>
+<form class="bm-app" novalidate>
+<div class="mb-velden">
+<div class="mb-veld"><label for="sal-terug">Teruggeleverd aan het net, per jaar (kWh)</label><input id="sal-terug" name="terug" inputmode="decimal" autocomplete="off" required placeholder="bijv. 2500"><small>Op je jaarafrekening: "teruglevering".</small></div>
+<div class="mb-veld"><label for="sal-afname">Van het net afgenomen, per jaar (kWh)</label><input id="sal-afname" name="afname" inputmode="decimal" autocomplete="off" required placeholder="bijv. 3500"><small>Op je jaarafrekening: "levering" of "verbruik", normaal en dal samen.</small></div>
+<div class="mb-veld"><label for="sal-prijs">Je stroomprijs per kWh, inclusief belasting (€)</label><input id="sal-prijs" name="prijs" inputmode="decimal" autocomplete="off" required placeholder="bijv. 0,28"><small>Leveringstarief plus energiebelasting en btw.</small></div>
+<div class="mb-veld"><label for="sal-vergoeding">Terugleververgoeding per kWh vanaf 2027 (€)</label><input id="sal-vergoeding" name="vergoeding" inputmode="decimal" autocomplete="off" required placeholder="bijv. 0,05"><small>Staat in je contract of het aanbod van je leverancier.</small></div>
+<div class="mb-veld"><label for="sal-kosten">Terugleverkosten per kWh (€) <small>(optioneel)</small></label><input id="sal-kosten" name="kosten" inputmode="decimal" autocomplete="off" placeholder="bijv. 0,02"><small>Vanaf 2027 moet dit op je factuur staan.</small></div>
+<div class="mb-veld"><label for="sal-extra">Hoeveel kWh kun je per jaar extra zelf gebruiken? <small>(optioneel)</small></label><input id="sal-extra" name="extra" inputmode="decimal" autocomplete="off" placeholder="bijv. 800"><small>Met een thuisbatterij, of door overdag te wassen en te laden.</small></div>
+<div class="mb-veld"><label for="sal-batterij">Prijs van een thuisbatterij, inclusief installatie (€) <small>(optioneel)</small></label><input id="sal-batterij" name="batterij" inputmode="decimal" autocomplete="off" placeholder="bijv. 4000"></div>
+</div>
+<p><button class="knop" type="submit">Reken uit</button></p>
+</form>
+<div data-salderen-uitkomst aria-live="polite"></div>
+</section>
+${partnerBlok('energie', 'einde-salderen')}
+<h2>Wat verandert er op 1 januari 2027?</h2>
+<ul>
+<li><strong>Tot en met 31 december 2026</strong> streep je de stroom die je teruglevert weg tegen de stroom die je gebruikt. Daarover betaal je geen stroomkosten, netwerkkosten en energiebelasting.</li>
+<li><strong>Vanaf 1 januari 2027</strong> mag dat niet meer. Je kunt wel blijven terugleveren, en voor alle stroom die je teruglevert krijg je een <strong>vergoeding</strong> van je energieleverancier.</li>
+<li><strong>Tot 2030</strong> moet die vergoeding minimaal 50% van het kale leveringstarief zijn (het stroomtarief zonder belastingen). Hoe hoog precies, hangt af van je contract.</li>
+<li>Stroom die je <strong>zelf opwekt en direct gebruikt</strong>, blijft het voordeligst: daarover betaal je geen belastingen en geen terugleverkosten.</li>
+</ul>
+<h2>Terugleverkosten: hier let je op</h2>
+<p>Veel leveranciers rekenen kosten voor het terugleveren van stroom. Dat mogen alleen kosten zijn die de leverancier echt maakt. Vanaf 1 januari 2027 moet je leverancier bij een aanbod uitleggen hoe de terugleverkosten worden berekend, en op je factuur zetten hoeveel ze per teruggeleverde kWh waren. De vergoeding en de kosten worden tegen elkaar weggestreept; zijn de kosten hoger, dan kost terugleveren je geld. De Autoriteit Consument en Markt (ACM) houdt hier toezicht op.</p>
+<p><strong>Tip:</strong> vergelijk contracten dus niet alleen op de prijs per kWh, maar ook op de terugleververgoeding en de terugleverkosten. Vul ze hierboven in om contracten naast elkaar te zetten.</p>
+<h2>Is een thuisbatterij slim?</h2>
+<p>Met een thuisbatterij bewaar je stroom van overdag voor 's avonds. Zo gebruik je meer van je eigen stroom en lever je minder terug. Wat dat oplevert, hangt af van het verschil tussen je stroomprijs en je netto terugleververgoeding: de rekenhulp hierboven rekent het voor je uit.</p>
+<ul>
+<li><strong>Dubbele energiebelasting:</strong> zonder salderen zou je energiebelasting kunnen betalen over stroom die je alleen in je batterij opslaat en weer teruglevert. Vanaf 1 januari 2027 kunnen energieleveranciers dat voorkomen, als ze met je slimme meter kunnen aantonen welke stroom alleen is opgeslagen en weer teruggeleverd. Niet elke leverancier kan dat al op 1 januari. <strong>Vraag je leverancier of hij dit doet</strong> voordat je een batterij koopt.</li>
+<li><strong>Goedkoper alternatief:</strong> zet de wasmachine, vaatwasser of het laden van je auto overdag aan, als de zon schijnt. Dat kost niets en werkt net zo: meer eigen stroom gebruiken.</li>
+</ul>
+<h2>Huur je een woning met zonnepanelen van je verhuurder?</h2>
+<p>Volgens onderzoek van het ministerie van VRO, Aedes en de Woonbond hebben huurders met zonnepanelen na het einde van salderen meestal een financieel nadeel: de servicekosten voor de panelen blijven gelijk, terwijl de opbrengst daalt. Gebruik je stroom zo veel mogelijk overdag. Vraag je verhuurder of de servicekosten voor de zonnepanelen nog redelijk zijn; kom je er samen niet uit, dan kun je naar de Huurcommissie.</p>
+<h2>Subsidies en goedkope leningen voor verduurzamen</h2>
+<ul>
+<li><strong>Zonnepanelen:</strong> daarvoor is geen subsidie, maar je betaalt sinds 2023 <strong>0% btw</strong> op zonnepanelen en de installatie op je woning.</li>
+<li><strong>Warmtepomp:</strong> met de ISDE-subsidie krijg je tot 30% van de kosten terug, minimaal € 500 als je warmtepomp op de apparatenlijst staat. Vanaf 2027 krijg je € 200 extra voor een slimme warmtepomp.</li>
+<li><strong>Isolatie:</strong> ook voor isolatie (spouwmuur, dak, vloer, HR++-glas) is er ISDE-subsidie, met een vast bedrag per vierkante meter.</li>
+<li><strong>Lenen:</strong> met de Energiebespaarlening van het Nationaal Warmtefonds leen je tegen een lage rente; met een laag inkomen of zonder leenruimte betaal je geen rente. De combinatielening is voor eigenaren die op basis van hun inkomen niet kunnen lenen: geen rente en de eerste 5 jaar niet aflossen.</li>
+<li><strong>Laag inkomen?</strong> Veel gemeenten hebben energiecoaches en -fixers (via het Energiehuis) die gratis helpen met tochtstrips, radiatorfolie en bespaaradvies. Vraag ernaar bij je gemeente. Zie ook <a href="/regelingen-laag-inkomen/">regelingen bij een laag inkomen</a>.</li>
+</ul>
+<p>Aanvragen doe je bij de Rijksdienst voor Ondernemend Nederland (RVO) of het Nationaal Warmtefonds. ToeslagBuddy legt alleen uit en verdient niets aan subsidies.</p>
+<h2>Bronnen</h2>
+<ul class="bronnen-lijst">
+<li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling" rel="noopener">Rijksoverheid: Salderingsregeling</a></li>
+<li><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/dubbele-belasting-thuisbatterijen-te-voorkomen-vanaf-2027" rel="noopener">Rijksoverheid: Dubbele belasting thuisbatterijen te voorkomen vanaf 2027 (7 december 2026)</a></li>
+<li><a href="https://www.rijksoverheid.nl/actueel/nieuws/2025/05/30/einde-salderingsregeling-nadelig-effect-voor-huurders-van-corporatiewoningen" rel="noopener">Rijksoverheid: Einde salderingsregeling, nadelig effect voor huurders (30 mei 2025)</a></li>
+<li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/vraag-en-antwoord/energie-thuis/krijg-ik-subsidie-voor-zonnepanelen" rel="noopener">Rijksoverheid: Krijg ik subsidie voor zonnepanelen?</a></li>
+<li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/vraag-en-antwoord/energie-thuis/krijg-ik-subsidie-voor-een-warmtepomp" rel="noopener">Rijksoverheid: Krijg ik subsidie voor een warmtepomp?</a></li>
+<li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/vraag-en-antwoord/energie-thuis/subsidie-isolatie-huis" rel="noopener">Rijksoverheid: Subsidie voor het isoleren van je huis</a></li>
+<li><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/euro960-miljoen-om-energierekening-huishoudens-en-kleine-ondernemers-te-verlagen" rel="noopener">Rijksoverheid: € 960 miljoen om de energierekening te verlagen (16 december 2026)</a></li>
+</ul>
+<p class="subtiel">Gecontroleerd op 23 december 2026.</p>
+${buddyTip('de einddatum van je energiecontract')}
+${eerlijk}`,
+    faq: [
+      ['Wanneer stopt de salderingsregeling?', 'Op 1 januari 2027. Tot en met 31 december 2026 mag je de stroom die je teruglevert nog wegstrepen tegen de stroom die je gebruikt.'],
+      ['Wat krijg ik vanaf 2027 voor stroom die ik teruglever?', 'Een terugleververgoeding van je energieleverancier. Tot 2030 is die minimaal 50% van het kale leveringstarief (zonder belastingen). Je leverancier mag daar terugleverkosten van aftrekken, alleen voor kosten die hij echt maakt.'],
+      ['Wat zijn terugleverkosten?', 'Kosten die je energieleverancier rekent voor het verwerken van de stroom die je teruglevert. Vanaf 2027 moet de leverancier uitleggen hoe ze worden berekend en ze per kWh op je factuur zetten. Zijn ze hoger dan je vergoeding, dan kost terugleveren je geld.'],
+      ['Betaal ik met een thuisbatterij dubbele energiebelasting?', 'Dat kan, maar vanaf 1 januari 2027 kunnen energieleveranciers het voorkomen als ze met je slimme meter aantonen welke stroom alleen is opgeslagen en weer teruggeleverd. Vraag je leverancier of hij dat doet voordat je een batterij koopt.'],
+      ['Is er subsidie voor zonnepanelen of een thuisbatterij?', 'Voor zonnepanelen is er geen subsidie, maar je betaalt 0% btw op de panelen en de installatie op je woning. Voor een warmtepomp en isolatie is er wel ISDE-subsidie. Lenen kan goedkoop met de Energiebespaarlening van het Nationaal Warmtefonds.'],
+      ['Lonen zonnepanelen nog na 2027?', 'Volgens de Rijksoverheid wel: zonnepanelen gaan gemiddeld 25 jaar mee en verdienen zich ruim binnen die tijd terug, ook zonder salderen. De terugverdientijd kan wel langer worden, vooral als je weinig van je eigen stroom zelf gebruikt.'],
     ],
   },
   {

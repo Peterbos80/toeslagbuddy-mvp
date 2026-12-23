@@ -271,6 +271,7 @@ ${alleCheckLink}`,
 <tr><th scope="row">Extra voor alleenstaande ouders</th><td>${euro(K.alleenstaandeOuderkop)}</td></tr>
 </tbody></table></div>
 <p>Je krijgt het maximale bedrag tot een inkomen van ${euro(K.drempelinkomenAlleen)} (alleenstaande ouder) of ${euro(K.drempelinkomenPartner)} (met toeslagpartner). Daarboven gaat er ${pct(K.afbouwpercentage)} van het meerdere inkomen af.</p>
+${HJ > JAAR ? `<p class="let-op"><strong>Wat verandert er in ${HJ}?</strong> Het kindgebonden budget gaat iets omhoog voor alleenstaande ouders met een inkomen tot € 30.910 en voor ouders met een toeslagpartner met een inkomen tot € 40.560. Met een hoger inkomen krijg je wat minder. De precieze bedragen voor ${HJ} zijn nog niet gepubliceerd; tot die tijd rekenen we met de bedragen van ${JAAR}. In <a href="https://mijn.toeslagen.nl" rel="noopener">Mijn toeslagen</a> zie je wat je in ${HJ} krijgt. Bron: <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027" rel="noopener">Rijksoverheid, 16 december 2026</a>.</p>` : ''}
 
 <h2>Kindgebonden budget per maand bij jouw inkomen</h2>
 <p>Bedragen per maand voor kinderen jonger dan 12 jaar.</p>
@@ -335,8 +336,16 @@ ${tabel(['Gezamenlijk inkomen', 'Eerste kind', 'Tweede en volgende kind'], [
 <li>Er is geen vermogensgrens voor kinderopvangtoeslag.</li>
 </ul>
 <p class="let-op"><strong>Op tijd aanvragen:</strong> vraag kinderopvangtoeslag aan binnen 3 maanden na de maand waarin de opvang begint. Anders loop je toeslag mis.</p>
+<h2>Na ${HJ}: kinderopvangtoeslag verdwijnt in 2029 (voorstel)</h2>
+<ul>
+<li><strong>2028:</strong> het kabinet verhoogt de toeslag voor meer inkomens. Het nieuwe stelsel wordt dat jaar op kleine schaal getest.</li>
+<li><strong>2029:</strong> de kinderopvangtoeslag verdwijnt. De overheid betaalt dan <strong>95,6% van de kosten tot de maximale uurprijs</strong> rechtstreeks aan de opvang, voor alle werkende ouders, ongeacht het inkomen. Je meldt je één keer aan; Dienst Toeslagen regelt de rest met de opvang. Terugbetalen omdat je inkomen anders was, hoort daarmee bij het verleden.</li>
+<li><strong>Laag inkomen:</strong> gemeenten mogen vanaf 2028 zelf ouders extra helpen, en de kosten zelfs helemaal vergoeden.</li>
+</ul>
+<p class="subtiel">Dit is een wetsvoorstel (aangeboden aan de Tweede Kamer op 16 december 2026). De Tweede en Eerste Kamer moeten nog instemmen. Bron: <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/kabinet-schaft-kinderopvangtoeslag-definitief-af-en-maakt-kinderopvang-bijna-gratis-voor-werkende-ouders" rel="noopener">Rijksoverheid, 16 december 2026</a>. Tot die tijd geldt de kinderopvangtoeslag zoals hierboven: geef wijzigingen in inkomen en opvanguren op tijd door.</p>
 ${alleCheckLink}`,
     faq: [
+      ['Wordt de kinderopvangtoeslag afgeschaft?', 'Volgens een wetsvoorstel van het kabinet wel, per 1 januari 2029. De overheid betaalt dan 95,6% van de kosten tot de maximale uurprijs rechtstreeks aan de opvang, voor alle werkende ouders. De Tweede en Eerste Kamer moeten nog instemmen. Tot die tijd blijft de kinderopvangtoeslag bestaan.'],
       [`Hoeveel kinderopvangtoeslag krijg ik in ${HJ}?`, `Tot een gezamenlijk inkomen van ${euro(ON.inkomenMaximaalPercentage)} krijg je 96% van de maximale uurprijs. Voor dagopvang is dat ${e2(ON.maxUurprijs.dagopvang * 0.96)} per uur.`],
       ['Is er een inkomensgrens voor kinderopvangtoeslag?', `Nee. Ook met een hoog inkomen krijg je een deel vergoed: in ${HJ} minimaal ${pctKot(KOT_LAAGST[0])} voor het eerste kind en ${pctKot(KOT_LAAGST[1])} voor volgende kinderen.`],
       ['Telt vermogen mee voor de kinderopvangtoeslag?', 'Nee, voor kinderopvangtoeslag geldt geen vermogensgrens.'],

@@ -23,9 +23,11 @@ Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek i
 
 ## 30-dagenplan (vanaf 23 december 2026): commerciëler, niet groter
 
-**Doel:** eerst bewijzen dat de bestaande basis **€ 1.000–1.500 per maand** oplevert. Bovengrens voorlopig
-**€ 18.000–19.000 omzet per jaar** (onder de KOR-grens van € 20.000). **Feature-stop:** geen nieuwe onderdelen
-tot er betalende vraag is aangetoond; alleen afmaken wat getest wordt (BriefBuddy) en wat verkoopt.
+**Doel:** eerst bewijzen dat de basis **€ 1.000–1.500 per maand** oplevert. Bovengrens voorlopig
+**€ 18.000–19.000 omzet per jaar** (onder de KOR-grens van € 20.000).
+**Besluit van de eigenaar (23 december 2026): het hele businessplan wordt uitgevoerd, ook met een chatfunctie.**
+De dagelijkse werksessie werkt de volgorde B8–B14 hieronder af, naast het 30-dagenplan. Wat geld kost of
+een KvK nodig heeft (betaalde abonnementen, facturen) blijft ⛔.
 
 | Week | Wat | Wie | Status |
 |---|---|---|---|
@@ -34,7 +36,8 @@ tot er betalende vraag is aangetoond; alleen afmaken wat getest wordt (BriefBudd
 | 1 | Actualiteit: 2027 op alle pagina's met officiële bedragen, automatische controle elke 6 uur | Claude | ✅ |
 | 1 | Analytics: stappen in de klantreis (`funnel-…`), partnerklik per partner en plek, BriefBuddy per soort brief | Claude | ✅ (cijfers in het weekrapport ⛔ `GOATCOUNTER_TOKEN`) |
 | 2 | BriefBuddy testen: live op `/brief-uitleggen/` met prijsproef "€ 2,99 per maand?" | Claude | ✅ |
-| 2 | Familie testen: prijsproef op `/familie/` (gedeelde administratie voor familie) | Claude | 🔜 |
+| 2 | Familie testen: prijsproef op `/familie/` (gedeelde administratie voor familie) | Claude | ✅ |
+| 2 | **Chat met Helder op elke pagina:** vragen, berekenen en geplakte brieven uitleggen, zonder server en zonder taalmodel | Claude | ✅ |
 | 2 | Betaalde interesse meten: knoppen `interesse-…` in GoatCounter | Claude | ✅ |
 | 3 | 20 bewindvoerders en budgetcoaches benaderen, demo aanbieden | **jij** (mails staan klaar in [outreach.md](outreach.md) en [validatie-bewindvoerders.md](validatie-bewindvoerders.md)) | ⛔ |
 | 3 | Pilotaanmelding op `/hulpverleners/#pilot` (gratis pilot, met peiling "wat is het je waard?") | Claude | ✅ |
@@ -104,13 +107,13 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B5 | Prijsproef zonder betaling: "Zou je hiervoor betalen?" bij herinneringen per mail, documentenkluis en gezinsdeling (anoniem geteld) | 4, 6, 9 week 3–4 | 🔜 |
 | B6 | Hulpverleners: voor wie, welk probleem, gratis lijstcontrole, privacy, pilot aanmelden | 5.2, 7 Zakelijke pagina | 🔜 |
 | B7 | Pagina "Wat kost het? Niets. Zo verdienen we geld" (de prijzenpagina uit het plan) | 7 Prijzen, 11 Affiliate | 🔜 |
-| B8 | SubsidieBuddy, één categorie: verduurzaming (thuisbatterij en einde salderen, ISDE) | 3, 4 | 💡 |
-| B9 | Vermogensgrens-check 2027 en het voorstel voor 2028 | marktonderzoek | 💡 |
-| B10 | VerhuisBuddy: checklist bij verhuizen (gemeente, toeslagen, energie, internet) | 3 | 💡 |
-| B11 | Herinneringen per e-mail (Brevo, dubbele opt-in), alleen als B5 interesse laat zien | 5.1 | 💡 |
-| B12 | Exposure: widget voor andere sites, WhatsApp-delen, outreach | 8.2 | 💡 |
-| B13 | AbonnementenBuddy (lokaal): opzegtermijnen en prijsverhogingen bijhouden | 3 | 💡 |
-| B14 | Documentenkluis (lokaal, versleuteld op het apparaat), alleen na B5 | 5.1 | 💡 |
+| B8 | SubsidieBuddy, één categorie: verduurzaming (thuisbatterij en einde salderen, ISDE): `/einde-salderen-thuisbatterij/` met rekenhulp | 3, 4 | ✅ |
+| B9 | Vermogensgrens-check 2027 en het voorstel voor 2028 | marktonderzoek | 🔜 |
+| B10 | VerhuisBuddy: checklist bij verhuizen (gemeente, toeslagen, energie, internet) | 3 | 🔜 |
+| B11 | Herinneringen per e-mail (Brevo gratis, dubbele opt-in) | 5.1 | 🔜 |
+| B12 | Exposure: widget voor andere sites, WhatsApp-delen, outreach | 8.2 | 🔜 |
+| B13 | AbonnementenBuddy (lokaal): opzegtermijnen en prijsverhogingen bijhouden | 3 | 🔜 |
+| B14 | Documentenkluis (lokaal, versleuteld op het apparaat) | 5.1 | 🔜 |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

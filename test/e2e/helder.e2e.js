@@ -15,8 +15,8 @@ after(async () => {
 
 async function vraag(p, wortel, v) {
   const n = await p.locator(`${wortel} .hb-helder`).count();
-  await p.locator(`${wortel} input`).fill(v);
-  await p.locator(`${wortel} input`).press('Enter');
+  await p.locator(`${wortel} textarea`).fill(v);
+  await p.locator(`${wortel} textarea`).press('Enter');
   await p.locator(`${wortel} .hb-helder`).nth(n).waitFor();
   return tekst(p.locator(`${wortel} .hb-helder`).nth(n));
 }

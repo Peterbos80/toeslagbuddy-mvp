@@ -47,7 +47,7 @@ const moment = (r, t) => ({
 function uitkomst(r) {
   if (r.leeg) return '<p class="melding" role="alert">Plak eerst de tekst van je brief (minstens een paar zinnen).</p>';
   const kop = r.soort
-    ? `<h2 tabindex="-1" data-bu-kop>${esc(r.soort.naam)}${r.afzender ? ` <span class="bu-van">van ${esc(r.afzender.naam)}</span>` : ''}</h2>`
+    ? `<h2 tabindex="-1" data-bu-kop>${esc(r.soort.naam)}${r.afzender && !/ van /i.test(r.soort.naam) ? ` <span class="bu-van">van ${esc(r.afzender.naam)}</span>` : ''}</h2>`
     : `<h2 tabindex="-1" data-bu-kop>${r.afzender ? `Brief van ${esc(r.afzender.naam)}` : 'We herkennen deze brief niet zeker'}</h2>`;
   const twijfel = r.zekerheid !== 'hoog' ? `<p class="subtiel">${r.soort ? 'Waarschijnlijk' : 'Niet zeker'}: controleer de titel bovenaan je brief. Klopt dit niet, plak dan meer van de brief (vooral het begin).</p>` : '';
   const feiten = [];

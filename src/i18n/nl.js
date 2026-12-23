@@ -80,6 +80,7 @@ export default {
         ['/zorgverzekering-overstappen/', 'Zorgverzekering'],
         ['/eigen-risico-berekenen/', 'Eigen risico'],
         ['/energie-besparen/', 'Energie'],
+        ['/einde-salderen-thuisbatterij/', 'Einde salderen'],
         ['/internet-en-mobiel-besparen/', 'Internet en mobiel'],
       ],
       pro: [
@@ -140,6 +141,7 @@ export default {
         ['/zorgverzekering-overstappen/', `Zorgverzekering ${JAAR + 1}`],
         ['/eigen-risico-berekenen/', 'Vrijwillig eigen risico: loont het?'],
         ['/energie-besparen/', 'Energie goedkoper'],
+        ['/einde-salderen-thuisbatterij/', 'Einde salderen en thuisbatterij'],
         ['/internet-en-mobiel-besparen/', 'Internet en mobiel goedkoper'],
         ['/mijn-buddy/', 'Mijn Buddy: je momenten en herinneringen'],
       ]],

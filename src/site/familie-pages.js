@@ -254,7 +254,7 @@ ${veldEuro('kostenZonderVerhoging', 'Kosten voor genees- en heelkundige hulp', '
       title: `Eigen bijdrage Wmo ${wmo.jaar}: wat betaal je en wat verandert er?`,
       description: `De eigen bijdrage voor hulp via de gemeente (Wmo) is in ${wmo.jaar} maximaal ${b(wmo, 'abonnementstarief')} per maand. Zie of je ouder moet betalen, en wat het plan voor een inkomensafhankelijke bijdrage inhoudt.`,
       h1: 'Eigen bijdrage Wmo',
-      intro: `Krijgt je ouder hulp via de gemeente, zoals huishoudelijke hulp of een traplift? In ${wmo.jaar} betaal je daarvoor een vast bedrag. Er ligt een plan om dat te veranderen.`,
+      intro: `Krijgt je ouder hulp via de gemeente, zoals huishoudelijke hulp of een traplift? In ${wmo.jaar} betaal je daarvoor een vast bedrag. Vanaf 2028 hangt de bijdrage naar verwachting af van inkomen en vermogen.`,
       regelIds: [wmo.id],
       formulier: `
 ${veldKeuze('partner', 'Woont je ouder samen met een partner?', [['nee', 'Nee, alleen'], ['ja', 'Ja']], { gekozen: 'nee' })}
@@ -269,9 +269,11 @@ ${veldEuro('inkomen', 'Jaarinkomen van het huishouden (voor het plan)', 'Alleen 
 <li>Sommige gemeenten vragen geen bijdrage van mensen met een laag inkomen. Vraag dit na bij de gemeente.</li></ul>
 <div class="f-kern"><h2>Het plan: een bijdrage naar inkomen en vermogen</h2><ul>
 <li>Het kabinet wil de vaste bijdrage vervangen door een bijdrage die afhangt van inkomen en vermogen.</li>
-<li><strong>Dit gaat niet in op 1 januari 2027.</strong> De ingangsdatum is uitgesteld en de Tweede en Eerste Kamer moeten nog instemmen.</li>
+<li><strong>De Tweede Kamer stemde op 17 december 2026 in.</strong> De nieuwe bijdrage gaat naar verwachting in op <strong>1 januari 2028</strong>; de Eerste Kamer moet nog stemmen. In 2027 blijft het vaste bedrag gelden.</li>
+<li>De bijdrage wordt berekend met het inkomen en vermogen van <strong>2 jaar eerder</strong>. Voor 2028 telt dus je inkomen en vermogen van 2026.</li>
 <li>In het voorstel: ${euro(wmo.plan.bedragen.minimum.waarde)} per maand bij een inkomen tot ongeveer ${euro(wmo.plan.bedragen.grensAlleen.waarde, 0)} (alleenstaand) of ${euro(wmo.plan.bedragen.grensMeer.waarde, 0)} (met meer personen), oplopend tot maximaal ${euro(wmo.plan.bedragen.maximum.waarde, 0)} per maand vanaf ongeveer ${euro(wmo.plan.bedragen.maxVanafAlleen.waarde, 0)} of ${euro(wmo.plan.bedragen.maxVanafMeer.waarde, 0)}.</li></ul>${bronLink('ro-wmo-2027', 'Rijksoverheid: plan en uitstel')} ${bronLink('ro-wmo', 'Rijksoverheid: eigen bijdrage Wmo')}</div>
-<p>Zodra het plan wet is en de bedragen vaststaan, passen we deze pagina aan.</p>`,
+<p>Gemeenten kunnen besluiten mensen met een laag inkomen geen bijdrage te laten betalen, en bij financiële problemen kan er een uitzondering komen. De bijdrage stapelt niet met de eigen bijdrage voor beschermd wonen of de Wlz, en je betaalt nooit meer dan de kostprijs van bijvoorbeeld een scootmobiel of traplift.</p>
+<p>Zodra de wet definitief is en de bedragen vaststaan, passen we deze pagina aan.</p>`,
       faq: [],
     }),
   ];

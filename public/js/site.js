@@ -148,6 +148,30 @@ if (lijst) {
   zoek.addEventListener('input', pas);
 }
 
+// Chat met Helder: knop rechtsonder op elke pagina (niet waar Helder al groot op de pagina staat)
+const VERSIE = new URL(import.meta.url).searchParams.get('v') || '';
+if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vraagbaak]:not([data-compact])') && !location.pathname.startsWith('/beheer/') && !document.body.classList.contains('zonder-chat')) {
+  const chatKnop = document.createElement('button');
+  chatKnop.type = 'button';
+  chatKnop.className = 'chat-knop';
+  chatKnop.setAttribute('aria-haspopup', 'dialog');
+  chatKnop.setAttribute('aria-expanded', 'false');
+  chatKnop.setAttribute('aria-controls', 'chat-paneel');
+  chatKnop.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 6.5a1.5 1.5 0 1 0 0 .01Zm5 0a1.5 1.5 0 1 0 0 .01Zm5 0a1.5 1.5 0 1 0 0 .01Z"/></svg><span>Vraag het Helder</span>';
+  document.body.append(chatKnop);
+  let bezig = false;
+  chatKnop.addEventListener('click', async () => {
+    if (bezig) return;
+    bezig = true;
+    try {
+      const { wissel } = await import(`./chat.js?v=${VERSIE}`);
+      await wissel(chatKnop);
+    } finally {
+      bezig = false;
+    }
+  });
+}
+
 // Formulieren (contact, pilot, wachtlijst)
 if (document.querySelector('form[data-formulier]')) import('./formulier.js');
 

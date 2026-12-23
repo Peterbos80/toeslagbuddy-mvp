@@ -2,9 +2,10 @@
 // Antwoorden komen uit de gecontroleerde teksten van de site (vraagbaak-index.json)
 // en uit de rekenmotor. Niets wordt opgeslagen of verstuurd; alleen bij inspreken
 // zet de browser zelf spraak om in tekst (in Chrome gebeurt dat via Google).
-import { maakZoeker, beantwoord } from './vraagbaak.js';
+import { maakZoeker, beantwoord, lijktBsn } from './vraagbaak.js';
 import { euro } from './toeslagen.js';
-import { datumTekst } from './buddy.js';
+import { datumTekst, googleAgendaUrl } from './buddy.js';
+import { leesBrief } from './brieflezer.js';
 import { onderwerpenIn } from './onderwerpen.js';
 
 const versie = new URL(import.meta.url).searchParams.get('v') || '';
@@ -64,6 +65,48 @@ function briefHtml(b) {
   return `<div class="hb-reken"><p class="hb-reken-kop">Bezwaar of herziening</p>${termijn}${extra}<p><a class="knop" href="${esc(b.url)}">Maak je brief in 2 minuten →</a></p></div>`;
 }
 
+// Een geplakte brief herkennen: lang, of met de vaste onderdelen van een brief
+export function lijktBrief(tekst) {
+  if (tekst.length < 160) return false;
+  const regels = tekst.split(/\n/).filter((r) => r.trim()).length;
+  return regels >= 3 || /\b(geachte|beste heer|beste mevrouw|met vriendelijke groet|dagtekening|ons kenmerk|uw kenmerk|betalingskenmerk|referentienummer|aanslagnummer|vervaldatum)\b/i.test(tekst);
+}
+
+// Een korte vraag over een brief van een andere afzender ("aanmaning van het CJIB")
+const BRIEFWOORD = /\b(brief|aanmaning|herinnering|aanslag|beschikking|boete|acceptgiro|rekening|nota|incasso|deurwaarder|dwangbevel|jaaroverzicht|jaarafrekening|besluit)\b/i;
+function briefVraag(tekst) {
+  if (!BRIEFWOORD.test(tekst)) return null;
+  const r = leesBrief(tekst);
+  if (r.leeg || !r.afzender || r.afzender.id === 'toeslagen' || !r.soort) return null;
+  return r;
+}
+
+const wanneer = (d) => (d < 0 ? 'deze datum is voorbij: neem vandaag contact op met de afzender' : d === 0 ? 'dat is vandaag' : d === 1 ? 'dat is morgen' : `nog ${d} dagen`);
+
+function briefUitlegHtml(r, { geplakt, bsn }) {
+  if (r.leeg) return '<p>Plak de tekst van je brief (minstens een paar zinnen), dan leg ik hem uit.</p>';
+  const delen = [];
+  if (bsn) delen.push('<p class="subtiel"><strong>Let op:</strong> in de tekst stond een nummer dat op een BSN lijkt. Ik heb het niet gebruikt en niets bewaard. Je hoeft je BSN hier nooit te geven.</p>');
+  const kop = r.soort ? `${r.soort.naam}${r.afzender && !/ van /i.test(r.soort.naam) ? ` van ${r.afzender.naam}` : ''}` : r.afzender ? `Brief van ${r.afzender.naam}` : 'Ik herken deze brief niet zeker';
+  delen.push(`<p class="hb-kop">${esc(kop)}</p>`);
+  if (r.zekerheid !== 'hoog' && geplakt) delen.push('<p class="subtiel">Controleer de titel bovenaan je brief. Herken ik hem niet goed, plak dan het begin van de brief.</p>');
+  if (r.soort?.spoed) delen.push('<p><strong>Snel handelen:</strong> hoe eerder je reageert, hoe minder extra kosten.</p>');
+  if (r.soort) delen.push(`<p>${esc(r.soort.betekenis)}</p>`);
+  for (const t of r.termijnen) {
+    const agenda = t.dagenOver >= 0 ? ` <a href="${esc(googleAgendaUrl({ datum: t.datum, titel: `${t.label}: ${r.soort?.naam || 'brief'}`, tekst: 'Uitleg: toeslagbuddy.nl/brief-uitleggen/', url: '/brief-uitleggen/' }, location.origin))}" target="_blank" rel="noopener">Zet in Google Agenda<span class="skip"> (opent nieuw venster)</span></a>` : '';
+    delen.push(`<div class="hb-reken"><p>${esc(t.label)} <strong>${datumTekst(t.datum)}</strong> (${wanneer(t.dagenOver)}).${agenda}</p></div>`);
+  }
+  if (!r.termijnen.length && r.soort?.termijnTekst) delen.push(`<p>${esc(r.soort.termijnTekst)}</p>`);
+  const doen = (r.soort ? r.soort.doen : r.algemeen) || [];
+  if (doen.length) delen.push(`<p class="hb-reken-kop">Wat moet je doen?</p><ol>${doen.slice(0, 4).map((d) => `<li>${esc(d)}</li>`).join('')}</ol>`);
+  const links = [...r.acties, ...(r.soort?.links || [])].slice(0, 3);
+  if (links.length) delen.push(`<p class="hb-acties">${links.map(([u, t], i) => `<a class="${i === 0 && r.acties.length ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)}</a>`).join(' ')}</p>`);
+  delen.push(geplakt
+    ? '<p class="hb-bron">Automatische uitleg met vaste teksten, geen persoonlijk advies. De tekst van je brief blijft op je apparaat. Alles op een rij, met agenda-bestand: <a href="/brief-uitleggen/">Brief uitleggen</a>.</p>'
+    : '<p class="hb-bron">Wil je de precieze datum weten? Plak hier de tekst van je brief, of gebruik <a href="/brief-uitleggen/">Brief uitleggen</a>.</p>');
+  return delen.join('\n');
+}
+
 function antwoordHtml(r) {
   if (r.soort === 'bsn') return '<p><strong>Let op: typ nooit je BSN in.</strong> Ik heb je vraag niet gebruikt. Je hebt je BSN hier niet nodig.</p>';
   if (r.soort === 'praat') {
@@ -112,18 +155,20 @@ export function start(root) {
   if (root.dataset.klaar) return;
   root.dataset.klaar = '1';
   const compact = root.hasAttribute('data-compact');
+  let voorbeelden = VOORBEELDEN;
+  try { if (root.dataset.voorbeelden) voorbeelden = JSON.parse(root.dataset.voorbeelden); } catch { /* standaardvragen */ }
   const Herkenner = window.SpeechRecognition || window.webkitSpeechRecognition;
   root.innerHTML = `
 <div class="hb-gesprek" role="log" aria-live="polite" aria-label="Gesprek met Helder"></div>
 <form class="hb-vraag" novalidate>
-<label for="hb-invoer-${root.id || 'x'}" class="hb-label">Typ of zeg wat je wilt weten</label>
+<label for="hb-invoer-${root.id || 'x'}" class="hb-label">Typ of zeg wat je wilt weten, of plak een brief</label>
 <div class="hb-rij">
-<input id="hb-invoer-${root.id || 'x'}" name="vraag" type="text" autocomplete="off" enterkeyhint="send" maxlength="400" placeholder="Bijvoorbeeld: ik verdien € 2.000 per maand en huur voor € 750">
+<textarea id="hb-invoer-${root.id || 'x'}" name="vraag" rows="1" autocomplete="off" enterkeyhint="send" maxlength="8000" placeholder="Typ je vraag, vertel je situatie of plak een brief"></textarea>
 ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-label="Inspreken"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg></button>' : ''}
 <button type="submit" class="knop hb-stuur">Vraag</button>
 </div>
 </form>
-<div class="hb-voorbeelden" role="group" aria-label="Voorbeeldvragen">${VOORBEELDEN.slice(0, compact ? 3 : 6).map((v) => `<button type="button" class="hb-chip">${esc(v)}</button>`).join('')}</div>
+<div class="hb-voorbeelden" role="group" aria-label="Voorbeeldvragen">${voorbeelden.slice(0, compact ? 3 : 6).map((v) => `<button type="button" class="hb-chip">${esc(v)}</button>`).join('')}</div>
 <p class="hb-melding subtiel">Helder is een automatische vraagbaak, geen mens. Antwoorden komen uit de gecontroleerde teksten van deze site, met de officiële bron erbij. Je vraag blijft op je apparaat${Herkenner ? '; bij inspreken zet je browser spraak om in tekst (in Chrome via Google)' : ''}. <a href="/vraag/#zo-werkt-helder">Zo werkt Helder</a></p>`;
 
   const gesprek = root.querySelector('.hb-gesprek');
@@ -142,11 +187,33 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     return el;
   };
 
+  const acties = () => `<div class="hb-acties">${'speechSynthesis' in window ? '<button type="button" class="hb-lees knop-stil">Lees voor</button>' : ''}<button type="button" class="hb-wis knop-stil">Begin opnieuw</button></div>`;
+  const bindActies = (el) => {
+    el.querySelector('.hb-lees')?.addEventListener('click', () => spreek(voorleesTekst(el)));
+    el.querySelector('.hb-wis')?.addEventListener('click', () => { situatie = {}; gesprek.innerHTML = ''; invoer.focus(); });
+  };
+  // Het invoerveld groeit mee met de tekst (bijvoorbeeld een geplakte brief)
+  const passHoogte = () => { invoer.style.height = 'auto'; invoer.style.height = `${Math.min(invoer.scrollHeight, 220)}px`; };
+  invoer.addEventListener('input', passHoogte);
+  invoer.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); vraag(invoer.value); }
+  });
+
   async function vraag(tekst) {
     tekst = tekst.trim();
     if (!tekst) return invoer.focus();
-    voegToe('jij', `<p>${esc(tekst)}</p>`);
+    const geplakt = lijktBrief(tekst);
+    voegToe('jij', geplakt ? `<p><em>Je plakte een brief (${tekst.length} tekens).</em> Die blijft op je apparaat.</p>` : `<p>${esc(tekst)}</p>`);
     invoer.value = '';
+    passHoogte();
+    const brief = geplakt ? leesBrief(tekst) : briefVraag(tekst);
+    if (brief) {
+      const el = voegToe('helder', `${briefUitlegHtml(brief, { geplakt, bsn: geplakt && lijktBsn(tekst) })}${acties()}`);
+      bindActies(el);
+      if (voorlezen) spreek(voorleesTekst(el));
+      tel(`helder-brief-${brief.afzender?.id || 'onbekend'}-${brief.soort?.id || 'onbekend'}`);
+      return;
+    }
     let z;
     try {
       z = await zoeker();
@@ -156,9 +223,8 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     }
     const r = beantwoord(tekst, z, situatie);
     situatie = r.situatie;
-    const el = voegToe('helder', `${antwoordHtml(r)}<div class="hb-acties">${'speechSynthesis' in window ? '<button type="button" class="hb-lees knop-stil">Lees voor</button>' : ''}<button type="button" class="hb-wis knop-stil">Begin opnieuw</button></div>`);
-    el.querySelector('.hb-lees')?.addEventListener('click', () => spreek(voorleesTekst(el)));
-    el.querySelector('.hb-wis')?.addEventListener('click', () => { situatie = {}; gesprek.innerHTML = ''; invoer.focus(); });
+    const el = voegToe('helder', `${antwoordHtml(r)}${acties()}`);
+    bindActies(el);
     if (voorlezen) spreek(voorleesTekst(el));
     // Geen antwoord: tel alleen onderwerpen uit een vaste lijst, nooit de vraag zelf
     const ow = onderwerpenIn(tekst).join('-');

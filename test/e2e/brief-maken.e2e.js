@@ -56,8 +56,8 @@ test('andere routes: definitieve berekening, voorschot, betalen, te laat besliss
 test('Helder verwijst door met de termijn erbij', async () => {
   const ctx = await s.browser.newContext();
   const p = await open(ctx, `${s.basis}/vraag/`, fouten);
-  await p.locator('#helder-vraag input').fill('Ik wil bezwaar maken, de brief over terugbetalen is van 1 december');
-  await p.locator('#helder-vraag input').press('Enter');
+  await p.locator('#helder-vraag textarea').fill('Ik wil bezwaar maken, de brief over terugbetalen is van 1 december');
+  await p.locator('#helder-vraag textarea').press('Enter');
   const kaart = p.locator('#helder-vraag .hb-helder').last();
   await kaart.waitFor();
   assert.match(await kaart.innerText(), /Bezwaar maken kan tot en met/);

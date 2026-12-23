@@ -4,7 +4,7 @@
  "jaar": 2026,
  "geldigVanaf": "2026-01-01",
  "geldigTot": "2026-12-31",
- "gecontroleerdOp": "2026-11-16",
+ "gecontroleerdOp": "2026-12-23",
  "status": "bevestigd",
  "instantie": "CAK",
  "controleerBij": "https://www.hetcak.nl/wet-maatschappelijke-ondersteuning/krijg-hulp-ondersteuning/eigen-bijdrage-wmo/",
@@ -46,32 +46,33 @@
   }
  ],
  "plan": {
-  "status": "voorstel",
-  "tekst": "Plan van het kabinet: een eigen bijdrage die afhangt van inkomen en vermogen. De ingangsdatum is uitgesteld; de Tweede en Eerste Kamer moeten nog instemmen.",
+  "status": "aangenomen-tk",
+  "tekst": "De Tweede Kamer stemde op 17 december 2026 in met een eigen bijdrage die afhangt van inkomen en vermogen. Die gaat naar verwachting in op 1 januari 2028.",
+  "ingang": "2028-01-01",
   "bedragen": {
    "minimum": {
-    "waarde": 23.6,
-    "bron": "ro-wmo-2027"
+    "waarde": 24.6,
+    "bron": "ro-wmo-aangenomen"
    },
    "maximum": {
-    "waarde": 328,
-    "bron": "ro-wmo-2027"
+    "waarde": 340,
+    "bron": "ro-wmo-aangenomen"
    },
    "grensAlleen": {
-    "waarde": 24500,
-    "bron": "ro-wmo-2027"
+    "waarde": 26250,
+    "bron": "ro-wmo-aangenomen"
    },
    "grensMeer": {
-    "waarde": 34000,
-    "bron": "ro-wmo-2027"
+    "waarde": 36400,
+    "bron": "ro-wmo-aangenomen"
    },
    "maxVanafAlleen": {
-    "waarde": 61000,
-    "bron": "ro-wmo-2027"
+    "waarde": 64600,
+    "bron": "ro-wmo-aangenomen"
    },
    "maxVanafMeer": {
-    "waarde": 70500,
-    "bron": "ro-wmo-2027"
+    "waarde": 74250,
+    "bron": "ro-wmo-aangenomen"
    }
   }
  }
