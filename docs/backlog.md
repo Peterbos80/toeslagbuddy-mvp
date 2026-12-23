@@ -100,7 +100,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | # | Wat | Uit het plan | Status |
 |---|---|---|---|
 | B0 | Titels en bedragen naar 2027 (huurtoeslag, kinderopvangtoeslag, vermogens- en inkomensgrenzen) | 7 Resultaat: bron en datum | ✅ |
-| B1 | **BriefBuddy voor alle afzenders:** plak de tekst van een brief (of kopieer hem met de camera van je telefoon) → afzender, soort brief, bedragen, data, uiterste datum, wat je moet doen, en direct door naar bezwaarbrief, agenda of rekenhulp. Alles op het apparaat. | 3 Kans 1 (zeer hoog), 5.1 | 🔜 |
+| B1 | **BriefBuddy voor alle afzenders:** plak de tekst van een brief (of kopieer hem met de camera van je telefoon) → afzender, soort brief, bedragen, data, uiterste datum, wat je moet doen, en direct door naar bezwaarbrief, agenda of rekenhulp. Alles op het apparaat. | 3 Kans 1 (zeer hoog), 5.1 | ✅ (`/brief-uitleggen/`) |
 | B2 | Navigatie op behoefte: Toeslagen · Brieven · Vaste lasten · Mijn Buddy · Hulpverleners | 7 Navigatie | ✅ |
 | B3 | Homepage: één belofte, één primaire knop ("Start gratis check"), voorbeeldresultaat met bron | 7.1 | ✅ |
 | B4 | Meetplan: events voor check gestart/voltooid, brief uitgelegd/gemaakt, partnerklik per partner; wekelijks KPI-overzicht in het behoeftescan-issue | 10 KPI-dashboard | ✅ (KPI-cijfers ⛔ GOATCOUNTER_TOKEN) |
