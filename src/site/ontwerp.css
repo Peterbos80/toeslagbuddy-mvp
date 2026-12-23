@@ -76,7 +76,7 @@
     --merk-donker: #a3ddca;
     --merk-licht: #17322b;
     --merk-vast: #2a7f6b;
-    --merk-vast-hover: #32917a;
+    --merk-vast-hover: #236b5a;     /* donkerder dan de knop: witte tekst blijft leesbaar (6,3:1) */
     --accent: #e59670;
     --accent-tekst: #f0b494;
     --accent-licht: #38241a;
@@ -914,7 +914,7 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .chat-kop > div { flex: 1; min-width: 0; }
 .chat-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--merk-vast, #0b6e4f); font-weight: 800; font-size: 1.15rem; flex: none; }
 .chat-titel { margin: 0; font-size: 1.1rem; line-height: 1.2; color: #fff; }
-.chat-sub { margin: 2px 0 0; font-size: .85rem; opacity: .92; }
+.chat-sub { margin: 2px 0 0; font-size: .85rem; }
 .chat-sluit { min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; display: grid; place-items: center; }
 .chat-sluit:hover { background: rgb(255 255 255 / .15); }
 .chat-sluit:focus-visible { outline: 3px solid var(--focus, #ffbf47); outline-offset: 1px; }
@@ -942,3 +942,21 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .mb-veld small { font-size: .85rem; color: var(--zacht); font-weight: 400; }
 .mb-veld input[aria-invalid="true"] { border-color: #b3261e; border-width: 2px; }
 [data-salderen] .bu-uitkomst { margin-top: 16px; }
+
+/* Vermogenscheck */
+fieldset.mb-veld { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.mb-veld legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.vc-lijst { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 8px; }
+.vc-lijst li { padding: 10px 14px 10px 40px; border-radius: var(--radius-s); position: relative; background: var(--vlak-2); }
+.vc-lijst li::before { position: absolute; left: 14px; top: 10px; font-weight: 700; }
+.vc-lijst li.vc-ja::before { content: "✓"; color: var(--merk-donker); }
+.vc-lijst li.vc-nee { background: #fff1e0; }
+.vc-lijst li.vc-nee::before { content: "✗"; color: #9a3b00; }
+@media (prefers-color-scheme: dark) {
+  .vc-lijst li { background: rgba(255, 255, 255, .06); }
+  .vc-lijst li.vc-nee { background: rgba(255, 170, 60, .14); }
+  .vc-lijst li.vc-nee::before { color: #ffb36b; }
+  .vc-lijst li.vc-ja::before { color: var(--merk); }
+}
+.mb-veld .keuze { position: relative; flex-wrap: wrap; }
+.mb-veld .keuze input { left: 0; top: 0; }

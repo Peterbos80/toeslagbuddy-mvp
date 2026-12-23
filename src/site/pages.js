@@ -560,6 +560,7 @@ ${alleCheckLink}`,
   {
     slug: '/vermogensgrens-toeslagen/',
     kort: `Vermogensgrenzen ${HJ}`,
+    script: ['vermogenscheck-app.js'],
     title: `Vermogensgrens toeslagen ${HJ} – hoeveel spaargeld mag je hebben?`,
     description: `Hoeveel spaargeld mag je hebben voor toeslagen in ${HJ}? Zorgtoeslag ${euro(ZV.vermogensgrensAlleen)} (samen ${euro(ZV.vermogensgrensPartner)}), huurtoeslag ${euro(HN.vermogensgrensPerPersoon)} per persoon, kindgebonden budget ${euro(KV.vermogensgrensAlleen)}. Met de verschillen met ${HJ - 1}.`,
     h1: `Vermogensgrenzen toeslagen ${HJ}`,
@@ -573,6 +574,24 @@ ${tabel(['Toeslag', `${HJ}: alleenstaand`, `${HJ}: met toeslagpartner`, `${HJ - 
   ['Kinderbijslag', 'geen grens', 'geen grens', 'geen grens'],
 ])}
 ${ZV.vermogensgrensAlleen < Z.vermogensgrensAlleen ? `<p class="let-op"><strong>Let op: de grens voor zorgtoeslag en kindgebonden budget gaat in ${HJ} omlaag.</strong> Had je op 1 januari ${HJ} meer dan ${euro(ZV.vermogensgrensAlleen)} (samen ${euro(ZV.vermogensgrensPartner)})? Dan krijg je in ${HJ} geen zorgtoeslag meer, ook al kreeg je die in ${HJ - 1} wel. Stop je toeslag dan zelf in Mijn toeslagen, anders moet je hem later terugbetalen.</p>` : ''}
+<section class="helder-blok" data-vermogenscheck aria-labelledby="vc-kop">
+<h2 id="vc-kop">Check je vermogen in 1 minuut</h2>
+<p>Vul je vermogen op 1 januari in: spaargeld, beleggingen en een tweede huis, min je schulden. Van jou en je toeslagpartner samen. Je eigen woning telt niet mee. Wat je invult, blijft op je apparaat.</p>
+<form class="bm-app" novalidate>
+<div class="mb-velden">
+<div class="mb-veld"><label for="vc-vermogen">Vermogen op 1 januari (€)</label><input id="vc-vermogen" name="vermogen" inputmode="decimal" autocomplete="off" required placeholder="bijv. 25.000"><small>Bij je bank en in je belastingaangifte (box 3).</small></div>
+<fieldset class="mb-veld"><legend>Heb je een toeslagpartner?</legend><div class="keuze">
+<input type="radio" id="vc-p-nee" name="partner" value="nee" checked><label for="vc-p-nee">Nee</label>
+<input type="radio" id="vc-p-ja" name="partner" value="ja"><label for="vc-p-ja">Ja</label></div></fieldset>
+<fieldset class="mb-veld"><legend>Voor welk jaar?</legend><div class="keuze">
+<input type="radio" id="vc-j-nu" name="jaar" value="${HJ}" checked><label for="vc-j-nu">${HJ}</label>
+<input type="radio" id="vc-j-vorig" name="jaar" value="${HJ - 1}"><label for="vc-j-vorig">${HJ - 1}</label></div></fieldset>
+</div>
+<p><button class="knop" type="submit">Check mijn vermogen</button></p>
+</form>
+<div data-vc-uitkomst aria-live="polite"></div>
+</section>
+<p class="subtiel">Voor ${HJ + 1} zijn nog geen officiële vermogensgrenzen bekend. Zodra Dienst Toeslagen ze publiceert, staan ze hier; we controleren dat elke dag.</p>
 <h2>Wat telt als vermogen?</h2>
 <p>Dienst Toeslagen kijkt naar je vermogen in box 3 op <strong>1 januari</strong>: spaargeld, beleggingen, een tweede huis en andere bezittingen, min je schulden. Je eigen woning waarin je woont telt niet mee. Er geldt een drempel voor schulden: kleine schulden mag je niet aftrekken.</p>
 <p class="let-op">Zit je vermogen op 1 januari boven de grens, dan heb je dat <strong>hele jaar</strong> geen recht op die toeslag. Ook niet als je later in het jaar minder hebt.</p>

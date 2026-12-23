@@ -108,7 +108,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B6 | Hulpverleners: voor wie, welk probleem, gratis lijstcontrole, privacy, pilot aanmelden | 5.2, 7 Zakelijke pagina | 🔜 |
 | B7 | Pagina "Wat kost het? Niets. Zo verdienen we geld" (de prijzenpagina uit het plan) | 7 Prijzen, 11 Affiliate | 🔜 |
 | B8 | SubsidieBuddy, één categorie: verduurzaming (thuisbatterij en einde salderen, ISDE): `/einde-salderen-thuisbatterij/` met rekenhulp | 3, 4 | ✅ |
-| B9 | Vermogensgrens-check 2027 en het voorstel voor 2028 | marktonderzoek | 🔜 |
+| B9 | Vermogensgrens-check 2027 en het voorstel voor 2028: vermogenscheck op `/vermogensgrens-toeslagen/` (2027 en 2026, met herinnering eind november). Voor 2028 is nog niets officieel; de dagelijkse controle zet nieuwe grenzen er vanzelf in | marktonderzoek | ✅ |
 | B10 | VerhuisBuddy: checklist bij verhuizen (gemeente, toeslagen, energie, internet) | 3 | 🔜 |
 | B11 | Herinneringen per e-mail (Brevo gratis, dubbele opt-in) | 5.1 | 🔜 |
 | B12 | Exposure: widget voor andere sites, WhatsApp-delen, outreach | 8.2 | 🔜 |
