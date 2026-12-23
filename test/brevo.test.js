@@ -23,6 +23,8 @@ function nepBrevo(begin = {}) {
     if (opt.method === 'GET' && pad === '/contacts/lists') return lijst('lists');
     if (opt.method === 'GET' && pad === '/smtp/templates') return lijst('templates');
     if (opt.method === 'GET' && pad === '/emailCampaigns') return lijst('campaigns');
+    const lid = pad.match(/^\/contacts\/lists\/(\d+)$/);
+    if (opt.method === 'GET' && lid) return json({ id: Number(lid[1]), uniqueSubscribers: staat.leden ?? 3 });
     if (opt.method === 'POST' && pad === '/contacts/folders') { staat.folders.push({ id: ++id, name: body.name }); return json({ id }, 201); }
     if (opt.method === 'POST' && pad === '/contacts/lists') { staat.lists.push({ id: ++id, name: body.name, folderId: body.folderId }); return json({ id }, 201); }
     if (opt.method === 'POST' && pad === '/smtp/templates') { staat.templates.push({ id: ++id, name: body.templateName, ...body }); return json({ id }, 201); }
@@ -69,6 +71,14 @@ test('brevo: herinnering hoogstens één keer versturen', async () => {
   assert.match(b.staat.campaigns[0].body.htmlContent, /\{\{ unsubscribe \}\}/);
   assert.deepEqual(await verstuur(b.roep, m, 42, opt), { naam: 'tb-herinnering-zorgpremies-2027-11-12', status: 'al verstuurd' });
   assert.equal(b.staat.verstuurd.length, 1);
+});
+
+test('brevo: lege lijst, dan geen campagne', async () => {
+  const b = nepBrevo({ leden: 0 });
+  const m = kalender(2027).find((x) => x.id === 'voorschot-januari');
+  const r = await verstuur(b.roep, m, 42, { afzender: { email: 'info@toeslagbuddy.nl', name: 'ToeslagBuddy' }, basis: 'https://www.toeslagbuddy.nl', beheerder: 'Peter Bos', contact: 'info@toeslagbuddy.nl' });
+  assert.equal(r.status, 'geen ontvangers');
+  assert.equal(b.staat.campaigns.length, 0);
 });
 
 test('brevo: fouten zonder e-mailadressen in de melding', async () => {

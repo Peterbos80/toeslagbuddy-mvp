@@ -89,6 +89,9 @@ export async function zorgVoorSjabloon(roep, { afzender, basis }) {
 // Verstuurt één herinnering naar één lijst, hoogstens één keer (op naam)
 export async function verstuur(roep, m, lijstId, { afzender, basis, beheerder, contact }) {
   const naam = campagneNaam(m);
+  // Nog niemand op de lijst (of nog niet bevestigd)? Dan niets versturen
+  const lijst = await roep('GET', `/contacts/lists/${lijstId}`);
+  if (!Number(lijst?.uniqueSubscribers ?? lijst?.totalSubscribers ?? 0)) return { naam, status: 'geen ontvangers' };
   const eerder = await alle(roep, '/emailCampaigns?sort=desc', 'campaigns');
   const al = eerder.find((c) => c.name === naam);
   if (al && al.status !== 'draft') return { naam, status: 'al verstuurd' };
