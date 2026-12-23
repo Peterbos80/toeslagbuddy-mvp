@@ -8,12 +8,12 @@ import {
   euro as euroTaal,
 } from './toeslagen.js';
 import { JAAR, KINDEROPVANGTOESLAG } from './params.js';
-import { KINDEROPVANGTOESLAG_2027 } from './params-2027.js';
+import { kinderopvangParams } from './params-officieel.js';
 import { partnerKaart } from './partnerkaart.js';
 
 // Het jaar van de laatste berekening (keuze bovenaan de rekenhulp)
 let REKENJAAR = JAAR;
-const kotVan = (jaar) => (Number(jaar) === 2027 ? KINDEROPVANGTOESLAG_2027 : KINDEROPVANGTOESLAG);
+const kotVan = (jaar) => kinderopvangParams(jaar) || KINDEROPVANGTOESLAG;
 import { zzpCheck, herinneringIcs } from './zzp.js';
 import { uitlegBijResultaat } from './persona.js';
 import { CONFIG } from './config.js';

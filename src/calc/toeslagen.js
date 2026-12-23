@@ -8,13 +8,14 @@ import {
   KINDEROPVANGTOESLAG,
   KINDERBIJSLAG,
 } from './params.js';
-import { ZORGTOESLAG_2027, HUURTOESLAG_2027, KINDEROPVANGTOESLAG_2027, KINDGEBONDEN_BUDGET_VERMOGEN_2027 } from './params-2027.js';
+import { BASISJAAR, REKENJAREN, isOfficieel, zorgtoeslagParams, huurtoeslagParams, kinderopvangParams, kgbVermogen } from './params-officieel.js';
 import { teksten } from '../i18n/i18n.js';
 
-// Rekenjaar: 2027 waar de officiële bedragen bekend zijn, anders 2026.
-export const REKENJAREN = [2027, 2026];
-const is2027 = (i) => Number(i && i.jaar) === 2027;
-const jaarVan = (i) => (is2027(i) ? 2027 : 2026);
+// Rekenjaar: een jaar met officieel gepubliceerde bedragen (officieel-data.js),
+// anders het basisjaar 2026 (params.js).
+export { REKENJAREN };
+const jaarVan = (i) => (isOfficieel(i && i.jaar) ? Number(i.jaar) : BASISJAAR);
+const isNieuw = (i) => jaarVan(i) !== BASISJAAR;
 
 const num = (v) => {
   const n = typeof v === 'string' ? Number(v.replace(/\./g, '').replace(',', '.')) : Number(v);
@@ -45,7 +46,7 @@ function resultaat(jaar, reden, extra = {}, t = teksten().calc) {
  *   inkomen = (gezamenlijk) toetsingsinkomen per jaar
  */
 export function zorgtoeslag(i) {
-  const p = is2027(i) ? ZORGTOESLAG_2027 : ZORGTOESLAG;
+  const p = isNieuw(i) ? zorgtoeslagParams(jaarVan(i)) : ZORGTOESLAG;
   const t = T(i);
   const inkomen = num(i.inkomen);
   const vermogen = num(i.vermogen);
@@ -57,8 +58,8 @@ export function zorgtoeslag(i) {
   if (vermogen > grens) {
     return resultaat(0, t.vermogenGrens(euro(grens, 0, i.taal)), jaartal, t);
   }
-  if (is2027(i)) {
-    // Formule die de officiële tabellen 2027 exact volgt (zie params-2027.js)
+  if (isNieuw(i)) {
+    // Formule die de officiële tabellen van dat jaar exact volgt (scripts/officieel-lib.js)
     const max = i.partner ? p.maxJaarPartner : p.maxJaarAlleen;
     const jaar = Math.max(0, max - p.afbouwpercentage * Math.max(0, inkomen - p.drempelinkomen));
     return resultaat(jaar, null, jaartal, t);
@@ -79,7 +80,7 @@ export function zorgtoeslag(i) {
  * }} i
  */
 export function huurtoeslag(i) {
-  const p = is2027(i) ? HUURTOESLAG_2027 : HUURTOESLAG;
+  const p = isNieuw(i) ? huurtoeslagParams(jaarVan(i)) : HUURTOESLAG;
   const t = T(i);
   const kaleHuur = num(i.kaleHuur);
   const inkomen = num(i.inkomen);
@@ -139,9 +140,9 @@ export function kindgebondenBudget(i) {
   const kinderen = (i.kinderen || []).map(num).filter((l) => l < 18);
   if (!kinderen.length) return resultaat(0, t.kgbKinderen, {}, t);
   const vermogen = num(i.vermogen);
-  // 2027: vermogensgrens is bekend, de bedragen nog niet (dan rekenen we met 2026)
-  const v27 = KINDGEBONDEN_BUDGET_VERMOGEN_2027;
-  const grens = is2027(i) ? (i.partner ? v27.partner : v27.alleen) : i.partner ? p.vermogensgrensPartner : p.vermogensgrensAlleen;
+  // Nieuw jaar: de vermogensgrens is officieel, de bedragen rekenen nog met 2026
+  const v = isNieuw(i) ? kgbVermogen(jaarVan(i)) : null;
+  const grens = v ? (i.partner ? v.partner : v.alleen) : i.partner ? p.vermogensgrensPartner : p.vermogensgrensAlleen;
   if (vermogen > grens) return resultaat(0, t.vermogenGrens(euro(grens, 0, i.taal)), {}, t);
 
   let maximum = 0;
@@ -155,15 +156,16 @@ export function kindgebondenBudget(i) {
   const drempel = i.partner ? p.drempelinkomenPartner : p.drempelinkomenAlleen;
   const vermindering = p.afbouwpercentage * Math.max(0, num(i.inkomen) - drempel);
   const jaar = Math.max(0, maximum - vermindering);
-  return resultaat(jaar, null, { maximum, vermindering: Math.round(vermindering), jaar: jaarVan(i), bedragenVan: 2026 }, t);
+  return resultaat(jaar, null, { maximum, vermindering: Math.round(vermindering), jaar: jaarVan(i), bedragenVan: BASISJAAR }, t);
 }
 
-// Vergoedingspercentage kinderopvangtoeslag. 2027: de officiële tabel
+// Vergoedingspercentage kinderopvangtoeslag. Nieuw jaar: de officiële tabel
 // precies; 2026: benadering van de officiële tabel.
-export function kotPercentage(inkomen, eersteKind = true, jaar = 2026) {
-  if (Number(jaar) === 2027) {
+export function kotPercentage(inkomen, eersteKind = true, jaar = BASISJAAR) {
+  const officieel = isOfficieel(jaar) ? kinderopvangParams(jaar) : null;
+  if (officieel) {
     const x = num(inkomen);
-    const rij = KINDEROPVANGTOESLAG_2027.tabel.find(([tot]) => x <= tot);
+    const rij = officieel.tabel.find(([tot]) => x <= tot);
     return eersteKind ? rij[1] : rij[2];
   }
   const tabel = eersteKind ? KINDEROPVANGTOESLAG.tabelEersteKind : KINDEROPVANGTOESLAG.tabelVolgendKind;
@@ -185,7 +187,7 @@ export function kotPercentage(inkomen, eersteKind = true, jaar = 2026) {
  *   uren = opvanguren per maand
  */
 export function kinderopvangtoeslag(i) {
-  const p = is2027(i) ? KINDEROPVANGTOESLAG_2027 : KINDEROPVANGTOESLAG;
+  const p = isNieuw(i) ? kinderopvangParams(jaarVan(i)) : KINDEROPVANGTOESLAG;
   const t = T(i);
   const kinderen = (i.kinderen || [])
     .map((k) => {
@@ -237,7 +239,7 @@ export function kinderbijslag(i) {
     perMaand: Math.round(jaar / 12),
     reden: null,
     jaar: jaarVan(i),
-    bedragenVan: 2026,
+    bedragenVan: BASISJAAR,
   };
 }
 

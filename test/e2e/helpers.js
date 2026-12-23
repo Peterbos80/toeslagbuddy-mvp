@@ -29,6 +29,12 @@ export async function start() {
   const nieuw = browser.newContext.bind(browser);
   browser.newContext = async (...a) => {
     const ctx = await nieuw(...a);
+    // De verwachte bedragen in deze tests zijn die van 2027. Komt er later
+    // automatisch een nieuwer jaar bij (officieel-data.js), dan rekenen de
+    // tests toch met 2027: dat jaar staat bij het laden aan als het er is.
+    await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      for (const r of document.querySelectorAll('input[name=jaar][value="2027"]')) r.checked = true;
+    }));
     await ctx.route(/^https?:\/\/(gc\.zgo\.at|[\w-]+\.goatcounter\.com)\//, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     // AdSense: in tests niets van Google laden (geen echte advertenties, geen netwerk)
     await ctx.route(/^https?:\/\/([\w-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google)\//, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));

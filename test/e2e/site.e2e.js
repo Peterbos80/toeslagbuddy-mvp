@@ -23,7 +23,9 @@ test('home: stappenplan van de complete check', async () => {
   const p = await open(ctx, s.basis + '/', fouten);
   const f = p.locator('form[data-calc=alles]');
   assert.equal(await tekst(f.locator('.voortgang-tekst')), 'Stap 1 van 4');
-  assert.ok(await f.locator('input[name=jaar][value="2027"]').isChecked(), 'nieuwste jaar staat aan');
+  const { REKENJAREN } = await import('../../src/calc/params-officieel.js');
+  assert.deepEqual(await f.locator('input[name=jaar]').evaluateAll((rs) => rs.map((r) => Number(r.value))), REKENJAREN, 'nieuwste jaar en het jaar ervoor');
+  assert.ok(await f.locator('input[name=jaar][value="2027"]').isChecked());
   await kiesJaar(f, 2026);
   await f.locator('[name=leeftijd]').fill('30');
   await f.locator('[data-volgende]').click();

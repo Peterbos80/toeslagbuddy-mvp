@@ -20,6 +20,9 @@ import {
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage } from '../calc/toeslagen.js';
 import { stappenPaginas } from './stappen.js';
 import { ZORGTOESLAG_2027_ALLEEN, ZORGTOESLAG_2027_PARTNER, HUURTOESLAG_2027, BRON_ZORGTOESLAG_2027, BRON_HUURTOESLAG_2027, zorgtoeslag2027 } from '../calc/officieel-2027.js';
+import { ZORGTOESLAG_2027 as Z27, HUURTOESLAG_2027 as H27, KINDEROPVANGTOESLAG_2027 as K27, GECONTROLEERD_2027 } from '../calc/params-2027.js';
+const datumNL = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' });
+const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
 import { partnerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
@@ -637,7 +640,7 @@ ${alleCheckLink}`,
     slug: '/toeslagen-2027/',
     kort: `Toeslagen ${VOLGEND}`,
     title: `Toeslagen ${VOLGEND}: de nieuwe bedragen en wat er verandert`,
-    description: `Toeslagen ${VOLGEND}: zorgtoeslag maximaal € 140 (alleen) of € 270 (samen) per maand, huurtoeslag tot een huur van € 959,71. Alle bedragen en wat er verandert.`,
+    description: `Toeslagen ${VOLGEND}: zorgtoeslag maximaal ${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} (alleen) of ${euro(ZORGTOESLAG_2027_PARTNER[0][1])} (samen) per maand, huurtoeslag tot een huur van ${eur2(H27.maximaleHuurgrens)}. Alle bedragen en wat er verandert.`,
     h1: `Toeslagen ${VOLGEND}: wat verandert er?`,
     intro: `De officiële bedragen voor ${VOLGEND} zijn bekend. Dit verandert er per 1 januari ${VOLGEND} aan de zorgtoeslag en de huurtoeslag. Wat nog niet definitief is, staat er duidelijk bij.`,
     body: () => `
@@ -646,16 +649,16 @@ ${alleCheckLink}`,
 ${zorg2027Tabel()}
 <h2>Huurtoeslag ${VOLGEND}</h2>
 <ul>
-<li>Over het deel van je huur boven <strong>€ 959,71</strong> krijg je geen huurtoeslag (in ${JAAR}: € 932,93).</li>
-<li>Is iedereen in je huis jonger dan 21? Dan is die grens <strong>€ 517,14</strong> (in ${JAAR}: € 498,20).</li>
+<li>Over het deel van je huur boven <strong>${eur2(H27.maximaleHuurgrens)}</strong> krijg je geen huurtoeslag (in ${JAAR}: € 932,93).</li>
+<li>Is iedereen in je huis jonger dan 21? Dan is die grens <strong>${eur2(H27.maximaleHuurgrensJong)}</strong> (in ${JAAR}: € 498,20).</li>
 <li>Een deel van de huur betaal je altijd zelf: ongeveer <strong>€ ${HUURTOESLAG_2027.eigenDeelOngeveer}</strong> per maand.</li>
 </ul>
-<p class="bron">Bron: <a href="${BRON_HUURTOESLAG_2027}" rel="noopener">Belastingdienst, hoeveel huurtoeslag</a> (gecontroleerd op 23 december 2026).</p>
-<p class="let-op"><strong>Nog niet overal definitief:</strong> de punten hieronder komen uit de Prinsjesdagstukken. We werken ze bij zodra de Belastingdienst de definitieve bedragen publiceert. Onze rekenhulpen rekenen nog met ${JAAR}.</p>
+<p class="bron">Bron: <a href="${BRON_HUURTOESLAG_2027}" rel="noopener">Belastingdienst, hoeveel huurtoeslag</a> en <a href="${H27.bronnen[0][1]}" rel="noopener">Ministerie van VRO, huurtoeslagparameters</a>. Automatisch gecontroleerd op ${datumNL(GECONTROLEERD_2027)}.</p>
+<p class="let-op"><strong>Rekenen met ${VOLGEND}:</strong> onze rekenhulpen rekenen met de officiële bedragen van ${VOLGEND}. Voor kindgebonden budget en kinderbijslag zijn de bedragen voor ${VOLGEND} nog niet gepubliceerd; daar rekenen we met ${JAAR} en dat staat bij de uitkomst.</p>
 <h2>Lagere vermogensgrens voor zorgtoeslag en kindgebonden budget</h2>
-<p>De vermogensgrens voor zorgtoeslag en kindgebonden budget gaat omlaag. Op 1 januari ${VOLGEND} mag je vermogen niet hoger zijn dan € 119.122 als je alleen bent, en € 158.748 samen met je toeslagpartner (in ${JAAR}: ${euro(Z.vermogensgrensAlleen)} en ${euro(Z.vermogensgrensPartner)}). Voor huurtoeslag wordt de grens € 39.480 per persoon. Heb je meer, geef dat dan vóór 1 januari door in Mijn toeslagen, anders moet je later terugbetalen. <span class="bron">Bron: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-vermogen-zorgtoeslag" rel="noopener">Dienst Toeslagen</a></span></p>
+<p>De vermogensgrens voor zorgtoeslag en kindgebonden budget gaat omlaag. Op 1 januari ${VOLGEND} mag je vermogen niet hoger zijn dan ${euro(Z27.vermogensgrensAlleen)} als je alleen bent, en ${euro(Z27.vermogensgrensPartner)} samen met je toeslagpartner (in ${JAAR}: ${euro(Z.vermogensgrensAlleen)} en ${euro(Z.vermogensgrensPartner)}). Voor huurtoeslag wordt de grens ${euro(H27.vermogensgrensPerPersoon)} per persoon. Heb je meer, geef dat dan vóór 1 januari door in Mijn toeslagen, anders moet je later terugbetalen. <span class="bron">Bron: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-vermogen-zorgtoeslag" rel="noopener">Dienst Toeslagen</a></span></p>
 <h2>Kinderopvangtoeslag ${VOLGEND}</h2>
-<p>De maximale uurprijs die meetelt wordt € 11,60 voor dagopvang, € 10,31 voor buitenschoolse opvang en € 8,77 voor gastouderopvang. Tot een toetsingsinkomen van € 71.903 krijg je 96% vergoed. <a href="/kinderopvangtoeslag-berekenen/">Reken je kinderopvangtoeslag ${VOLGEND} uit</a>. <span class="bron">Bron: <a href="https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2027" rel="noopener">Rijksoverheid</a></span></p>
+<p>De maximale uurprijs die meetelt wordt ${eur2(K27.maxUurprijs.dagopvang)} voor dagopvang, ${eur2(K27.maxUurprijs.bso)} voor buitenschoolse opvang en ${eur2(K27.maxUurprijs.gastouder)} voor gastouderopvang. Tot een toetsingsinkomen van ${euro(K27.inkomenMaximaalPercentage)} krijg je ${Math.round(K27.maximaalPercentage * 100)}% vergoed. <a href="/kinderopvangtoeslag-berekenen/">Reken je kinderopvangtoeslag ${VOLGEND} uit</a>. <span class="bron">Bron: <a href="${K27.bronnen[0][1]}" rel="noopener">Rijksoverheid</a></span></p>
 <h2>Kindgebonden budget en kinderbijslag</h2>
 <p>Het kabinet wil het kindgebonden budget voor hogere inkomens sneller afbouwen. Daartegenover staat een voorgenomen verhoging van de kinderbijslag.</p>
 <h2>Belangrijke data</h2>
