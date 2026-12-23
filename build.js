@@ -121,6 +121,22 @@ function snelcheckHtml(taal) {
 </section>`;
 }
 
+// Oude adressen (eerdere versie van de site, 2025) doorverwijzen naar de nieuwe
+// pagina's. GitHub Pages kan geen serverdoorverwijzing; een direct verversende
+// pagina met canonical behandelt Google als een permanente doorverwijzing.
+export const DOORVERWIJZINGEN = {
+  '/wizard/zorgtoeslag/1/': '/zorgtoeslag-berekenen/',
+  '/wizard/': '/',
+  '/blog/': '/nieuws/',
+  '/blog/2025/08/laatste-week-toeslagen-2024-deadline-1-september/': '/toeslagen-aanvragen/',
+};
+// Een gewone sitepagina (kop, voet, CSP), met een directe verversing naar het nieuwe adres
+function doorverwijzing(van, naar, versie) {
+  const html = `<section class="hero"><h1>Deze pagina is verhuisd</h1><p class="intro">Je vindt het nu hier: <a href="${naar}">${config.url}${naar}</a>.</p></section>`;
+  const pagina = layout({ slug: van, title: 'Deze pagina is verhuisd', description: 'Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.', h1: 'Verhuisd', versie, noindex: true, zonderHulp: true }, html);
+  return pagina.replace(/(<link rel="canonical"[^>]*>)/, `$1\n<meta http-equiv="refresh" content="0; url=${naar}">`);
+}
+
 // Alle onderdelen van de site in één overzicht (op de startpagina)
 function onderdelenHtml() {
   const o = (klasse, url, ico, titel, tekst, meer, nieuw = '') =>
@@ -219,6 +235,12 @@ ${zijbalk(page.slug, S)}
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), layout(page, html));
   if (!page.noindex) sitemap.push(page);
+}
+
+// Oude adressen doorverwijzen (niet in de sitemap)
+for (const [van, naar] of Object.entries(DOORVERWIJZINGEN)) {
+  mkdirSync(join(DIST, van), { recursive: true });
+  writeFileSync(join(DIST, van, 'index.html'), doorverwijzing(van, naar, versie));
 }
 
 // DealBuddy (/deals/): eigen pagina's, data uit data/deals/
