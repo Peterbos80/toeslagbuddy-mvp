@@ -79,7 +79,16 @@ jobs:
       # teksten in met de klankkleur van een Piper-referentie. Per fragment de
       # beste volgens UTMOS; lukt Chatterbox niet, dan blijft Piper.
       - name: Voice-over (natuurlijke stem)
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          GOOGLE_TTS_STEM: ${{ vars.GOOGLE_TTS_STEM }}
         run: |
+          # Met een Google-sleutel: Chirp 3 HD (menselijk, binnen het gratis maandtegoed)
+          if [ -n "$GOOGLE_TTS_KEY" ]; then
+            node scripts/video/uitleg.js --teksten /tmp/teksten.json
+            if node scripts/video/stem_google.js --teksten /tmp/teksten.json --uit /tmp/stem; then exit 0; fi
+            echo "Google-stem niet gelukt: terug naar de open-source stem"
+          fi
           [ -x .tts/bin/python ] || python -m venv .tts
           .tts/bin/pip install -q --upgrade pip wheel
           .tts/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0

@@ -82,8 +82,10 @@ const bestandHash = (p) => (p ? createHash('sha256').update(readFileSync(p)).dig
 // Vingerafdruk van alles wat het beeld bepaalt. Voor de liggende video precies
 // zoals altijd (anders zou alles opnieuw gerenderd worden); de verticale
 // telt daarbij haar eigen stijl en instellingen op.
-export function vingerafdruk(video, scenes, formaat = FORMATEN.liggend) {
+export function vingerafdruk(video, scenes, formaat = FORMATEN.liggend, stem = null) {
   const basis = [STIJL, STIJL_FILM, video, scenes.map((s) => [s.duur, !!s.wav, bestandHash(s.clip), s.bron?.label || '']), MASTER];
+  // Een andere (Google-)stem betekent opnieuw renderen; Piper/Chatterbox houden de oude vingerafdruk
+  if (stem && String(stem).startsWith('google-')) basis.push(stem);
   const invoer = formaat.naam === 'liggend' ? basis : [...basis, formaat.naam, formaat.stijl, formaat.breedte, formaat.hoogte, formaat.schaal, formaat.crf, formaat.ondertitelMax, formaat.band];
   return createHash('sha256').update(JSON.stringify(invoer)).digest('hex').slice(0, 12);
 }
@@ -315,7 +317,7 @@ async function main() {
     for (const video of VIDEOS) {
       if (alleen && video.id !== alleen) continue;
       const scenes = plan(video, stemMap, formaat);
-      const hash = vingerafdruk(video, scenes, formaat);
+      const hash = vingerafdruk(video, scenes, formaat, stem);
       const id = `${video.id}${formaat.achtervoegsel}`;
       const mp4 = join(UIT, `${id}.mp4`);
       if (manifest[video.id]?.hash === hash && existsSync(mp4) && !process.argv.includes('--opnieuw')) {
