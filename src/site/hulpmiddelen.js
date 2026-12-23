@@ -29,8 +29,8 @@ export const hulpPaginas = [
   {
     slug: '/vraag/',
     kort: 'Vraag het Helder',
-    title: 'Vraag het Helder: antwoord op je vraag over toeslagen, getypt of ingesproken',
-    description: 'Stel je vraag over toeslagen, terugbetalen, brieven of vaste lasten. Helder antwoordt direct in gewone taal, met de officiële bron erbij, en rekent je toeslag uit. Gratis, zonder account.',
+    title: 'Vraag het Helder: antwoord op je vraag over toeslagen',
+    description: 'Stel je vraag over toeslagen, terugbetalen, brieven of vaste lasten. Helder antwoordt direct in gewone taal, met de officiële bron, en rekent je toeslag uit.',
     h1: 'Vraag het Helder',
     intro: 'Typ of zeg wat je wilt weten, of vertel je situatie. Helder zoekt het antwoord op in de gecontroleerde teksten van ToeslagBuddy en rekent je toeslag direct uit. Met de officiële bron erbij.',
     script: ['helder.js'],
@@ -110,8 +110,8 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
   {
     slug: '/brief-uitleggen/',
     kort: 'Brief uitleggen',
-    title: 'Brief gekregen? Laat hem gratis uitleggen: van wie, wat en vóór wanneer',
-    description: 'Plak de tekst van een brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente, zorgverzekeraar, energieleverancier of incassobureau. Je ziet wat hij betekent, vóór welke datum je iets moet doen en wat. De tekst blijft op je apparaat.',
+    title: 'Brief gekregen? Gratis uitgelegd: van wie, wat en wanneer',
+    description: 'Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.',
     h1: 'Brief gekregen? Plak hem hier',
     intro: 'BriefBuddy zegt van wie je brief is, wat hij betekent, vóór welke datum je iets moet doen en wat je moet doen. De tekst blijft op je eigen apparaat: er gaat niets naar ons of naar een AI-dienst.',
     script: ['brief-uitleggen.js', 'interesse.js'],

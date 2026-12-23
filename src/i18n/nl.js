@@ -155,6 +155,7 @@ export default {
       ['ToeslagBuddy', [
         ['/over/', 'Over ons'],
         ['/hulpverleners/', 'Voor hulpverleners'],
+        ['/widget/', 'Snelcheck op je eigen website'],
         ['/nieuws/', 'Nieuws over toeslagen'],
         ['/bronnen/', 'Bronnen en rekenregels'],
         ['/contact/', 'Contact'],

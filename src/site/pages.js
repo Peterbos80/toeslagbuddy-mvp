@@ -98,7 +98,7 @@ export const pages = [
   {
     slug: '/',
     title: `Toeslagen berekenen ${NIEUWSTE_JAAR} in 2 minuten | ToeslagBuddy`,
-    description: `Bereken gratis en anoniem al je toeslagen voor ${NIEUWSTE_JAAR}: zorgtoeslag, huurtoeslag, kindgebonden budget, kinderopvangtoeslag en kinderbijslag. Met de officiële bedragen, elke 6 uur gecontroleerd.`,
+    description: `Bereken gratis en anoniem je zorgtoeslag, huurtoeslag, kindgebonden budget, kinderopvangtoeslag en kinderbijslag voor ${NIEUWSTE_JAAR}. Officiële bedragen, elke 6 uur gecontroleerd.`,
     h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
     intro: 'Tik drie antwoorden aan en zie meteen bij welke toeslagen je een kans maakt. Daarna reken je precies uit hoeveel je krijgt: zorgtoeslag, huurtoeslag en geld voor je kinderen.',
     calc: 'alles',
@@ -562,7 +562,7 @@ ${alleCheckLink}`,
     kort: `Vermogensgrenzen ${HJ}`,
     script: ['vermogenscheck-app.js'],
     title: `Vermogensgrens toeslagen ${HJ} – hoeveel spaargeld mag je hebben?`,
-    description: `Hoeveel spaargeld mag je hebben voor toeslagen in ${HJ}? Zorgtoeslag ${euro(ZV.vermogensgrensAlleen)} (samen ${euro(ZV.vermogensgrensPartner)}), huurtoeslag ${euro(HN.vermogensgrensPerPersoon)} per persoon, kindgebonden budget ${euro(KV.vermogensgrensAlleen)}. Met de verschillen met ${HJ - 1}.`,
+    description: `Hoeveel spaargeld mag je hebben voor toeslagen in ${HJ}? Zorgtoeslag ${euro(ZV.vermogensgrensAlleen)} (samen ${euro(ZV.vermogensgrensPartner)}), huurtoeslag ${euro(HN.vermogensgrensPerPersoon)} per persoon. Met de verschillen met ${HJ - 1}.`,
     h1: `Vermogensgrenzen toeslagen ${HJ}`,
     intro: `Heb je op 1 januari te veel spaargeld of beleggingen, dan krijg je dat hele jaar geen toeslag. Dit zijn de officiële grenzen voor ${HJ}, met die van ${HJ - 1} ernaast.`,
     body: () => `
@@ -1001,8 +1001,8 @@ ${bronnen}
   {
     slug: '/over/',
     kort: 'Over ToeslagBuddy',
-    title: 'Over ToeslagBuddy: wie zit erachter, wat kost het en hoe verdienen we geld',
-    description: 'ToeslagBuddy is gratis en onafhankelijk. Lees wie erachter zit, hoe de site geld verdient (partnerlinks en advertenties), hoe we de bedragen controleren en waar je terechtkunt met een klacht.',
+    title: 'Over ToeslagBuddy: wie erachter zit en hoe we geld verdienen',
+    description: 'ToeslagBuddy is gratis en onafhankelijk. Lees wie erachter zit, hoe de site geld verdient, hoe we de bedragen controleren en waar je terechtkunt met een klacht.',
     h1: 'Over ToeslagBuddy',
     intro: 'Wij vinden dat niemand geld moet laten liggen of moet terugbetalen omdat de regels te ingewikkeld zijn. Hier lees je eerlijk hoe ToeslagBuddy werkt.',
     body: ({ config }) => `

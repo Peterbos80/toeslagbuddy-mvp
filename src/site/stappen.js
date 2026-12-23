@@ -175,8 +175,8 @@ ${eerlijk}`,
   {
     slug: '/einde-salderen-thuisbatterij/',
     kort: 'Einde salderen',
-    title: 'Einde salderen 2027: wat kost het je, en is een thuisbatterij slim?',
-    description: 'Op 1 januari 2027 stopt de salderingsregeling. Reken uit wat dat jou kost, lees waar je op let bij terugleverkosten en wanneer een thuisbatterij of zelf meer stroom gebruiken loont. Met de officiële regels.',
+    title: 'Einde salderen 2027: wat kost het, en loont een thuisbatterij?',
+    description: 'Op 1 januari 2027 stopt salderen. Reken uit wat dat jou kost en wanneer een thuisbatterij of zelf meer stroom gebruiken loont. Met de officiële regels.',
     h1: 'Einde salderen: wat betekent het voor jou?',
     intro: 'Op 1 januari 2027 stopt de salderingsregeling. Wat je met je zonnepanelen teruglevert, mag je dan niet meer wegstrepen tegen wat je gebruikt. Reken hier uit wat dat jou kost, en wat je eraan kunt doen.',
     script: ['salderen-app.js'],
@@ -279,7 +279,7 @@ ${eerlijk}`,
   {
     slug: '/verhuizen-checklist/',
     kort: 'Verhuizen',
-    title: 'Verhuizen: checklist met data voor gemeente, toeslagen, energie en internet',
+    title: 'Verhuischecklist: gemeente, toeslagen, energie en internet',
     description: 'Vul je verhuisdatum in en zie wanneer je wat moet regelen: gemeente, huurtoeslag, energie, internet en meterstanden. Met agendalinks en een afvinklijst. Gratis.',
     h1: 'Verhuizen: wat regel je wanneer?',
     intro: 'Vul je verhuisdatum in. Dan zie je de uiterste data voor de gemeente en Dienst Toeslagen, en wat je verder moet regelen. Alles blijft op je apparaat.',
@@ -340,7 +340,7 @@ ${eerlijk}`,
   {
     slug: '/abonnementen-overzicht/',
     kort: 'Abonnementen',
-    title: 'Abonnementen overzicht: wat kost het samen, en wanneer kun je opzeggen?',
+    title: 'Abonnementen op een rij: totaal per maand en opzegdata',
     description: 'Zet al je abonnementen op een rij en zie wat ze samen per maand en per jaar kosten, en wanneer je uiterlijk moet opzeggen. Met herinneringen. Gratis en zonder account.',
     h1: 'Al je abonnementen op een rij',
     intro: 'Streaming, sportschool, krant, telefoon, apps: kleine bedragen tellen op. Zet ze hier op een rij en zie wat ze samen kosten, en wanneer je uiterlijk moet opzeggen. Je lijst blijft op je eigen apparaat.',
@@ -386,7 +386,7 @@ ${eerlijk}`,
     slug: '/mijn-buddy/',
     kort: 'Mijn Buddy',
     title: 'Mijn Buddy: je deadlines voor toeslagen en vaste lasten',
-    description: 'Al je geldmomenten op één rij: toeslag aanvragen, voorschot controleren, belastingaangifte, overstappen van zorgverzekering en contracten die aflopen. Zet ze in je eigen agenda. Gratis en zonder account.',
+    description: 'Al je geldmomenten op één rij: toeslag aanvragen, voorschot, aangifte, zorgverzekering en aflopende contracten. In je eigen agenda, gratis en zonder account.',
     h1: 'Mijn Buddy',
     intro: 'Al je geldmomenten op één rij, in je eigen agenda. Zonder account: alles blijft op dit apparaat.',
     script: ['mijn-buddy.js'],
@@ -411,8 +411,8 @@ ${eerlijk}`,
   {
     slug: '/herinneringen/',
     kort: 'Herinneringen per e-mail',
-    title: 'Herinneringen per e-mail: toeslagen, zorgverzekering en vaste lasten',
-    description: 'Gratis een mail op de momenten die ertoe doen: nieuwe toeslagbedragen, de definitieve berekening, de laatste dag om toeslag aan te vragen en om over te stappen van zorgverzekering. Afmelden met één klik.',
+    title: 'Herinneringen per e-mail voor toeslagen en vaste lasten',
+    description: 'Gratis een mail op de momenten die ertoe doen: nieuwe toeslagbedragen, de definitieve berekening en overstappen van zorgverzekering. Afmelden met één klik.',
     h1: 'Herinneringen per e-mail',
     intro: 'Een paar keer per jaar een korte mail op het moment dat het ertoe doet. Gratis, en afmelden kan in elke mail met één klik.',
     script: ['herinneringen-app.js'],
@@ -462,7 +462,7 @@ ${jaaroverzicht().map((m) => `<li><strong>${m.wanneer}</strong> (${LIJSTEN[m.lij
   {
     slug: '/documentenkluis/',
     kort: 'Documentenkluis',
-    title: 'Documentenkluis: je toeslag- en belastingpapieren veilig op je telefoon',
+    title: 'Documentenkluis: je papieren versleuteld op je telefoon',
     description: 'Bewaar je definitieve berekeningen, jaaropgaven, huurcontract en zorgpolis versleuteld op je eigen apparaat. Gratis, zonder account, niets naar een server. Met bewaartermijnen.',
     h1: 'Documentenkluis',
     intro: 'Je belangrijke papieren op één plek: versleuteld op je eigen telefoon of computer, beveiligd met je eigen wachtwoord. Wij kunnen er niet bij, en er gaat niets naar een server.',
@@ -507,7 +507,7 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
     kort: 'Voor hulpverleners',
     afgeschermd: true,
     title: 'Hulpverleners: cliëntenlijst gratis controleren op toeslagen',
-    description: 'Voor bewindvoerders, budgetcoaches, schuldhulpverleners en maatschappelijk werkers: controleer gratis een hele cliëntenlijst op gemiste toeslagen en te hoge voorschotten. De controle draait in je eigen browser.',
+    description: 'Voor bewindvoerders, budgetcoaches en schuldhulp: controleer gratis een hele cliëntenlijst op gemiste toeslagen en te hoge voorschotten, in je eigen browser.',
     h1: 'Voor hulpverleners',
     intro: 'Voor bewindvoerders, budgetcoaches, schuldhulpverleners en maatschappelijk werkers. Controleer gratis een hele cliëntenlijst op gemiste toeslagen en terugbetalingen.',
     script: ['pro-app.js'],
@@ -523,6 +523,8 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
 ${clientenCheck()}
 <h2>Cliënt met een brief van Dienst Toeslagen?</h2>
 <p>Met de <a href="/brief-van-toeslagen/">uitleg per brief</a> zie je samen met je cliënt wat een brief betekent, wat er moet gebeuren en vóór welke datum. Er zit ook een rekenhulp voor de betalingsregeling bij (maximaal 24 maanden, met rente). De datum zet je met één klik in de agenda. Moet er bezwaar komen, of een verzoek om herziening of een ingebrekestelling? Met de <a href="/brief-maken/">brievenmaker</a> staat de brief in 2 minuten klaar, met de termijn en wat je meestuurt.</p>
+<h2>De snelcheck op de website van je organisatie</h2>
+<p>Zet de toeslagen-snelcheck met één regel code op jullie eigen site: geen cookies, geen tracking, en de bedragen blijven vanzelf actueel. <a href="/widget/">Bekijk de widget en kopieer de code</a>.</p>
 <h2>Privacy</h2>
 <ul>
 <li>De controle draait helemaal in je eigen browser. De lijst gaat niet naar ToeslagBuddy of naar iemand anders.</li>
