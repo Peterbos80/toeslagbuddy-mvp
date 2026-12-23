@@ -18,7 +18,7 @@ const config = {
     // verantwoordelijk voor de gegevens). Betaalde abonnementen (Pro, Familie)
     // kunnen dan niet: daarvoor vraagt een betaaldienst als Mollie een KvK-nummer.
     particulier: true,
-    naam: '', // naam zoals ingeschreven bij de KvK (bijv. je eenmanszaak)
+    naam: 'Peter Bos', // beheerder (particulier) of naam zoals ingeschreven bij de KvK
     handelsnaam: 'ToeslagBuddy',
     vestigingsplaats: '', // bijv. 'Utrecht'
     adres: '', // optioneel: volledig vestigingsadres (straat, postcode, plaats); zie docs/compliance-checklist.md
