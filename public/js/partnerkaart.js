@@ -12,7 +12,7 @@ export function partnerKaart(p, { sleutel, plek = '', kop = '', tekst = '' } = {
   const punten = (p.punten || []).map((x) => `<li>${esc(x)}</li>`).join('');
   return `<aside class="partner partner-${esc(sleutel)}" aria-label="Partnerlink" data-partner="${esc(sleutel)}"${plek ? ` data-plek="${esc(plek)}"` : ''}>
 <p class="partner-label">Partnerlink <span>· gratis voor jou, wij krijgen een kleine vergoeding</span></p>
-<h4>${esc(kop || p.titel)}</h4>
+<h2 class="partner-kop">${esc(kop || p.titel)}</h2>
 <p>${esc(tekst || p.tekst)}</p>
 ${punten ? `<ul class="partner-punten">${punten}</ul>\n` : ''}<a class="knop partner-knop" href="${esc(p.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(p.knop)} <span aria-hidden="true">→</span></a>${p.voet ? `\n<p class="partner-voet">${esc(p.voet)}</p>` : ''}
 </aside>`;

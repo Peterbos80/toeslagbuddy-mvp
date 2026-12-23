@@ -82,8 +82,14 @@ export const pages = [
     intro: 'Tik drie antwoorden aan en zie meteen bij welke toeslagen je een kans maakt. Daarna reken je precies uit hoeveel je krijgt: zorgtoeslag, huurtoeslag en geld voor je kinderen.',
     calc: 'alles',
     anker: 'check',
-    script: 'snelcheck.js',
+    script: ['snelcheck.js', 'helder.js'],
     body: () => `
+<section class="helder-blok" aria-labelledby="helder-kop">
+<h2 id="helder-kop">Liever gewoon vragen? Vraag het Helder</h2>
+<p>Typ of zeg wat je wilt weten, of vertel je situatie. Je krijgt meteen antwoord in gewone taal, met de officiële bron erbij. Noem je je inkomen en huur, dan rekent Helder het direct voor je uit.</p>
+<div class="helder" id="helder-home" data-vraagbaak data-compact></div>
+<noscript><p>Helder werkt met JavaScript. Gebruik anders de <a href="#check">check</a> hierboven.</p></noscript>
+</section>
 <h2>Alle toeslagen en regelingen op een rij</h2>
 <p>Veel mensen laten elk jaar geld liggen. Ze weten niet dat ze recht hebben op een toeslag. Hier check je alles in één keer.</p>
 ${kaartenAlle}
@@ -98,9 +104,11 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
 <h2>Waarom ToeslagBuddy?</h2>
 <ul>
 <li><strong>Alles in één check</strong> – niet vijf losse rekenhulpen, maar één overzicht met het totaalbedrag.</li>
-<li><strong>Privé</strong> – de berekening gebeurt op je eigen telefoon of computer. We slaan niets op.</li>
-<li><strong>Actueel</strong> – gebaseerd op de officiële rekenregels en bedragen van ${JAAR}. <a href="/bronnen/">Bekijk onze bronnen</a>.</li>
-<li><strong>In gewone taal</strong> – geen ambtelijke termen, wel uitleg bij elke vraag.</li>
+<li><strong>Niet alleen rekenen, ook terugbetalen voorkomen</strong> – je ziet of je voorschot nog klopt, wat je nu moet doorgeven en wat je doet als je toch moet terugbetalen.</li>
+<li><strong>Altijd de officiële bedragen</strong> – elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO (laatst op ${datumNL(GECONTROLEERD_2027)}). <a href="/bronnen/">Bekijk onze bronnen</a>.</li>
+<li><strong>Vraag het gewoon</strong> – <a href="/vraag/">Helder</a> beantwoordt je vraag in gewone taal, getypt of ingesproken, met de officiële bron erbij.</li>
+<li><strong>Privé</strong> – de berekening gebeurt op je eigen telefoon of computer. We slaan niets op en je hebt geen account nodig.</li>
+<li><strong>Gratis, ook voor hulpverleners</strong> – budgetcoaches, wijkteams en vrijwilligers gebruiken dezelfde rekenhulpen zonder kosten. <a href="/hulpverleners/">Voor hulpverleners</a>.</li>
 </ul>`,
     faq: [
       ['Hoeveel toeslag krijg ik?', 'Dat hangt af van je inkomen, je spaargeld, je huur en je gezin. Doe de check bovenaan deze pagina. Dan zie je in 2 minuten wat je ongeveer krijgt.'],
@@ -210,9 +218,11 @@ ${huurtoeslagGrensTabel()}
 <p class="let-op"><strong>Let op bij medebewoners:</strong> woont er een volwassen kind of huisgenoot bij je? Dan telt hun inkomen en vermogen meestal mee. Voor inwonende kinderen jonger dan 23 geldt een vrijstelling voor een deel van hun inkomen.</p>
 ${alleCheckLink}`,
     faq: [
+      ['Mijn huur gaat omhoog. Moet ik dat doorgeven voor huurtoeslag?', 'De jaarlijkse huurverhoging op 1 juli geeft je verhuurder meestal zelf door aan Dienst Toeslagen. Kijk in Mijn toeslagen of de app Toeslagen of je nieuwe huur erin staat. Staat hij er niet in, of verandert je huur om een andere reden (bijvoorbeeld in de vrije sector of na een verbouwing), geef dan zelf je nieuwe kale huur en de ingangsdatum door, binnen 4 weken. Zo krijg je niet te weinig en hoef je later niets terug te betalen. Bron: Dienst Toeslagen.'],
       [`Wat is de maximale huur voor huurtoeslag in ${JAAR}?`, `Die is er niet meer als voorwaarde. Vanaf ${JAAR} kun je ook huurtoeslag krijgen als je huur hoger is dan ${e2(H.maximaleHuurgrens)}. Er wordt dan gerekend met ${e2(H.maximaleHuurgrens)}.`],
       [`Wat is de inkomensgrens voor huurtoeslag in ${JAAR}?`, `Er is geen vaste inkomensgrens. Hoe hoger je huur, hoe hoger het inkomen waarbij je nog huurtoeslag krijgt. Bij een huur van ${euro(700)} ligt de grens voor een alleenstaande rond ${euro(maxInkomen(huurtoeslag, { kaleHuur: 700, personen: 1 }))}.`],
       ['Tellen servicekosten nog mee?', `Nee. Vanaf ${JAAR} telt alleen de kale huur mee voor de huurtoeslag.`],
+      ['Wat is kale huur?', 'Kale huur is de huur voor alleen de woning zelf: zonder servicekosten (zoals schoonmaak of een huismeester) en zonder gas, water en licht. Die kosten staan meestal apart op je huurcontract of de brief over je huurverhoging. Alleen de kale huur telt voor de huurtoeslag. Bron: Dienst Toeslagen.'],
       ['Krijg ik huurtoeslag voor een studentenkamer?', 'Meestal niet. Huurtoeslag is alleen voor zelfstandige woonruimte met een eigen voordeur, keuken en toilet. Er zijn uitzonderingen voor bijvoorbeeld woongroepen voor ouderen of mensen met een handicap.'],
       ['Hoeveel vermogen mag ik hebben voor huurtoeslag?', `Maximaal ${euro(H.vermogensgrensPerPersoon)} per persoon. Met een toeslagpartner samen ${euro(H.vermogensgrensPerPersoon * 2)}. Ook elke medebewoner mag niet meer dan ${euro(H.vermogensgrensPerPersoon)} hebben.`],
     ],

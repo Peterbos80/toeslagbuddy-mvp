@@ -29,6 +29,7 @@ export default {
       ['familie', '/familie/', 'Ouders en zorg'],
       ['zzp', '/zzp-toeslagen/', 'Zzp'],
       ['buddy', '/mijn-buddy/', 'Mijn Buddy'],
+      ['vraag', '/vraag/', 'Vraag het Helder'],
       ['nieuws', '/nieuws/', 'Nieuws'],
     ],
     sectiemenu: 'Menu van dit onderdeel',
@@ -43,6 +44,7 @@ export default {
       pro: ['/hulpverleners/#check', 'Lijst controleren'],
       zzp: ['/zzp-toeslagen/', 'Open de toeslagbewaker'],
       buddy: ['/#check', 'Start de check'],
+      vraag: ['/#check', 'Start de check'],
       nieuws: ['/#check', 'Start de check'],
     },
     // Menu per onderdeel (tweede rij in de kop)

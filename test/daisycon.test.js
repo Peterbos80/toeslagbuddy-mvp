@@ -269,3 +269,13 @@ test('zichtbareUrl: client-id procent-gecodeerd, verder dezelfde link', async ()
   assert.ok(!z.includes('abc-123'));
   assert.equal(new URL(z).searchParams.get('client_id'), 'abc-123');
 });
+
+test('daisycon: alleen Nederlandse campagnes, geen Belgische of Duitse', async () => {
+  const { nederlands } = await import('../scripts/partners/daisycon.js');
+  assert.equal(nederlands({ naam: 'Energievergelijker BE', tekst: 'Energievergelijker BE energie vergelijken' }), false);
+  assert.equal(nederlands({ naam: 'Energie Direct', tekst: 'Energie Direct energiedirect.be stroom' }), false);
+  assert.equal(nederlands({ naam: 'Stroomanbieter DE', tekst: 'Strom Deutschland' }), false);
+  assert.equal(nederlands({ naam: 'Energie Direct', tekst: 'Energie Direct energiedirect.nl stroom en gas' }), true);
+  assert.equal(nederlands({ naam: 'Budget Energie', tekst: 'Budget Energie budgetenergie.nl' }), true);
+  assert.equal(nederlands({ naam: 'BEN mobiel', tekst: 'BEN ben.nl sim only' }), true, 'BEN is geen landcode');
+});

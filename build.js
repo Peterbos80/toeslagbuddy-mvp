@@ -18,6 +18,7 @@ import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig } from './src/site/vind
 import { teksten } from './src/i18n/i18n.js';
 import { STAP_OP, stappenbalk, stappenHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
+import { schrijfIndex } from './src/site/vraagbaak-index.js';
 
 // Alle pagina's, Nederlands en Engels, met hreflang-paren en taalschakelaar
 const pages = koppel([...pagesNl, ...pagesEn]);
@@ -306,6 +307,11 @@ ${sitemap
 `,
 );
 writeFileSync(join(DIST, 'robots.txt'), robotsTxt(config));
+// Zoekindex voor Helder (de vraagbaak), uit de zojuist gebouwde pagina's
+{
+  const i = schrijfIndex(DIST);
+  console.log(`✓ Helder: ${i.docs.length} antwoorden in de zoekindex`);
+}
 // llms.txt: wegwijzer voor AI-zoekmachines; IndexNow-sleutel; vingerafdruk per pagina
 writeFileSync(join(DIST, 'llms.txt'), llmsTxt(config, sitemap, { gecontroleerd: params.GECONTROLEERD_OP }));
 if (sleutelGeldig(config.vindbaar?.indexnowSleutel)) writeFileSync(join(DIST, `${config.vindbaar.indexnowSleutel}.txt`), config.vindbaar.indexnowSleutel);

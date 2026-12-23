@@ -12,7 +12,7 @@ test('partnerkaart: label, sponsored-link, punten en plek', () => {
   assert.match(h, /rel="sponsored nofollow noopener"/);
   assert.match(h, /href="https:\/\/partner\.example\/klik\?a=1&amp;b=2"/);
   assert.match(h, /data-partner="energie" data-plek="uitkomst-huurtoeslag"/);
-  assert.match(h, /<h4>Toeslag geregeld\?<\/h4>/);
+  assert.match(h, /<h2 class="partner-kop">Toeslag geregeld\?<\/h2>/, "h2: nooit een sprong in de kopvolgorde, waar de kaart ook staat");
   assert.match(h, /<li>&lt;b&gt;veilig&lt;\/b&gt;<\/li>/, 'tekst wordt ge-escaped');
   assert.match(h, /class="partner-voet">Let op\./);
 });

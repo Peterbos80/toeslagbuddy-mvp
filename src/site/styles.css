@@ -130,7 +130,7 @@ table.overzicht td { text-align: right; font-weight: 700; white-space: nowrap; }
 table.overzicht tr.nee td { color: var(--zacht); font-weight: 400; }
 table.overzicht small { display: block; font-weight: 400; color: var(--zacht); }
 .partner { border: 1px dashed var(--lijn); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; background: var(--vlak); }
-.partner h4 { margin: 0 0 4px; font-size: 1.05rem; }
+.partner h4, .partner .partner-kop { margin: 0 0 4px; font-size: 1.05rem; }
 .partner p { margin: 0 0 10px; }
 .partner-label { font-size: 0.75rem !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--zacht); margin: 0 0 4px !important; }
 .delen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; }

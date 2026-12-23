@@ -36,6 +36,7 @@ export default {
       deals: ['/en/#check', 'Start the check'],
       pro: ['/en/#check', 'Start the check'],
       buddy: ['/en/#check', 'Start the check'],
+      vraag: ['/en/#check', 'Start the check'],
       zzp: ['/en/#check', 'Start the check'],
       nieuws: ['/en/#check', 'Start the check'],
     },

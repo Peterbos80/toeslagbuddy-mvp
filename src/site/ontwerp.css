@@ -802,10 +802,43 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .partner { position: relative; padding: 20px 22px 18px; margin: 20px 0; border: 1px solid var(--lijn); border-left: 5px solid var(--goud); border-radius: var(--radius); background: var(--vlak); }
 .partner-label { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
 .partner-label span { text-transform: none; letter-spacing: 0; }
-.partner h4 { font-size: 1.2rem; line-height: 1.3; margin: 4px 0 6px; }
+.partner h4, .partner .partner-kop { font-size: 1.2rem; line-height: 1.3; margin: 4px 0 6px; }
 .partner-punten { list-style: none; padding: 0; margin: 10px 0 14px; display: grid; gap: 6px; }
 .partner-punten li { position: relative; padding-left: 28px; }
 .partner-punten li::before { content: ''; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%; background: var(--merk-licht) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23154d41' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
 .partner-knop { width: 100%; max-width: 360px; }
 .partner-voet { margin: 10px 0 0 !important; font-size: .94rem; color: var(--zacht); }
 [data-result] .partner { margin-top: 24px; }
+
+/* ── Helder: vraagbaak ── */
+.helder-blok { margin: 8px 0 32px; padding: 20px; border-radius: 16px; background: color-mix(in srgb, var(--merk-vast, #0b6e4f) 7%, var(--bg, #faf7f2)); border: 1px solid var(--rand, #d8e0dd); }
+.helder-blok > h2:first-child { margin-top: 0; }
+.helder { display: grid; gap: 12px; }
+.hb-gesprek { display: grid; gap: 10px; max-height: 70vh; overflow-y: auto; }
+.hb-gesprek:empty { display: none; }
+.hb-bericht { padding: 12px 14px; border-radius: 14px; line-height: 1.5; max-width: 100%; }
+.hb-bericht p { margin: 0 0 8px; }
+.hb-bericht p:last-child { margin-bottom: 0; }
+.hb-jij { justify-self: end; background: var(--merk-vast, #0b6e4f); color: #fff; border-bottom-right-radius: 4px; max-width: 85%; }
+.hb-helder { background: var(--vlak, #fff); color: var(--tekst, #1c2826); border: 1px solid var(--rand, #d8e0dd); border-bottom-left-radius: 4px; }
+.hb-kop { font-weight: 700; }
+.hb-bron, .hb-meer { font-size: .92rem; color: var(--zacht, #4a5a55); }
+.hb-reken { border-left: 4px solid var(--merk, #0b6e4f); padding: 4px 0 4px 12px; margin-bottom: 10px; }
+.hb-reken ul { margin: 4px 0 8px; padding-left: 18px; }
+.hb-reken-kop { font-weight: 700; }
+.hb-acties { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.hb-label { font-weight: 600; display: block; margin-bottom: 6px; }
+.hb-rij { display: flex; gap: 8px; align-items: stretch; }
+.hb-rij input { flex: 1; min-width: 0; font-size: 1.05rem; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--rand, #c9d3cf); background: var(--vlak, #fff); color: var(--tekst, #1c2826); }
+.hb-rij input:focus { outline: 3px solid var(--focus, #ffbf47); outline-offset: 1px; border-color: var(--merk, #0b6e4f); }
+.hb-mic { min-width: 48px; min-height: 48px; border-radius: 12px; border: 2px solid var(--rand, #c9d3cf); background: var(--vlak, #fff); color: var(--merk, #0b6e4f); cursor: pointer; display: grid; place-items: center; }
+.hb-mic.luistert { background: #c62828; border-color: #c62828; color: #fff; animation: hb-puls 1.2s ease-in-out infinite; }
+@keyframes hb-puls { 50% { box-shadow: 0 0 0 8px rgba(198, 40, 40, .18); } }
+@media (prefers-reduced-motion: reduce) { .hb-mic.luistert { animation: none; } }
+.hb-stuur { min-height: 48px; }
+.hb-voorbeelden { display: flex; flex-wrap: wrap; gap: 8px; }
+.hb-chip { border: 1px solid var(--rand, #c9d3cf); background: var(--vlak, #fff); color: var(--tekst, #1c2826); border-radius: 999px; padding: 8px 12px; font: inherit; font-size: .92rem; cursor: pointer; text-align: left; min-height: 40px; }
+.hb-chip:hover, .hb-chip:focus-visible { border-color: var(--merk, #0b6e4f); }
+.hb-melding { font-size: .85rem; margin: 0; }
+.helder-groot .hb-gesprek { max-height: none; }
+@media (max-width: 480px) { .hb-stuur { padding-inline: 14px; } }

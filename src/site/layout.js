@@ -240,6 +240,7 @@ export function sectieVan(page) {
   if (BESPAREN.includes(s)) return 'deals';
   if (s.startsWith('/hulpverleners/') || s.startsWith('/beheer/')) return 'pro';
   if (s.startsWith('/mijn-buddy/')) return 'buddy';
+  if (s.startsWith('/vraag/')) return 'vraag';
   if (s.startsWith('/zzp')) return 'zzp';
   if (s.startsWith('/nieuws/')) return 'nieuws';
   return 'toeslagen';

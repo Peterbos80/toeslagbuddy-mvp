@@ -308,11 +308,16 @@ export function actief(p, vandaag = new Date()) {
   return (!start || start <= vandaag) && (!eind || eind >= vandaag);
 }
 
-/** Per onderwerp de beste programma's: passend, niet uitgesloten, actief, hoogste vergoeding eerst. */
+// Alleen Nederlandse campagnes: de site is voor mensen in Nederland
+const ANDER_LAND_CODE = /(^|[\s\-–(/])(BE|DE|AT|CH|FR|UK|GB|ES|IT|PL|DK|SE|NO|FI)($|[\s\-–)/])/;
+const ANDER_LAND = /\b(belgi[eë]|belgique|belgium|vlaanderen|wallonie|deutschland|duitsland|österreich|france|frankrijk|espa[nñ]a|united kingdom)\b|\.(be|de|fr|at|ch|es|it|co\.uk|pl|dk|se)(\/|\s|$)/i;
+export const nederlands = (p) => !ANDER_LAND_CODE.test(p.naam || '') && !ANDER_LAND.test(p.tekst || '');
+
+/** Per onderwerp de beste programma's: passend, Nederlands, niet uitgesloten, actief, hoogste vergoeding eerst. */
 export function kies(programmas, onderwerp, vandaag = new Date()) {
   const o = ONDERWERPEN[onderwerp];
   return programmas
-    .filter((p) => p && p.id && o.past.test(p.tekst) && !UITGESLOTEN.test(p.tekst) && actief(p, vandaag))
+    .filter((p) => p && p.id && o.past.test(p.tekst) && !UITGESLOTEN.test(p.tekst) && nederlands(p) && actief(p, vandaag))
     .sort((a, b) => b.vergoeding - a.vergoeding || a.naam.localeCompare(b.naam));
 }
 
