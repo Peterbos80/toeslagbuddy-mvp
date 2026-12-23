@@ -166,8 +166,35 @@ async function diagnose(api) {
   }
 }
 
+// Rooktest van de aanmelding voor herinneringen, zonder echte mail: een
+// ongeldig adres moet geweigerd worden, het robotveld stil slagen, en CORS
+// alleen voor de eigen site gelden.
+export async function rooktestHerinneringen(ref, { haal = fetch, site = 'https://www.toeslagbuddy.nl' } = {}) {
+  const url = `https://${ref}.supabase.co/functions/v1/herinnering-aanmelden`;
+  const post = (body) => haal(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: site }, body: JSON.stringify(body) });
+  const uit = [];
+  const voorvlucht = await haal(url, { method: 'OPTIONS', headers: { Origin: site, 'Access-Control-Request-Method': 'POST' } });
+  uit.push([voorvlucht.status === 204 && voorvlucht.headers.get('access-control-allow-origin') === site, `CORS voor ${site}`]);
+  const vreemd = await haal(url, { method: 'OPTIONS', headers: { Origin: 'https://example.com', 'Access-Control-Request-Method': 'POST' } });
+  uit.push([!vreemd.headers.get('access-control-allow-origin'), 'geen CORS voor andere sites']);
+  const fout = await post({ email: 'geen-adres', onderwerpen: ['zorg'], gestart_op: Date.now() - 10000, website: '' });
+  const foutJson = await fout.json().catch(() => ({}));
+  uit.push([fout.status === 400 && foutJson.fout === 'email', `ongeldig adres geweigerd (HTTP ${fout.status} ${foutJson.fout ?? ''})`]);
+  const robot = await post({ email: 'robot@example.com', onderwerpen: ['zorg'], gestart_op: Date.now() - 10000, website: 'http://spam' });
+  uit.push([robot.status === 200, `robotveld stil afgehandeld (HTTP ${robot.status})`]);
+  for (const [ok, tekst] of uit) console.log(`${ok ? '✓' : '✗'} Herinneringen: ${tekst}`);
+  return uit.every(([ok]) => ok);
+}
+
 async function main() {
   const e = process.env;
+  if (process.argv.includes('--rooktest')) {
+    if (!e.SUPABASE_PROJECT_REF) return console.log('SUPABASE_PROJECT_REF ontbreekt.');
+    const { default: cfg } = await import('../site.config.js');
+    const goed = await rooktestHerinneringen(e.SUPABASE_PROJECT_REF.trim(), { site: cfg.url });
+    if (!goed) process.exitCode = 1;
+    return;
+  }
   if (process.argv.includes('--opnieuw')) {
     // Berichten die nog niet zijn doorgestuurd meteen opnieuw proberen, daarna laten zien hoe het ging
     if (!e.SUPABASE_ACCESS_TOKEN || !e.SUPABASE_PROJECT_REF) return console.log('SUPABASE_ACCESS_TOKEN of SUPABASE_PROJECT_REF ontbreekt.');

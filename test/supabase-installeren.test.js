@@ -52,3 +52,24 @@ test('supabase-installatie: migraties die de GitHub-koppeling van Supabase al de
   assert.deepEqual(uit, ['20261108_deals.sql']);
   assert.ok(!vragen.includes('SUITE'));
 });
+
+test('rooktest herinneringen: controleert CORS, ongeldig adres en robotveld zonder echte mail', async () => {
+  const { rooktestHerinneringen } = await import('../scripts/supabase-installeren.js');
+  const gezien = [];
+  const haal = async (url, opt) => {
+    const body = opt.body ? JSON.parse(opt.body) : null;
+    gezien.push({ methode: opt.method, origin: opt.headers.Origin, email: body?.email });
+    const kop = (h) => ({ get: (k) => h[k.toLowerCase()] ?? null });
+    if (opt.method === 'OPTIONS') return { status: 204, headers: kop(opt.headers.Origin === 'https://www.toeslagbuddy.nl' ? { 'access-control-allow-origin': opt.headers.Origin } : {}) };
+    if (body.website) return { status: 200, headers: kop({}), json: async () => ({ ok: true }) };
+    return { status: 400, headers: kop({}), json: async () => ({ fout: 'email' }) };
+  };
+  const log = console.log;
+  console.log = () => {};
+  try {
+    assert.equal(await rooktestHerinneringen('abc', { haal }), true);
+  } finally {
+    console.log = log;
+  }
+  assert.ok(gezien.every((g) => !g.email || /example\.com$|^geen-adres$/.test(g.email)), 'alleen nep-adressen');
+});

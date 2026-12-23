@@ -59,6 +59,9 @@ jobs:
           deploy bericht-doorsturen --no-verify-jwt
           deploy herinnering-aanmelden --no-verify-jwt
           deploy deals-zoek
+      - name: Rooktest herinneringen (zonder echte mail)
+        if: ${{ !inputs.alleen_testen }}
+        run: node scripts/supabase-installeren.js --rooktest
       - name: Openstaande berichten opnieuw versturen
         if: ${{ !inputs.alleen_testen }}
         continue-on-error: true
