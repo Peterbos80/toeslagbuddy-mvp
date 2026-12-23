@@ -49,9 +49,9 @@ test('geen inline scripts, event-handlers of javascript:-links', { skip }, () =>
   }
 });
 
-test('Pro en beheer: strikte CSP, framebuster en geen scripts van derden', { skip }, () => {
-  const pro = html.filter((f) => /[/\\](pro|beheer)[/\\]/.test(f));
-  assert.ok(pro.length >= 5, 'Pro-pagina’s gevonden');
+test('Hulpverleners en beheer: strikte CSP, framebuster en geen scripts van derden', { skip }, () => {
+  const pro = html.filter((f) => /[/\\](hulpverleners|beheer)[/\\]/.test(f));
+  assert.ok(pro.length >= 2, 'Afgeschermde pagina’s gevonden');
   for (const f of pro) {
     const inhoud = lees(f);
     const beleid = inhoud.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/)[1];
@@ -103,12 +103,12 @@ test('security.txt volgens RFC 9116', { skip }, () => {
 
 test('rekenhulpen tonen een melding zonder JavaScript', { skip }, () => {
   assert.match(lees(join(DIST, 'index.html')), /<noscript><p class="geen-js">Deze rekenhulp werkt alleen met JavaScript/);
-  assert.match(lees(join(DIST, 'pro/app/index.html')), /<noscript><p class="geen-js">/);
+  assert.match(lees(join(DIST, 'mijn-buddy/index.html')), /<noscript><p class="geen-js">/);
   assert.ok(!lees(join(DIST, 'privacy/index.html')).includes('<noscript>'));
 });
 
 // ── Zonder build: layout met ingevulde statistieken en advertenties ──
-test('met statistieken en AdSense: wel op gewone pagina’s, niet op Pro en beheer', () => {
+test('met statistieken en AdSense: wel op gewone pagina’s, niet bij hulpverleners en beheer', () => {
   const oud = { a: structuredClone(config.analytics), ad: structuredClone(config.adsense), nb: structuredClone(config.nieuwsbrief) };
   Object.assign(config.analytics, { plausibleDomain: 'toeslagbuddy.nl', goatcounterCode: 'tb' });
   Object.assign(config.adsense, { client: 'ca-pub-1234567890123456', slotInhoud: '111', slotOnder: '222' });
@@ -124,9 +124,7 @@ test('met statistieken en AdSense: wel op gewone pagina’s, niet op Pro en behe
     assert.match(beleid, /form-action 'self' https:\/\/nieuwsbrief\.example/);
     assert.notEqual(advertentie('slotInhoud', gewoon), '');
     for (const page of [
-      { slug: '/pro/app/', pro: true },
-      { slug: '/pro/check/' },
-      { slug: '/pro/', title: 'Pro' },
+      { slug: '/hulpverleners/', afgeschermd: true },
       { slug: '/beheer/', pro: true, beheer: true },
     ]) {
       const p = { title: 'T', description: 'd', h1: 'T', versie: 'x', ...page };

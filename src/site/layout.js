@@ -25,7 +25,7 @@ export const GEEN_JS = teksten('nl').site.geenJs;
 // en een framebuster.
 export function afgeschermd(page) {
   const slug = page.slug || '';
-  return !!(page.pro || page.beheer || slug.startsWith('/pro/') || slug.startsWith('/en/pro/') || slug.startsWith('/beheer/'));
+  return !!(page.afgeschermd || page.pro || page.beheer || slug.startsWith('/beheer/'));
 }
 
 const origin = (u) => {
@@ -233,12 +233,15 @@ function seizoenHtml(page) {
   return `<aside class="seizoen" aria-label="Nu belangrijk"><div class="wrap"><p>${z.tekst}</p><a href="${z.url}">${z.knop} →</a></div></aside>\n`;
 }
 
+// Stap 3 (vaste lasten): deze pagina's horen bij het onderdeel Besparen
+export const BESPAREN = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/internet-en-mobiel-besparen/'];
 export function sectieVan(page) {
   if (page.sectie) return page.sectie;
   const s = page.slug || '';
   if (s.startsWith('/familie/')) return 'familie';
-  if (s.startsWith('/deals/')) return 'deals';
-  if (s.startsWith('/pro/') || s.startsWith('/en/pro/') || s.startsWith('/beheer/') || s === '/en/terms/') return 'pro';
+  if (BESPAREN.includes(s)) return 'deals';
+  if (s.startsWith('/hulpverleners/') || s.startsWith('/beheer/')) return 'pro';
+  if (s.startsWith('/mijn-buddy/')) return 'buddy';
   if (s.startsWith('/zzp')) return 'zzp';
   if (s.startsWith('/nieuws/')) return 'nieuws';
   return 'toeslagen';

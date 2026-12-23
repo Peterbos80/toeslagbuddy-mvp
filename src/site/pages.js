@@ -18,9 +18,9 @@ import {
   maxInkomen,
 } from './tabellen.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage } from '../calc/toeslagen.js';
-import { KOLOMMEN } from '../calc/pro.js';
+import { stappenPaginas } from './stappen.js';
 import { partnerBlok, formulier } from './layout.js';
-import { privacyBody, voorwaardenBody, juridischePaginas } from './juridisch.js';
+import { privacyBody, juridischePaginas } from './juridisch.js';
 import { regelingen, DOELGROEPEN, GECONTROLEERD as REG_GECONTROLEERD } from './regelingen.js';
 import { readFileSync, existsSync } from 'node:fs';
 
@@ -49,38 +49,6 @@ const kaartenAlle = `<div class="kaarten">
 </div>`;
 
 // Het Pro-hulpmiddel: volledig (in de afgeschermde omgeving) of als demo
-function proTool(volledig) {
-  return `<section class="rekenkaart" aria-label="Cliëntenlijst">
-<div class="pro-knoppen">
-${volledig ? '<label class="knop-licht" style="cursor:pointer">📄 CSV-bestand kiezen<input type="file" id="pro-bestand" accept=".csv,text/csv" hidden></label>' : ''}
-<button type="button" class="knop-licht" id="pro-voorbeeld">Voorbeeld laden</button>
-${volledig ? '<button type="button" class="knop-licht" id="pro-sjabloon">Sjabloon downloaden</button>' : ''}
-</div>
-<div${volledig ? '' : ' hidden'}>
-<label for="pro-invoer" class="label">Of plak hier je lijst (met kopregel):</label>
-<textarea id="pro-invoer" spellcheck="false" placeholder="${KOLOMMEN.map(([k]) => k).join(';')}"></textarea>
-<p><button type="button" class="knop" id="pro-controleer">Controleer lijst</button></p>
-</div>
-<p class="privacy-noot">🔒 De controle draait lokaal in je browser. Wij ontvangen geen cliëntgegevens.${volledig ? ' Na een controle bewaren we alleen geaggregeerde tellingen voor de trend van je organisatie.' : ''}</p>
-</section>
-<div id="pro-uitkomst" aria-live="polite"></div>
-${volledig ? `<details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Scheidingsteken puntkomma of komma. Ja/nee-velden mogen ook j/n of 1/0 zijn. Onbekende kolommen worden genegeerd.</p>${tabel(['Kolom', 'Betekenis'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>` : ''}`;
-}
-
-// Tweede stap bij aanmelden en inloggen: de code van 6 cijfers uit de mail
-const codeStap = (id) => `<form class="aanvraag smal" data-pro-code hidden novalidate>
-<p data-pro-code-uitleg></p>
-<div class="veld"><label for="${id}-code">Code uit de e-mail (6 cijfers)</label><input id="${id}-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
-<button class="knop" type="submit">Inloggen met code</button>
-<p class="formulier-status" role="status" aria-live="polite"></p>
-<p class="hint">Geen mail gekregen? Kijk ook in je spamfolder. <button type="button" class="knop-licht" data-pro-opnieuw>Andere e-mail of nieuwe code</button></p>
-</form>`;
-
-// Rechten van betrokkenen: gegevens downloaden en account verwijderen
-const privacyKnoppen = `<h2>Je gegevens en privacy</h2>
-<p>Download alles wat we over jou bewaren, of verwijder je account. Ben je de enige in je organisatie, dan verdwijnt de organisatie ook.</p>
-<p class="pro-knoppen"><button type="button" class="knop-licht" data-pro-export>Mijn gegevens downloaden (JSON)</button> <button type="button" class="knop-licht" data-pro-verwijderen>Account verwijderen</button> <button type="button" class="knop-licht" data-pro-org-verwijderen hidden>Organisatie verwijderen</button></p>
-<p class="formulier-status" data-pro-privacy-status role="status" aria-live="polite"></p>`;
 
 const alleCheckLink = `<p class="let-op"><strong>Tip:</strong> reken in één keer uit waar je recht op hebt met de <a href="/#check">complete toeslagen-check</a>. Je ziet dan ook regelingen van je gemeente.</p>`;
 
@@ -673,241 +641,6 @@ ${alleCheckLink}`,
       [`Wanneer zijn de toeslagbedragen voor ${VOLGEND} bekend?`, 'De definitieve bedragen worden meestal eind november of begin december gepubliceerd. Rond die tijd krijg je ook een brief met je nieuwe voorschot.'],
     ],
   },
-
-  // ───────────────────────────── PRO (B2B) ─────────────────────────────
-  {
-    slug: '/pro/',
-    kort: 'Voor bewindvoerders',
-    title: 'ToeslagBuddy Pro – toeslagencheck voor bewindvoerders',
-    description: 'Controleer in één keer voor al je cliënten of ze alle toeslagen en regelingen krijgen, en waar een terugvordering dreigt. Cliëntgegevens blijven op je eigen computer.',
-    h1: 'Alle cliënten in één keer gecontroleerd op toeslagen',
-    intro: 'Voor bewindvoerders, budgetcoaches en schuldhulpverleners. Zet je cliëntenlijst erin en zie binnen een minuut wie geld misloopt, wie een te hoog voorschot heeft en welke regeling van de gemeente nog kan worden aangevraagd.',
-    body: ({ config }) => `
-<p class="hero-knoppen"><a class="knop groot" href="/pro/aanmelden/">Start gratis proef – 7 dagen</a> <a class="knop-licht" href="/pro/check/">Bekijk de demo</a> <a class="knop-licht" href="/pro/inloggen/">Inloggen</a></p>
-
-<h2>Het probleem</h2>
-<ul>
-<li>Je bent verplicht om ervoor te zorgen dat cliënten alle toeslagen en regelingen krijgen waar ze recht op hebben.</li>
-<li>Inkomens, huren, kinderen en vermogen veranderen, maar voorschotten lopen door. Een terugvordering komt pas een jaar later, en raakt juist deze cliënten hard.</li>
-<li>Per cliënt alles handmatig narekenen kost tijd die je niet hebt.</li>
-</ul>
-
-<h2>Zo werkt ToeslagBuddy Pro</h2>
-<ol>
-<li><strong>Exporteer je cliëntenlijst</strong> uit je administratie naar Excel of CSV, of gebruik ons sjabloon.</li>
-<li><strong>Zet de lijst in ToeslagBuddy Pro.</strong> De controle draait in je eigen browser.</li>
-<li><strong>Werk de actielijst af</strong> of download die als Excel-bestand. Print het rapport als onderbouwing voor je dossier.</li>
-</ol>
-
-<h2>Wat wordt er gecontroleerd?</h2>
-<ul>
-<li><strong>Niet aangevraagd:</strong> zorgtoeslag, huurtoeslag en kindgebonden budget waar waarschijnlijk recht op is.</li>
-<li><strong>Terugbetalingsrisico:</strong> voorschotten die hoger zijn dan het berekende recht, of waar door vermogen geen recht meer is.</li>
-<li><strong>Voorschot te laag:</strong> cliënten die maandelijks te weinig ontvangen.</li>
-<li><strong>Vermogen dicht bij de grens</strong> (peildatum 1 januari).</li>
-<li><strong>Veranderingen volgend jaar:</strong> kind wordt 12, 16 of 18; cliënt wordt 18 of 21.</li>
-<li><strong>Gemeentelijke regelingen:</strong> kwijtschelding, bijzondere bijstand, individuele inkomenstoeslag en kindregelingen.</li>
-</ul>
-
-<h2>Privacy: cliëntgegevens blijven bij jou</h2>
-<p>De berekening draait volledig in je browser. Cliëntgegevens komen <strong>niet</strong> op onze server: wij ontvangen alleen geaggregeerde tellingen per organisatie, zonder cliëntnummers, namen of bedragen per cliënt. Gebruik cliëntnummers in plaats van namen of BSN; kolommen met namen of een BSN laten we automatisch weg. Lees meer in de <a href="/pro/beveiliging/">beveiligingsfactsheet</a>.</p>
-
-<h2>Prijzen</h2>
-<div class="prijzen">
-<div class="prijs uitgelicht"><h3>Proef</h3><p class="bedrag">€ 0</p><p>7 dagen, alle functies, stopt vanzelf</p><ul><li>Onbeperkt controleren</li><li>Actielijst en rapport</li><li>Geen betaalgegevens nodig</li><li><a href="/pro/aanmelden/">Direct starten →</a></li></ul></div>
-<div class="prijs"><h3>Kantoor</h3><p class="bedrag">€ 1</p><p>per cliënt per maand (minimaal € 99)</p><ul><li>Onbeperkt cliënten</li><li>Jaarlijkse update rekenregels</li><li>Rapport voor je dossier en de jaarlijkse controle</li><li>Support per mail en telefoon</li></ul></div>
-<div class="prijs"><h3>Organisatie</h3><p class="bedrag">Op maat</p><p>Schuldhulpverlening, gemeenten, woningcorporaties</p><ul><li>Meerdere teams</li><li>Eigen huisstijl</li><li>Koppeling met je eigen software</li></ul></div>
-</div>
-<p class="hint">Introductieprijzen voor de eerste 10 kantoren. Alle prijzen exclusief btw.</p>
-
-<h2 id="pilot">Liever eerst kennismaken?</h2>
-<p>Laat je gegevens achter voor een demo of begeleide pilot. We nemen binnen één werkdag contact op.</p>
-${formulier('pro-pilot', 'Pilot ToeslagBuddy Pro', [['naam', 'Naam', 'text', true, 'name'], ['organisatie', 'Kantoor of organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['telefoon', 'Telefoon', 'tel', false, 'tel'], ['clienten', 'Aantal cliënten', 'text']], 'Pilot aanvragen')}
-<p>Liever meteen zelf proberen? <a href="/pro/aanmelden/">Start je gratis proef van 7 dagen →</a></p>
-`,
-    faq: [
-      ['Moet ik een verwerkersovereenkomst met jullie sluiten?', 'Voor cliëntgegevens niet. De controle draait in je eigen browser: cliëntnummers, bedragen en andere cliëntgegevens komen niet op onze server. Wij ontvangen alleen geaggregeerde tellingen per organisatie, zoals ‘10–49 cliënten, 12 signalen’. Wél verwerken wij de gegevens van je account (naam, zakelijk e-mailadres en organisatie). Daarvoor zijn wij zelf verantwoordelijk; zie de <a href="/privacy/">privacyverklaring</a>. Op verzoek bevestigen we dit schriftelijk, met de <a href="/pro/beveiliging/">beveiligingsfactsheet</a> als onderbouwing.'],
-      ['Welke gegevens heb ik per cliënt nodig?', 'Leeftijd, partner ja/nee, verwacht inkomen, vermogen, huur, huishouden, leeftijden van de kinderen en de huidige voorschotten. Het sjabloon laat precies zien welke kolommen er zijn.'],
-      ['Hoe nauwkeurig is de controle?', 'De controle is gebaseerd op de officiële rekenregels van het lopende jaar. Het is een signaleringsinstrument: controleer een signaal altijd in Mijn toeslagen voordat je een wijziging doorgeeft.'],
-      ['Werkt het met mijn bewindvoeringssoftware?', 'Ja, via een export naar Excel of CSV. Kolomnamen hoeven niet exact overeen te komen: veelgebruikte namen worden herkend.'],
-    ],
-  },
-  {
-    slug: '/pro/check/',
-    kort: 'Demo',
-    title: 'Demo: cliëntenlijst controleren – ToeslagBuddy Pro',
-    description: 'Bekijk met zes voorbeeldcliënten hoe ToeslagBuddy Pro gemiste toeslagen en terugvorderingen opspoort.',
-    h1: 'Demo met voorbeeldcliënten',
-    intro: 'Zo ziet ToeslagBuddy Pro eruit. Met een gratis proefabonnement controleer je je eigen cliëntenlijst.',
-    script: 'pro-app.js',
-    body: () => `
-${proTool(false)}
-<p class="hero-knoppen"><a class="knop groot" href="/pro/aanmelden/">Start je gratis proef van 7 dagen →</a></p>`,
-  },
-  {
-    slug: '/pro/aanmelden/',
-    kort: 'Proef starten',
-    noindex: true,
-    pro: true,
-    title: 'Gratis proefabonnement ToeslagBuddy Pro (7 dagen)',
-    description: 'Start een gratis proefabonnement van 7 dagen op ToeslagBuddy Pro, met alle functies.',
-    h1: 'Start je gratis proef van 7 dagen',
-    intro: 'Alle functies van ToeslagBuddy Pro, 7 dagen gratis. Geen betaalgegevens nodig; de proef stopt vanzelf.',
-    script: ['pro-account.js'],
-    body: ({ config }) => `
-<div class="pro-raster">
-<div>
-<form class="aanvraag" data-formulier="pro-aanmelding" data-onderwerp="Proefabonnement ToeslagBuddy Pro" data-eigen-afhandeling data-pro-aanmelden novalidate>
-<div class="veld"><label for="pa-naam">Je naam</label><input id="pa-naam" name="naam" required autocomplete="name"></div>
-<div class="veld"><label for="pa-org">Kantoor of organisatie</label><input id="pa-org" name="organisatie" required autocomplete="organization"></div>
-<div class="veld"><label for="pa-mail">Zakelijk e-mailadres</label><input id="pa-mail" name="email" type="email" required autocomplete="email"></div>
-<div class="veld"><label for="pa-cl">Aantal cliënten <small>(optioneel)</small></label><input id="pa-cl" name="clienten" inputmode="numeric"></div>
-<div class="veld vinkje"><input type="checkbox" id="pa-akkoord" name="akkoord" value="ja" required><label for="pa-akkoord">Ik ga akkoord met de <a href="/pro/voorwaarden/">voorwaarden</a> en de <a href="/privacy/">privacyverklaring</a></label></div>
-<input type="checkbox" name="botcheck" class="skip" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="knop" type="submit">Start gratis proef</button>
-<p class="formulier-status" role="status" aria-live="polite"></p>
-</form>
-${codeStap('pa')}
-</div>
-<aside class="pro-voordelen" aria-label="Wat je krijgt"><h2>Dit krijg je ${config.pro.proefDagen} dagen gratis</h2><ul>
-<li>Onbeperkt cliëntenlijsten controleren</li><li>Gemiste toeslagen en terugbetalingsrisico’s per cliënt</li><li>Actielijst voor Excel en een rapport voor je dossier</li><li>Je team uitnodigen (tot 5 personen)</li><li>Cliëntgegevens blijven op je eigen computer</li></ul>
-<p>Al een account? <a href="/pro/inloggen/">Inloggen</a></p></aside>
-</div>`,
-  },
-  {
-    slug: '/pro/inloggen/',
-    kort: 'Inloggen',
-    noindex: true,
-    pro: true,
-    title: 'Inloggen – ToeslagBuddy Pro',
-    description: 'Log in op ToeslagBuddy Pro met een code per e-mail.',
-    h1: 'Inloggen op ToeslagBuddy Pro',
-    intro: 'Vul je e-mailadres in. Je krijgt een mail met een code van 6 cijfers, dus je hoeft geen wachtwoord te onthouden.',
-    script: ['pro-account.js'],
-    body: () => `
-<p class="let-op" data-pro-reden role="status" hidden></p>
-<form class="aanvraag smal" data-pro-inloggen novalidate>
-<div class="veld"><label for="pi-mail">E-mailadres</label><input id="pi-mail" name="email" type="email" required autocomplete="email"></div>
-<button class="knop" type="submit">Stuur code</button>
-<p class="formulier-status" role="status" aria-live="polite"></p>
-</form>
-${codeStap('pi')}
-<p>Nog geen account? <a href="/pro/aanmelden/">Start je gratis proef van 7 dagen</a>.</p>`,
-  },
-  {
-    slug: '/pro/app/',
-    kort: 'Mijn omgeving',
-    noindex: true,
-    pro: true,
-    title: 'Mijn omgeving – ToeslagBuddy Pro',
-    description: 'Je afgeschermde omgeving van ToeslagBuddy Pro.',
-    h1: 'ToeslagBuddy Pro',
-    intro: 'Je afgeschermde werkomgeving. Cliëntgegevens blijven op deze computer.',
-    script: ['pro-account.js'],
-    body: () => `
-<div data-pro-omgeving>
-<p data-pro-laden class="subtiel">Omgeving laden…</p>
-<div class="let-op" data-pro-demo hidden><strong>Demo-modus:</strong> dit account bestaat alleen in deze browser. De code is altijd 123456.</div>
-<p class="let-op" data-pro-bericht role="status" hidden></p>
-
-<section data-pro-scherm="actief" hidden>
-<div class="pro-balk">
-<div><p class="pro-welkom">Welkom, <strong data-pro-naam></strong></p><p class="subtiel" data-pro-organisatie></p></div>
-<span class="pro-status" data-pro-status></span>
-<button type="button" class="knop-licht" data-pro-uitloggen>Uitloggen</button>
-</div>
-<div class="pro-tabs" role="tablist" aria-label="Onderdelen">
-${[['check', 'Controle'], ['rapportage', 'Rapportage'], ['team', 'Team'], ['account', 'Account en abonnement'], ['hulp', 'Hulp']]
-  .map(([k, n], i) => `<button type="button" role="tab" id="tab-${k}" aria-controls="paneel-${k}" data-pro-tab="${k}" aria-selected="${i === 0}">${n}</button>`)
-  .join('\n')}
-</div>
-<div data-pro-paneel="check" id="paneel-check" role="tabpanel" aria-labelledby="tab-check">${proTool(true)}
-<p class="subtiel" data-pro-outbox role="status" aria-live="polite"></p>
-</div>
-<div data-pro-paneel="rapportage" id="paneel-rapportage" role="tabpanel" aria-labelledby="tab-rapportage" hidden>
-<p class="print-kop">ToeslagBuddy Pro – rapport <span data-pro-rapport-org></span> – <span data-pro-rapport-datum></span></p>
-<h2>Jouw controles</h2>
-<p class="subtiel">Exacte cijfers van de controles die jij in deze browser hebt gedaan. Ze staan alleen op deze computer en worden gewist als je uitlogt. Print het rapport als je het wilt bewaren.</p>
-<div data-pro-historie></div>
-<h2>Trend van je organisatie</h2>
-<p class="subtiel">Geaggregeerde tellingen van alle controles in je team: het aantal cliënten als bandbreedte, aantallen onder de 5 als “&lt;5” en bedragen afgerond op € 500 (alleen bij 10 of meer cliënten). Nooit cliëntgegevens.</p>
-<div data-pro-trend></div>
-<p class="pro-knoppen geen-print"><button type="button" class="knop-licht" data-pro-rapport-print>Rapport printen / PDF</button></p>
-</div>
-<div data-pro-paneel="team" id="paneel-team" role="tabpanel" aria-labelledby="tab-team" hidden>
-<h2>Je team</h2>
-<p>Iedereen in je team werkt met hetzelfde abonnement. Cliëntgegevens deel je niet via ToeslagBuddy: die blijven op ieders eigen computer.</p>
-<div data-pro-leden></div>
-<p class="formulier-status" data-pro-team-status role="status" aria-live="polite"></p>
-<div data-pro-team-eigenaar hidden>
-<h3>Collega uitnodigen</h3>
-<p>Je maakt een persoonlijke link en stuurt die zelf naar je collega, bijvoorbeeld via je eigen mail. De link werkt 7 dagen, één keer, en alleen voor dit e-mailadres. Tijdens de proef kan je team uit maximaal 5 personen bestaan.</p>
-<form class="aanvraag smal" data-pro-uitnodigen novalidate>
-<div class="veld"><label for="pt-mail">E-mailadres van je collega</label><input id="pt-mail" name="email" type="email" required autocomplete="off"></div>
-<button class="knop" type="submit">Uitnodigingslink maken</button>
-<p class="formulier-status" role="status" aria-live="polite"></p>
-</form>
-<div class="pro-link" data-pro-link hidden>
-<label for="pt-link">Uitnodigingslink (alleen nu zichtbaar)</label>
-<input id="pt-link" readonly data-pro-link-veld>
-<button type="button" class="knop-licht" data-pro-kopieer>Kopieer link</button>
-</div>
-<div data-pro-open-uitnodigingen></div>
-</div>
-<p class="subtiel" data-pro-team-lid hidden>Alleen de eigenaar kan collega’s uitnodigen of verwijderen.</p>
-</div>
-<div data-pro-paneel="account" id="paneel-account" role="tabpanel" aria-labelledby="tab-account" hidden>
-<div class="tegels"><div class="tegel"><span>E-mail</span><strong data-pro-email style="font-size:1rem"></strong></div><div class="tegel"><span>Proef of pilot geldig tot</span><strong data-pro-eind style="font-size:1rem"></strong></div></div>
-<h2>Je gegevens</h2>
-<form class="aanvraag smal" data-pro-profiel novalidate>
-<div class="veld"><label for="pp-naam">Je naam</label><input id="pp-naam" name="naam" required autocomplete="name"></div>
-<div data-pro-alleen-eigenaar hidden>
-<div class="veld"><label for="pp-org">Naam van de organisatie</label><input id="pp-org" name="organisatie" autocomplete="organization"></div>
-<div class="veld"><label for="pp-kvk">KvK-nummer <small>(nodig voor een betaald abonnement)</small></label><input id="pp-kvk" name="kvk" inputmode="numeric" maxlength="10" autocomplete="off"></div>
-</div>
-<button class="knop" type="submit">Opslaan</button>
-<p class="formulier-status" role="status" aria-live="polite"></p>
-</form>
-<h2>Abonnement aanvragen</h2>
-<p>€ 1 per cliënt per maand (minimaal € 99), exclusief btw, maandelijks opzegbaar. Na je aanvraag sturen we een betaallink en loopt je toegang zonder onderbreking door.</p>
-${formulier('pro-abonnement', 'Abonnement ToeslagBuddy Pro aangevraagd', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['clienten', 'Aantal cliënten', 'text', true], ['factuur', 'Factuurgegevens of opmerkingen', 'textarea']], 'Abonnement aanvragen')}
-${privacyKnoppen}
-</div>
-<div data-pro-paneel="hulp" id="paneel-hulp" role="tabpanel" aria-labelledby="tab-hulp" hidden>
-<ol><li>Exporteer je cliëntenlijst uit je administratie naar Excel of CSV (of gebruik het sjabloon).</li><li>Gebruik cliëntnummers, geen namen of BSN. Kolommen met namen, BSN of adressen gooien we direct weg.</li><li>Klik op ‘CSV-bestand kiezen’ of plak de lijst, en klik op ‘Controleer lijst’.</li><li>Download de actielijst of print het rapport voor je dossier.</li><li>Na elke controle bewaren we alleen geaggregeerde tellingen voor de trend van je organisatie.</li></ol>
-<p>Vragen? Gebruik het <a href="/contact/">contactformulier</a>, we helpen je graag.</p>
-</div>
-</section>
-
-<section data-pro-scherm="verlopen" hidden>
-<div class="resultaat geen"><h2>Je proefperiode is verlopen</h2><p>Bedankt voor het proberen van ToeslagBuddy Pro. Controles opslaan, de trend en je team staan nu op slot. Vraag hieronder een abonnement aan om verder te gaan; we sturen je dan een betaallink.</p></div>
-${formulier('pro-abonnement-na-proef', 'Abonnement ToeslagBuddy Pro aangevraagd (na proef)', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['clienten', 'Aantal cliënten', 'text', true]], 'Abonnement aanvragen')}
-${privacyKnoppen}
-<p><button type="button" class="knop-licht" data-pro-uitloggen>Uitloggen</button></p>
-</section>
-
-<section data-pro-scherm="geen-organisatie" hidden>
-<h2>Nog geen organisatie</h2>
-<p>Je account hoort nog niet bij een organisatie. Ben je uitgenodigd door een collega? Open dan de uitnodigingslink uit het bericht van je collega. Of start een eigen proef.</p>
-<p class="pro-knoppen"><button type="button" class="knop" data-pro-org-starten>Start een eigen proef van 7 dagen</button> <button type="button" class="knop-licht" data-pro-uitloggen>Uitloggen</button></p>
-</section>
-
-<section data-pro-scherm="onbereikbaar" hidden>
-<h2>Tijdelijk niet beschikbaar</h2>
-<p>We kunnen de server nu niet bereiken. Je gegevens zijn veilig. Probeer het over een paar minuten opnieuw.</p>
-<p class="pro-knoppen"><button type="button" class="knop" data-pro-opnieuw-laden>Opnieuw proberen</button> <a class="knop-licht" href="/pro/check/">Voorbeeldcontrole bekijken</a></p>
-</section>
-
-<section data-pro-scherm="beheerder" hidden>
-<p class="let-op">Dit is een beheerdersaccount. Beheerders krijgen geen eigen proef. Ga naar <a href="/beheer/">het beheer</a>.</p>
-<p><button type="button" class="knop-licht" data-pro-uitloggen>Uitloggen</button></p>
-</section>
-
-<section data-pro-scherm="niet-actief" hidden>
-<p class="let-op">Accounts worden binnenkort geactiveerd. <a href="/pro/aanmelden/">Vraag alvast je proefabonnement aan</a>, dan sturen we je een inlogcode.</p>
-</section>
-</div>`,
-  },
   {
     slug: '/beheer/',
     kort: 'Beheer',
@@ -980,16 +713,6 @@ ${privacyKnoppen}
 <div data-beheer-berichten></div>
 </section>
 </div>`,
-  },
-  {
-    slug: '/pro/voorwaarden/',
-    kort: 'Voorwaarden',
-    noindex: true,
-    title: 'Voorwaarden ToeslagBuddy Pro',
-    description: 'Voorwaarden van ToeslagBuddy Pro: proef, abonnement, betaling, opzeggen, gegevens, geheimhouding, aansprakelijkheid en toepasselijk recht.',
-    h1: 'Voorwaarden ToeslagBuddy Pro',
-    intro: 'De afspraken tussen jouw organisatie en ToeslagBuddy. ToeslagBuddy Pro is alleen voor organisaties; alle prijzen zijn exclusief btw.',
-    body: voorwaardenBody,
   },
 
   // ───────────────────────────── ZZP ─────────────────────────────
@@ -1218,6 +941,9 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
 <p>De berekeningen zijn een indicatie op basis van de rekenregels en bedragen voor ${JAAR}, en op basis van de gegevens die je zelf invult. Je kunt er geen rechten aan ontlenen. Alleen Dienst Toeslagen stelt vast of en hoeveel toeslag je krijgt.</p>
 <p>We zijn niet aansprakelijk voor schade die ontstaat door het gebruik van deze website of de berekeningen, tenzij de wet dat wel vereist, bijvoorbeeld bij opzet of grove schuld. Neem bij twijfel contact op met de BelastingTelefoon Toeslagen of een onafhankelijke adviseur, zoals het Juridisch Loket of een sociaal raadslieden.</p>`,
   },
+
+  // ───────────────────────────── STAP 3, MIJN BUDDY, HULPVERLENERS ─────────────────────────────
+  ...stappenPaginas,
 
   // ───────────────────────────── JURIDISCH (nieuw) ─────────────────────────────
   ...juridischePaginas,

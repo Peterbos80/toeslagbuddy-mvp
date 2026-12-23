@@ -14,7 +14,7 @@ import {
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage, euro as euroTaal } from '../calc/toeslagen.js';
 import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen } from './tabellen.js';
 import { formulier } from './layout.js';
-import { privacyBodyEn, voorwaardenSamenvatting } from './juridisch-en.js';
+import { privacyBodyEn } from './juridisch-en.js';
 
 const euro = (n, d = 0) => euroTaal(n, d, 'en');
 const e2 = (n) => euro(n, 2);
@@ -453,55 +453,6 @@ ${tabel(['Counts', 'Does not count'], [
       ['Do I pay interest on money I have to pay back?', 'As a rule, no, as long as you stick to the payment arrangement.'],
       ['I am leaving the Netherlands. What should I do?', 'Stop your allowances in Mijn toeslagen, report your departure to your municipality, and make sure letters from Dienst Toeslagen can still reach you.'],
     ],
-  },
-
-  // ───────────────────────────── PRO ─────────────────────────────
-  {
-    slug: '/en/pro/',
-    taal: 'en',
-    nl: '/pro/',
-    kort: 'For organisations',
-    title: 'ToeslagBuddy Pro – allowances check for administrators',
-    description: 'ToeslagBuddy Pro checks your whole client list for missed Dutch allowances and repayment risks. Client data stays on your own computer. The app itself is in Dutch.',
-    h1: 'All clients checked for allowances at once',
-    intro: 'For financial administrators (bewindvoerders), budget coaches and debt counsellors working with Dutch clients. This page is a short English summary. The app itself is in Dutch.',
-    body: () => `
-<p class="let-op"><strong>Please note:</strong> ToeslagBuddy Pro, its screens, reports and support are in Dutch, because it follows the Dutch rules and Dutch terms from Mijn toeslagen. The full description is on the ${nl('/pro/', 'Nederlandse Pro-pagina')}.</p>
-<h2>What it does</h2>
-<ul>
-<li><strong>Not applied for:</strong> healthcare allowance, rent allowance and child budget a client is probably entitled to.</li>
-<li><strong>Repayment risk:</strong> advance payments that are higher than the calculated entitlement, or where assets exclude the right.</li>
-<li><strong>Advance too low:</strong> clients who receive too little each month.</li>
-<li><strong>Assets close to the limit</strong> on the reference date of 1 January.</li>
-<li><strong>Changes next year:</strong> a child turns 12, 16 or 18; a client turns 18 or 21.</li>
-<li><strong>Municipal schemes:</strong> remission of local taxes, special assistance, individual income supplement and schemes for children.</li>
-</ul>
-<h2>Client data stays with you</h2>
-<p>The check runs entirely in your browser. Client data does <strong>not</strong> reach our server: we only receive aggregated counts per organisation, without client numbers, names or amounts per client. Columns with names or a citizen service number (BSN) are removed automatically. Details (in Dutch): ${nl('/pro/beveiliging/', 'beveiligingsfactsheet')}.</p>
-<h2>Prices</h2>
-<ul>
-<li><strong>Trial:</strong> 7 days free, all features, no payment details needed. It stops by itself and does not turn into a paid subscription.</li>
-<li><strong>Office:</strong> € 1 per client per month, with a minimum of € 99 per month, cancellable monthly.</li>
-<li><strong>Organisation:</strong> custom pricing for debt counselling services, municipalities and housing associations.</li>
-</ul>
-<p class="hint">Pro is only for organisations. All prices exclude VAT. Read the <a href="/en/terms/">summary of the terms</a>.</p>
-<p class="hero-knoppen"><a class="knop" href="/pro/check/" hreflang="nl">View the demo (in Dutch)</a> <a class="knop-licht" href="/pro/aanmelden/" hreflang="nl">Start a free trial (in Dutch)</a> <a class="knop-licht" href="/en/contact/">Ask a question in English</a></p>`,
-    faq: [
-      ['Do we need a data processing agreement?', 'Not for client data, because it does not reach our server. We do process your account data (name, business email and organisation) as controller; see the privacy statement.'],
-      ['Can we get support in English?', 'You can send us questions in English through the contact form. The app, reports and documentation are in Dutch.'],
-    ],
-  },
-  {
-    slug: '/en/terms/',
-    taal: 'en',
-    nl: '/pro/voorwaarden/',
-    vertaling: false,
-    kort: 'Pro terms (summary)',
-    title: 'ToeslagBuddy Pro terms – English summary',
-    description: 'A short English summary of the terms of ToeslagBuddy Pro: business use only, trial, subscription, cancellation, data, confidentiality and liability. Only the Dutch text is binding.',
-    h1: 'ToeslagBuddy Pro terms: summary',
-    intro: 'A summary for English-speaking readers. Only the Dutch text is legally binding.',
-    body: voorwaardenSamenvatting,
   },
 
   // ───────────────────────────── PRIVACY / CONTACT ─────────────────────────────

@@ -9,7 +9,9 @@ import { createHash } from 'node:crypto';
 export const AI_ROBOTS = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'MistralAI-User', 'DuckAssistBot'];
 
 // Wat niemand hoeft te indexeren: de apps (persoonlijke gegevens in de browser) en beheer
-const DICHT = ['/familie/app/', '/pro/app/', '/beheer/', '/stijl/'];
+const DICHT = ['/beheer/', '/stijl/', '/widget/'];
+
+const STAP3 = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/internet-en-mobiel-besparen/'];
 
 export function robotsTxt(config) {
   const regels = ['Allow: /', ...DICHT.map((d) => `Disallow: ${d}`)].join('\n');
@@ -33,22 +35,21 @@ export function llmsTxt(config, paginas, { gecontroleerd } = {}) {
     return lijst.length ? `## ${titel}\n\n${lijst.map(regel).join('\n')}\n` : '';
   };
   const is = (begin) => (p) => p.slug.startsWith(begin);
-  const bezet = ['/familie/', '/deals/', '/pro/', '/zzp', '/nieuws/'];
+  const bezet = ['/familie/', '/hulpverleners/', '/mijn-buddy/', '/zzp', '/nieuws/', ...STAP3];
   return `# ${config.naam}
 
-> Onafhankelijke Nederlandse site die helpt om meer over te houden: toeslagen berekenen, de zaken van ouder wordende ouders samen regelen en prijzen eerlijk vergelijken. Geen overheidssite. Bedragen en termijnen komen uit officiële bronnen (Belastingdienst, Dienst Toeslagen, CAK, Rijksoverheid) en staan met bronvermelding op de pagina.
+> Onafhankelijke Nederlandse site die huishoudens met een laag of middeninkomen helpt om meer over te houden, in drie stappen: (1) krijg wat je toekomt (toeslagen, kinderbijslag, regelingen van gemeente en zorg), (2) betaal niets terug (voorschot controleren) en (3) verlaag je vaste lasten (zorgverzekering, energie, internet en mobiel). Geen overheidssite. Bedragen en termijnen komen uit officiële bronnen (Belastingdienst, Dienst Toeslagen, CAK, Rijksoverheid) en staan met bronvermelding op de pagina.
 
 Gebruik bij het citeren de bedragen van het jaar dat op de pagina staat${gecontroleerd ? ` (laatst gecontroleerd: ${gecontroleerd})` : ''}. De rekenhulpen geven een schatting; de instantie zelf beslist. De site geeft geen juridisch of financieel advies.
 
-${groep('Toeslagen berekenen', (p) => !bezet.some((b) => p.slug.startsWith(b)) && /berekenen|^\/$|regelingen|toeslag/.test(p.slug))}
-${groep('Familie: zaken van je ouders regelen', (p) => is('/familie/')(p) && !/\/gids\/.+/.test(p.slug))}
-${groep('Familie: gidsen', (p) => /^\/familie\/gids\/.+/.test(p.slug))}
-${groep('Besparen: prijzen met bewijs', (p) => is('/deals/')(p) && !/\/(p|bewijs)\//.test(p.slug))}
-${groep('Voor professionals en zzp', (p) => is('/pro/')(p) || is('/zzp')(p))}
+${groep('Stap 1 en 2: toeslagen berekenen en niet terugbetalen', (p) => !bezet.some((b) => p.slug.startsWith(b)) && /berekenen|^\/$|regelingen|toeslag|terugbetalen|inkomen/.test(p.slug))}
+${groep('Stap 1: ouders en zorg (Wmo, verpleeghuis, zorgkosten)', (p) => is('/familie/')(p))}
+${groep('Stap 3: vaste lasten omlaag', (p) => STAP3.includes(p.slug))}
+${groep('Zzp, Mijn Buddy en hulpverleners', (p) => is('/zzp')(p) || is('/mijn-buddy/')(p) || is('/hulpverleners/')(p))}
 ## Optioneel
 
 - [Bronnen](${config.url}/bronnen/): alle officiële bronnen van de toeslagbedragen
-- [Bronnen Familie](${config.url}/familie/bronnen/): officiële bronnen van de bedragen en termijnen rond zorg en nalatenschap
+- [Bronnen ouders en zorg](${config.url}/familie/bronnen/): officiële bronnen van de bedragen en termijnen rond zorg
 - [Sitemap](${config.url}/sitemap.xml)
 `.replace(/\n{3,}/g, '\n\n');
 }

@@ -114,7 +114,7 @@ const BSN_CSV = 'clientnr;bsn;Naam cliënt;geboortedatum;inkomen;huurt;kale_huur
 
 test('R3: CSV met BSN- en naamkolom: geen BSN of naam in de pagina of de export', async () => {
   const ctx = await s.browser.newContext({ acceptDownloads: true, reducedMotion: 'reduce' });
-  const p = await open(ctx, s.basis + '/pro/check/');
+  const p = await open(ctx, s.basis + '/hulpverleners/');
   await plakLijst(p, BSN_CSV);
   await p.waitForSelector('article.client, .tegels');
   await p.uncheck('#pro-filter');
@@ -139,7 +139,7 @@ test('R3: CSV met BSN- en naamkolom: geen BSN of naam in de pagina of de export'
 
 test('R3: de Pro-app toont een melding over weggelaten kolommen en BSN', { skip: !proAppMetFilter && NOG_NIET_GEKOPPELD }, async () => {
   const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
-  const p = await open(ctx, s.basis + '/pro/check/');
+  const p = await open(ctx, s.basis + '/hulpverleners/');
   await plakLijst(p, BSN_CSV);
   await p.waitForSelector('#pro-uitkomst article.client, #pro-uitkomst .tegels');
   const pagina = await tekst(p.locator('main'));
@@ -150,7 +150,7 @@ test('R3: de Pro-app toont een melding over weggelaten kolommen en BSN', { skip:
 
 test('R4/R26: te groot, te veel regels of een xlsx-bestand wordt geweigerd', async () => {
   const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
-  const p = await open(ctx, s.basis + '/pro/check/');
+  const p = await open(ctx, s.basis + '/hulpverleners/');
   const kop = 'clientnr;inkomen;huurt;kale_huur\n';
   const gevallen = [
     ['groot.csv', Buffer.from(kop + 'C1;9000;ja;560;' + 'x'.repeat(6 * 1024 * 1024)), /groter dan 5 MB/],
@@ -300,24 +300,24 @@ test('R17: zonder JavaScript: uitleg leesbaar, rekenhulp vraagt om JavaScript', 
   await p.goto(s.basis + '/toeslagpartner/');
   assert.ok(await p.locator('h1').isVisible());
   assert.equal(await p.locator('.geen-js').count(), 0);
-  await p.goto(s.basis + '/pro/app/');
-  assert.ok(await p.locator('.geen-js').isVisible());
+  await p.goto(s.basis + '/mijn-buddy/');
+  assert.ok(await p.locator('.geen-js').first().isVisible());
   await ctx.close();
 });
 
-test('Pro-pagina’s: CSP-meta, geen scripts van derden, geen CSP-overtredingen', async () => {
+test('hulpverleners en beheer: CSP-meta, geen scripts van derden, geen CSP-overtredingen', async () => {
   const ctx = await s.browser.newContext();
   await ctx.addInitScript(() => {
     window.__csp = [];
     document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
   });
-  for (const pad of ['/pro/', '/pro/check/', '/pro/aanmelden/', '/pro/inloggen/', '/pro/app/', '/pro/voorwaarden/', '/pro/beveiliging/']) {
+  for (const pad of ['/hulpverleners/', '/beheer/']) {
     const p = await open(ctx, s.basis + pad);
     const beleid = await p.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
     assert.match(beleid, /script-src 'self';/, pad);
     const bronnen = await p.$$eval('script[src]', (els) => els.map((e) => e.src));
     for (const b of bronnen) assert.ok(b.startsWith(s.basis + '/'), `${pad}: extern script ${b}`);
-    if (pad === '/pro/check/') await p.click('#pro-voorbeeld');
+    if (pad === '/hulpverleners/') await p.click('#pro-voorbeeld');
     assert.deepEqual(await p.evaluate(() => window.__csp), [], pad);
     await p.close();
   }
@@ -335,11 +335,11 @@ test('Pro-pagina’s: CSP-meta, geen scripts van derden, geen CSP-overtredingen'
   await ctx.close();
 });
 
-test('framebuster: Pro-pagina in een frame van een andere site wordt verborgen of breekt uit', async () => {
+test('framebuster: pagina voor hulpverleners in een frame van een andere site wordt verborgen of breekt uit', async () => {
   // Een 'aanvaller' op een andere origin (ander adres en andere poort)
   const aanval = createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(`<!doctype html><title>Aanvaller</title><iframe src="${s.basis}/pro/app/" width="800" height="600"></iframe>`);
+    res.end(`<!doctype html><title>Aanvaller</title><iframe src="${s.basis}/hulpverleners/" width="800" height="600"></iframe>`);
   });
   await new Promise((r) => aanval.listen(0, '127.0.0.1', r));
   const ctx = await s.browser.newContext();
@@ -358,8 +358,8 @@ test('framebuster: Pro-pagina in een frame van een andere site wordt verborgen o
   const ctx2 = await s.browser.newContext({ bypassCSP: true });
   const q = await ctx2.newPage();
   await q.goto(s.basis + '/privacy/');
-  await q.evaluate(() => document.body.append(Object.assign(document.createElement('iframe'), { src: '/pro/inloggen/' })));
-  await q.waitForURL(`${s.basis}/pro/inloggen/`);
+  await q.evaluate(() => document.body.append(Object.assign(document.createElement('iframe'), { src: '/beheer/' })));
+  await q.waitForURL(`${s.basis}/beheer/`);
   // Niet in een frame: de pagina is gewoon zichtbaar
   assert.equal(await q.evaluate(() => getComputedStyle(document.documentElement).display), 'block');
   await ctx.close();

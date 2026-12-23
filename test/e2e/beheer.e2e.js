@@ -1,0 +1,99 @@
+// Browsertests voor /beheer/ in demomodus (?demo=1): de demo-backend in
+// pro-demo.js volgt dezelfde regels als de database (test/db/).
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { start, open, axeBron } from './helpers.js';
+
+let s;
+const fouten = [];
+const tekst = async (loc) => (await loc.innerText()).replace(/\s+/g, ' ').trim();
+before(async () => (s = await start()));
+after(async () => s.stop());
+
+// bypassCSP: axe wordt als inline script toegevoegd; de strikte CSP zou dat blokkeren
+const nieuweContext = () => s.browser.newContext({ reducedMotion: 'reduce', acceptDownloads: true, bypassCSP: true });
+const demoDb = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('toeslagbuddy-demo-db')));
+
+async function axe(p, naam) {
+  await p.addScriptTag({ content: axeBron });
+  const r = await p.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations);
+  const ernstig = r.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${naam}: ${v.id} – ${v.help} ${v.nodes[0]?.target}`);
+  assert.deepEqual(ernstig, []);
+}
+
+test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () => {
+  const ctx = await nieuweContext();
+  const p = await open(ctx, s.basis + '/beheer/?demo=1', fouten);
+  await p.waitForSelector('[data-beheer-scherm=inloggen]:not([hidden])');
+  await axe(p, 'beheer-inloggen');
+  await p.fill('#bh-mail', 'ik@toeslagbuddy.nl');
+  await p.click('form[data-beheer-email] button[type=submit]');
+  await p.fill('#bh-code', '123456');
+  await p.click('form[data-beheer-code] button[type=submit]');
+  // Eerste keer: authenticator-app koppelen
+  await p.waitForSelector('[data-beheer-scherm=mfa-inschrijven]:not([hidden])');
+  assert.equal(await tekst(p.locator('[data-beheer-geheim]')), 'DEMO DEMO DEMO DEMO');
+  await p.fill('#bh-mfa1', '000000');
+  await p.click('form[data-beheer-mfa-inschrijven] button[type=submit]');
+  assert.match(await tekst(p.locator('[data-beheer-status]')), /klopt niet/);
+  await p.fill('#bh-mfa1', '123456');
+  await p.click('form[data-beheer-mfa-inschrijven] button[type=submit]');
+  await p.waitForSelector('[data-beheer-scherm=dashboard]:not([hidden])');
+
+  // XSS-payload uit de database is tekst, geen HTML
+  assert.equal(await p.evaluate(() => window.__xss), undefined);
+  assert.equal(await p.locator('[data-beheer-organisaties] img, [data-beheer-berichten] img, [data-beheer-berichten] script').count(), 0);
+  assert.match(await tekst(p.locator('[data-beheer-organisaties]')), /<img src=x onerror="window\.__xss=1">/);
+  assert.match(await tekst(p.locator('[data-beheer-berichten]')), /<script>window\.__xss=2<\/script>/);
+  // Niet doorgestuurde berichten zijn gemarkeerd
+  assert.match(await tekst(p.locator('[data-bericht][data-doorgestuurd=false]')), /Niet doorgestuurd \(3 pogingen\)/);
+  assert.equal(await tekst(p.locator('[data-beheer-tegel=actief] strong')), '1');
+  assert.equal(await tekst(p.locator('[data-beheer-tegel=mrr] strong')), '€ 99');
+  assert.equal(await tekst(p.locator('[data-beheer-tegel=niet-doorgestuurd] strong')), '1');
+  await axe(p, 'beheer-dashboard');
+
+  // Acties
+  const rij = (naam) => p.locator('[data-beheer-organisaties] tbody tr', { hasText: naam });
+  await rij('Bewindvoering De Brug').locator('[data-beheer-actie=actief]').click();
+  assert.match(await tekst(p.locator('[data-beheer-status]')), /KvK-nummer verplicht/);
+  await rij('Bewindvoering De Brug').locator('[data-beheer-actie=pilot]').click();
+  await p.waitForSelector('[data-beheer-organisaties] tr[data-status=pilot]');
+  assert.equal(await tekst(p.locator('[data-beheer-tegel=pilots] strong')), '1');
+  await rij('Budgetcoach Noord').locator('[data-beheer-actie=actief]').click();
+  await p.waitForFunction(() => document.querySelector('[data-beheer-tegel=actief] strong').textContent === '2');
+  assert.equal(await tekst(p.locator('[data-beheer-tegel=mrr] strong')), '€ 198');
+  await rij('Schuldhulp Oost').locator('[data-beheer-actie=opgezegd]').click();
+  await p.waitForSelector('[data-beheer-organisaties] tr[data-status=opgezegd]');
+  const acties = (await demoDb(p)).audit.map((a) => a.actie);
+  assert.deepEqual(acties.filter((a) => a !== 'organisatie_aangemaakt'), ['pilot_verlengd', 'abonnement_gezet', 'abonnement_gezet']);
+  assert.equal(await p.evaluate(() => window.__xss), undefined);
+
+  // Herladen: sessie met MFA blijft; uitloggen vraagt opnieuw om stap 1
+  await p.reload();
+  await p.waitForSelector('[data-beheer-scherm=dashboard]:not([hidden])');
+  await p.locator('[data-beheer-scherm=dashboard] [data-beheer-uitloggen]').click();
+  await p.waitForSelector('[data-beheer-scherm=inloggen]:not([hidden])');
+  // Opnieuw inloggen: nu alleen de code uit de app (factor bestaat al)
+  await p.fill('#bh-mail', 'ik@toeslagbuddy.nl');
+  await p.click('form[data-beheer-email] button[type=submit]');
+  await p.fill('#bh-code', '123456');
+  await p.click('form[data-beheer-code] button[type=submit]');
+  await p.waitForSelector('[data-beheer-scherm=mfa]:not([hidden])');
+  await p.fill('#bh-mfa2', '123456');
+  await p.click('form[data-beheer-mfa] button[type=submit]');
+  await p.waitForSelector('[data-beheer-scherm=dashboard]:not([hidden])');
+  await ctx.close();
+});
+
+test('Beheer zonder Supabase: nette melding', async () => {
+  const ctx = await nieuweContext();
+  const p = await open(ctx, s.basis + '/beheer/', fouten);
+  await p.waitForSelector('[data-beheer-scherm=niet-actief]:not([hidden])');
+  const html = await p.content();
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  await ctx.close();
+});
+
+test('geen JavaScript-fouten tijdens de beheertests', () => {
+  assert.deepEqual(fouten, []);
+});

@@ -8,9 +8,10 @@ name: DealBuddy-agents (prijzen verzamelen)
 # Gratis: in een openbare repo zijn Actions-minuten onbeperkt; in een privé-repo
 # 2.000 min/maand. Zie docs/deals-techniek.md (of draai agent.js op een VM).
 
+# Sinds december 2026 staat het automatische schema uit: Besparen gaat over vaste
+# lasten (zorg, energie, internet) en gebruikt geen productprijzen meer. De
+# workflow blijft beschikbaar om met de hand te starten.
 on:
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       publiceren:

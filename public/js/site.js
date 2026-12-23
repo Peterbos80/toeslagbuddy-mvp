@@ -28,6 +28,14 @@ groterKnoppen.forEach((k) => k.addEventListener('click', () => {
   }
 }));
 
+// Verhuisde onderdelen (december 2026): een oud adres dat niet meer bestaat,
+// gaat vanaf de 404-pagina naar de pagina die ervoor in de plaats kwam.
+if (document.querySelector('[data-niet-gevonden]')) {
+  const pad = location.pathname;
+  const naar = pad.startsWith('/deals/') ? '/besparen/' : /^\/(en\/)?pro\//.test(pad) ? '/hulpverleners/' : pad.startsWith('/familie/') ? '/familie/' : '';
+  if (naar) location.replace(naar);
+}
+
 // Mobiel menu
 const knop = document.querySelector('.menu-knop');
 const menu = document.getElementById('hoofdmenu');

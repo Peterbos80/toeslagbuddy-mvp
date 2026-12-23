@@ -16,7 +16,7 @@ import { forms } from './src/site/forms.js';
 import { layout, advertentie, nieuwsbrief, esc, icoon, partnerBlok, uitlegVideo } from './src/site/layout.js';
 import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig } from './src/site/vindbaar.js';
 import { teksten } from './src/i18n/i18n.js';
-import { bouwDeals } from './src/site/deals-pages.js';
+import { STAP_OP, stappenbalk, stappenHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 
 // Alle pagina's, Nederlands en Engels, met hreflang-paren en taalschakelaar
@@ -69,7 +69,7 @@ const zijbalk = (slug, S) => {
   const z = S.zijbalk;
   const links = z.links.filter(([u]) => u !== slug);
   return `<aside class="zij">
-${z.besparenKop ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/deals/">${z.besparenKnop} →</a></div>` : ''}
+${z.besparenKop ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}
 <div class="blok"><h2>${z.meer}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
 <div class="blok"><h2>${z.bijgewerkt(params.JAAR)}</h2><p>${z.bronnen}</p></div>
 <div class="blok"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst}</p></div>
@@ -129,32 +129,56 @@ export const DOORVERWIJZINGEN = {
   '/wizard/': '/',
   '/blog/': '/nieuws/',
   '/blog/2025/08/laatste-week-toeslagen-2024-deadline-1-september/': '/toeslagen-aanvragen/',
+  // December 2026: de site in drie stappen. Deals en vliegtickets zijn eruit,
+  // Pro is gratis 'Voor hulpverleners', Familie is 'Ouders en zorg'.
+  '/deals/': '/besparen/',
+  '/deals/vluchten/': '/besparen/',
+  '/deals/over/': '/besparen/',
+  '/deals/jagers/': '/mijn-buddy/',
+  '/deals/volglijst/': '/mijn-buddy/',
+  '/pro/': '/hulpverleners/',
+  '/pro/check/': '/hulpverleners/#check',
+  '/pro/aanmelden/': '/hulpverleners/',
+  '/pro/inloggen/': '/hulpverleners/',
+  '/pro/app/': '/hulpverleners/',
+  '/pro/voorwaarden/': '/hulpverleners/',
+  '/pro/beveiliging/': '/hulpverleners/',
+  '/en/pro/': '/hulpverleners/',
+  '/en/terms/': '/en/',
+  '/familie/app/': '/familie/',
+  '/familie/prijzen/': '/familie/',
+  '/familie/partner/': '/familie/',
+  '/familie/privacy/': '/privacy/',
+  '/familie/voorwaarden/': '/disclaimer/',
+  '/familie/rekenhulp/erfbelasting/': '/familie/checklist/na-overlijden/',
+  '/familie/rekenhulp/zonnepanelen-2027/': '/energie-besparen/',
+  '/familie/gids/erfenis-aanvaarden-of-verwerpen/': '/familie/checklist/na-overlijden/',
+  '/familie/gids/wie-erft-zonder-testament/': '/familie/checklist/na-overlijden/',
+  '/familie/gids/zonnepanelen-ouders-2027/': '/energie-besparen/',
 };
 // Een gewone sitepagina (kop, voet, CSP), met een directe verversing naar het nieuwe adres
 function doorverwijzing(van, naar, versie) {
-  const html = `<section class="hero"><h1>Deze pagina is verhuisd</h1><p class="intro">Je vindt het nu hier: <a href="${naar}">${config.url}${naar}</a>.</p></section>`;
-  const pagina = layout({ slug: van, title: 'Deze pagina is verhuisd', description: 'Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.', h1: 'Verhuisd', versie, noindex: true, zonderHulp: true }, html);
+  const en = van.startsWith('/en/');
+  const html = en
+    ? `<section class="hero"><h1>This page has moved</h1><p class="intro">You can find it here: <a href="${naar}"${naar.startsWith('/en/') ? '' : ' hreflang="nl"'}>${config.url}${naar}</a>.</p></section>`
+    : `<section class="hero"><h1>Deze pagina is verhuisd</h1><p class="intro">Je vindt het nu hier: <a href="${naar}">${config.url}${naar}</a>.</p></section>`;
+  const pagina = layout(en
+    ? { slug: van, taal: 'en', title: 'This page has moved', description: 'This page has moved to a new address on ToeslagBuddy.', h1: 'Moved', versie, noindex: true, zonderHulp: true }
+    : { slug: van, title: 'Deze pagina is verhuisd', description: 'Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.', h1: 'Verhuisd', versie, noindex: true, zonderHulp: true }, html);
   return pagina.replace(/(<link rel="canonical"[^>]*>)/, `$1\n<meta http-equiv="refresh" content="0; url=${naar}">`);
 }
 
-// Alle onderdelen van de site in één overzicht (op de startpagina)
+// Startpagina: de drie stappen, Mijn Buddy en wie er nog meer iets aan heeft
 function onderdelenHtml() {
-  const o = (klasse, url, ico, titel, tekst, meer, nieuw = '') =>
-    `<a class="onderdeel o-${klasse}" href="${url}">${nieuw ? `<span class="o-nieuw">${nieuw}</span>` : ''}<span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
-  return `<section class="visie" aria-labelledby="visie-kop">
-<h2 id="visie-kop">Meer overhouden van je maand</h2>
-<p class="visie-intro">Er zijn twee knoppen waar je aan kunt draaien: <strong>geld erbij</strong> en <strong>kosten omlaag</strong>. ToeslagBuddy helpt met allebei: onafhankelijk, in gewone taal, en je gegevens blijven van jou.</p>
-<div class="visie-raster">
-<a class="pijler pijler-erbij" href="#check"><span class="pijler-label">Geld erbij</span><strong>Toeslagen die je laat liggen</strong><span>Zorgtoeslag, huurtoeslag en geld voor je kinderen. Ook met terugwerkende kracht, tot 1 september van het jaar erna.</span><span class="pijler-actie">Check in 2 minuten ${icoon('pijl', 'klein')}</span></a>
-<a class="pijler pijler-omlaag" href="/deals/"><span class="pijler-label">Kosten omlaag</span><strong>Vaste lasten en slim kopen</strong><span>Zorgverzekering, energie en internet vergelijken, en echte prijzen bij ruim 15 winkels: geen nep-korting.</span><span class="pijler-actie">Naar Besparen ${icoon('pijl', 'klein')}</span></a>
-</div>
-</section>
+  const o = (klasse, url, ico, titel, tekst, meer) =>
+    `<a class="onderdeel o-${klasse}" href="${url}"><span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
+  return `${stappenHome()}
 <section class="onderdelen" aria-labelledby="onderdelen-kop">
-<h2 id="onderdelen-kop">Ook voor</h2>
+<h2 id="onderdelen-kop">Speciaal voor</h2>
 <div class="onderdelen-raster">
-${o('familie', '/familie/', 'familie', 'Samen de zaken van je ouders regelen', 'Eén gedeelde regelkamer voor de familie: termijnen, brieven, geld en afspraken. Tot en met de afwikkeling na een overlijden.', 'Naar Familie', 'Nieuw')}
-${o('pro', '/pro/', 'koffer', 'Voor bewindvoerders en budgetcoaches', 'Controleer in één keer voor al je cliënten of ze toeslagen missen of moeten terugbetalen.', 'Naar Professionals')}
-${o('pro', '/zzp-toeslagen/', 'grafiek', 'Toeslagbewaker voor zzp’ers', 'Wisselend inkomen? Zie per maand of je toeslagen nog kloppen en voorkom terugbetalen.', 'Naar Zzp')}
+${o('familie', '/familie/', 'zorg', 'Ouderen en mantelzorgers', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.', 'Naar ouders en zorg')}
+${o('pro', '/zzp-toeslagen/', 'grafiek', 'Zzp’ers met wisselend inkomen', 'Zie per maand of je toeslagen nog kloppen, zodat je niets hoeft terug te betalen.', 'Naar de toeslagbewaker')}
+${o('pro', '/hulpverleners/', 'koffer', 'Hulpverleners', 'Bewindvoerders en budgetcoaches: controleer gratis een hele cliëntenlijst op gemiste toeslagen.', 'Naar voor hulpverleners')}
 </div>
 ${uitlegVideo('toeslagen')}
 </section>`;
@@ -165,6 +189,7 @@ ${uitlegVideo('toeslagen')}
 // in site.config.js; rekenhulpen tonen partners pas na de uitkomst.
 // Familie krijgt nooit partnerlinks: dat onderdeel leeft van abonnementen.
 const PARTNER_OP = {
+  '/besparen/': 'zorgverzekering',
   '/toeslagen-aow/': 'zorgverzekering',
   '/toeslagen-2027/': 'zorgverzekering',
   '/regelingen-laag-inkomen/': 'energie',
@@ -176,10 +201,10 @@ const PARTNER_OP = {
 };
 // Doorverwijzen binnen de eigen site: [onderdeel, url, icoon, kop, tekst, knop]
 const KRUIS_OP = {
-  '/toeslagen-aow/': ['familie', '/familie/', 'familie', 'Regel je de zaken van je ouders?', 'Houd termijnen, brieven en uitgaven samen bij in één gedeelde regelkamer. Gratis te proberen.', 'Bekijk Familie'],
+  '/toeslagen-aow/': ['familie', '/familie/', 'zorg', 'Hulp of zorg nodig?', 'Reken de eigen bijdrage voor de Wmo of het verpleeghuis uit, en kijk of je zorgkosten mag aftrekken.', 'Naar ouders en zorg'],
   '/toeslagpartner/': ['familie', '/familie/checklist/na-overlijden/', 'kaars', 'Partner overleden?', 'De checklist na een overlijden zet alle stappen en termijnen op een rij, ook voor de toeslagen.', 'Naar de checklist'],
-  '/regelingen-laag-inkomen/': ['deals', '/deals/', 'label', 'Ook besparen op aankopen?', 'We vergelijken de prijs van vandaag met wat een product meestal kost. Zo zie je of een korting echt is.', 'Bekijk Besparen'],
-  '/zorgverzekering-overstappen/': ['familie', '/familie/gids/', 'document', 'Regel je de zorgverzekering voor je ouders?', 'In de gidsen lees je wat er verandert bij een verhuizing naar het verpleeghuis en wat het kost.', 'Lees de gidsen'],
+  '/regelingen-laag-inkomen/': ['deals', '/besparen/', 'huis', 'Ook je vaste lasten omlaag?', 'Zorgverzekering, energie, internet en mobiel: wanneer je kunt overstappen en waar je op let.', 'Verlaag je vaste lasten'],
+  '/zorgverzekering-overstappen/': ['buddy', '/mijn-buddy/', 'kalender', 'Volgend jaar weer op tijd?', 'Zet de overstapdatum en je andere geldmomenten in je agenda met Mijn Buddy.', 'Naar Mijn Buddy'],
   '/toeslag-terugbetalen/': ['pro', '/zzp-toeslagen/', 'grafiek', 'Wisselend inkomen als zzp’er?', 'De toeslagbewaker laat per maand zien of je voorschot nog klopt.', 'Naar Zzp'],
 };
 function verdienHtml(page, body) {
@@ -191,7 +216,7 @@ function verdienHtml(page, body) {
 }
 
 // Uitlegvideo bovenaan de pagina van het onderwerp (scripts/video/uitleg-scenes.js)
-const VIDEO_OP = { '/pro/': 'pro', '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoeslag' };
+const VIDEO_OP = { '/hulpverleners/': 'pro', '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoeslag' };
 
 const sitemap = [];
 for (const page of pages) {
@@ -222,6 +247,7 @@ ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" ari
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
 ${home && page.taal === 'nl' ? onderdelenHtml() : ''}
 ${advertentie('slotInhoud', page)}
+${page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : ''}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
 ${body}
 ${verdienHtml(page, body)}
@@ -243,11 +269,7 @@ for (const [van, naar] of Object.entries(DOORVERWIJZINGEN)) {
   writeFileSync(join(DIST, van, 'index.html'), doorverwijzing(van, naar, versie));
 }
 
-// DealBuddy (/deals/): eigen pagina's, data uit data/deals/
-const deals = bouwDeals({ dist: DIST, versie, layout });
-for (const p of deals.paginas) if (!p.noindex) sitemap.push({ ...p, taal: 'nl' });
-
-// Familie (/familie/): pagina's, rekenhulpen en de regelkamer
+// Ouders en zorg (/familie/): rekenhulpen, checklist en gidsen
 const familie = bouwFamilie({ dist: DIST, versie, layout });
 for (const p of familie.paginas) if (!p.noindex) sitemap.push({ ...p, taal: 'nl' });
 
@@ -256,8 +278,9 @@ writeFileSync(
   join(DIST, '404.html'),
   layout(
     { slug: '/404.html', title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet.', h1: 'Pagina niet gevonden', versie, noindex: true },
-    `<div class="hero"><h1>Deze pagina bestaat niet (meer)</h1><p class="intro">Geen zorgen, je toeslagen kun je gewoon berekenen.</p>
-<p><a class="knop" href="/">Naar de toeslagen-check</a></p>
+    `<div class="hero" data-niet-gevonden><h1>Deze pagina bestaat niet (meer)</h1><p class="intro">Misschien is hij verhuisd. Kies hieronder waar je mee verder wilt.</p>
+${stappenbalk(0)}
+<p><a class="knop" href="/">Naar de toeslagen-check</a> <a class="knop-licht" href="/mijn-buddy/">Mijn Buddy</a></p>
 <p lang="en">Page not found. <a href="/en/">Go to the English allowances check</a>.</p></div>`,
   ),
 );
@@ -271,7 +294,7 @@ writeFileSync(
 ${sitemap
   .map((p) => {
     const s = p.slug;
-    const prioriteit = s === '/' || s === '/en/' ? '1.0' : s.includes('berekenen') || (p.taal !== 'nl' && p.calc) || s === '/familie/' || s === '/deals/' || s.startsWith('/familie/rekenhulp/') ? '0.9' : '0.6';
+    const prioriteit = s === '/' || s === '/en/' ? '1.0' : s.includes('berekenen') || (p.taal !== 'nl' && p.calc) || s === '/familie/' || s === '/besparen/' || s === '/mijn-buddy/' || s.startsWith('/familie/rekenhulp/') ? '0.9' : '0.6';
     // Bij een vertaling: beide talen plus x-default (Nederlands)
     const alt = p.hreflang
       ? [...Object.entries(p.hreflang), ['x-default', p.hreflang.nl]].map(([t, u]) => `<xhtml:link rel="alternate" hreflang="${t}" href="${config.url}${u}"/>`).join('')
@@ -361,7 +384,7 @@ AddType text/javascript .js
 );
 
 if (partnersGekoppeld.length) console.log(`✓ Partnerlinks van de partneragent: ${partnersGekoppeld.join(', ')}`);
-console.log(`✓ ${pages.length} pagina's gebouwd in dist/ (versie ${versie}), plus ${deals.paginas.length} DealBuddy-pagina's met ${deals.aantal} deals en ${familie.paginas.length} Familie-pagina's (${familie.regels} regels, ${familie.gidsen} gidsen)`);
+console.log(`✓ ${pages.length} pagina's gebouwd in dist/ (versie ${versie}), plus ${familie.paginas.length} pagina's voor ouders en zorg (${familie.regels} regels, ${familie.gidsen} gidsen) en ${Object.keys(DOORVERWIJZINGEN).length} doorverwijzingen`);
 
 // security.txt (RFC 9116) moet een geldige 'Expires' hebben
 {

@@ -15,7 +15,7 @@ export function koppel(alle) {
   for (const p of alle) {
     if (p.taal === 'nl') {
       const en = perNl.get(p.slug);
-      p.wissel = en ? en.slug : p.slug.startsWith('/pro/') ? '/en/pro/' : EN_ZONDER_TEGENHANGER;
+      p.wissel = en ? en.slug : EN_ZONDER_TEGENHANGER;
       if (en && en.vertaling !== false) p.hreflang = { nl: p.slug, en: en.slug };
     } else {
       p.wissel = p.nl || '/';

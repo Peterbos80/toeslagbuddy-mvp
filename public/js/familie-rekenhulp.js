@@ -39,7 +39,7 @@ ${zonderBelasting ? h`<p>Je hebt de belasting leeg gelaten. De echte bijdrage is
 ${stappenTabel([...hoog.stappen, { tekst: 'Gedeeld door 12 (maximaal ' + euro(hoog.maximum) + ')', bedrag: hoog.perMaand, totaal: true }], 'Zo is de hoge bijdrage berekend')}` : ''}
 ${laag.compensatieMax ? h`<p class="f-klein">Waarom een bandbreedte? Met AOW en vermogen trekt het CAK nog een compensatie af van maximaal ${euro(laag.compensatieMax, 0)} per jaar. Hoeveel precies, staat op de beschikking.</p>` : ''}
 <p class="f-klein">Indicatie voor ${regel.jaar}, berekend met inkomen en vermogen van ${regel.peiljaar}. Het CAK stelt de bijdrage vast.</p>
-<p class="f-knoppen"><a class="knop-licht" href="${regel.controleerBij}" rel="noopener">Controleer bij het CAK</a><a class="knop-licht" href="/familie/app/">Bewaar in de regelkamer</a></p>`,
+<p class="f-knoppen"><a class="knop-licht" href="${regel.controleerBij}" rel="noopener">Controleer bij het CAK</a><a class="knop-licht" href="/toeslagen-aow/">Check ook de toeslagen</a></p>`,
     };
   },
 

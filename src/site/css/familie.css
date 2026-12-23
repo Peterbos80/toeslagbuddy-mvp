@@ -88,6 +88,8 @@ a.f-kaart .f-meer { display: inline-flex; gap: 6px; align-items: center; margin-
 .f-band li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; color: var(--voet-tekst); }
 .f-band li .ico { color: #86c9b4; margin-top: 2px; }
 .f-band li small { display: block; color: var(--voet-zacht); font-size: .9rem; }
+.f-band a { color: #fff; text-decoration-color: color-mix(in srgb, #fff 55%, transparent); }
+.f-band a:hover { text-decoration-color: #fff; }
 .f-band .knop { background: #fff; color: #14211e; box-shadow: none; }
 .f-band .knop:hover { background: #e9f1ee; color: #14211e; }
 

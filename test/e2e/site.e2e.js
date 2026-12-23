@@ -96,9 +96,11 @@ test('zzp-toeslagbewaker en agenda-herinnering', async () => {
   await ctx.close();
 });
 
-test('ToeslagBuddy Pro: voorbeeldlijst, filter en export', async () => {
+test('hulpverleners: voorbeeldlijst, filter en export, zonder account', async () => {
   const ctx = await s.browser.newContext({ acceptDownloads: true });
-  const p = await open(ctx, s.basis + '/pro/check/', fouten);
+  const p = await open(ctx, s.basis + '/hulpverleners/', fouten);
+  assert.match(await tekst(p.locator('main')), /Waarom staat dit op ToeslagBuddy/);
+  assert.equal(await p.locator('a[href*="/aanmelden/"], a[href*="/inloggen/"]').count(), 0);
   await p.click('#pro-voorbeeld');
   assert.match(await tekst(p.locator('.tegels')), /Cliënten gecontroleerd 6/);
   assert.ok((await p.locator('article.client').count()) >= 1);
@@ -187,47 +189,6 @@ test('persona-uitleg: juiste persona, ondertitels en bediening', async () => {
   await f.locator('[data-volgende]').click();
   await f.locator('button[type=submit]').click();
   assert.equal(await h.locator('[data-uitleg] .speler').getAttribute('data-persona'), 'henk');
-  await ctx.close();
-});
-
-test('Pro: aanmelden, omgeving, proefstatus, tabs en uitloggen (demo)', async () => {
-  const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
-  const p = await open(ctx, s.basis + '/pro/aanmelden/?demo=1', fouten);
-  const f = p.locator('form[data-pro-aanmelden]');
-  await f.locator('button[type=submit]').click();
-  assert.match(await tekst(f.locator('.formulier-status')), /akkoord/);
-  await f.locator('[name=naam]').fill('Test Bewindvoerder');
-  await f.locator('[name=organisatie]').fill('Bewind BV');
-  await f.locator('[name=email]').fill('test@bewind.nl');
-  await f.locator('[name=akkoord]').check();
-  await f.locator('button[type=submit]').click();
-  // Tweede stap: de code van 6 cijfers uit de mail (in de demo altijd 123456)
-  const code = p.locator('form[data-pro-code]');
-  await code.locator('[name=code]').fill('123456');
-  await code.locator('button[type=submit]').click();
-  await p.waitForURL('**/pro/app/?demo=1');
-  assert.match(await tekst(p.locator('[data-pro-status]')), /Proef: nog 7 dagen/);
-  assert.match(await tekst(p.locator('.pro-welkom')), /Test Bewindvoerder/);
-  await p.click('#pro-voorbeeld');
-  assert.match(await tekst(p.locator('.tegels').first()), /Cliënten gecontroleerd 6/);
-  await p.click('[data-pro-tab=account]');
-  assert.equal(await p.locator('[data-pro-paneel=account] [name=email]').inputValue(), 'test@bewind.nl');
-  // Verlopen proef: geen toegang tot het hulpmiddel
-  await p.goto(s.basis + '/pro/app/?demo=1&verlopen=1');
-  await p.waitForSelector('[data-pro-scherm=verlopen]:not([hidden])');
-  assert.equal(await p.locator('[data-pro-scherm=actief]').isHidden(), true);
-  await p.locator('[data-pro-scherm=verlopen] [data-pro-uitloggen]').click();
-  await p.waitForURL('**/pro/inloggen/?demo=1');
-  // Na uitloggen: omgeving stuurt terug naar inloggen
-  await p.goto(s.basis + '/pro/app/?demo=1');
-  await p.waitForURL('**/pro/inloggen/?demo=1');
-  await ctx.close();
-});
-
-test('Pro zonder accounts: nette melding in plaats van fouten', async () => {
-  const ctx = await s.browser.newContext();
-  const p = await open(ctx, s.basis + '/pro/app/', fouten);
-  await p.waitForSelector('[data-pro-scherm=niet-actief]:not([hidden])');
   await ctx.close();
 });
 
@@ -397,7 +358,7 @@ test('jaarstrook: bij de complete check en in het spiekbriefje', async () => {
   await ctx.close();
 });
 
-test('meer overhouden: na de uitkomst geld erbij én kosten omlaag, met de juiste dealcategorie', async () => {
+test('meer overhouden: na de uitkomst geld erbij, kosten omlaag en Mijn Buddy', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/kindgebonden-budget-berekenen/', fouten);
   await p.locator('form[data-calc] [name=inkomen]').fill('24000');
@@ -410,9 +371,76 @@ test('meer overhouden: na de uitkomst geld erbij én kosten omlaag, met de juist
   const mo = p.locator('.meer-overhouden');
   await mo.waitFor();
   assert.match(await tekst(mo), /geld erbij/i);
-  assert.match(await tekst(mo), /kosten omlaag/i);
-  assert.equal(await mo.locator('a[href^="/deals/?cat="]').getAttribute('href'), '/deals/?cat=speelgoed');
+  assert.match(await tekst(mo), /vaste lasten omlaag/i);
+  assert.equal(await mo.locator('a[href="/mijn-buddy/"]').count(), 1);
   assert.equal(await mo.locator('a[href="/zorgverzekering-overstappen/"]').count(), 1);
+  assert.equal(await mo.locator('a[href^="/deals/"]').count(), 0);
+  await ctx.close();
+});
+
+test('drie stappen: home, stappenbalk op de onderdelen en het menu vertellen hetzelfde verhaal', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/', fouten);
+  const kaarten = p.locator('#stappen .stapkaart');
+  assert.equal(await kaarten.count(), 3);
+  assert.deepEqual(await kaarten.evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['#check', '/toeslag-terugbetalen/', '/besparen/']);
+  assert.equal(await p.locator('#stappen a[href="/mijn-buddy/"]').count(), 1);
+  for (const [pad, stap] of [['/zorgtoeslag-berekenen/', 1], ['/toeslag-terugbetalen/', 2], ['/besparen/', 3], ['/energie-besparen/', 3]]) {
+    await p.goto(s.basis + pad);
+    assert.equal(await p.locator('.stappenbalk .sb-stap.nu').count(), 1, pad);
+    assert.match(await tekst(p.locator('.stappenbalk .sb-stap.nu')), new RegExp(['Krijg wat je toekomt', 'Betaal niets terug', 'Vaste lasten omlaag'][stap - 1]), pad);
+  }
+  // Geen verwijzingen meer naar onderdelen die weg zijn
+  for (const pad of ['/', '/besparen/', '/familie/', '/mijn-buddy/']) {
+    await p.goto(s.basis + pad);
+    assert.equal(await p.locator('a[href^="/deals/"], a[href^="/pro/"], a[href="/familie/app/"], a[href="/familie/prijzen/"]').count(), 0, pad);
+  }
+  // Oude adressen komen uit bij het nieuwe onderdeel (een eigen tabblad: een
+  // onbekend oud adres geeft eerst bewust een 404)
+  const oud = await ctx.newPage();
+  for (const [van, naar] of [['/deals/', '/besparen/'], ['/deals/jagers/', '/mijn-buddy/'], ['/pro/check/', '/hulpverleners/'], ['/familie/app/', '/familie/'], ['/deals/p/bestaat-niet/', '/besparen/']]) {
+    await oud.goto(s.basis + van);
+    await oud.waitForURL((u) => u.pathname === naar);
+  }
+  await ctx.close();
+});
+
+test('Mijn Buddy: profiel invullen geeft momenten, bewaard na herladen, agendabestand en wissen', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', acceptDownloads: true });
+  const p = await open(ctx, s.basis + '/mijn-buddy/', fouten);
+  const app = p.locator('[data-mijn-buddy]');
+  await app.locator('[data-mb-tijdlijn] .mb-moment').first().waitFor();
+  const zonder = await app.locator('.mb-moment').count();
+  await app.locator('input[name=huurt][value=true]').check({ force: true });
+  await app.locator('[data-kind-erbij]').click();
+  await p.locator('#mb-kind-0').fill('2015-05');
+  await p.locator('#mb-kind-0').dispatchEvent('change');
+  const met = await app.locator('.mb-moment').count();
+  assert.ok(met > zonder, `${met} momenten met huur en kind, ${zonder} zonder`);
+  assert.match(await tekst(app.locator('[data-mb-tijdlijn]')), /huur/i);
+  // Elk moment heeft een stapkleur en een knop naar de rekenhulp
+  assert.equal(await app.locator('.mb-moment:not(.s1):not(.s2):not(.s3)').count(), 0);
+  assert.equal(await app.locator('.mb-moment a[href^="https://calendar.google.com/"]').count(), met);
+  // Afvinken telt mee en blijft na herladen
+  await app.locator('[data-gedaan]').first().check({ force: true });
+  await p.reload();
+  await p.locator('[data-mb-tijdlijn] .mb-moment').first().waitFor();
+  assert.equal(await p.locator('input[name=huurt][value=true]').isChecked(), true);
+  assert.equal(await p.locator('#mb-kind-0').inputValue(), '2015-05');
+  assert.equal(await p.locator('[data-gedaan]:checked').count(), 1);
+  assert.match(await tekst(p.locator('.mb-teller')), /1 gedaan/);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-mb-ics]')]);
+  assert.equal(dl.suggestedFilename(), 'mijn-buddy.ics');
+  const { readFileSync } = await import('node:fs');
+  const ics = readFileSync(await dl.path(), 'utf8');
+  assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
+  assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, met - 1);
+  assert.ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390);
+  p.once('dialog', (d) => d.accept());
+  await p.click('.mb-meer summary');
+  await p.click('[data-mb-wis]');
+  assert.equal(await p.evaluate(() => localStorage.getItem('toeslagbuddy-buddy-v1')), null);
+  assert.equal(await p.locator('input[name=huurt][value=true]').isChecked(), false);
   await ctx.close();
 });
 

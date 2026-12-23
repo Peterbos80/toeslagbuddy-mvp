@@ -1,0 +1,255 @@
+// De verhaallijn van de site: meer overhouden van je maand in drie stappen.
+//   1. Krijg wat je toekomt   (toeslagen, kinderbijslag, ouders en zorg)
+//   2. Betaal niets terug     (voorschot en inkomen kloppend houden)
+//   3. Vaste lasten omlaag    (zorgverzekering, energie, internet en mobiel)
+// Mijn Buddy houdt de momenten van alle drie de stappen bij; Voor
+// hulpverleners doet stap 1 en 2 voor een hele cliëntenlijst tegelijk.
+// Elke pagina die bij een stap hoort, toont de stappenbalk, zodat een
+// bezoeker ziet waarom een onderdeel op de site staat.
+import { icoon, partnerBlok } from './layout.js';
+import { tabel } from './tabellen.js';
+import { KOLOMMEN } from '../calc/pro.js';
+import { JAAR } from '../calc/params.js';
+
+export const STAPPEN = [
+  { nr: 1, url: '/#check', kop: 'Krijg wat je toekomt', sub: 'Toeslagen en regelingen', ico: 'euro' },
+  { nr: 2, url: '/toeslag-terugbetalen/', kop: 'Betaal niets terug', sub: 'Voorschot en inkomen kloppend', ico: 'schild' },
+  { nr: 3, url: '/besparen/', kop: 'Vaste lasten omlaag', sub: 'Zorg, energie, internet', ico: 'huis' },
+];
+
+// Bij welke stap hoort een pagina? 0 = alle drie (Mijn Buddy, hulpverleners)
+export const STAP_OP = {
+  '/zorgtoeslag-berekenen/': 1,
+  '/huurtoeslag-berekenen/': 1,
+  '/kindgebonden-budget-berekenen/': 1,
+  '/kinderopvangtoeslag-berekenen/': 1,
+  '/kinderbijslag-berekenen/': 1,
+  '/alle-regelingen/': 1,
+  '/regelingen-laag-inkomen/': 1,
+  '/toeslagen-aanvragen/': 1,
+  '/toeslagen-student/': 1,
+  '/toeslagen-alleenstaande-ouder/': 1,
+  '/toeslagen-aow/': 1,
+  '/toeslag-terugbetalen/': 2,
+  '/toetsingsinkomen/': 2,
+  '/zzp-toeslagen/': 2,
+  '/besparen/': 3,
+  '/zorgverzekering-overstappen/': 3,
+  '/energie-besparen/': 3,
+  '/internet-en-mobiel-besparen/': 3,
+  '/mijn-buddy/': 0,
+  '/hulpverleners/': 0,
+};
+
+export function stappenbalk(huidig) {
+  const uitleg = huidig
+    ? `Je bent bij stap ${huidig} van 3.`
+    : 'Dit onderdeel helpt bij alle drie de stappen.';
+  return `<nav class="stappenbalk" aria-label="Meer overhouden in drie stappen">
+<p class="sb-kop"><strong>Meer overhouden in 3 stappen.</strong> ${uitleg} <a href="/#stappen">Waarom deze stappen?</a></p>
+<ol>${STAPPEN.map((s) => `<li class="sb-stap${s.nr === huidig ? ' nu' : ''}"><a href="${s.url}"${s.nr === huidig ? ' aria-current="step"' : ''}><span class="sb-nr" aria-hidden="true">${s.nr}</span><span><strong>${s.kop}</strong><small>${s.sub}</small></span></a></li>`).join('')}</ol>
+</nav>`;
+}
+
+// Startpagina: de drie stappen groot, met Mijn Buddy eronder
+export function stappenHome() {
+  const kaart = (nr, url, kop, tekst, actie) => `<li><a class="stapkaart s${nr}" href="${url}"><span class="stap-nr">Stap ${nr}</span><strong>${kop}</strong><span class="stap-tekst">${tekst}</span><span class="stap-actie">${actie} ${icoon('pijl', 'klein')}</span></a></li>`;
+  return `<section class="visie" id="stappen" aria-labelledby="visie-kop">
+<h2 id="visie-kop">Meer overhouden van je maand, in drie stappen</h2>
+<p class="visie-intro">Huishoudens laten elk jaar geld liggen: toeslagen die niet zijn aangevraagd, voorschotten die niet meer kloppen en vaste lasten die te duur zijn. ToeslagBuddy helpt je met alle drie. Gratis, onafhankelijk, en je gegevens blijven van jou.</p>
+<ol class="drie-stappen">
+${kaart(1, '#check', 'Krijg wat je toekomt', 'Zorgtoeslag, huurtoeslag, kindgebonden budget en regelingen van je gemeente. Aanvragen kan nog tot 1 september van het jaar erna.', 'Doe de check (2 minuten)')}
+${kaart(2, '/toeslag-terugbetalen/', 'Betaal niets terug', 'Klopt je voorschot nog met je inkomen? Een kleine wijziging nu voorkomt dat je later honderden euro’s moet terugbetalen.', 'Controleer je voorschot')}
+${kaart(3, '/besparen/', 'Verlaag je vaste lasten', 'Zorgverzekering, energie, internet en mobiel. Overstappen kost een kwartier en scheelt vaak tientallen euro’s per maand.', 'Zo verlaag je ze')}
+</ol>
+<div class="stap-buddy"><span class="o-ico">${icoon('kalender', 'groot')}</span><div><strong>Mijn Buddy houdt het voor je bij.</strong> <span>Alle deadlines van de drie stappen op één rij, in je eigen agenda: aanvragen, voorschot controleren, overstappen, contracten die aflopen. Zonder account.</span></div><a class="knop-licht" href="/mijn-buddy/">Open Mijn Buddy</a></div>
+</section>`;
+}
+
+// Cliëntenlijst controleren (public/js/pro-app.js); alles lokaal in de browser
+function clientenCheck() {
+  return `<section class="rekenkaart" aria-label="Cliëntenlijst">
+<div class="pro-knoppen">
+<label class="knop-licht" style="cursor:pointer">📄 CSV-bestand kiezen<input type="file" id="pro-bestand" accept=".csv,text/csv" hidden></label>
+<button type="button" class="knop-licht" id="pro-voorbeeld">Voorbeeld laden</button>
+<button type="button" class="knop-licht" id="pro-sjabloon">Sjabloon downloaden</button>
+</div>
+<div>
+<label for="pro-invoer" class="label">Of plak hier je lijst (met kopregel):</label>
+<textarea id="pro-invoer" spellcheck="false" placeholder="${KOLOMMEN.map(([k]) => k).join(';')}"></textarea>
+<p><button type="button" class="knop" id="pro-controleer">Controleer lijst</button></p>
+</div>
+<p class="privacy-noot">🔒 De controle draait in je eigen browser. Cliëntgegevens gaan niet naar ons of naar iemand anders.</p>
+</section>
+<div id="pro-uitkomst" aria-live="polite"></div>
+<details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Scheidingsteken puntkomma of komma. Ja/nee-velden mogen ook j/n of 1/0 zijn. Onbekende kolommen worden genegeerd.</p>${tabel(['Kolom', 'Betekenis'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>`;
+}
+
+const tegel = (url, ico, kop, tekst, wanneer) => `<a class="vl-kaart" href="${url}"><span class="o-ico">${icoon(ico, 'groot')}</span><strong>${kop}</strong><span>${tekst}</span><span class="vl-wanneer">${icoon('klok', 'klein')} ${wanneer}</span></a>`;
+
+const eerlijk = `<aside class="let-op" aria-label="Zo verdient ToeslagBuddy"><strong>Zo verdient ToeslagBuddy.</strong> Bij vaste lasten kunnen partnerlinks staan naar vergelijkers of aanbieders. Kies je via zo’n link, dan krijgen wij een vergoeding van die partij. Jij betaalt niets extra. Partners hebben geen invloed op de uitleg, en we zetten er altijd “Partnerlink” bij.</aside>`;
+
+const buddyTip = (wat) => `<aside class="kruis o-buddy" aria-label="Herinnering"><span class="o-ico">${icoon('kalender', 'groot')}</span><div><h3>Vergeet de datum niet</h3><p>Zet ${wat} in Mijn Buddy. Dan staat er op tijd een herinnering in je eigen agenda.</p><a class="knop-licht" href="/mijn-buddy/">Naar Mijn Buddy →</a></div></aside>`;
+
+export const stappenPaginas = [
+  {
+    slug: '/besparen/',
+    kort: 'Vaste lasten omlaag',
+    title: 'Vaste lasten verlagen: zorgverzekering, energie en internet',
+    description: 'Stap 3 van meer overhouden: verlaag je vaste lasten. Wanneer je kunt overstappen van zorgverzekering, energie, internet en mobiel, en waar je op let. Onafhankelijk uitgelegd.',
+    h1: 'Vaste lasten omlaag',
+    intro: 'Een toeslag is geld erbij. Wat je overhoudt, hangt ook af van wat er elke maand afgaat. Drie vaste lasten kun je zelf verlagen.',
+    body: () => `
+<div class="vl-raster">
+${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'De goedkoopste en duurste basisverzekering schelen ruim € 50 per maand, voor dezelfde basisdekking.', `Overstappen kan tot en met 31 december ${JAAR}`)}
+${tegel('/energie-besparen/', 'bliksem', 'Energie', 'Vergelijk je contract, zet je maandbedrag goed en kijk of je gemeente helpt bij een laag inkomen.', 'Variabel contract: altijd. Vast contract: aan het einde.')}
+${tegel('/internet-en-mobiel-besparen/', 'telefoon', 'Internet en mobiel', 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing.', 'Na de contractperiode: maandelijks opzegbaar')}
+</div>
+<h2>Waarom staat dit op ToeslagBuddy?</h2>
+<p>ToeslagBuddy helpt je in drie stappen meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
+<h2>Wanneer kun je overstappen?</h2>
+${tabel(['Vaste last', 'Wanneer overstappen', 'Let op'], [
+  ['Zorgverzekering', `Tot en met 31 december ${JAAR}; daarna per 1 januari volgend jaar`, 'Je zorgtoeslag verandert niet als je overstapt. De nieuwe verzekeraar zegt je oude verzekering voor je op.'],
+  ['Energie, variabel contract', 'Altijd, met een opzegtermijn van hoogstens 30 dagen', 'Je nieuwe leverancier regelt de opzegging.'],
+  ['Energie, vast contract', 'Kosteloos aan het einde van je contract', 'Tussentijds opzeggen kan een opzegvergoeding kosten. Kijk in je contract.'],
+  ['Internet en mobiel', 'Na de eerste contractperiode elke maand, met een opzegtermijn van hoogstens 1 maand', 'Met nummerbehoud houd je je telefoonnummer.'],
+], 'Wanneer je kunt overstappen')}
+${buddyTip('de einddatum van je energie-, internet- en mobiele contract')}
+${eerlijk}
+<h2>Lukt het niet om rond te komen?</h2>
+<p>Overstappen helpt, maar lost geldzorgen niet altijd op. Je gemeente helpt gratis met schuldhulp en heeft vaak extra regelingen, zoals bijzondere bijstand of kwijtschelding van gemeentelijke belastingen. Zie <a href="/regelingen-laag-inkomen/">regelingen bij een laag inkomen</a> of bel gratis met Geldfit: <a href="tel:08008115">0800 8115</a>.</p>`,
+    faq: [
+      ['Verandert mijn zorgtoeslag als ik overstap?', 'Nee. Je zorgtoeslag hangt af van je inkomen en vermogen, niet van je verzekeraar of je premie.'],
+      ['Moet ik mijn oude contract zelf opzeggen?', 'Bij zorgverzekering, energie en meestal ook internet regelt je nieuwe aanbieder de opzegging. Bij mobiel zeg je zelf op, of je regelt nummerbehoud via je nieuwe aanbieder.'],
+      ['Verdienen jullie aan mijn keuze?', 'Soms. Staat er “Partnerlink” bij een knop, dan krijgen wij een vergoeding als je via die link iets afsluit. Jij betaalt niets extra, en onze uitleg is hetzelfde met of zonder partner.'],
+    ],
+  },
+  {
+    slug: '/energie-besparen/',
+    kort: 'Energie',
+    title: `Energie goedkoper in ${JAAR + 1}: overstappen, maandbedrag en hulp`,
+    description: 'Wat je kunt doen aan je energierekening: je contract vergelijken, je maandbedrag goed zetten, wat het einde van salderen betekent en hulp van je gemeente bij een laag inkomen.',
+    h1: 'Energie goedkoper',
+    intro: 'Drie dingen die je zelf kunt doen: je contract vergelijken, je maandbedrag laten kloppen en kijken of je gemeente helpt.',
+    body: () => `
+${partnerBlok('energie')}
+<h2>In het kort</h2>
+<ul>
+<li><strong>Variabel contract?</strong> Dan kun je altijd overstappen, met een opzegtermijn van hoogstens 30 dagen. Je nieuwe leverancier zegt je oude contract voor je op.</li>
+<li><strong>Vast contract?</strong> Overstappen aan het einde van je contract kost niets. Zeg je eerder op, dan kan je leverancier een opzegvergoeding rekenen. Hoeveel, staat in je contract.</li>
+<li><strong>Maandbedrag te hoog of te laag?</strong> Je maandbedrag is een voorschot, net als bij je toeslag. Is het te laag, dan betaal je bij de jaarafrekening bij. Pas het aan in de app of op de site van je leverancier.</li>
+</ul>
+<h2>Je maandbedrag: hetzelfde principe als je toeslag</h2>
+<p>Bij toeslagen voorkom je terugbetalen door je voorschot te laten kloppen met je inkomen. Bij energie werkt het net zo: kijk een paar keer per jaar naar je verbruik in de app van je leverancier. Verbruik je meer dan verwacht, verhoog dan je maandbedrag. Zo krijg je geen schrik bij de jaarafrekening.</p>
+<h2>Zonnepanelen: salderen stopt op 1 januari 2027</h2>
+<p>Vanaf 1 januari 2027 mag je de stroom die je teruglevert niet meer wegstrepen tegen de stroom die je gebruikt. Wat je teruglevert, levert dan minder op, en sommige leveranciers rekenen terugleverkosten. Vergelijk daarom niet alleen de prijs per kWh, maar ook de terugleververgoeding en eventuele terugleverkosten. Gebruik je stroom zo veel mogelijk zelf als de zon schijnt.</p>
+<h2>Besparen zonder over te stappen</h2>
+<ul>
+<li>Zet de verwarming lager als je slaapt of weg bent.</li>
+<li>Douche korter en was op 30 graden.</li>
+<li>Zet apparaten helemaal uit in plaats van op stand-by.</li>
+<li>Huur je? Vraag je verhuurder naar isolatie of energiebesparende maatregelen.</li>
+</ul>
+<h2>Kun je je energierekening niet betalen?</h2>
+<p>Neem op tijd contact op met je leverancier en vraag om een betalingsregeling. Leveranciers mogen je in de winter niet zomaar afsluiten. Vraag je gemeente ook naar bijzondere bijstand of een energiefonds. Zie <a href="/regelingen-laag-inkomen/">regelingen bij een laag inkomen</a>.</p>
+${buddyTip('de einddatum van je energiecontract')}
+${eerlijk}`,
+    faq: [
+      ['Wat is beter: een vast of een variabel contract?', 'Een vast contract geeft zekerheid over de prijs, maar je zit eraan vast. Een variabel contract kun je altijd opzeggen, maar de prijs kan stijgen en dalen. Vergelijk de totale kosten per jaar voor jouw verbruik.'],
+      ['Telt een hogere energierekening mee voor mijn huurtoeslag?', 'Nee. Voor de huurtoeslag tellen alleen de kale huur en een paar servicekosten mee, zoals schoonmaak van gemeenschappelijke ruimtes. Energie telt niet mee.'],
+    ],
+  },
+  {
+    slug: '/internet-en-mobiel-besparen/',
+    kort: 'Internet en mobiel',
+    title: 'Internet en mobiel goedkoper: wanneer en hoe je overstapt',
+    description: 'Na je eerste contractperiode kun je je internet- of mobiele abonnement elke maand opzeggen. Zo stap je over, houd je je nummer en voorkom je dat je te veel betaalt.',
+    h1: 'Internet en mobiel goedkoper',
+    intro: 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing, zeker als je toestel al is afbetaald.',
+    body: () => `
+${partnerBlok('internet')}
+<h2>In het kort</h2>
+<ul>
+<li><strong>Eerste contractperiode voorbij?</strong> Dan loopt je abonnement door, maar mag je opzeggen met een opzegtermijn van hoogstens 1 maand.</li>
+<li><strong>Toestel al afbetaald?</strong> Dan betaal je met een abonnement mét toestel vaak te veel. Een sim-only abonnement is goedkoper.</li>
+<li><strong>Je nummer houden?</strong> Vraag nummerbehoud aan bij je nieuwe aanbieder. Die regelt de overstap.</li>
+</ul>
+<h2>Mobiel: kijk naar wat je echt gebruikt</h2>
+<p>Kijk in de app van je aanbieder hoeveel data, belminuten en sms je de afgelopen maanden gebruikte. Veel mensen betalen voor een bundel die ze niet halen. Gebruik je vooral wifi thuis en op je werk, dan is een kleine bundel vaak genoeg.</p>
+<h2>Internet: vergelijk op je eigen adres</h2>
+<p>Welke aanbieders en snelheden je kunt krijgen, verschilt per straat. Vergelijk daarom altijd op je eigen postcode en huisnummer. Vraag ook bij je huidige aanbieder of er een aanbieding voor bestaande klanten is: soms krijg je die alleen als je erom vraagt.</p>
+<h2>Laag inkomen?</h2>
+<p>Sommige gemeenten en aanbieders helpen bij een laag inkomen, bijvoorbeeld met een goedkoper abonnement of een vergoeding via de gemeente. Vraag het na bij je gemeente. Zie ook <a href="/regelingen-laag-inkomen/">regelingen bij een laag inkomen</a> en, als je studeert, <a href="/toeslagen-student/">toeslagen voor studenten</a>.</p>
+${buddyTip('de einddatum van je internet- en mobiele contract')}
+${eerlijk}`,
+    faq: [
+      ['Kan ik tussentijds opzeggen tijdens mijn eerste contractperiode?', 'Meestal niet zonder kosten. Dan betaal je vaak de rest van de contractperiode of het restant van je toestel. Na de eerste contractperiode kun je elke maand opzeggen.'],
+      ['Wat gebeurt er met mijn toestel als ik overstap?', 'Je toestel is van jou als het is afbetaald. Is het nog niet afbetaald, dan betaal je het restant. Kijk in je contract of in de app van je aanbieder.'],
+    ],
+  },
+  {
+    slug: '/mijn-buddy/',
+    kort: 'Mijn Buddy',
+    title: 'Mijn Buddy: je deadlines voor toeslagen en vaste lasten',
+    description: 'Al je geldmomenten op één rij: toeslag aanvragen, voorschot controleren, belastingaangifte, overstappen van zorgverzekering en contracten die aflopen. Zet ze in je eigen agenda. Gratis en zonder account.',
+    h1: 'Mijn Buddy',
+    intro: 'Al je geldmomenten op één rij, in je eigen agenda. Zonder account: alles blijft op dit apparaat.',
+    script: ['mijn-buddy.js'],
+    body: () => `
+<div class="buddy-app" data-mijn-buddy>
+<noscript><p class="geen-js">Mijn Buddy werkt alleen met JavaScript. Zet JavaScript aan in je browser.</p></noscript>
+<p class="subtiel" data-mb-laden>Mijn Buddy wordt geladen…</p>
+</div>
+<h2>Waarom Mijn Buddy?</h2>
+<p>Bij toeslagen en vaste lasten draait veel om data: aanvragen kan tot 1 september van het jaar erna, je aangifte moet vóór 1 mei, overstappen van zorgverzekering kan tot en met 31 december, en elk contract heeft een einddatum. Wie zo’n datum mist, laat geld liggen of moet terugbetalen. Mijn Buddy zet ze voor je op een rij en in je agenda.</p>
+<h2>Hoe werkt het?</h2>
+<ol>
+<li>Vertel in een paar klikken wat bij je past. Overslaan mag altijd.</li>
+<li>Je ziet meteen je momenten voor de komende 12 maanden, met wat je moet doen.</li>
+<li>Zet ze met één knop in je agenda: Google Agenda, Outlook of de agenda op je iPhone. Die herinnert je op tijd.</li>
+</ol>`,
+    faq: [
+      ['Waar worden mijn gegevens bewaard?', 'Alleen in de browser op dit apparaat. Wij ontvangen niets. Maak je de browsergegevens leeg, dan is het weg. Met “Bewaar als bestand” kun je een kopie maken en die later terugzetten.'],
+      ['Krijg ik een e-mail of melding van jullie?', 'Nee. Je zet de momenten in je eigen agenda. Die geeft je een herinnering, ook als je ToeslagBuddy niet opent.'],
+      ['Kan ik Mijn Buddy op een ander apparaat gebruiken?', 'Ja. Kies “Bewaar als bestand” en open dat bestand op het andere apparaat met “Zet bestand terug”.'],
+    ],
+  },
+  {
+    slug: '/hulpverleners/',
+    kort: 'Voor hulpverleners',
+    afgeschermd: true,
+    title: 'Voor hulpverleners: gratis een cliëntenlijst controleren op toeslagen',
+    description: 'Voor bewindvoerders, budgetcoaches, schuldhulpverleners en maatschappelijk werkers: controleer gratis een hele cliëntenlijst op gemiste toeslagen en te hoge voorschotten. De controle draait in je eigen browser.',
+    h1: 'Voor hulpverleners',
+    intro: 'Voor bewindvoerders, budgetcoaches, schuldhulpverleners en maatschappelijk werkers. Controleer gratis een hele cliëntenlijst op gemiste toeslagen en terugbetalingen.',
+    script: ['pro-app.js'],
+    body: () => `
+<h2>Waarom staat dit op ToeslagBuddy?</h2>
+<p>Juist de mensen die toeslagen missen of moeten terugbetalen, hebben vaak een hulpverlener. Met deze gratis controle doe je stap 1 (<em>krijg wat je toekomt</em>) en stap 2 (<em>betaal niets terug</em>) voor al je cliënten tegelijk, in plaats van per persoon.</p>
+<h2 id="check">Cliëntenlijst controleren</h2>
+<ol class="kort">
+<li>Download het sjabloon of gebruik een export uit je eigen systeem.</li>
+<li>Kies het bestand of plak de lijst hieronder.</li>
+<li>Je ziet per cliënt of er geld blijft liggen of een voorschot te hoog is, en je downloadt een actielijst.</li>
+</ol>
+${clientenCheck()}
+<h2>Privacy</h2>
+<ul>
+<li>De controle draait helemaal in je eigen browser. De lijst gaat niet naar ToeslagBuddy of naar iemand anders.</li>
+<li>Gebruik een cliëntnummer in plaats van een naam. Kolommen met namen of een burgerservicenummer (BSN) worden genegeerd.</li>
+<li>Geen account, geen abonnement, geen kosten.</li>
+</ul>
+<h2>Handig voor je cliënt</h2>
+<ul>
+<li><strong>Spiekbriefje:</strong> na elke berekening in een <a href="/zorgtoeslag-berekenen/">rekenhulp</a> print je een overzicht voor je cliënt.</li>
+<li><strong>Mijn Buddy:</strong> zet samen met je cliënt de deadlines in zijn of haar agenda, zoals het einde van de aanvraagtermijn en de belastingaangifte. <a href="/mijn-buddy/">Open Mijn Buddy</a>.</li>
+<li><strong>Ouders en zorg:</strong> eigen bijdrage Wmo en verpleeghuis, aftrek zorgkosten. <a href="/familie/">Naar ouders en zorg</a>.</li>
+</ul>
+<p>Mis je iets, of wil je de controle in je eigen werkwijze inpassen? Laat het weten via het <a href="/contact/">contactformulier</a>.</p>`,
+    faq: [
+      ['Kost dit iets?', `Nee. De controle is gratis, zonder account en zonder abonnement. Rekenregels ${JAAR}.`],
+      ['Ben ik verwerker of verwerkingsverantwoordelijke als ik dit gebruik?', 'Jij blijft verantwoordelijk voor de gegevens van je cliënten. Omdat de controle in je eigen browser draait en wij niets ontvangen, zijn wij geen verwerker.'],
+      ['Hoe nauwkeurig is de controle?', 'De controle gebruikt dezelfde rekenregels als de rekenhulpen op de site, met de officiële bedragen. Het is een indicatie: Dienst Toeslagen beslist.'],
+    ],
+  },
+];

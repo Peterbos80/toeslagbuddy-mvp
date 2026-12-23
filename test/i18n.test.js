@@ -157,9 +157,8 @@ test('talen: elke Engelse pagina heeft een bestaande Nederlandse tegenhanger; pa
   }
   assert.equal(perSlug.get('/zorgtoeslag-berekenen/').wissel, '/en/healthcare-allowance/');
   assert.equal(perSlug.get('/toeslagen-student/').wissel, '/en/#in-dutch');
-  assert.equal(perSlug.get('/pro/app/').wissel, '/en/pro/');
-  assert.equal(perSlug.get('/pro/voorwaarden/').hreflang, undefined); // samenvatting, geen vertaling
-  for (const slug of ['/en/', '/en/healthcare-allowance/', '/en/rent-allowance/', '/en/child-budget/', '/en/childcare-allowance/', '/en/child-benefit/', '/en/repaying-allowances/', '/en/privacy/', '/en/contact/', '/en/pro/', '/en/terms/']) {
+  assert.equal(perSlug.get('/hulpverleners/').wissel, '/en/#in-dutch');
+  for (const slug of ['/en/', '/en/healthcare-allowance/', '/en/rent-allowance/', '/en/child-budget/', '/en/childcare-allowance/', '/en/child-benefit/', '/en/repaying-allowances/', '/en/privacy/', '/en/contact/']) {
     assert.ok(perSlug.has(slug), slug);
   }
 });

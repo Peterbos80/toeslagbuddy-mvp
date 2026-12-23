@@ -8,8 +8,8 @@ const cfg = { naam: 'ToeslagBuddy', url: 'https://www.voorbeeld.example', vindba
 
 test('robots.txt: alles open behalve de apps, AI-zoekrobots welkom, sitemap erbij', () => {
   const r = robotsTxt(cfg);
-  assert.match(r, /User-agent: \*\nAllow: \/\nDisallow: \/familie\/app\//);
-  assert.match(r, /Disallow: \/beheer\//);
+  assert.match(r, /User-agent: \*\nAllow: \/\nDisallow: \/beheer\//);
+  assert.match(r, /Disallow: \/widget\//);
   for (const robot of AI_ROBOTS) assert.ok(r.includes(`User-agent: ${robot}`), robot);
   assert.match(r, /Sitemap: https:\/\/www\.voorbeeld\.example\/sitemap\.xml/);
   assert.doesNotMatch(r, /Disallow: \/\n/);
@@ -18,19 +18,21 @@ test('robots.txt: alles open behalve de apps, AI-zoekrobots welkom, sitemap erbi
 test('llms.txt: groepen met alleen Nederlandse, indexeerbare pagina’s', () => {
   const paginas = [
     { slug: '/', h1: 'Toeslagen berekenen', description: 'Bereken  je\ntoeslagen.', taal: 'nl' },
-    { slug: '/familie/', h1: 'Familie', description: 'Samen regelen.', taal: 'nl' },
-    { slug: '/familie/gids/erfenis/', h1: 'Erfenis', description: 'Gids.', taal: 'nl' },
-    { slug: '/familie/app/', h1: 'App', description: 'x', taal: 'nl', noindex: true },
-    { slug: '/deals/', h1: 'Deals', description: 'Prijzen.', taal: 'nl' },
-    { slug: '/deals/p/iets/', h1: 'Product', description: 'x', taal: 'nl' },
+    { slug: '/familie/', h1: 'Ouders en zorg', description: 'Eigen bijdrage en zorgkosten.', taal: 'nl' },
+    { slug: '/familie/gids/verpleeghuis/', h1: 'Verpleeghuis', description: 'Gids.', taal: 'nl' },
+    { slug: '/beheer/', h1: 'Beheer', description: 'x', taal: 'nl', noindex: true },
+    { slug: '/besparen/', h1: 'Vaste lasten omlaag', description: 'Overstappen.', taal: 'nl' },
+    { slug: '/mijn-buddy/', h1: 'Mijn Buddy', description: 'Je momenten.', taal: 'nl' },
     { slug: '/en/', h1: 'Benefits', description: 'x', taal: 'en' },
   ];
   const t = llmsTxt(cfg, paginas, { gecontroleerd: '2026-11-16' });
   assert.match(t, /^# ToeslagBuddy\n\n> /);
   assert.match(t, /- \[Toeslagen berekenen\]\(https:\/\/www\.voorbeeld\.example\/\): Bereken je toeslagen\./);
-  assert.match(t, /## Familie: gidsen\n\n- \[Erfenis\]/);
-  assert.match(t, /## Besparen: prijzen met bewijs\n\n- \[Deals\]/);
-  assert.doesNotMatch(t, /familie\/app|\/deals\/p\/|\/en\//);
+  assert.match(t, /drie stappen/);
+  assert.match(t, /## Stap 1: ouders en zorg[^#]*- \[Ouders en zorg\][^#]*- \[Verpleeghuis\]/);
+  assert.match(t, /## Stap 3: vaste lasten omlaag\n\n- \[Vaste lasten omlaag\]/);
+  assert.match(t, /## Zzp, Mijn Buddy en hulpverleners\n\n- \[Mijn Buddy\]/);
+  assert.doesNotMatch(t, /\/beheer\/|\/en\//);
   assert.match(t, /laatst gecontroleerd: 2026-11-16/);
   assert.doesNotMatch(t, /\n\n\n/);
 });
