@@ -19,11 +19,27 @@ import {
 } from './tabellen.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage } from '../calc/toeslagen.js';
 import { stappenPaginas } from './stappen.js';
+import { ZORGTOESLAG_2027_ALLEEN, ZORGTOESLAG_2027_PARTNER, HUURTOESLAG_2027, BRON_ZORGTOESLAG_2027, BRON_HUURTOESLAG_2027, zorgtoeslag2027 } from '../calc/officieel-2027.js';
 import { hulpPaginas } from './hulpmiddelen.js';
 import { partnerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
 import { regelingen, DOELGROEPEN, GECONTROLEERD as REG_GECONTROLEERD } from './regelingen.js';
 import { readFileSync, existsSync } from 'node:fs';
+
+// Officiële zorgtoeslagtabel 2027 (Belastingdienst), per € 1.000 inkomen
+const zorg2027Tabel = () => {
+  const rijen = [];
+  for (let ink = 31000; ink <= 54000; ink += 1000) {
+    const a = zorgtoeslag2027(ink);
+    const p = zorgtoeslag2027(ink, true);
+    rijen.push([`tot ${euro(ink)}`, a ? euro(a) : '–', p ? euro(p) : '–']);
+  }
+  return `<div class="tabel-scroll"><table><caption>Zorgtoeslag 2027 per maand, officiële tabel van de Belastingdienst</caption><thead><tr><th scope="col">Toetsingsinkomen</th><th scope="col">Alleenstaand</th><th scope="col">Met toeslagpartner</th></tr></thead><tbody>
+<tr><th scope="row">tot ${euro(30500)}</th><td>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])}</td><td>${euro(ZORGTOESLAG_2027_PARTNER[0][1])}</td></tr>
+${rijen.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p class="bron">Bron: <a href="${BRON_ZORGTOESLAG_2027}" rel="noopener">Belastingdienst, hoeveel zorgtoeslag</a> (gecontroleerd op 23 december 2026). De bedragen zijn afgerond. Boven ${euro(ZORGTOESLAG_2027_ALLEEN.at(-1)[0] + 500)} (alleen) of ${euro(ZORGTOESLAG_2027_PARTNER.at(-1)[0] + 500)} (samen) krijg je geen zorgtoeslag.</p>`;
+};
 
 const NIEUWS_BESTAND = new URL('../../data/nieuws.json', import.meta.url);
 export const nieuws = existsSync(NIEUWS_BESTAND) ? JSON.parse(readFileSync(NIEUWS_BESTAND, 'utf8')) : { bijgewerkt: null, items: [] };
@@ -96,7 +112,7 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
   {
     slug: '/zorgtoeslag-berekenen/',
     kort: 'Zorgtoeslag berekenen',
-    title: `Zorgtoeslag berekenen ${JAAR} – hoeveel krijg je per maand?`,
+    title: `Zorgtoeslag berekenen ${JAAR} en tabel ${JAAR + 1}`,
     description: `Bereken je zorgtoeslag ${JAAR} in 1 minuut. Maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand (alleen) of ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} (samen). Inkomensgrens ${euro(Z.maxInkomenAlleen)}. Met tabel per inkomen.`,
     h1: `Zorgtoeslag berekenen ${JAAR}`,
     intro: `Zorgtoeslag is een bijdrage in de kosten van je zorgverzekering. Vul je inkomen in en zie direct hoeveel je per maand krijgt.`,
@@ -109,6 +125,10 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
 <tr><th scope="row">Maximaal inkomen</th><td>${euro(Z.maxInkomenAlleen)}</td><td>${euro(Z.maxInkomenPartner)}</td></tr>
 <tr><th scope="row">Maximaal vermogen</th><td>${euro(Z.vermogensgrensAlleen)}</td><td>${euro(Z.vermogensgrensPartner)}</td></tr>
 </tbody></table></div>
+
+<h2 id="zorgtoeslag-2027">Zorgtoeslag 2027: de nieuwe bedragen</h2>
+<p>Vanaf 1 januari 2027 krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner. De rekenhulp hierboven rekent nog met ${JAAR}; zoek je bedrag voor 2027 op in de officiële tabel:</p>
+${zorg2027Tabel()}
 
 <h2>Voorwaarden voor zorgtoeslag</h2>
 <ul>
@@ -616,20 +636,26 @@ ${alleCheckLink}`,
   {
     slug: '/toeslagen-2027/',
     kort: `Toeslagen ${VOLGEND}`,
-    title: `Toeslagen ${VOLGEND}: dit verandert er (Prinsjesdag ${JAAR})`,
-    description: `Wat verandert er aan de toeslagen in ${VOLGEND}? Zorgtoeslag omhoog, lagere vermogensgrens voor zorgtoeslag en kindgebonden budget, en meer. Overzicht na Prinsjesdag ${JAAR}.`,
+    title: `Toeslagen ${VOLGEND}: de nieuwe bedragen en wat er verandert`,
+    description: `Toeslagen ${VOLGEND}: zorgtoeslag maximaal € 140 (alleen) of € 270 (samen) per maand, huurtoeslag tot een huur van € 959,71. Alle bedragen en wat er verandert.`,
     h1: `Toeslagen ${VOLGEND}: wat verandert er?`,
-    intro: `Op Prinsjesdag (15 september ${JAAR}) presenteerde het kabinet de plannen voor ${VOLGEND}. Dit zijn de belangrijkste veranderingen voor toeslagen. De definitieve bedragen volgen in november en december; we werken deze pagina en alle rekenhulpen dan direct bij.`,
+    intro: `De officiële bedragen voor ${VOLGEND} zijn bekend. Dit verandert er per 1 januari ${VOLGEND} aan de zorgtoeslag en de huurtoeslag. Wat nog niet definitief is, staat er duidelijk bij.`,
     body: () => `
-<p class="let-op"><strong>Let op:</strong> de bedragen op deze pagina zijn ramingen en voornemens uit de Prinsjesdagstukken. Ze kunnen nog veranderen door besluiten van de Tweede en Eerste Kamer. Onze rekenhulpen rekenen nog met de bedragen van ${JAAR}.</p>
 <h2>Zorgtoeslag ${VOLGEND}</h2>
-<p>De zorgtoeslag gaat volgens de ramingen omhoog, omdat ook de zorgpremie stijgt. De maximale zorgtoeslag wordt naar verwachting ongeveer <strong>€ 140 per maand</strong> voor alleenstaanden (nu ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))}) en ongeveer <strong>€ 268 per maand</strong> met toeslagpartner (nu ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))}).</p>
+<p>De zorgtoeslag gaat omhoog, omdat ook de zorgpremie stijgt. In ${VOLGEND} krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent (in ${JAAR}: ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))}) en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner (in ${JAAR}: ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))}). Zonder toeslagpartner krijg je zorgtoeslag tot een inkomen van ongeveer ${euro(ZORGTOESLAG_2027_ALLEEN.at(-1)[0])}, samen tot ongeveer ${euro(ZORGTOESLAG_2027_PARTNER.at(-1)[0])}.</p>
+${zorg2027Tabel()}
+<h2>Huurtoeslag ${VOLGEND}</h2>
+<ul>
+<li>Over het deel van je huur boven <strong>€ 959,71</strong> krijg je geen huurtoeslag (in ${JAAR}: € 932,93).</li>
+<li>Is iedereen in je huis jonger dan 21? Dan is die grens <strong>€ 517,14</strong> (in ${JAAR}: € 498,20).</li>
+<li>Een deel van de huur betaal je altijd zelf: ongeveer <strong>€ ${HUURTOESLAG_2027.eigenDeelOngeveer}</strong> per maand.</li>
+</ul>
+<p class="bron">Bron: <a href="${BRON_HUURTOESLAG_2027}" rel="noopener">Belastingdienst, hoeveel huurtoeslag</a> (gecontroleerd op 23 december 2026).</p>
+<p class="let-op"><strong>Nog niet overal definitief:</strong> de punten hieronder komen uit de Prinsjesdagstukken. We werken ze bij zodra de Belastingdienst de definitieve bedragen publiceert. Onze rekenhulpen rekenen nog met ${JAAR}.</p>
 <h2>Lagere vermogensgrens voor zorgtoeslag en kindgebonden budget</h2>
 <p>Het kabinet wil de vermogensgrens voor zorgtoeslag en kindgebonden budget verlagen. Volgens de plannen wordt de grens ongeveer € 119.122 voor alleenstaanden en € 158.748 voor partners (nu ${euro(Z.vermogensgrensAlleen)} en ${euro(Z.vermogensgrensPartner)}). Heb je veel spaargeld? Controleer dan op 1 januari ${VOLGEND} of je nog onder de grens zit.</p>
 <h2>Kindgebonden budget en kinderbijslag</h2>
 <p>Het kabinet wil het kindgebonden budget voor hogere inkomens sneller afbouwen. Daartegenover staat een voorgenomen verhoging van de kinderbijslag.</p>
-<h2>Huurtoeslag ${VOLGEND}</h2>
-<p>De bedragen voor de huurtoeslag worden elk jaar per 1 januari aangepast aan de huren en inkomens. De nieuwe grenzen worden meestal eind november bekendgemaakt.</p>
 <h2>Belangrijke data</h2>
 ${tabel(['Wanneer', 'Wat'], [
   ['12 november', 'Zorgverzekeraars maken premies bekend; overstappen kan tot 31 december'],
@@ -639,7 +665,8 @@ ${tabel(['Wanneer', 'Wat'], [
 ])}
 ${alleCheckLink}`,
     faq: [
-      [`Hoeveel zorgtoeslag krijg ik in ${VOLGEND}?`, `Volgens de ramingen van Prinsjesdag ongeveer € 140 per maand voor alleenstaanden en € 268 met toeslagpartner. De definitieve bedragen volgen in november.`],
+      [`Hoeveel zorgtoeslag krijg ik in ${VOLGEND}?`, `Maximaal € ${ZORGTOESLAG_2027_ALLEEN[0][1]} per maand als je alleen bent en € ${ZORGTOESLAG_2027_PARTNER[0][1]} met een toeslagpartner. Hoeveel jij krijgt, hangt af van je inkomen: zie de officiële tabel op deze pagina.`],
+      [`Wat is de maximale huur voor huurtoeslag in ${VOLGEND}?`, 'Over het deel van je huur boven € 959,71 krijg je geen huurtoeslag. Is iedereen in je huis jonger dan 21, dan is die grens € 517,14.'],
       [`Wanneer zijn de toeslagbedragen voor ${VOLGEND} bekend?`, 'De definitieve bedragen worden meestal eind november of begin december gepubliceerd. Rond die tijd krijg je ook een brief met je nieuwe voorschot.'],
     ],
   },

@@ -27,8 +27,8 @@ export const hulpPaginas = [
   {
     slug: '/brief-van-toeslagen/',
     kort: 'Brief van Toeslagen',
-    title: 'Brief van Dienst Toeslagen: wat betekent het en wat moet je doen?',
-    description: 'Voorschot, definitieve berekening, terugbetalen, herinnering, aanmaning of dwangbevel: zo lees je je brief van Dienst Toeslagen, dit moet je doen en vóór welke datum. Met rekenhulp voor de betalingsregeling.',
+    title: 'Brief van Toeslagen gekregen? Wat het betekent en wat je doet',
+    description: 'Voorschot, definitieve berekening, terugbetalen of aanmaning? Zie wat je brief van Dienst Toeslagen betekent, wat je moet doen en vóór welke datum.',
     h1: 'Brief van Dienst Toeslagen gekregen?',
     intro: 'Kies welke brief je hebt. Je ziet wat hij betekent, wat je moet doen en vóór welke datum. Die datum zet je met één klik in je agenda.',
     script: ['brief-hulp.js'],

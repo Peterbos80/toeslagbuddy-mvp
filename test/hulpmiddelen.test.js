@@ -76,3 +76,18 @@ test('hulpmiddelen staan in het verhaal: stap, menu en llms.txt', () => {
   const tb = readFileSync(new URL('../dist/toeslag-terugbetalen/index.html', import.meta.url), 'utf8');
   assert.ok(!/geen rente zolang/.test(tb), 'oude, onjuiste uitleg over rente is weg');
 });
+
+test('officiële zorgtoeslagtabel 2027: aflopend en juist opgezocht', async () => {
+  const { ZORGTOESLAG_2027_ALLEEN: A, ZORGTOESLAG_2027_PARTNER: P, zorgtoeslag2027 } = await import('../src/calc/officieel-2027.js');
+  for (const t of [A, P]) for (let i = 1; i < t.length; i++) {
+    assert.equal(t[i][0] - t[i - 1][0], 500, 'stappen van € 500');
+    assert.ok(t[i][1] <= t[i - 1][1], 'bedrag loopt af');
+  }
+  assert.equal(zorgtoeslag2027(20000), 140);
+  assert.equal(zorgtoeslag2027(30500), 140);
+  assert.equal(zorgtoeslag2027(30501), 139);
+  assert.equal(zorgtoeslag2027(43000), 2);
+  assert.equal(zorgtoeslag2027(43001), 0);
+  assert.equal(zorgtoeslag2027(54000, true), 5);
+  assert.equal(zorgtoeslag2027(60000, true), 0);
+});
