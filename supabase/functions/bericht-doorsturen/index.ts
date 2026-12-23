@@ -45,9 +45,12 @@ Deno.serve(async (req: Request) => {
     body: JSON.stringify(maakMail(bericht, naar)),
   });
   if (!mail.ok) {
-    // Geen details over het bericht in de logs; alleen de status
-    console.error(`Brevo weigerde bericht ${id}: HTTP ${mail.status}`);
-    return antwoord(502, { fout: 'versturen mislukt' });
+    // Geen details over het bericht; alleen Brevo's status en foutcode
+    const reden = await mail.json().catch(() => ({}));
+    const code = String(reden?.code ?? '').slice(0, 60);
+    const uitleg = String(reden?.message ?? '').replace(/[^\s@]+@[^\s@]+/g, '[adres]').slice(0, 160);
+    console.error(`Brevo weigerde bericht ${id}: HTTP ${mail.status} ${code}`);
+    return antwoord(502, { fout: 'versturen mislukt', brevo: mail.status, code, uitleg });
   }
 
   const klaar = await fetch(`${url}/rest/v1/berichten?id=eq.${id}`, {

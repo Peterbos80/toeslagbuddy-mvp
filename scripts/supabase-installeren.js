@@ -152,6 +152,7 @@ export const DIAGNOSE = [
   ['berichten', `select count(*)::int as totaal, count(*) filter (where doorgestuurd)::int as doorgestuurd, coalesce(max(pogingen), 0)::int as max_pogingen, to_char(max(aangemaakt) at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI') as laatste from public.berichten`],
   ['instellingen', `select string_agg(sleutel, ', ' order by sleutel) as aanwezig from private.instellingen where sleutel in ('doorstuur_url', 'webhook_geheim')`],
   ['pg_net', `select count(*)::int as geinstalleerd from pg_extension where extname = 'pg_net'`],
+  ['geplande taken', `select string_agg(jobname || (case when active then '' else ' (uit)' end), ', ') as taken from cron.job where jobname like 'toeslagbuddy-%'`],
   ['doorstuurpogingen', `select status_code, left(regexp_replace(coalesce(content::text, ''), '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+', '[adres]', 'g'), 200) as antwoord, left(coalesce(error_msg, ''), 160) as fout, to_char(created at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI') as tijd from net._http_response order by created desc limit 5`],
 ];
 async function diagnose(api) {
@@ -166,6 +167,15 @@ async function diagnose(api) {
 
 async function main() {
   const e = process.env;
+  if (process.argv.includes('--opnieuw')) {
+    // Berichten die nog niet zijn doorgestuurd meteen opnieuw proberen, daarna laten zien hoe het ging
+    if (!e.SUPABASE_ACCESS_TOKEN || !e.SUPABASE_PROJECT_REF) return console.log('SUPABASE_ACCESS_TOKEN of SUPABASE_PROJECT_REF ontbreekt.');
+    const api = maakApi({ token: e.SUPABASE_ACCESS_TOKEN, ref: e.SUPABASE_PROJECT_REF.trim() });
+    const [r] = await api.sql(`select count(private.bericht_doorsturen(b.id))::int as opnieuw from public.berichten b where not b.doorgestuurd and b.pogingen < 10`);
+    console.log(`Opnieuw geprobeerd: ${r?.opnieuw ?? 0} bericht(en)`);
+    await new Promise((klaar) => setTimeout(klaar, 20000));
+    return diagnose(api);
+  }
   if (process.argv.includes('--test')) {
     if (!e.SUPABASE_ACCESS_TOKEN || !e.SUPABASE_PROJECT_REF) return console.log('SUPABASE_ACCESS_TOKEN of SUPABASE_PROJECT_REF ontbreekt.');
     return test(e);

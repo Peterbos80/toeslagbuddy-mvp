@@ -58,6 +58,10 @@ jobs:
           deploy() { supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes --use-api 2>&1 | verberg || supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes 2>&1 | verberg; }
           deploy bericht-doorsturen --no-verify-jwt
           deploy deals-zoek
+      - name: Openstaande berichten opnieuw versturen
+        if: ${{ !inputs.alleen_testen }}
+        continue-on-error: true
+        run: node scripts/supabase-installeren.js --opnieuw
       - name: Openbare sleutels in de site zetten
         if: ${{ !inputs.alleen_testen }}
         run: |
