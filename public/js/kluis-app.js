@@ -55,10 +55,10 @@ function bijActiviteit() {
   clearTimeout(slot);
   if (sleutel) slot = setTimeout(() => vergrendel('De kluis is na 10 minuten zonder activiteit vergrendeld.'), SLOT_NA);
 }
-function vergrendel(bericht = 'De kluis is vergrendeld.') {
+async function vergrendel(bericht = 'De kluis is vergrendeld.') {
   sleutel = null;
   clearTimeout(slot);
-  toon();
+  await toon();
   status(bericht);
 }
 
@@ -223,7 +223,7 @@ if (app) {
   app.addEventListener('click', async (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    if (t.matches('[data-kl-slot]')) { vergrendel(); app.querySelector('#kl-kop').focus(); return; }
+    if (t.matches('[data-kl-slot]')) { await vergrendel(); app.querySelector('#kl-kop').focus(); return; }
     if (t.matches('[data-kl-wis]')) {
       if (!window.confirm('De kluis en alle documenten op dit apparaat wissen? Dit kan niet ongedaan worden gemaakt.')) return;
       await wisAlles();
