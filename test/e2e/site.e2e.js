@@ -444,6 +444,66 @@ test('Mijn Buddy: profiel invullen geeft momenten, bewaard na herladen, agendabe
   await ctx.close();
 });
 
+test('brief van Toeslagen: brief kiezen, termijn in de agenda en betalingsregeling', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', acceptDownloads: true });
+  const p = await open(ctx, s.basis + '/brief-van-toeslagen/', fouten);
+  const app = p.locator('[data-brief-hulp]');
+  await app.locator('input[name=brief]').first().waitFor({ state: 'attached' });
+  assert.equal(await app.locator('input[name=brief]').count(), 8);
+  await app.locator('input[name=brief][value=definitief]').check({ force: true });
+  assert.match(await tekst(app.locator('[data-bh-uitleg]')), /Definitieve berekening/);
+  assert.match(p.url(), /#definitief$/);
+  // 6 weken na de datum op de brief, in de toekomst
+  const d = new Date(Date.now() + 5 * 864e5);
+  const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  await p.locator('#bh-datum').fill(iso);
+  await p.locator('#bh-datum').dispatchEvent('change');
+  assert.match(await tekst(app.locator('.bh-datum')), /Bezwaar maken kan tot en met .* Nog 47 dagen/);
+  assert.match(await app.locator('.bh-datum a[href^="https://calendar.google.com/"]').getAttribute('href'), /bezwaar/i);
+  const [dl] = await Promise.all([p.waitForEvent('download'), app.locator('[data-bh-ics]').click()]);
+  assert.equal(dl.suggestedFilename(), 'toeslagen-definitief.ics');
+  // Aanmaning: spoed en hulplijn
+  await app.locator('input[name=brief][value=aanmaning]').check({ force: true });
+  assert.match(await tekst(app.locator('.bh-spoed')), /0800 0543/);
+  // Betalingsregeling
+  const f = p.locator('[data-bh-regeling]');
+  await f.locator('[name=bedrag]').fill('1200');
+  await f.locator('button[type=submit]').click();
+  assert.match(await tekst(f.locator('[data-bh-uitkomst]')), /€ 50 .*24 maanden.*rente: € 49.*€ 1\.249/);
+  await f.locator('[name=bedrag]').fill('');
+  await f.locator('button[type=submit]').click();
+  assert.match(await tekst(f.locator('[role=alert]')), /Vul het bedrag in/);
+  assert.ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390);
+  // Direct naar een brief via de link
+  const p2 = await open(ctx, s.basis + '/brief-van-toeslagen/#dwangbevel', fouten);
+  await p2.locator('[data-bh-uitleg]').waitFor();
+  assert.equal(await p2.locator('input[name=brief][value=dwangbevel]').isChecked(), true);
+  assert.equal(await p2.locator('details#dwangbevel').getAttribute('open'), '');
+  await ctx.close();
+});
+
+test('eigen risico: snelkeuze, winst en verlies', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/eigen-risico-berekenen/', fouten);
+  const f = p.locator('[data-eigen-risico]');
+  await f.locator('button[type=submit]').click();
+  assert.match(await tekst(f.locator('[role=alert]')), /korting per maand/);
+  await f.locator('[name=korting]').fill('20');
+  await f.locator('button[type=submit]').click();
+  const uit = f.locator('[data-er-uitkomst]');
+  assert.match(await tekst(uit), /win je € 240/);
+  assert.match(await tekst(uit), /onder € 640/);
+  await f.locator('[data-kosten="900"]').click();
+  assert.match(await tekst(uit), /kost het je € 260 extra/);
+  await f.locator('input[name=extra][value="100"]').check({ force: true });
+  assert.match(await tekst(uit), /Vul de korting in die bij € 100 hoort/);
+  await f.locator('[name=korting]').fill('5');
+  await f.locator('button[type=submit]').click();
+  assert.match(await tekst(uit), /€ 100 vrijwillig/);
+  assert.ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390);
+  await ctx.close();
+});
+
 test('geen JavaScript-fouten tijdens de tests', () => {
   assert.deepEqual(fouten, []);
 });

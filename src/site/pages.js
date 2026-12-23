@@ -19,6 +19,7 @@ import {
 } from './tabellen.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage } from '../calc/toeslagen.js';
 import { stappenPaginas } from './stappen.js';
+import { hulpPaginas } from './hulpmiddelen.js';
 import { partnerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
 import { regelingen, DOELGROEPEN, GECONTROLEERD as REG_GECONTROLEERD } from './regelingen.js';
@@ -605,10 +606,11 @@ ${alleCheckLink}`,
 <li><strong>Reken na met ToeslagBuddy</strong> als je situatie verandert.</li>
 </ol>
 <h2>Moet je toch terugbetalen?</h2>
-<p>Je krijgt een betalingsregeling van maximaal 24 maanden, waarbij rekening wordt gehouden met je draagkracht. Kun je het bedrag niet betalen? Vraag dan een persoonlijke betalingsregeling aan. Ben je het niet eens met de berekening, dan kun je binnen 6 weken bezwaar maken.</p>`,
+<p>Je mag in één keer betalen, of in delen in maximaal 24 maanden. Daarvoor hoef je niet te bellen: betaal het eerste maandbedrag vóór de datum in de brief. Over wat nog openstaat, betaal je sinds 1 januari 2026 rente (4,3% per jaar). Lukt 24 maanden niet, omdat je dan te weinig overhoudt om van te leven? Vraag dan een persoonlijke betalingsregeling aan. Klopt de definitieve berekening niet? Maak bezwaar binnen 6 weken na de datum op de brief.</p>
+<p><a class="knop-licht" href="/brief-van-toeslagen/">Brief gekregen? Zo lees je hem en reken je je betalingsregeling uit →</a></p>`,
     faq: [
-      ['Hoe lang heb ik om een toeslag terug te betalen?', 'Standaard krijg je een betalingsregeling van 24 maanden. Bij een laag inkomen kun je een persoonlijke betalingsregeling aanvragen.'],
-      ['Moet ik rente betalen over een terugvordering?', 'Nee, over een terugvordering van een toeslag betaal je in de regel geen rente zolang je je aan de betalingsregeling houdt.'],
+      ['Hoe lang heb ik om een toeslag terug te betalen?', 'Je mag in delen terugbetalen, in maximaal 24 maanden. Houd je dan te weinig over om van te leven, vraag dan een persoonlijke betalingsregeling aan.'],
+      ['Moet ik rente betalen over een terugvordering?', 'Ja, als je in delen terugbetaalt. Sinds 1 januari 2026 is de invorderingsrente 4,3% per jaar over het bedrag dat nog openstaat. Betaal je in één keer en op tijd, dan betaal je geen rente.'],
     ],
   },
   {
@@ -797,7 +799,7 @@ ${partnerBlok('zorgverzekering')}
 <li><strong>Kijk wat je echt gebruikt.</strong> Betaal je voor een aanvullende verzekering (tandarts, fysio, bril) die je bijna niet gebruikt? Dat kan vaak tientallen euro’s per maand schelen.</li>
 <li><strong>Vergelijk de basisverzekering.</strong> De basisverzekering dekt bij iedere verzekeraar hetzelfde, maar de prijs verschilt. Let wel op de vergoeding bij zorgverleners zonder contract (naturapolis of restitutiepolis).</li>
 <li><strong>Laag inkomen?</strong> Vraag bij je gemeente naar de <a href="/regelingen-laag-inkomen/#gemeentepolis">gemeentepolis</a>: vaak goedkoop, met een goede aanvullende dekking en soms hulp bij het eigen risico.</li>
-<li><strong>Eigen risico:</strong> je kunt het eigen risico vaak in termijnen betalen. Kies alleen een hoger vrijwillig eigen risico als je dat bedrag in één keer kunt missen.</li>
+<li><strong>Eigen risico:</strong> je kunt het eigen risico vaak in termijnen betalen. Kies alleen een hoger vrijwillig eigen risico als je dat bedrag in één keer kunt missen. <a href="/eigen-risico-berekenen/">Reken uit of een vrijwillig eigen risico loont</a>.</li>
 </ol>
 
 <h2>Wat kost de zorgverzekering in 2027?</h2>
@@ -944,6 +946,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
 
   // ───────────────────────────── STAP 3, MIJN BUDDY, HULPVERLENERS ─────────────────────────────
   ...stappenPaginas,
+  ...hulpPaginas,
 
   // ───────────────────────────── JURIDISCH (nieuw) ─────────────────────────────
   ...juridischePaginas,

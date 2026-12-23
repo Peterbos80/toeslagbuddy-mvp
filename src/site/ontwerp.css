@@ -700,7 +700,7 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 
 /* Vaste lasten: drie kaarten */
 .vl-raster { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin: 6px 0 24px; }
-@media (min-width: 720px) { .vl-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .vl-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .vl-kaart { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius); background: var(--vlak); border: 1px solid var(--lijn); box-shadow: var(--schaduw); color: var(--tekst); text-decoration: none; transition: border-color .15s var(--ease), transform .2s var(--ease); }
 .vl-kaart:hover { border-color: var(--goud); transform: translateY(-3px); color: var(--tekst); }
 .vl-kaart .o-ico { width: 48px; height: 48px; border-radius: 14px; background: var(--goud-licht); color: var(--goud-tekst); display: grid; place-items: center; }
@@ -755,3 +755,45 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .mb-tip, .mb-leeg { margin: 16px 0 0; padding: 12px 14px; border-radius: var(--radius-s); background: var(--bg); }
 .mb-meer summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 @media (max-width: 480px) { .mb-blok { padding: 16px; } .mb-moment { flex-direction: column; } .mb-datum { width: auto; display: flex; gap: 6px; justify-content: center; align-items: baseline; } .mb-datum b { display: inline; font-size: 1.1rem; } }
+
+/* ── Hulpmiddelen: brief van Toeslagen en vrijwillig eigen risico ── */
+.bh-app, .er-app, .bh-regeling { display: grid; gap: 16px; margin: 8px 0 32px; }
+.bh-keuzes { border: 0; margin: 0; padding: 0; }
+.bh-keuzes legend { font-family: var(--font-kop); font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.bh-raster { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.bh-keuze { position: relative; display: block; }
+.bh-keuze input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bh-keuze span { display: grid; gap: 4px; height: 100%; padding: 14px 16px; border: 1px solid var(--lijn); border-radius: 16px; background: var(--vlak); transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
+.bh-keuze small { color: var(--zacht); font-size: .9rem; line-height: 1.4; }
+.bh-keuze.spoed span { border-left: 4px solid var(--fout); }
+.bh-keuze input:hover + span { border-color: var(--lijn-sterk); }
+.bh-keuze input:checked + span { border-color: var(--merk-vast); box-shadow: 0 0 0 2px var(--merk-vast); background: color-mix(in srgb, var(--merk-vast) 6%, var(--vlak)); }
+.bh-keuze input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--merk) 40%, transparent); outline-offset: 2px; }
+.bh-uitleg { border-top: 1px solid var(--lijn); padding-top: 18px; outline: none; }
+.bh-uitleg h2 { display: flex; align-items: center; gap: 10px; margin-top: 0; }
+.bh-uitleg h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+.bh-spoed { background: color-mix(in srgb, var(--fout) 10%, var(--vlak)); border-left: 4px solid var(--fout); padding: 12px 14px; border-radius: 10px; }
+.bh-datumveld { max-width: 260px; }
+.bh-datum { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--vlak-2); }
+.bh-datum.dringend { background: color-mix(in srgb, var(--fout) 10%, var(--vlak)); }
+.bh-datum p { margin: 0 0 8px; }
+.bh-te-laat { color: var(--fout); }
+.bh-hint { margin: 0; }
+.bh-lijst { display: grid; gap: 10px; }
+.bh-brief { border: 1px solid var(--lijn); border-radius: 14px; background: var(--vlak); }
+.bh-brief summary { cursor: pointer; padding: 14px 16px; display: grid; gap: 2px; min-height: 44px; }
+.bh-brief summary span { color: var(--zacht); font-size: .92rem; }
+.bh-brief > div { padding: 0 16px 14px; }
+.bh-brief:target { box-shadow: 0 0 0 2px var(--merk-vast); }
+.bh-termijn { display: flex; gap: 8px; align-items: flex-start; }
+.bh-regeling-uit, .er-uit { padding: 16px; border-radius: 16px; background: var(--vlak-2); }
+.bh-regeling-uit ul, .er-uit ul { margin: 8px 0; }
+.bh-groot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 6px; }
+.bh-groot strong { font-family: var(--font-kop); font-size: 2rem; font-variant-numeric: tabular-nums; }
+.bh-groot span { color: var(--zacht); }
+.er-app .mb-vraag { border: 0; margin: 0; padding: 0; }
+.er-app .mb-vraag legend { font-weight: 700; margin-bottom: 8px; }
+.er-snel .knop-licht { min-height: 44px; }
+.er-oordeel { font-size: 1.1rem; margin: 0 0 6px; padding-left: 12px; border-left: 4px solid var(--lijn-sterk); }
+.er-oordeel.winst { border-left-color: var(--merk-vast); }
+.er-oordeel.verlies { border-left-color: var(--fout); }

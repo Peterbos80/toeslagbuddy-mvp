@@ -54,6 +54,7 @@ export default {
         ['/kindgebonden-budget-berekenen/', 'Kindgebonden budget'],
         ['/kinderopvangtoeslag-berekenen/', 'Kinderopvangtoeslag'],
         ['/toeslag-terugbetalen/', 'Niet terugbetalen'],
+        ['/brief-van-toeslagen/', 'Brief gekregen?'],
         ['/alle-regelingen/', 'Alle regelingen'],
       ],
       familie: [
@@ -67,13 +68,14 @@ export default {
       deals: [
         ['/besparen/', 'Overzicht'],
         ['/zorgverzekering-overstappen/', 'Zorgverzekering'],
+        ['/eigen-risico-berekenen/', 'Eigen risico'],
         ['/energie-besparen/', 'Energie'],
         ['/internet-en-mobiel-besparen/', 'Internet en mobiel'],
       ],
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
         ['/hulpverleners/#check', 'Cliëntenlijst controleren'],
-        ['/hulpverleners/#widget', 'Rekenhulp op je eigen site'],
+        ['/brief-van-toeslagen/', 'Brief van Toeslagen uitleggen'],
       ],
       buddy: [],
       zzp: [
@@ -108,6 +110,7 @@ export default {
       ]],
       ['2. Betaal niets terug', [
         ['/toeslag-terugbetalen/', 'Terugbetalen voorkomen'],
+        ['/brief-van-toeslagen/', 'Brief van Toeslagen: wat nu?'],
         ['/toetsingsinkomen/', 'Toetsingsinkomen berekenen'],
         ['/zzp-toeslagen/', 'Zzp’ers: toeslagbewaker'],
         ['/inkomensgrenzen-toeslagen/', `Inkomensgrenzen ${JAAR}`],
@@ -118,6 +121,7 @@ export default {
       ['3. Vaste lasten omlaag', [
         ['/besparen/', 'Zo verlaag je je vaste lasten'],
         ['/zorgverzekering-overstappen/', `Zorgverzekering ${JAAR + 1}`],
+        ['/eigen-risico-berekenen/', 'Vrijwillig eigen risico: loont het?'],
         ['/energie-besparen/', 'Energie goedkoper'],
         ['/internet-en-mobiel-besparen/', 'Internet en mobiel goedkoper'],
         ['/mijn-buddy/', 'Mijn Buddy: je momenten en herinneringen'],

@@ -31,12 +31,14 @@ export const STAP_OP = {
   '/toeslagen-alleenstaande-ouder/': 1,
   '/toeslagen-aow/': 1,
   '/toeslag-terugbetalen/': 2,
+  '/brief-van-toeslagen/': 2,
   '/toetsingsinkomen/': 2,
   '/zzp-toeslagen/': 2,
   '/besparen/': 3,
   '/zorgverzekering-overstappen/': 3,
   '/energie-besparen/': 3,
   '/internet-en-mobiel-besparen/': 3,
+  '/eigen-risico-berekenen/': 3,
   '/mijn-buddy/': 0,
   '/hulpverleners/': 0,
 };
@@ -103,6 +105,7 @@ export const stappenPaginas = [
 <div class="vl-raster">
 ${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'De goedkoopste en duurste basisverzekering schelen ruim € 50 per maand, voor dezelfde basisdekking.', `Overstappen kan tot en met 31 december ${JAAR}`)}
 ${tegel('/energie-besparen/', 'bliksem', 'Energie', 'Vergelijk je contract, zet je maandbedrag goed en kijk of je gemeente helpt bij een laag inkomen.', 'Variabel contract: altijd. Vast contract: aan het einde.')}
+${tegel('/eigen-risico-berekenen/', 'rekenmachine', 'Eigen risico', 'Een vrijwillig eigen risico geeft premiekorting, maar kost je meer als je zorg nodig hebt. Reken uit wat voor jou slim is.', 'Kies je eigen risico vóór 1 januari')}
 ${tegel('/internet-en-mobiel-besparen/', 'telefoon', 'Internet en mobiel', 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing.', 'Na de contractperiode: maandelijks opzegbaar')}
 </div>
 <h2>Waarom staat dit op ToeslagBuddy?</h2>
@@ -197,7 +200,6 @@ ${eerlijk}`,
     script: ['mijn-buddy.js'],
     body: () => `
 <div class="buddy-app" data-mijn-buddy>
-<noscript><p class="geen-js">Mijn Buddy werkt alleen met JavaScript. Zet JavaScript aan in je browser.</p></noscript>
 <p class="subtiel" data-mb-laden>Mijn Buddy wordt geladen…</p>
 </div>
 <h2>Waarom Mijn Buddy?</h2>
@@ -233,6 +235,8 @@ ${eerlijk}`,
 <li>Je ziet per cliënt of er geld blijft liggen of een voorschot te hoog is, en je downloadt een actielijst.</li>
 </ol>
 ${clientenCheck()}
+<h2>Cliënt met een brief van Dienst Toeslagen?</h2>
+<p>Met de <a href="/brief-van-toeslagen/">uitleg per brief</a> zie je samen met je cliënt wat een brief betekent, wat er moet gebeuren en vóór welke datum. Er zit ook een rekenhulp voor de betalingsregeling bij (maximaal 24 maanden, met rente). De datum zet je met één klik in de agenda.</p>
 <h2>Privacy</h2>
 <ul>
 <li>De controle draait helemaal in je eigen browser. De lijst gaat niet naar ToeslagBuddy of naar iemand anders.</li>

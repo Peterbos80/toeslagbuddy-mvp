@@ -11,7 +11,7 @@ export const AI_ROBOTS = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot'
 // Wat niemand hoeft te indexeren: de apps (persoonlijke gegevens in de browser) en beheer
 const DICHT = ['/beheer/', '/stijl/', '/widget/'];
 
-const STAP3 = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/internet-en-mobiel-besparen/'];
+const STAP3 = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/internet-en-mobiel-besparen/', '/eigen-risico-berekenen/'];
 
 export function robotsTxt(config) {
   const regels = ['Allow: /', ...DICHT.map((d) => `Disallow: ${d}`)].join('\n');

@@ -8,7 +8,7 @@ const ids = (lijst) => lijst.map((x) => x.id);
 
 test('zonder profiel: de vaste momenten van alle drie de stappen, binnen 12 maanden en op datum', () => {
   const m = momenten(PROFIEL_LEEG, NU);
-  assert.deepEqual(ids(m), ['voorschot-januari', 'aangifte', 'aanvragen-vorig-jaar', 'zorgpremies', 'zorg-overstappen']);
+  assert.deepEqual(ids(m), ['voorschot-januari', 'aangifte', 'definitief', 'aanvragen-vorig-jaar', 'zorgpremies', 'zorg-overstappen']);
   assert.equal(m[0].datum, '2027-01-05');
   assert.equal(m.at(-1).datum, '2027-12-20');
   assert.deepEqual([...new Set(m.map((x) => x.stap))].sort(), [1, 2, 3]);

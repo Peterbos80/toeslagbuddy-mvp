@@ -44,6 +44,11 @@ function vanJaar(j, p) {
   voeg('aangifte', ymd(j, 3, 1), 2, `Belastingaangifte over ${j - 1}: kan nu, uiterlijk 1 mei`,
     'Het inkomen op je aangifte is het toetsingsinkomen voor je toeslag. Wijkt het af van wat je aan Dienst Toeslagen doorgaf, pas je toeslag dan aan.',
     '/toetsingsinkomen/', 'Bereken je toetsingsinkomen');
+  if (toeslag) {
+    voeg('definitief', ymd(j, 7, 1), 2, `Definitieve berekening over ${j - 1} komt eraan: controleer hem binnen 6 weken`,
+      `Vanaf 1 juli krijg je de definitieve berekening van je toeslag over ${j - 1}. Klopt er iets niet, maak dan bezwaar binnen 6 weken na de datum op de brief.`,
+      '/brief-van-toeslagen/#definitief', 'Zo lees je de brief');
+  }
   voeg('aanvragen-vorig-jaar', ymd(j, 8, 1), 1, `Toeslag over ${j - 1} nog niet aangevraagd? Dat kan tot 1 september`,
     `Had je in ${j - 1} recht op zorgtoeslag, huurtoeslag of kindgebonden budget, maar heb je het niet aangevraagd? Dat kan nog tot 1 september ${j}.`,
     '/toeslagen-aanvragen/', 'Zo vraag je aan');
