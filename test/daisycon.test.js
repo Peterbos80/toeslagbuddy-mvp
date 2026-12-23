@@ -261,3 +261,11 @@ test('daisycon: tokenbestand en koppelbestand worden door de site genegeerd', ()
   const config = { partners: { energie: { url: '' } } };
   assert.deepEqual(koppelPartners(config, map), []);
 });
+
+test('zichtbareUrl: client-id procent-gecodeerd, verder dezelfde link', async () => {
+  const { zichtbareUrl, autorisatieUrl } = await import('../scripts/partners/daisycon.js');
+  const url = autorisatieUrl({ clientId: 'abc-123', challenge: 'x' });
+  const z = zichtbareUrl(url, 'abc-123');
+  assert.ok(!z.includes('abc-123'));
+  assert.equal(new URL(z).searchParams.get('client_id'), 'abc-123');
+});

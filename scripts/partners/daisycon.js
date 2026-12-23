@@ -92,6 +92,14 @@ export function autorisatieUrl({ clientId, challenge, terug = DAISYCON.terug }) 
   const q = new URLSearchParams({ response_type: 'code', client_id: clientId, redirect_uri: terug, code_challenge: challenge, code_challenge_method: 'S256' });
   return `${DAISYCON.autoriseer}?${q}`;
 }
+// Voor in het GitHub-log: de client-id is openbaar (staat in elke inloglink), maar als
+// hij als secret is opgeslagen vervangt GitHub hem door ***. Elk teken procent-coderen
+// geeft dezelfde link voor de browser, zonder dat GitHub hem wegstreept.
+export function zichtbareUrl(url, clientId) {
+  if (!clientId) return url;
+  const gecodeerd = [...Buffer.from(String(clientId), 'utf8')].map((b) => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('');
+  return url.replace(`client_id=${encodeURIComponent(clientId)}`, `client_id=${gecodeerd}`);
+}
 
 // ── Versleuteling (AES-256-GCM, sleutel via scrypt uit DAISYCON_SLEUTEL) ──
 // 'doel' gaat mee als extra controle (AAD): een koppelbestand kan nooit als tokenbestand gelezen worden.
@@ -350,7 +358,7 @@ export async function voerUit({ argv = process.argv.slice(2), env = process.env,
     if (!clientId || !sleutel) throw new Error('Zet eerst repo-variabele DAISYCON_CLIENT_ID en secret DAISYCON_SLEUTEL (zie de uitleg bovenaan de workflow).');
     const verifier = maakVerifier();
     schrijf(f.koppel, versleutel({ verifier, gemaakt: new Date().toISOString() }, sleutel, 'koppel'));
-    const url = autorisatieUrl({ clientId, challenge: maakChallenge(verifier), terug });
+    const url = zichtbareUrl(autorisatieUrl({ clientId, challenge: maakChallenge(verifier), terug }), clientId);
     log('Open deze link, log in bij Daisycon en geef toestemming. Kopieer daarna de code die Daisycon laat zien:');
     log(url);
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `## Daisycon koppelen – stap 1 klaar\n\n1. **[Open deze link en log in bij Daisycon](${url})**\n2. Geef toestemming. Daisycon laat dan een **code** zien: kopieer die.\n3. Ga terug naar *Actions → Daisycon koppelen → Run workflow*, plak de code in het veld **code** en start opnieuw. Doe dit binnen een paar minuten: de code verloopt snel.\n`);
