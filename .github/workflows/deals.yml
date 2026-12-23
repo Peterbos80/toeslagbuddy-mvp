@@ -118,7 +118,7 @@ jobs:
           AWIN_FEED_URLS: ${{ secrets.AWIN_FEED_URLS || env.AW_API_FEEDS }}
           BOL_CLIENT_ID: ${{ secrets.BOL_CLIENT_ID }}
           BOL_CLIENT_SECRET: ${{ secrets.BOL_CLIENT_SECRET }}
-          BOL_SITE_ID: ${{ vars.BOL_SITE_ID }}
+          BOL_SITE_ID: ${{ vars.BOL_SITE_ID || '1574038' }} # websitecode uit het bol-partnerdashboard (niet geheim)
           BOL_ZOEKTERMEN: ${{ vars.BOL_ZOEKTERMEN }}
           BOL_MAX_VERZOEKEN: ${{ vars.BOL_MAX_VERZOEKEN }}
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
