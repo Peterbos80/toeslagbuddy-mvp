@@ -81,7 +81,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get install -y ffmpeg > /dev/null
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y ffmpeg > /dev/null
           node scripts/video/kaggle-beelden.js verwerk --uit /tmp/uit
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
