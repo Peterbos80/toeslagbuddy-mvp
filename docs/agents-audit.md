@@ -1,0 +1,134 @@
+# 360°-audit van de AI-agentorganisatie
+
+Datum: 24 december 2026. Uitgangspunt: de bestaande organisatie verbeteren, niet opnieuw bouwen. Uitleg van de organisatie zelf staat in `docs/agents.md`.
+
+**Hoe is dit gemeten?** Niet uit documentatie, maar uit de runs van GitHub Actions, de echte database (`node agents/controle.js`, alleen lezen) en de tests. Bezoekcijfers en omzet staan hier niet, want deze repository is openbaar. Die staan in `/beheer/`.
+
+## 1. De belangrijkste bevindingen
+
+1. **De techniek werkt, het resultaat is er nog niet.** Alle 26 taaksoorten hebben echt gedraaid, geen enkele is mislukt. Maar de organisatie bestaat één dag: 0 contacten, 0 aanvragen, 0 klanten.
+2. **Het rooster van GitHub is onbetrouwbaar.** Geplande taken startten op 22, 23 en 24 december 5 tot 9 uur te laat. De agent-run van 15:07 was om 19:25 nog niet gestart. Alle drie de runs tot nu toe zijn met de hand gestart. Een aanvraag kon daardoor een dag blijven liggen.
+3. **We zien niet wie de rekenhulp gebruikt.** De rekenhulp op websites van anderen telt niets. Een organisatie kan hem al maanden gebruiken zonder dat Sales het weet.
+4. **Een ja van de eigenaar deed niets.** Het besluit werd afgevinkt, maar er volgde geen taak.
+5. **Bellen mag niet bij iedereen.** De ACM eist toestemming voor bellen naar een eenmanszaak, vof of maatschap. De belbriefjes maakten dat onderscheid niet.
+6. **Er is geen reservekopie.** Het gratis pakket van Supabase maakt er geen.
+7. **Leads komen uit één doelgroep.** 774 kinderopvangorganisaties, waarvan 24 onderzocht en 3 gekwalificeerd. Koopintentie werd niet gemeten.
+
+## 2. Wat bestaat al
+
+| Status | Onderdelen |
+|---|---|
+| **Compleet en bewezen werkend** | Eén orkestrator met één register van taken; taakadministratie zonder dubbel werk; slot tegen dubbele runs; herhalen na een fout met wachttijd en maximum; kwaliteitspoort (bron, label, geen persoonsgegevens); rechten in drie niveaus; toestemming en afmelden, bewaakt door de database; weekrapport per mail; opdrachtenbord; eigen bezoekersteller; partnerinkomsten lezen; zelfverbeterende lus met terugdraaien; storingswacht voor de site |
+| **Gedeeltelijk** | Prioriteit (4 van de 8 factoren); trechter (6 van de 9 fasen, geen conversie); omzet (geen onderscheid tussen verwacht en mogelijk); experimenten (vraag en grens, geen doelgroep, looptijd of conclusie); geheugen (geen versies); partnerkansen (lijst, geen voortgang); overzicht in /beheer/ |
+| **Aanwezig maar niet effectief genoeg** | Rooster via GitHub; marktagent (weegt een vaste lijst, ontdekt niets nieuws); leadagent (één register, 24 websites per dag); besluiten van de eigenaar; belbriefjes |
+| **Ontbreekt** | Gebruik van de rekenhulp meten; behoud en uitbreiding; koopintentie; doorlopende kansenlijst; uitval van de agents melden; reservekopie en hersteltest; onafhankelijke kwaliteitscontrole; strategische evaluatie; commerciële risico's in het rapport |
+| **Ontworpen, nog niet gebouwd** | Betaalde versie (bewust: pas bij drie organisaties die meedoen, want dan is een KvK-inschrijving nodig) |
+
+## 3. Technische haalbaarheid binnen € 0
+
+| Voorziening | Soort | Grens | Gebruik nu |
+|---|---|---|---|
+| GitHub Actions | gratis binnen voorwaarden | onbeperkt voor een openbare repository; bedoeld voor werk aan dit project | zwaar werk: registers, websites, bouwen, testen |
+| Supabase database | gratis binnen een limiet | 500 MB | 14 MB |
+| Supabase Edge Functions | gratis binnen een limiet | 500.000 aanroepen per maand, 150 seconden per keer | licht werk, elk uur en meteen bij een aanvraag |
+| pg_cron en pg_net | gratis software | – | betrouwbare klok; 24 december getest: elke 10 minuten op tijd |
+| Brevo | gratis binnen een limiet | 300 mails per dag; de agents stoppen bij 240 | berichten en mails met toestemming |
+| Cloudflare Workers AI | gratis binnen een limiet | 10.000 neurons per dag, daarna stopt het | nog niet gekoppeld (sleutel van de eigenaar) |
+| Open model in GitHub Actions | gratis software | ±20 seconden per opdracht, getest met Gemma | alleen voor kwaliteitsproeven |
+| Claude | zit in het bestaande abonnement | gebruikslimiet van het abonnement | dagelijkse werksessie |
+| GitHub Models | gratis binnen een limiet | berichten dat de dienst is gestopt; niet bevestigd | bewust niet gebruikt |
+| TenderNed | open data (CC0), zonder account | kan zonder aankondiging veranderen | nieuwe bron voor kansen en koopintentie |
+
+**Wat niet kan voor € 0:** agents die de hele dag zelf nadenken met een groot taalmodel. Daarom blijft de verdeling: vaste regels voor het dagelijkse werk, Claude voor het denkwerk. Brieven op papier kosten geld en gaan dus niet automatisch.
+
+## 4. Wat mag wettelijk bij zakelijke acquisitie?
+
+Bron: ACM, toezichthouder op de Telecommunicatiewet (artikel 11.7). Dit is geen juridisch advies.
+
+| Kanaal | Mag het? | Automatisch? |
+|---|---|---|
+| Gevonden worden (Google, rekenhulp met link, kennisplatforms) | ja | ja |
+| Mail aan wie er zelf om vroeg of ja zei | ja, met afmeldlink en bewijs van toestemming | ja, hoogstens drie |
+| Mail aan een algemeen adres op een website | nee, tenzij het adres is bekendgemaakt om reclame te ontvangen. In een steekproef van de toezichthouder was dat bij geen van 50 adressen zo | nee |
+| Bellen naar bv, stichting, vereniging of gemeente | ja, tenzij ze dat niet willen | nee, de eigenaar belt |
+| Bellen naar eenmanszaak, vof of maatschap | alleen met toestemming | nee |
+| Brief op papier | ja, tot ze bezwaar maken | nee, kost geld |
+| Inschrijven op een aanbesteding | ja, met KvK | nee, besluit van de eigenaar |
+
+Bronnen: [ACM, verkoop via telemarketing](https://www.acm.nl/nl/telemarketing), [ACM, spam](https://www.acm.nl/nl/onderwerpen/telecommunicatie/internet/spam), [boetebesluit e-mailspam, artikel 11.7 tweede lid](https://www.acm.nl/sites/default/files/old_publication/publicaties/10416_Boetebesluit%20e-mailspam%20Companeo.pdf).
+
+## 5. Gap-analyse
+
+| Onderdeel | Nu | Gewenst | Status | Commerciële impact | Prioriteit | Verbetering |
+|---|---|---|---|---|---|---|
+| Rooster en gebeurtenissen | GitHub, uren te laat | binnen een uur, aanvragen meteen | WERKT NIET GOED | hoog | 1 | zelfde orkestrator ook laten starten door de database |
+| Gebruik van de rekenhulp | niet gemeten | per website, zonder bezoekers te volgen | ONTBREEKT | hoog | 1 | tellen op domeinnaam; gebruiker wordt vanzelf lead |
+| Bellen volgens de wet | geen onderscheid | alleen rechtspersonen | WERKT NIET GOED | risico | 1 | rechtsvorm herkennen, anders geen belbriefje |
+| Besluiten uitvoeren | alleen afgevinkt | ja wordt een taak | WERKT NIET GOED | middel | 1 | vervolgtaak bij elk besluit |
+| Uitval van agents | niemand merkt het | melding | ONTBREEKT | middel | 1 | hartslag in de database |
+| Reservekopie | geen | dagelijks, herstel getest | ONTBREEKT | risico | 1 | 14 dagelijkse kopieën en een hersteltest |
+| Markt ontdekken | vaste lijst van 8 | zelf nieuwe kansen vinden | GEDEELTELIJK | hoog | 2 | kansenlijst, gevoed door TenderNed, zoekgedrag en doelgroepen |
+| Koopintentie en nieuwe zoekrichtingen | geen | gemeten | ONTBREEKT | hoog | 2 | aanbesteders, aanvragers en gebruikers krijgen voorrang |
+| Trechter met negen fasen | zes statussen | conversie per fase, lek herkennen | GEDEELTELIJK | hoog | 2 | trechter met geschiedenis en zwakste stap |
+| Behoud en uitbreiding | niets | meten | ONTBREEKT | middel | 2 | actief gebruik per organisatie |
+| Omzet in vier soorten | één getal | gerealiseerd, verwacht, mogelijk, hypothese | GEDEELTELIJK | middel | 2 | scheiden in meting en rapport |
+| Prioriteit | vier factoren | acht, uitlegbaar | GEDEELTELIJK | middel | 2 | formule uitbreiden |
+| Experimenten | twee, kort beschreven | negen velden, ook zakelijk | GEDEELTELIJK | middel | 2 | vaste opzet en conclusie |
+| Strategische sturing | geen | periodiek, stuurt prioriteiten | ONTBREEKT | hoog | 2 | elke vier weken evaluatie die de focus verlegt |
+| Geheugen | laatste stand | versies en herkomst | GEDEELTELIJK | laag | 3 | versies bewaren |
+| Tegenstrijdige opdrachten | niet herkend | herkend en uitgesteld | ONTBREEKT | laag | 3 | één opdracht per pagina tegelijk |
+| Tijdslimiet per taak | alleen per run | per taak | GEDEELTELIJK | laag | 3 | elke taak stopt vanzelf |
+| Misleidende tekst van buiten | tekens gefilterd | instructies onschadelijk | GEDEELTELIJK | risico | 3 | filter op tekst die naar het bord gaat |
+| Weekrapport | 14 punten | 16 punten | GEDEELTELIJK | laag | 3 | gerealiseerd, verwacht en risico's apart |
+| Centraal overzicht | lijsten | alles in één scherm | GEDEELTELIJK | middel | 3 | trechter, omzet, storingen, limieten, kwaliteit |
+| Kwaliteitscontrole | tests in GitHub | ook op de echte organisatie | ONTBREEKT | middel | 3 | wekelijkse controles met bewijs per thema |
+| Betaalde klanten en contracten | – | – | NADER ONDERZOEK NODIG | hoog | – | besluit van de eigenaar, bij drie deelnemers |
+
+## 6. Beginscores (24 december, vóór de verbeteringen)
+
+Een 10 mag alleen als iets werkt, getest is, gemeten wordt en in de praktijk betrouwbaar bleek.
+
+| # | Thema | Begin | Bewijs | Wat ontbreekt |
+|---|---|---|---|---|
+| 1 | Architectuur | 8 | één register, elke taak één eigenaar, database weigert dubbel werk | één startpunt, en dat is te laat |
+| 2 | Autonomie | 5 | taken starten, hervatten en geven elkaar werk | geen enkele run startte nog uit zichzelf |
+| 3 | Marktintelligentie | 5 | acht doelgroepen met bron, vijf concurrenten gevolgd | ontdekt niets buiten de lijst |
+| 4 | Leadgeneratie | 5 | 774 leads met bron, geen dubbele | één doelgroep, 24 onderzocht, geen koopintentie |
+| 5 | Marketing en SEO | 7 | pagina's per doelgroep, dagelijkse behoeftescan, technische SEO getest | geen zakelijke zoekcijfers |
+| 6 | Sales en conversie | 4 | aanvraag → mail → opvolging getest | nog nooit een echte aanvraag; geen conversie per fase |
+| 7 | Partnerships | 4 | 12 partnerkansen, 5 goedgekeurde campagnes | geen voortgang, contact vraagt een mens |
+| 8 | Product-market fit | 3 | marktonderzoek, interesseknoppen | geen gebruikers die het bevestigen |
+| 9 | Verdienmodel | 5 | partnerinkomsten worden gelezen | gerealiseerd, verwacht en mogelijk lopen door elkaar |
+| 10 | CRM | 7 | één administratie met toestemming en afmelden | overgangen door agents niet vastgelegd |
+| 11 | Data en geheugen | 6 | bronnen verplicht, bewaartermijnen, afgeschermd | geen versies, geen kopie |
+| 12 | AI-kwaliteit | 7 | 696 gecontroleerde antwoorden van Helder, AI-proef 10 van 12 goed | geen doorlopende controle van de agents zelf |
+| 13 | Experimenten | 4 | twee vragen met statistische grens | geen doelgroep, looptijd of conclusie |
+| 14 | Beveiliging | 8 | rechten getest, MFA, geheimen buiten de code | tekst van buiten kan een instructie bevatten |
+| 15 | Privacy en wet | 7 | toestemming in de database, geen persoonsgegevens in leads | belbriefjes zonder onderscheid in rechtsvorm |
+| 16 | Foutbestendigheid | 7 | herhalen met maximum, slot, vrijgeven | geen tijdslimiet per taak, uitval onzichtbaar |
+| 17 | Monitoring | 6 | logboek, bord, storingswacht | geen centraal overzicht |
+| 18 | Efficiëntie | 8 | 0 tokens, 14 van 500 MB | site wordt drie keer per dag gebouwd voor licht werk |
+| 19 | Operationele autonomie | 6 | rapport vraagt hoogstens een halfuur | besluiten werden niet uitgevoerd |
+| 20 | Strategische sturing | 4 | wekelijks rapport | geen evaluatie die de koers verlegt |
+
+**Gemiddeld: 5,8.**
+
+Aanvullende thema's: reservekopie en herstel 2 · testautomatisering 9 · acceptatietests per agent 8 · versiebeheer van prompts 5 (de opdracht van de dagelijkse werksessie staat niet in de code) · versiebeheer van instellingen 9 · onafhankelijk van één AI-model 8 · afhankelijk van één leverancier 6 · toegankelijkheid 9 · documentatie 8 · incidenten en continuïteit 5 · gebruikersfeedback 5 · financiële rapportage 5 · onafhankelijke kwaliteitscontrole 3.
+
+## 7. Verbeterplan
+
+Volgorde: eerst wat klanten kost of risico geeft, dan wat de organisatie zelfstandiger maakt, dan de rest. Elke stap breidt een bestaand onderdeel uit. Er komt geen tweede orkestrator, geen tweede administratie en geen extra agent.
+
+| Stap | Wat | Breidt uit | Klaar als |
+|---|---|---|---|
+| **1. Kritiek** | Zelfde orkestrator start ook elk uur en bij elke aanvraag vanuit de database | `agents/orkestrator.js` | een aanvraag krijgt binnen enkele minuten antwoord |
+| | Uitval melden, tijdslimiet per taak, besluiten uitvoeren | orkestrator, storingswacht | tests bootsen uitval, een hangende taak en een ja na |
+| | Dagelijkse kopie en hersteltest | database | gewiste leads komen terug in de test |
+| | Gebruik van de rekenhulp tellen; belbriefje alleen voor rechtspersonen | teller, Sales | gebruiker wordt vanzelf lead; vof krijgt geen belbriefje |
+| **2. Belangrijk** | Kansenlijst, TenderNed en koopintentie | Market Intelligence, Lead Generation | nieuwe kans zonder handwerk, met bron |
+| | Trechter met negen fasen, vier soorten omzet, experimenten met negen velden | Revenue & Analytics, Growth | zwakste stap staat in het rapport |
+| | Prioriteit met acht factoren en vierwekelijkse strategie | orkestrator | focus verschuift aantoonbaar de volgorde |
+| **3. Optimalisatie** | Versies van het geheugen, tegenstrijdige opdrachten, filter op misleidende tekst | geheugen, bord | getest |
+| | Rapport met 16 punten, één overzicht in /beheer/, wekelijkse kwaliteitscontrole per thema | rapport, beheer, Techniek | elk thema heeft controles met bewijs |
+
+**Terugdraaien:** elke stap is een eigen commit; de database krijgt alleen toevoegingen, dus de vorige versie van de code blijft werken.
