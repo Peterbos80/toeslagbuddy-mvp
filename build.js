@@ -68,8 +68,13 @@ const versie = createHash('sha1').update(css + Object.values(losseCss).join('') 
 
 writeFileSync(join(DIST, 'css/site.css'), minifyCss(css));
 for (const [naam, inhoud] of Object.entries(losseCss)) writeFileSync(join(DIST, 'css', naam), minifyCss(inhoud));
-for (const [naam, code] of Object.entries(js)) {
+for (let [naam, code] of Object.entries(js)) {
   // '../i18n/nl.js' en './params.js' worden allebei './naam.js?v=…'
+  // Nederlandse pagina's laden de Engelse teksten niet: Engelse pagina's zetten die eerst klaar (en-laden.js)
+  if (naam === 'i18n.js') {
+    if (!code.includes("import en from './en.js';")) throw new Error('i18n.js: import van en.js niet gevonden');
+    code = code.replace("import en from './en.js';", 'const en = globalThis.tbEn || nl;');
+  }
   const metVersie = code.replace(/(from |import\()'(?:\.\.\/[\w-]+\/|\.\/)([\w-]+)\.js'/g, `$1'./$2.js?v=${versie}'`);
   writeFileSync(join(DIST, 'js', naam), metVersie);
 }

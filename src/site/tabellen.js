@@ -31,12 +31,12 @@ const opmaak = (taal) => {
   return { euro, t, m: (r) => (r.recht ? euro(r.perMaand) : t.nul) };
 };
 
-export function zorgtoeslagTabel(taal = 'nl') {
+export function zorgtoeslagTabel(taal = 'nl', jaar = undefined) {
   const { euro, t, m } = opmaak(taal);
   const inkomens = [15000, 20000, 25000, 28000, 30000, 32000, 34000, 36000, 38000, 40000, 42000, 44000, 46000, 48000, 50000];
   return tabel(
     [t.toetsingsinkomen, t.alleenstaand, t.metPartner],
-    inkomens.map((i) => [euro(i), m(zorgtoeslag({ inkomen: i })), m(zorgtoeslag({ inkomen: i, partner: true }))]),
+    inkomens.map((i) => [euro(i), m(zorgtoeslag({ inkomen: i, jaar })), m(zorgtoeslag({ inkomen: i, partner: true, jaar }))]),
   );
 }
 

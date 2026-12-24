@@ -1007,8 +1007,8 @@ body.widget .snelcheck { margin: 0; }
 
 /* Herinneringen per e-mail: keuzes met uitleg */
 .hr-keuze { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin: 8px 0; border-radius: var(--radius-s); background: var(--vlak-2); }
-.mb-veld .hr-keuze input { width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--merk-vast); }
-.hr-keuze label { cursor: pointer; }
+.hr-keuze input[type=checkbox], .hr-keuze input[type=radio] { width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--merk-vast); }
+.hr-keuze label { cursor: pointer; flex: 1; min-width: 0; }
 .hr-keuze label span { display: block; font-size: .94rem; color: var(--zacht); }
 
 /* Documentenkluis */
@@ -1375,3 +1375,10 @@ body.widget .snelcheck { margin: 0; }
 @media (max-width: 480px) { .bb-blok { flex-direction: column; padding: 16px; } }
 .bm-afzender summary::after { content: '▾'; margin-left: 8px; color: var(--merk); }
 .bm-afzender[open] summary::after { content: '▴'; }
+
+/* Helder op de startpagina laadt pas als hij bijna in beeld is; houd de plek vrij zodat niets verspringt */
+#helder-home:empty { min-height: 600px; }
+@media (max-width: 700px) { #helder-home:empty { min-height: 1070px; } }
+
+/* Safari maakt een keuzelijst zo breed als de langste optie: nooit breder dan de plek */
+select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }

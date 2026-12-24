@@ -97,8 +97,8 @@ input.kort { max-width: 140px; }
 .kids { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .kids label { font-weight: 500 !important; font-size: 0.9rem; }
 .kids select { width: 170px; }
-.opvang-rij { display: grid; grid-template-columns: 1fr; gap: 8px; border: 1px solid var(--lijn); border-radius: 12px; padding: 12px; margin-bottom: 10px; position: relative; }
-@media (min-width: 600px) { .opvang-rij { grid-template-columns: 2fr 1fr 1fr; padding-right: 44px; } }
+.opvang-rij { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; border: 1px solid var(--lijn); border-radius: 12px; padding: 12px; margin-bottom: 10px; position: relative; }
+@media (min-width: 600px) { .opvang-rij { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); padding-right: 44px; } }
 .opvang-rij label { font-weight: 500 !important; font-size: 0.9rem; }
 .opvang-rij .weg { position: absolute; top: 6px; right: 6px; border: 0; background: none; font-size: 1.4rem; color: var(--zacht); cursor: pointer; }
 

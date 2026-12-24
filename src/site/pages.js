@@ -110,7 +110,7 @@ export const pages = [
     intro: 'Tik drie antwoorden aan en zie meteen waar je kans op maakt. Daarna helpen we je verder: aanvragen, brieven begrijpen, bezwaar maken en niets te laat doorgeven.',
     calc: 'alles',
     anker: 'check',
-    script: ['snelcheck.js', 'helder.js'],
+    script: ['snelcheck.js', 'helder-laden.js'],
     body: () => `
 <section class="helder-blok" aria-labelledby="helder-kop">
 <div class="hg-kop-rij"><img src="/img/helder.svg" alt="" width="64" height="64" loading="lazy"><div><h2 id="helder-kop">Liever samen uitzoeken? Vraag het Helder</h2>
@@ -322,7 +322,7 @@ ${tabel(['Soort opvang', 'Maximale uurprijs', 'Bij 96% vergoeding'], [
 <h2>Welk percentage krijg je vergoed in ${HJ}?</h2>
 <p>Tot een gezamenlijk toetsingsinkomen van ${euro(ON.inkomenMaximaalPercentage)} krijg je 96% van de maximale uurprijs vergoed. Daarboven daalt het percentage. Voor het tweede en volgende kind daalt het minder snel.</p>
 ${tabel(['Gezamenlijk inkomen', 'Eerste kind', 'Tweede en volgende kind'], [
-  ...[ON.inkomenMaximaalPercentage, 70000, 80000, 90000, 100000, 120000, 140000, 160000, 200000].map((i) => [
+  ...[ON.inkomenMaximaalPercentage, 80000, 90000, 100000, 120000, 140000, 160000, 200000].map((i) => [
     `${i === ON.inkomenMaximaalPercentage ? 't/m ' : ''}${euro(i)}`,
     pctKot(kotPercentage(i, true, HJ)),
     pctKot(kotPercentage(i, false, HJ)),
@@ -428,20 +428,20 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
   {
     slug: '/toeslagen-student/',
     kort: 'Toeslagen voor studenten',
-    title: `Toeslagen voor studenten ${JAAR} – zorgtoeslag, huurtoeslag en meer`,
-    description: `Op welke toeslagen heb je als student recht in ${JAAR}? Zorgtoeslag, huurtoeslag voor een studio en wat je moet weten over je bijbaan en studieschuld.`,
+    title: `Toeslagen voor studenten ${HJ} – zorgtoeslag, huurtoeslag en meer`,
+    description: `Op welke toeslagen heb je als student recht in ${HJ}? Zorgtoeslag, huurtoeslag voor een studio en wat je moet weten over je bijbaan en studieschuld.`,
     h1: 'Toeslagen voor studenten',
     intro: 'Als student heb je vaak recht op zorgtoeslag, en soms op huurtoeslag. Doe de check en lees waar je op moet letten.',
     calc: 'alles',
     body: () => `
 <h2>Zorgtoeslag als student</h2>
-<p>Vanaf je 18e moet je een zorgverzekering hebben, en de meeste studenten hebben recht op de maximale zorgtoeslag van ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand. Je studiefinanciering telt niet mee als inkomen, je bijbaan wel.</p>
+<p>Vanaf je 18e moet je een zorgverzekering hebben, en de meeste studenten hebben recht op de maximale zorgtoeslag van ${euro(Math.floor(zorgtoeslag({ inkomen: 0, jaar: HJ }).perJaar / 12))} per maand in ${HJ}. Je studiefinanciering telt niet mee als inkomen, je bijbaan wel.</p>
 <h2>Huurtoeslag als student</h2>
-<p>Huurtoeslag krijg je alleen voor een <strong>zelfstandige woning</strong>, zoals een studio met eigen keuken, douche en toilet. Voor een kamer met gedeelde voorzieningen krijg je geen huurtoeslag. Ben je 18, 19 of 20? Dan wordt gerekend tot een huur van ${e2(H.maximaleHuurgrensJong)}. Vanaf 21 jaar tot ${e2(H.maximaleHuurgrens)}.</p>
+<p>Huurtoeslag krijg je alleen voor een <strong>zelfstandige woning</strong>, zoals een studio met eigen keuken, douche en toilet. Voor een kamer met gedeelde voorzieningen krijg je geen huurtoeslag. Ben je 18, 19 of 20? Dan wordt gerekend tot een huur van ${e2(HN.maximaleHuurgrensJong)}. Vanaf 21 jaar tot ${e2(HN.maximaleHuurgrens)} (bedragen ${HJ}).</p>
 <h2>Let op in het jaar dat je afstudeert</h2>
 <p class="let-op">Ga je na je studie fulltime werken? Dan stijgt je jaarinkomen snel. Geef je nieuwe inkomen meteen door in Mijn toeslagen, anders moet je later honderden euro’s terugbetalen.</p>
 <h2>Studieschuld en vermogen</h2>
-<p>Een studieschuld bij DUO telt als schuld voor je vermogen in box 3. Spaargeld is voor de meeste studenten geen probleem: de vermogensgrens voor zorgtoeslag is ${euro(Z.vermogensgrensAlleen)}.</p>`,
+<p>Een studieschuld bij DUO telt als schuld voor je vermogen in box 3. Spaargeld is voor de meeste studenten geen probleem: de vermogensgrens voor zorgtoeslag is ${euro(ZV.vermogensgrensAlleen)} in ${HJ}.</p>`,
     faq: [
       ['Telt studiefinanciering mee voor zorgtoeslag?', 'Nee. Studiefinanciering (basisbeurs, aanvullende beurs en lening) telt niet mee als inkomen.'],
       ['Krijg ik huurtoeslag voor mijn studentenkamer?', 'Alleen als het een zelfstandige woonruimte is met eigen voordeur, keuken en toilet.'],
@@ -450,7 +450,7 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
   {
     slug: '/toeslagen-alleenstaande-ouder/',
     kort: 'Toeslagen voor alleenstaande ouders',
-    title: `Toeslagen voor alleenstaande ouders ${JAAR} – alles op een rij`,
+    title: `Toeslagen voor alleenstaande ouders – alles op een rij`,
     description: `Alleenstaande ouder? Bereken je kindgebonden budget met alleenstaande-ouderkop (${euro(K.alleenstaandeOuderkop)} extra), huurtoeslag, zorgtoeslag, kinderopvangtoeslag en kinderbijslag.`,
     h1: 'Toeslagen voor alleenstaande ouders',
     intro: 'Als alleenstaande ouder heb je vaak recht op meerdere toeslagen tegelijk. Doe de check en zie in één keer wat je kunt krijgen.',
@@ -478,21 +478,21 @@ ${kgbTabel()}
   {
     slug: '/toeslagen-aow/',
     kort: 'Toeslagen voor AOW’ers',
-    title: `Toeslagen met AOW ${JAAR} – zorgtoeslag, huurtoeslag en AIO`,
-    description: `Heb je AOW? Check je recht op zorgtoeslag, huurtoeslag (extra vergoeding boven de aftoppingsgrens) en de AIO-aanvulling in ${JAAR}.`,
+    title: `Toeslagen met AOW ${HJ} – zorgtoeslag, huurtoeslag en AIO`,
+    description: `Heb je AOW? Check je recht op zorgtoeslag, huurtoeslag (extra vergoeding boven de aftoppingsgrens) en de AIO-aanvulling in ${HJ}.`,
     h1: 'Toeslagen voor AOW’ers en gepensioneerden',
     intro: 'Ook met AOW en pensioen heb je vaak recht op toeslagen. Veel ouderen laten geld liggen. Doe de check.',
     calc: 'alles',
     body: () => `
 <p class="let-op"><strong>Gaat je pensioen of AOW in 2027 omhoog?</strong> Dan kan je toeslag te hoog zijn en moet je later terugbetalen. <a href="/hoger-inkomen-toeslag/#aow">Check in 1 minuut of dit voor jou geldt</a>.</p>
 <h2>Zorgtoeslag met AOW</h2>
-<p>Met alleen AOW en een klein pensioen heb je meestal recht op zorgtoeslag. De inkomensgrens is ${euro(Z.maxInkomenAlleen)} voor alleenstaanden en ${euro(Z.maxInkomenPartner)} voor partners samen.</p>
+<p>Met alleen AOW en een klein pensioen heb je meestal recht op zorgtoeslag. De inkomensgrens is in ${HJ} ${euro(maxInkomenZorg(HJ, false))} voor alleenstaanden en ${euro(maxInkomenZorg(HJ, true))} voor partners samen.</p>
 <h2>Huurtoeslag met AOW</h2>
-<p>Heeft iemand in je huishouden de AOW-leeftijd? Dan krijg je ook 40% vergoed over het deel van je huur boven de aftoppingsgrens (${e2(H.aftoppingsgrensKlein)} voor 1 of 2 personen). Jongere huishoudens krijgen dat niet.</p>
+<p>Heeft iemand in je huishouden de AOW-leeftijd? Dan krijg je ook 40% vergoed over het deel van je huur boven de aftoppingsgrens (${e2(HN.aftoppingsgrensKlein)} voor 1 of 2 personen in ${HJ}). Jongere huishoudens krijgen dat niet.</p>
 <h2>AIO-aanvulling</h2>
 <p>Heb je geen volledige AOW, omdat je niet altijd in Nederland woonde? En heb je weinig ander inkomen? Dan kan de SVB je inkomen aanvullen tot het sociaal minimum met de AIO-aanvulling. <a href="/regelingen-laag-inkomen/#aio">Meer over de AIO</a>.</p>
 <h2>Vermogen</h2>
-<p>Voor huurtoeslag mag je vermogen niet hoger zijn dan ${euro(H.vermogensgrensPerPersoon)} per persoon. Voor zorgtoeslag is de grens ${euro(Z.vermogensgrensAlleen)} (alleen) of ${euro(Z.vermogensgrensPartner)} (samen). Een eigen huis telt niet mee voor zorgtoeslag, maar met een eigen huis krijg je ook geen huurtoeslag.</p>`,
+<p>Op 1 januari ${HJ} mag je vermogen voor huurtoeslag niet hoger zijn dan ${euro(HN.vermogensgrensPerPersoon)} per persoon. Voor zorgtoeslag is de grens ${euro(ZV.vermogensgrensAlleen)} (alleen) of ${euro(ZV.vermogensgrensPartner)} (samen). Een eigen huis telt niet mee voor zorgtoeslag, maar met een eigen huis krijg je ook geen huurtoeslag.</p>`,
     faq: [
       ['Krijg ik zorgtoeslag met alleen AOW?', 'Meestal wel. Een AOW-uitkering met een klein aanvullend pensioen blijft vaak onder de inkomensgrens.'],
       ['Wat is de AIO-aanvulling?', 'Een aanvulling van de SVB voor mensen met een onvolledige AOW en weinig ander inkomen of vermogen.'],
@@ -503,7 +503,7 @@ ${kgbTabel()}
   {
     slug: '/regelingen-laag-inkomen/',
     kort: 'Regelingen bij een laag inkomen',
-    title: `Regelingen bij een laag inkomen ${JAAR} – gemeente, UWV en SVB`,
+    title: `Regelingen bij een laag inkomen ${HJ} – gemeente, UWV en SVB`,
     description: 'Naast toeslagen zijn er veel regelingen bij een laag inkomen: kwijtschelding, bijzondere bijstand, individuele inkomenstoeslag, Toeslagenwet, AIO en hulp voor kinderen.',
     h1: 'Regelingen bij een laag inkomen',
     intro: 'Toeslagen van de Belastingdienst zijn niet het enige. Je gemeente, het UWV en de SVB hebben ook regelingen. Dit zijn de belangrijkste.',
@@ -645,7 +645,7 @@ ${alleCheckLink}`,
     slug: '/toeslagen-aanvragen/',
     kort: 'Toeslagen aanvragen',
     title: `Toeslagen aanvragen ${HJ} – stappenplan`,
-    description: `Zo vraag je zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag aan in ${JAAR}. Stappenplan, wat je nodig hebt en wanneer je het geld krijgt.`,
+    description: `Zo vraag je zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag aan in ${HJ}. Stappenplan, wat je nodig hebt en wanneer je het geld krijgt.`,
     h1: 'Toeslagen aanvragen: zo werkt het',
     intro: 'Toeslagen vraag je aan bij Dienst Toeslagen, online met je DigiD. Met dit stappenplan ben je in 15 minuten klaar.',
     body: () => `
@@ -834,7 +834,7 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
   {
     slug: '/zzp-toeslagen/',
     kort: 'Toeslagen voor zzp’ers',
-    title: `Toeslagen voor zzp'ers ${JAAR} – voorkom terugbetalen`,
+    title: `Toeslagen voor zzp'ers – voorkom terugbetalen`,
     description: 'Wisselende winst? Check in 2 minuten of je toeslagvoorschot nog klopt, hoeveel je gaat terugbetalen of bijkrijgen, en welk inkomen je moet opgeven.',
     h1: 'Toeslagbewaker voor zzp’ers',
     intro: 'Als zzp’er schommelt je winst, en daarmee je toeslag. Vul je winst tot nu toe in en zie of je voorschot nog klopt, vóórdat je een terugvordering krijgt.',
@@ -949,7 +949,7 @@ ${alleCheckLink}`,
   {
     slug: '/alle-regelingen/',
     kort: 'Alle regelingen',
-    title: `Alle toeslagen en regelingen ${JAAR} – compleet overzicht`,
+    title: `Alle toeslagen en regelingen ${HJ} – compleet overzicht`,
     description: `Overzicht van ${regelingen.length} toeslagen, uitkeringen, belastingkortingen en regelingen van Dienst Toeslagen, SVB, UWV, DUO, Belastingdienst en gemeenten. Filter op jouw situatie.`,
     h1: 'Alle toeslagen en regelingen in Nederland',
     intro: 'Van zorgtoeslag tot kwijtschelding: hier staat alles waar je in Nederland recht op kunt hebben. Kies je situatie om te filteren.',
@@ -1007,7 +1007,7 @@ ${alleCheckLink}`,
     slug: '/bronnen/',
     kort: 'Bronnen en rekenregels',
     title: 'Bronnen en rekenregels',
-    description: `Welke bronnen en bedragen gebruikt ToeslagBuddy? Alle rekenregels voor ${JAAR} met links naar Dienst Toeslagen, Rijksoverheid en SVB.`,
+    description: `Welke bronnen en bedragen gebruikt ToeslagBuddy? Alle rekenregels voor ${HJ} en ${JAAR} met links naar Dienst Toeslagen, Rijksoverheid en SVB.`,
     h1: 'Bronnen en rekenregels',
     intro: 'Onze berekeningen zijn gebaseerd op de officiële regels en bedragen. Hieronder zie je welke bronnen we gebruiken en wanneer we ze voor het laatst hebben gecontroleerd.',
     bronnen: true,

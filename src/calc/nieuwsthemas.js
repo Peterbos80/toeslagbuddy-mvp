@@ -161,4 +161,7 @@ export function weegThemas(items = [], nu = new Date()) {
 }
 
 /** Berichten waar de site nog geen antwoord op heeft. */
-export const gaten = (items = []) => items.filter((i) => !themaVan(i));
+// Nieuws over de overheid zelf (inkoop, software, vacatures): daar hoeft een bezoeker niets mee.
+const ORGANISATIE = /sectordag|contractmanag|betaalproces|open ?source|aanbested|vacature|jaarverslag|jaarplan|reorganisatie|benoem|directeur|congres|webinar|symposium|podcast|algoritme|\bict\b/i;
+export const nietVoorBezoekers = (i) => ORGANISATIE.test(i?.titel || '');
+export const gaten = (items = []) => items.filter((i) => !themaVan(i) && !nietVoorBezoekers(i));

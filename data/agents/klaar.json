@@ -1,1 +1,21 @@
-{ "uitleg": "Sleutels van taken die in de dagelijkse werksessie zijn afgerond. De orkestrator vinkt ze af.", "klaar": [] }
+{
+  "uitleg": "Sleutels van taken die in de dagelijkse werksessie zijn afgerond. De orkestrator vinkt ze af.",
+  "klaar": [
+    {
+      "sleutel": "nieuws:Sectordag december in het teken van contracten en betaalproc",
+      "wat": "Nieuws over de overheid zelf telt niet meer als opdracht"
+    },
+    {
+      "sleutel": "nieuws:Opensource helpt overheid met privacy en uitvoering toeslage",
+      "wat": "Nieuws over de overheid zelf telt niet meer als opdracht"
+    },
+    {
+      "sleutel": "nieuws:Toeslagen 2027: check vóór 8 december of je geld misloopt",
+      "wat": "De bedragen van 2027 staan op /toeslagen-2027/ en in elke rekenhulp"
+    },
+    {
+      "sleutel": "register:corporaties",
+      "wat": "Er is geen openbare lijst met websites; het register is uitgezet"
+    }
+  ]
+}

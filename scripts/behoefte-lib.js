@@ -7,7 +7,7 @@
 //   4. Versheid: pagina's met een oud jaartal in de titel
 import { beantwoord, maakZoeker } from '../src/calc/vraagbaak.js';
 import { onderwerpenIn } from '../src/calc/onderwerpen.js';
-import { themaVan, weegThemas } from '../src/calc/nieuwsthemas.js';
+import { nietVoorBezoekers, themaVan, weegThemas } from '../src/calc/nieuwsthemas.js';
 
 const OFFICIEEL = /rijksoverheid|dienst toeslagen|belastingdienst|\bsvb\b|\bacm\b|\brvo\b|emissieautoriteit|noodfonds|\bduo\b|\buwv\b/i;
 
@@ -61,14 +61,16 @@ export function analyseer({ index, nieuws = [], kandidaten = [], hits = [], tite
     // Een thema met een eigen check op de site is gedekt. Het algemene thema
     // 'bedragen' niet: daar kan ook een nieuwe regeling achter zitten.
     const thema = themaVan(n);
-    if (thema && thema.id !== 'bedragen') continue;
+    if ((thema && thema.id !== 'bedragen') || nietVoorBezoekers(n)) continue;
+    // "Toeslagen 2027: ..." gaat over de bedragen van dat jaar, en die staan op de site
+    if (thema && new RegExp(`toeslag(en)?\\s+${nieuwsteJaar}`, 'i').test(n.titel)) continue;
     const r = beantwoord(n.titel, zoeker, {}, nu);
     if (r.soort === 'antwoord' && !r.brief) continue;
     nieuwsGaten.push({ titel: n.titel, link: n.link, bron: n.bron, datum: String(n.datum).slice(0, 10), onderwerpen: onderwerpenIn(`${n.titel} ${n.samenvatting || ''}`, 4), beste: r.beste?.u || null, soort: r.soort });
   }
 
   for (const n of kandidaten) {
-    if (!n?.titel || Date.parse(n.datum) < grens) continue;
+    if (!n?.titel || Date.parse(n.datum) < grens || nietVoorBezoekers(n)) continue;
     nieuwsGaten.push({ titel: n.titel, link: n.link, bron: n.bron, datum: String(n.datum).slice(0, 10), onderwerpen: onderwerpenIn(n.titel, 4), beste: null, soort: 'geen thema' });
   }
 

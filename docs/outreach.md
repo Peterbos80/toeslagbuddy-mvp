@@ -1,18 +1,15 @@
 # Outreach: andere sites laten linken naar ToeslagBuddy
 
-Dit doe jij, want een mail van een mens werkt beter en komt niet als spam over.
-Het kost ongeveer 30 minuten per week.
+> **Niet koud mailen.** Ongevraagde mail met een commercieel of ideëel doel mag in Nederland alleen met
+> toestemming, ook aan organisaties (Telecommunicatiewet artikel 11.7, toezicht: ACM). De agents mailen
+> daarom alleen wie zelf iets heeft aangevraagd, hoogstens drie keer en met een afmeldlink.
 
-## Werkwijze (elke maandag)
+Dit hoeft niet: de site trekt organisaties zelf aan via `/voor-organisaties/`, `/widget/` en `/hulpverleners/`.
+Wil je het toch versnellen, dan is dit wat mag en werkt:
 
-1. Kies 5 organisaties uit de lijst hieronder die je nog niet hebt gemaild.
-2. Zoek op hun site de pagina **Contact**. Gebruik het algemene adres of het
-   contactformulier, nooit een privé-adres van een medewerker.
-3. Kopieer de mail die bij de groep hoort. Vul de naam van de organisatie
-   (en van de plaats) in en verstuur hem vanaf **info@toeslagbuddy.nl**.
-4. Zet de datum in de tabel onderaan.
-5. Na 14 dagen geen antwoord? Stuur één keer de korte herinnering. Daarna
-   niet meer.
+1. **Bel** het algemene nummer van een organisatie uit de lijst, of spreek iemand persoonlijk (bibliotheek, buurthuis).
+2. Vraag: "Mag ik u de informatie mailen?" Zegt iemand ja, dan mag de mail hieronder. Noteer datum en naam van de organisatie.
+3. Geen antwoord na 14 dagen? Eén korte herinnering, daarna stoppen.
 
 Spelregels:
 - Altijd persoonlijk: noem de organisatie en waarom het past.

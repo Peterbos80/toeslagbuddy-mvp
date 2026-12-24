@@ -423,7 +423,8 @@ ${bedrijfsgegevens(taal)}
 <p class="disclaimer">${S.disclaimer(config.naam, JAAR, new Date(GECONTROLEERD_OP).toLocaleDateString(T.locale, { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
 </div></footer>
 <script type="application/json" id="tb-config">${configJson(page)}</script>
-<script type="module" src="/js/site.js?v=${page.versie}"></script>
+${taal === 'en' ? `<script type="module" src="/js/en-laden.js?v=${page.versie}"></script>
+` : ''}<script type="module" src="/js/site.js?v=${page.versie}"></script>
 ${page.calc ? `<script type="module" src="/js/app.js?v=${page.versie}"></script>` : ''}${page.pro && config.pro.supabaseUrl ? `\n<script src="/js/vendor/supabase.js"></script>` : ''}${[].concat(page.script || [], page.metVergelijker ? 'vergelijker.js' : []).map((sc) => `\n<script type="module" src="/js/${sc}?v=${page.versie}"></script>`).join('')}
 </body>
 </html>

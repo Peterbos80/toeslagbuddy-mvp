@@ -26,7 +26,8 @@
       "waarde": { "bedrag": 1200, "soort": "aanname", "uitleg": "ruim onder wat corporaties voor vergelijkbare hulp betalen" },
       "beslissnelheid": 0.4,
       "route": "telefoon",
-      "register": "corporaties",
+      "register": null,
+      "register_reden": "Er is geen openbare lijst met websites van corporaties (gezocht op 24-12-2026). De agent vraagt er niet meer om; aanvragen via /voor-organisaties/ blijven welkom.",
       "bewijs": [
         { "url": "https://aedes.nl/schulden-en-armoede/de-voorzieningenwijzer", "bewering": "Corporaties betalen een licentie van ongeveer € 3.500 en € 1.000 per gemeente voor De VoorzieningenWijzer", "zoek": "3[.\\s]?500" }
       ]

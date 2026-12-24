@@ -134,6 +134,14 @@ test('behoeftescan: officieel bericht → pagina nakijken, bericht zonder thema 
   assert.match(md, /\/100/);
 });
 
+test('behoeftescan: nieuws over de overheid zelf en over bekende bedragen is geen opdracht', () => {
+  const nu = new Date('2026-12-24T12:00:00Z');
+  const index = JSON.parse(readFileSync(new URL('../dist/js/vraagbaak-index.json', import.meta.url), 'utf8'));
+  const n = (titel) => ({ titel, bron: 'x', link: `https://x/${titel.length}`, datum: '2026-12-23T08:00:00Z' });
+  const r = analyseer({ index, nu, nieuwsteJaar: 2027, nieuws: [n('Toeslagen 2027: check vóór 8 december of je geld misloopt'), n('Opensource helpt overheid met privacy en uitvoering toeslagen')], kandidaten: [n('Sectordag december in het teken van contracten en betaalproces'), n('Nieuwe toeslag voor mantelzorgers')] });
+  assert.deepEqual(r.nieuws.map((x) => x.titel), ['Nieuwe toeslag voor mantelzorgers']);
+});
+
 test('nieuws-sitemap van Rijksoverheid', () => {
   const xml = '<urlset><url><loc>https://www.rijksoverheid.nl/a</loc><news:news><news:publication_date>2026-12-23T10:00:00+01:00</news:publication_date><news:title>Noodfonds &amp; energie</news:title></news:news></url><url><loc>x</loc></url></urlset>';
   assert.deepEqual(leesNieuwsSitemap(xml, 'Rijksoverheid').map((i) => [i.titel, i.link, i.datum]), [['Noodfonds & energie', 'https://www.rijksoverheid.nl/a', '2026-12-23T09:00:00.000Z']]);

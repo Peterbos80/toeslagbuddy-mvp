@@ -64,6 +64,10 @@ test('helder: voorbeeldvraag, BSN-waarschuwing en opnieuw beginnen', async () =>
 test('helder: compacte versie op de startpagina, microfoon alleen als de browser het kan', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', bypassCSP: true });
   const p = await open(ctx, s.basis + '/', fouten);
+  // Laadt pas als hij bijna in beeld is
+  assert.equal(await p.locator('#helder-home .hb-chip').count(), 0);
+  await p.locator('#helder-home').scrollIntoViewIfNeeded();
+  await p.locator('#helder-home .hb-chip').first().waitFor();
   assert.equal(await p.locator('#helder-home .hb-chip').count(), 3);
   const heeftSpraak = await p.evaluate(() => !!(window.SpeechRecognition || window.webkitSpeechRecognition));
   assert.equal(await p.locator('#helder-home .hb-mic').count(), heeftSpraak ? 1 : 0);

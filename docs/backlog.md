@@ -39,7 +39,7 @@ een KvK nodig heeft (betaalde abonnementen, facturen) blijft ⛔.
 | 2 | Familie testen: prijsproef op `/familie/` (gedeelde administratie voor familie) | Claude | ✅ |
 | 2 | **Chat met Helder op elke pagina:** vragen, berekenen en geplakte brieven uitleggen, zonder server en zonder taalmodel | Claude | ✅ |
 | 2 | Betaalde interesse meten: knoppen `interesse-…` in GoatCounter | Claude | ✅ |
-| 3 | 20 bewindvoerders en budgetcoaches benaderen, demo aanbieden | **jij** (mails staan klaar in [outreach.md](outreach.md) en [validatie-bewindvoerders.md](validatie-bewindvoerders.md)) | ⛔ |
+| 3 | Bewindvoerders en budgetcoaches bereiken: aanvragen via `/hulpverleners/` en `/voor-organisaties/`, opvolging door de agents (koud mailen mag niet, zie [outreach.md](outreach.md)) | **jij** (mails staan klaar in [outreach.md](outreach.md) en [validatie-bewindvoerders.md](validatie-bewindvoerders.md)) | ⛔ |
 | 3 | Pilotaanmelding op `/hulpverleners/#pilot` (gratis pilot, met peiling "wat is het je waard?") | Claude | ✅ |
 | 3 | Betaalde pilots | ⛔ vereist facturen, dus KvK (zie hieronder) |
 | 4 | Beslissen: welke dienst krijgt belangstelling, waarvoor willen mensen betalen, wat levert de meeste omzet per uur? | jij + Claude (rapport uit GoatCounter en pilotaanmeldingen) | 🔜 29 januari 2027 |
@@ -95,6 +95,24 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | Zakelijk Start / Pro, gemeente, werkgever | ⛔ KvK |
 | **Prijsproef zonder betaling** (interesse meten) | ✅ B5: anoniem, zonder te verkopen |
 
+## Plan 'Samenvatting' (24 december 2026): 90 dagen en beslismomenten
+
+| Onderdeel uit het plan | Stand |
+|---|---|
+| Eén route naar de live site, oude code en workflows weg | ✅ B30; op 24-12 ook 25 ongebruikte scripts verwijderd (terug te halen uit git) |
+| Overal 2027 waar de bedragen officieel zijn, ook in het Engels | ✅ Kindgebonden budget en kinderbijslag blijven op 2026 tot de overheid ze publiceert; `jaarcheck.yml` waarschuwt |
+| Snelheid met een grens in de tests | ✅ B17 |
+| Dependabot, CodeQL, geheimen alleen in GitHub en Supabase | ✅ B30 |
+| Storingsmelding buiten GitHub | ✅ `20261228_storingswacht.sql`: elke 10 minuten, mail na twee fouten |
+| Cijfers per week (bezoek, gebruik, partnerkliks, aanvragen) | ✅ weekrapport van de agents in `/beheer/`, elke maandag |
+| Pull requests met handmatige controle | ⛔ bewust anders: jij wilt geen handwerk. Vóór elke publicatie draaien alle tests; een fout blokkeert |
+
+| Moment | Beslissing | Grens |
+|---|---|---|
+| 29 januari 2027 | Welke functie krijgt aandacht, welke gaat weg? | minstens 300 bezoeken per functie, anders langer meten |
+| 28 februari 2027 | Is er zakelijke vraag? | minstens 3 organisaties die een pilot willen; anders stoppen we met zakelijk |
+| 31 maart 2027 | KvK ja of nee | alleen bij 3 of meer pilots die willen betalen. Zonder KvK blijven partnerlinks en advertenties |
+
 ## Volgorde (wat ik nu bouw)
 
 | # | Wat | Uit het plan | Status |
@@ -116,7 +134,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B14 | Documentenkluis: `/documentenkluis/`, AES-256 met sleutel uit je wachtwoord, alleen op het apparaat, vergrendelt vanzelf, versleutelde kopie, bewaartermijn uit Belastingdienst-bronnen, prijsproef 'op al je apparaten' | 5.1 | ✅ |
 | B15 | Onderscheid van rekensites (zoals RekenBuddy): slogan 'Van check tot geregeld', op de startpagina meteen wat er ná het bedrag komt (aanvragen, brief, bezwaar, herinnering) met een voorbeeldbrief, vervolgstappen na elke berekening, uitleg op `/over/`, menu past op elke breedte | 1 | ✅ |
 | B16 | Beoordelingen: 'Hielp dit je?' na een berekening of brief, `/beoordelingen/`, sterren voor Google vanaf 5 echte scores (`aggregateRating`), filter tegen persoonsgegevens, beheer in `/beheer/`. Trustpilot-link: vul `reviews.trustpilot` in `site.config.js` in | 5 | ✅ (Trustpilot-account: jij) |
-| B17 | Pagina's lichter maken. Gemeten op 24-12-2026 (telefoonformaat, zonder derden): startpagina 327 kB en zorgtoeslag 245 kB, tegen 96 en 125 kB bij RekenBuddy (startpagina en toeslagentool). Doel: onder 200 kB zonder iets weg te halen | 1 | 🔜 |
+| B17 | Pagina's lichter: startpagina van 327 naar 182 kB, zorgtoeslag van 245 naar 165 kB (telefoonformaat, zonder derden). Engelse teksten alleen op Engelse pagina's, Helder pas als hij in beeld komt. Budget per pagina in `test/e2e/gewicht.e2e.js`; te zwaar = niet publiceren | 1 | ✅ |
 | B18 | Lichte huisstijl (wit, lichtblauw, groen, geel), donker alleen als bezoeker dat kiest; onderzoek in `docs/huisstijl.md` | 7 | ✅ |
 | B19 | Kansencheck `/kansen/`: 'toeslag' = alles waar je recht op hebt of kans op maakt; missie en visie op `/over/` | 3, 7 | ✅ |
 | B20 | Hulp per gemeente op postcode `/regelingen-gemeente/`, ook in Helder. Regels: `scripts/lokaal.js` (elke dinsdag automatisch). Postcodes: CBS-tabel (`data/postcodes.json`), één keer per jaar vernieuwen na gemeentelijke herindelingen | 3 | ✅ |
@@ -124,7 +142,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B22 | Nieuws → thema → 'Geldt dit voor mij?' (`src/calc/nieuwsthemas.js`), op gewicht gesorteerd. Een bericht zonder thema of een nieuw officieel bericht komt elke dag in het behoeftescan-issue; de werksessie past de pagina aan met de officiële bron | 7, 10 | ✅ |
 | B23 | Campagnes voor verduurzamen (isolatie, warmtepomp): partnerblok staat klaar, de agent meldt aan zodra er een passende campagne is | 6 | ◐ |
 
-| B24 | **Alle apparaten.** Doel: minstens 90% van de toestellen, streven 100%. Elke pagina op 15 schermmaten (280 tot 1920 px, ook telefoon op zijn kant), 14 nagebootste telefoons en tablets, ondergrens iPhone met iOS 15 (`test/apparaten.test.js`, `test/e2e/apparaten.e2e.js`, vóór elke publicatie). Elke woensdag alle browsertests in Safari en Firefox (`apparaten.yml`). Browserversies die alles kunnen: ±98% van het Nederlandse gebruik (caniuse, december 2026) | 1 | ✅ in Chrome · ◐ Safari en Firefox: eerste run nakijken |
+| B24 | **Alle apparaten.** Doel: minstens 90% van de toestellen, streven 100%. Elke pagina op 15 schermmaten (280 tot 1920 px, ook telefoon op zijn kant), 14 nagebootste telefoons en tablets, ondergrens iPhone met iOS 15 (`test/apparaten.test.js`, `test/e2e/apparaten.e2e.js`, vóór elke publicatie). Elke woensdag alle browsertests in Safari en Firefox (`apparaten.yml`). Browserversies die alles kunnen: ±98% van het Nederlandse gebruik (caniuse, december 2026) | 1 | ✅ Chrome en Firefox · ◐ Safari: kinderopvang-rekenhulp en documentenkluis vielen buiten beeld, hersteld op 24-12-2026, nieuwe run controleren |
 | B25 | **Helder op elke logische plek:** knop op elke Nederlandse pagina, en een link onder de veelgestelde vragen, bij elke uitkomst, op de contactpagina en op de 404-pagina | 3 | ✅ |
 | B26 | Helder in het Engels, voor de Engelse pagina's (daar staat de knop nu niet, omdat Helder alleen Nederlands kent) | 3 | 💡 |
 | B27 | **AI-agentorganisatie** ([agents.md](agents.md)): acht agents en een orkestrator, drie runs per dag, weekrapport op maandag | agentplan | ✅ draait sinds 24-12-2026 |

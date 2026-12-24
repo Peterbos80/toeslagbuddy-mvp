@@ -13,6 +13,7 @@ import {
 } from '../calc/params.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage, euro as euroTaal } from '../calc/toeslagen.js';
 import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen } from './tabellen.js';
+import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams } from '../calc/params-officieel.js';
 import { formulier } from './layout.js';
 import { privacyBodyEn } from './juridisch-en.js';
 
@@ -21,8 +22,15 @@ const e2 = (n) => euro(n, 2);
 const pct = (n) => `${(n * 100).toLocaleString('en-GB', { maximumFractionDigits: 3 })}%`;
 const pctKot = (p) => `${(p * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 })}%`;
 const VOLGEND = JAAR + 1;
-const zorgMax = Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12);
-const zorgMaxPartner = Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12);
+// Newest year with official amounts (same choice as the Dutch pages); child budget and child benefit follow later
+const HJ = NIEUWSTE_JAAR;
+const HN = huurtoeslagParams(HJ) || H;
+const ON = kinderopvangParams(HJ) || O;
+const ZV = zorgtoeslagParams(HJ) || Z;
+const KOT_LAAGST = ON.tabel ? [ON.tabel.at(-1)[1], ON.tabel.at(-1)[2]] : [O.tabelEersteKind.at(-1)[1], O.tabelVolgendKind.at(-1)[1]];
+const zorgGrens = (partner) => Math.round(maxInkomen(zorgtoeslag, { partner, jaar: HJ }) / 100) * 100;
+const zorgMax = Math.floor(zorgtoeslag({ inkomen: 0, jaar: HJ }).perJaar / 12);
+const zorgMaxPartner = Math.floor(zorgtoeslag({ inkomen: 0, partner: true, jaar: HJ }).perJaar / 12);
 
 // Link to a Dutch-only page: the link text is the Dutch title
 const nl = (href, titel) => `<a href="${href}" hreflang="nl" lang="nl">${titel}</a>`;
@@ -35,9 +43,9 @@ export const pagesEn = [
     slug: '/en/',
     taal: 'en',
     nl: '/',
-    title: `Dutch benefits calculator ${JAAR} | ToeslagBuddy`,
-    description: `Free, anonymous calculator for Dutch allowances (toeslagen) in ${JAAR}: healthcare allowance, rent allowance, child budget, childcare allowance and child benefit. In English, for expats, students and workers from abroad.`,
-    h1: `Which Dutch benefits can you get in ${JAAR}?`,
+    title: `Dutch benefits calculator ${HJ} | ToeslagBuddy`,
+    description: `Free, anonymous calculator for Dutch allowances (toeslagen) in ${HJ}: healthcare allowance, rent allowance, child budget, childcare allowance and child benefit. In English, for expats, students and workers from abroad.`,
+    h1: `Which Dutch benefits can you get in ${HJ}?`,
     intro: 'Tap three answers and see straight away which allowances you may get. Then work out exactly how much: healthcare allowance, rent allowance and money for your children in the Netherlands.',
     calc: 'alles',
     anker: 'check',
@@ -99,9 +107,9 @@ export const pagesEn = [
 <ul>
 <li>${nl('/regelingen-laag-inkomen/', 'Regelingen bij een laag inkomen')}: remission of municipal taxes, special assistance, an individual income supplement, the municipal health insurance and help for children.</li>
 <li>${nl('/alle-regelingen/', 'Alle toeslagen en regelingen')}: an overview of more than 30 benefits, tax credits and schemes, with a filter by situation.</li>
-<li>${nl('/inkomensgrenzen-toeslagen/', 'Inkomensgrenzen toeslagen')}: income limits: healthcare allowance ${euro(Z.maxInkomenAlleen)} (single) or ${euro(Z.maxInkomenPartner)} (together); rent allowance depends on your rent.</li>
-<li>${nl('/vermogensgrens-toeslagen/', 'Vermogensgrenzen toeslagen')}: asset limits on 1 January: healthcare allowance ${euro(Z.vermogensgrensAlleen)} (single), rent allowance ${euro(H.vermogensgrensPerPersoon)} per person. Savings abroad count too.</li>
-<li>${nl('/toeslagen-2027/', `Toeslagen ${VOLGEND}`)}: expected changes for ${VOLGEND} after the budget day. The final amounts follow in November.</li>
+<li>${nl('/inkomensgrenzen-toeslagen/', 'Inkomensgrenzen toeslagen')}: income limits: healthcare allowance ${euro(zorgGrens(false))} (single) or ${euro(zorgGrens(true))} (together); rent allowance depends on your rent.</li>
+<li>${nl('/vermogensgrens-toeslagen/', 'Vermogensgrenzen toeslagen')}: asset limits on 1 January: healthcare allowance ${euro(ZV.vermogensgrensAlleen)} (single), rent allowance ${euro(HN.vermogensgrensPerPersoon)} per person. Savings abroad count too.</li>
+<li>${nl('/toeslagen-2027/', `Toeslagen ${VOLGEND}`)}: everything that changes in ${VOLGEND}, with the official amounts and what you have to do.</li>
 <li>${nl('/zorgverzekering-overstappen/', `Zorgverzekering ${VOLGEND} overstappen`)}: you can switch health insurer until 31 December; your healthcare allowance does not change.</li>
 <li>${nl('/nieuws/', 'Nieuws over toeslagen')}: daily news about allowances from official Dutch sources.</li>
 </ul>
@@ -117,7 +125,7 @@ export const pagesEn = [
 <ul>
 <li><strong>Everything in one check</strong>: one overview with the total amount, not five separate calculators.</li>
 <li><strong>Private</strong>: the calculation happens on your own phone or computer. We do not store anything.</li>
-<li><strong>Up to date</strong>: based on the official ${JAAR} rules and amounts. The same calculator runs our Dutch pages.</li>
+<li><strong>Up to date</strong>: based on the official ${HJ} and ${JAAR} rules and amounts. The same calculator runs our Dutch pages.</li>
 <li><strong>Independent</strong>: we are not the government. Always apply on toeslagen.nl.</li>
 </ul>`,
     faq: [
@@ -135,17 +143,17 @@ export const pagesEn = [
     taal: 'en',
     nl: '/zorgtoeslag-berekenen/',
     kort: 'Healthcare allowance',
-    title: `Healthcare allowance ${JAAR} (zorgtoeslag) calculator`,
-    description: `Calculate your Dutch healthcare allowance (zorgtoeslag) for ${JAAR}. Up to ${euro(zorgMax)} per month (single) or ${euro(zorgMaxPartner)} (couple). Income limit ${euro(Z.maxInkomenAlleen)}. Includes the rules for international students.`,
-    h1: `Healthcare allowance calculator ${JAAR}`,
+    title: `Healthcare allowance ${HJ} (zorgtoeslag) calculator`,
+    description: `Calculate your Dutch healthcare allowance (zorgtoeslag) for ${HJ}. Up to ${euro(zorgMax)} per month (single) or ${euro(zorgMaxPartner)} (couple). Income limit ${euro(zorgGrens(false))}. Includes the rules for international students.`,
+    h1: `Healthcare allowance calculator ${HJ}`,
     intro: 'Healthcare allowance (zorgtoeslag, officially ‘healthcare benefit’) is a monthly contribution towards your Dutch health insurance. Enter your income and see how much you get per month.',
     calc: 'zorgtoeslag',
     body: () => `
-<h2>Healthcare allowance ${JAAR} in short</h2>
+<h2>Healthcare allowance ${HJ} in short</h2>
 ${tabel(['', 'Single', 'With allowance partner'], [
   ['Maximum healthcare allowance per month', euro(zorgMax), euro(zorgMaxPartner)],
-  ['Maximum income per year', euro(Z.maxInkomenAlleen), euro(Z.maxInkomenPartner)],
-  ['Maximum assets', euro(Z.vermogensgrensAlleen), euro(Z.vermogensgrensPartner)],
+  ['Maximum income per year', euro(zorgGrens(false)), euro(zorgGrens(true))],
+  ['Maximum assets', euro(ZV.vermogensgrensAlleen), euro(ZV.vermogensgrensPartner)],
 ])}
 
 <h2>Who can get healthcare allowance?</h2>
@@ -166,11 +174,12 @@ ${tabel(['', 'Single', 'With allowance partner'], [
 <p class="let-op"><strong>Stopped working?</strong> Then you may no longer have to have Dutch health insurance. Report the change to your insurer and in Mijn toeslagen straight away. If you keep receiving healthcare allowance without the right to it, you will have to pay it all back. Official explanation: <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/individuals/benefits/moving_to_the_netherlands/i_have_dutch_healthcare_insurance/healthcare-benefit-if-you-come-to-study-in-the-netherlands" rel="noopener">healthcare benefit if you come to study in the Netherlands</a> (Dienst Toeslagen).</p>
 <p>Dutch student finance (studiefinanciering) does not count as income. Your job does.</p>
 
-<h2>Healthcare allowance by income (${JAAR})</h2>
+<h2>Healthcare allowance by income (${HJ})</h2>
 <p>This table shows the healthcare allowance per month for different incomes.</p>
-${zorgtoeslagTabel('en')}
+${zorgtoeslagTabel('en', HJ)}
 
 <h2>How healthcare allowance is calculated</h2>
+<p>The method is the same every year. These are the figures for ${JAAR}; for ${HJ} the calculator follows the official table of Dienst Toeslagen.</p>
 <p>The government assumes an average premium: the <strong>standard premium</strong> (standaardpremie). In ${JAAR} it is ${euro(Z.standaardpremie)} per person per year. You pay part of it yourself: the <strong>norm premium</strong> (normpremie). You receive the difference as healthcare allowance.</p>
 <ul>
 <li>Norm premium for a single person: ${pct(Z.normpercentageAlleen)} of the threshold income (${euro(Z.drempelinkomen)}), plus ${pct(Z.afbouwpercentage)} of your income above it.</li>
@@ -180,8 +189,8 @@ ${zorgtoeslagTabel('en')}
 <p class="let-op"><strong>Save money:</strong> healthcare allowance only covers part of your premium. Between 12 November and 31 December you can switch to a cheaper health insurer (${nl('/zorgverzekering-overstappen/', 'uitleg in het Nederlands')}).</p>
 ${checkLink}`,
     faq: [
-      [`How much healthcare allowance will I get in ${JAAR}?`, `Up to ${euro(zorgMax)} per month as a single person and ${euro(zorgMaxPartner)} with an allowance partner. The higher your income above ${euro(Z.drempelinkomen)}, the less you get.`],
-      [`What is the income limit for healthcare allowance in ${JAAR}?`, `${euro(Z.maxInkomenAlleen)} per year for a single person and ${euro(Z.maxInkomenPartner)} for you and your allowance partner together.`],
+      [`How much healthcare allowance will I get in ${HJ}?`, `Up to ${euro(zorgMax)} per month as a single person and ${euro(zorgMaxPartner)} with an allowance partner. The higher your income, the less you get.`],
+      [`What is the income limit for healthcare allowance in ${HJ}?`, `${euro(zorgGrens(false))} per year for a single person and ${euro(zorgGrens(true))} for you and your allowance partner together.`],
       ['I am an international student with a part-time job. Can I get it?', 'Usually yes: with a job you must take out Dutch basic health insurance, and then you can apply for healthcare allowance. Without a job (only studying) you cannot.'],
       ['When is healthcare allowance paid?', 'Dienst Toeslagen pays an advance every month, usually around the 20th, for the following month.'],
       ['Do I have to pay it back if my income rises?', 'Yes, if your income turns out higher than you reported. Report changes straight away in Mijn toeslagen.'],
@@ -194,9 +203,9 @@ ${checkLink}`,
     taal: 'en',
     nl: '/huurtoeslag-berekenen/',
     kort: 'Rent allowance',
-    title: `Rent allowance calculator ${JAAR} (huurtoeslag): with the new rules`,
-    description: `Calculate your Dutch rent allowance (huurtoeslag) for ${JAAR} with the new rules: no maximum rent any more, service charges no longer count, full allowance from age 21. With tables by rent and income.`,
-    h1: `Rent allowance calculator ${JAAR}`,
+    title: `Rent allowance calculator ${HJ} (huurtoeslag): with the new rules`,
+    description: `Calculate your Dutch rent allowance (huurtoeslag) for ${HJ} with the new rules: no maximum rent any more, service charges no longer count, full allowance from age 21. With tables by rent and income.`,
+    h1: `Rent allowance calculator ${HJ}`,
     intro: `Rent allowance (huurtoeslag, officially ‘housing benefit’) helps with the rent of a self-contained home. Since 1 January ${JAAR} it is calculated in a new, simpler way. Work out what you get.`,
     calc: 'huurtoeslag',
     body: () => `
@@ -205,40 +214,40 @@ ${checkLink}`,
 <li>You rent a <strong>self-contained home</strong>: with your own front door, kitchen and toilet. For a room with shared facilities you usually get no rent allowance. This includes most student rooms and most housing arranged by employment agencies.</li>
 <li>You live in the home and are <strong>registered at the address</strong> with your municipality. If your landlord does not allow you to register, you cannot get rent allowance.</li>
 <li>As a rule you are 18 or older, and you live in the Netherlands legally.</li>
-<li>Your assets are not above ${euro(H.vermogensgrensPerPersoon)} per person (${euro(H.vermogensgrensPerPersoon * 2)} with an allowance partner).</li>
+<li>Your assets are not above ${euro(HN.vermogensgrensPerPersoon)} per person (${euro(HN.vermogensgrensPerPersoon * 2)} with an allowance partner).</li>
 <li>Your income is not too high. There is no fixed income limit any more: it depends on your rent (see the table below).</li>
 </ul>
 
-<h2>What is new in ${JAAR}?</h2>
+<h2>The new rules since ${JAAR}</h2>
 <ul>
-<li><strong>No maximum rent any more.</strong> Is your basic rent above ${e2(H.maximaleHuurgrens)}? You can still get rent allowance; it is calculated as if your rent were ${e2(H.maximaleHuurgrens)}.</li>
+<li><strong>No maximum rent any more.</strong> Is your basic rent above ${e2(HN.maximaleHuurgrens)}? You can still get rent allowance; it is calculated as if your rent were ${e2(HN.maximaleHuurgrens)}.</li>
 <li><strong>Service charges no longer count.</strong> Only your basic rent (kale huur) counts.</li>
-<li><strong>Full rent allowance from age 21</strong> (was 23). If you are 18, 19 or 20, rent up to ${e2(H.maximaleHuurgrensJong)} counts.</li>
-<li><strong>Gradual reduction.</strong> If you earn more, your rent allowance goes down by ${Math.round(H.afbouwpercentageEen * 100)} cents for every extra euro for single people, and ${Math.round(H.afbouwpercentageMeer * 100)} cents for larger households.</li>
+<li><strong>Full rent allowance from age 21</strong> (was 23). If you are 18, 19 or 20, rent up to ${e2(HN.maximaleHuurgrensJong)} counts.</li>
+<li><strong>Gradual reduction.</strong> If you earn more, your rent allowance goes down by ${Math.round(HN.afbouwpercentageEen * 100)} cents for every extra euro for single people, and ${Math.round(HN.afbouwpercentageMeer * 100)} cents for larger households.</li>
 </ul>
 
-<h2>Rent allowance per month – single person</h2>
-${huurtoeslagTabel(1, 'en')}
-<h2>Rent allowance per month – 2 people</h2>
-${huurtoeslagTabel(2, 'en')}
+<h2>Rent allowance per month in ${HJ} – single person</h2>
+${huurtoeslagTabel(1, 'en', HJ)}
+<h2>Rent allowance per month in ${HJ} – 2 people</h2>
+${huurtoeslagTabel(2, 'en', HJ)}
 
 <h2>Up to which income do you get rent allowance?</h2>
 <p>Because there is no fixed income limit, the maximum income depends on your rent. These amounts apply to households below the state pension age.</p>
-${huurtoeslagGrensTabel('en')}
+${huurtoeslagGrensTabel('en', HJ)}
 
 <h2>How rent allowance is calculated</h2>
 <ol>
-<li><strong>Rent used:</strong> your basic rent, up to ${e2(H.maximaleHuurgrens)} (${e2(H.maximaleHuurgrensJong)} if you are under 21).</li>
-<li><strong>Base rent:</strong> you always pay this part yourself: ${e2(H.basishuurEen)} for a single person and ${e2(H.basishuurMeer)} for larger households.</li>
-<li><strong>Contribution per part of the rent:</strong> 100% of the rent between the base rent and ${e2(H.kwaliteitskortingsgrens)}, 65% between ${e2(H.kwaliteitskortingsgrens)} and the capping limit (${e2(H.aftoppingsgrensKlein)} for 1–2 people, ${e2(H.aftoppingsgrensGroot)} for 3 or more). Above the capping limit you get 40% if someone in the home has reached state pension age or if the home is adapted for a disability.</li>
-<li><strong>Income reduction:</strong> if you earn more than ${euro(H.inkomensijkpuntEen)} (single) or ${euro(H.inkomensijkpuntMeer)} (larger household), ${Math.round(H.afbouwpercentageEen * 100)}% or ${Math.round(H.afbouwpercentageMeer * 100)}% of the difference per year is deducted.</li>
+<li><strong>Rent used:</strong> your basic rent, up to ${e2(HN.maximaleHuurgrens)} (${e2(HN.maximaleHuurgrensJong)} if you are under 21).</li>
+<li><strong>Base rent:</strong> you always pay this part yourself: ${e2(HN.basishuurEen)} for a single person and ${e2(HN.basishuurMeer)} for larger households.</li>
+<li><strong>Contribution per part of the rent:</strong> 100% of the rent between the base rent and ${e2(HN.kwaliteitskortingsgrens)}, 65% between ${e2(HN.kwaliteitskortingsgrens)} and the capping limit (${e2(HN.aftoppingsgrensKlein)} for 1–2 people, ${e2(HN.aftoppingsgrensGroot)} for 3 or more). Above the capping limit you get 40% if someone in the home has reached state pension age or if the home is adapted for a disability.</li>
+<li><strong>Income reduction:</strong> if you earn more than ${euro(HN.inkomensijkpuntEen)} (single) or ${euro(HN.inkomensijkpuntMeer)} (larger household), ${Math.round(HN.afbouwpercentageEen * 100)}% or ${Math.round(HN.afbouwpercentageMeer * 100)}% of the difference per year is deducted.</li>
 </ol>
-<p>Example: you live alone, pay ${euro(710)} basic rent and earn ${euro(29000)} a year. Maximum rent allowance: ${e2(H.kwaliteitskortingsgrens - H.basishuurEen)} + 65% × ${e2(710 - H.kwaliteitskortingsgrens)} = ${e2(H.kwaliteitskortingsgrens - H.basishuurEen + 0.65 * (710 - H.kwaliteitskortingsgrens))}. Because of your income, ${e2((0.27 * (29000 - H.inkomensijkpuntEen)) / 12)} per month is deducted. You get about <strong>${euro(307)} per month</strong>.</p>
+<p>Example: you live alone, pay ${euro(710)} basic rent and earn ${euro(29000)} a year. Maximum rent allowance: ${e2(HN.kwaliteitskortingsgrens - HN.basishuurEen)} + 65% × ${e2(710 - HN.kwaliteitskortingsgrens)} = ${e2(HN.kwaliteitskortingsgrens - HN.basishuurEen + 0.65 * (710 - HN.kwaliteitskortingsgrens))}. Because of your income, ${e2((0.27 * (29000 - HN.inkomensijkpuntEen)) / 12)} per month is deducted. You get about <strong>${euro(307)} per month</strong>.</p>
 <p class="let-op"><strong>Housemates:</strong> does an adult child or a housemate live with you? Then their income and assets usually count too. For children under 23 living at home, part of their income is exempt.</p>
 ${checkLink}`,
     faq: [
-      [`What is the maximum rent for rent allowance in ${JAAR}?`, `There is no maximum rent as a condition any more. From ${JAAR} you can get rent allowance even if your rent is above ${e2(H.maximaleHuurgrens)}; the calculation then uses ${e2(H.maximaleHuurgrens)}.`],
-      [`What is the income limit for rent allowance in ${JAAR}?`, `There is no fixed limit. The higher your rent, the higher the income at which you still get rent allowance. With a rent of ${euro(700)}, the limit for a single person is about ${euro(maxInkomen(huurtoeslag, { kaleHuur: 700, personen: 1 }))}.`],
+      [`What is the maximum rent for rent allowance in ${HJ}?`, `There is no maximum rent as a condition any more. Since ${JAAR} you can get rent allowance even if your rent is above ${e2(HN.maximaleHuurgrens)}; the calculation then uses ${e2(HN.maximaleHuurgrens)}.`],
+      [`What is the income limit for rent allowance in ${HJ}?`, `There is no fixed limit. The higher your rent, the higher the income at which you still get rent allowance. With a rent of ${euro(700)}, the limit for a single person is about ${euro(maxInkomen(huurtoeslag, { kaleHuur: 700, personen: 1, jaar: HJ }))}.`],
       ['Can I get rent allowance for a room?', 'Usually not. Rent allowance is only for a self-contained home with your own front door, kitchen and toilet. There are exceptions, for example group housing for older people or people with a disability.'],
       ['My landlord does not allow me to register at the address. What now?', 'Without registration at the address you cannot get rent allowance. Registering where you live is also a legal obligation. Your municipality or a tenants’ advice service (huurteam) can help.'],
     ],
@@ -294,31 +303,31 @@ ${checkLink}`,
     taal: 'en',
     nl: '/kinderopvangtoeslag-berekenen/',
     kort: 'Childcare allowance',
-    title: `Childcare allowance ${JAAR} (kinderopvangtoeslag)`,
-    description: `Calculate your Dutch childcare allowance (kinderopvangtoeslag) for ${JAAR} and your net costs per month. Maximum hourly rate day care ${e2(O.maxUurprijs.dagopvang)}, out-of-school care ${e2(O.maxUurprijs.bso)}, childminder ${e2(O.maxUurprijs.gastouder)}. Up to 96% back.`,
-    h1: `Childcare allowance calculator ${JAAR}`,
+    title: `Childcare allowance ${HJ} (kinderopvangtoeslag)`,
+    description: `Calculate your Dutch childcare allowance (kinderopvangtoeslag) for ${HJ} and your net costs per month. Maximum hourly rate day care ${e2(ON.maxUurprijs.dagopvang)}, out-of-school care ${e2(ON.maxUurprijs.bso)}, childminder ${e2(ON.maxUurprijs.gastouder)}. Up to 96% back.`,
+    h1: `Childcare allowance calculator ${HJ}`,
     intro: 'Do you work and does your child go to a day nursery, out-of-school care or a childminder? Then you get a large part of the costs back. See what childcare costs you after the allowance.',
     calc: 'kinderopvangtoeslag',
     body: () => `
-<h2>Maximum hourly rate ${JAAR}</h2>
+<h2>Maximum hourly rate ${HJ}</h2>
 ${tabel(['Type of childcare', 'Maximum hourly rate', 'At 96% contribution'], [
-  ['Day care (kinderdagverblijf)', e2(O.maxUurprijs.dagopvang), e2(O.maxUurprijs.dagopvang * 0.96)],
-  ['Out-of-school care (BSO)', e2(O.maxUurprijs.bso), e2(O.maxUurprijs.bso * 0.96)],
-  ['Childminder (gastouder)', e2(O.maxUurprijs.gastouder), e2(O.maxUurprijs.gastouder * 0.96)],
+  ['Day care (kinderdagverblijf)', e2(ON.maxUurprijs.dagopvang), e2(ON.maxUurprijs.dagopvang * 0.96)],
+  ['Out-of-school care (BSO)', e2(ON.maxUurprijs.bso), e2(ON.maxUurprijs.bso * 0.96)],
+  ['Childminder (gastouder)', e2(ON.maxUurprijs.gastouder), e2(ON.maxUurprijs.gastouder * 0.96)],
 ])}
-<p>Is your hourly rate higher than the maximum? Then you pay the difference entirely yourself. You get the allowance for up to ${O.maxUrenPerMaand} hours per child per month.</p>
+<p>Is your hourly rate higher than the maximum? Then you pay the difference entirely yourself. You get the allowance for up to ${ON.maxUrenPerMaand} hours per child per month.</p>
 
 <h2>Which percentage do you get back?</h2>
-<p>Up to a joint assessment income of ${euro(O.inkomenMaximaalPercentage)} you get 96% of the maximum hourly rate. Above that, the percentage goes down. For the second and every next child it goes down more slowly.</p>
+<p>Up to a joint assessment income of ${euro(ON.inkomenMaximaalPercentage)} you get 96% of the maximum hourly rate. Above that, the percentage goes down. For the second and every next child it goes down more slowly.</p>
 ${tabel(['Joint income', 'First child', 'Second and next child'], [
-  ...[O.inkomenMaximaalPercentage, 70000, 80000, 90000, 100000, 120000, 140000, 160000, 200000].map((i) => [
-    `${i === O.inkomenMaximaalPercentage ? 'up to ' : ''}${euro(i)}`,
-    pctKot(kotPercentage(i, true)),
-    pctKot(kotPercentage(i, false)),
+  ...[ON.inkomenMaximaalPercentage, 80000, 90000, 100000, 120000, 140000, 160000, 200000].map((i) => [
+    `${i === ON.inkomenMaximaalPercentage ? 'up to ' : ''}${euro(i)}`,
+    pctKot(kotPercentage(i, true, HJ)),
+    pctKot(kotPercentage(i, false, HJ)),
   ]),
-  ['Highest incomes', pctKot(O.tabelEersteKind.at(-1)[1]), pctKot(O.tabelVolgendKind.at(-1)[1])],
+  ['Highest incomes', pctKot(KOT_LAAGST[0]), pctKot(KOT_LAAGST[1])],
 ])}
-<p class="hint">The official table has 69 income brackets. Our calculator works between known points of that table, so the result can differ by about 1 percentage point. The ‘first child’ is the child with the highest childcare costs.</p>
+<p class="hint">The calculator uses the complete official table for ${HJ} (${ON.tabel ? ON.tabel.length : 69} income brackets). The ‘first child’ is the child with the highest childcare costs.</p>
 
 <h2>Who can get childcare allowance?</h2>
 <ul>
@@ -330,8 +339,8 @@ ${tabel(['Joint income', 'First child', 'Second and next child'], [
 <p class="let-op"><strong>Apply on time:</strong> apply within 3 months after the month in which childcare starts. Otherwise you miss out on allowance.</p>
 ${checkLink}`,
     faq: [
-      [`How much childcare allowance do I get in ${JAAR}?`, `Up to a joint income of ${euro(O.inkomenMaximaalPercentage)} you get 96% of the maximum hourly rate. For day care that is ${e2(O.maxUurprijs.dagopvang * 0.96)} per hour.`],
-      ['Is there an income limit for childcare allowance?', 'No. Even with a high income you get part of it back: at least 36.5% for the first child and 68.2% for the next children.'],
+      [`How much childcare allowance do I get in ${HJ}?`, `Up to a joint income of ${euro(ON.inkomenMaximaalPercentage)} you get 96% of the maximum hourly rate. For day care that is ${e2(ON.maxUurprijs.dagopvang * 0.96)} per hour.`],
+      ['Is there an income limit for childcare allowance?', `No. Even with a high income you get part of it back: at least ${pctKot(KOT_LAAGST[0])} for the first child and ${pctKot(KOT_LAAGST[1])} for the next children.`],
       ['Do both parents have to work?', 'As a rule, yes. The number of hours worked no longer matters, but you do have to work. If you stop working, you keep the right for 3 more months.'],
     ],
   },
@@ -378,7 +387,7 @@ ${checkLink}`,
     taal: 'en',
     nl: '/toetsingsinkomen/',
     kort: 'Assessment income',
-    title: `Assessment income for Dutch allowances (toetsingsinkomen) ${JAAR}`,
+    title: `Assessment income for Dutch allowances (toetsingsinkomen) ${HJ}`,
     description: 'What is your assessment income (toetsingsinkomen) and how do you work it out? Convert your gross monthly salary into the annual income Dienst Toeslagen uses.',
     h1: 'Assessment income calculator',
     intro: 'For every allowance, Dienst Toeslagen looks at your assessment income (toetsingsinkomen). Not sure what that is? Work it out here from your monthly salary.',

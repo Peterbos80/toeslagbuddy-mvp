@@ -2,6 +2,7 @@
 // is, en je brief staat klaar om te printen, kopiëren of downloaden. Alles blijft op dit
 // apparaat; alleen als iemand kiest voor AI-hulp gaat het afgeschermde verhaal naar het
 // AI-model (brief-ai-app.js).
+import { CONFIG } from './config.js';
 import { beoordeelBlok } from './beoordelen.js';
 import { tel } from './hulp-gedeeld.js';
 import { SOORTEN, REDENEN, TOESLAGEN, VOORSCHOT_BEZWAAR, BRONNEN, ADRES, termijn, maakBrief, redenVoorFormulier, agendaMoment } from './brieven.js';
@@ -221,7 +222,7 @@ function render() {
     html += `<div class="bm-advies"><h3>Geef het door in Mijn toeslagen</h3><p>Een nieuw inkomen, andere huur, andere opvanguren of een nieuwe huisgenoot geef je door in <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/hulpmiddel-mijn-toeslagen-inloggen" rel="noopener">Mijn toeslagen</a> of de app Toeslagen. Dat kan binnen 4 weken; dan voorkom je terugbetalen. Een brief is niet nodig.</p><p><a class="knop-licht" href="/mijn-buddy/">Zet de momenten om je toeslag te checken in je agenda →</a></p></div>`;
   }
   html += '<div data-bm-velden></div><div data-bm-uitkomst aria-live="polite"></div>';
-  html += '<p class="privacy-noot">Wat je invult, blijft op dit apparaat. Alleen als je zelf kiest voor hulp van AI, gaat je verhaal één keer naar een AI-model, zonder je naam, adres en nummers. We slaan niets op.</p>';
+  html += `<p class="privacy-noot">Wat je invult, blijft op dit apparaat.${CONFIG.briefAi ? ' Alleen als je zelf kiest voor hulp van AI, gaat je verhaal één keer naar een AI-model, zonder je naam, adres en nummers.' : ''} We slaan niets op.</p>`;
   app.innerHTML = html;
   const d = over?.velden.briefdatum && app.querySelector('[name="briefdatum"]');
   if (d) d.value = over.velden.briefdatum;
