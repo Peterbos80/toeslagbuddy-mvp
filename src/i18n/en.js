@@ -29,6 +29,8 @@ export default {
     sectiemenu: 'Menu of this section',
     groterLezen: 'Larger text',
     hulplijnen: 'Not the government. Free help: BelastingTelefoon <a href="tel:08000543">0800 0543</a> · Geldfit <a href="tel:08008115">0800 8115</a>',
+    slogan: 'From check to sorted',
+    nietVerwarren: 'Dutch help with benefits, official letters and fixed costs. A private initiative, not affiliated with Dienst Toeslagen or with other websites that have “Buddy” in their name.',
     merkregel: 'Keep more of your month, in three steps: get what you are entitled to, avoid paying back, and lower your fixed costs. Independent, in plain language.',
     kopActie: {
       toeslagen: ['/en/#check', 'Start the check'],
@@ -285,6 +287,11 @@ export default {
     moErbij: (b) => `You get an estimated <strong>${b} per month</strong> in allowance.`,
     moErbijGeen: 'Not eligible for this allowance? You may be for another one.',
     moCheck: 'Check all allowances',
+    // De brievenhulp is er alleen in het Nederlands; app.js toont deze teksten daarom (nog) niet
+    moAanvragen: 'How to apply',
+    moLabelBrief: 'Step 2 · Pay nothing back',
+    moBrief: 'After you apply you get a letter. Unclear or incorrect? We explain it and help you object if needed.',
+    moBriefKnop: 'Have your letter explained',
     moZorg: 'The cheapest and most expensive basic health insurance differ by more than <strong>€ 50 per month</strong>, for the same cover.',
     moZorgKnop: 'Compare health insurance (Dutch)',
     moDeals: 'Put your deadlines and your advance check in your calendar, so you miss nothing and repay nothing.',

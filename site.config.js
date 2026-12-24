@@ -147,6 +147,15 @@ const config = {
     formAction: '',
     emailVeld: 'email',
   },
+
+  // Beoordelingen (/beoordelingen/). Vul bij trustpilot het adres van je eigen
+  // Trustpilot-pagina in (https://nl.trustpilot.com/review/toeslagbuddy.nl); de
+  // link verschijnt dan voor iedereen, ongeacht de score. Een gemiddelde tonen
+  // we pas vanaf `minimum` beoordelingen.
+  reviews: {
+    trustpilot: '',
+    minimum: 5,
+  },
 };
 
 // De tests draaien altijd op een site zónder Supabase; waar een test Supabase

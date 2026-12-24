@@ -5,6 +5,7 @@
 import { leesBrief } from './brieflezer.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 import { euro } from './toeslagen.js';
+import { beoordeelBlok } from './beoordelen.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const bedrag = (n) => euro(n, Number.isInteger(n) ? 0 : 2);
@@ -80,6 +81,8 @@ if (app) {
     laatste = leesBrief(vak.value);
     uit.innerHTML = uitkomst(laatste);
     uit.querySelector('[data-bu-kop]')?.focus();
+    const beoordeel = !laatste.leeg && beoordeelBlok('brief-uitleggen');
+    if (beoordeel) uit.after(beoordeel);
     if (!laatste.leeg) tel(`briefbuddy-${laatste.afzender?.id || 'onbekend'}-${laatste.soort?.id || 'onbekend'}`);
   });
   app.querySelector('[data-bu-wis]')?.addEventListener('click', () => {

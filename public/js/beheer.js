@@ -106,11 +106,12 @@ formulier('form[data-beheer-mfa]', mfa);
 async function dashboard() {
   try {
     const stat = await adapter.rpc('beheer_statistieken');
-    const [orgs, berichten] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten')]);
+    const [orgs, berichten, beoordelingen] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen')]);
     $('[data-beheer-wie]').textContent = email;
     renderCijfers(stat);
     renderOrganisaties(orgs);
     renderBerichten(berichten);
+    renderBeoordelingen(beoordelingen);
     toon('dashboard');
   } catch (e) {
     melding(status, foutTekst(e), 'fout');
@@ -219,6 +220,41 @@ function renderBerichten(lijst) {
       ),
     ),
   );
+}
+
+const BO_STATUS = { zichtbaar: ['Zichtbaar', 'badge-groen'], wacht: ['Wacht op lezen', 'badge-geel'], verborgen: ['Tekst verborgen', 'badge-grijs'] };
+function renderBeoordelingen(lijst) {
+  const vak = $('[data-beheer-beoordelingen]');
+  if (!lijst.length) return vak.replaceChildren(el('p', { class: 'subtiel' }, 'Nog geen beoordelingen.'));
+  const knop = (b, actie, tekst) => el('button', { type: 'button', class: 'knop-licht', 'data-bo-actie': actie, 'aria-label': `${tekst}: ${b.sterren} sterren, ${datumNl(b.aangemaakt)}`, onclick: () => beoordelingZetten(b, actie) }, tekst);
+  vak.replaceChildren(
+    ...lijst.map((b) =>
+      el(
+        'article',
+        { class: 'client', 'data-beoordeling': b.id, 'data-status': b.status },
+        el('header', {}, el('h3', {}, `${b.sterren} van 5 sterren`), b.tekst ? el('span', { class: `badge ${BO_STATUS[b.status][1]}` }, BO_STATUS[b.status][0]) : null),
+        el('p', { class: 'subtiel' }, [datumNl(b.aangemaakt, true), b.onderdeel, b.voornaam || 'geen naam'].join(' · ')),
+        el('p', { class: 'bericht-tekst' }, b.tekst || '(alleen sterren)'),
+        el(
+          'p',
+          { class: 'pro-knoppen' },
+          b.tekst && b.status !== 'zichtbaar' ? knop(b, 'zichtbaar', 'Zet op de site') : null,
+          b.tekst && b.status !== 'verborgen' ? knop(b, 'verborgen', 'Verberg tekst') : null,
+          knop(b, 'verwijderen', 'Verwijder (nep of misbruik)'),
+        ),
+      ),
+    ),
+  );
+}
+
+async function beoordelingZetten(b, actie) {
+  if (actie === 'verwijderen' && !confirm('Deze beoordeling helemaal verwijderen, ook de score? Doe dit alleen bij nep of misbruik.')) return;
+  try {
+    renderBeoordelingen(await adapter.rpc('beheer_beoordeling_zetten', { beoordeling: b.id, actie }));
+    melding(status, { zichtbaar: 'De tekst komt morgenochtend op de site.', verborgen: 'De tekst is verborgen. De score telt nog mee.', verwijderen: 'De beoordeling is verwijderd.' }[actie], 'ok');
+  } catch (e) {
+    melding(status, foutTekst(e), 'fout');
+  }
 }
 
 $$('[data-beheer-uitloggen]').forEach((k) =>

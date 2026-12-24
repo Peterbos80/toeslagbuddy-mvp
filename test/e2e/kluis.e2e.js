@@ -79,10 +79,16 @@ test('kluis: maken, toevoegen, vergrendelen, openen, downloaden, kopie, verwijde
     await kluis.getByRole('heading', { name: 'Open je kluis' }).waitFor();
     assert.equal(await p.evaluate(() => document.activeElement.textContent), 'Open je kluis', 'focus op de nieuwe kop');
 
-    // Wachtwoord vergeten: kluis wissen
+    // Wachtwoord vergeten: kluis wissen, ook als hij nog in een tweede tabblad openstaat
+    const tweede = await ctx.newPage();
+    await tweede.goto(p.url());
+    await tweede.getByRole('heading', { name: 'Open je kluis' }).waitFor();
+    await p.bringToFront();
     await kluis.locator('summary', { hasText: 'Wachtwoord vergeten' }).click();
     await kluis.getByRole('button', { name: 'Wis de kluis op dit apparaat' }).click();
     await p.getByRole('status').filter({ hasText: 'De kluis is gewist' }).waitFor();
+    await kluis.getByRole('heading', { name: 'Maak je kluis' }).waitFor();
+    await p.reload();
     await kluis.getByRole('heading', { name: 'Maak je kluis' }).waitFor();
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     assert.deepEqual(fouten, []);

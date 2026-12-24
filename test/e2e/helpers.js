@@ -56,6 +56,8 @@ export async function open(ctx, url, fouten) {
   page.on('pageerror', (e) => fouten.push(`${url}: ${e.message}`));
   page.on('console', (m) => m.type() === 'error' && fouten.push(`${url}: ${m.text()}`));
   await page.goto(url);
+  // formulier.js wordt los geladen: pas daarna doet de verzendknop iets
+  if (await page.locator('form[data-formulier]').count()) await page.locator('form[data-formulier][data-klaar]').first().waitFor({ state: 'attached' });
   return page;
 }
 

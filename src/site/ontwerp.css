@@ -136,6 +136,9 @@ header.site { position: sticky; top: 0; z-index: 30; background: color-mix(in sr
 header.site .wrap { min-height: var(--kop-hoogte); gap: 8px 20px; flex-wrap: nowrap; }
 .logo { font-family: var(--font-kop); font-weight: 620; font-size: 1.28rem; letter-spacing: -.02em; gap: 10px; color: var(--tekst); flex: 0 0 auto; }
 .logo span { width: 36px; height: 36px; border-radius: 11px; background: var(--merk-vast); color: #fff; font-family: var(--font-kop); font-size: 1.15rem; font-weight: 600; box-shadow: none; position: relative; transition: transform .25s var(--ease); }
+.logo b { font-weight: inherit; line-height: 1.1; }
+.logo small { display: block; margin-top: 3px; font-family: var(--font); font-size: .74rem; font-weight: 600; letter-spacing: 0; color: var(--zacht); }
+footer.site .logo small { color: var(--voet-zacht); }
 .logo span::after { content: ''; position: absolute; right: -3px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: var(--sectie); border: 2px solid var(--bg); }
 .logo:hover span { transform: rotate(-6deg); }
 nav.hoofd { flex: 1 1 auto; gap: 2px; font-size: 1rem; justify-content: center; flex-wrap: nowrap; }
@@ -144,8 +147,12 @@ nav.hoofd a:hover { background: var(--vlak-2); color: var(--tekst); }
 nav.hoofd a[aria-current] { background: var(--tekst); color: var(--bg); }
 .kop-actie { flex: 0 0 auto; display: none; font-weight: 700; font-size: .95rem; text-decoration: none; background: var(--merk-vast); color: #fff; border-radius: 99px; padding: 9px 18px; min-height: 44px; align-items: center; transition: background .15s var(--ease), transform .15s var(--ease); }
 .kop-actie:hover { background: var(--merk-vast-hover); color: #fff; transform: translateY(-1px); }
-@media (min-width: 1260px) { .kop-actie { display: inline-flex; } }
-@media (min-width: 901px) and (max-width: 1060px) { nav.hoofd a { padding: 8px 8px; font-size: .95rem; } }
+/* Zeven onderdelen in het menu: pas vanaf 1200 px naast elkaar, daaronder de menuknop.
+   De knop 'Start de check' past er pas bij als de kop breder mag zijn. */
+@media (min-width: 1200px) { nav.hoofd a { padding: 8px 9px; font-size: .95rem; } header.site > .wrap { gap: 8px 14px; } }
+@media (min-width: 1440px) { header.site > .wrap, nav.sub .wrap { max-width: 1340px; } .kop-actie { display: inline-flex; } }
+html.groot header.site > .wrap { flex-wrap: wrap; }
+html.groot nav.hoofd { flex-wrap: wrap; }
 .taalwissel { flex: 0 0 auto; border: 1px solid var(--lijn-sterk); color: var(--tekst); font-weight: 700; font-size: .9rem; padding: 6px 12px; min-height: 44px; min-width: 44px; justify-content: center; background: transparent; }
 .taalwissel:hover { border-color: var(--tekst); color: var(--tekst); }
 .menu-knop { background: var(--vlak-2); color: var(--tekst); border-radius: 99px; min-height: 44px; padding: 8px 18px; }
@@ -155,7 +162,7 @@ nav.sub .wrap::-webkit-scrollbar { display: none; }
 nav.sub a { flex: 0 0 auto; font-size: .93rem; font-weight: 600; color: var(--zacht); text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; min-height: 36px; display: inline-flex; align-items: center; }
 nav.sub a:hover { color: var(--tekst); background: var(--vlak-2); }
 nav.sub a[aria-current] { color: var(--tekst); background: var(--sectie-licht); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sectie) 40%, transparent); }
-@media (max-width: 900px) {
+@media (max-width: 1199px) {
   header.site .wrap { flex-wrap: wrap; }
   .menu-knop { display: inline-block; order: 2; }
   .taalwissel { order: 1; margin-left: auto; }
@@ -168,7 +175,7 @@ nav.sub a[aria-current] { color: var(--tekst); background: var(--sectie-licht); 
   nav.sub a { min-height: 44px; }
 }
 .menu-sub { display: none; }
-@media (min-width: 901px) {
+@media (min-width: 1200px) {
   .menu-knop { display: none; }
   nav.hoofd { display: flex; font-size: 1rem; gap: 2px; }
 }
@@ -357,7 +364,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--m
 
 /* Kop op smalle schermen: logo, taal en menu op één rij; sectiemenu schuift opzij */
 header.site nav.sub .wrap { flex-wrap: nowrap; }
-@media (max-width: 900px) {
+@media (max-width: 1199px) {
   header.site > .wrap { gap: 8px 10px; }
   .menu-knop { padding: 8px 14px; }
   .logo { font-size: 1.15rem; gap: 8px; }
@@ -446,15 +453,17 @@ nav.hoofd a, .chip { display: inline-flex; align-items: center; }
 /* Groter lezen (knop "AA" in de kop) */
 html.groot { font-size: 125%; }
 .groter-knop { flex: 0 0 auto; display: inline-flex; align-items: baseline; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 99px; border: 1px solid var(--lijn-sterk); background: transparent; color: var(--tekst); font-weight: 800; font-size: .95rem; cursor: pointer; padding: 0 10px; }
-.groter-knop span span { font-size: 1.3em; margin-left: 1px; }
+.groter-knop > span[aria-hidden] { line-height: 44px; }
+.groter-knop span span { font-size: 1.3em; line-height: 1; margin-left: 1px; }
 .groter-knop[aria-pressed='true'] { background: var(--tekst); color: var(--bg); border-color: var(--tekst); }
-@media (max-width: 900px) { .groter-knop { order: 1; } }
+@media (max-width: 1199px) { .groter-knop { order: 1; margin-left: auto; } .groter-knop ~ .taalwissel { margin-left: 0; } }
 .verborgen-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body.spiekbriefje .resultaat { break-inside: avoid; }
 
 .groter-knop.in-menu { display: none; }
 @media (max-width: 520px) {
   header.site > .wrap > .groter-knop { display: none; }
+  .groter-knop ~ .taalwissel { margin-left: auto; }
   nav.hoofd .groter-knop.in-menu { display: flex; align-items: center; justify-content: flex-start; gap: 10px; margin-top: 10px; padding: 12px 14px; border-radius: 14px; font-size: 1rem; min-height: 48px; }
 }
 .stap h2 { font-family: var(--font-kop); }
@@ -645,6 +654,7 @@ body.spiekbriefje .js-balk { animation: none; }
 .meer-overhouden { margin-top: 18px; }
 .meer-overhouden h3 { margin: 0 0 12px; font-size: 1.2rem; }
 .mo-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+@media (min-width: 560px) { .mo-raster:has(.mo-brief) { grid-template-columns: 1fr 1fr; } }
 .mo-tegel { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
 a.mo-tegel:hover { border-color: var(--merk); }
 .mo-tegel p { margin: 0; }
@@ -1008,3 +1018,65 @@ body.widget .snelcheck { margin: 0; }
 .kl-balk { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .kl-balk h2 { margin: 0; }
 .kluis .mb-veld input[type=file] { padding: 10px; min-height: 48px; }
+
+/* Startpagina: wat er na het bedrag komt (het verschil met een rekensite) */
+.verschil { display: grid; gap: 32px; margin: 56px 0 72px; padding: 36px 24px; border-radius: var(--radius-l); background: var(--merk-licht); grid-template-columns: minmax(0, 1fr); }
+.verschil h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.1; max-width: 18ch; }
+.vs-intro { margin: 0 0 20px; max-width: 48ch; }
+.vs-vragen { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vs-vragen a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; min-height: 64px; border-radius: 16px; background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; transition: border-color .15s var(--ease), transform .15s var(--ease); }
+.vs-vragen a:hover { border-color: var(--merk); transform: translateX(3px); }
+.vs-vragen .o-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--merk-licht); color: var(--merk-donker); }
+.vs-vragen strong { display: block; font-size: 1.05rem; }
+.vs-tekst { display: block; color: var(--zacht); font-size: .95rem; }
+.vs-voorbeeld { margin: 0; align-self: center; }
+.vs-voorbeeld figcaption { font-size: .9rem; font-weight: 700; color: var(--merk-donker); margin-bottom: 12px; }
+.vs-brief { background: #fff; color: #1c2826; border: 1px solid #d9d2c5; border-radius: 6px; padding: 20px 22px 44px; font-size: .95rem; box-shadow: var(--schaduw); width: 86%; }
+.vs-brief p { margin: 0 0 8px; }
+.vs-brief .vs-datum { font-size: .85rem; color: #48544f; }
+.vs-brief mark { background: #fbe3a6; color: inherit; padding: 0 3px; border-radius: 3px; white-space: nowrap; }
+.vs-uitleg { position: relative; margin: -28px 0 0 auto; width: 94%; background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--schaduw-hoog); }
+.vs-naam { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-weight: 800; color: var(--merk-donker); }
+.vs-uitleg dl { margin: 0 0 18px; }
+.vs-uitleg dl > div { padding: 10px 0; border-top: 1px solid var(--lijn); }
+.vs-uitleg dl > div:first-child { border-top: 0; }
+.vs-uitleg dt { font-weight: 700; }
+.vs-uitleg dd { margin: 2px 0 0; color: var(--zacht); }
+@media (min-width: 900px) { .verschil { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; padding: 52px 48px; } }
+
+/* Beoordelingen: 'Hielp dit je?' na een uitkomst, en de pagina /beoordelingen/ */
+.beoordeel { margin: 24px 0 0; padding: 20px 22px; border-radius: var(--radius); background: var(--vlak-2); }
+.beoordeel fieldset { border: 0; margin: 0; padding: 0; }
+.beoordeel legend { font-weight: 800; font-size: 1.1rem; padding: 0; margin-bottom: 6px; }
+.bo-rij { display: flex; align-items: center; flex-wrap: wrap; }
+.bo-rij label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; border-radius: 12px; }
+.bo-rij input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bo-s { font-size: 2.1rem; line-height: 1; color: var(--accent); transition: transform .15s var(--ease); }
+.bo-rij:not(:has(:checked)) .bo-s, .bo-rij label:has(:checked) ~ label .bo-s { color: var(--lijn-sterk); }
+.bo-rij:hover label .bo-s { color: var(--accent); }
+.bo-rij label:hover ~ label .bo-s { color: var(--lijn-sterk); }
+.bo-rij label:hover .bo-s { transform: scale(1.12); }
+.bo-rij label:has(:focus-visible) { outline: 3px solid var(--merk); outline-offset: -2px; }
+.bo-woord { margin-left: 10px; font-weight: 700; color: var(--zacht); }
+.beoordeel [data-bo-meer] { margin-top: 14px; }
+.beoordeel .veld.smal { max-width: 280px; }
+.beoordeel textarea { width: 100%; }
+.beoordeel > p:first-child { margin-top: 0; }
+.beoordeel > p:last-child { margin-bottom: 0; }
+.bo-regel { margin: 4px 0 14px; }
+.bo-regel a { color: var(--tekst); text-underline-offset: 3px; }
+.bo-ster, .bo-sterren { color: var(--accent-tekst); }
+.bo-sterren { letter-spacing: 1px; }
+.bo-uit { color: var(--lijn-sterk); }
+.bo-score { margin: 0 0 24px; }
+.bo-score h2 { margin-top: 0; }
+.bo-verdeling { list-style: none; margin: 0; padding: 0; max-width: 440px; display: grid; gap: 6px; }
+.bo-verdeling li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 3em; gap: 12px; align-items: center; margin: 0; font-variant-numeric: tabular-nums; }
+.bo-verdeling li > span:last-child { text-align: right; }
+.bo-balk { height: 10px; border-radius: 99px; background: var(--vlak-2); overflow: hidden; }
+.bo-balk i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.bo-lijst { list-style: none; margin: 0 0 32px; padding: 0; }
+.bo-lijst li { margin: 0; padding: 18px 0; border-top: 1px solid var(--lijn); }
+.bo-lijst p { margin: 0 0 4px; }
+.bo-tekst { overflow-wrap: anywhere; max-width: 62ch; }
+@media print { .beoordeel { display: none; } }

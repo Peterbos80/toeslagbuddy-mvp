@@ -114,6 +114,8 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B12 | Exposure: widget voor andere sites (`/widget/`, iframe zonder cookies of tracking), WhatsApp-delen (na elke uitkomst), outreach (`docs/outreach.md` met widgetcode). Mails versturen doet de eigenaar | 8.2 | ✅ |
 | B13 | AbonnementenBuddy (lokaal): `/abonnementen-overzicht/` met totaal per maand en jaar, uiterste opzegdatum, herinnering en bespaartips | 3 | ✅ |
 | B14 | Documentenkluis: `/documentenkluis/`, AES-256 met sleutel uit je wachtwoord, alleen op het apparaat, vergrendelt vanzelf, versleutelde kopie, bewaartermijn uit Belastingdienst-bronnen, prijsproef 'op al je apparaten' | 5.1 | ✅ |
+| B15 | Onderscheid van rekensites (zoals RekenBuddy): slogan 'Van check tot geregeld', op de startpagina meteen wat er ná het bedrag komt (aanvragen, brief, bezwaar, herinnering) met een voorbeeldbrief, vervolgstappen na elke berekening, uitleg op `/over/`, menu past op elke breedte | 1 | ✅ |
+| B16 | Beoordelingen: 'Hielp dit je?' na een berekening of brief, `/beoordelingen/`, sterren voor Google vanaf 5 echte scores (`aggregateRating`), filter tegen persoonsgegevens, beheer in `/beheer/`. Trustpilot-link: vul `reviews.trustpilot` in `site.config.js` in | 5 | ✅ (Trustpilot-account: jij) |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

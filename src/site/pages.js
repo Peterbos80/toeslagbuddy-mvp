@@ -1,4 +1,5 @@
 // Alle pagina's van de site. Elke pagina richt zich op één zoekvraag.
+import { beoordelingenPagina } from './beoordelingen.js';
 import {
   JAAR,
   ZORGTOESLAG as Z,
@@ -97,10 +98,10 @@ export const pages = [
   // ───────────────────────────── HOME ─────────────────────────────
   {
     slug: '/',
-    title: `Toeslagen berekenen ${NIEUWSTE_JAAR} in 2 minuten | ToeslagBuddy`,
-    description: `Bereken gratis en anoniem je zorgtoeslag, huurtoeslag, kindgebonden budget, kinderopvangtoeslag en kinderbijslag voor ${NIEUWSTE_JAAR}. Officiële bedragen, elke 6 uur gecontroleerd.`,
+    title: `Toeslagen berekenen ${NIEUWSTE_JAAR} én regelen | ToeslagBuddy`,
+    description: `Bereken gratis al je toeslagen voor ${NIEUWSTE_JAAR} en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.`,
     h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
-    intro: 'Tik drie antwoorden aan en zie meteen bij welke toeslagen je een kans maakt. Daarna reken je precies uit hoeveel je krijgt: zorgtoeslag, huurtoeslag en geld voor je kinderen.',
+    intro: 'Tik drie antwoorden aan en zie meteen waar je kans op maakt. Daarna helpen we je verder: aanvragen, brieven begrijpen, bezwaar maken en niets te laat doorgeven.',
     calc: 'alles',
     anker: 'check',
     script: ['snelcheck.js', 'helder.js'],
@@ -122,14 +123,11 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
 <li><strong>Kinderopvangtoeslag:</strong> tot een gezamenlijk inkomen van ${euro(O.inkomenMaximaalPercentage)} krijg je 96% van de maximale uurprijs vergoed.</li>
 </ul>
 <p>Bekijk ook <a href="/toeslagen-2027/">wat er verandert in ${VOLGEND}</a>.</p>
-<h2>Waarom ToeslagBuddy?</h2>
+<h2>Zo weet je dat het klopt</h2>
 <ul>
-<li><strong>Alles in één check</strong> – niet vijf losse rekenhulpen, maar één overzicht met het totaalbedrag.</li>
-<li><strong>Niet alleen rekenen, ook terugbetalen voorkomen</strong> – je ziet of je voorschot nog klopt, wat je nu moet doorgeven en wat je doet als je toch moet terugbetalen.</li>
-<li><strong>Altijd de officiële bedragen</strong> – elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO (laatst op ${datumNL(GECONTROLEERD_2027)}). <a href="/bronnen/">Bekijk onze bronnen</a>.</li>
-<li><strong>Vraag het gewoon</strong> – <a href="/vraag/">Helder</a> beantwoordt je vraag in gewone taal, getypt of ingesproken, met de officiële bron erbij.</li>
-<li><strong>Privé</strong> – de berekening gebeurt op je eigen telefoon of computer. We slaan niets op en je hebt geen account nodig.</li>
-<li><strong>Gratis, ook voor hulpverleners</strong> – budgetcoaches, wijkteams en vrijwilligers gebruiken dezelfde rekenhulpen zonder kosten. <a href="/hulpverleners/">Voor hulpverleners</a>.</li>
+<li><strong>Officiële bedragen</strong> – elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO (laatst op ${datumNL(GECONTROLEERD_2027)}). <a href="/bronnen/">Bekijk onze bronnen</a>.</li>
+<li><strong>Privé</strong> – de berekening gebeurt op je eigen telefoon of computer. We slaan je antwoorden niet op en je hebt geen account nodig.</li>
+<li><strong>Gratis, zonder kleine lettertjes</strong> – <a href="/over/">zo verdienen we ons geld</a>.</li>
 </ul>`,
     faq: [
       ['Hoeveel toeslag krijg ik?', 'Dat hangt af van je inkomen, je spaargeld, je huur en je gezin. Doe de check bovenaan deze pagina. Dan zie je in 2 minuten wat je ongeveer krijgt.'],
@@ -814,6 +812,9 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <h2>Berichten</h2>
 <p class="subtiel">Berichten van de formulieren, de laatste 200. Na 90 dagen worden ze gewist. “Niet doorgestuurd” betekent dat de mail nog niet is verstuurd; de server probeert het elk kwartier opnieuw.</p>
 <div data-beheer-berichten></div>
+<h2>Beoordelingen</h2>
+<p class="subtiel">Teksten die wachten staan bovenaan. Verbergen haalt alleen de tekst weg, de score blijft tellen. Verwijder alleen nep en misbruik, nooit kritiek. Wijzigingen staan de volgende ochtend op de site.</p>
+<div data-beheer-beoordelingen></div>
 </section>
 </div>`,
   },
@@ -1009,6 +1010,9 @@ ${bronnen}
 <p>ToeslagBuddy is een onafhankelijke, gratis hulp bij toeslagen, brieven en vaste lasten. In gewone taal, zonder account, en je gegevens blijven op je eigen apparaat.</p>
 <h2>Wie zit erachter?</h2>
 <p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
+<p>Er zijn meer websites met ‘Buddy’ in de naam. Daar horen wij niet bij: ToeslagBuddy staat op zichzelf. Je herkent ons aan het groene €-teken en het adres <strong>www.toeslagbuddy.nl</strong>.</p>
+<h2>Wat maakt ToeslagBuddy anders?</h2>
+<p>Een bedrag uitrekenen is het begin. Wij helpen ook met wat daarna komt: <a href="/toeslagen-aanvragen/">aanvragen</a>, <a href="/brief-uitleggen/">een brief begrijpen</a>, <a href="/brief-maken/">bezwaar maken of in delen terugbetalen</a> en <a href="/herinneringen/">op tijd aan alles denken</a>. We doen alleen toeslagen, brieven en vaste lasten, en dat zo goed mogelijk.</p>
 <h2>Wat kost het? Niets.</h2>
 ${tabel(['Wat', 'Prijs'], [
   ['Alle rekenhulpen en de toeslagencheck', 'Gratis'],
@@ -1023,7 +1027,7 @@ ${tabel(['Wat', 'Prijs'], [
 <li><strong>Partnerlinks.</strong> Op pagina's over vaste lasten staan links naar vergelijkers en aanbieders van bijvoorbeeld energie, internet en zorgverzekeringen. Sluit je via zo'n link iets af, dan krijgen wij een vergoeding van die partner. Jij betaalt daar niets extra voor. Zulke links staan altijd bij het woord <strong>Partnerlink</strong>.</li>
 <li><strong>Advertenties</strong> van Google AdSense, herkenbaar als advertentie. Niet op de pagina's voor ouders en zorg.</li>
 </ul>
-<p>Partners hebben <strong>geen invloed</strong> op de berekeningen, op de uitleg of op welke tips je krijgt. We kiezen partners op onderwerp, niet op de hoogste vergoeding, en we tonen geen partners bij toeslagen zelf.</p>
+<p>Partners hebben <strong>geen invloed</strong> op de berekeningen, op de uitleg of op welke tips je krijgt. We kiezen partners op onderwerp, niet op de hoogste vergoeding. Onder een berekening kan een partnerlink staan over bijvoorbeeld energie of internet, nooit voor het aanvragen van je toeslag: dat is altijd gratis via Dienst Toeslagen.</p>
 <h2>Hoe controleren we de bedragen?</h2>
 <p>De officiële bedragen halen we automatisch op bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO, en we controleren ze elke 6 uur. Elke rekenregel is getest met voorbeelden uit de officiële tabellen. Bij elke berekening staat de bron. Alle bronnen staan op de pagina <a href="/bronnen/">bronnen</a>.</p>
 <h2>Klopt er iets niet, of heb je een klacht?</h2>
@@ -1037,6 +1041,17 @@ ${tabel(['Wat', 'Prijs'], [
       ['Is ToeslagBuddy van de overheid?', 'Nee. ToeslagBuddy is een onafhankelijk, particulier initiatief. Je toeslag aanvragen of wijzigen doe je altijd zelf bij Dienst Toeslagen.'],
       ['Waarom is ToeslagBuddy gratis?', 'De site wordt betaald met partnerlinks en advertenties, die altijd herkenbaar zijn. Je betaalt nooit iets aan ToeslagBuddy.'],
     ],
+  },
+  {
+    slug: '/beoordelingen/',
+    kort: 'Beoordelingen',
+    toonScore: true,
+    title: 'Beoordelingen van ToeslagBuddy: ervaringen van bezoekers',
+    description: 'Wat vinden bezoekers van ToeslagBuddy? Lees de beoordelingen, hoog en laag, en geef zelf je mening.',
+    h1: 'Beoordelingen van ToeslagBuddy',
+    intro: 'Heb je iets aan deze site gehad, of juist niet? Geef je mening. Ook kritiek laten we staan.',
+    script: ['beoordelen.js'],
+    body: ({ config, beoordelingen }) => beoordelingenPagina(beoordelingen, { minimum: config.reviews.minimum, trustpilot: config.reviews.trustpilot }),
   },
   {
     slug: '/contact/',

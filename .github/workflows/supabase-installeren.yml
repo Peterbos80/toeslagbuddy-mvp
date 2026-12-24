@@ -58,8 +58,9 @@ jobs:
           deploy() { supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes --use-api 2>&1 | verberg || supabase functions deploy "$@" --project-ref "$SUPABASE_PROJECT_REF" --yes 2>&1 | verberg; }
           deploy bericht-doorsturen --no-verify-jwt
           deploy herinnering-aanmelden --no-verify-jwt
+          deploy beoordeling --no-verify-jwt
           deploy deals-zoek
-      - name: Rooktest herinneringen (zonder echte mail)
+      - name: Rooktest herinneringen en beoordelingen (zonder echte mail, slaat niets op)
         if: ${{ !inputs.alleen_testen }}
         run: node scripts/supabase-installeren.js --rooktest
       - name: Openstaande berichten opnieuw versturen

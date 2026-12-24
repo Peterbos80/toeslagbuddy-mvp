@@ -186,13 +186,39 @@ export async function rooktestHerinneringen(ref, { haal = fetch, site = 'https:/
   return uit.every(([ok]) => ok);
 }
 
+// Rooktest van de beoordelingen: filter, limiet en database, zonder iets op te
+// slaan (het onderdeel 'rooktest' komt nooit in de tabel).
+export async function rooktestBeoordelingen(ref, { haal = fetch, site = 'https://www.toeslagbuddy.nl', anon = '' } = {}) {
+  const basis = `https://${ref}.supabase.co`;
+  const url = `${basis}/functions/v1/beoordeling`;
+  const post = async (x) => {
+    const r = await haal(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: site }, body: JSON.stringify({ onderdeel: 'rooktest', sterren: 3, tekst: '', voornaam: '', website: '', gestart_op: Date.now() - 10000, ...x }) });
+    return [r.status, await r.json().catch(() => ({}))];
+  };
+  const uit = [];
+  const voorvlucht = await haal(url, { method: 'OPTIONS', headers: { Origin: site, 'Access-Control-Request-Method': 'POST' } });
+  uit.push([voorvlucht.status === 204 && voorvlucht.headers.get('access-control-allow-origin') === site, `CORS voor ${site}`]);
+  const [s1, d1] = await post({ sterren: 9 });
+  uit.push([s1 === 400 && d1.fout === 'sterren', `ongeldige score geweigerd (HTTP ${s1})`]);
+  const [s2, d2] = await post({ tekst: 'Mail mij op test@example.com' });
+  uit.push([s2 === 400 && d2.fout === 'persoonsgegevens', `persoonsgegevens geweigerd (HTTP ${s2})`]);
+  const [s3, d3] = await post({ tekst: 'Rooktest' });
+  uit.push([s3 === 200 && d3.ok === true, `hele keten tot en met de database (HTTP ${s3} ${d3.fout ?? ''})`]);
+  const open = await haal(`${basis}/rest/v1/rpc/beoordelingen_openbaar`, { method: 'POST', headers: { apikey: anon, Authorization: `Bearer ${anon}`, 'Content-Type': 'application/json' }, body: '{}' });
+  const d = await open.json().catch(() => ({}));
+  uit.push([open.status === 200 && Array.isArray(d.teksten), `openbare cijfers leesbaar (HTTP ${open.status})`]);
+  for (const [ok, tekst] of uit) console.log(`${ok ? '✓' : '✗'} Beoordelingen: ${tekst}`);
+  return uit.every(([ok]) => ok);
+}
+
 async function main() {
   const e = process.env;
   if (process.argv.includes('--rooktest')) {
     if (!e.SUPABASE_PROJECT_REF) return console.log('SUPABASE_PROJECT_REF ontbreekt.');
     const { default: cfg } = await import('../site.config.js');
-    const goed = await rooktestHerinneringen(e.SUPABASE_PROJECT_REF.trim(), { site: cfg.url });
-    if (!goed) process.exitCode = 1;
+    const ref = e.SUPABASE_PROJECT_REF.trim();
+    const goed = [await rooktestHerinneringen(ref, { site: cfg.url }), await rooktestBeoordelingen(ref, { site: cfg.url, anon: cfg.pro.supabaseAnonKey })];
+    if (!goed.every(Boolean)) process.exitCode = 1;
     return;
   }
   if (process.argv.includes('--opnieuw')) {

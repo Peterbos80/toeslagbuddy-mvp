@@ -73,3 +73,27 @@ test('rooktest herinneringen: controleert CORS, ongeldig adres en robotveld zond
   }
   assert.ok(gezien.every((g) => !g.email || /example\.com$|^geen-adres$/.test(g.email)), 'alleen nep-adressen');
 });
+
+test('rooktest beoordelingen: gebruikt alleen het onderdeel rooktest en controleert de hele keten', async () => {
+  const { rooktestBeoordelingen } = await import('../scripts/supabase-installeren.js');
+  const gezien = [];
+  const kop = (h) => ({ get: (k) => h[k.toLowerCase()] ?? null });
+  const maak = (keten) => async (url, opt) => {
+    if (url.endsWith('beoordelingen_openbaar')) return { status: 200, headers: kop({}), json: async () => ({ onderdelen: {}, teksten: [] }) };
+    if (opt.method === 'OPTIONS') return { status: 204, headers: kop({ 'access-control-allow-origin': opt.headers.Origin }) };
+    const b = JSON.parse(opt.body);
+    gezien.push(b.onderdeel);
+    if (b.sterren > 5) return { status: 400, headers: kop({}), json: async () => ({ fout: 'sterren' }) };
+    if (b.tekst.includes('@')) return { status: 400, headers: kop({}), json: async () => ({ fout: 'persoonsgegevens' }) };
+    return keten;
+  };
+  const log = console.log;
+  console.log = () => {};
+  try {
+    assert.equal(await rooktestBeoordelingen('abc', { haal: maak({ status: 200, headers: kop({}), json: async () => ({ ok: true }) }) }), true);
+    assert.equal(await rooktestBeoordelingen('abc', { haal: maak({ status: 503, headers: kop({}), json: async () => ({ fout: 'database' }) }) }), false);
+  } finally {
+    console.log = log;
+  }
+  assert.deepEqual([...new Set(gezien)], ['rooktest']);
+});

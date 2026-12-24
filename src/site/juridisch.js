@@ -81,6 +81,12 @@ function privacyBody({ config }) {
         'Je op vaste momenten in het jaar een herinnering sturen. Grondslag: toestemming (a), die je bevestigt via de link in de eerste mail',
         'Brevo (Sendinblue SAS, Frankrijk) bewaart je adres en verstuurt de mails. Wij bewaren je adres zelf niet; tegen misbruik tellen we per uur een onherkenbare code (hash) van je adres in Supabase (Frankfurt)',
         'Tot je je afmeldt, met de link onderaan elke mail. Bevestig je de eerste mail niet, dan krijg je niets. De telling tegen misbruik geldt één uur',
+      ], [
+        'Beoordelingen (alleen als je er een verstuurt)',
+        'Je sterren, bij welk onderdeel je ze gaf en, als je dat invult, je tekst en je voornaam. Nooit wat je in de rekenhulp of brief invulde. Je browser onthoudt welke onderdelen je al hebt beoordeeld',
+        'Laten zien wat bezoekers van de site vinden en de site verbeteren. Grondslag: gerechtvaardigd belang (f)',
+        'Supabase (Frankfurt). Je sterren, tekst en voornaam zijn openbaar op de pagina met beoordelingen. Tegen misbruik tellen we per uur een onherkenbare code (hash) van je IP-adres',
+        'Zolang de beoordeling op de site staat. Vraag je om verwijdering, dan halen we hem weg. Teksten die we niet plaatsen, wissen we na 90 dagen. De telling tegen misbruik geldt één uur',
       ]]
       : []),
     ['E-mail aan info@, privacy@ of security@', 'Je e-mailadres en je bericht', 'Je vraag beantwoorden. Grondslag: gerechtvaardigd belang (f)', 'Onze e-mailprovider (doorsturen naar onze mailbox)', 'Maximaal 12 maanden'],

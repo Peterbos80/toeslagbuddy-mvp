@@ -19,7 +19,7 @@ const fout = (code) => {
 };
 const netwerkFout = () => Object.assign(new Error('TypeError: Failed to fetch'), { netwerk: true });
 
-const leeg = () => ({ users: [], wachtend: {}, organisaties: [], leden: [], uitnodigingen: [], controles: [], audit: [], berichten: [], beheerders: [], factoren: [], sessie: null });
+const leeg = () => ({ users: [], wachtend: {}, organisaties: [], leden: [], uitnodigingen: [], controles: [], audit: [], berichten: [], beoordelingen: [], beheerders: [], factoren: [], sessie: null });
 
 function laad() {
   try {
@@ -324,6 +324,20 @@ const FUNCTIES = {
     beheerder(db);
     return [...db.berichten].sort((a, b) => b.aangemaakt.localeCompare(a.aangemaakt));
   },
+  beheer_beoordelingen(db) {
+    beheerder(db);
+    return [...db.beoordelingen].sort((a, b) => (b.status === 'wacht') - (a.status === 'wacht') || b.aangemaakt.localeCompare(a.aangemaakt));
+  },
+  beheer_beoordeling_zetten(db, { beoordeling, actie }) {
+    const u = beheerder(db);
+    const b = db.beoordelingen.find((x) => x.id === beoordeling);
+    if (!b) fout('niet_gevonden');
+    if (actie === 'verwijderen') db.beoordelingen = db.beoordelingen.filter((x) => x !== b);
+    else if (['zichtbaar', 'verborgen'].includes(actie)) b.status = actie;
+    else fout('ongeldig');
+    log(db, u.id, `beoordeling_${actie}`, null, b.id, { sterren: b.sterren });
+    return FUNCTIES.beheer_beoordelingen(db);
+  },
   beheer_verlengen_pilot(db, { org }) {
     const u = beheerder(db);
     const o = db.organisaties.find((x) => x.id === org);
@@ -381,6 +395,11 @@ function zaai(db) {
   db.berichten.push(
     { id: id(), soort: 'pro-pilot', onderwerp: 'Pilot ToeslagBuddy Pro', email: 'kantoor@voorbeeld.nl', naam: 'Karin', tekst: 'Kantoor of organisatie: Bewind Zuid\nAantal cliënten: 60', taal: 'nl', aangemaakt: dag(-1), doorgestuurd: true, pogingen: 1 },
     { id: id(), soort: 'contact', onderwerp: 'Vraag <b>vet</b>', email: 'bezoeker@voorbeeld.nl', naam: '<script>window.__xss=2</script>', tekst: '<img src=x onerror="window.__xss=3">', taal: 'nl', aangemaakt: dag(-0.2), doorgestuurd: false, pogingen: 3 },
+  );
+  db.beoordelingen.push(
+    { id: id(), onderdeel: 'zorgtoeslag', sterren: 5, tekst: 'Eindelijk snap ik het.', voornaam: 'Sam', status: 'zichtbaar', aangemaakt: dag(-1) },
+    { id: id(), onderdeel: 'brief-uitleggen', sterren: 2, tekst: '<img src=x onerror="window.__xss=4">', voornaam: null, status: 'wacht', aangemaakt: dag(-2) },
+    { id: id(), onderdeel: 'alles', sterren: 4, tekst: null, voornaam: null, status: 'zichtbaar', aangemaakt: dag(-3) },
   );
 }
 

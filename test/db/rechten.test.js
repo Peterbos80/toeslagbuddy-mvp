@@ -16,7 +16,7 @@ before(async () => {
   await db.rpc(b, 'controle_opslaan', { gegevens: aggregaat() });
 });
 
-const TABELLEN = ['pro_profielen', 'organisaties', 'leden', 'uitnodigingen', 'controles', 'berichten', 'beheerders', 'audit_log', 'rate_limit'];
+const TABELLEN = ['pro_profielen', 'organisaties', 'leden', 'uitnodigingen', 'controles', 'berichten', 'beheerders', 'audit_log', 'rate_limit', 'beoordelingen'];
 
 test('RLS staat aan op elke tabel', async () => {
   const rijen = await db.sql(
@@ -52,7 +52,7 @@ test('anon: geen tabellen lezen en alleen bericht_plaatsen uitvoeren', async () 
     `select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'execute')`,
   );
-  assert.deepEqual(rijen.map((r) => r.proname).sort(), ['bericht_plaatsen', 'deals_afmelden']);
+  assert.deepEqual(rijen.map((r) => r.proname).sort(), ['beoordelingen_openbaar', 'bericht_plaatsen', 'deals_afmelden']);
 });
 
 test('authenticated: interne functies en beheerfuncties zijn dicht', async () => {

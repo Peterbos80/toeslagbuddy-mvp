@@ -10,6 +10,7 @@ import {
 import { JAAR, KINDEROPVANGTOESLAG } from './params.js';
 import { kinderopvangParams } from './params-officieel.js';
 import { partnerKaart } from './partnerkaart.js';
+import { beoordeelBlok } from './beoordelen.js';
 
 // Het jaar van de laatste berekening (keuze bovenaan de rekenhulp)
 let REKENJAAR = JAAR;
@@ -280,7 +281,8 @@ function meerOverhouden(calc, d, perMaand) {
   const erbij = perMaand > 0 ? T.moErbij(euro(perMaand, 0)) : T.moErbijGeen;
   return `<section class="meer-overhouden" aria-labelledby="mo-kop"><h3 id="mo-kop">${T.moKop}</h3>
 <div class="mo-raster">
-<div class="mo-tegel mo-erbij"><span class="mo-label">${T.moLabelErbij}</span><p>${erbij}</p>${perMaand > 0 ? '' : `<a href="/#check">${T.moCheck} →</a>`}</div>
+<div class="mo-tegel mo-erbij"><span class="mo-label">${T.moLabelErbij}</span><p>${erbij}</p>${perMaand > 0 ? (TAAL === 'nl' ? `<a class="mo-actie" href="/toeslagen-aanvragen/">${T.moAanvragen} →</a>` : '') : `<a href="/#check">${T.moCheck} →</a>`}</div>
+${TAAL === 'nl' ? `<a class="mo-tegel mo-brief" href="/brief-uitleggen/"><span class="mo-label">${T.moLabelBrief}</span><p>${T.moBrief}</p><span class="mo-actie">${T.moBriefKnop} →</span></a>` : ''}
 <a class="mo-tegel mo-omlaag" href="/zorgverzekering-overstappen/"><span class="mo-label">${T.moLabelOmlaag}</span><p>${T.moZorg}</p><span class="mo-actie">${T.moZorgKnop} →</span></a>
 <a class="mo-tegel mo-buddy" href="/mijn-buddy/"><span class="mo-label">${T.moLabelSlim}</span><p>${kinderen ? T.moDealsKind : T.moDeals}</p><span class="mo-actie">${T.moDealsKnop} →</span></a>
 </div></section>`;
@@ -476,6 +478,8 @@ function render(form, { focus = false } = {}) {
     eerste.after(blok);
     uitlegBijResultaat(blok, calc, d, RUW[calc](d), TAAL);
   }
+  const beoordeel = TAAL === 'nl' && beoordeelBlok(calc);
+  if (beoordeel) uit.append(beoordeel);
   telOp(uit);
   track('Berekening', { calc });
   return true;

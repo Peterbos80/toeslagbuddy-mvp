@@ -53,6 +53,9 @@ jobs:
       - name: Browsertests en toegankelijkheid – publiceren gebeurt alleen als alles slaagt
         run: npm run test:e2e
       # Daarna de echte site, mét Supabase; deelafbeeldingen en social-bestanden blijven staan
+      - name: Beoordelingen ophalen (mag mislukken; dan staat er geen score op de site)
+        run: node scripts/beoordelingen.js
+        continue-on-error: true
       - name: De echte site bouwen (met Supabase)
         run: |
           mv dist/social "$RUNNER_TEMP/social"

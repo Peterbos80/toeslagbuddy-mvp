@@ -58,7 +58,7 @@ test('Hulpverleners en beheer: strikte CSP, framebuster en geen scripts van derd
     assert.match(beleid, /script-src 'self';/, pad(f));
     assert.match(beleid, /object-src 'none'/, pad(f));
     assert.match(beleid, /base-uri 'self'/, pad(f));
-    assert.match(beleid, /form-action 'self'/, pad(f));
+    assert.match(beleid, /form-action 'none'/, pad(f));
     assert.match(inhoud, /<script src="\/js\/framebuster\.js\?v=\w+"><\/script>/, pad(f));
     for (const [, src] of inhoud.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)) assert.ok(src.startsWith('/'), `${pad(f)}: extern script ${src}`);
     assert.ok(!/plausible|goatcounter|adsbygoogle|googlesyndication/.test(inhoud), pad(f));
@@ -122,7 +122,7 @@ test('met statistieken en AdSense: wel op gewone pagina’s, niet bij hulpverlen
     const beleid = csp(gewoon);
     assert.match(beleid, /script-src 'self' https:\/\/plausible\.io https:\/\/gc\.zgo\.at https:\/\/pagead2\.googlesyndication\.com/);
     assert.match(beleid, /connect-src [^;]*https:\/\/tb\.goatcounter\.com/);
-    assert.match(beleid, /form-action 'self' https:\/\/nieuwsbrief\.example/);
+    assert.match(beleid, /form-action https:\/\/nieuwsbrief\.example/);
     assert.notEqual(advertentie('slotInhoud', gewoon), '');
     for (const page of [
       { slug: '/hulpverleners/', afgeschermd: true },
@@ -132,7 +132,7 @@ test('met statistieken en AdSense: wel op gewone pagina’s, niet bij hulpverlen
       assert.ok(afgeschermd(p), p.slug);
       const h = layout(p, '');
       assert.ok(!/plausible|goatcounter|adsbygoogle|googlesyndication|nieuwsbrief\.example/.test(h), `${p.slug}: geen derden`);
-      assert.equal(csp(p), "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
+      assert.equal(csp(p), "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'");
       assert.equal(advertentie('slotInhoud', p), '');
       assert.equal(nieuwsbrief(p), '');
       assert.match(h, /framebuster\.js/);

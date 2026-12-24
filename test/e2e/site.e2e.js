@@ -386,8 +386,33 @@ test('meer overhouden: na de uitkomst geld erbij, kosten omlaag en Mijn Buddy', 
   assert.match(await tekst(mo), /geld erbij/i);
   assert.match(await tekst(mo), /vaste lasten omlaag/i);
   assert.equal(await mo.locator('a[href="/mijn-buddy/"]').count(), 1);
+  assert.equal(await mo.locator('a[href="/brief-uitleggen/"]').count(), 1);
   assert.equal(await mo.locator('a[href="/zorgverzekering-overstappen/"]').count(), 1);
   assert.equal(await mo.locator('a[href^="/deals/"]').count(), 0);
+  await ctx.close();
+});
+
+test('kop en menu passen op elke breedte, ook met groter lezen', async () => {
+  const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/', fouten);
+  for (const groot of [false, true]) {
+    if (groot) await p.evaluate(() => document.documentElement.classList.add('groot'));
+    for (const breed of [320, 390, 768, 901, 1024, 1199, 1200, 1280, 1366, 1440, 1920]) {
+      await p.setViewportSize({ width: breed, height: 800 });
+      const uit = await p.evaluate(() => [...document.querySelectorAll('header.site > .wrap a, header.site > .wrap button')].filter((e) => e.offsetParent && e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => e.textContent.trim()));
+      assert.deepEqual(uit, [], `${breed}px${groot ? ' (groter lezen)' : ''}`);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `geen zijwaarts schuiven op ${breed}px${groot ? ' (groter lezen)' : ''}`);
+    }
+  }
+  await ctx.close();
+});
+
+test('startpagina: laat meteen zien wat er na het bedrag komt', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/', fouten);
+  const v = p.locator('.verschil');
+  assert.deepEqual(await v.locator('.vs-vragen a').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['/toeslagen-aanvragen/', '/brief-uitleggen/', '/brief-maken/', '/herinneringen/']);
+  assert.match(await tekst(v), /Bezwaar maken kan tot en met \d+ [a-z]+ 20\d\d/);
   await ctx.close();
 });
 
@@ -570,5 +595,21 @@ test('groter lezen blijft aan en het spiekbriefje bevat uitkomst en volgende sta
   assert.match(t, /gratis/);
   assert.match(t, /Betaal geen bureau/);
   assert.equal(await briefje.locator('button, .speler, .delen').count(), 0);
+  await ctx.close();
+});
+
+test('klikken voordat de code geladen is zet nooit invoer in het webadres', async () => {
+  const ctx = await s.browser.newContext();
+  await ctx.route(/\/js\/.*\.js/, (r) => r.abort());
+  for (const [pad, veld] of [['/zorgtoeslag-berekenen/', '[name=inkomen]'], ['/contact/', '[name=email]'], ['/brief-uitleggen/', 'textarea']]) {
+    const p = await ctx.newPage();
+    await p.goto(s.basis + pad);
+    const f = p.locator('main form').filter({ has: p.locator(veld) }).first();
+    await f.locator(veld).first().fill(veld === '[name=inkomen]' ? '24000' : 'geheim@example.nl');
+    await f.evaluate((el) => el.requestSubmit());
+    await p.waitForTimeout(300);
+    assert.equal(p.url(), s.basis + pad);
+    await p.close();
+  }
   await ctx.close();
 });

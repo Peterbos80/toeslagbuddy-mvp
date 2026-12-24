@@ -23,20 +23,29 @@ function db() {
 }
 async function opslag(winkel, modus, doe) {
   const d = await db();
-  return new Promise((ok, fout) => {
-    const t = d.transaction(winkel, modus);
-    const uit = doe(t.objectStore(winkel));
-    t.oncomplete = () => ok(uit?.result);
-    t.onerror = () => fout(t.error);
-    t.onabort = () => fout(t.error);
-  });
+  try {
+    return await new Promise((ok, fout) => {
+      const t = d.transaction(winkel, modus);
+      const uit = doe(t.objectStore(winkel));
+      t.oncomplete = () => ok(uit?.result);
+      t.onerror = () => fout(t.error);
+      t.onabort = () => fout(t.error);
+    });
+  } finally {
+    d.close();
+  }
 }
 const leesMeta = () => opslag('meta', 'readonly', (s) => s.get('kluis'));
 const zetMeta = (m) => opslag('meta', 'readwrite', (s) => s.put(m, 'kluis'));
 const alleDocs = () => opslag('docs', 'readonly', (s) => s.getAll());
 const zetDoc = (d) => opslag('docs', 'readwrite', (s) => s.put(d));
 const wisDoc = (id) => opslag('docs', 'readwrite', (s) => s.delete(id));
-const wisAlles = () => new Promise((ok) => { const r = indexedDB.deleteDatabase(DB); r.onsuccess = r.onerror = r.onblocked = () => ok(); });
+// Leegmaken in plaats van de database verwijderen: dat laatste blijft hangen als
+// de kluis nog in een ander tabblad openstaat. Pas als alles weg is, melden we dat.
+const wisAlles = async () => {
+  await opslag('docs', 'readwrite', (s) => s.clear());
+  await opslag('meta', 'readwrite', (s) => s.clear());
+};
 
 let sleutel = null;
 let meta = null;
@@ -226,7 +235,12 @@ if (app) {
     if (t.matches('[data-kl-slot]')) { await vergrendel(); app.querySelector('#kl-kop').focus(); return; }
     if (t.matches('[data-kl-wis]')) {
       if (!window.confirm('De kluis en alle documenten op dit apparaat wissen? Dit kan niet ongedaan worden gemaakt.')) return;
-      await wisAlles();
+      try {
+        await wisAlles();
+      } catch {
+        status('Wissen lukt nu niet. Sluit andere tabbladen met de kluis en probeer het opnieuw.', 'fout');
+        return;
+      }
       sleutel = null;
       await toon();
       status('De kluis is gewist.');

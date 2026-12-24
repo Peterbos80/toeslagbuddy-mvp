@@ -1,6 +1,7 @@
 // Brievenmaker: kies wat je wilt, vul in, en je brief aan Dienst Toeslagen
 // staat klaar om te printen, kopiëren of downloaden. Alles blijft op dit
 // apparaat: er wordt niets opgeslagen of verstuurd.
+import { beoordeelBlok } from './beoordelen.js';
 import { SOORTEN, REDENEN, TOESLAGEN, VOORSCHOT_BEZWAAR, BRONNEN, ADRES, termijn, maakBrief, redenVoorFormulier, agendaMoment } from './brieven.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 
@@ -139,6 +140,8 @@ ${termijnHtml(r.soort, g)}
 <h4>Voordat je hem opstuurt</h4>
 <ul class="vinkjes">${b.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
 <p class="bron">Bron: <a href="${b.bron}" rel="noopener">Belastingdienst</a>. Adres: ${ADRES.map(esc).join(', ')}.</p></div>`;
+  const beoordeel = beoordeelBlok('brief-maken');
+  if (beoordeel) app.after(beoordeel);
 }
 
 function render() {

@@ -1,3 +1,4 @@
+import { aggregateRating } from './beoordelingen.js';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import config from '../../site.config.js';
@@ -48,7 +49,10 @@ export function csp(page) {
   const connect = ["'self'"];
   const img = ["'self'", 'data:', 'blob:'];
   const frame = [];
-  const formAction = ["'self'"];
+  // Alle formulieren werken via JavaScript. Klikt iemand vóór de code geladen is,
+  // dan zou de browser de invoer (inkomen, brief, e-mail) in het webadres zetten.
+  // 'none' houdt dat tegen; alleen een externe nieuwsbrief krijgt een uitzondering.
+  const formAction = [];
   const supabase = origin(config.pro && config.pro.supabaseUrl);
   if (supabase) connect.push(supabase, supabase.replace(/^https:/, 'wss:'));
   if (!strikt) {
@@ -83,7 +87,7 @@ export function csp(page) {
     'frame-src': frame.length ? frame : ["'none'"],
     'object-src': ["'none'"],
     'base-uri': ["'self'"],
-    'form-action': formAction,
+    'form-action': formAction.length ? formAction : ["'none'"],
   };
   return Object.entries(regels)
     .map(([k, v]) => `${k} ${[...new Set(v)].join(' ')}`)
@@ -211,6 +215,7 @@ export function partnerBlok(sleutel, plek = 'pagina') {
 export function configJson(page) {
   // Supabase-adres en anon key op elke pagina: de formulieren gebruiken ze ook
   const c = { supabaseUrl: config.pro.supabaseUrl, supabaseAnonKey: config.pro.supabaseAnonKey };
+  if (config.reviews?.trustpilot) c.trustpilot = config.reviews.trustpilot;
   if (page.calc) c.partners = JSON.parse(partnersJson());
   if (page.pro) c.pro = { proefDagen: config.pro.proefDagen, prijsPerMaand: config.pro.prijsPerMaand };
   return JSON.stringify(c).replace(/</g, '\\u003c');
@@ -279,7 +284,7 @@ export function layout(page, body) {
   const sectie = sectieVan(page);
   const sub = (S.sub[sectie] || []).filter(([u]) => !page.zonderSub);
   const actie = S.kopActie[sectie];
-  const logo = `<a class="logo" href="${T.home}"><span aria-hidden="true">€</span>${config.naam}</a>`;
+  const logo = `<a class="logo" href="${T.home}"><span aria-hidden="true">€</span><b>${config.naam}<small>${S.slogan}</small></b></a>`;
   const schemas = [
     {
       '@context': 'https://schema.org',
@@ -297,7 +302,9 @@ export function layout(page, body) {
           url: config.url + '/',
           logo: config.url + '/og.png',
           email: config.contactEmail,
+          slogan: S.slogan,
           description: T.site.merkregel || undefined,
+          disambiguatingDescription: S.nietVerwarren,
           areaServed: 'NL',
         }]
       : []),
@@ -308,12 +315,13 @@ export function layout(page, body) {
           itemListElement: kruimel.map(([u, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: config.url + u })),
         }]
       : []),
-    ...(page.calc
+    ...(page.calc || page.toonScore
       ? [{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
-          name: page.h1,
-          url,
+          name: thuis || page.toonScore ? config.naam : page.h1,
+          url: page.toonScore ? config.url + '/' : url,
+          ...(page.score && aggregateRating(page.score, config.reviews.minimum) ? { aggregateRating: aggregateRating(page.score, config.reviews.minimum) } : {}),
           applicationCategory: 'FinanceApplication',
           operatingSystem: S.besturingssysteem,
           inLanguage: T.inLanguage,

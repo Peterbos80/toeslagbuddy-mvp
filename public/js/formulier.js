@@ -118,7 +118,10 @@ export async function verstuur(form, extra = {}) {
   }
 }
 
-document.querySelectorAll('form[data-formulier]').forEach(volgInvultijd);
+document.querySelectorAll('form[data-formulier]').forEach((form) => {
+  volgInvultijd(form);
+  form.dataset.klaar = ''; // de browsertests wachten hierop
+});
 document.querySelectorAll('form[data-formulier]:not([data-eigen-afhandeling])').forEach((form) => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();

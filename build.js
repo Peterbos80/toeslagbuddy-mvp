@@ -16,7 +16,8 @@ import { forms } from './src/site/forms.js';
 import { layout, advertentie, nieuwsbrief, esc, icoon, partnerBlok, uitlegVideo } from './src/site/layout.js';
 import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig } from './src/site/vindbaar.js';
 import { teksten } from './src/i18n/i18n.js';
-import { STAP_OP, stappenbalk, stappenHome } from './src/site/stappen.js';
+import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
+import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { schrijfIndex } from './src/site/vraagbaak-index.js';
 import { NIEUWSTE_JAAR } from './src/calc/params-officieel.js';
@@ -176,11 +177,10 @@ function onderdelenHtml() {
     `<a class="onderdeel o-${klasse}" href="${url}"><span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
   return `${stappenHome()}
 <section class="onderdelen" aria-labelledby="onderdelen-kop">
-<h2 id="onderdelen-kop">Ook handig</h2>
+<h2 id="onderdelen-kop">Help je iemand anders?</h2>
 <div class="onderdelen-raster">
-${o('buddy', '/brief-uitleggen/', 'brief', 'Brief gekregen?', 'Plak de tekst en zie van wie hij is, wat hij betekent en vóór welke datum je iets moet doen. Van Belastingdienst tot incassobureau.', 'Laat je brief uitleggen')}
-${o('familie', '/familie/', 'zorg', 'Ouderen en mantelzorgers', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.', 'Naar ouders en zorg')}
-${o('pro', '/hulpverleners/', 'koffer', 'Hulpverleners', 'Bewindvoerders en budgetcoaches: controleer gratis een hele cliëntenlijst op gemiste toeslagen.', 'Naar voor hulpverleners')}
+${o('familie', '/familie/', 'zorg', 'Je ouders of je partner', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.', 'Naar ouders en zorg')}
+${o('pro', '/hulpverleners/', 'koffer', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: controleer gratis een hele cliëntenlijst op gemiste toeslagen.', 'Naar voor hulpverleners')}
 </div>
 ${uitlegVideo('toeslagen')}
 </section>`;
@@ -220,12 +220,16 @@ function verdienHtml(page, body) {
 // Uitlegvideo bovenaan de pagina van het onderwerp (scripts/video/uitleg-scenes.js)
 const VIDEO_OP = { '/hulpverleners/': 'pro', '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoeslag' };
 
+const beoordelingen = leesBeoordelingen();
 const sitemap = [];
 for (const page of pages) {
   page.versie = versie;
   const S = teksten(page.taal).site;
   const home = page.slug === teksten(page.taal).home;
-  const body = page.body({ config, bronnen: page.bronnen ? bronnenHtml() : '' });
+  // Score van deze rekenhulp (startpagina: van alles samen); alleen in het Nederlands
+  if (page.taal === 'nl' && (page.calc || page.toonScore)) page.score = score(beoordelingen, home || page.toonScore ? undefined : page.calc);
+  if (page.slug === '/beoordelingen/') page.noindex = page.score.aantal < config.reviews.minimum;
+  const body = page.body({ config, beoordelingen, bronnen: page.bronnen ? bronnenHtml() : '' });
   const html = `
 <div class="hero">
 <div class="hero-deco" aria-hidden="true"><span class="munt"></span><span class="munt"></span><span class="munt"></span><span class="munt"></span></div>
@@ -236,13 +240,14 @@ ${page.calc ? `<span class="bijgewerkt">${S.bijgewerkt(NIEUWSTE_JAAR)}</span>` :
 ${home ? `</div>\n<div class="hero-check">${snelcheckHtml(page.taal)}</div>\n<div class="hero-meer">` : ''}
 ${page.calc ? `<ul class="vertrouwen" aria-label="${S.vertrouwenLabel}">
 ${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag'].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} en ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
-</ul>` : ''}
+</ul>${page.score ? scoreRegel(page.score, config.reviews.minimum) : ''}` : ''}
 ${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startCheck} ↓</a></p>
 <nav class="snel" aria-label="${S.snelLabel}"><span>${S.snelKies}</span> ${S.snel.map(([u, n]) => `<a href="${u}">${n}</a>`).join(' ')}</nav>` : ''}
 <button type="button" class="voorlees" hidden aria-pressed="false" data-stop="${S.stopLezen}">${S.leesVoor}</button>
 </div>
 </div>
 </div>
+${home && page.taal === 'nl' ? verschilHome() : ''}
 <div class="raster">
 <div class="inhoud">
 ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${forms[page.calc](page.taal)}\n</section>` : ''}
