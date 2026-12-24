@@ -14,6 +14,7 @@ on:
         description: 'Maximaal aantal beelden in deze run'
         default: '10'
   push:
+    branches: [claude/toeslagbuddy-mvp]
     paths:
       - scripts/video/uitleg-scenes.js
       - scripts/video/kaggle/beelden.py

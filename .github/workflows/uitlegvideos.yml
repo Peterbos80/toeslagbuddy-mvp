@@ -17,6 +17,7 @@ on:
         description: 'Maximaal aantal nieuwe AI-beelden (Veo) in deze run; 0 = geen'
         default: '12'
   push:
+    branches: [claude/toeslagbuddy-mvp]
     paths:
       # Nieuwe teksten: eerst "Menselijke stem maken" (stem.yml); die start deze taak daarna zelf
       - scripts/video/uitleg.js

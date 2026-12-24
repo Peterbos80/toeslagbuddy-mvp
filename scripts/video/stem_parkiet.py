@@ -68,9 +68,10 @@ class Meter:
     def meet(self, pad, tekst):
         import librosa
         import numpy as np
-        delen, _ = self.oor.transcribe(pad, language='nl', beam_size=5)
-        gehoord = ' '.join(d.text for d in delen).strip()
+        # Zelf inlezen: faster-whisper opent bestanden via PyAV, en nieuwe versies daarvan breken dat
         y, sr = librosa.load(pad, sr=16000)
+        delen, _ = self.oor.transcribe(y.astype('float32'), language='nl', beam_size=5)
+        gehoord = ' '.join(d.text for d in delen).strip()
         duur = len(y) / sr
         f0 = librosa.yin(y, fmin=65, fmax=400, sr=sr)
         rms = librosa.feature.rms(y=y)[0]
@@ -124,7 +125,7 @@ class Stem:
 
 def referentie(a):
     os.makedirs(a.uit, exist_ok=True)
-    stem, meter = Stem(), Meter()
+    stem, meter, gelukt = Stem(), Meter(), 0
     for zaad in [int(z) for z in a.zaden.split(',')]:
         pad = os.path.join(a.uit, f'stem-{zaad}.wav')
         try:
@@ -135,6 +136,9 @@ def referentie(a):
             continue
         json.dump({'zaad': zaad, **m, 'score': round(score(m), 2)}, open(pad + '.json', 'w'))
         print(json.dumps({'zaad': zaad, **m, 'score': round(score(m), 2)}, ensure_ascii=False), flush=True)
+        gelukt += 1
+    if not gelukt:
+        sys.exit('Geen enkele kandidaat gelukt')
 
 
 def kies(a):
