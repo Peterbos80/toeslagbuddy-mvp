@@ -1,8 +1,8 @@
 name: BriefBuddy, proef met het AI-model
 
-# Laat taalmodellen twaalf verzonnen verhalen netjes opschrijven en controleert of ze
-# niets verzinnen. Zonder Cloudflare-sleutel met GitHub Models (gratis, zelfde
-# soort open modellen), met sleutel met het model dat de site echt gebruikt.
+# Laat het AI-model twaalf verzonnen verhalen netjes opschrijven en controleert of het
+# niets verzint. Met de sleutel van Cloudflare op het model van de site; zonder sleutel
+# start deze taak hetzelfde open model zelf (Gemma 4, kleinere versie). Kosten: € 0.
 
 on:
   push:
@@ -16,7 +16,6 @@ on:
 
 permissions:
   contents: read
-  models: read
 
 concurrency:
   group: briefbuddy-proef
@@ -25,15 +24,34 @@ concurrency:
 jobs:
   proef:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Model starten (zonder sleutel)
+        env:
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$CLOUDFLARE_AI_TOKEN" ] && exit 0
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          for repo in unsloth/gemma-4-26B-A4B-it-GGUF ggml-org/gemma-4-26B-A4B-it-GGUF bartowski/google_gemma-4-26B-A4B-it-GGUF unsloth/gemma-3-12b-it-GGUF; do
+            pad=$(curl -sfL "https://huggingface.co/api/models/$repo/tree/main?recursive=true" | jq -r '[.[] | select(.path | test("gguf$")) | select(.path | test("mmproj|-of-") | not) | select(.size > 6e9 and .size < 13.3e9)] | sort_by(.size) | last | .path // empty') || true
+            [ -n "$pad" ] && break
+          done
+          echo "Model: $repo/$pad"; echo "LLM_NAAM=$repo/$pad" >> "$GITHUB_ENV"; echo "LLM_URL=http://127.0.0.1:8080" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/llm" && cd "$RUNNER_TEMP/llm"
+          curl -sfL --retry 3 -o model.gguf "https://huggingface.co/$repo/resolve/main/$pad"
+          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '[.assets[] | select(.name | test("bin-ubuntu-x64\\.(zip|tar\\.gz)$"))][0].browser_download_url')
+          echo "$url"; curl -sfL -o llama.pak "$url"; mkdir -p bin; case "$url" in *.zip) unzip -q llama.pak -d bin;; *) tar xzf llama.pak -C bin;; esac
+          server=$(find bin -name llama-server -type f | head -1); chmod +x "$server"
+          LD_LIBRARY_PATH=$(dirname "$server") nohup "$server" -m model.gguf -c 4096 -t 4 --jinja --reasoning-budget 0 --port 8080 > server.log 2>&1 &
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health > /dev/null && exit 0; sleep 5; done
+          tail -40 "$RUNNER_TEMP/llm/server.log"; exit 1
       - name: Proef
         env:
-          GITHUB_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
           MODELLEN: ${{ inputs.modellen }}
