@@ -44,7 +44,9 @@ jobs:
           echo "Model: $repo/$pad"; echo "LLM_NAAM=$repo/$pad" >> "$GITHUB_ENV"; echo "LLM_URL=http://127.0.0.1:8080" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/llm" && cd "$RUNNER_TEMP/llm"
           curl -sfL --retry 3 -o model.gguf "https://huggingface.co/$repo/resolve/main/$pad"
-          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '[.assets[] | select(.name | test("bin-ubuntu-x64\\.(zip|tar\\.gz)$"))][0].browser_download_url')
+          # De nieuwste release heeft soms nog geen bestanden: neem de eerste die ze wel heeft
+          url=$(gh api "repos/ggml-org/llama.cpp/releases?per_page=30" --jq '[.[].assets[] | select(.name | test("bin-ubuntu-(22.04-|24.04-)?x64[.](zip|tar[.]gz)$"))][0].browser_download_url // empty')
+          [ -n "$url" ] || { gh api "repos/ggml-org/llama.cpp/releases?per_page=3" --jq '.[].assets[].name'; echo "Geen programma gevonden"; exit 1; }
           echo "$url"; curl -sfL -o llama.pak "$url"; mkdir -p bin; case "$url" in *.zip) unzip -q llama.pak -d bin;; *) tar xzf llama.pak -C bin;; esac
           server=$(find bin -name llama-server -type f | head -1); chmod +x "$server"
           LD_LIBRARY_PATH=$(dirname "$server") nohup "$server" -m model.gguf -c 4096 -t 4 --jinja --reasoning-budget 0 --port 8080 > server.log 2>&1 &

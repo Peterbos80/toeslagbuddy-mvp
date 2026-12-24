@@ -22,14 +22,15 @@ export const ONTBREEKT = {
 // ── Afschermen: persoonsgegevens gaan er op het apparaat af en komen later terug ──
 const PATRONEN = [
   ['mail', /[^\s@,;()]+@[^\s@,;()]+\.[a-z]{2,}/gi],
-  ['rekening', /\b[A-Z]{2}\d{2}[ ]?[A-Z]{4}[ ]?(?:\d[ ]?){9,12}\b/gi],
+  ['rekening', /\b[A-Z]{2}\d{2}[ ]?[A-Z]{4}(?:[ ]?\d){9,12}\b/gi],
   ['adres', /\b[A-Z][\p{L}'.-]*(?:[ ][A-Z]?[\p{L}'.-]+){0,3}(?:straat|laan|weg|plein|kade|gracht|dijk|singel|hof|pad|steeg|markt|plantsoen|dreef)[ ]\d{1,5}[ ]?[a-zA-Z]?\b/gu],
   ['adres', /\b[\p{Lu}][\p{L}'.-]*(?:straat|laan|weg|plein|kade|gracht|dijk|singel|hof|pad|steeg|markt|plantsoen|dreef)[ ]\d{1,5}[ ]?[a-zA-Z]?\b/gu],
   ['postcode', /\b[1-9]\d{3}[ ]?[A-Z]{2}\b(?:[ ]+[A-Z][\p{L}-]+)?/gu],
-  ['telefoon', /(?:\+31|0031|\b0)[ -]?(?:\d[ -]?){8,9}\d?\b/g],
+  ['telefoon', /(?:(?:\+31|0031)(?:[ ]?\(0\))?|\b0)(?:[ -]?\d){9}\b/g],
   // Zeven of meer cijfers achter elkaar: BSN, kenmerk, klantnummer. Bedragen als 12.500 vallen er niet onder.
   ['nummer', /\b(?:[A-Z]{1,4}[ .-]?)?\d(?:[ .-]?\d){6,}(?:[ .-]?[A-Z]{1,2}[ .-]?\d*)?\b/g],
-  ['naam', /(?<=\b(?:meneer|mevrouw|dhr\.?|mevr\.?|mw\.?|heer|ik heet|mijn naam is|genaamd|heet)\s)[A-Z][\p{L}'-]+(?:[ ](?:van|de|der|den|ten|ter|el|al|[A-Z][\p{L}'-]+)){0,4}/gu],
+  // Groep 1 (de aanspreekvorm) blijft staan. Geen lookbehind: die kent Safari pas vanaf iOS 16.4
+  ['naam', /(\b(?:meneer|mevrouw|dhr\.?|mevr\.?|mw\.?|heer|ik heet|mijn naam is|genaamd|heet)\s)([A-Z][\p{L}'-]+(?:[ ](?:van|de|der|den|ten|ter|el|al|[A-Z][\p{L}'-]+)){0,4})/gu],
 ];
 
 // Datums, jaren (2025-2026) en grote bedragen zijn geen persoonsnummers
@@ -50,11 +51,16 @@ export function schermAf(tekst, eigen = []) {
     return code;
   };
   let t = String(tekst || '').replace(/[⟦⟧]/g, '').normalize('NFC');
-  // Eerst wat iemand zelf als naam of adres invulde
+  // Codes die er al staan, blijven ongemoeid
+  const buitenCodes = (f) => { t = t.split(/(⟦[a-z]+\d+⟧)/).map((d, i) => (i % 2 ? d : f(d))).join(''); };
+  // Eerst herkenbare patronen (een mailadres kan je naam bevatten), dan wat iemand zelf als
+  // naam of adres invulde, en als laatste namen na 'mevrouw' of 'ik heet'
+  for (const [soort, re] of PATRONEN) if (soort !== 'naam') buitenCodes((d) => d.replace(re, (w) => (soort === 'nummer' && GEWOON.test(w) ? w : vervang(soort)(w))));
   for (const w of eigen.flatMap((x) => [x, ...String(x || '').split(/\s+/)]).filter((x) => String(x || '').trim().length >= 3 && !/^(van|der|den|ten|ter)$/i.test(x))) {
-    t = t.replace(new RegExp(`(?<![\\p{L}\\d⟦])${ontsnap(String(w).trim())}(?![\\p{L}\\d⟧])`, 'giu'), vervang('naam'));
+    const re = new RegExp(`(^|[^\\p{L}\\d])(${ontsnap(String(w).trim())})(?![\\p{L}\\d])`, 'giu');
+    buitenCodes((d) => d.replace(re, (_, voor, eigenWoord) => voor + vervang('naam')(eigenWoord)));
   }
-  for (const [soort, re] of PATRONEN) t = t.split(/(⟦[a-z]+\d+⟧)/).map((d, i) => (i % 2 ? d : d.replace(re, (w) => (soort === 'nummer' && GEWOON.test(w) ? w : vervang(soort)(w))))).join('');
+  for (const [soort, re] of PATRONEN) if (soort === 'naam') buitenCodes((d) => d.replace(re, (_, voor, naam) => voor + vervang('naam')(naam)));
   return { tekst: t, terug };
 }
 
@@ -125,7 +131,7 @@ function getallen(tekst) {
     const n = /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(',', '.');
     for (const deel of /^\d+(\.\d+)?$/.test(n) ? [n] : n.split(/[.,]/)) uit.add(String(Number(deel)));
   }
-  for (const [w, n] of Object.entries(TELWOORD)) if (new RegExp(`(?<!\\p{L})${w}(?:en)?(?!\\p{L})`, 'u').test(t)) uit.add(String(n));
+  for (const [w, n] of Object.entries(TELWOORD)) if (new RegExp(`(?:^|[^\\p{L}])${w}(?:en)?(?!\\p{L})`, 'u').test(t)) uit.add(String(n));
   return uit;
 }
 
@@ -133,7 +139,7 @@ function getallen(tekst) {
 function maandenIn(tekst) {
   const t = String(tekst).toLowerCase();
   const uit = new Set();
-  MAANDEN.forEach((m, i) => { if (new RegExp(`(?<!\\p{L})(${m}|${KORT[i]}\\.?)(?!\\p{L})`, 'u').test(t)) uit.add(i + 1); });
+  MAANDEN.forEach((m, i) => { if (new RegExp(`(?:^|[^\\p{L}])(${m}|${KORT[i]}\\.?)(?!\\p{L})`, 'u').test(t)) uit.add(i + 1); });
   for (const m of t.matchAll(/\b\d{1,2}[-/](\d{1,2})(?:[-/]\d{2,4})?\b/g)) uit.add(Number(m[1]));
   return uit;
 }
@@ -167,9 +173,9 @@ export function bezwaren(verhaal, tekst, terug = {}) {
   const codes = t.match(/⟦[^⟧]*⟧/g) || [];
   if (codes.some((c) => !(c in terug) && !bron.includes(c)) || /[⟦⟧]/.test(t.replace(/⟦[a-z]+\d+⟧/g, ''))) fout.push('onbekende code');
   // Namen midden in een zin die niet in het verhaal staan
-  const namen = [...t.matchAll(/(?<=[\p{Ll},;:)⟧]\s)\p{Lu}[\p{L}'-]{2,}/gu)].map((m) => m[0]).filter((n) => !BEKEND.has(n) && !zin(bron).includes(zin(n)) && !Object.values(WIE).some((w) => w.includes(n)));
+  const namen = [...t.matchAll(/[\p{Ll},;:)⟧]\s(?=(\p{Lu}[\p{L}'-]{2,}))/gu)].map((m) => m[1]).filter((n) => !BEKEND.has(n) && !zin(bron).includes(zin(n)) && !Object.values(WIE).some((w) => w.includes(n)));
   if (namen.length) fout.push(`naam niet uit het verhaal: ${namen[0]}`);
-  if (!/(?<!\p{L})(ik|mijn|mij|me|wij|ons|onze)(?!\p{L})/iu.test(t)) fout.push('niet in de ik-vorm');
+  if (!/(?:^|[^\p{L}])(ik|mijn|mij|me|wij|ons|onze)(?!\p{L})/iu.test(t)) fout.push('niet in de ik-vorm');
   return fout;
 }
 
