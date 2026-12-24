@@ -19,8 +19,8 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.5.8",
-    "axe-core": "^4.13.0",
-    "playwright": "^1.56.1"
+    "@electric-sql/pglite": "^0.6.3",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1"
   }
 }
