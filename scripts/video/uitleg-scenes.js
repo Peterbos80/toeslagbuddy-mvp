@@ -92,7 +92,7 @@ ${regel('document', 'groen', 'Notitie voor het dossier', 'Klaar om te kopiëren'
     kleurTekst: '#1f63b5',
     scenes: [
       {
-        tekst: 'Als zzp’er schommelt je winst. En daarmee je toeslag. Een te hoog voorschot merk je pas als je moet terugbetalen.',
+        tekst: 'Heb je een eigen bedrijf? Dan schommelt je winst, en daarmee je toeslag. Een te hoog voorschot merk je pas als je moet terugbetalen.',
         film: 'A freelance designer working at a home office desk by a window with a laptop and sketches, natural daylight, slow push-in, seen from the side.',
         stock: ['freelancer laptop', 'home office man', 'man working laptop', 'man laptop home'],
         beeld: `<div class="titel smal"><p class="etiket in">Toeslagbewaker</p><h1 class="in" style="animation-delay:.3s">Wisselend inkomen, <em>zeker</em> van je toeslag</h1></div>`,
