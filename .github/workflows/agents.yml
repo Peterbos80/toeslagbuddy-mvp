@@ -15,6 +15,10 @@ on:
         description: Ook meteen het weekrapport maken
         type: boolean
         default: false
+      controle:
+        description: Alleen controleren wat er werkt (leest, verandert niets)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,7 +30,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  controle:
+    if: ${{ inputs.controle }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Wat werkt er echt?
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: node agents/controle.js --bronnen
+
   orkestrator:
+    if: ${{ !inputs.controle }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
