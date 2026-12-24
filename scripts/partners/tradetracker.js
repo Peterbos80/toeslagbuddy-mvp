@@ -28,18 +28,32 @@ export const ONDERWERPEN = {
   // past: moet in naam, url of categorie staan; staat het alleen in de omschrijving,
   // dan moet ook de categorie bij 'branche' passen (anders tellen webshops die
   // toevallig 'energie' of 'internet' noemen ook mee)
-  zorgverzekering: { zoek: ['zorgverzekering', 'zorgverzekeringen'], past: /zorgverzeker|zorgpolis|ziektekosten|basisverzekering|zorgvergelijk/i, branche: /verzeker|insurance|zorg|financ|vergelijk/i },
+  zorgverzekering: { zoek: ['zorgverzekering', 'zorgverzekeringen', 'zorgverzekeraar'], past: /zorgverzeker|zorgpolis|ziektekosten|basisverzekering|zorgvergelijk/i, branche: /verzeker|insurance|zorg|financ|vergelijk/i },
   energie: { zoek: ['energie', 'energieleverancier'], past: /energie|stroom|energiecontract|groene stroom/i, branche: /energie|nuts|utilit|vergelijk|duurzaam/i },
   verduurzamen: { zoek: ['warmtepomp', 'isolatie', 'zonnepanelen'], past: /warmtepomp|isolatie|isoler|spouwmuur|verduurzam|zonnepane|thuisbatterij/i, branche: /energie|duurzaam|wonen|huis|bouw|klus|vergelijk/i },
   internet: { zoek: ['internet', 'glasvezel'], past: /internet|glasvezel|tv[- ]?abonnement|wifi/i, branche: /telecom|internet|mobiel|telefo|tv\b|vergelijk/i },
+  mobiel: { zoek: ['sim only', 'mobiel abonnement'], past: /sim[- ]?only|mobiel(?:e)? abonnement|prepaid sim/i, branche: /telecom|mobiel|telefo|vergelijk/i },
+  verzekeringen: { zoek: ['autoverzekering', 'woonverzekering', 'aansprakelijkheidsverzekering'], past: /autoverzeker|inboedelverzeker|woonverzeker|opstalverzeker|aansprakelijkheidsverzeker|verzekering(?:en)? vergelijk/i, branche: /verzeker|insurance|financ|vergelijk/i },
+  laadpaal: { zoek: ['laadpaal', 'laadstation'], past: /laadpa(?:al|len)|laadstation|thuislade/i, branche: /energie|auto|duurzaam|elektr|wonen/i },
+  verhuizen: { zoek: ['verhuizen', 'verhuisbedrijf'], past: /verhuisbedrij|verhuisoffert|verhuizer|verhuisdoz|verhuisservice|verhuizen/i, branche: /verhui|wonen|huis|dienst|vergelijk/i },
+  testament: { zoek: ['testament', 'notaris'], past: /testament|notaris|levenstestament/i, branche: /notaris|jurid|financ|dienst|recht/i },
   kinderopvang: { zoek: ['kinderopvang'], past: /kinderopvang|gastouder|bso\b|buitenschoolse/i, branche: /kinderopvang|opvang|onderwijs|gezin/i },
   boekhouden: { zoek: ['boekhouden', 'boekhoudprogramma'], past: /boekhoud|facturatie|facturen|administratie/i, branche: /software|zakelijk|b2b|financ|administratie/i },
   belastinghulp: { zoek: ['belastingaangifte', 'aangifte'], past: /aangifte|belastingaangifte|belastinghulp|belastingadvies/i, branche: /financ|belasting|advies|dienst/i },
 };
-// Nooit, ook niet als de commissie hoog is
-export const UITGESLOTEN = /casino|gokken|\bgok|wedden|betting|poker|loterij|lening|krediet|geld lenen|flitskrediet|minilening|creditcard|crypto|bitcoin|forex|trading|beleggen|aandelen|dating|erotiek|adult|sexy/i;
-const MAX_PER_ONDERWERP = 2;
-const MAX_AANMELDINGEN_PER_RUN = 8;
+// Nooit, ook niet als de commissie hoog is. Let op: 'lening' zit ook in 'dienstverlening' en
+// 'zorgverlening'; die mogen wél (daardoor vielen tot 24-12-2026 alle zorgverzekeraars af).
+export const UITGESLOTEN = /casino|gokken|\bgok|\bwedden|betting|poker|loterij|(?<!ver)lening|krediet|geld lenen|creditcard|crypto|bitcoin|forex|trading|beleggen|aandelen|dating|erotiek|\badult|sexy/i;
+// Staat het alleen in de lange omschrijving ('betaal met creditcard', 'ook leningen vergelijken'),
+// dan tellen alleen de echt foute branches
+export const UITGESLOTEN_TEKST = /casino|gokken|\bgokje|betting|poker|flitskrediet|minilening|geld lenen|crypto|forex|erotiek|sexy/i;
+// Vergelijkers eerst: daar ziet de bezoeker meer dan één aanbieder
+export const VERGELIJKER = /vergelijk|independer|pricewise|zorgkiezer|zorgwijzer|geld\.nl|poliswijzer|gaslicht\.com|overstappen\.nl|easyswitch|keuze\.nl|united consumers|bellen\.com|breedbandwinkel/i;
+// Hoeveel aanmeldingen tegelijk lopen. Adverteerders keuren een nieuwe site vaak niet of laat goed,
+// dus met 2 per onderwerp bleef alles wachten op die 2.
+export const MAX_PER_ONDERWERP = 6;
+export const MAX_AANMELDINGEN_PER_RUN = 25;
+export const MAX_OPTIES = 3;
 
 // ── SOAP ──
 const xmlEsc = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]);
@@ -200,25 +214,45 @@ export function actief(c, vandaag = new Date()) {
 /** Per onderwerp de beste campagnes: passend, niet uitgesloten, actief, hoogste vergoeding eerst. */
 export function kies(campagnes, onderwerp, vandaag = new Date()) {
   const o = ONDERWERPEN[onderwerp];
+  const kern = (c) => [c.name, c.URL, categorieVan(c)].filter(Boolean).join(' ');
   return campagnes
-    .filter((c) => c && c.ID && pastBij(c, o) && !UITGESLOTEN.test(tekstVanCampagne(c)) && actief(c, vandaag))
+    .filter((c) => c && c.ID && pastBij(c, o) && !UITGESLOTEN.test(kern(c)) && !UITGESLOTEN_TEKST.test(tekstVanCampagne(c)) && actief(c, vandaag))
     .sort((a, b) => vergoeding(b) - vergoeding(a) || String(a.name).localeCompare(String(b.name)));
+}
+
+/** Eén hoofdlink (liefst een vergelijker) en hooguit twee andere aanbieders. Invoer staat al op volgorde van vergoeding. */
+export function maakLink(goed) {
+  const lijst = goed.filter((g) => veiligeLink(g.url)).sort((a, b) => VERGELIJKER.test(b.naam) - VERGELIJKER.test(a.naam));
+  if (!lijst.length) return null;
+  const [eerste, ...rest] = lijst;
+  const uit = { url: eerste.url, campagne: eerste.naam, id: Number(eerste.id), vergelijker: VERGELIJKER.test(eerste.naam) };
+  if (rest.length) uit.opties = rest.slice(0, MAX_OPTIES - 1).map((g) => ({ url: g.url, campagne: g.naam, id: Number(g.id) }));
+  return uit;
+}
+
+/** Tellingen per onderwerp voor het logboek (openbaar): alleen aantallen, geen namen van afwijzingen. */
+export function overzicht(perOnderwerp) {
+  return Object.entries(perOnderwerp).map(([k, v]) => `${k}: ${v.passend} passend, ${v.goed} goedgekeurd, ${v.wacht} in behandeling, ${v.af} afgewezen, ${v.nieuw} nog niet aangemeld`);
 }
 
 /** Wat te doen: welke aanmelden, en welke link per onderwerp (goedgekeurd, hoogste vergoeding). */
 export function plan(campagnes, vandaag = new Date()) {
   const aanmelden = [];
   const links = {};
+  const stand = {};
   for (const onderwerp of Object.keys(ONDERWERPEN)) {
     const passend = kies(campagnes, onderwerp, vandaag);
+    const telt = (st) => passend.filter((c) => (c.info?.assignmentStatus || 'notsignedup') === st).length;
+    stand[onderwerp] = { passend: passend.length, goed: telt('accepted'), wacht: telt('pending'), af: telt('rejected'), nieuw: telt('notsignedup') };
     const goed = passend.filter((c) => c.info?.assignmentStatus === 'accepted' && c.info?.trackingURL);
-    if (goed.length) links[onderwerp] = { url: goed[0].info.trackingURL, campagne: goed[0].name, id: Number(goed[0].ID) };
+    const link = maakLink(goed.map((c) => ({ url: c.info.trackingURL, naam: c.name, id: c.ID })));
+    if (link) links[onderwerp] = link;
     const lopend = passend.filter((c) => ['accepted', 'pending'].includes(c.info?.assignmentStatus)).length;
-    for (const c of passend.filter((c) => (c.info?.assignmentStatus || 'notsignedup') === 'notsignedup').slice(0, Math.max(0, MAX_PER_ONDERWERP - lopend))) {
+    for (const c of passend.filter((c) => (c.info?.assignmentStatus || 'notsignedup') === 'notsignedup').sort((a, b) => VERGELIJKER.test(b.name) - VERGELIJKER.test(a.name)).slice(0, Math.max(0, MAX_PER_ONDERWERP - lopend))) {
       if (!aanmelden.some((a) => a.id === Number(c.ID))) aanmelden.push({ id: Number(c.ID), naam: c.name, onderwerp });
     }
   }
-  return { aanmelden: aanmelden.slice(0, MAX_AANMELDINGEN_PER_RUN), links };
+  return { aanmelden: aanmelden.slice(0, MAX_AANMELDINGEN_PER_RUN), links, stand };
 }
 
 // Alleen https-links van TradeTracker zelf of van de adverteerder; nooit iets vreemds in de site
@@ -278,6 +312,7 @@ async function main() {
   const campagnes = [...gezien.values()];
   const p = plan(campagnes);
   console.log(`${campagnes.length} campagnes bekeken voor site ${site}`);
+  for (const r of overzicht(p.stand)) console.log(`· ${r}`);
   for (const a of p.aanmelden) {
     if (droog) {
       console.log(`(droog) zou aanmelden: ${a.naam} [${a.onderwerp}]`);

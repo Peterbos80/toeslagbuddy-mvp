@@ -8,6 +8,7 @@ import {
   maakVerifier, maakChallenge, autorisatieUrl, versleutel, ontsleutel, schoon, maakClient,
   normaliseer, kies, plan, actief, trackingLink, feedLink, vergoedingen, kiesMedia, voerUit, bestanden, DAISYCON,
 } from '../scripts/partners/daisycon.js';
+import { MAX_PER_ONDERWERP, MAX_AANMELDINGEN_PER_RUN } from '../scripts/partners/tradetracker.js';
 import { koppelPartners } from '../src/site/partners.js';
 
 const SLEUTEL = 'een-lang-geheim-wachtwoord-123';
@@ -115,17 +116,16 @@ test('daisycon: kiest passende programma\'s, nooit leningen of gokken, hoogste v
   const p = plan(lijst, VANDAAG);
   assert.deepEqual(p.aanmelden.map((a) => a.id), [2, 1]);
   assert.ok(!p.aanmelden.some((a) => [3, 4, 6, 7, 8].includes(a.id)), 'geen lening, verlopen, toekomstig, afgewezen of casino');
-  assert.deepEqual(p.links.energie, { url: 'https://ds1.nl/c/?si=5&li=1&wi=42&ws=', campagne: 'Energie Direct', id: 5 });
+  assert.deepEqual(p.links.energie, { url: 'https://ds1.nl/c/?si=5&li=1&wi=42&ws=', campagne: 'Energie Direct', id: 5, vergelijker: false });
   assert.equal(p.links.internet, undefined, 'afgewezen programma geeft geen link');
 });
 
-test('daisycon: max 2 per onderwerp (lopende tellen mee) en max 8 per run', () => {
-  const veel = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, naam: `P${i + 1}`, tekst: ['zorgverzekering', 'energie', 'internet', 'kinderopvang', 'boekhouden', 'belastingaangifte'][i % 6], status: '', url: '', vergoeding: i, programmaStatus: 'active' }));
+test('daisycon: aanmeldingen begrensd per onderwerp (lopende tellen mee) en per run', () => {
+  const veel = Array.from({ length: 60 }, (_, i) => ({ id: i + 1, naam: `P${i + 1}`, tekst: ['zorgverzekering', 'energie', 'internet', 'kinderopvang', 'boekhouden', 'belastingaangifte'][i % 6], status: '', url: '', vergoeding: i, programmaStatus: 'active' }));
   const p = plan(veel, VANDAAG);
-  assert.equal(p.aanmelden.length, 8);
-  for (const o of ['zorgverzekering', 'energie']) assert.ok(p.aanmelden.filter((a) => a.onderwerp === o).length <= 2);
-  veel[0].status = 'open';
-  veel[6].status = 'approved';
+  assert.equal(p.aanmelden.length, MAX_AANMELDINGEN_PER_RUN);
+  for (const o of ['zorgverzekering', 'energie']) assert.ok(p.aanmelden.filter((a) => a.onderwerp === o).length <= MAX_PER_ONDERWERP);
+  for (let i = 0; i < MAX_PER_ONDERWERP; i++) veel[i * 6].status = i % 2 ? 'open' : 'approved';
   const q = plan(veel, VANDAAG);
   assert.equal(q.aanmelden.filter((a) => a.onderwerp === 'zorgverzekering').length, 0);
 });
@@ -215,7 +215,7 @@ test('daisycon: koppelen in twee stappen, daarna een volledige run met nieuwe re
   assert.ok(regels.some((r) => /✗ Zorgvergelijker Klein: .*HTTP 400/.test(r)));
   assert.equal(api.verzoeken.find((v) => v.sleutel === 'GET /publishers/11/programs').query.placeholder_media_id, '42');
   const uit = JSON.parse(readFileSync(f.uit, 'utf8'));
-  assert.deepEqual(uit, { bijgewerkt: '2026-12-22', links: { energie: { url: 'https://ds1.nl/c/?si=5&li=1&wi=42&ws=', campagne: 'Energie Direct', id: 5 } } });
+  assert.deepEqual(uit, { bijgewerkt: '2026-12-22', links: { energie: { url: 'https://ds1.nl/c/?si=5&li=1&wi=42&ws=', campagne: 'Energie Direct', id: 5, vergelijker: false } }, media: 42, tools: {} });
   assert.ok(!api.verzoeken.some((v) => /transactions|statistics|financial|clicks/.test(v.url)), 'nooit opbrengsten of transacties opvragen');
   assert.ok(!regels.join('\n').match(/at-\d|rt-\d|code-abc/), 'geen tokens in de log');
 
@@ -278,4 +278,24 @@ test('daisycon: alleen Nederlandse campagnes, geen Belgische of Duitse', async (
   assert.equal(nederlands({ naam: 'Energie Direct', tekst: 'Energie Direct energiedirect.nl stroom en gas' }), true);
   assert.equal(nederlands({ naam: 'Budget Energie', tekst: 'Budget Energie budgetenergie.nl' }), true);
   assert.equal(nederlands({ naam: 'BEN mobiel', tekst: 'BEN ben.nl sim only' }), true, 'BEN is geen landcode');
+});
+
+test('daisycon: "dienstverlening" is geen lening; een lening in de naam of categorie blijft uitgesloten', () => {
+  const lijst = normaliseer([
+    prog(21, 'Zorgverzekeraar A', { omschrijving: 'Goede dienstverlening en zorgverlening. Betaal met creditcard.' }),
+    prog(22, 'Zorgverzekering plus lening', { omschrijving: 'zorgverzekering' }),
+    prog(23, 'Webshop', { omschrijving: 'Bestel via internet, met zorgverzekering als cadeau' }),
+  ], { mediaId: 42 });
+  assert.deepEqual(kies(lijst, 'zorgverzekering', VANDAAG).map((p) => p.id), [21]);
+});
+
+test('daisycon: vergelijker krijgt voorrang als hoofdlink, andere aanbieders als opties', () => {
+  const ab = [{ status: 'approved', program_ids: [31, 32, 33, 34] }];
+  const lijst = normaliseer([prog(31, 'Energie Een'), prog(32, 'Daisycon: Energievergelijker NL'), prog(33, 'Energie Drie'), prog(34, 'Energie Vier')], { abonnementen: ab, commissies: [{ program_id: 31, compensations: [{ amount: 90 }] }], mediaId: 42 });
+  const p = plan(lijst, VANDAAG);
+  assert.equal(p.links.energie.id, 32);
+  assert.equal(p.links.energie.vergelijker, true);
+  assert.deepEqual(p.links.energie.opties.map((o) => o.id), [31, 33]);
+  assert.deepEqual(p.tools, { energie: 32 });
+  assert.equal(p.stand.energie.goed, 4);
 });

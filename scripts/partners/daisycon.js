@@ -35,14 +35,12 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileS
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, createHash, createCipheriv, createDecipheriv, scryptSync } from 'node:crypto';
-import { ONDERWERPEN, UITGESLOTEN, veiligeLink } from './tradetracker.js';
+import { ONDERWERPEN, UITGESLOTEN, UITGESLOTEN_TEKST, MAX_PER_ONDERWERP, MAX_AANMELDINGEN_PER_RUN, VERGELIJKER, maakLink, overzicht, veiligeLink } from './tradetracker.js';
 
 export { ONDERWERPEN, UITGESLOTEN, veiligeLink };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 export const MAP = join(ROOT, 'data/partners');
-const MAX_PER_ONDERWERP = 2;
-const MAX_AANMELDINGEN_PER_RUN = 8;
 const MAX_FEED_PROGRAMMAS = 25;
 
 // ── Adressen van Daisycon ──
@@ -288,6 +286,8 @@ export function normaliseer(programmas, { abonnementen = [], commissies = [], ca
     return {
       id: Number(p.id),
       naam: String(p.name || ''),
+      kern: [p.name, p.display_url, categorie].filter(Boolean).join(' '),
+      categorie,
       tekst: [p.name, p.display_url, omschrijving, categorie].filter(Boolean).join(' '),
       status: status.get(String(p.id)) || '',
       url: trackingLink(p.url, mediaId),
@@ -299,6 +299,14 @@ export function normaliseer(programmas, { abonnementen = [], commissies = [], ca
     };
   });
 }
+
+// Namen van de vergelijkers van Daisycon zelf
+export const TOOLS = {
+  zorgverzekering: /^daisycon:.*zorg/i,
+  energie: /^daisycon:.*energie/i,
+  internet: /^daisycon:.*(alles[- ]?in[- ]?(één|een|1)|all[- ]?in[- ]?one|internet)/i,
+  mobiel: /^daisycon:.*sim[- ]?only/i,
+};
 
 // ── Keuze (zelfde regels als TradeTracker) ──
 export function actief(p, vandaag = new Date()) {
@@ -313,11 +321,14 @@ const ANDER_LAND_CODE = /(^|[\s\-–(/])(BE|DE|AT|CH|FR|UK|GB|ES|IT|PL|DK|SE|NO|
 const ANDER_LAND = /\b(belgi[eë]|belgique|belgium|vlaanderen|wallonie|deutschland|duitsland|österreich|france|frankrijk|espa[nñ]a|united kingdom)\b|\.(be|de|fr|at|ch|es|it|co\.uk|pl|dk|se)(\/|\s|$)/i;
 export const nederlands = (p) => !ANDER_LAND_CODE.test(p.naam || '') && !ANDER_LAND.test(p.tekst || '');
 
+// Naam, webadres of categorie telt; staat het alleen in de omschrijving, dan moet de branche kloppen
+const pastBij = (p, o) => o.past.test(p.kern ?? p.tekst) || (o.past.test(p.tekst) && !!o.branche && o.branche.test(p.categorie || ''));
+
 /** Per onderwerp de beste programma's: passend, Nederlands, niet uitgesloten, actief, hoogste vergoeding eerst. */
 export function kies(programmas, onderwerp, vandaag = new Date()) {
   const o = ONDERWERPEN[onderwerp];
   return programmas
-    .filter((p) => p && p.id && o.past.test(p.tekst) && !UITGESLOTEN.test(p.tekst) && nederlands(p) && actief(p, vandaag))
+    .filter((p) => p && p.id && pastBij(p, o) && !UITGESLOTEN.test(p.kern ?? p.tekst) && !UITGESLOTEN_TEKST.test(p.tekst) && nederlands(p) && actief(p, vandaag))
     .sort((a, b) => b.vergoeding - a.vergoeding || a.naam.localeCompare(b.naam));
 }
 
@@ -325,17 +336,29 @@ export function kies(programmas, onderwerp, vandaag = new Date()) {
 export function plan(programmas, vandaag = new Date()) {
   const aanmelden = [];
   const links = {};
+  const stand = {};
   for (const onderwerp of Object.keys(ONDERWERPEN)) {
     const passend = kies(programmas, onderwerp, vandaag);
     const goed = passend.filter((p) => p.status === 'approved' && p.url);
-    if (goed.length) links[onderwerp] = { url: goed[0].url, campagne: goed[0].naam, id: goed[0].id };
+    const link = maakLink(goed);
+    if (link) links[onderwerp] = link;
+    const telt = (...st) => passend.filter((x) => st.includes(x.status)).length;
+    stand[onderwerp] = { passend: passend.length, goed: telt('approved'), wacht: telt('open'), af: telt('disapproved', 'canceled'), nieuw: telt('') };
     const lopend = passend.filter((p) => ['approved', 'open'].includes(p.status)).length;
     // Afgewezen of opgezegd: niet opnieuw aanmelden (respecteer de keuze van de adverteerder)
-    for (const p of passend.filter((x) => !x.status).slice(0, Math.max(0, MAX_PER_ONDERWERP - lopend))) {
+    // (vergelijkers eerst: die werken ook als vergelijker op onze eigen pagina's)
+    for (const p of passend.filter((x) => !x.status).sort((a, b) => VERGELIJKER.test(b.naam) - VERGELIJKER.test(a.naam)).slice(0, Math.max(0, MAX_PER_ONDERWERP - lopend))) {
       if (!aanmelden.some((a) => a.id === p.id)) aanmelden.push({ id: p.id, naam: p.naam, onderwerp });
     }
   }
-  return { aanmelden: aanmelden.slice(0, MAX_AANMELDINGEN_PER_RUN), links };
+  // Vergelijkers van Daisycon zelf die op onze eigen pagina kunnen staan (src/site/vergelijkers.js):
+  // alleen tonen als het programma is goedgekeurd, anders levert een overstap niets op
+  const tools = {};
+  for (const [k, re] of Object.entries(TOOLS)) {
+    const t = programmas.find((p) => re.test(p.naam) && nederlands(p) && actief(p, vandaag) && p.status === 'approved');
+    if (t) tools[k] = Number(t.id);
+  }
+  return { aanmelden: aanmelden.slice(0, MAX_AANMELDINGEN_PER_RUN), links, stand, tools };
 }
 
 /** De media (website) kiezen: actief en goedgekeurd, bij voorkeur toeslagbuddy.nl. */
@@ -431,6 +454,7 @@ export async function voerUit({ argv = process.argv.slice(2), env = process.env,
   const programmas = normaliseer(ruw, { abonnementen, commissies, categorieen, mediaId: media });
   const p = plan(programmas, vandaag);
   log(`${programmas.length} programma's bekeken voor media ${media}`);
+  for (const r of overzicht(p.stand)) log(`· ${r}`);
 
   for (const a of p.aanmelden) {
     if (droog) {
@@ -476,11 +500,13 @@ export async function voerUit({ argv = process.argv.slice(2), env = process.env,
 
   if (droog) return { gedaan: true, plan: p, links };
   const oud = lees(f.uit) ? JSON.parse(lees(f.uit)) : {};
-  if (JSON.stringify(oud.links || {}) === JSON.stringify(links)) {
+  // media en tools: voor de vergelijkers op onze eigen pagina's (het media-ID staat ook in elke link)
+  const nieuw = { links, media, tools: p.tools };
+  if (JSON.stringify({ links: oud.links || {}, media: oud.media, tools: oud.tools }) === JSON.stringify(nieuw)) {
     log('Links ongewijzigd.');
     return { gedaan: true, plan: p, links };
   }
-  schrijf(f.uit, JSON.stringify({ bijgewerkt: vandaag.toISOString().slice(0, 10), links }, null, 1) + '\n');
+  schrijf(f.uit, JSON.stringify({ bijgewerkt: vandaag.toISOString().slice(0, 10), ...nieuw }, null, 1) + '\n');
   log('✓ data/partners/daisycon.json bijgewerkt');
   return { gedaan: true, plan: p, links };
 }

@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # na nieuwe links de site publiceren
 
 concurrency:
   group: partners
@@ -51,14 +52,21 @@ jobs:
       # Altijd bewaren: de versleutelde Daisycon-token is na elke run vervangen
       - name: Nieuwe links en koppeling bewaren
         if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "toeslagbuddy-partners"
           git config user.email "partners@users.noreply.github.com"
           mkdir -p data/partners && git add -A -- data/partners
           git diff --cached --quiet && { echo "Niets te bewaren"; exit 0; }
+          LINKS=nee; git diff --cached --name-only | grep -q '\.json$' && LINKS=ja
           git commit -q -m "Partners: links bijgewerkt $(date +%F)"
           for poging in 1 2 3 4 5; do
-            git pull --rebase -q origin "${{ github.ref_name }}" && git push && exit 0
+            if git pull --rebase -q origin "${{ github.ref_name }}" && git push; then
+              # Nieuwe of andere links: meteen publiceren (met alle tests), niet wachten tot morgen
+              if [ "$LINKS" = ja ]; then gh workflow run pages.yml --ref "${{ github.ref_name }}"; fi
+              exit 0
+            fi
             echo "Push mislukt (poging $poging), opnieuw over $((poging * 10)) s"; sleep $((poging * 10))
           done
           exit 1
