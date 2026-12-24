@@ -3,7 +3,7 @@
 // zonder JavaScript-fouten en zonder horizontaal scrollen op een telefoon.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, zetThema } from './helpers.js';
 
 let s;
 const fouten = [];
@@ -58,7 +58,7 @@ test('toegankelijk (WCAG 2.1 AA), licht en donker, met een uitleg in beeld', asy
   await p.getByRole('button', { name: 'Leg mijn brief uit' }).click();
   await p.addScriptTag({ content: axeBron });
   for (const scheme of ['light', 'dark']) {
-    await p.emulateMedia({ colorScheme: scheme });
+    await zetThema(p, scheme);
     const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
     assert.deepEqual(r.violations.map((v) => `${scheme}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`), []);
   }

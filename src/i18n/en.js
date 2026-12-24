@@ -28,6 +28,7 @@ export default {
     ],
     sectiemenu: 'Menu of this section',
     groterLezen: 'Larger text',
+    donker: 'Dark mode',
     hulplijnen: 'Not the government. Free help: BelastingTelefoon <a href="tel:08000543">0800 0543</a> · Geldfit <a href="tel:08008115">0800 8115</a>',
     slogan: 'From check to sorted',
     nietVerwarren: 'Dutch help with benefits, official letters and fixed costs. A private initiative, not affiliated with Dienst Toeslagen or with other websites that have “Buddy” in their name.',

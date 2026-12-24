@@ -18,7 +18,7 @@ export const OG_EXTENSIE = 'png';
 export const OG_KWALITEIT = 90;
 
 // Kleur en label per onderdeel (zelfde accenten als de site)
-export const OG_KLEUR = { toeslagen: '#d9a441', nieuws: '#d9a441', familie: '#c2643a', deals: '#b98abd', pro: '#8fb8e0', zzp: '#8fb8e0' };
+export const OG_KLEUR = { toeslagen: '#ffc83d', nieuws: '#ffc83d', familie: '#ff9b7d', deals: '#dcb0ea', pro: '#8fc1f2', zzp: '#8fc1f2' };
 export const OG_LABEL = { toeslagen: 'Toeslagen', nieuws: 'Nieuws', familie: 'Familie', deals: 'Besparen', pro: 'Professionals', zzp: 'Zzp' };
 
 // '/familie/gids/wat-kost-een-verpleeghuis/' → 'familie-gids-wat-kost-een-verpleeghuis.jpg'
@@ -117,20 +117,21 @@ export function ogStijl(fonts) {
   return `@font-face { font-family: Fraunces; src: url(data:font/woff2;base64,${fonts.fraunces}) format('woff2'); font-weight: 100 900; }
 @font-face { font-family: Figtree; src: url(data:font/woff2;base64,${fonts.figtree}) format('woff2'); font-weight: 300 900; }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; background: #14211e; color: #f4efe6; font-family: Figtree, sans-serif; position: relative; overflow: hidden; }
-.gloed { position: absolute; width: 760px; height: 760px; border-radius: 50%; right: -260px; top: -300px; background: var(--k); opacity: .28; filter: blur(60px); }
-.gloed.twee { right: auto; left: -340px; top: auto; bottom: -460px; background: #1f6b5a; opacity: .7; }
+body { width: 1200px; height: 630px; background: linear-gradient(180deg, #cfe7fb, #f4faff 75%); color: #12283c; font-family: Figtree, sans-serif; position: relative; overflow: hidden; }
+.gloed { position: absolute; width: 760px; height: 760px; border-radius: 50%; right: -260px; top: -300px; background: var(--k); opacity: .45; filter: blur(60px); }
+.gloed.twee { right: auto; left: -340px; top: auto; bottom: -460px; background: #7fd9b9; opacity: .4; }
 .in { position: absolute; inset: 0; padding: 64px 72px; display: flex; flex-direction: column; }
 .merk { display: flex; align-items: center; gap: 14px; font-family: Fraunces, serif; font-size: 34px; font-weight: 600; }
-.merk span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: #1f6b5a; font-family: Figtree, sans-serif; font-weight: 800; font-size: 30px; }
-.label { margin-left: auto; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #14211e; background: var(--k); padding: 9px 20px; border-radius: 99px; }
+.merk span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: #0b7a5e; color: #fff; font-family: Figtree, sans-serif; font-weight: 800; font-size: 30px; position: relative; }
+.merk span::after { content: ''; position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 50%; background: #ffc83d; border: 3px solid #fff; }
+.label { margin-left: auto; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #12283c; background: var(--k); padding: 9px 20px; border-radius: 99px; }
 h1 { font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100; font-weight: 560; font-size: var(--kop, 78px); line-height: 1.04; letter-spacing: -.025em; margin-top: auto; max-width: 980px; text-wrap: balance; }
-h1 em { font-style: italic; font-weight: 480; color: var(--k); }
-p { font-size: 30px; line-height: 1.35; color: #cfd8d3; margin-top: 22px; max-width: 900px; }
+h1 em { font-style: normal; background: linear-gradient(transparent 64%, #ffd968 64% 92%, transparent 92%); }
+p { font-size: 30px; line-height: 1.35; color: #3f5367; margin-top: 22px; max-width: 900px; }
 p.lang { font-size: 26px; max-width: 980px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 ul { list-style: none; padding: 0; display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; align-items: center; }
-li { font-size: 21px; font-weight: 600; padding: 10px 20px; border-radius: 99px; border: 1.5px solid rgb(255 255 255 / 22%); background: rgb(255 255 255 / 6%); }
-li.adres { border: 0; background: none; padding: 10px 0; color: #9fb1aa; font-weight: 600; margin-right: auto; }`;
+li { font-size: 21px; font-weight: 600; padding: 10px 20px; border-radius: 99px; border: 1.5px solid #bcd9f0; background: #fff; }
+li.adres { border: 0; background: none; padding: 10px 0; color: #075a45; font-weight: 600; margin-right: auto; }`;
 }
 
 export function ogInhoud(k) {

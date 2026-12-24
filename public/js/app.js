@@ -161,7 +161,7 @@ function kaart(naam, r, extra = '') {
   }
   return `<div class="resultaat"><h3>${naam}</h3>
 <p class="bedrag"><span data-telop="${r.perMaand}" data-dec="${Number.isInteger(r.perMaand) ? 0 : 2}">${euro(r.perMaand, Number.isInteger(r.perMaand) ? 0 : 2)}</span> <small>${T.perMaand}</small></p>
-<p class="subtiel">${T.perJaarIndicatie(euro(r.perJaar), r.jaar || REKENJAAR)}</p>${bedragenNoot(r)}${extra}</div>`;
+<p class="subtiel">${T.perJaarIndicatie(euro(r.perMaand * 12), r.jaar || REKENJAAR)}</p>${bedragenNoot(r)}${extra}</div>`;
 }
 
 // Geanimeerde balken: welk deel van het totaal komt uit welke toeslag

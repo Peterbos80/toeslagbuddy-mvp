@@ -613,3 +613,22 @@ test('klikken voordat de code geladen is zet nooit invoer in het webadres', asyn
   }
   await ctx.close();
 });
+
+test('licht is de standaard, ook als het apparaat donker staat; donker is een eigen keuze', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+  const p = await ctx.newPage();
+  const achtergrond = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await p.goto(s.basis + '/');
+  assert.equal(await achtergrond(), 'rgb(255, 255, 255)');
+  const knop = p.getByRole('button', { name: 'Donkere weergave' });
+  assert.equal(await knop.getAttribute('aria-pressed'), 'false');
+  await knop.click();
+  assert.equal(await knop.getAttribute('aria-pressed'), 'true');
+  assert.equal(await achtergrond(), 'rgb(15, 28, 40)');
+  await p.goto(s.basis + '/zorgtoeslag-berekenen/');
+  assert.equal(await achtergrond(), 'rgb(15, 28, 40)');
+  await p.getByRole('button', { name: 'Donkere weergave' }).click();
+  await p.reload();
+  assert.equal(await achtergrond(), 'rgb(255, 255, 255)');
+  await ctx.close();
+});

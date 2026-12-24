@@ -1,7 +1,7 @@
 // Vermogenscheck op /vermogensgrens-toeslagen/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, kiesThema } from './helpers.js';
 
 test('vermogenscheck: fout, onder de grens, verlies door verlaging, toegankelijk', async () => {
   const s = await start();
@@ -40,7 +40,8 @@ test('vermogenscheck: fout, onder de grens, verlies door verlaging, toegankelijk
     assert.deepEqual(r, []);
     assert.deepEqual(fouten, []);
 
-    const donker = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, bypassCSP: true, colorScheme: 'dark', reducedMotion: 'reduce' });
+    const donker = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, bypassCSP: true, reducedMotion: 'reduce' });
+    await kiesThema(donker, 'dark');
     const d = await open(donker, `${s.basis}/vermogensgrens-toeslagen/`, fouten);
     await d.fill('#vc-vermogen', '125000');
     await d.locator('[data-vermogenscheck] button').click();

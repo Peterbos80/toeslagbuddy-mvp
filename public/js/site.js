@@ -7,6 +7,23 @@ window.plausible = window.plausible || function () { (window.plausible.q = windo
 // Advertentieblokken vullen (voorheen een inline script per blok)
 document.querySelectorAll('ins.adsbygoogle').forEach(() => (window.adsbygoogle = window.adsbygoogle || []).push({}));
 
+// Donkere weergave: alleen als de bezoeker dat zelf kiest (thema.js past het toe)
+document.querySelectorAll('.thema-knop').forEach((k) => {
+  const html = document.documentElement;
+  k.setAttribute('aria-pressed', String(html.dataset.thema === 'donker'));
+  k.addEventListener('click', () => {
+    const donker = html.dataset.thema !== 'donker';
+    if (donker) html.dataset.thema = 'donker';
+    else delete html.dataset.thema;
+    k.setAttribute('aria-pressed', String(donker));
+    try {
+      localStorage.setItem('tb-thema', donker ? 'donker' : 'licht');
+    } catch {
+      /* opslag uit */
+    }
+  });
+});
+
 // Groter lezen: grotere letters op de hele site, onthouden op dit apparaat
 const groterKnoppen = [...document.querySelectorAll('.groter-knop')];
 const zetGroot = (aan) => {

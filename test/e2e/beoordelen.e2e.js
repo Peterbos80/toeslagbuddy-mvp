@@ -2,7 +2,7 @@
 // Edge Function wordt hier nagebootst.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, zetThema } from './helpers.js';
 
 async function metFunctie(ctx, basis, antwoord = () => [200, { ok: true, status: 'zichtbaar' }]) {
   const ontvangen = [];
@@ -60,7 +60,7 @@ test('beoordelen: na een berekening, met het toetsenbord, fout herstellen en daa
     assert.equal(await p.evaluate(() => document.activeElement.name), 'tekst');
     await p.addScriptTag({ content: axeBron });
     for (const kleur of ['light', 'dark']) {
-      await p.emulateMedia({ colorScheme: kleur });
+      await zetThema(p, kleur);
       const r = await p.evaluate(() => window.axe.run('.beoordeel', { resultTypes: ['violations'] }));
       assert.deepEqual(r.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 90)}`), [], kleur);
     }

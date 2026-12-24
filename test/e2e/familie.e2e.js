@@ -2,7 +2,7 @@
 // rekenhulpen met de voorbeeldbedragen van het CAK en de checklist.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, kiesThema } from './helpers.js';
 
 let s;
 const fouten = [];
@@ -109,7 +109,8 @@ test('familie: mobiel (360 px) zonder horizontaal scrollen, donkere modus en toe
     await axe(p, pad);
   }
   await ctx.close();
-  const donker = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce', bypassCSP: true });
+  const donker = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', bypassCSP: true });
+  await kiesThema(donker, 'dark');
   const d = await donker.newPage();
   for (const pad of ['/familie/', '/familie/rekenhulp/verpleeghuis/', '/besparen/', '/mijn-buddy/', '/hulpverleners/', '/']) {
     await d.goto(s.basis + pad);

@@ -34,6 +34,7 @@ export default {
     ],
     sectiemenu: 'Menu van dit onderdeel',
     groterLezen: 'Groter lezen',
+    donker: 'Donkere weergave',
     hulplijnen: 'Geen overheid. Gratis hulp: BelastingTelefoon <a href="tel:08000543">0800 0543</a> · Geldfit <a href="tel:08008115">0800 8115</a>',
     slogan: 'Van check tot geregeld',
     merkregel: 'Niet alleen uitrekenen, maar ook regelen: toeslag aanvragen, brieven begrijpen, bezwaar maken en op tijd alles doorgeven. Gratis, onafhankelijk en in gewone taal.',

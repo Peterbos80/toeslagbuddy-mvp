@@ -62,7 +62,7 @@ async function main() {
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const pagina = await (await browser.newContext({ viewport: { width: OG_MAAT.breedte, height: OG_MAAT.hoogte }, deviceScaleFactor: 1 })).newPage();
   const fonts = { fraunces: font('fraunces-latin-soft-normal.woff2'), figtree: font('figtree-latin-wght-normal.woff2') };
-  await pagina.setContent(ogHtml({ label: '', kleur: '#d9a441', kop: '', tekst: '', punten: [] }, fonts));
+  await pagina.setContent(ogHtml({ label: '', kleur: '#ffc83d', kop: '', tekst: '', punten: [] }, fonts));
   await pagina.evaluate(() => document.fonts.ready);
 
   const host = new URL(config.url).host.replace(/^www\./, '');

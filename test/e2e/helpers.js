@@ -73,3 +73,14 @@ export async function paginas() {
   const steek = producten.length <= 12 ? producten : Array.from({ length: 12 }, (_, i) => producten[Math.floor((i * producten.length) / 12)]);
   return alle.filter((u) => !u.startsWith('/deals/p/')).concat(steek, extra);
 }
+
+// Donkere weergave is een keuze van de bezoeker (knop onderaan de pagina), niet
+// van het apparaat. kiesThema: vooraf voor een hele context; zetThema: op een open pagina.
+export const kiesThema = (ctx, kleur) => ctx.addInitScript((k) => localStorage.setItem('tb-thema', k === 'dark' ? 'donker' : 'licht'), kleur);
+export const zetThema = async (page, kleur) => {
+  await page.evaluate((k) => {
+    if (k === 'dark') document.documentElement.dataset.thema = 'donker';
+    else delete document.documentElement.dataset.thema;
+  }, kleur);
+  await page.waitForTimeout(300); // kleurovergangen afwachten
+};

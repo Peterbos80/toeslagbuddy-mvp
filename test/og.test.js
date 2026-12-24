@@ -61,11 +61,11 @@ test('uitHtml en paginaKaart: inhoud uit de gebouwde pagina', () => {
   assert.deepEqual(i, { kop: 'Op welke toeslagen heb jij recht & meer?', accent: 'recht', beschrijving: 'Bereken je zorgtoeslag & huurtoeslag. Gratis en anoniem.', sectie: 'familie', rekenhulp: true });
   const k = paginaKaart(i, 'toeslagbuddy.nl/familie');
   assert.equal(k.kop, 'Op welke toeslagen heb jij <em>recht</em> &amp; meer?');
-  assert.equal(k.kleur, '#c2643a');
+  assert.equal(k.kleur, '#ff9b7d');
   assert.equal(k.label, 'Familie');
   assert.deepEqual(k.punten, ['Gratis rekenhulp']);
   // Kleuren per onderdeel
-  for (const [sectie, kleur] of [['toeslagen', '#d9a441'], ['deals', '#b98abd'], ['pro', '#8fb8e0'], ['zzp', '#8fb8e0'], ['nieuws', '#d9a441']]) {
+  for (const [sectie, kleur] of [['toeslagen', '#ffc83d'], ['deals', '#dcb0ea'], ['pro', '#8fc1f2'], ['zzp', '#8fc1f2'], ['nieuws', '#ffc83d']]) {
     assert.equal(paginaKaart({ ...i, sectie }, '').kleur, kleur);
   }
   // Geen h1: dan de og:title; HTML in de tekst wordt onschadelijk

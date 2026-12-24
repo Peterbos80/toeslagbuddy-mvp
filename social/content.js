@@ -176,10 +176,8 @@ const VIDEO_TEKST = {
   toeslagen: ['Op welke toeslagen heb jij recht?', '#toeslagen #zorgtoeslag #huurtoeslag'],
   zorgtoeslag: ['Zorgtoeslag in 1 minuut', '#zorgtoeslag #zorgverzekering'],
   zzp: ['Zzp? Voorkom dat je toeslag moet terugbetalen', '#zzp #ondernemen #toeslagen'],
-  familie: ['Samen de zaken van je ouders regelen', '#mantelzorg #ouders #familie'],
   verpleeghuis: ['Wat kost een verpleeghuis?', '#verpleeghuis #mantelzorg #wlz'],
   'na-overlijden': ['Wat regel je na een overlijden?', '#overlijden #nalatenschap #familie'],
-  besparen: ['Is die korting wel echt?', '#besparen #korting #deals'],
   pro: ['Voor bewindvoerders: alle cliënten in één keer gecheckt', '#bewindvoering #budgetcoach'],
 };
 export function videoPost(naam, url) {

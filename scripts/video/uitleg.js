@@ -166,7 +166,7 @@ async function renderScene(pagina, s, start, deel, formaat) {
 async function opzetten(browser, basis, video, formaat) {
   const pagina = await (await browser.newContext({ viewport: { width: formaat.breedte, height: formaat.hoogte }, deviceScaleFactor: formaat.schaal })).newPage();
   await pagina.goto(basis + '/404.html');
-  const kleurTekst = video.kleurTekst || { familie: '#9c4a26', besparen: '#6f3a73', toeslagen: '#7a5a12' }[video.id] || '#1f6b5a';
+  const kleurTekst = video.kleurTekst || { familie: '#a63d1a', besparen: '#7a3f8f', toeslagen: '#6f4e00' }[video.id] || '#0b7a5e';
   await pagina.setContent(`<!doctype html><html lang="nl"${formaat.klasse ? ` class="${formaat.klasse}"` : ''}><head><meta charset="utf-8"><base href="${basis}/"><style>${STIJL}${STIJL_FILM}${formaat.stijl || ''}</style></head>
 <body style="--k:${video.kleur};--kt:${kleurTekst}"><div class="scrim"></div><div class="decor"></div><div class="decor twee"></div><div class="merk"><span>€</span>ToeslagBuddy</div><p class="ai-label"></p><main id="scene"></main><p class="ondertitel" id="ot" hidden></p></body></html>`);
   await pagina.evaluate(() => document.fonts.ready);

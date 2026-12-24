@@ -87,8 +87,8 @@ function strook(donker) {
 
 function slideHtml(s, nr, totaal) {
   const donker = s.soort === 'haak' || s.soort === 'totaal' || s.soort === 'cta';
-  const bg = donker ? '#154d41' : '#faf7f2';
-  const fg = donker ? '#fbf7ef' : '#1c2826';
+  const bg = donker ? '#0b7a5e' : 'linear-gradient(180deg,#d8ecfc,#ffffff 70%)';
+  const fg = donker ? '#ffffff' : '#12283c';
   const lijst = (s.lijst || [])
     .map((r) =>
       Array.isArray(r)
@@ -98,15 +98,15 @@ function slideHtml(s, nr, totaal) {
     .join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss()}
 *{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;background:${bg};color:${fg};font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;padding:90px 88px 80px;position:relative;overflow:hidden}
-${donker ? 'body::before{content:"";position:absolute;right:-220px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.28),transparent 65%)}' : ''}
-.logo{display:flex;align-items:center;gap:18px;font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:600;position:relative}.logo i{font-style:normal;font-family:Figtree;display:inline-grid;place-items:center;width:66px;height:66px;border-radius:18px;background:${donker ? '#fbf7ef' : '#1f6b5a'};color:${donker ? '#154d41' : '#fff'};font-weight:800;position:relative}.logo i::after{content:"";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#d9a441}
+${donker ? 'body::before{content:"";position:absolute;right:-220px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.4),transparent 65%)}' : ''}
+.logo{display:flex;align-items:center;gap:18px;font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:600;position:relative}.logo i{font-style:normal;font-family:Figtree;display:inline-grid;place-items:center;width:66px;height:66px;border-radius:18px;background:${donker ? '#ffffff' : '#0b7a5e'};color:${donker ? '#0b7a5e' : '#fff'};font-weight:800;position:relative}.logo i::after{content:"";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#ffc83d}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative}
 h1{font-family:Fraunces,Georgia,serif;font-weight:${s.soort === 'totaal' ? 600 : 560};font-size:${s.soort === 'totaal' ? 128 : s.soort === 'haak' ? 96 : 72}px;line-height:1.04;margin:0 0 30px;letter-spacing:-.02em}
 p{font-size:44px;margin:0;opacity:.9;line-height:1.3}
-.label{display:inline-block;align-self:flex-start;font-size:30px;font-weight:800;background:#fbf1da;color:#7a5a12;border:2px solid #d9a441;padding:10px 22px;border-radius:99px;margin-bottom:30px}
-.rij{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:44px;padding:24px 0;border-bottom:3px solid ${donker ? 'rgba(251,247,239,.22)' : '#e4ded3'}}.rij b{color:${donker ? '#f3d58f' : '#1f6b5a'};white-space:nowrap;font-weight:800}.rij em{font-style:normal;color:${donker ? '#f3d58f' : '#1f6b5a'};font-weight:900;margin-right:20px}
-.knop{margin-top:54px;align-self:flex-start;background:#d9a441;color:#231a00;font-size:52px;font-weight:800;padding:26px 46px;border-radius:99px}
-.strook{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin:0 0 34px;height:70px;align-items:end;position:relative}.strook i{display:block;height:100%;border-radius:10px;background:${donker ? 'rgba(251,247,239,.16)' : '#e2efea'};border:2px solid ${donker ? 'rgba(251,247,239,.3)' : 'rgba(31,107,90,.35)'}}.strook i.terug{background:repeating-linear-gradient(135deg,${donker ? 'rgba(243,213,143,.35)' : '#e3f0e7'} 0 8px,transparent 8px 16px);border-color:${donker ? '#f3d58f' : '#2f6f47'}}.strook i.nu{background:#d9a441;border-color:#d9a441}
+.label{display:inline-block;align-self:flex-start;font-size:30px;font-weight:800;background:#fff5d9;color:#6f4e00;border:2px solid #ffc83d;padding:10px 22px;border-radius:99px;margin-bottom:30px}
+.rij{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:44px;padding:24px 0;border-bottom:3px solid ${donker ? 'rgba(255,255,255,.22)' : '#cfe2f2'}}.rij b{color:${donker ? '#ffe08a' : '#0b7a5e'};white-space:nowrap;font-weight:800}.rij em{font-style:normal;color:${donker ? '#ffe08a' : '#0b7a5e'};font-weight:900;margin-right:20px}
+.knop{margin-top:54px;align-self:flex-start;background:#ffc83d;color:#12283c;font-size:52px;font-weight:800;padding:26px 46px;border-radius:99px}
+.strook{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin:0 0 34px;height:70px;align-items:end;position:relative}.strook i{display:block;height:100%;border-radius:10px;background:${donker ? 'rgba(255,255,255,.16)' : '#ddf5ea'};border:2px solid ${donker ? 'rgba(255,255,255,.3)' : 'rgba(11,122,94,.35)'}}.strook i.terug{background:repeating-linear-gradient(135deg,${donker ? 'rgba(255,224,138,.35)' : '#e0f5e8'} 0 8px,transparent 8px 16px);border-color:${donker ? '#ffe08a' : '#1b7242'}}.strook i.nu{background:#ffc83d;border-color:#ffc83d}
 footer{display:flex;justify-content:space-between;font-size:28px;opacity:.75;position:relative}
 </style></head><body>
 <div class="logo"><i>€</i>ToeslagBuddy</div>

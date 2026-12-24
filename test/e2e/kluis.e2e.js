@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, kiesThema } from './helpers.js';
 
 const PDF = Buffer.from('%PDF-1.4\n% ToeslagBuddy testdocument\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n');
 const WW = 'een lange zin als wachtwoord';
@@ -102,7 +102,8 @@ test('kluis: toegankelijk in licht en donker, open en dicht', async () => {
   try {
     const fouten = [];
     for (const kleur of ['light', 'dark']) {
-      const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, colorScheme: kleur, reducedMotion: 'reduce' });
+      const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, reducedMotion: 'reduce' });
+      await kiesThema(ctx, kleur);
       const p = await open(ctx, `${s.basis}/documentenkluis/`, fouten);
       await p.locator('[data-kluis] h2').waitFor();
       await p.addScriptTag({ content: axeBron });

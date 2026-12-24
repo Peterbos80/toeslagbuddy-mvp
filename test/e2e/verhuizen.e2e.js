@@ -1,7 +1,7 @@
 // VerhuisBuddy op /verhuizen-checklist/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, kiesThema } from './helpers.js';
 
 test('verhuizen: data, agendalinks, afvinken onthouden, toegankelijk', async () => {
   const s = await start();
@@ -34,7 +34,8 @@ test('verhuizen: data, agendalinks, afvinken onthouden, toegankelijk', async () 
 
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     for (const kleur of ['light', 'dark']) {
-      const k = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, colorScheme: kleur, reducedMotion: 'reduce' });
+      const k = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, reducedMotion: 'reduce' });
+      await kiesThema(k, kleur);
       const q = await open(k, `${s.basis}/verhuizen-checklist/`, fouten);
       await q.fill('#vh-datum', over);
       await q.locator('[data-verhuizen] button[type=submit]').click();

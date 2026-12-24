@@ -352,8 +352,7 @@ ${afgeschermd(page) ? `<script src="/js/framebuster.js?v=${page.versie}"></scrip
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">${alternatieven(page)}${page.noindex ? '\n<meta name="robots" content="noindex">' : ''}${thuis ? verificatie(config) : ''}
-<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111917" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e3f1fd">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${T.ogLocale}">\n<meta property="og:locale:alternate" content="${teksten(S.wissel.naar).ogLocale}">
 <meta property="og:site_name" content="${config.naam}">
@@ -369,6 +368,7 @@ ${afgeschermd(page) ? `<script src="/js/framebuster.js?v=${page.versie}"></scrip
 <link rel="alternate" type="application/rss+xml" title="${S.rss}" href="/nieuws/feed.xml">
 <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/thema.js?v=${page.versie}"></script>
 <link rel="stylesheet" href="/css/site.css?v=${page.versie}">${[].concat(page.css || []).map((c) => `\n<link rel="stylesheet" href="/css/${c}.css?v=${page.versie}">`).join('')}
 ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`).join('\n')}
 ${analytics(page)}${adsenseHead(page)}</head>
@@ -399,6 +399,7 @@ ${S.hulp}
 <div class="kolommen">${S.footer.map(([kop, links]) => `<div><h2>${kop}</h2><ul>${links.map(voetLink).join('')}</ul></div>`).join('')}</div>
 </div>
 ${config.instagram.account ? `<p>${S.instagram(`https://www.instagram.com/${esc(config.instagram.account)}/`, esc(config.instagram.account))}</p>` : ''}
+<p class="thema-regel"><button type="button" class="thema-knop" aria-pressed="false">${S.donker}</button></p>
 ${bedrijfsgegevens(taal)}
 <p class="disclaimer">${S.disclaimer(config.naam, JAAR, new Date(GECONTROLEERD_OP).toLocaleDateString(T.locale, { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
 </div></footer>

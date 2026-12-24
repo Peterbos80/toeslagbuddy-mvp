@@ -2,7 +2,7 @@
 // Function wordt hier nagebootst; het echte adres gaat naar Brevo.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, kiesThema } from './helpers.js';
 
 async function metFunctie(ctx, basis, antwoord) {
   const ontvangen = [];
@@ -73,7 +73,8 @@ test('herinneringen: controleren, versturen, bevestiging; toegankelijk in licht 
     assert.deepEqual(fouten.filter((f) => !/status of 429/.test(f)), []);
 
     for (const kleur of ['light', 'dark']) {
-      const k = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, colorScheme: kleur, reducedMotion: 'reduce' });
+      const k = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, reducedMotion: 'reduce' });
+      await kiesThema(k, kleur);
       await metFunctie(k, s.basis, () => [200, { ok: true }]);
       const q = await open(k, `${s.basis}/herinneringen/`, fouten);
       await q.addScriptTag({ content: axeBron });

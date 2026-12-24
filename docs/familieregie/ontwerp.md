@@ -288,6 +288,8 @@ De eigenaar wil dat het product er **super mooi** uitziet. Dat is een harde eis,
 
 ### 3A.2 Kleuren (design tokens in `public/css/familie.css` als CSS-variabelen)
 
+> **Vervangen op 24 december 2026** door de huisstijl van de hele site: zie [../huisstijl.md](../huisstijl.md). De tabel hieronder is het oude ontwerp.
+
 | Token | Licht | Donker | Gebruik |
 |---|---|---|---|
 | `--f-achtergrond` | `#FBF8F3` (warm papier) | `#14191B` | Pagina |

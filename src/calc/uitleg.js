@@ -7,7 +7,7 @@ import { teksten } from '../i18n/i18n.js';
 
 // Vaste gegevens per persona; rol, intro en tip staan per taal in src/i18n.
 const BASIS = {
-  buddy: { naam: 'Buddy', leeftijd: null, uiterlijk: { soort: 'mascotte', kleur: '#0d7a5f', accent: '#f2b233' } },
+  buddy: { naam: 'Buddy', leeftijd: null, uiterlijk: { soort: 'mascotte', kleur: '#0b7a5e', accent: '#ffc83d' } },
   sanne: { naam: 'Sanne', leeftijd: 21, uiterlijk: { huid: '#f1c7a5', haar: '#6b3e26', haarstijl: 'lang', shirt: '#7c5cff', bril: false } },
   dani: { naam: 'Dani', leeftijd: 29, uiterlijk: { huid: '#c98f65', haar: '#1f1a17', haarstijl: 'kort', shirt: '#0f766e', bril: true } },
   mo: { naam: 'Mo', leeftijd: 34, uiterlijk: { huid: '#8d5a3b', haar: '#15110f', haarstijl: 'kort', shirt: '#2563eb', bril: false, baard: true } },

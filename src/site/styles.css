@@ -13,19 +13,17 @@
   --schaduw: 0 1px 2px rgb(0 0 0 / 5%), 0 4px 16px rgb(0 0 0 / 5%);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121714;
-    --vlak: #1a211d;
-    --tekst: #e8ede9;
-    --zacht: #a6b2ab;
-    --lijn: #2c3630;
-    --merk: #3cc49b;
-    --merk-donker: #7fdcbf;
-    --merk-licht: #183229;
-    --schaduw: none;
-    color-scheme: dark;
-  }
+:root:where([data-thema='donker']) {
+  --bg: #121714;
+  --vlak: #1a211d;
+  --tekst: #e8ede9;
+  --zacht: #a6b2ab;
+  --lijn: #2c3630;
+  --merk: #3cc49b;
+  --merk-donker: #7fdcbf;
+  --merk-licht: #183229;
+  --schaduw: none;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -368,11 +366,9 @@ header.site { position: sticky; top: 0; z-index: 20; background: color-mix(in sr
 .onthul { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, 1, .3, 1); }
 .onthul.zichtbaar { opacity: 1; transform: none; }
 
-@media (prefers-color-scheme: dark) {
-  .resultaat.totaal { background: linear-gradient(135deg, #183229, #1a211d 60%, #2a2412); }
-  .resultaat .bedrag { background: linear-gradient(90deg, #7fdcbf, #3cc49b); -webkit-background-clip: text; background-clip: text; }
-  .balken b { filter: brightness(1.1); }
-}
+:where([data-thema='donker']) .resultaat.totaal { background: linear-gradient(135deg, #183229, #1a211d 60%, #2a2412); }
+:where([data-thema='donker']) .resultaat .bedrag { background: linear-gradient(90deg, #7fdcbf, #3cc49b); -webkit-background-clip: text; background-clip: text; }
+:where([data-thema='donker']) .balken b { filter: brightness(1.1); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .onthul { opacity: 1; transform: none; }
@@ -442,7 +438,7 @@ header.site { position: sticky; top: 0; z-index: 20; background: color-mix(in sr
 
 /* Invoercontrole (rekenhulpen) */
 :root { --fout: #b3261e; }
-@media (prefers-color-scheme: dark) { :root { --fout: #ff9b8f; } }
+:root:where([data-thema='donker']) { --fout: #ff9b8f; }
 .veld-fout { color: var(--fout); font-weight: 700; margin: 6px 0 0; font-size: .95rem; }
 .veld-fout::before { content: "⚠ "; }
 input[aria-invalid="true"] { border-color: var(--fout) !important; outline: 2px solid var(--fout); outline-offset: 1px; }
@@ -492,17 +488,8 @@ h1, h2, .inhoud p, .inhoud li { overflow-wrap: break-word; }
   --db-1: #6d28d9; --db-2: #be185d; --db-3: #f59e0b; --db-diep: #2e1065;
   --db-licht: #f3edff; --db-glas: rgb(255 255 255 / 78%); --db-rand: rgb(109 40 217 / 14%);
   --db-goed: #047857; --db-goed-licht: #d9f5ea; --db-let: #92400e; --db-let-licht: #fef3c7; --db-fout: #9f1239; --db-fout-licht: #ffe4ec;
-  --merk: #6d28d9; --merk-donker: #4c1d95; --merk-licht: #f1eafe;
   --grad: linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #be185d 100%);
   --db-schaduw: 0 1px 2px rgb(46 16 101 / 6%), 0 18px 40px -22px rgb(46 16 101 / 38%);
-}
-@media (prefers-color-scheme: dark) {
-  .deals-pagina {
-    --db-1: #c4b5fd; --db-2: #f9a8d4; --db-diep: #ede9fe; --db-licht: #241a3b; --db-glas: rgb(30 22 48 / 82%); --db-rand: rgb(196 181 253 / 18%);
-    --db-goed: #6ee7b7; --db-goed-licht: #0f2f25; --db-let: #fcd34d; --db-let-licht: #3a2a08; --db-fout: #fda4af; --db-fout-licht: #3d1220;
-    --merk: #c4b5fd; --merk-donker: #ddd6fe; --merk-licht: #2a1f45;
-    --db-schaduw: 0 18px 40px -24px rgb(0 0 0 / 70%);
-  }
 }
 .deals-pagina a { color: var(--merk); }
 .deals-pagina .knop { color: #fff; box-shadow: 0 10px 24px -10px rgb(109 40 217 / 65%); }
@@ -725,7 +712,7 @@ h1, h2, .inhoud p, .inhoud li { overflow-wrap: break-word; }
 
 /* Prijsgrafiek per winkel */
 .deals-pagina { --pg-0: #6d28d9; --pg-1: #be185d; --pg-2: #0e7490; --pg-3: #b45309; --pg-4: #047857; --pg-5: #4338ca; --pg-6: #9f1239; --pg-7: #374151; }
-@media (prefers-color-scheme: dark) { .deals-pagina { --pg-0: #c4b5fd; --pg-1: #f9a8d4; --pg-2: #67e8f9; --pg-3: #fcd34d; --pg-4: #6ee7b7; --pg-5: #a5b4fc; --pg-6: #fda4af; --pg-7: #d1d5db; } }
+:where([data-thema='donker']) .deals-pagina { --pg-0: #c4b5fd; --pg-1: #f9a8d4; --pg-2: #67e8f9; --pg-3: #fcd34d; --pg-4: #6ee7b7; --pg-5: #a5b4fc; --pg-6: #fda4af; --pg-7: #d1d5db; }
 .pg-kader { position: relative; }
 .pg-periodes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .pg-teken { touch-action: pan-y; border-radius: 12px; }

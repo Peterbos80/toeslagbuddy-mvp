@@ -43,7 +43,7 @@ export function avatarSvg(p, taal = 'nl') {
   if (u.soort === 'mascotte') {
     return `<svg class="avatar" viewBox="0 0 200 220" role="img" aria-label="${label}">
 <defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="${u.accent}"/></radialGradient></defs>
-<circle class="avatar-bg" cx="100" cy="110" r="96" fill="#e3f3ed"/>
+<circle class="avatar-bg" cx="100" cy="110" r="96" fill="#ddf5ea"/>
 <g class="lijf">
 <circle cx="100" cy="112" r="70" fill="url(#${id})" stroke="#c98a12" stroke-width="6"/>
 <circle cx="100" cy="112" r="56" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="4 7"/>
@@ -55,7 +55,7 @@ export function avatarSvg(p, taal = 'nl') {
 </g></svg>`;
   }
   return `<svg class="avatar" viewBox="0 0 200 220" role="img" aria-label="${label}">
-<circle class="avatar-bg" cx="100" cy="110" r="96" fill="#e3f3ed"/>
+<circle class="avatar-bg" cx="100" cy="110" r="96" fill="#ddf5ea"/>
 <g class="lijf">
 ${u.haarstijl === 'lang' ? haar('lang', u.haar) : ''}
 <path d="M30 220c4-44 32-64 70-64s66 20 70 64z" fill="${u.shirt}"/>

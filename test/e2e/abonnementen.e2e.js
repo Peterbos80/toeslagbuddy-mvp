@@ -1,7 +1,7 @@
 // AbonnementenBuddy op /abonnementen-overzicht/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, kiesThema } from './helpers.js';
 
 test('abonnementen: toevoegen, totaal, opzegdatum, onthouden, verwijderen, toegankelijk', async () => {
   const s = await start();
@@ -42,7 +42,8 @@ test('abonnementen: toevoegen, totaal, opzegdatum, onthouden, verwijderen, toega
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
     for (const kleur of ['light', 'dark']) {
-      const k = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, colorScheme: kleur, reducedMotion: 'reduce' });
+      const k = await s.browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, reducedMotion: 'reduce' });
+      await kiesThema(k, kleur);
       const q = await open(k, `${s.basis}/abonnementen-overzicht/`, fouten);
       await q.fill('#ab-naam', 'Krant');
       await q.fill('#ab-bedrag', '25');

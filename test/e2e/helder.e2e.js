@@ -2,7 +2,7 @@
 // uitrekenen, BSN-waarschuwing, toegankelijkheid en geen JavaScript-fouten.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, zetThema } from './helpers.js';
 
 let s;
 const fouten = [];
@@ -80,7 +80,7 @@ test('helder: toegankelijk (WCAG 2.1 AA), ook met een antwoord in beeld', async 
   const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
   assert.deepEqual(r.violations.map((v) => `${v.id} (${v.nodes.length}× ${v.nodes[0].target})`), []);
   for (const scheme of ['dark']) {
-    await p.emulateMedia({ colorScheme: scheme });
+    await zetThema(p, scheme);
     const r2 = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2aa'] }));
     assert.deepEqual(r2.violations.map((v) => `${scheme}: ${v.id} (${v.nodes.length}× ${v.nodes[0].target})`), []);
   }

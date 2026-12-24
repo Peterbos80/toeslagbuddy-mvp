@@ -7,16 +7,16 @@ import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ogHtml } from '../src/site/og.js';
+import { ogHtml, OG_KLEUR } from '../src/site/og.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const font = (naam) => readFileSync(join(ROOT, 'public/fonts', naam)).toString('base64');
 
 export const KAARTEN = [
-  { bestand: 'og.png', label: 'Toeslagen', kleur: '#d9a441', kop: 'Mis je <em>geld</em> waar je recht op hebt?', tekst: 'Bereken in 2 minuten al je toeslagen. Onafhankelijk en gratis.', punten: ['Zorgtoeslag', 'Huurtoeslag', 'Kindgebonden budget', 'Kinderopvangtoeslag'] },
-  { bestand: 'og-familie.png', label: 'Familie', kleur: '#c2643a', kop: 'Samen de zaken van je <em>ouders</em> regelen', tekst: 'Eén gedeelde regelkamer: termijnen, brieven, geld en afspraken.', punten: ['Geen termijn gemist', 'Iedereen ziet hetzelfde', 'Klaar als het nodig is'] },
-  { bestand: 'og-besparen.png', label: 'Besparen', kleur: '#b98abd', kop: 'Echte deals, <em>eerlijk</em> berekend', tekst: 'We vergelijken met wat een product meestal kost. Met bewijs.', punten: ['Gangbare prijs van 90 dagen', 'Prijsgrafiek per winkel', 'Jager die voor je zoekt'] },
-  { bestand: 'og-pro.png', label: 'Professionals', kleur: '#8fb8e0', kop: 'Toeslagen van al je cliënten <em>in één keer</em>', tekst: 'Voor bewindvoerders, budgetcoaches en zzp’ers.', punten: ['Gemiste toeslagen', 'Risico op terugbetalen', 'Rapport per cliënt'] },
+  { bestand: 'og.png', label: 'Toeslagen', kleur: OG_KLEUR.toeslagen, kop: 'Mis je <em>geld</em> waar je recht op hebt?', tekst: 'Van check tot geregeld: berekenen, aanvragen, brieven begrijpen. Gratis.', punten: ['Zorgtoeslag', 'Huurtoeslag', 'Kindgebonden budget', 'Kinderopvangtoeslag'] },
+  { bestand: 'og-familie.png', label: 'Ouders en zorg', kleur: OG_KLEUR.familie, kop: 'Geldzaken regelen voor je <em>ouders</em>', tekst: 'Rekenhulpen, checklists en uitleg in gewone taal.', punten: ['Rekenhulpen', 'Checklist', 'Officiële bronnen'] },
+  { bestand: 'og-besparen.png', label: 'Vaste lasten', kleur: OG_KLEUR.deals, kop: 'Je <em>vaste lasten</em> omlaag', tekst: 'Zie stap voor stap waar je elke maand minder kunt betalen.', punten: ['Zorgverzekering', 'Energie', 'Internet en telefoon'] },
+  { bestand: 'og-pro.png', label: 'Hulpverleners', kleur: OG_KLEUR.pro, kop: 'Toeslagen van al je cliënten <em>in één keer</em>', tekst: 'Voor bewindvoerders, budgetcoaches en wijkteams.', punten: ['Gemiste toeslagen', 'Risico op terugbetalen', 'Rapport per cliënt'] },
 ];
 
 const html = (k) => ogHtml(k, { fraunces: font('fraunces-latin-soft-normal.woff2'), figtree: font('figtree-latin-wght-normal.woff2') });

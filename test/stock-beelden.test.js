@@ -10,7 +10,7 @@ const video = (id, extra = {}) => ({ id, width: 1920, height: 1080, duration: 15
 
 test('scènes: elke filmscène heeft zoektermen', () => {
   const w = wensen();
-  assert.equal(w.length, 22);
+  assert.equal(w.length, 14);
   for (const x of w) assert.ok(x.termen.length >= 2 && x.termen.every((t) => /^[a-z ]+$/.test(t)), x.naam);
   assert.notEqual(zoekHash(['a']), zoekHash(['b']));
 });

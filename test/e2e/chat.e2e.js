@@ -3,7 +3,7 @@
 // mobiel schermvullend, niets naar een server en toegankelijkheid.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { start, open, axeBron } from './helpers.js';
+import { start, open, axeBron, kiesThema } from './helpers.js';
 
 let s;
 const fouten = [];
@@ -104,7 +104,8 @@ test('chat: geplakte brief wordt uitgelegd, zonder iets te versturen', async () 
 
 test('chat: toegankelijk (WCAG 2.1 AA), licht en donker', async () => {
   for (const kleur of ['light', 'dark']) {
-    const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', bypassCSP: true, colorScheme: kleur });
+    const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', bypassCSP: true });
+    await kiesThema(ctx, kleur);
     const p = await open(ctx, s.basis + '/zorgtoeslag-berekenen/', fouten);
     await p.locator('.chat-knop').click();
     await vraag(p, 'Moet ik mijn toeslag terugbetalen?');
