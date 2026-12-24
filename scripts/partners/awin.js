@@ -97,7 +97,7 @@ export function vergoeding(details) {
 
 export function kies(programmas, onderwerp) {
   const o = ONDERWERPEN[onderwerp];
-  return (programmas || []).filter((p) => p && p.id && o.past.test(tekstVan(p)) && !UITGESLOTEN.test(tekstVan(p)) && (!p.status || /active|live/i.test(p.status)));
+  return (programmas || []).filter((p) => p && p.id && o.past.test(tekstVan(p)) && !o.niet?.test(tekstVan(p)) && !UITGESLOTEN.test(tekstVan(p)) && (!p.status || /active|live/i.test(p.status)));
 }
 
 /** Per onderwerp het aangesloten programma met de hoogste vergoeding, en tips om aan te melden. */

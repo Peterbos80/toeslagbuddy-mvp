@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 export const AI_ROBOTS = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'MistralAI-User', 'DuckAssistBot'];
 
 // Wat niemand hoeft te indexeren: de apps (persoonlijke gegevens in de browser) en beheer
-const DICHT = ['/beheer/', '/stijl/', '/widget/'];
+const DICHT = ['/beheer/', '/stijl/', '/widget/', '/vergelijker/'];
 
 const STAP3 = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/einde-salderen-thuisbatterij/', '/internet-en-mobiel-besparen/', '/verhuizen-checklist/', '/abonnementen-overzicht/', '/eigen-risico-berekenen/', '/warmterekening-niet-betalen/', '/noodfonds-energie/', '/laadpaal-vergoeding/', '/energiesubsidie/'];
 

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import config from '../../site.config.js';
 import { JAAR, GECONTROLEERD_OP } from '../calc/params.js';
 import { partnerKaart } from '../../public/js/partnerkaart.js';
+import { vergelijkerHtml } from './vergelijkers.js';
 import { teksten } from '../i18n/i18n.js';
 import { verificatie } from './vindbaar.js';
 import { ogAfbeelding, OG_MAAT } from './og.js';
@@ -75,7 +76,7 @@ export function csp(page) {
     }
     if (config.nieuwsbrief.formAction && origin(config.nieuwsbrief.formAction)) formAction.push(origin(config.nieuwsbrief.formAction));
   }
-  if (page.frameZelf) frame.push("'self'");
+  if (page.frameZelf || page.metVergelijker) frame.push("'self'");
   const regels = {
     'default-src': ["'self'"],
     'script-src': script,
@@ -218,6 +219,11 @@ export function partnerBlok(sleutel, plek = 'pagina') {
   return partnerKaart(config.partners[sleutel], { sleutel, plek });
 }
 
+// Vergelijker op onze eigen pagina; staat die niet aan, dan het gewone partnerblok
+export function vergelijkerBlok(sleutel, plek = 'pagina') {
+  return vergelijkerHtml(sleutel, config.vergelijkers || { aan: [] }) || partnerBlok(sleutel, plek);
+}
+
 // Instellingen voor de browser als JSON (geen inline script: werkt met een strikte CSP).
 // Lees ze in de browser met: import { CONFIG } from './config.js'
 export function configJson(page) {
@@ -279,6 +285,7 @@ const TABEL_SCROLL_A11Y = '<div class="tabel-scroll" tabindex="0" role="region" 
 
 export function layout(page, body) {
   let tabelNr = 0;
+  page.metVergelijker = body.includes('data-vergelijker=');
   body = body.replace(TABEL_SCROLL, () => TABEL_SCROLL_A11Y.replace('aria-label="Tabel', `aria-label="Tabel ${++tabelNr}`));
   const taal = page.taal || 'nl';
   const T = teksten(taal);
@@ -413,7 +420,7 @@ ${bedrijfsgegevens(taal)}
 </div></footer>
 <script type="application/json" id="tb-config">${configJson(page)}</script>
 <script type="module" src="/js/site.js?v=${page.versie}"></script>
-${page.calc ? `<script type="module" src="/js/app.js?v=${page.versie}"></script>` : ''}${page.pro && config.pro.supabaseUrl ? `\n<script src="/js/vendor/supabase.js"></script>` : ''}${[].concat(page.script || []).map((sc) => `\n<script type="module" src="/js/${sc}?v=${page.versie}"></script>`).join('')}
+${page.calc ? `<script type="module" src="/js/app.js?v=${page.versie}"></script>` : ''}${page.pro && config.pro.supabaseUrl ? `\n<script src="/js/vendor/supabase.js"></script>` : ''}${[].concat(page.script || [], page.metVergelijker ? 'vergelijker.js' : []).map((sc) => `\n<script type="module" src="/js/${sc}?v=${page.versie}"></script>`).join('')}
 </body>
 </html>
 `;

@@ -6,6 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from './site.config.js';
 import { koppelPartners } from './src/site/partners.js';
+import { vergelijkerPagina } from './src/site/vergelijkers.js';
 // Automatisch gevonden partnerlinks (data/partners) aanvullen vóór het bouwen
 const partnersGekoppeld = koppelPartners(config);
 import * as params from './src/calc/params.js';
@@ -311,6 +312,12 @@ ${sc}
 </body>
 </html>
 `);
+}
+
+// Vensters van de partnervergelijkers (src/site/vergelijkers.js): laden pas na een klik
+for (const k of config.vergelijkers.aan) {
+  mkdirSync(join(DIST, 'vergelijker', k), { recursive: true });
+  writeFileSync(join(DIST, 'vergelijker', k, 'index.html'), vergelijkerPagina(k, { media: config.vergelijkers.media, versie, naam: config.naam }));
 }
 
 // Oude adressen doorverwijzen (niet in de sitemap)

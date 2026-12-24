@@ -344,6 +344,7 @@ ${veld('lp-deel', 'deel', 'Welk deel houdt de tussenpersoon? (%)', `${GELD} plac
 <p>Woon je in <strong>Flevoland, Gelderland of Utrecht</strong>? Dan is er sinds de zomer van 2026 nog iets. Het stroomnet is daar tussen 16.00 en 21.00 uur erg vol. Je kunt een vergoeding krijgen als je laadpaal, warmtepomp of thuisbatterij die uren vermijdt. Dat gaat via je energieleverancier of de aanbieder van je apparaat. Die stuurt het apparaat dan aan, binnen de grenzen die jij instelt. Vraag je leverancier of hij dit aanbiedt.</p>
 <h2 id="auto">Subsidie voor een gebruikte elektrische auto</h2>
 <p>Het kabinet werkt aan een tijdelijke subsidie voor mensen met een laag of lager middeninkomen die hun oude benzine- of dieselauto laten slopen en een gebruikte elektrische auto kopen of leasen. Het gaat om € 4.000 of € 6.000. <strong>Dit is nog een plan:</strong> je kunt het nog niet aanvragen. Zodra dat verandert, passen we deze pagina aan.</p>
+${partnerBlok('laadpaal', 'laadpaal')}
 ${partnerBlok('energie', 'laadpaal')}
 ${bron([['Rijksoverheid: geld verdienen met je laadpaal', LAADPAAL_BRON.rijk], ['NEa: informatie voor particulieren', LAADPAAL_BRON.nea], ['NEa: zonnepanelen en thuisladen', LAADPAAL_BRON.plafond], ['NEa: lijst met bedrijven', LAADPAAL_BRON.lijst], ['Rijksoverheid: stroom buiten de piekuren', LAADPAAL_BRON.piek], ['Internetconsultatie: overstapsubsidie', 'https://www.internetconsultatie.nl/ogea/b1']])}`,
     faq: [

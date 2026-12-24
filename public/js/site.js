@@ -107,7 +107,7 @@ if (lees) {
 
 // Partnerklikken meten (Plausible / GoatCounter), zonder cookies
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[rel~="sponsored"]');
+  const a = e.target.closest('a[rel~="sponsored"], a[data-partner-intern]');
   if (!a) return;
   const blok = a.closest('[data-partner]');
   const naam = (blok?.dataset.partner || a.hostname).trim();

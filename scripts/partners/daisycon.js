@@ -322,7 +322,7 @@ const ANDER_LAND = /\b(belgi[eë]|belgique|belgium|vlaanderen|wallonie|deutschla
 export const nederlands = (p) => !ANDER_LAND_CODE.test(p.naam || '') && !ANDER_LAND.test(p.tekst || '');
 
 // Naam, webadres of categorie telt; staat het alleen in de omschrijving, dan moet de branche kloppen
-const pastBij = (p, o) => o.past.test(p.kern ?? p.tekst) || (o.past.test(p.tekst) && !!o.branche && o.branche.test(p.categorie || ''));
+const pastBij = (p, o) => !o.niet?.test(p.kern ?? p.tekst) && (o.past.test(p.kern ?? p.tekst) || (o.past.test(p.tekst) && !!o.branche && o.branche.test(p.categorie || '')));
 
 /** Per onderwerp de beste programma's: passend, Nederlands, niet uitgesloten, actief, hoogste vergoeding eerst. */
 export function kies(programmas, onderwerp, vandaag = new Date()) {

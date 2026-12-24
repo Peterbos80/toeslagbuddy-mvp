@@ -6,7 +6,7 @@
 // hulpverleners doet stap 1 en 2 voor een hele cliëntenlijst tegelijk.
 // Elke pagina die bij een stap hoort, toont de stappenbalk, zodat een
 // bezoeker ziet waarom een onderdeel op de site staat.
-import { icoon, partnerBlok, formulier, interesseBlok } from './layout.js';
+import { icoon, partnerBlok, vergelijkerBlok, formulier, interesseBlok } from './layout.js';
 import { betalingsregeling, plusDagen, BEZWAAR_DAGEN } from '../calc/terugbetalen.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN } from '../calc/pro.js';
@@ -164,6 +164,8 @@ ${tegel('/internet-en-mobiel-besparen/', 'telefoon', 'Internet en mobiel', 'Na j
 </div>
 ${partnerBlok('energie', 'besparen')}
 ${partnerBlok('internet', 'besparen')}
+${partnerBlok('mobiel', 'besparen')}
+${partnerBlok('verzekeringen', 'besparen')}
 <h2>Waarom staat dit op ToeslagBuddy?</h2>
 <p>ToeslagBuddy helpt je in drie stappen meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
 <h2>Wanneer kun je overstappen?</h2>
@@ -191,7 +193,7 @@ ${eerlijk}
     h1: 'Energie goedkoper',
     intro: 'Drie dingen die je zelf kunt doen: je contract vergelijken, je maandbedrag laten kloppen en kijken of je gemeente helpt.',
     body: () => `
-${partnerBlok('energie', 'energie-besparen')}
+${vergelijkerBlok('energie', 'energie-besparen')}
 <h2>In het kort</h2>
 <ul>
 <li><strong>Variabel contract?</strong> Dan kun je altijd overstappen, met een opzegtermijn van hoogstens 30 dagen. Je nieuwe leverancier zegt je oude contract voor je op.</li>
@@ -307,15 +309,16 @@ ${eerlijk}`,
     h1: 'Internet en mobiel goedkoper',
     intro: 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing, zeker als je toestel al is afbetaald.',
     body: () => `
-${partnerBlok('internet', 'internet-besparen')}
+${vergelijkerBlok('internet', 'internet-besparen')}
 <h2>In het kort</h2>
 <ul>
 <li><strong>Eerste contractperiode voorbij?</strong> Dan loopt je abonnement door, maar mag je opzeggen met een opzegtermijn van hoogstens 1 maand.</li>
-<li><strong>Toestel al afbetaald?</strong> Dan betaal je met een abonnement mét toestel vaak te veel. Een sim-only abonnement is goedkoper.</li>
+<li><strong>Toestel al afbetaald?</strong> Dan betaal je met een abonnement mét toestel vaak te veel. Een sim-only abonnement is dan bijna altijd goedkoper.</li>
 <li><strong>Je nummer houden?</strong> Vraag nummerbehoud aan bij je nieuwe aanbieder. Die regelt de overstap.</li>
 </ul>
 <h2>Mobiel: kijk naar wat je echt gebruikt</h2>
 <p>Kijk in de app van je aanbieder hoeveel data, belminuten en sms je de afgelopen maanden gebruikte. Veel mensen betalen voor een bundel die ze niet halen. Gebruik je vooral wifi thuis en op je werk, dan is een kleine bundel vaak genoeg.</p>
+${vergelijkerBlok('mobiel', 'internet-besparen')}
 <h2>Internet: vergelijk op je eigen adres</h2>
 <p>Welke aanbieders en snelheden je kunt krijgen, verschilt per straat. Vergelijk daarom altijd op je eigen postcode en huisnummer. Vraag ook bij je huidige aanbieder of er een aanbieding voor bestaande klanten is: soms krijg je die alleen als je erom vraagt.</p>
 <h2>Laag inkomen?</h2>
@@ -372,6 +375,7 @@ ${eerlijk}`,
 </div>
 ${partnerBlok('energie', 'verhuizen')}
 ${partnerBlok('internet', 'verhuizen')}
+${partnerBlok('verhuizen', 'verhuizen')}
 <h2>Toeslagen en verhuizen</h2>
 <ul>
 <li><strong>Je adres</strong> hoef je niet aan Dienst Toeslagen door te geven: dat krijgen ze van de gemeente.</li>
@@ -425,6 +429,7 @@ ${eerlijk}`,
 <li><a href="/energie-besparen/">Energie vergelijken</a></li>
 <li><a href="/internet-en-mobiel-besparen/">Internet en mobiel vergelijken</a></li>
 </ul>
+${partnerBlok('mobiel', 'abonnementen')}
 ${partnerBlok('internet', 'abonnementen')}
 ${buddyTip('de einddata van je grote contracten (energie, internet, mobiel)')}
 ${eerlijk}`,

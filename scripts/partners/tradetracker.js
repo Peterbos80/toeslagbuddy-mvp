@@ -30,13 +30,12 @@ export const ONDERWERPEN = {
   // toevallig 'energie' of 'internet' noemen ook mee)
   zorgverzekering: { zoek: ['zorgverzekering', 'zorgverzekeringen', 'zorgverzekeraar'], past: /zorgverzeker|zorgpolis|ziektekosten|basisverzekering|zorgvergelijk/i, branche: /verzeker|insurance|zorg|financ|vergelijk/i },
   energie: { zoek: ['energie', 'energieleverancier'], past: /energie|stroom|energiecontract|groene stroom/i, branche: /energie|nuts|utilit|vergelijk|duurzaam/i },
-  verduurzamen: { zoek: ['warmtepomp', 'isolatie', 'zonnepanelen'], past: /warmtepomp|isolatie|isoler|spouwmuur|verduurzam|zonnepane|thuisbatterij/i, branche: /energie|duurzaam|wonen|huis|bouw|klus|vergelijk/i },
-  internet: { zoek: ['internet', 'glasvezel'], past: /internet|glasvezel|tv[- ]?abonnement|wifi/i, branche: /telecom|internet|mobiel|telefo|tv\b|vergelijk/i },
-  mobiel: { zoek: ['sim only', 'mobiel abonnement'], past: /sim[- ]?only|mobiel(?:e)? abonnement|prepaid sim/i, branche: /telecom|mobiel|telefo|vergelijk/i },
+  verduurzamen: { zoek: ['warmtepomp', 'isolatie', 'zonnepanelen'], past: /warmtepomp|isolatie|isoler|spouwmuur|verduurzam|zonnepane|thuisbatterij/i, niet: /lamp|clean|schoonma|tuin|camping|powerbank/i, branche: /energie|duurzaam|wonen|huis|bouw|klus|vergelijk/i },
+  internet: { zoek: ['internet', 'glasvezel'], past: /internet|glasvezel|tv[- ]?abonnement|wifi|alles[- ]in[- ](?:1|een|één)|all[- ]in[- ]one/i, niet: /roam|e-?sim\b|reis|travel|japan|\busa\b|vakantie|opzeg/i, branche: /telecom|internet|mobiel|telefo|tv\b|vergelijk/i },
+  mobiel: { zoek: ['sim only', 'mobiel abonnement'], past: /sim[- ]?only|mobiel(?:e)? abonnement|prepaid sim/i, niet: /roam|e-?sim\b|reis|travel|japan|\busa|vakantie|opzeg/i, branche: /telecom|mobiel|telefo|vergelijk/i },
   verzekeringen: { zoek: ['autoverzekering', 'woonverzekering', 'aansprakelijkheidsverzekering'], past: /autoverzeker|inboedelverzeker|woonverzeker|opstalverzeker|aansprakelijkheidsverzeker|verzekering(?:en)? vergelijk/i, branche: /verzeker|insurance|financ|vergelijk/i },
   laadpaal: { zoek: ['laadpaal', 'laadstation'], past: /laadpa(?:al|len)|laadstation|thuislade/i, branche: /energie|auto|duurzaam|elektr|wonen/i },
   verhuizen: { zoek: ['verhuizen', 'verhuisbedrijf'], past: /verhuisbedrij|verhuisoffert|verhuizer|verhuisdoz|verhuisservice|verhuizen/i, branche: /verhui|wonen|huis|dienst|vergelijk/i },
-  testament: { zoek: ['testament', 'notaris'], past: /testament|notaris|levenstestament/i, branche: /notaris|jurid|financ|dienst|recht/i },
   kinderopvang: { zoek: ['kinderopvang'], past: /kinderopvang|gastouder|bso\b|buitenschoolse/i, branche: /kinderopvang|opvang|onderwijs|gezin/i },
   boekhouden: { zoek: ['boekhouden', 'boekhoudprogramma'], past: /boekhoud|facturatie|facturen|administratie/i, branche: /software|zakelijk|b2b|financ|administratie/i },
   belastinghulp: { zoek: ['belastingaangifte', 'aangifte'], past: /aangifte|belastingaangifte|belastinghulp|belastingadvies/i, branche: /financ|belasting|advies|dienst/i },
@@ -203,6 +202,7 @@ const categorieVan = (c) => {
 // Past de campagne bij het onderwerp? Eerst naam, url en categorie; alleen-in-de-omschrijving telt pas als de branche klopt
 export function pastBij(c, o) {
   const kern = [c.name, c.URL, categorieVan(c)].filter(Boolean).join(' ');
+  if (o.niet?.test(kern)) return false; // reis-sims, betaalde opzeghulp, lampenwinkels
   if (o.past.test(kern)) return true;
   return o.past.test(tekstVanCampagne(c)) && !!o.branche && o.branche.test(categorieVan(c));
 }

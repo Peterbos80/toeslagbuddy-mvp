@@ -1124,3 +1124,14 @@ body.widget .snelcheck { margin: 0; }
 .missie p:not(.missie-zin) { max-width: 66ch; }
 
 .tabel-scroll caption { text-align: left; padding: 0 0 8px; font-weight: 600; }
+
+/* ── Partnervergelijkers op eigen pagina's (src/site/vergelijkers.js) ── */
+.vergelijker { padding: 20px 22px; margin: 22px 0; border: 1px solid var(--lijn); border-left: 5px solid var(--goud); border-radius: var(--radius); background: var(--vlak); }
+.vergelijker h2 { margin: 4px 0 6px; font-size: 1.35rem; }
+.vergelijker .vg-pak { margin: 8px 0 14px; }
+.vergelijker .vg-privacy { margin: 14px 0 0; font-size: .94rem; color: var(--zacht); }
+.vergelijker [data-vg-venster] { margin: 16px -10px 0; }
+.vergelijker iframe { display: block; width: 100%; border: 1px solid var(--lijn); border-radius: 12px; background: #fff; transition: height .2s; }
+.partner-opties { margin: 12px 0 0; }
+.partner-opties a { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .vergelijker iframe { transition: none; } }

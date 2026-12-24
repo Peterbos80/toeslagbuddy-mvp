@@ -6,7 +6,7 @@ import { JAAR } from '../calc/params.js';
 import { videoMakers } from './layout.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-export const VERSIE_JURIDISCH = '23 december 2026';
+export const VERSIE_JURIDISCH = '24 december 2026';
 const mail = (adres) => `<a href="mailto:${adres}">${adres}</a>`;
 const PRIVACY_MAIL = 'privacy@toeslagbuddy.nl';
 const SECURITY_MAIL = 'security@toeslagbuddy.nl';
@@ -106,6 +106,9 @@ function privacyBody({ config }) {
       config.adsense.client ? 'Google Ireland / Google LLC (VS, Data Privacy Framework). Niet op de pagina voor hulpverleners en de beheerpagina' : '–',
       config.adsense.client ? 'Zie het privacybeleid van Google; je kunt je toestemming altijd intrekken' : '–',
     ],
+    ...(config.vergelijkers?.aan.length
+      ? [['Partnervergelijkers', 'Wat je zelf in de vergelijker invult (zoals je postcode, huisnummer en verbruik) en technische gegevens zoals je IP-adres', 'Aanbiedingen op je adres tonen. Hij laadt alleen als je op ‘Open de vergelijker’ klikt. Grondslag: toestemming (a)', 'Daisycon en de aanbieder die je kiest; voor hun verwerking zijn zij zelf verantwoordelijk. De vergelijker draait in een afgeschermd venster en kan niet zien wat je op ToeslagBuddy hebt ingevuld', 'Zie het privacybeleid van Daisycon; in je browser verdwijnt alles als je de pagina sluit']]
+      : []),
     ...(config.nieuwsbrief.formAction
       ? [['Nieuwsbrief', 'E-mailadres', 'Je de nieuwsbrief sturen. Grondslag: toestemming (a)', 'Onze nieuwsbriefdienst', 'Tot je je afmeldt']]
       : []),

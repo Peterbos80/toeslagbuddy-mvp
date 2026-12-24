@@ -93,7 +93,7 @@ const NAMEN = T.namen;
 // Na de uitkomst: de volgende stap is je vaste lasten omlaag (stap 3).
 // Per rekenhulp in volgorde van belang; we tonen er hooguit twee.
 const PARTNER_BIJ = {
-  zorgtoeslag: ['zorgverzekering', 'energie', 'internet'],
+  zorgtoeslag: ['zorgverzekering', 'energie', 'mobiel', 'internet'],
   huurtoeslag: ['energie', 'internet'],
   kindgebondenBudget: ['energie', 'internet', 'belastinghulp'],
   kinderopvangtoeslag: ['kinderopvang', 'energie', 'internet'],
@@ -105,7 +105,8 @@ const PARTNER_BIJ = {
 // Kop die aansluit op wat je net hebt uitgerekend
 const PARTNER_KOP = {
   energie: 'Toeslag geregeld? Haal nu ook je energierekening omlaag',
-  internet: 'Betaal je niet te veel voor internet en mobiel?',
+  internet: 'Betaal je niet te veel voor internet en tv?',
+  mobiel: 'Toestel afbetaald? Dan kan je telefoonrekening omlaag',
   zorgverzekering: 'Zorgtoeslag geregeld? Check ook je zorgpremie',
 };
 

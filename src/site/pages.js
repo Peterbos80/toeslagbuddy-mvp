@@ -48,7 +48,7 @@ const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
 import { kansenPaginas, themaKaart } from './kansen-pages.js';
 import { themaVan } from '../calc/nieuwsthemas.js';
-import { partnerBlok, formulier } from './layout.js';
+import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
 import { regelingen, DOELGROEPEN, GECONTROLEERD as REG_GECONTROLEERD } from './regelingen.js';
 import { readFileSync, existsSync } from 'node:fs';
@@ -854,6 +854,7 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <li>We berekenen je toeslagen met dat inkomen én met het inkomen dat nu in Mijn toeslagen staat, en laten het verschil zien.</li>
 </ol>
 <p class="let-op"><strong>Tip:</strong> doe deze check elke maand. Met de knop “herinnering in mijn agenda” krijg je op de 1e van elke maand een seintje.</p>
+${vergelijkerBlok('boekhouden', 'zzp')}
 <h2 id="wachtlijst">Binnenkort: automatisch vanuit je boekhouding</h2>
 <p>We werken aan een koppeling met boekhoudpakketten zoals Moneybird en e-Boekhouden, zodat je automatisch een seintje krijgt als je voorschot niet meer klopt.</p>
 ${formulier('zzp-wachtlijst', 'Wachtlijst toeslagbewaker zzp', [['email', 'E-mail', 'email', true, 'email'], ['boekhoudpakket', 'Welk boekhoudpakket gebruik je?', 'text']], 'Zet me op de wachtlijst')}
@@ -1051,7 +1052,7 @@ ${tabel(['Wat', 'Prijs'], [
 <li><strong>Partnerlinks.</strong> Op pagina's over vaste lasten staan links naar vergelijkers en aanbieders van bijvoorbeeld energie, internet en zorgverzekeringen. Sluit je via zo'n link iets af, dan krijgen wij een vergoeding van die partner. Jij betaalt daar niets extra voor. Zulke links staan altijd bij het woord <strong>Partnerlink</strong>.</li>
 <li><strong>Advertenties</strong> van Google AdSense, herkenbaar als advertentie. Niet op de pagina's voor ouders en zorg.</li>
 </ul>
-<p>Partners hebben <strong>geen invloed</strong> op de berekeningen, op de uitleg of op welke tips je krijgt. We kiezen partners op onderwerp, niet op de hoogste vergoeding. Onder een berekening kan een partnerlink staan over bijvoorbeeld energie of internet, nooit voor het aanvragen van je toeslag: dat is altijd gratis via Dienst Toeslagen.</p>
+<p>Partners hebben <strong>geen invloed</strong> op de berekeningen, op de uitleg of op welke tips je krijgt. We kiezen partners eerst op onderwerp, en een vergelijker met meer aanbieders gaat voor. Pas tussen partners die even goed passen, telt de vergoeding mee. Onder een berekening kan een partnerlink staan over bijvoorbeeld energie of internet, nooit voor het aanvragen van je toeslag: dat is altijd gratis via Dienst Toeslagen.</p>
 <h2>Hoe controleren we de bedragen?</h2>
 <p>De officiële bedragen halen we automatisch op bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO, en we controleren ze elke 6 uur. Elke rekenregel is getest met voorbeelden uit de officiële tabellen. Bij elke berekening staat de bron. Alle bronnen staan op de pagina <a href="/bronnen/">bronnen</a>.</p>
 <h2>Klopt er iets niet, of heb je een klacht?</h2>
