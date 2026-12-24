@@ -1,164 +1,164 @@
 {
-  "toeslagen": {
-    "titel": "Mis je toeslag?",
-    "src": "/video/uitleg/toeslagen-verticaal.mp4",
-    "poster": "/video/uitleg/toeslagen-verticaal.jpg",
-    "breedte": 1080,
-    "hoogte": 1920,
-    "duur": 33.2,
-    "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
-    "ai": false,
-    "credits": [
-      {
-        "fotograaf": "chuduyen215",
-        "fotograafUrl": "https://pixabay.com/users/chuduyen215-13161249/",
-        "url": "https://pixabay.com/videos/id-27094/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "RainMeditateHub",
-        "fotograafUrl": "https://pixabay.com/users/RainMeditateHub-51172146/",
-        "url": "https://pixabay.com/videos/id-293083/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "conte_public",
-        "fotograafUrl": "https://pixabay.com/users/conte_public-41658361/",
-        "url": "https://pixabay.com/videos/id-209854/",
-        "platform": "Pixabay"
-      }
-    ],
-    "hash": "98b265b4e879"
-  },
-  "pro": {
-    "titel": "Alle cli\u00ebnten in \u00e9\u00e9n keer gecontroleerd",
-    "src": "/video/uitleg/pro-verticaal.mp4",
-    "poster": "/video/uitleg/pro-verticaal.jpg",
-    "breedte": 1080,
-    "hoogte": 1920,
-    "duur": 33,
-    "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
-    "ai": false,
-    "credits": [
-      {
-        "fotograaf": "tolomedia43",
-        "fotograafUrl": "https://pixabay.com/users/tolomedia43-22510349/",
-        "url": "https://pixabay.com/videos/id-87146/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "chuduyen215",
-        "fotograafUrl": "https://pixabay.com/users/chuduyen215-13161249/",
-        "url": "https://pixabay.com/videos/id-27092/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "MuhammadAhmad10",
-        "fotograafUrl": "https://pixabay.com/users/MuhammadAhmad10-46165548/",
-        "url": "https://pixabay.com/videos/id-349094/",
-        "platform": "Pixabay"
-      }
-    ],
-    "hash": "c912f228ffb8"
-  },
-  "zzp": {
-    "titel": "Toeslagbewaker voor zzp\u2019ers",
-    "src": "/video/uitleg/zzp-verticaal.mp4",
-    "poster": "/video/uitleg/zzp-verticaal.jpg",
-    "breedte": 1080,
-    "hoogte": 1920,
-    "duur": 25.5,
-    "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
-    "ai": false,
-    "credits": [
-      {
-        "fotograaf": "Yulia_Repnikova",
-        "fotograafUrl": "https://pixabay.com/users/Yulia_Repnikova-13742627/",
-        "url": "https://pixabay.com/videos/id-263221/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "Josh_Malic",
-        "fotograafUrl": "https://pixabay.com/users/Josh_Malic-16268690/",
-        "url": "https://pixabay.com/videos/id-64215/",
-        "platform": "Pixabay"
-      }
-    ],
-    "hash": "151d9848676a"
-  },
-  "zorgtoeslag": {
-    "titel": "Zorgtoeslag in 1 minuut",
-    "src": "/video/uitleg/zorgtoeslag-verticaal.mp4",
-    "poster": "/video/uitleg/zorgtoeslag-verticaal.jpg",
-    "breedte": 1080,
-    "hoogte": 1920,
-    "duur": 23.3,
-    "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
-    "ai": false,
-    "credits": [
-      {
-        "fotograaf": "Life-Of-Vids",
-        "fotograafUrl": "https://pixabay.com/users/Life-Of-Vids-1282862/",
-        "url": "https://pixabay.com/videos/id-197/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "rec_muns",
-        "fotograafUrl": "https://pixabay.com/users/rec_muns-15787888/",
-        "url": "https://pixabay.com/videos/id-34484/",
-        "platform": "Pixabay"
-      }
-    ],
-    "hash": "2693ab73ae9a"
-  },
-  "verpleeghuis": {
-    "titel": "Wat kost het verpleeghuis?",
-    "src": "/video/uitleg/verpleeghuis-verticaal.mp4",
-    "poster": "/video/uitleg/verpleeghuis-verticaal.jpg",
-    "breedte": 1080,
-    "hoogte": 1920,
-    "duur": 36.6,
-    "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
-    "ai": false,
-    "credits": [
-      {
-        "fotograaf": "Amorn_mimi",
-        "fotograafUrl": "https://pixabay.com/users/Amorn_mimi-27759397/",
-        "url": "https://pixabay.com/videos/id-229069/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "Coverr-Free-Footage",
-        "fotograafUrl": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
-        "url": "https://pixabay.com/videos/id-10822/",
-        "platform": "Pixabay"
-      }
-    ],
-    "hash": "11d3bca0b865"
-  },
-  "na-overlijden": {
-    "titel": "Na een overlijden: wat moet er geregeld?",
-    "src": "/video/uitleg/na-overlijden-verticaal.mp4",
-    "poster": "/video/uitleg/na-overlijden-verticaal.jpg",
-    "breedte": 1080,
-    "hoogte": 1920,
-    "duur": 24.8,
-    "stem": "chatterbox (32/32), referentie nl_NL-ronnie-medium",
-    "ai": false,
-    "credits": [
-      {
-        "fotograaf": "adege",
-        "fotograafUrl": "https://pixabay.com/users/adege-4994132/",
-        "url": "https://pixabay.com/videos/id-17869/",
-        "platform": "Pixabay"
-      },
-      {
-        "fotograaf": "SYG_Anime",
-        "fotograafUrl": "https://pixabay.com/users/SYG_Anime-7158719/",
-        "url": "https://pixabay.com/videos/id-130645/",
-        "platform": "Pixabay"
-      }
-    ],
-    "hash": "f615c340ef8d"
-  }
+ "toeslagen": {
+  "titel": "Mis je toeslag?",
+  "src": "/video/uitleg/toeslagen-verticaal.mp4",
+  "poster": "/video/uitleg/toeslagen-verticaal.jpg",
+  "breedte": 1080,
+  "hoogte": 1920,
+  "duur": 31.9,
+  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "ai": false,
+  "credits": [
+   {
+    "fotograaf": "chuduyen215",
+    "fotograafUrl": "https://pixabay.com/users/chuduyen215-13161249/",
+    "url": "https://pixabay.com/videos/id-27094/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "RainMeditateHub",
+    "fotograafUrl": "https://pixabay.com/users/RainMeditateHub-51172146/",
+    "url": "https://pixabay.com/videos/id-293083/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "conte_public",
+    "fotograafUrl": "https://pixabay.com/users/conte_public-41658361/",
+    "url": "https://pixabay.com/videos/id-209854/",
+    "platform": "Pixabay"
+   }
+  ],
+  "hash": "ecf04b72e540"
+ },
+ "pro": {
+  "titel": "Alle cliënten in één keer gecontroleerd",
+  "src": "/video/uitleg/pro-verticaal.mp4",
+  "poster": "/video/uitleg/pro-verticaal.jpg",
+  "breedte": 1080,
+  "hoogte": 1920,
+  "duur": 32.4,
+  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "ai": false,
+  "credits": [
+   {
+    "fotograaf": "tolomedia43",
+    "fotograafUrl": "https://pixabay.com/users/tolomedia43-22510349/",
+    "url": "https://pixabay.com/videos/id-87146/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "chuduyen215",
+    "fotograafUrl": "https://pixabay.com/users/chuduyen215-13161249/",
+    "url": "https://pixabay.com/videos/id-27092/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "MuhammadAhmad10",
+    "fotograafUrl": "https://pixabay.com/users/MuhammadAhmad10-46165548/",
+    "url": "https://pixabay.com/videos/id-349094/",
+    "platform": "Pixabay"
+   }
+  ],
+  "hash": "d1aa2c4afb78"
+ },
+ "zzp": {
+  "titel": "Toeslagbewaker voor zzp’ers",
+  "src": "/video/uitleg/zzp-verticaal.mp4",
+  "poster": "/video/uitleg/zzp-verticaal.jpg",
+  "breedte": 1080,
+  "hoogte": 1920,
+  "duur": 26.3,
+  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "ai": false,
+  "credits": [
+   {
+    "fotograaf": "Yulia_Repnikova",
+    "fotograafUrl": "https://pixabay.com/users/Yulia_Repnikova-13742627/",
+    "url": "https://pixabay.com/videos/id-263221/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "Josh_Malic",
+    "fotograafUrl": "https://pixabay.com/users/Josh_Malic-16268690/",
+    "url": "https://pixabay.com/videos/id-64215/",
+    "platform": "Pixabay"
+   }
+  ],
+  "hash": "27f74ccaad56"
+ },
+ "zorgtoeslag": {
+  "titel": "Zorgtoeslag in 1 minuut",
+  "src": "/video/uitleg/zorgtoeslag-verticaal.mp4",
+  "poster": "/video/uitleg/zorgtoeslag-verticaal.jpg",
+  "breedte": 1080,
+  "hoogte": 1920,
+  "duur": 21.8,
+  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "ai": false,
+  "credits": [
+   {
+    "fotograaf": "Life-Of-Vids",
+    "fotograafUrl": "https://pixabay.com/users/Life-Of-Vids-1282862/",
+    "url": "https://pixabay.com/videos/id-197/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "rec_muns",
+    "fotograafUrl": "https://pixabay.com/users/rec_muns-15787888/",
+    "url": "https://pixabay.com/videos/id-34484/",
+    "platform": "Pixabay"
+   }
+  ],
+  "hash": "cd6b44d2f31d"
+ },
+ "verpleeghuis": {
+  "titel": "Wat kost het verpleeghuis?",
+  "src": "/video/uitleg/verpleeghuis-verticaal.mp4",
+  "poster": "/video/uitleg/verpleeghuis-verticaal.jpg",
+  "breedte": 1080,
+  "hoogte": 1920,
+  "duur": 35.2,
+  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "ai": false,
+  "credits": [
+   {
+    "fotograaf": "Amorn_mimi",
+    "fotograafUrl": "https://pixabay.com/users/Amorn_mimi-27759397/",
+    "url": "https://pixabay.com/videos/id-229069/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "Coverr-Free-Footage",
+    "fotograafUrl": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+    "url": "https://pixabay.com/videos/id-10822/",
+    "platform": "Pixabay"
+   }
+  ],
+  "hash": "ae4ebf1eec97"
+ },
+ "na-overlijden": {
+  "titel": "Na een overlijden: wat moet er geregeld?",
+  "src": "/video/uitleg/na-overlijden-verticaal.mp4",
+  "poster": "/video/uitleg/na-overlijden-verticaal.jpg",
+  "breedte": 1080,
+  "hoogte": 1920,
+  "duur": 24.1,
+  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "ai": false,
+  "credits": [
+   {
+    "fotograaf": "adege",
+    "fotograafUrl": "https://pixabay.com/users/adege-4994132/",
+    "url": "https://pixabay.com/videos/id-17869/",
+    "platform": "Pixabay"
+   },
+   {
+    "fotograaf": "SYG_Anime",
+    "fotograafUrl": "https://pixabay.com/users/SYG_Anime-7158719/",
+    "url": "https://pixabay.com/videos/id-130645/",
+    "platform": "Pixabay"
+   }
+  ],
+  "hash": "542936e55883"
+ }
 }
