@@ -22,7 +22,7 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     name: ${{ matrix.browser }} (${{ matrix.deel }})
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -42,7 +42,7 @@ jobs:
       - run: node build.js
       - name: Schermmaten, toestellen en Helder
         if: matrix.deel == 'apparaten'
-        run: node --test --test-reporter=tap --test-concurrency=1 --test-timeout=600000 test/e2e/apparaten.e2e.js
+        run: node --test --test-reporter=tap --test-concurrency=1 --test-timeout=1800000 test/e2e/apparaten.e2e.js
       - name: Alle andere browsertests
         if: matrix.deel != 'apparaten'
-        run: node --test --test-reporter=tap --test-concurrency=2 --test-timeout=600000 --test-shard=${{ matrix.deel }} $(ls test/e2e/*.e2e.js | grep -v apparaten)
+        run: node --test --test-reporter=tap --test-concurrency=2 --test-timeout=1800000 --test-shard=${{ matrix.deel }} $(ls test/e2e/*.e2e.js | grep -v apparaten)

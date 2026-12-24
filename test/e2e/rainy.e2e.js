@@ -347,7 +347,8 @@ test('framebuster: pagina voor hulpverleners in een frame van een andere site wo
   const ctx = await s.browser.newContext();
   const p = await ctx.newPage();
   const paginafouten = [];
-  p.on('pageerror', (e) => paginafouten.push(e.message));
+  // Safari meldt zelf dat het uitbreken is geblokkeerd; dan is de pagina verborgen (dat toetsen we hieronder)
+  p.on('pageerror', (e) => { if (!/attempting navigation of the top-level window/.test(e.message)) paginafouten.push(e.message); });
   await p.goto(`http://127.0.0.1:${aanval.address().port}/`);
   await p.waitForTimeout(1000);
   const frame = p.frames().find((fr) => fr.url().startsWith(s.basis));

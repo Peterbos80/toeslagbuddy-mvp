@@ -3,7 +3,7 @@
 // klik → controleren op verzonnen feiten → gegevens terugzetten → iemand leest het na.
 // Zonder server of zonder sleutel blijft de knop weg; de brief werkt altijd ook zonder AI.
 import { CONFIG } from './config.js';
-import { schermAf, zetTerug, keur, ONTBREEKT, MIN_VERHAAL, MAX_VERHAAL } from './brief-ai.js';
+import { schermAf, zetTerug, keur, ONTBREEKT, MIN_VERHAAL, MAX_VERHAAL, weggelaten } from './brief-ai.js';
 import { esc, tel } from './hulp-gedeeld.js';
 
 const eind = (url) => url || (CONFIG.briefAi && CONFIG.supabaseUrl ? `${CONFIG.supabaseUrl.replace(/\/$/, '')}/functions/v1/brief-ai` : '');
@@ -47,7 +47,9 @@ export async function zetAi(plek, { url, vak, gegevens, klaar }) {
           vak.value = zetTerug(uit.tekst, af.terug);
           klaar();
           tel('briefbuddy-ai-gebruikt', 'BriefBuddy AI');
+          const kwijt = weggelaten(eigenTekst, `${vak.value} ${document.querySelector('[data-bm-tekst]')?.innerText || ''}`);
           plek.innerHTML = `<div class="ai-klaar"><p tabindex="-1" data-ai-kop><strong>Geschreven met hulp van AI. Lees het na: klopt elk woord?</strong> Jij ondertekent de brief. Je kunt de tekst hierboven nog aanpassen.</p>
+${kwijt.length ? `<p data-ai-kwijt>Dit stond wel in jouw verhaal, maar niet in de brief: <strong>${kwijt.map(esc).join(', ')}</strong>. Is het belangrijk? Voeg het toe.</p>` : ''}
 ${uit.ontbreekt.length ? `<p>Je brief wordt sterker als je dit toevoegt:</p><ul>${uit.ontbreekt.map((c) => `<li>${esc(ONTBREEKT[c])}</li>`).join('')}</ul>` : ''}
 <p class="mb-knoppen"><button type="button" class="knop-licht" data-ai-terug>Zet mijn eigen tekst terug</button></p></div>`;
           plek.querySelector('[data-ai-kop]').focus();

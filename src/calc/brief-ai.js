@@ -80,7 +80,7 @@ export const WIE = {
 };
 export const DOEL = {
   bezwaar: 'uitleggen waarom de beslissing volgens de schrijver niet klopt',
-  betalen: 'uitleggen hoe de situatie van de schrijver is. De brief vraagt hierboven al om een betalingsregeling en noemt het bedrag; herhaal dat niet',
+  betalen: 'uitleggen hoe de situatie van de schrijver is. De brief vraagt hierboven al om een betalingsregeling; vraag dat niet nog een keer. Noemt de schrijver een bedrag per maand als voorstel, neem dat dan over',
   betwist: 'uitleggen waarom de rekening volgens de schrijver niet klopt',
   traag: 'uitleggen waarop de schrijver wacht en wat dat betekent',
 };
@@ -181,6 +181,17 @@ export function bezwaren(verhaal, tekst, terug = {}) {
   if (/\b(in|ineens) (één|een) keer\b/i.test(t) && !/\b(1|één|een) ?(x|keer)\b|ineens|in delen|termijn|per maand|regeling/i.test(bron)) fout.push('in één keer staat niet in het verhaal');
   if (!/(?:^|[^\p{L}])(ik|mijn|mij|me|wij|ons|onze)(?!\p{L})/iu.test(t)) fout.push('niet in de ik-vorm');
   return fout;
+}
+
+/** Getallen uit het verhaal die nergens in de brief staan, zoals de schrijver ze typte. */
+export function weggelaten(verhaal, brief) {
+  const erin = getallen(brief);
+  const uit = [];
+  for (const m of String(verhaal).matchAll(/(?:€ ?)?\d+(?:[.,]\d+)*(?: ?euro)?/gi)) {
+    const w = [...getallen(m[0])];
+    if (w.some((n) => n !== '1' && !erin.has(n)) && !uit.includes(m[0].trim())) uit.push(m[0].trim());
+  }
+  return uit.slice(0, 5);
 }
 
 /** Het antwoord van het model beoordelen: { tekst, ontbreekt } of { fout }. */

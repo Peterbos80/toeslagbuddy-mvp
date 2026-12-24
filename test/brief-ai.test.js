@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { schermAf, zetTerug, nietAfgeschermd, bezwaren, keur, berichten, leesAntwoord, OPDRACHT, MAX_VERHAAL } from '../src/calc/brief-ai.js';
+import { schermAf, zetTerug, nietAfgeschermd, bezwaren, keur, berichten, leesAntwoord, OPDRACHT, MAX_VERHAAL, weggelaten } from '../src/calc/brief-ai.js';
 import { beoordeel, corsKoppen, vraagModel, MODELLEN } from '../supabase/functions/brief-ai/logica.ts';
 import { zetInConfig } from '../scripts/supabase-installeren.js';
 
@@ -113,4 +113,11 @@ test('uit de proef met het echte model: afkortingen en andere talen zijn geen ve
   assert.deepEqual(bezwaren('I moved out on 15 August and you ask me to pay back 640 euro for September', 'Ik ben op 15 augustus verhuisd. U vraagt mij om 640 euro terug te betalen voor september.'), []);
   assert.ok(bezwaren('I moved out on 15 August and I did not get it', 'Ik ben op 15 maart verhuisd en heb het niet gekregen.').length);
   assert.ok(bezwaren('ik kan de aflossing niet missen want ik heb weinig geld', 'Ik kan de aflossing niet in één keer betalen, omdat ik weinig geld heb.').length);
+});
+
+test('weggelaten: een getal uit het verhaal dat niet in de brief staat, wordt gemeld', () => {
+  assert.deepEqual(weggelaten('ik wil 50 per maand betalen, ik werk 20 uur', 'Ik werk 20 uur per week.'), ['50']);
+  assert.deepEqual(weggelaten('ik kan € 780 niet betalen in 1x', 'Ik kan het bedrag niet betalen. Bedrag: € 780,00'), []);
+  assert.deepEqual(weggelaten('ik was 5 maanden ziek', 'Ik was vijf maanden ziek.'), []);
+  assert.deepEqual(weggelaten('de rekening is 1.250,50 euro', 'De rekening klopt niet.'), ['1.250,50 euro']);
 });

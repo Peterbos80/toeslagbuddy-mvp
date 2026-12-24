@@ -131,6 +131,13 @@ test('AI-hulp: afschermen, eerst laten zien, controleren en terugzetten', async 
   await p.getByRole('button', { name: 'Ja, verstuur' }).click();
   await p.getByText(/schreef iets op wat niet precies in jouw verhaal staat/).waitFor();
   assert.equal(await p.inputValue('[name=toelichting]'), verhaal);
+  // Getal uit het verhaal weggelaten: de bezoeker ziet welk getal
+  antwoord = [200, { tekst: 'Ik kan het bedrag niet in één keer betalen.', ontbreekt: [] }];
+  await p.getByRole('button', { name: 'Laat AI dit netjes opschrijven' }).click();
+  await p.getByRole('button', { name: 'Ja, verstuur' }).click();
+  await p.locator('[data-ai-kwijt]').waitFor();
+  assert.match(await p.locator('[data-ai-kwijt]').innerText(), /780 euro/);
+  await p.getByRole('button', { name: 'Zet mijn eigen tekst terug' }).click();
   // Gratis ruimte op: duidelijke melding, de brief blijft werken
   antwoord = [429, { fout: 'op' }];
   await p.getByRole('button', { name: 'Laat AI dit netjes opschrijven' }).click();
