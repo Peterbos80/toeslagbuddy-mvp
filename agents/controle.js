@@ -34,10 +34,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     try { const r = await opslag.sql(sql); console.log(r.map((x) => `  ${regel(x)}`).join('\n') || '  (leeg)'); } catch (e) { console.log(`  ✗ ${e.message.slice(0, 120)}`); }
   }
   if (process.argv.includes('--bronnen')) {
-    console.log('\n■ openbare bronnen');
-    for (const u of ['https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page=0&size=3&search=schuldhulpverlening', 'https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page=0&size=1&search=toeslagen', 'https://www.tenderned.nl/papi/tenderned-rs-tns/rss/laatste-publicatie.rss', 'https://www.tenderned.nl/robots.txt', 'https://docs.github.com/en/github-models/about-github-models', 'https://github.blog/changelog/?s=github+models']) {
-      const a = await haal(u, { ms: 25000, max: 5e6 });
-      console.log(`  ${a.status || a.fout}  ${u}\n    ${a.tekst.replace(/\s+/g, ' ').slice(0, u.includes('size=3') ? 2600 : 500)}`);
+    console.log('\n■ TenderNed: wie betaalt voor hulp met geld en regelingen?');
+    const B = 'https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page=0&size=30';
+    for (const z of ['schuldhulpverlening', 'inkomensondersteuning', 'minimaregelingen', 'budgetbeheer', 'financiele zelfredzaamheid', 'armoede', 'vroegsignalering schulden', 'voorzieningen inwoners', 'toeslagen', 'rekentool']) {
+      const a = await haal(`${B}&search=${encodeURIComponent(z)}&publicatieDatumVanaf=2025-01-01`, { ms: 25000, max: 5e6 });
+      let d = null;
+      try { d = JSON.parse(a.tekst); } catch { /* geen JSON */ }
+      console.log(`  ${z}: ${a.status || a.fout}, ${d?.totalElements ?? '?'} gevonden, velden ${Object.keys(d || {}).join(',').slice(0, 160)}`);
+      for (const p of (d?.content || []).slice(0, 9)) console.log(`    ${p.publicatieDatum} ${p.typePublicatie?.code} ${p.typeOpdracht?.code} ${p.opdrachtgeverNaam?.slice(0, 40)} | ${p.aanbestedingNaam?.slice(0, 90)} | sluit ${p.sluitingsDatum || '-'} | ${p.link?.href || p.publicatieId}`);
     }
   }
 }
