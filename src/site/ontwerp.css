@@ -1381,4 +1381,6 @@ body.widget .snelcheck { margin: 0; }
 @media (max-width: 700px) { #helder-home:empty { min-height: 1070px; } }
 
 /* Safari maakt een keuzelijst zo breed als de langste optie: nooit breder dan de plek */
-select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+select { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* Safari telt de volle tekst van een lange keuze mee in de paginabreedte, ook als het vak zelf past */
+.opvang-rij { overflow: hidden; }

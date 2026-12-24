@@ -39,6 +39,9 @@ test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, asyn
         await p.setViewportSize({ width, height });
         const over = await p.evaluate(() => new Promise((r) => { requestAnimationFrame(() => {
           const W = document.documentElement.clientWidth, d = document.documentElement.scrollWidth - W;
+          // Een keuzelijst mag zelf nooit buiten beeld vallen, ook niet als iets eromheen de rest afsnijdt
+          const lijst = [...document.querySelectorAll('select')].find((x) => { const b = x.getBoundingClientRect(); return b.width && b.right > W + 1; });
+          if (lijst) return r(`keuzelijst ${lijst.name} loopt tot ${Math.round(lijst.getBoundingClientRect().right)} px`);
           if (d <= 1) return r(null);
           const uit = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && Math.max(b.right, b.left + e.scrollWidth) > W + 1; });
           const e = uit.filter((x) => !uit.some((y) => y !== x && x.contains(y))).pop();
