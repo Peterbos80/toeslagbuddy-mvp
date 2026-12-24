@@ -14,7 +14,7 @@ import { pages as pagesNl, nieuws } from './src/site/pages.js';
 import { pagesEn } from './src/site/pages-en.js';
 import { koppel } from './src/site/talen.js';
 import { forms } from './src/site/forms.js';
-import { layout, advertentie, nieuwsbrief, esc, icoon, partnerBlok, uitlegVideo } from './src/site/layout.js';
+import { layout, configJson, advertentie, nieuwsbrief, esc, icoon, partnerBlok, uitlegVideo } from './src/site/layout.js';
 import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig } from './src/site/vindbaar.js';
 import { teksten } from './src/i18n/i18n.js';
 import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
@@ -297,8 +297,9 @@ ${page.zonderZij ? '' : zijbalk(page.slug, S)}
 
 // Widgets: een rekenhulp los, om in een iframe op een andere site te zetten
 // (bibliotheek, wijkteam, kinderopvang). Geen kop, geen voet, geen cookies,
-// geen statistieken of advertenties; links openen ToeslagBuddy in een nieuw tabblad.
-const cspWidget = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
+// geen advertenties; links openen ToeslagBuddy in een nieuw tabblad. We tellen alleen op welke
+// website hij staat en hoe vaak hij wordt gebruikt (public/js/widget-teller.js).
+const cspWidget = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${config.pro.supabaseUrl ? ` ${new URL(config.pro.supabaseUrl).origin}` : ''}; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'`;
 for (const w of [
   { pad: 'snelcheck', titel: 'Toeslagen-snelcheck', canoniek: '/widget/', script: 'snelcheck.js', html: snelcheckHtml('nl').replace('data-snelcheck hidden', 'data-snelcheck data-widget hidden'), noot: 'Je antwoorden blijven op je apparaat.' },
   { pad: 'kinderopvang', titel: 'Rekenhulp kinderopvangtoeslag', canoniek: '/voor-organisaties/kinderopvang/', script: 'widget-kinderopvang.js', html: kinderopvangWidget, noot: 'Wat je invult, blijft op je apparaat.' },
@@ -320,6 +321,8 @@ for (const w of [
 ${w.html}
 <p class="widget-voet">Gratis van <a href="${config.url}/?ref=widget" target="_blank" rel="noopener">${config.naam}<span class="skip"> (opent in nieuw tabblad)</span></a>. ${w.noot}</p>
 </main>
+<script type="application/json" id="tb-config">${configJson({})}</script>
+<script type="module" src="/js/widget-teller.js?v=${versie}"></script>
 <script type="module" src="/js/${w.script}?v=${versie}"></script>
 </body>
 </html>

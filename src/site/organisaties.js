@@ -8,6 +8,7 @@ const veilig = `<ul>
 <li><strong>Geen account, geen cookies en geen advertenties</strong> in de rekenhulp.</li>
 <li><strong>Wat bezoekers invullen, blijft op hun eigen apparaat.</strong> Jullie en wij krijgen het niet te zien.</li>
 <li><strong>Officiële bedragen.</strong> We controleren ze elke dag. Verandert er iets, dan verandert de rekenhulp op jullie website vanzelf mee.</li>
+<li><strong>We tellen alleen hoe vaak de rekenhulp wordt gebruikt.</strong> Per website, met alleen jullie domeinnaam. Niets over bezoekers.</li>
 <li><strong>Onderaan staat een link naar ToeslagBuddy.</strong> Daar kunnen bezoekers verder rekenen en een brief laten uitleggen.</li>
 </ul>`;
 
@@ -36,9 +37,14 @@ export const organisatiePaginas = [
 </table>
 </div>
 
+<h2>Meteen plaatsen</h2>
+<p>Dit is de code van de toeslagen-snelcheck. Bezoekers beantwoorden een paar vragen en zien welke toeslagen ze misschien missen. <a href="/widget/">Bekijk eerst het voorbeeld</a>.</p>
+<pre class="code-blok" tabindex="0" role="region" aria-label="Code van de toeslagen-snelcheck"><code id="org-code">${code('/widget/snelcheck/', 'Toeslagen-snelcheck van ToeslagBuddy', 640)}</code></pre>
+<p><button type="button" class="knop" data-kopieer-van="org-code">Kopieer de code</button></p>
+
 <h2>Zo werkt het</h2>
 <ol class="kort">
-<li>Kies hierboven een rekenhulp en kopieer de code.</li>
+<li>Kopieer de code hierboven. Voor de kinderopvang staat de code op <a href="/voor-organisaties/kinderopvang/">een eigen pagina</a>, met jullie uurtarief.</li>
 <li>Plak de code op je website in een HTML-blok. In WordPress heet dat ‘Aangepaste HTML’.</li>
 <li>Klaar. De bedragen blijven vanzelf actueel.</li>
 </ol>
@@ -55,7 +61,7 @@ ${formulier('organisatie', 'Rekenhulp voor organisaties', [['organisatie', 'Orga
     faq: [
       ['Kost de rekenhulp iets?', 'Nee. Je hebt geen account of contract nodig en je kunt hem weer weghalen wanneer je wilt.'],
       ['Kan het in onze eigen kleuren of met onze eigen regelingen?', 'Dat kan nu nog niet. Laat het weten in het formulier. Als genoeg organisaties het willen, maken we het.'],
-      ['Moeten we dit in ons privacybeleid zetten?', 'De rekenhulp plaatst geen cookies en bewaart niets. Je bezoeker laadt wel een venster van onze website, dus zijn browser maakt verbinding met onze host. Vraag bij twijfel je eigen privacymedewerker.'],
+      ['Moeten we dit in ons privacybeleid zetten?', 'De rekenhulp plaatst geen cookies en bewaart niets over je bezoekers. Hun browser maakt wel verbinding met onze website en onze database (Supabase, Frankfurt). Daar tellen we alleen de domeinnaam van jullie website en hoe vaak de rekenhulp is geopend en gebruikt. Wil je dat niet? Zet dan ?tellen=nee achter het adres in de code. Vraag bij twijfel je eigen privacymedewerker.'],
     ],
   },
   {

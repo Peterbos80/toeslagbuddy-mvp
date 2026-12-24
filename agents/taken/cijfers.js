@@ -21,12 +21,12 @@ export async function meten({ opslag, tradetracker, nu }) {
   }
   for (const [dag, n] of Object.entries(weergave)) m.push(meting(dag, 'weergaven', n, 'eigen teller'), meting(dag, 'bezoeken', bezoek[dag] || 0, 'eigen teller'));
   if (!t.length) ontbreekt.push('bezoekcijfers: de teller telde de laatste drie dagen niets');
-  // Commissies komen later binnen: steeds de laatste 45 dagen opnieuw lezen
-  const tt = await tradetracker(iso(nu - 45 * DAG), vandaag);
+  // Goedkeuren duurt soms maanden: steeds de laatste 120 dagen opnieuw lezen
+  const tt = await tradetracker(iso(nu - 120 * DAG), vandaag);
   if (tt) {
     const per = {};
-    for (const t of tt) { const x = (per[t.dag] ||= { som: 0, n: 0 }); if (!/rejected/i.test(t.status)) { x.som += t.commissie; x.n++; } }
-    for (const [dag, x] of Object.entries(per)) m.push(meting(dag, 'commissie', Math.round(x.som * 100) / 100, 'TradeTracker', 'tradetracker'), meting(dag, 'conversies', x.n, 'TradeTracker', 'tradetracker'));
+    for (const t of tt) { const x = (per[t.dag] ||= { som: 0, n: 0, goed: 0 }); if (!/rejected/i.test(t.status)) { x.som += t.commissie; x.n++; } if (/accepted|approved/i.test(t.status)) x.goed += t.commissie; }
+    for (const [dag, x] of Object.entries(per)) m.push(meting(dag, 'commissie', Math.round(x.som * 100) / 100, 'TradeTracker', 'tradetracker'), meting(dag, 'conversies', x.n, 'TradeTracker', 'tradetracker'), meting(dag, 'commissie_goed', Math.round(x.goed * 100) / 100, 'TradeTracker', 'tradetracker'));
     m.push(meting(vandaag, 'omzetbron', 1, 'TradeTracker', 'tradetracker'));
   } else ontbreekt.push('TradeTracker');
   // Daisycon schrijft zijn dagtotalen zelf, in de dagelijkse partnerrun (scripts/partners/daisycon.js)
@@ -43,12 +43,28 @@ export function voorspel({ dagen, commissie, conversies }) {
   return { soort: 'hypothese', dagen, conversies, laag: Math.max(0, Math.round(perMaand * (1 - marge))), midden: Math.round(perMaand), hoog: Math.round(perMaand * (1 + marge)), deelVanDoel: Math.round(((perMaand * 12) / JAARDOEL) * 100) };
 }
 
-export async function prognose({ opslag }) {
+/** Vier soorten omzet, nooit bij elkaar opgeteld: gerealiseerd, in afwachting, verwacht en mogelijk. */
+export function omzetsoorten({ goed365 = 0, goed30 = 0, commissie120 = 0, goed120 = 0, prognose, kansen = [], hypothese = 0 }) {
+  const KANS = { interesse: 0.1, demo: 0.2, pilot: 0.3 };
+  return {
+    gerealiseerd: { jaar: Math.round(goed365 * 100) / 100, maand: Math.round(goed30 * 100) / 100, soort: 'meting', uitleg: 'goedgekeurde commissies' },
+    wacht: { bedrag: Math.max(0, Math.round((commissie120 - goed120) * 100) / 100), soort: 'meting', uitleg: 'geregistreerd, nog niet goedgekeurd; een deel valt af' },
+    verwacht: prognose?.soort === 'hypothese' ? { laag: prognose.laag * 12, hoog: prognose.hoog * 12, soort: 'hypothese', uitleg: 'per jaar, als het zo doorgaat' } : { soort: 'te-weinig', uitleg: 'te weinig gegevens' },
+    mogelijk: { bedrag: Math.round(kansen.reduce((a, k) => a + k.waarde * (KANS[k.status] || 0), 0)), soort: 'aanname', uitleg: 'organisaties met interesse × kans; betaald kan pas met een KvK-nummer' },
+    hypothese: { bedrag: Math.round(hypothese * 0.05), soort: 'hypothese', uitleg: 'als 1 op de 20 gekwalificeerde organisaties klant wordt; nog nergens getoetst' },
+  };
+}
+
+export async function prognose({ opslag, nu }) {
   const r = (await opslag.sql(`select coalesce(sum(waarde) filter (where maat = 'commissie'), 0)::float as commissie, coalesce(sum(waarde) filter (where maat = 'conversies'), 0)::int as conversies,
     (select count(distinct dag)::int from agents.metingen where maat = 'omzetbron' and dag > current_date - 90) as dagen from agents.metingen where dag > current_date - 90`))[0];
   const klanten = Number((await opslag.sql(`select count(*)::int as n from agents.leads where status = 'klant'`))[0].n);
   const p = { ...voorspel({ dagen: r.dagen, commissie: r.commissie, conversies: r.conversies }), klanten, commissie90: r.commissie };
   await opslag.onthoud('prognose', p);
+  const o = (await opslag.sql(`select coalesce(sum(waarde) filter (where maat = 'commissie_goed' and dag > current_date - 365), 0)::float as goed365, coalesce(sum(waarde) filter (where maat = 'commissie_goed' and dag > current_date - 30), 0)::float as goed30, coalesce(sum(waarde) filter (where maat = 'commissie' and dag > current_date - 120), 0)::float as commissie120, coalesce(sum(waarde) filter (where maat = 'commissie_goed' and dag > current_date - 120), 0)::float as goed120,
+    (select coalesce(sum(waarde_per_jaar), 0)::float from agents.leads where soort = 'klant' and status = 'gekwalificeerd') as hypothese from agents.metingen`))[0];
+  const kansen = (await opslag.sql(`select status, coalesce(waarde_per_jaar, 0)::float as waarde from agents.leads where soort = 'klant' and status in ('interesse', 'demo', 'pilot')`));
+  await opslag.onthoud('omzet', { op: iso(nu), ...omzetsoorten({ ...o, prognose: p, kansen }) });
   return { samenvatting: p.soort === 'te-weinig' ? `Nog te weinig gegevens voor een prognose: ${p.conversies} conversies in ${p.dagen} gemeten dagen (nodig: 5 conversies in 14 dagen).` : `Prognose € ${p.laag}–€ ${p.hoog} per maand op grond van ${p.conversies} conversies in ${p.dagen} dagen.`, nieuw: 1 };
 }
 

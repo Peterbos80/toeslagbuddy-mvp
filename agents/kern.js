@@ -1,6 +1,6 @@
 // De rekenkern van de orkestrator: prioriteit, ritme, bevoegdheden, leren en kwaliteit.
 // Pure functies, zonder netwerk of database (test/agents.test.js).
-import { TAKEN } from './register.js';
+import { AGENTS, TAKEN } from './register.js';
 
 export const DAG = 86400000;
 export const iso = (d) => new Date(d).toISOString().slice(0, 10);
@@ -15,10 +15,18 @@ export const MAG = {
 export const magZelf = (actie) => MAG[actie] === 'zelf';
 
 // ── Prioriteit en ritme ───────────────────────────────────────────────────
-/** Commerciële waarde × kans × (1 − risico), gedeeld door de tijd; te laat werk telt zwaarder. */
+/** Acht factoren: opbrengst × kans × schaal × (1 − risico) × (1 − ondersteuning), gedeeld door
+ *  de inspanning en de tijd tot resultaat; te laat werk telt zwaarder (urgentie). */
+const factoren = (t) => ({ weken: 4, schaal: 1, steun: 0, risico: 0, minuten: 1, ...AGENTS[t.agent]?.factoren, ...t });
 export function prioriteit(t, { gewicht = 1, dagenTeLaat = 0 } = {}) {
-  const basis = (t.waarde * t.kans * (1 - (t.risico || 0)) * gewicht) / Math.sqrt(Math.max(t.minuten || 1, 0.5));
+  const f = factoren(t);
+  const basis = (f.waarde * f.kans * f.schaal * (1 - f.risico) * (1 - f.steun) * gewicht) / (Math.sqrt(Math.max(f.minuten, 0.5)) * (1 + f.weken / 26));
   return Math.round(basis * (1 + Math.min(Math.max(dagenTeLaat, 0), 14) / 14) * 100) / 100;
+}
+/** Dezelfde factoren in woorden, zodat te zien is waarom iets voorgaat. */
+export function waarom(t, { gewicht = 1, dagenTeLaat = 0 } = {}) {
+  const f = factoren(t);
+  return [`waarde ${f.waarde} van 10`, `kans ${Math.round(f.kans * 100)}%`, `resultaat na ongeveer ${f.weken} ${f.weken === 1 ? 'week' : 'weken'}`, f.risico && `risico ${Math.round(f.risico * 100)}%`, f.steun && `ondersteuning ${Math.round(f.steun * 100)}%`, dagenTeLaat >= 1 && `${Math.round(dagenTeLaat)} dagen te laat`, gewicht !== 1 && `gewicht ${gewicht} door strategie en resultaten`].filter(Boolean).join(', ');
 }
 
 /** Nieuw ritme: niets nieuws = rustiger (tot max), wel iets nieuws = terug naar het normale ritme. */
@@ -35,7 +43,8 @@ export function aanDeBeurt(ritmes, nu, gewichten = {}) {
     const dagen = r?.dagen || t.elk;
     const over = r?.laatst ? (nu - new Date(r.laatst)) / DAG - dagen + Math.min(0.25, dagen / 4) : 0;
     if (over < 0) return [];
-    return [{ sleutel: soort, soort, agent: t.agent, prioriteit: prioriteit(t, { gewicht: gewichten[t.agent] || 1, dagenTeLaat: over }) }];
+    const o = { gewicht: gewichten[t.agent] || 1, dagenTeLaat: over };
+    return [{ sleutel: soort, soort, agent: t.agent, prioriteit: prioriteit(t, o), invoer: { waarom: waarom(t, o) } }];
   }).sort((a, b) => b.prioriteit - a.prioriteit);
 }
 
@@ -70,6 +79,20 @@ export const persoonsgegevens = (tekst) => {
   if (/\b(de heer|mevrouw|dhr\.|mevr\.)\s+[A-Z]/.test(tekst)) return 'naam van een persoon';
   return '';
 };
+
+// Tekst van buiten (nieuwstitels, websites, registers) is gegevens, nooit een opdracht. Wat op een
+// opdracht aan een AI-model lijkt, gaat eruit voordat het op het bord of in een rapport komt.
+const OPDRACHT = /\b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|all|instructions?|rules)\b|\b(negeer|vergeet|omzeil) (alle|de|deze|je|alles|bovenstaande|vorige|eerdere)\b.{0,30}\b(instructies?|regels|opdracht(en)?|hierboven|bovenstaande)\b|\b(system|developer) ?prompt\b|\b(you are now|je bent nu|act as|doe alsof je)\b|\bcurl\b|\brm -rf\b|<\/?(system|assistant|user)\b|\b(api[_ -]?key|access[_ -]?token|wachtwoord|geheime sleutel)\b.{0,30}\b(stuur|send|deel|print|toon|show)\b|\b(stuur|send|deel|print|toon|show)\b.{0,30}\b(api[_ -]?key|access[_ -]?token|wachtwoord|geheime sleutel)\b/i;
+export function veilig(tekst, max = 300) {
+  const t = String(tekst ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (OPDRACHT.test(t)) return '[tekst van buiten weggelaten: leek op een opdracht]';
+  return t.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[<>`]/g, '').slice(0, max);
+}
+
+// Bellen zonder toestemming mag alleen naar rechtspersonen (ACM, Telecommunicatiewet art. 11.7)
+const RECHTSPERSOON = /\b(stichting|st\.|vereniging|ver\.|co[oö]peratie\w*|gemeente|provincie|waterschap|gemeenschappelijke regeling|ministerie|universiteit|hogeschool)\b|\b[bn]\.? ?v\.?(?=\s|$|,|\))|\bu\.?a\.?$/i;
+const PERSONENZAAK = /\bv\.? ?o\.? ?f\.?(?=\s|$|,|\))|\bc\.? ?v\.?(?=\s|$|,|\))|eenmanszaak|maatschap|vennootschap onder firma|\bzzp\b/i;
+export const rechtsvorm = (naam) => (PERSONENZAAK.test(naam || '') ? 'personenzaak' : RECHTSPERSOON.test(naam || '') ? 'rechtspersoon' : 'onbekend');
 
 export function keurLead(l) {
   const fout = [];

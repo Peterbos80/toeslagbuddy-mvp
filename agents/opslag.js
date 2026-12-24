@@ -8,20 +8,27 @@ const getal = (v) => (v === null || v === undefined ? v : Number(v));
 
 export function maakOpslag(sql) {
   const een = async (query) => (await sql(query))[0];
+  let door = 'orkestrator';
   return {
     sql,
-    // Slot: twee runs tegelijk doen nooit hetzelfde werk. Een slot vervalt na 40 minuten.
-    async slot(wie) {
-      const r = await sql(`insert into agents.geheugen (sleutel, waarde) values ('slot', ${j({ wie })})
+    // Wie schrijft er? Staat als herkomst bij elke versie van het geheugen
+    namens: (wie) => { door = wie; },
+    // Slot: twee runs tegelijk doen nooit hetzelfde werk. Na een storing vervalt het vanzelf.
+    async slot(wie, minuten = 40) {
+      const r = await sql(`insert into agents.geheugen (sleutel, waarde) values ('slot', jsonb_build_object('wie', ${q(wie)}, 'tot', now() + interval '${Number(minuten)} minutes'))
         on conflict (sleutel) do update set waarde = excluded.waarde, bijgewerkt = now()
-        where agents.geheugen.bijgewerkt < now() - interval '40 minutes' returning sleutel`);
+        where coalesce((agents.geheugen.waarde ->> 'tot')::timestamptz, agents.geheugen.bijgewerkt + interval '40 minutes') < now() returning sleutel`);
       return r.length > 0;
     },
     vrij: () => sql(`delete from agents.geheugen where sleutel = 'slot'`),
     async geheugen(sleutel, anders = null) {
       return (await een(`select waarde from agents.geheugen where sleutel = ${q(sleutel)}`))?.waarde ?? anders;
     },
-    onthoud: (sleutel, waarde) => sql(`select agents.onthoud(${q(sleutel)}, ${j(waarde)})`),
+    onthoud: (sleutel, waarde) => sql(`select agents.onthoud(${q(sleutel)}, ${j(waarde)}, ${q(door)})`),
+    hartslag: (plek) => sql(`select agents.hartslag(${q(plek)})`),
+    async kansen(lijst) {
+      return lijst.length ? Number((await een(`select agents.kansen_opslaan(${j(lijst)}) as n`)).n) : 0;
+    },
     async taken(lijst) {
       return lijst.length ? Number((await een(`select agents.taken_toevoegen(${j(lijst)}) as n`)).n) : 0;
     },
@@ -30,12 +37,18 @@ export function maakOpslag(sql) {
     },
     klaar: (id, uitkomst) => sql(`update agents.taken set status = 'klaar', afgerond = now(), fout = null, resultaat = ${j(uitkomst)}, bronnen = ${j(uitkomst.bronnen || [])} where id = ${Number(id)}`),
     mislukt: (id, fout, uren) => sql(`update agents.taken set fout = ${q(String(fout).slice(0, 500))}, ${uren === null ? `status = 'mislukt', afgerond = now()` : `status = 'open', niet_voor = now() + interval '${Number(uren)} hours'`} where id = ${Number(id)}`),
-    // Taken die door een afgebroken run zijn blijven hangen
-    async vrijgeven() {
-      return (await sql(`update agents.taken set status = 'open' where status = 'bezig' and gestart < now() - interval '1 hour' returning id`)).length;
+    // Taken die door een afgebroken run zijn blijven hangen; wie drie runs laat stoppen, krijgt geen vierde kans
+    async vrijgeven(uren = 1) {
+      return (await sql(`update agents.taken set status = case when pogingen >= 3 then 'mislukt' else 'open' end, afgerond = case when pogingen >= 3 then now() end, fout = 'de run stopte halverwege'
+        where status = 'bezig' and gestart <= now() - interval '${Number(uren)} hours' returning id`)).length;
+    },
+    // Twee opdrachten voor dezelfde pagina kunnen elkaar tegenspreken: de belangrijkste eerst, de rest een week later
+    async ontwar() {
+      return sql(`with p as (select id, row_number() over (partition by invoer ->> 'pagina' order by prioriteit desc, id) as r from agents.taken where status = 'open' and uitvoerder = 'claude' and niet_voor <= now() and invoer ->> 'pagina' is not null)
+        update agents.taken t set niet_voor = now() + interval '7 days' from p where p.id = t.id and p.r > 1 returning t.sleutel`);
     },
     async takenOver(uitvoerder) {
-      return sql(`select id, sleutel, soort, agent, van, invoer, prioriteit, deadline, aangemaakt from agents.taken where status = 'open' and uitvoerder = ${q(uitvoerder)} order by prioriteit desc, id limit 40`);
+      return sql(`select id, sleutel, soort, agent, van, invoer, prioriteit, deadline, aangemaakt from agents.taken where status = 'open' and uitvoerder = ${q(uitvoerder)} and niet_voor <= now() order by prioriteit desc, id limit 40`);
     },
     // Afgerond werk uit data/agents/klaar.json: een sleutel, of { sleutel, commit, wat }. De commit is nodig om te kunnen terugdraaien
     async afvinken(lijst) {

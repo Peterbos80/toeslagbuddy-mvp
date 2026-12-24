@@ -238,6 +238,8 @@ document.addEventListener('click', (e) => {
   if (!knop) return;
   const bron = document.getElementById(knop.dataset.kopieerVan);
   if (!bron) return;
+  // Neemt een organisatie de code van de rekenhulp mee? (alleen dat het gebeurt)
+  if (bron.textContent.includes('/widget/')) window.goatcounter?.count?.({ path: 'code-gekopieerd', title: 'Code rekenhulp', event: true });
   const klaar = () => {
     const oud = knop.textContent;
     knop.textContent = 'Gekopieerd';

@@ -2,6 +2,8 @@
 // Reclame per e-mail mag alleen met toestemming vooraf (Telecommunicatiewet art. 11.7). Daarom:
 //  - wie zelf iets aanvraagt of aan de telefoon ja zegt, krijgt automatisch hoogstens drie mails;
 //  - voor alle anderen maakt deze agent een belbriefje en een brief op papier.
+import { rechtsvorm } from '../kern.js';
+
 const SITE = 'https://www.toeslagbuddy.nl';
 
 const veld = (tekst, naam) => String(tekst || '').match(new RegExp(`^${naam}[^:\\n]*:\\s*(.+)$`, 'im'))?.[1]?.trim() || '';
@@ -32,7 +34,7 @@ export async function aanvragen({ opslag, nu }) {
     const organisatie = veld(b.tekst, 'Organisatie').slice(0, 200);
     return {
       sleutel: `aanvraag:${b.id}`, organisatie: organisatie.length > 1 ? organisatie : 'Aanvraag via de site', segment: /kinderopvang/i.test(b.soort) ? 'kinderopvang' : /organisatie/i.test(b.soort) ? 'organisaties' : 'bewindvoerders',
-      kanaal: 'site', status: 'interesse', toestemming: 'zelf_contact', score: 90, productfit: 90, bron: 'Aanvraagformulier op de site', bericht: b.id, voorstel: antwoord({ organisatie }),
+      kanaal: 'site', status: 'interesse', toestemming: 'zelf_contact', koopintentie: 90, score: 90, productfit: 90, bron: 'Aanvraagformulier op de site', bericht: b.id, voorstel: antwoord({ organisatie }),
       vervolgactie: 'Krijgt automatisch mail; bellen mag ook', onderzocht: nu.toISOString(),
     };
   });
@@ -94,11 +96,13 @@ const AANBOD = {
 
 export function voorstel(l) {
   const a = AANBOD[l.segment] || AANBOD.gemeenten;
-  return `BELBRIEFJE (bel het algemene nummer op de contactpagina, ±3 minuten)
+  const vorm = rechtsvorm(l.organisatie), bellen = vorm === 'rechtspersoon' || ['gemeenten', 'sociale-diensten', 'corporaties', 'onderwijs'].includes(l.segment);
+  return `${bellen ? `BELBRIEFJE (bel het algemene nummer op de contactpagina, ±3 minuten)
 1. "Goedemiddag, met Peter Bos van ToeslagBuddy, een gratis site over toeslagen. Wie gaat er bij u over de informatie op de website?"
 2. "${a.vraag}"
 3. "Ik heb ${a.wat}. Gratis en zonder cookies. Mag ik u de link mailen?"
-4. Ja: vul het mailadres in bij deze lead. De mail met de link gaat dan vanzelf. Nee: zet de lead op 'niet meer benaderen'.
+4. Ja: vul het mailadres in bij deze lead. De mail met de link gaat dan vanzelf. Nee: zet de lead op 'niet meer benaderen'.` : `NIET BELLEN
+${vorm === 'personenzaak' ? 'Dit is een eenmanszaak, vof of maatschap.' : 'De rechtsvorm is niet bekend.'} Een eenmanszaak, vof of maatschap bellen mag alleen met toestemming. Een brief op papier mag wel.`}
 
 BRIEF OP PAPIER (mag zonder toestemming vooraf)
 Geachte heer, mevrouw,
@@ -118,8 +122,8 @@ export async function voorstellen({ opslag }) {
   // Nooit meer klaarzetten dan de eigenaar in een halfuur kan doen
   if (staat >= 5) return { samenvatting: `Er liggen nog ${staat} voorstellen klaar; geen nieuwe gemaakt.`, nieuw: 0 };
   const rijen = await opslag.sql(`select l.sleutel, l.soort, l.organisatie, l.website, l.segment, l.bron, l.kanaal from agents.leads l
-    where l.status = 'gekwalificeerd' and l.voorstel is null and l.toestemming <> 'uitgeschreven' and l.contactroute is not null and l.soort = 'klant' order by l.score desc, l.id limit ${5 - staat}`);
-  const leads = rijen.map((l) => ({ ...l, voorstel: voorstel(l), vervolgactie: 'Bellen (3 minuten) of de brief versturen' }));
+    where l.status = 'gekwalificeerd' and l.voorstel is null and l.toestemming <> 'uitgeschreven' and l.contactroute is not null and l.soort = 'klant' order by l.koopintentie desc, l.organisatie ~* '\\m(stichting|vereniging|gemeente|b\\.?v|co.peratie)\\M' desc, l.score desc, l.id limit ${5 - staat}`);
+  const leads = rijen.map((l) => { const v = voorstel(l); return { ...l, voorstel: v, vervolgactie: v.startsWith('NIET BELLEN') ? 'Alleen de brief op papier; bellen mag niet zonder toestemming' : 'Bellen (3 minuten) of de brief versturen' }; });
   return { samenvatting: leads.length ? `${leads.length} voorstellen klaargezet (belbriefje en brief).` : 'Geen gekwalificeerde leads zonder voorstel.', leads, nieuw: leads.length };
 }
 
@@ -127,7 +131,7 @@ export async function opvolgen({ opslag }) {
   const stil = await opslag.sql(`select status, count(*)::int as n from agents.leads where status in ('interesse', 'demo', 'pilot', 'benaderd') and gewijzigd < now() - case when status = 'benaderd' then interval '14 days' else interval '7 days' end group by status`);
   const n = stil.reduce((a, r) => a + r.n, 0);
   const pilots = Number((await opslag.sql(`select count(*)::int as n from agents.leads where status in ('pilot', 'klant')`))[0].n);
-  const besluiten = pilots >= 3 ? [{ sleutel: 'kvk', soort: 'dienst', vraag: 'Drie of meer organisaties doen mee aan de pilot. Wil je een betaald abonnement aanbieden?', toelichting: 'Betaald aanbieden betekent inschrijven bij de KvK (eenmalig ongeveer € 85) en facturen sturen. Tot je ja zegt blijft alles gratis.' }] : [];
+  const besluiten = pilots >= 3 ? [{ sleutel: 'kvk', soort: 'dienst', vraag: 'Drie of meer organisaties doen mee aan de pilot. Wil je een betaald abonnement aanbieden?', toelichting: 'Betaald aanbieden betekent inschrijven bij de KvK (eenmalig ongeveer € 85) en facturen sturen. Tot je ja zegt blijft alles gratis.', invoer: { bij_ja: [{ titel: 'Bereid het betaalde abonnement voor', reden: 'de eigenaar zei ja: maak een stappenplan voor KvK en facturen, voorwaarden en een prijs op basis van wat deelnemers zeiden; niets live voordat de inschrijving rond is' }], bij_nee: [{ titel: 'Zoek een andere inkomstenbron bij de deelnemers', reden: 'geen abonnement: onderzoek sponsoring of doorverwijzing zonder KvK' }] } }] : [];
   await opslag.onthoud('opvolgen', { stil: Object.fromEntries(stil.map((r) => [r.status, r.n])), pilots });
   return { samenvatting: n ? `${n} kansen wachten op een volgende stap (${stil.map((r) => `${r.n}× ${r.status}`).join(', ')}).` : 'Geen kansen die blijven liggen.', nieuw: n, besluiten };
 }

@@ -105,7 +105,7 @@ test('prognose en experimenten: eerlijk als er te weinig gegevens zijn', () => {
 
 test('voorstel: geen ongevraagde mail, geen prijs of bindend aanbod, wel een manier om nee te zeggen', () => {
   for (const segment of ['kinderopvang', 'corporaties', 'gemeenten', 'sociale-diensten', 'onderwijs']) {
-    const t = voorstel({ segment, organisatie: 'Voorbeeld' });
+    const t = voorstel({ segment, organisatie: 'Stichting Voorbeeld' });
     assert.match(t, /Mag ik u de link mailen\?/);
     assert.match(t, /geen post meer/);
     assert.doesNotMatch(t, /€|abonnement|contract/);
@@ -181,5 +181,12 @@ test('gegevensbestanden: elk segment heeft behoefte, route en een gelabelde waar
     for (const b of s.bewijs) { assert.match(b.url, /^https:\/\//); new RegExp(b.zoek); }
   }
   for (const k of lees('partnerkansen').kansen) assert.ok(/^https:\/\//.test(k.website) && k.model && k.productfit, k.organisatie);
-  for (const e of lees('experimenten').experimenten) { new RegExp(e.teller); new RegExp(e.noemer); assert.ok(e.minimaal >= 100); }
+  for (const e of lees('experimenten').experimenten) {
+    for (const v of ['hypothese', 'doelgroep', 'verwacht', 'actie', 'meetmethode', 'looptijd', 'bij_ja', 'bij_nee']) assert.ok(e[v], `${e.id}: ${v}`);
+    for (const b of [e.teller, e.noemer]) b.naar ? assert.ok(b.naar.length) : [b.naam, b.pagina || ''].forEach((r) => new RegExp(r));
+    // Organisaties zijn er minder dan bezoekers; onder de twintig zegt een percentage niets
+    assert.ok(e.minimaal >= (e.noemer.naar ? 20 : 100), e.id);
+  }
+  const t = lees('aanbestedingen');
+  new RegExp(t.wel); new RegExp(t.niet);
 });

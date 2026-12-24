@@ -105,6 +105,12 @@ function privacyBody({ config }) {
         'Supabase (Frankfurt). Je IP-adres is technisch nodig voor de verbinding; wij slaan het niet op bij de aantallen. Op de pagina voor hulpverleners tellen we alleen het bezoek, nooit iets uit een cliëntenlijst. Niet op de beheerpagina',
         'Aantallen: 400 dagen',
       ], [
+        'Onze rekenhulp op een andere website',
+        'De domeinnaam van die website en hoe vaak de rekenhulp daar is geopend en gebruikt. Niets over de bezoeker en nooit wat je invult. Geen cookies',
+        'Zien of organisaties er iets aan hebben. Grondslag: gerechtvaardigd belang (f). De organisatie kan het uitzetten',
+        'Supabase (Frankfurt). Je IP-adres is technisch nodig voor de verbinding; wij slaan het niet op bij de aantallen',
+        'Aantallen: 400 dagen',
+      ], [
         'Aanvragen van organisaties',
         'Naam, e-mailadres, organisatie en wat je verder invult',
         'Je de rekenhulp of controle sturen waar je om vraagt: hoogstens drie e-mails, met een afmeldlink. Grondslag: toestemming (a)',

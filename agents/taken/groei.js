@@ -1,4 +1,8 @@
 // Growth & Marketing: zoekkansen, landingspagina's en experimenten.
+import { veilig } from '../kern.js';
+import { q } from '../opslag.js';
+const slug = (t) => String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
 /** Onderwerpen waar Helder geen goed antwoord op had (vaste woordenlijst, nooit de vraag zelf). */
 export function zonderAntwoord(rijen) {
   const per = {};
@@ -12,7 +16,7 @@ export async function zoekkansen({ opslag, lees }) {
   const o = [];
   for (const m of b.momenten || []) if (!m.bestaat) o.push([90, `moment:${m.pagina}`, `Maak ${m.pagina}: ${m.onderwerp}`, 'dit moment komt eraan en de pagina ontbreekt']);
   for (const h of zonderAntwoord(await opslag.sql(`select naam, sum(aantal)::int as n from agents.teller where soort = 'gebeurtenis' and naam like 'helder-%' and dag > current_date - 28 group by naam`))) o.push([80, `helder:${h.id || h.onderwerp}`, `Helder kon vragen over “${h.kop || h.onderwerp || h.id}” niet beantwoorden`, `${h.aantal || 'meerdere'} keer gevraagd`]);
-  for (const n of (b.nieuws || []).slice(0, 5)) o.push([60, `nieuws:${String(n.titel).slice(0, 60)}`, `Nieuws zonder passende uitleg: ${String(n.titel).slice(0, 140)}`, 'past niet bij een bestaand thema']);
+  for (const n of (b.nieuws || []).slice(0, 5)) o.push([60, `nieuws:${slug(n.titel)}`, `Nieuws zonder passende uitleg: “${veilig(n.titel, 140)}”`, 'past niet bij een bestaand thema']);
   for (const x of (b.officieel || []).slice(0, 5)) o.push([85, `officieel:${x.pagina}`, `Officieel bericht over ${x.pagina}: controleer de tekst`, 'nieuw bericht van de overheid']);
   for (const x of b.oud || []) o.push([40, `oud:${x.pagina || x.slug}`, `Zet ${x.pagina || x.slug} om naar het nieuwe jaar`, 'oud jaartal in de titel']);
   // Hoogstens drie opdrachten per week, de belangrijkste eerst
@@ -41,15 +45,38 @@ export function uitslag({ teller, noemer, drempel, minimaal }) {
   return { klaar: true, deel: p, laag: mid - h, hoog: mid + h, uitkomst: mid - h > drempel ? 'ja' : mid + h < drempel ? 'nee' : 'onbeslist' };
 }
 
-export async function experiment({ opslag, lees }) {
-  const tel = await opslag.sql(`select kanaal, sum(waarde)::float as n from agents.metingen where maat = 'gebeurtenis' and dag > current_date - 28 group by kanaal`);
-  const som = (re) => tel.filter((t) => new RegExp(re).test(t.kanaal)).reduce((a, t) => a + t.n, 0);
-  const uit = lees('data/agents/experimenten.json').experimenten.map((e) => ({ ...e, u: uitslag({ teller: som(e.teller), noemer: som(e.noemer), drempel: e.drempel, minimaal: e.minimaal }) }));
-  await opslag.onthoud('experimenten', uit.map(({ id, vraag, u }) => ({ id, vraag, ...u })));
-  const nee = uit.filter((e) => e.u.uitkomst === 'nee');
+/** Tellen in de eigen teller of in de leadadministratie, sinds de start van het experiment. */
+async function telling(opslag, b, start) {
+  const r = b.naar
+    ? await opslag.sql(`select count(distinct g.lead)::int as n from agents.lead_log g join agents.leads l on l.id = g.lead where g.naar in (${b.naar.map(q).join(', ')}) and g.op >= date ${q(start)}${b.segment ? ` and l.segment = ${q(b.segment)}` : ''}`)
+    : await opslag.sql(`select coalesce(sum(aantal), 0)::int as n from agents.teller where soort = ${q(b.soort)} and naam ~ ${q(b.naam)} and pagina ~ ${q(b.pagina || '')} and dag >= date ${q(start)}`);
+  return Number(r[0].n);
+}
+const pct = (x) => `${String(Math.round(x * 1000) / 10).replace('.', ',')}%`;
+
+/** Resultaat, conclusie en vervolg van één experiment. Is de looptijd om zonder genoeg gegevens, dan is dat de conclusie. */
+export function besluit(e, u, dag) {
+  const over = dag >= e.looptijd, doel = pct(e.drempel);
+  if (!u.klaar) return over ? { resultaat: `${e.minimaal - u.nog} van ${e.minimaal} tellingen`, conclusie: 'Gestopt: te weinig gegevens om iets te concluderen', vervolg: 'Eerst meer bezoek of contacten, daarna opnieuw proberen' } : { resultaat: `Nog ${u.nog} tellingen nodig`, conclusie: null, vervolg: null };
+  const gemeten = `${pct(u.deel)} (tussen ${pct(Math.max(0, u.laag))} en ${pct(u.hoog)}), doel ${doel}`;
+  if (u.uitkomst === 'ja') return { resultaat: gemeten, conclusie: 'De hypothese klopt', vervolg: e.bij_ja };
+  if (u.uitkomst === 'nee') return { resultaat: gemeten, conclusie: 'De hypothese klopt niet', vervolg: e.bij_nee };
+  return { resultaat: gemeten, conclusie: over ? 'Geen duidelijk verschil met het doel' : null, vervolg: over ? e.bij_nee : null };
+}
+
+export async function experiment({ opslag, lees, nu }) {
+  const vorige = Object.fromEntries((await opslag.geheugen('experimenten', [])).map((e) => [e.id, e]));
+  const uit = [];
+  for (const e of lees('data/agents/experimenten.json').experimenten) {
+    const dag = Math.max(0, Math.floor((nu - new Date(e.start)) / 86400000));
+    const u = uitslag({ teller: await telling(opslag, e.teller, e.start), noemer: await telling(opslag, e.noemer, e.start), drempel: e.drempel, minimaal: e.minimaal });
+    const { id, soort, vraag, hypothese, doelgroep, verwacht, actie, meetmethode, start, looptijd } = e;
+    uit.push({ id, soort, vraag, hypothese, doelgroep, verwacht, actie, meetmethode, start, looptijd, dag, ...u, ...besluit(e, u, dag) });
+  }
+  await opslag.onthoud('experimenten', uit);
+  const klaar = uit.filter((e) => e.conclusie && e.conclusie !== vorige[e.id]?.conclusie);
   return {
-    samenvatting: uit.map((e) => `${e.vraag} ${e.u.klaar ? `${e.u.uitkomst === 'onbeslist' ? 'Nog onbeslist' : e.u.uitkomst === 'ja' ? 'Ja' : 'Nee'} (${Math.round(e.u.deel * 1000) / 10}%)` : `Nog ${e.u.nog} tellingen nodig`}.`).join(' '),
-    nieuw: uit.filter((e) => e.u.klaar && e.u.uitkomst !== 'onbeslist').length,
-    vervolg: nee.map((e) => ({ sleutel: `experiment:${e.id}`, soort: 'groei.experiment', agent: 'groei', uitvoerder: 'claude', invoer: { titel: `Verbeter: ${e.vraag}`, reden: `gemeten ${Math.round(e.u.deel * 1000) / 10}%, doel ${e.drempel * 100}%` } })),
+    samenvatting: uit.map((e) => `${e.vraag} ${e.conclusie ? `${e.conclusie}: ${e.resultaat}` : e.resultaat}.`).join(' ').slice(0, 1500), nieuw: klaar.length,
+    vervolg: klaar.filter((e) => e.vervolg).map((e) => ({ sleutel: `experiment:${e.id}`, soort: 'groei.experiment', agent: 'groei', uitvoerder: 'claude', invoer: { titel: e.vervolg, reden: `${e.vraag} ${e.conclusie}: ${e.resultaat}` } })),
   };
 }

@@ -387,13 +387,14 @@ export function inkomsten(transacties, mediaId, vandaag) {
     if (d.media_id && Number(d.media_id) !== Number(mediaId)) continue;
     const dag = String(d.date || t.date || '').slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dag)) continue;
-    const x = (per[dag] ||= { som: 0, n: 0 });
+    const x = (per[dag] ||= { som: 0, n: 0, goed: 0 });
     if (d.status === 'disapproved') continue;
+    if (d.status === 'approved') x.goed += Number(d.commission) || 0;
     x.som += Number(d.commission) || 0;
     x.n++;
   }
   const rij = (dag, maat, waarde) => ({ dag, maat, kanaal: 'daisycon', waarde, bron: 'Daisycon', soort: 'meting' });
-  return [...Object.entries(per).flatMap(([dag, x]) => [rij(dag, 'commissie', Math.round(x.som * 100) / 100), rij(dag, 'conversies', x.n)]), rij(vandaag, 'omzetbron', 1)];
+  return [...Object.entries(per).flatMap(([dag, x]) => [rij(dag, 'commissie', Math.round(x.som * 100) / 100), rij(dag, 'conversies', x.n), rij(dag, 'commissie_goed', Math.round(x.goed * 100) / 100)]), rij(vandaag, 'omzetbron', 1)];
 }
 
 export async function voerUit({ argv = process.argv.slice(2), env = process.env, haal = fetch, map = MAP, log = console.log, vandaag = new Date(), wacht, meet = null } = {}) {
@@ -471,7 +472,7 @@ export async function voerUit({ argv = process.argv.slice(2), env = process.env,
   if (meet && !droog) {
     try {
       const dag = (d) => d.toISOString().slice(0, 10);
-      await meet(inkomsten(await dc.transacties(pub, dag(new Date(vandaag - 45 * 86400000)), dag(vandaag)), media, dag(vandaag)));
+      await meet(inkomsten(await dc.transacties(pub, dag(new Date(vandaag - 120 * 86400000)), dag(vandaag)), media, dag(vandaag)));
       log('✓ Inkomsten bijgewerkt in de privé-database');
     } catch (e) {
       // Alleen het soort fout: een databasefout kan bedragen bevatten

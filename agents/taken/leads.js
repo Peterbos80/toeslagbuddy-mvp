@@ -85,14 +85,14 @@ const basisvelden = 'l.sleutel, l.soort, l.organisatie, l.website, l.segment, l.
 async function reeks(rijen, ctx) {
   const kansen = Object.fromEntries((await ctx.opslag.geheugen('segmenten', [])).map((s) => [s.id, s.reactie?.kans ?? 0.05]));
   const uit = [];
-  // Vier tegelijk, elk een andere website: snel genoeg en nooit druk op één site
-  for (let i = 0; i < rijen.length; i += 4) uit.push(...await Promise.all(rijen.slice(i, i + 4).map((l) => onderzoek(l, { ...ctx, kansen }))));
+  // Zes tegelijk, elk een andere website: snel genoeg en nooit druk op één site
+  for (let i = 0; i < rijen.length; i += 6) uit.push(...await Promise.all(rijen.slice(i, i + 6).map((l) => onderzoek(l, { ...ctx, kansen }))));
   return uit;
 }
 
 export async function verrijken(ctx) {
   const rijen = await ctx.opslag.sql(`select ${basisvelden} from agents.leads l where l.onderzocht is null and l.website is not null and l.soort = 'klant'
-    order by l.waarde_per_jaar * case l.segment when 'kinderopvang' then 4 when 'corporaties' then 2 else 1 end desc nulls last, l.omvang desc nulls last, l.id limit 24`);
+    order by l.koopintentie desc, row_number() over (partition by l.segment order by l.omvang desc nulls last, l.id), l.waarde_per_jaar desc nulls last, l.id limit 60`);
   if (!rijen.length) return { samenvatting: 'Alle leads zijn onderzocht.', nieuw: 0 };
   const leads = await reeks(rijen, ctx);
   const goed = leads.filter((l) => l.status === 'gekwalificeerd').length;

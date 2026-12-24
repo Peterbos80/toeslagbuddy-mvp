@@ -43,7 +43,8 @@ test('eerste run: alle agents werken samen, van doelgroep tot voorstel en weekra
   // Lead Generation → onderzoek → Sales: gekwalificeerd met contactpagina en voorstel
   assert.equal(leads['opvang0.nl'].status, 'gekwalificeerd');
   assert.equal(leads['opvang0.nl'].contactroute, 'https://www.opvang0.nl/contact');
-  assert.match(leads['opvang0.nl'].voorstel, /BELBRIEFJE[\s\S]*Voor Zonnetje heb ik/);
+  // Rechtsvorm onbekend: dan mag er alleen een brief
+  assert.match(leads['opvang0.nl'].voorstel, /NIET BELLEN[\s\S]*Voor Zonnetje heb ik/);
   assert.equal(leads['opvang1.nl'].status, 'nieuw', 'heeft al een rekentool');
   assert.equal(leads['opvang1.nl'].organisatie, "'t Kwetternest");
   // Aanvraag via de site: interesse, met antwoord, zonder naam of e-mailadres in de leadlijst
@@ -53,9 +54,12 @@ test('eerste run: alle agents werken samen, van doelgroep tot voorstel en weekra
   // Techniek geeft Claude een opdracht; het bord heeft geen namen van organisaties
   assert.ok(stand.bord.some((t) => t.sleutel === 'workflow:deals.yml'));
   assert.doesNotMatch(JSON.stringify(stand.bord), /Zonnetje|Bureau Helder/);
-  // Weekrapport: veertien onderdelen, gemaild via de bestaande berichtenroute, eerlijk over wat ontbreekt
-  assert.match(stand.rapport.tekst, /WAT JIJ DEZE WEEK KUNT DOEN[\s\S]*1 aanvraag[\s\S]*\n1\. [\s\S]*\n14\. /);
-  assert.match(stand.rapport.tekst, /Te weinig gegevens voor een verwachting/);
+  // Weekrapport: zestien onderdelen, gemaild via de bestaande berichtenroute, eerlijk over wat ontbreekt
+  assert.match(stand.rapport.tekst, /WAT JIJ DEZE WEEK KUNT DOEN[\s\S]*1 aanvraag/);
+  for (let i = 1; i <= 16; i++) assert.match(stand.rapport.tekst, new RegExp(`\\n${i}\\. `), `onderdeel ${i}`);
+  // Gerealiseerd en verwacht staan apart, en zonder gegevens staat dat er
+  assert.match(stand.rapport.tekst, /9\. Gerealiseerde omzet: .*Doel: € 20\.000 per jaar\n10\. Verwachte omzet: te weinig gegevens voor een verwachting/);
+  if (process.env.TOON) console.log(stand.rapport.tekst);
   assert.match(stand.rapport.tekst, /teller telde de laatste drie dagen niets/);
   assert.equal((await db.sql(`select count(*)::int as n from public.berichten where soort = 'weekrapport'`))[0].n, 1);
   assert.ok(stand.rapport.tekst.length <= 4950);

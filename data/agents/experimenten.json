@@ -1,8 +1,36 @@
 {
   "bijgewerkt": "2026-12-24",
-  "uitleg": "Vragen die de groeiagent met tellingen beantwoordt. teller en noemer zijn patronen (regex) voor getelde gebeurtenissen in de eigen teller. minimaal = aantal keer dat de noemer geteld moet zijn voordat er een uitslag komt.",
+  "uitleg": "Vragen die de groeiagent met echte tellingen beantwoordt. Elk experiment heeft een hypothese, doelgroep, verwachting, actie, meetmethode, looptijd (dagen vanaf start) en succesgrens (drempel); de agent vult resultaat, conclusie en vervolg in. teller en noemer tellen in de eigen teller ({soort, naam, pagina} als regex) of in de leadadministratie ({naar, segment}). minimaal = hoe vaak de noemer geteld moet zijn voordat er een uitslag komt.",
   "experimenten": [
-    { "id": "helder-gids", "vraag": "Maken mensen het gesprek met Helder af?", "teller": "^helder-gids-[a-z]+-klaar$", "noemer": "^helder-gids-[a-z]+$", "drempel": 0.4, "minimaal": 100 },
-    { "id": "check-naar-partner", "vraag": "Klikt minstens 3% na een berekening door naar een partner?", "teller": "^partner-", "noemer": "^event-(alles|zorg|huur|kgb|kot)", "drempel": 0.03, "minimaal": 300 }
+    {
+      "id": "helder-gids", "soort": "product", "vraag": "Maken mensen het gesprek met Helder af?",
+      "hypothese": "Eén vraag tegelijk zorgt dat mensen het gesprek afmaken", "doelgroep": "Bezoekers met een vraag over toeslagen", "verwacht": "Minstens 40% rondt het gesprek af", "actie": "Helder stelt één vraag tegelijk en zegt vooraf wat nodig is", "meetmethode": "afgeronde gesprekken gedeeld door begonnen gesprekken",
+      "start": "2026-12-24", "looptijd": 90, "teller": { "soort": "gebeurtenis", "naam": "^helder-gids-[a-z]+-klaar$" }, "noemer": { "soort": "gebeurtenis", "naam": "^helder-gids-[a-z]+$" }, "drempel": 0.4, "minimaal": 100,
+      "bij_ja": "Zelfde opzet gebruiken voor meer onderwerpen", "bij_nee": "Zoek de vraag waar de meeste mensen stoppen en haal die weg"
+    },
+    {
+      "id": "check-naar-partner", "soort": "omzet", "vraag": "Klikt minstens 3% na een berekening door naar een partner?",
+      "hypothese": "Wie net weet wat hij krijgt, wil ook op vaste lasten besparen", "doelgroep": "Bezoekers die een berekening afronden", "verwacht": "Minstens 3% klikt op een partnerlink", "actie": "Eén passende partnerkaart onder de uitkomst", "meetmethode": "partnerkliks gedeeld door afgeronde berekeningen",
+      "start": "2026-12-24", "looptijd": 90, "teller": { "soort": "gebeurtenis", "naam": "^partner-" }, "noemer": { "soort": "gebeurtenis", "naam": "^event-(alles|zorg|huur|kgb|kot)" }, "drempel": 0.03, "minimaal": 300,
+      "bij_ja": "Zelfde kaart op de andere rekenhulpen", "bij_nee": "Andere plek of ander onderwerp proberen; nooit meer dan één kaart"
+    },
+    {
+      "id": "organisaties-nemen-code", "soort": "zakelijk", "vraag": "Kopieert minstens 5% van de bezoekers van de pagina's voor organisaties de code?",
+      "hypothese": "Organisaties willen de rekenhulp zonder eerst iemand te spreken", "doelgroep": "Gemeenten, corporaties, scholen, werkgevers en kinderopvang", "verwacht": "Minstens 5% kopieert de code", "actie": "Code staat open op de pagina, zonder account of aanvraag", "meetmethode": "gekopieerde codes gedeeld door weergaven van de pagina's voor organisaties",
+      "start": "2026-12-24", "looptijd": 120, "teller": { "soort": "gebeurtenis", "naam": "^code-gekopieerd$" }, "noemer": { "soort": "pagina", "naam": "^/(voor-organisaties/.*|widget/)$" }, "drempel": 0.05, "minimaal": 100,
+      "bij_ja": "Meer bezoek naar deze pagina's brengen", "bij_nee": "Voorbeeld en code bovenaan zetten en de belofte per doelgroep aanscherpen"
+    },
+    {
+      "id": "ouders-rekenen-door", "soort": "zakelijk", "vraag": "Rekent minstens 20% van de ouders op andere websites echt iets uit?",
+      "hypothese": "De rekenhulp geeft ouders een antwoord, en dat is wat een organisatie wil laten zien", "doelgroep": "Bezoekers van websites die de rekenhulp plaatsten", "verwacht": "Minstens 20% van de geopende rekenhulpen geeft een uitkomst", "actie": "Rekenhulp met vooraf ingevuld uurtarief", "meetmethode": "berekeningen gedeeld door geopende rekenhulpen, per website zonder gegevens van bezoekers",
+      "start": "2026-12-24", "looptijd": 120, "teller": { "soort": "gebruik", "naam": ".", "pagina": "/berekend/$" }, "noemer": { "soort": "gebruik", "naam": ".", "pagina": "^/widget/[a-z-]+/$" }, "drempel": 0.2, "minimaal": 100,
+      "bij_ja": "Dit cijfer gebruiken als bewijs voor een betaalde versie", "bij_nee": "Minder velden in de rekenhulp"
+    },
+    {
+      "id": "kinderopvang-reageert", "soort": "zakelijk", "vraag": "Toont minstens 10% van de benaderde kinderopvang interesse?",
+      "hypothese": "Kinderopvang krijgt vaak de vraag wat het netto kost en wil dat kwijt", "doelgroep": "Kinderopvangorganisaties met 3 tot 25 locaties", "verwacht": "Minstens 10% zegt ja tegen de link", "actie": "Belbriefje of brief met de rekenhulp op hun eigen tarief", "meetmethode": "organisaties met interesse gedeeld door benaderde organisaties",
+      "start": "2026-12-24", "looptijd": 180, "teller": { "naar": ["interesse", "demo", "pilot", "klant"], "segment": "kinderopvang" }, "noemer": { "naar": ["benaderd"], "segment": "kinderopvang" }, "drempel": 0.1, "minimaal": 20,
+      "bij_ja": "Meer kinderopvang benaderen en de prijs toetsen", "bij_nee": "Andere doelgroep voorop zetten"
+    }
   ]
 }

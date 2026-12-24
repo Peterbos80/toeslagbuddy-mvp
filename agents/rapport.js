@@ -1,65 +1,83 @@
-// Het weekrapport van de orkestrator: kort, veertien vaste onderdelen, en wat de eigenaar
-// deze week zelf moet doen (hoogstens een halfuur). Gaat per mail naar info@ en staat in /beheer/.
+// Het weekrapport van de orkestrator: kort, zestien vaste onderdelen, en wat de eigenaar
+// deze week zelf kan doen (hoogstens een halfuur). Gaat per mail naar info@ en staat in /beheer/.
+// Omzet staat nooit bij elkaar opgeteld: gerealiseerd is een meting, de rest heet zoals het is.
 import { AGENTS } from './register.js';
 import { q, j } from './opslag.js';
 
 const euro = (n) => `€ ${Math.round(n).toLocaleString('nl-NL')}`;
+const cent = (n) => `€ ${Number(n || 0).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const lijst = (r, anders = '- Geen.') => (r.length ? r.map((x) => `- ${x}`).join('\n') : anders);
+const kort = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1).trimEnd()}…` : String(t));
 
 export async function maakRapport({ opslag, nu }, { week, mail = true }) {
-  const sql = opslag.sql;
-  const [seg, prog, ontbreekt, pauze, geleerd, dekking, exp, opv] = await Promise.all(['segmenten', 'prognose', 'ontbreekt', 'pauze', 'geleerd', 'dekking', 'experimenten', 'opvolgen'].map((k) => opslag.geheugen(k)));
+  const sql = opslag.sql, een = async (query) => (await sql(query))[0];
+  const g = Object.fromEntries(await Promise.all(['ontbreekt', 'pauze', 'geleerd', 'dekking', 'experimenten', 'opvolgen', 'effecten', 'lus', 'functies', 'trechter', 'omzet', 'strategie', 'gebruik', 'kwaliteit', 'hartslag'].map(async (k) => [k, await opslag.geheugen(k)])));
+  const kansen = await sql(`select titel, vervolgstap, waarde_soort, klantwaarde::float as klantwaarde, gevonden > now() - interval '7 days' as nieuw from agents.kansen where status <> 'afgevallen' order by (gevonden > now() - interval '7 days') desc, score desc limit 4`);
+  const nieuweKansen = (await een(`select count(*)::int as n from agents.kansen where gevonden > now() - interval '7 days'`)).n;
   const nieuw = await sql(`select segment, count(*) filter (where aangemaakt > now() - interval '7 days')::int as gevonden, count(*) filter (where status = 'gekwalificeerd' and onderzocht > now() - interval '7 days')::int as goed from agents.leads where soort = 'klant' group by segment order by goed desc, gevonden desc`);
-  const aanvragen = Number((await sql(`select count(*)::int as n from agents.leads where kanaal = 'site' and aangemaakt > now() - interval '7 days'`))[0].n);
+  const aanvragen = (await een(`select count(*)::int as n from agents.leads where kanaal = 'site' and aangemaakt > now() - interval '7 days'`)).n;
   const fase = Object.fromEntries((await sql(`select status, count(*)::int as n from agents.leads group by status`)).map((r) => [r.status, r.n]));
-  const partner = Number((await sql(`select count(*)::int as n from agents.leads where soort = 'partner' and status = 'gekwalificeerd'`))[0].n);
-  const top = await sql(`select organisatie, segment, score, contactroute from agents.leads where status = 'gekwalificeerd' and voorstel is not null order by (soort = 'klant') desc, score desc limit 5`);
-  const omzet = Number((await sql(`select coalesce(sum(waarde), 0)::float as n from agents.metingen where maat = 'commissie' and dag > current_date - 7`))[0].n);
+  const partner = (await een(`select count(*)::int as n from agents.leads where soort = 'partner' and status = 'gekwalificeerd'`)).n;
+  const top = await sql(`select organisatie, segment, score, contactroute, voorstel like 'NIET BELLEN%' as brief from agents.leads where status = 'gekwalificeerd' and voorstel is not null and soort = 'klant' order by koopintentie desc, (voorstel like 'NIET BELLEN%'), score desc limit 5`);
   const gelezen = (await sql(`select distinct bron from agents.metingen where maat = 'omzetbron' and dag > current_date - 7 order by bron`)).map((r) => r.bron);
-  const effecten = await opslag.geheugen('effecten', []);
-  const lus = await opslag.geheugen('lus', null);
-  const kaart = (await opslag.geheugen('functies', {})).kaart || [];
-  const bronnen = await sql(`select kanaal, sum(waarde)::int as n from agents.metingen where maat = 'verwijzer' and dag > current_date - 8 group by kanaal order by n desc limit 5`);
-  const bezoek = (await sql(`select coalesce(sum(waarde), 0)::int as n, count(*)::int as dagen from agents.metingen where maat = 'bezoeken' and dag > current_date - 8`))[0];
+  const bronnen = await sql(`select kanaal, sum(waarde)::int as n from agents.metingen where maat = 'verwijzer' and dag > current_date - 8 group by kanaal order by n desc limit 4`);
+  const bezoek = await een(`select coalesce(sum(waarde), 0)::int as n, count(*)::int as dagen from agents.metingen where maat = 'bezoeken' and dag > current_date - 8`);
   const per = await sql(`select agent, count(*) filter (where status = 'klaar')::int as klaar, count(*) filter (where status = 'mislukt')::int as mis, count(*) filter (where status = 'klaar' and coalesce((resultaat->>'nieuw')::numeric, 0) > 0)::int as raak from agents.taken where coalesce(afgerond, now()) > now() - interval '7 days' and uitvoerder = 'automaat' group by agent order by agent`);
-  const letop = await sql(`select distinct on (agent, left(tekst, 60)) agent, tekst from agents.logboek where niveau <> 'info' and op > now() - interval '7 days' order by agent, left(tekst, 60), op desc limit 6`);
-  const volgende = await sql(`select soort, invoer->>'titel' as titel from agents.taken where status = 'open' order by prioriteit desc limit 5`);
-  const besluiten = await sql(`select vraag from agents.besluiten where antwoord is null or antwoord = 'later' order by id limit 5`);
+  const letop = await sql(`select distinct on (agent, left(tekst, 60)) agent, tekst from agents.logboek where niveau <> 'info' and op > now() - interval '7 days' order by agent, left(tekst, 60), op desc limit 4`);
+  const volgende = await sql(`select soort, invoer->>'titel' as titel from agents.taken where status = 'open' and niet_voor < now() + interval '7 days' order by prioriteit desc limit 4`);
+  const besluiten = await sql(`select vraag from agents.besluiten where antwoord is null or antwoord = 'later' order by id limit 3`);
+  const mis = (await een(`select count(*)::int as n from agents.taken where status = 'mislukt' and afgerond > now() - interval '7 days'`)).n;
 
   const jij = [
-    ...(aanvragen ? [`${aanvragen} aanvraag/aanvragen kregen automatisch mail. Kijk of iemand iets terugvroeg.`] : []),
-    ...(top.length ? [`Mag, hoeft niet: bel ${Math.min(top.length, 5)} organisaties met het belbriefje uit /beheer/ (±20 minuten). Dit is de snelste weg naar een klant.`] : []),
+    ...(besluiten.length ? [`Beantwoord ${besluiten.length} ${besluiten.length === 1 ? 'vraag' : 'vragen'} in /beheer/ (±2 minuten).`] : []),
+    ...(aanvragen ? [`${aanvragen === 1 ? '1 aanvraag kreeg' : `${aanvragen} aanvragen kregen`} automatisch mail. Kijk of iemand iets terugvroeg.`] : []),
+    ...(top.filter((t) => !t.brief).length ? [`Mag, hoeft niet: bel ${top.filter((t) => !t.brief).length} ${top.filter((t) => !t.brief).length === 1 ? 'organisatie' : 'organisaties'} met het belbriefje uit /beheer/ (±20 minuten).`] : []),
   ];
-  const inhoud = { week, nieuw, aanvragen, fase, partner, omzet, bezoek, per, prognose: prog, besluiten };
+  const o = g.omzet || {}, t = g.trechter, exp = g.experimenten || [];
+  const slecht = (g.kwaliteit?.themas || []).flatMap((x) => x.controles.filter((c) => c.ok === false).map((c) => `Niet in orde: ${c.wat.toLowerCase()} (${c.bewijs})`));
+  // Commerciële risico's volgen uit de cijfers, niet uit een vaste lijst
+  const risico = [
+    !(fase.klant > 0) && 'Nog geen betalende klant: of organisaties willen betalen, is niet bewezen.',
+    g.gebruik?.gestopt > 0 && `${g.gebruik.gestopt} ${g.gebruik.gestopt === 1 ? 'website gebruikt' : 'websites gebruiken'} de rekenhulp niet meer.`,
+    (g.dekking?.heeft || []).length === 1 && 'Alle commissie hangt aan één onderwerp.',
+    bezoek.dagen > 0 && bezoek.n < 200 && 'Te weinig bezoek om van commissies te kunnen leven.',
+    exp.some((e) => e.uitkomst === 'nee') && 'Een aanname bleek niet te kloppen; zie conversie.',
+  ].filter(Boolean).slice(0, 3);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const inhoud = { week, nieuw, aanvragen, fase, partner, bezoek, per, trechter: t, omzet: o, strategie: g.strategie, kwaliteit: g.kwaliteit?.gemiddeld ?? null, besluiten };
   const tekst = `ToeslagBuddy weekrapport ${week}
 
 WAT JIJ DEZE WEEK KUNT DOEN (hoogstens een halfuur)
 ${lijst(jij, '- Niets. Alles loopt.')}
 
-1. Marktkansen
-${lijst((seg || []).slice(0, 3).map((s) => `${s.naam} (${s.punten} punten, waarde per klant ${euro(s.waarde.bedrag)} per jaar, ${s.waarde.soort})`))}
+1. Marktkansen: ${nieuweKansen} nieuw
+${lijst(kansen.map((k) => `${k.nieuw ? 'Nieuw: ' : ''}${kort(k.titel, 90)}${k.klantwaarde ? `, ${euro(k.klantwaarde)} per jaar (${k.waarde_soort})` : ''}`))}
 2. Leads deze week
-${lijst(nieuw.filter((n) => n.gevonden || n.goed).map((n) => `${n.segment}: ${n.gevonden} gevonden, ${n.goed} gekwalificeerd`))}
-3. Beste doelgroepen: ${Object.entries(geleerd?.doelgroepen || {}).map(([k, g]) => `${k} ${Math.round(g.kans * 100)}% reactie (${g.soort}, ${g.n} contacten)`).join('; ') || 'nog geen contacten om van te leren'}
+${lijst(nieuw.filter((n) => n.gevonden || n.goed).slice(0, 5).map((n) => `${n.segment}: ${n.gevonden} gevonden, ${n.goed} gekwalificeerd`))}
+3. Beste doelgroepen: ${kort(Object.entries(g.geleerd?.doelgroepen || {}).map(([k, x]) => `${k} ${pct(x.kans)} reactie (${x.soort}, ${x.n} contacten)`).join('; ') || 'nog geen contacten om van te leren', 300)}
 4. Zakelijke aanvragen: ${aanvragen}
-5. Demo's en pilots: ${(fase.demo || 0)} demo, ${(fase.pilot || 0)} pilot, ${(fase.klant || 0)} klant
-6. Verkoopkansen (bel deze eerst)
-${lijst(top.map((t) => `${t.organisatie} (${t.segment}, score ${t.score}) ${t.contactroute || ''}`))}${opv?.stil && Object.keys(opv.stil).length ? `\n- Blijft liggen: ${Object.entries(opv.stil).map(([k, n]) => `${n}× ${k}`).join(', ')}` : ''}
-7. Partnerkansen: ${partner} organisaties. Partnerlinks voor ${(dekking?.heeft || []).join(', ') || 'nog niets'}; nog zonder ${(dekking?.mist || []).slice(0, 5).join(', ') || 'niets'}
-8. Conversie: ${(exp || []).map((e) => `${e.vraag} ${e.klaar ? `${Math.round(e.deel * 1000) / 10}%` : `nog ${e.nog} tellingen nodig`}`).join(' ') || 'nog niet gemeten'}${effecten.length ? `\n- Verbeteringen: ${['beter', 'geen-verschil', 'slechter'].map((k) => `${effecten.filter((e) => e.uitkomst === k).length} ${k.replace('-', ' ')}`).join(', ')}` : ''}${lus ? `\n- Verbeterlus: ${lus.perWeek} per week. ${lus.reden}` : ''}${kaart.length ? `\n- Functies: ${kaart.filter((f) => !['houden', 'te-vroeg'].includes(f.status)).map((f) => `${f.naam} ${f.status}`).join(', ') || `${kaart.length} beoordeeld, geen bijzonderheden`}` : ''}${bronnen.length ? `\n- Bezoekers komen van: ${bronnen.map((b) => `${b.kanaal} (${b.n})`).join(', ')}` : ''}
-9. Omzet deze week: ${gelezen.length ? `${euro(omzet)} (gemeten, ${gelezen.join(' en ')})` : 'niet gemeten'}. ${prog?.soort === 'hypothese' ? `Verwachting ${euro(prog.laag)} tot ${euro(prog.hoog)} per maand.` : 'Te weinig gegevens voor een verwachting.'} Bezoeken: ${bezoek.dagen ? `${bezoek.n} in ${bezoek.dagen} dagen` : 'niet gemeten'}
-10. Agents
+5. Demo's en deelnemers: ${fase.demo || 0} demo, ${fase.pilot || 0} doen mee, ${fase.klant || 0} klant. ${g.gebruik?.actief ? `${g.gebruik.actief} websites gebruiken de rekenhulp.` : 'Nog geen website gebruikt de rekenhulp.'}
+6. Verkoopkansen
+${lijst(top.map((x) => `${kort(x.organisatie, 60)} (${x.segment}, score ${x.score})${x.brief ? ', alleen per brief' : ''}`))}${g.opvolgen?.stil && Object.keys(g.opvolgen.stil).length ? `\n- Blijft liggen: ${Object.entries(g.opvolgen.stil).map(([k, n]) => `${n}× ${k}`).join(', ')}` : ''}
+7. Partnerkansen: ${partner} organisaties. Partnerlinks voor ${(g.dekking?.heeft || []).join(', ') || 'nog niets'}; nog zonder ${(g.dekking?.mist || []).slice(0, 4).join(', ') || 'niets'}
+8. Conversie: ${t?.lek ? `zwakste stap is ${t.lek.naam.toLowerCase()} (${t.lek.reden}).` : 'nog niet te meten.'}
+${lijst([...exp.filter((e) => e.conclusie).slice(0, 2).map((e) => `${e.vraag} ${e.conclusie}: ${e.resultaat}`), ...(exp.some((e) => !e.conclusie) ? [`${exp.filter((e) => !e.conclusie).length} experimenten lopen nog`] : []), ...(g.effecten?.length ? [`Verbeteringen aan de site: ${['beter', 'geen-verschil', 'slechter'].map((k) => `${g.effecten.filter((e) => e.uitkomst === k).length} ${k.replace('-', ' ')}`).join(', ')}`] : []), ...(bronnen.length ? [`Bezoekers komen van ${bronnen.map((b) => `${b.kanaal} (${b.n})`).join(', ')}; ${bezoek.n} bezoeken in ${bezoek.dagen} dagen`] : [`Bezoeken: ${bezoek.dagen ? `${bezoek.n} in ${bezoek.dagen} dagen` : 'niet gemeten'}`])])}
+9. Gerealiseerde omzet: ${gelezen.length && o.gerealiseerd ? `${cent(o.gerealiseerd.maand)} in 30 dagen, ${cent(o.gerealiseerd.jaar)} in een jaar (gemeten bij ${gelezen.join(' en ')}). Wacht op goedkeuring: ${cent(o.wacht.bedrag)}` : 'niet gemeten'}. Doel: € 20.000 per jaar
+10. Verwachte omzet: ${o.verwacht?.soort === 'hypothese' ? `${euro(o.verwacht.laag)} tot ${euro(o.verwacht.hoog)} per jaar (hypothese)` : 'te weinig gegevens voor een verwachting'}. Mogelijk uit gesprekken: ${euro(o.mogelijk?.bedrag || 0)} (aanname, pas met een KvK-nummer)
+11. Agents${g.kwaliteit ? `, kwaliteit ${String(g.kwaliteit.gemiddeld).replace('.', ',')} van 10` : ''}
 ${lijst(per.map((p) => `${AGENTS[p.agent]?.naam || p.agent}: ${p.klaar} klaar, ${p.raak} met resultaat${p.mis ? `, ${p.mis} mislukt` : ''}`))}
-11. Kosten: € 0. Database ${pauze?.mb ?? '?'} van 500 MB${pauze?.verzamelen ? ', verzamelen gestopt' : ''}
-12. Problemen en risico's
-${lijst([...(ontbreekt || []).map((x) => `Ontbreekt: ${x}`), ...letop.map((l) => l.tekst.slice(0, 220))])}
-13. Volgende week
-${lijst(volgende.map((v) => v.titel || v.soort))}
-14. Besluiten voor jou (antwoord in /beheer/)
+12. Kosten: € 0. Database ${g.pauze?.mb ?? '?'} van 500 MB${g.pauze?.verzamelen ? ', verzamelen gestopt' : ''}
+13. Technische problemen
+${lijst([...(mis ? [`${mis} taken mislukt`] : []), ...(g.ontbreekt || []).map((x) => `Ontbreekt: ${kort(x, 120)}`), ...slecht.slice(0, 3).map((x) => kort(x, 140)), ...letop.map((l) => kort(l.tekst, 140))].slice(0, 6))}
+14. Commerciële risico's
+${lijst(risico)}
+15. Volgende week${g.strategie ? `. Koers: ${g.strategie.koers.toLowerCase()}` : ''}
+${lijst(volgende.map((v) => kort(v.titel || v.soort, 110)))}
+16. Besluiten voor jou (antwoord in /beheer/)
 ${lijst(besluiten.map((b) => b.vraag))}`.slice(0, 4950);
 
   await sql(`insert into agents.rapporten (week, inhoud, tekst) values (${q(week)}, ${j(inhoud)}, ${q(tekst)}) on conflict (week) do update set inhoud = excluded.inhoud, tekst = excluded.tekst, gemaakt = now()`);
   // De bestaande berichtenroute stuurt het rapport door naar de eigenaar; geen extra dienst nodig
   if (mail) await sql(`with m as (insert into public.berichten (soort, onderwerp, email, naam, tekst) values ('weekrapport', ${q(`Weekrapport ${week}`)}, 'info@toeslagbuddy.nl', 'Orkestrator', ${q(tekst)}) returning id) update agents.rapporten set gemaild = true where week = ${q(week)} and exists (select 1 from m)`);
-  return { week, tekst, onderdelen: 14 };
+  return { week, tekst, onderdelen: 16 };
 }

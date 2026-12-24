@@ -55,6 +55,11 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   // Agents: weekrapport, besluit en leads; namen uit de database zijn tekst, geen HTML
   const agents = p.locator('[data-beheer-agents]');
   assert.match(await tekst(agents.locator('[data-beheer-bezoek]')), /Bezoeken vandaag ?12.*Partnerkliks/);
+  const org = agents.locator('[data-beheer-organisatie]');
+  assert.equal(await org.locator('[data-agents-stand]').getAttribute('data-agents-stand'), 'goed');
+  assert.match(await tekst(org), /Klantwerk net, zwaar werk 5 uur geleden.*Gerealiseerd.*€ 12,50.*In afwachting.*€ 27,50.*te vroeg.*7,1 van 10.*Koers: Gevonden worden/);
+  for (const d of await org.locator('details').all()) await d.locator('summary').click();
+  assert.match(await tekst(org), /Interesse getoond ?1 ?3% ?10% ?meting.*Gemeente Voorbeeld <b>.*Volgende stap: Bied.*Dagelijkse werksessie.*loopt nog.*✓ Weekrapport verstuurd/);
   assert.match(await tekst(agents), /Weekrapport 2026-W53.*WAT JIJ DEZE WEEK KUNT DOEN.*Bureau Voorbeeld <b>/);
   await agents.locator('[data-lead="2"] summary').first().click();
   assert.match(await tekst(agents.locator('[data-lead="2"]')), /Klaar om te bellen.*BELBRIEFJE/);
@@ -70,6 +75,13 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.match(await tekst(agents.locator('[data-lead="2"]')), /Mails gaan automatisch: 0 van 3/);
   await agents.locator('[data-lead="2"] [data-lead-actie=uitgeschreven]').click();
   await p.waitForFunction(() => !document.querySelector('[data-lead="2"]'));
+  // Wissen vraagt om bevestiging
+  p.once('dialog', (d) => d.dismiss());
+  await agents.locator('[data-lead="1"] [data-lead-actie=wissen]').click();
+  assert.equal(await agents.locator('[data-lead="1"]').count(), 1);
+  p.once('dialog', (d) => d.accept());
+  await agents.locator('[data-lead="1"] [data-lead-actie=wissen]').click();
+  await p.waitForFunction(() => !document.querySelector('[data-lead="1"]'));
 
   // Acties
   const rij = (naam) => p.locator('[data-beheer-organisaties] tbody tr', { hasText: naam });

@@ -558,7 +558,7 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
 <h2>Waarom het veilig is voor je bezoekers</h2>
 <ul>
 <li><strong>Gratis, zonder account.</strong> Je hoeft je nergens voor aan te melden.</li>
-<li><strong>Geen cookies, geen tracking, geen advertenties</strong> in de widget. Wat bezoekers aanklikken, blijft op hun eigen apparaat.</li>
+<li><strong>Geen cookies, geen tracking, geen advertenties</strong> in de widget. Wat bezoekers aanklikken, blijft op hun eigen apparaat. We tellen alleen hoe vaak de widget op jullie website wordt gebruikt.</li>
 <li><strong>Officiële bedragen.</strong> De snelcheck rekent met de grenzen van Dienst Toeslagen; we controleren ze elke dag.</li>
 <li><strong>Altijd actueel.</strong> Veranderen de regels, dan verandert de widget vanzelf mee. Je hoeft niets bij te werken.</li>
 <li>Klikt iemand door, dan opent ToeslagBuddy in een nieuw tabblad, met de volledige check, uitleg en bronnen.</li>
@@ -568,7 +568,7 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
 <p>Wil je voor een hele cliëntenlijst tegelijk controleren of de toeslagen kloppen? Gebruik dan <a href="/hulpverleners/">ToeslagBuddy voor hulpverleners</a>.</p>`,
     faq: [
       ['Kost de widget iets?', 'Nee. De widget is gratis, ook voor organisaties.'],
-      ['Verzamelt de widget gegevens van mijn bezoekers?', 'Nee. De widget gebruikt geen cookies, geen statistieken en geen advertenties. De antwoorden blijven op het apparaat van de bezoeker.'],
+      ['Verzamelt de widget gegevens van mijn bezoekers?', 'Nee. De widget gebruikt geen cookies en geen advertenties, en de antwoorden blijven op het apparaat van de bezoeker. We tellen alleen per website (de domeinnaam) hoe vaak de widget is geopend en gebruikt. Zet ?tellen=nee achter het adres in de code als je ook dat niet wilt.'],
       ['Moet ik de widget bijwerken als de bedragen veranderen?', 'Nee. De widget haalt alles van ToeslagBuddy, dus nieuwe bedragen staan er vanzelf in.'],
     ],
   },

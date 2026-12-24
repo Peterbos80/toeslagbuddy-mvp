@@ -1,0 +1,8 @@
+{
+  "bijgewerkt": "2026-12-24",
+  "uitleg": "Waar Market Intelligence op TenderNed (open data, CC0) naar zoekt. Wie hier iets over publiceert, geeft geld uit aan hulp met geldzorgen of regelingen: dat is koopintentie. 'wel' moet in de titel staan, 'niet' haalt vacatures en inhuur eruit.",
+  "bron": "https://www.tenderned.nl/aankondigingen/overzicht",
+  "zoek": ["schuldhulpverlening", "budgetbeheer", "vroegsignalering", "minimaregelingen", "armoede", "inkomensondersteuning", "toeslagen", "sociaal domein software", "kwijtschelding"],
+  "wel": "schuld(hulp|dienst|en\\b)|budgetbeheer|vroegsignaler|armoede|minima|toeslag|inkomensonderst|geldzorg|zelfredzaam|kwijtschelding|bewindvoer|meedoen|sociaal domein|voorzieningenwijzer|rekentool",
+  "niet": "beleids|consulent|medewerker|inhuur|personeel|projectleider|manager|adviseur|regievoerder|coach\\b|specialist|functionaris|\\bW\\d{4}|inburger|sport|onderzoek"
+}

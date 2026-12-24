@@ -57,6 +57,7 @@ ${boven.map((s) => `<p>Voor ${SOORTEN[s].toLowerCase()} krijg je toeslag tot ${e
 <p>Je krijgt toeslag als jij en je eventuele partner werken, een opleiding volgen of naar werk begeleid worden, en de opvang geregistreerd is.</p>
 <p class="subtiel">Indicatie met de bedragen van ${JAAR}. Dienst Toeslagen beslist.</p>
 <p><a class="knop-licht" href="https://www.toeslagbuddy.nl/kinderopvangtoeslag-berekenen/?ref=widget" target="_blank" rel="noopener">Reken precies na of vraag aan<span class="skip"> (opent in nieuw tabblad)</span></a></p></div>`;
+  window.tbMeet?.('kinderopvang-klaar');
   naarKop(uit);
 });
 vak.hidden = false;

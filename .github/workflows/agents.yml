@@ -3,11 +3,13 @@ name: AI-agentorganisatie
 # Elke dag: de orkestrator verdeelt het werk over acht agents (markt, leads, groei,
 # verkoop, partners, cijfers, product en techniek). Uitleg: docs/agents.md.
 # Kost niets: vaste regels in GitHub Actions en de bestaande gratis database.
+# Dit is het zware werk. Het lichte werk (aanvragen, mail met toestemming, cijfers) start de
+# database zelf, elk uur en bij elke aanvraag: supabase/functions/agents.
 # De logs zijn openbaar en tonen alleen aantallen; alles over organisaties en
 # omzet staat in de afgeschermde database en in /beheer/.
 on:
   schedule:
-    # Drie keer per dag: wie iets aanvraagt, krijgt binnen een halve dag antwoord
+    # Drie keer per dag; GitHub start vaak uren later en dat is geen probleem
     - cron: '7 7,11,15 * * *'
   workflow_dispatch:
     inputs:
@@ -78,6 +80,26 @@ jobs:
           TRADETRACKER_SITE_ID: ${{ secrets.TRADETRACKER_SITE_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node agents/draai.js ${{ inputs.rapport && '--rapport' || '' }}
+      # Is de code van de agents veranderd, dan krijgt Supabase vanzelf de nieuwe versie
+      - name: Loopt de versie in Supabase achter?
+        id: versie
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: node scripts/agents-bundel.js --nodig
+      - uses: supabase/setup-cli@v3.2.0
+        if: steps.versie.outputs.nodig == 'true'
+        with:
+          version: 3.4.0
+      - name: Nieuwe versie in Supabase zetten
+        if: steps.versie.outputs.nodig == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          set -o pipefail
+          node scripts/agents-bundel.js
+          supabase functions deploy agents --no-verify-jwt --project-ref "$SUPABASE_PROJECT_REF" --yes --use-api 2>&1 | { grep -vE '^(Target|Confirmation|Warning: --project-ref)' || true; } | sed -E 's/project [^()]*\(/project (/g'
 
   # Een verbetering die aantoonbaar slechter werkte, gaat er vanzelf weer uit: git revert,
   # alle tests, en alleen als alles groen is naar de site. Lukt dat niet, dan blijft de

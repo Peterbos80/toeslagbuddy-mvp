@@ -208,7 +208,7 @@ test('daisycon: koppelen in twee stappen, daarna een volledige run met nieuwe re
   await voerUit({ argv: [], env, haal: api.haal, map, log, vandaag: VANDAAG, wacht: async () => {}, meet: async (l) => gemeten.push(...l) });
   assert.equal(gemeten.find((x) => x.maat === 'commissie')?.waarde, 77.31, 'inkomsten gaan naar de privé-database');
   const vraagT = api.verzoeken.find((v) => v.sleutel === 'GET /publishers/11/transactions');
-  assert.deepEqual([vraagT.query.start, vraagT.query.end], ['2026-11-07 00:00:00', '2026-12-22 23:59:59']);
+  assert.deepEqual([vraagT.query.start, vraagT.query.end], ['2026-08-24 00:00:00', '2026-12-22 23:59:59']);
   const staat = ontsleutel(readFileSync(f.staat, 'utf8'), SLEUTEL, 'token');
   assert.equal(staat.refresh_token, 'rt-2', 'nieuwe refresh token bewaard');
   assert.equal(staat.publisher, 11);
@@ -316,6 +316,9 @@ test('daisycon: inkomsten per dag, alleen onze website, afgekeurd wordt 0 en gee
   const van = (dag, maat) => r.find((x) => x.dag === dag && x.maat === maat)?.waarde;
   assert.deepEqual([van('2026-12-20', 'commissie'), van('2026-12-20', 'conversies'), van('2026-12-19', 'commissie'), van('2026-12-19', 'conversies'), van('2026-12-22', 'omzetbron')], [25, 1, 0, 0, 1]);
   assert.ok(Math.abs(van('2026-12-21', 'commissie') - 10) < 0.02);
+  // Goedgekeurd staat apart: alleen dat is gerealiseerde omzet
+  assert.deepEqual([van('2026-12-20', 'commissie_goed'), van('2026-12-19', 'commissie_goed')], [0, 0]);
+  assert.ok(Math.abs(van('2026-12-21', 'commissie_goed') - 10) < 0.02);
   assert.ok(!/10\.0\.0|40/.test(JSON.stringify(r)));
   assert.deepEqual(inkomsten([], 5, '2026-12-22').map((x) => x.maat), ['omzetbron']);
 });

@@ -228,7 +228,9 @@ const LEAD_STATUS = {
   nieuw: ['Nieuw', 'badge-grijs'], gekwalificeerd: ['Klaar om te bellen', 'badge-blauw'], benaderd: ['Benaderd', 'badge-geel'], interesse: ['Interesse', 'badge-groen'],
   demo: ['Demo', 'badge-groen'], pilot: ['Pilot', 'badge-groen'], klant: ['Klant', 'badge-groen'],
 };
+const AGENT_NAAM = { orkestrator: 'Orkestrator', markt: 'Markt', leads: 'Leads', groei: 'Groei', verkoop: 'Verkoop', partners: 'Partners', cijfers: 'Cijfers', product: 'Product', techniek: 'Techniek' };
 const LEAD_ACTIES = [['benaderd', 'Gebeld of geschreven'], ['interesse', 'Interesse'], ['pilot', 'Doet mee'], ['klant', 'Klant'], ['afgevallen', 'Geen interesse'], ['uitgeschreven', 'Niet meer benaderen']];
+const centen = (n) => `€ ${Number(n || 0).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const veiligeUrl = (u) => (/^https?:\/\//.test(u || '') ? u : null);
 
 async function agentsActie(rpc, args, tekst) {
@@ -265,7 +267,8 @@ function renderAgents(d) {
       links.length ? el('p', { class: 'pro-knoppen' }, ...links) : null,
       l.voorstel ? el('details', {}, el('summary', {}, 'Belbriefje en brief'), el('p', { class: 'bericht-tekst' }, l.voorstel)) : null,
       mailen,
-      el('p', { class: 'pro-knoppen' }, ...LEAD_ACTIES.filter(([w]) => w !== l.status).map(([w, t]) => knop(t, () => agentsActie('beheer_lead_zetten', { lead: l.id, status: w, notitie: null }, `Opgeslagen: ${l.organisatie}.`), { 'data-lead-actie': w, 'aria-label': `${t}: ${l.organisatie}` }))));
+      el('p', { class: 'pro-knoppen' }, ...LEAD_ACTIES.filter(([w]) => w !== l.status).map(([w, t]) => knop(t, () => agentsActie('beheer_lead_zetten', { lead: l.id, status: w, notitie: null }, `Opgeslagen: ${l.organisatie}.`), { 'data-lead-actie': w, 'aria-label': `${t}: ${l.organisatie}` })),
+        knop('Gegevens wissen', () => { if (window.confirm(`Alles van ${l.organisatie} wissen, ook uit de reservekopie? De organisatie komt dan nooit meer in de lijst.`)) agentsActie('beheer_lead_wissen', { lead: l.id }, 'De gegevens zijn gewist.'); }, { 'data-lead-actie': 'wissen', 'aria-label': `Gegevens wissen van ${l.organisatie}` })));
   };
   const eerst = d.leads.filter((l) => l.voorstel || ['interesse', 'demo', 'pilot', 'benaderd', 'klant'].includes(l.status));
   const totaal = Object.values(d.aantallen || {}).reduce((a, n) => a + Number(n), 0);
@@ -276,6 +279,7 @@ function renderAgents(d) {
     el('p', { class: 'subtiel' }, `Eigen teller, sinds ${datumNl(b.sinds)}. Eén bezoek is één keer binnenkomen; robots tellen niet mee.`),
     el('details', {}, el('summary', {}, 'Meest bekeken en waar bezoekers vandaan komen'), top('Pagina', b.paginas, (n) => n), top('Herkomst', b.bronnen, (n) => n)));
   vak.replaceChildren(
+    ...organisatie(d.stand),
     bezoek,
     verbeterlus(d.verbeteren),
     ...besluiten,
@@ -284,6 +288,30 @@ function renderAgents(d) {
     ...(eerst.length ? eerst.map(lead) : [el('p', { class: 'subtiel' }, 'Nog geen leads met een voorstel.')]),
     d.agents.length ? scrollVak('Agents', tabel(['Agent', 'Klaar (7 dagen)', 'Mislukt', 'Open', 'Laatst'], d.agents.map((a) => [a.agent, String(a.klaar), String(a.mislukt), String(a.open), a.laatst ? datumNl(a.laatst, true) : '–']), 'Werk per agent')) : null,
   );
+}
+
+// Eén overzicht van de agentorganisatie: loopt alles, wat levert het op, waar zit het lek
+function organisatie(s) {
+  if (!s) return [];
+  const uur = (t) => (t ? (Date.now() - new Date(t)) / 3600000 : null);
+  const slag = (t) => { const u = uur(t); return u === null ? 'nog niet' : u < 1 ? 'net' : u < 48 ? `${Math.round(u)} uur geleden` : `${Math.round(u / 24)} dagen geleden`; };
+  const db = uur(s.hartslag?.database), goed = !s.storing && db !== null && db < 4;
+  const o = s.omzet, t = s.trechter, k = s.kwaliteit, exp = s.experimenten || [];
+  const tegel = (naam, waarde, uitleg) => el('div', { class: 'tegel' }, el('span', {}, naam), el('strong', {}, waarde), uitleg ? el('small', {}, uitleg) : null);
+  const pct = (x) => (x === null || x === undefined ? '–' : `${Math.round(x * 100)}%`);
+  return [el('div', { 'data-beheer-organisatie': '' },
+    el('p', {}, el('span', { class: `badge ${s.storing ? 'badge-geel' : goed ? 'badge-groen' : 'badge-grijs'}`, 'data-agents-stand': s.storing ? 'storing' : goed ? 'goed' : 'wacht' }, s.storing ? 'Agents staan stil' : goed ? 'Agents werken' : 'Agents starten nog'),
+      ` ${s.storing ? s.storing.waarom : `Klantwerk ${slag(s.hartslag?.database)}, zwaar werk ${slag(s.hartslag?.github)}, reservekopie ${slag(s.kopie)}.`}`),
+    o ? el('div', { class: 'tegels' }, tegel('Gerealiseerd (12 maanden)', centen(o.gerealiseerd?.jaar), 'goedgekeurd, van € 20.000'), tegel('In afwachting', centen(o.wacht?.bedrag), 'een deel valt nog af'),
+      tegel('Verwacht per jaar', o.verwacht?.soort === 'hypothese' ? `${euroNl(o.verwacht.laag)} – ${euroNl(o.verwacht.hoog)}` : 'te vroeg', o.verwacht?.soort === 'hypothese' ? 'hypothese' : 'te weinig gegevens'), k ? tegel('Kwaliteit', `${String(k.gemiddeld).replace('.', ',')} van 10`, 'zonder bewijs geen 10') : null) : null,
+    s.strategie ? el('p', { 'data-koers': '' }, el('strong', {}, `Koers: ${s.strategie.koers}. `), s.strategie.waarom) : null,
+    t?.fasen ? el('details', {}, el('summary', {}, 'Van kans tot klant'), tabel(['Fase', 'Aantal', 'Gaat door', 'Streven', 'Zekerheid'], t.fasen.map((f) => [f.naam, String(f.aantal), pct(f.conversie), pct(f.norm), f.soort || '–']), 'Van kans tot klant')) : null,
+    s.kansen?.length ? el('details', {}, el('summary', {}, `Beste marktkansen (${s.kansen.length})`), el('ul', {}, ...s.kansen.map((x) => el('li', {}, el('strong', {}, x.titel), `${x.klantwaarde ? ` · ${euroNl(x.klantwaarde)} per jaar (${x.waarde_soort})` : ''}. ${x.onderbouwing} `, veiligeUrl(x.bron) ? el('a', { href: x.bron, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Bron van ${x.titel} (nieuw venster)` }, 'Bron') : null, el('br'), `Volgende stap: ${x.vervolgstap}.`)))) : null,
+    s.lopend?.length || s.gedaan?.length ? el('details', {}, el('summary', {}, 'Wat de agents nu doen'),
+      s.lopend?.length ? tabel(['Werk', 'Wie', 'Stand'], s.lopend.map((x) => [x.wat, x.uitvoerder === 'claude' ? 'Dagelijkse werksessie' : AGENT_NAAM[x.agent] || x.agent, x.status === 'bezig' ? 'bezig' : x.deadline ? `vóór ${datumNl(x.deadline)}` : 'wacht']), 'Lopend werk') : null,
+      s.gedaan?.length ? tabel(['Wanneer', 'Wie', 'Resultaat'], s.gedaan.map((x) => [datumNl(x.op, true), AGENT_NAAM[x.agent] || x.agent, x.tekst]), 'Laatst gedaan') : null) : null,
+    exp.length ? el('details', {}, el('summary', {}, `Experimenten (${exp.length})`), tabel(['Vraag', 'Hypothese', 'Dag', 'Resultaat', 'Conclusie'], exp.map((e) => [e.vraag, e.hypothese || '–', `${e.dag ?? 0} van ${e.looptijd ?? '–'}`, e.resultaat || '–', e.conclusie || 'loopt nog']), 'Experimenten')) : null,
+    k?.themas ? el('details', {}, el('summary', {}, 'Kwaliteit per thema'), tabel(['Thema', 'Score', 'Bewijs'], k.themas.map((x) => [x.naam, x.score === null ? '–' : String(x.score), x.controles.map((c) => `${c.ok === true ? '✓' : c.ok === false ? '✗' : '–'} ${c.wat}: ${c.bewijs}`).join('. ')]), 'Kwaliteit per thema')) : null)];
 }
 
 // De zelfverbeterende lus: hoe doet elke functie het, wat loopt er en wat hielp

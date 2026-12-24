@@ -83,6 +83,38 @@ test('pagina kinderopvang: eigen tarief in voorbeeld en code; aanvraag gaat naar
   await ctx.close();
 });
 
+test('rekenhulp op een andere website: telt alleen de domeinnaam en het gebruik, en uitzetten kan', async () => {
+  const fouten = [];
+  const ctx = await s.browser.newContext({ viewport: { width: 800, height: 900 }, bypassCSP: true, reducedMotion: 'reduce' });
+  const post = await metDatabase(ctx);
+  // Een nagebootste website van een organisatie met de code erin
+  await ctx.route('http://www.opvang-test.nl/**', (r) => r.fulfill({ contentType: 'text/html', body: `<title>x</title><iframe id="a" width="700" height="800" src="${s.basis}/widget/kinderopvang/?dagopvang=10.50${new URL(r.request().url()).search.replace('?', '&')}"></iframe>` }));
+  const p = await ctx.newPage();
+  await p.goto('http://www.opvang-test.nl/ouders/kosten?tellen=ja');
+  const f = p.frameLocator('#a');
+  await f.locator('[name=inkomen]').fill('48000');
+  await f.locator('[name=uren1]').fill('100');
+  await f.locator('button[type=submit]').click();
+  await f.locator('.ko-uitkomst').waitFor();
+  await f.locator('button[type=submit]').click();
+  await p.waitForTimeout(300);
+  assert.deepEqual(post, [['tel_bezoek', { d: { p: '/widget/kinderopvang/', b: 'opvang-test.nl' } }], ['tel_bezoek', { d: { p: '/widget/kinderopvang/', b: 'opvang-test.nl', e: 'berekend' } }]]);
+  post.length = 0;
+  await p.goto('http://www.opvang-test.nl/?tellen=nee');
+  await f.locator('[name=inkomen]').waitFor();
+  await p.waitForTimeout(300);
+  assert.deepEqual(post, [], 'uitgezet is uit');
+  // Code kopiëren op onze eigen pagina is te zien, wat erin staat niet
+  await ctx.grantPermissions?.(['clipboard-read', 'clipboard-write'], { origin: s.basis }).catch(() => {});
+  const q = await open(ctx, `${s.basis}/voor-organisaties/`, fouten);
+  await q.locator('[data-kopieer-van]').first().click();
+  await q.waitForTimeout(300);
+  assert.ok(post.some(([, x]) => x.d?.e === 'code-gekopieerd' && x.d.p === '/voor-organisaties/'), JSON.stringify(post));
+  assert.ok(!post.some(([, x]) => String(x.d?.p).startsWith('/widget/')), 'ons eigen voorbeeld telt niet');
+  assert.deepEqual(fouten, []);
+  await ctx.close();
+});
+
 test('teller: pagina, begonnen en afgerond; nooit wat iemand invult, niets op het apparaat', async () => {
   const fouten = [];
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 800 }, bypassCSP: true, reducedMotion: 'reduce' });

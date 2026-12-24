@@ -62,8 +62,10 @@ jobs:
           deploy herinnering-aanmelden --no-verify-jwt
           deploy beoordeling --no-verify-jwt
           deploy brief-ai --no-verify-jwt
+          node scripts/agents-bundel.js
+          deploy agents --no-verify-jwt
           deploy deals-zoek
-      - name: Rooktest herinneringen, beoordelingen en BriefBuddy (zonder echte mail, slaat niets op)
+      - name: Rooktest herinneringen, beoordelingen, BriefBuddy en agents (zonder echte mail)
         if: ${{ !inputs.alleen_testen }}
         run: node scripts/supabase-installeren.js --rooktest
       - name: Openstaande berichten opnieuw versturen

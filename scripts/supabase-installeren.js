@@ -233,6 +233,25 @@ export async function rooktestBriefAi(ref, { haal = fetch, site = 'https://www.t
   return uit.every(([ok]) => ok);
 }
 
+// Rooktest van de agents: wekt de database ze echt, en laten ze een hartslag achter?
+export async function rooktestAgents(api, { wacht = 5000, keren = 30 } = {}) {
+  const uit = [];
+  const [w] = await api.sql(`select private.agents_wekken('test') as ok, now() as sinds`);
+  uit.push([w?.ok === true, 'de database kan de agents starten']);
+  let slag = null;
+  for (let i = 0; w?.ok && i < keren && !slag; i++) {
+    await new Promise((klaar) => setTimeout(klaar, wacht));
+    slag = (await api.sql(`select waarde ->> 'database' as d from agents.geheugen where sleutel = 'hartslag' and (waarde ->> 'database')::timestamptz > ${sqlTekst(w.sinds)}::timestamptz`))[0]?.d || null;
+  }
+  uit.push([Boolean(slag), 'de agents draaien in Supabase']);
+  if (!slag) {
+    const [a] = await api.sql(`select status_code, left(coalesce(error_msg, content::text, ''), 120) as uitleg from net._http_response order by created desc limit 1`).catch(() => []);
+    console.log(`  laatste antwoord: ${a ? `HTTP ${a.status_code} ${a.uitleg}` : 'geen'}`);
+  }
+  for (const [ok, tekst] of uit) console.log(`${ok ? '✓' : '✗'} Agents: ${tekst}`);
+  return uit.every(([ok]) => ok);
+}
+
 async function main() {
   const e = process.env;
   if (process.argv.includes('--rooktest')) {
@@ -240,6 +259,8 @@ async function main() {
     const { default: cfg } = await import('../site.config.js');
     const ref = e.SUPABASE_PROJECT_REF.trim();
     const goed = [await rooktestHerinneringen(ref, { site: cfg.url }), await rooktestBeoordelingen(ref, { site: cfg.url, anon: cfg.pro.supabaseAnonKey }), await rooktestBriefAi(ref, { site: cfg.url })];
+    // Zonder Brevo is er geen webhookgeheim en starten de agents alleen via GitHub
+    if (e.SUPABASE_ACCESS_TOKEN && e.BREVO_API_KEY && e.DOORSTUUR_EMAIL) goed.push(await rooktestAgents(maakApi({ token: e.SUPABASE_ACCESS_TOKEN, ref })));
     if (!goed.every(Boolean)) process.exitCode = 1;
     return;
   }
@@ -315,6 +336,7 @@ async function main() {
   if (webhook) {
     await api.sql(`insert into private.instellingen (sleutel, waarde) values
   ('doorstuur_url', ${sqlTekst(`${url}/functions/v1/bericht-doorsturen`)}),
+  ('agents_url', ${sqlTekst(`${url}/functions/v1/agents`)}),
   ('webhook_geheim', ${sqlTekst(webhook)})
 on conflict (sleutel) do update set waarde = excluded.waarde;`);
   }

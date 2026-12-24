@@ -8,22 +8,13 @@ import { maakApi } from '../scripts/supabase-installeren.js';
 import { maakClient } from '../scripts/partners/tradetracker.js';
 import { maakOpslag } from './opslag.js';
 import { draai, bordMarkdown } from './orkestrator.js';
+import { haal, maakVerstuurder } from './net.js';
+
+export { haal, maakVerstuurder };
 
 const ROOT = join(import.meta.dirname, '..');
 const REPO = process.env.GITHUB_REPOSITORY || '';
 export const BORD_TITEL = 'Agents: opdrachtenbord';
-
-/** Openbare pagina ophalen: met tijdslimiet, maximale grootte en een neutrale naam. */
-export async function haal(url, { ms = 20000, max = 3e6 } = {}) {
-  try {
-    if (!/^https?:\/\//.test(url)) return { status: 0, tekst: '', fout: 'geen webadres' };
-    const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; bronnencheck/1.0)', 'accept-language': 'nl' }, redirect: 'follow', signal: AbortSignal.timeout(ms) });
-    if (Number(r.headers.get('content-length')) > max) return { status: 413, tekst: '', url: r.url };
-    const buf = Buffer.from(await r.arrayBuffer());
-    const soort = r.headers.get('content-type') || '';
-    return { status: r.status, tekst: new TextDecoder(/iso-8859-1|windows-1252/i.test(soort) ? 'windows-1252' : 'utf-8').decode(buf.subarray(0, max)), url: r.url };
-  } catch (e) { return { status: 0, tekst: '', fout: e.name === 'TimeoutError' ? 'duurde te lang' : (e.cause?.code || e.message) }; }
-}
 
 const lees = (pad) => { try { return JSON.parse(readFileSync(join(ROOT, pad), 'utf8')); } catch { return null; } };
 const html = (pad) => { try { return readFileSync(join(ROOT, 'dist', pad, 'index.html'), 'utf8'); } catch { return null; } };
@@ -49,20 +40,6 @@ export async function tradetracker(van, tot, { klant, siteID = process.env.TRADE
   } catch { return null; }
 }
 
-/** Mail via Brevo: platte tekst, namens de eigenaar, met een afmeldkop voor mailprogramma's. */
-export function maakVerstuurder(sleutel, haalFn = fetch) {
-  if (!sleutel) return null;
-  return async ({ adres, onderwerp, tekst, afmelden }) => {
-    try {
-      const r = await haalFn('https://api.brevo.com/v3/smtp/email', {
-        method: 'POST', headers: { 'api-key': sleutel, 'content-type': 'application/json', accept: 'application/json' }, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({ sender: { name: 'Peter Bos (ToeslagBuddy)', email: 'info@toeslagbuddy.nl' }, replyTo: { email: 'info@toeslagbuddy.nl' }, to: [{ email: adres }], subject: onderwerp, textContent: tekst, headers: { 'List-Unsubscribe': `<${afmelden}>` }, tags: ['organisaties'] }),
-      });
-      return r.ok ? 'ok' : 'geweigerd';
-    } catch { return 'onzeker'; }
-  };
-}
-
 /** Eén vast issue als opdrachtenbord; alleen een issue dat door de bot zelf is gemaakt. */
 async function werkBordBij(tekst) {
   const open = await github('issues?state=open&creator=github-actions%5Bbot%5D&per_page=100');
@@ -80,7 +57,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
   let stand;
   try {
-    stand = await draai({ opslag, lees, bestaat, html, haal, github, tradetracker, verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu, wie: process.env.GITHUB_RUN_ID || 'handmatig' }, { rapport: process.argv.includes('--rapport') ? true : null });
+    // De database start zelf ook runs; is die net bezig, dan wachten we even
+    for (let i = 0; i < 6 && (!stand || stand.bezet); i++) {
+      if (i) await new Promise((r) => setTimeout(r, 60000));
+      stand = await draai({ opslag, lees, bestaat, html, haal, github, tradetracker, verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu, wie: process.env.GITHUB_RUN_ID || 'handmatig', plek: 'github' }, { rapport: process.argv.includes('--rapport') ? true : null });
+    }
   } catch (e) {
     // Foutmeldingen van de database kunnen gegevens bevatten: alleen de eerste woorden tonen
     console.error(`✗ De orkestrator stopte: ${/relation "agents|schema "agents/.test(e.message) ? 'de database is nog niet bijgewerkt (start Supabase installeren)' : e.message.slice(0, 80).replace(/["'][^"']*["']?/g, '…')}`);

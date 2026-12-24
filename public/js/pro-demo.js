@@ -337,6 +337,17 @@ const FUNCTIES = {
         { id: 2, organisatie: 'Kinderopvang Voorbeeld', website: 'https://voorbeeld.nl/', segment: 'kinderopvang', contactroute: 'https://voorbeeld.nl/contact', behoefte: 'Ouders vragen wat de opvang netto kost.', score: 78, waarde_per_jaar: 300, status: 'gekwalificeerd', toestemming: 'geen', mails: 0, voorstel: 'BELBRIEFJE\n1. Goedemiddag …' },
       ],
       aantallen: { interesse: 1, gekwalificeerd: 1 },
+      stand: {
+        hartslag: { database: new Date(Date.now() - 1200000).toISOString(), github: new Date(Date.now() - 5 * 3600000).toISOString() }, storing: null, kopie: new Date(Date.now() - 8 * 3600000).toISOString(),
+        omzet: { gerealiseerd: { jaar: 12.5, maand: 12.5 }, wacht: { bedrag: 27.5 }, verwacht: { soort: 'te-weinig' }, mogelijk: { bedrag: 30 } },
+        strategie: { koers: 'Gevonden worden in plaats van bellen', waarom: 'De zwakste stap is “interesse getoond”: 1 van 40 (3%), streven 10%.' },
+        trechter: { fasen: [{ naam: 'Kansen ontdekt', aantal: 12 }, { naam: 'Gekwalificeerd', aantal: 40, conversie: 0.4, norm: 0.3, soort: 'meting' }, { naam: 'Interesse getoond', aantal: 1, conversie: 0.025, norm: 0.1, soort: 'meting' }] },
+        kwaliteit: { gemiddeld: 7.1, themas: [{ naam: 'Toezicht', score: 9, controles: [{ wat: 'Weekrapport verstuurd', ok: true, bewijs: '1 in acht dagen' }, { wat: 'Er zijn klanten', ok: null, bewijs: '0 klanten' }] }] },
+        experimenten: [{ vraag: 'Maken mensen het gesprek met Helder af?', hypothese: 'Eén vraag tegelijk werkt beter', dag: 4, looptijd: 90, resultaat: 'Nog 80 tellingen nodig', conclusie: null }],
+        kansen: [{ titel: 'Gemeente Voorbeeld <b>: schuldhulpverlening', soort: 'aanbesteding', onderbouwing: 'Loopt nog.', bron: 'https://www.tenderned.nl/', klantwaarde: 1500, waarde_soort: 'aanname', vervolgstap: 'Bied de gratis snelcheck aan' }],
+        lopend: [{ wat: 'Uitleg over de energietoeslag', agent: 'groei', uitvoerder: 'claude', status: 'open', deadline: '2027-01-08' }],
+        gedaan: [{ agent: 'leads', tekst: '24 organisaties onderzocht.', op: new Date().toISOString(), niveau: 'info' }],
+      },
       verbeteren: {
         functies: { kaart: [{ id: 'toeslagen', naam: 'Toeslagen berekenen', bezoek: 420, gebruik: 96, trend: null, status: 'houden', reden: 'Doet wat hij belooft.' }, { id: 'kansen', naam: 'Kansencheck', bezoek: 130, gebruik: 9, trend: null, status: 'verbeteren', reden: '7% gebruikt hem echt, doel 20%.' }] },
         lus: { perWeek: 2, reden: 'Nog te weinig uitslagen om iets bij te stellen.' },
@@ -355,6 +366,11 @@ const FUNCTIES = {
   beheer_lead_mag_mailen(db, { lead }) {
     const d = FUNCTIES.beheer_agents(db) && db.agents;
     Object.assign(d.leads.find((l) => l.id === lead), { toestemming: 'gegeven', status: 'interesse' });
+    return kopie(d);
+  },
+  beheer_lead_wissen(db, { lead }) {
+    const d = FUNCTIES.beheer_agents(db) && db.agents;
+    d.leads = d.leads.filter((l) => l.id !== lead);
     return kopie(d);
   },
   beheer_lead_zetten(db, { lead, status: nieuw }) {
