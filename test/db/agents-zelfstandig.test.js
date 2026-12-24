@@ -95,6 +95,11 @@ test('trechter, omzetsoorten, koers en kwaliteit rekenen met de echte administra
   assert.ok(k.themas.every((x) => x.score >= 1 && x.controles.every((c) => typeof c.bewijs === 'string')), JSON.stringify(k.themas.filter((x) => !x.score)));
   assert.ok(k.themas.find((x) => x.nr === 9).score < 10, 'zonder klanten nooit een 10');
   assert.equal(k.themas.find((x) => x.nr === 14).score, 9, JSON.stringify(k.themas.find((x) => x.nr === 14)));
+  // Wat weer in orde is, verdwijnt van het bord; wat nog fout is, blijft staan
+  await opslag.taken([{ sleutel: 'kwaliteit:bron-bij-elke-lead', soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', invoer: { titel: 'Oud' } }, { sleutel: 'kwaliteit:genoeg-onderzocht', soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', invoer: { titel: 'Nog fout' } }]);
+  await voerUit({ id: 0, soort: 'techniek.kwaliteit', agent: 'techniek', invoer: {} }, ctx());
+  assert.deepEqual(await db.sql(`select sleutel, status from agents.taken where sleutel in ('kwaliteit:bron-bij-elke-lead', 'kwaliteit:genoeg-onderzocht') order by 1`),
+    [{ sleutel: 'kwaliteit:bron-bij-elke-lead', status: 'vervallen' }, { sleutel: 'kwaliteit:genoeg-onderzocht', status: 'open' }]);
   // De koers verlegt de volgorde: gewicht staat in de uitleg bij de taak
   await db.sql(`delete from agents.geheugen where sleutel = 'ritmes'`);
   await draai(ctx({ plek: 'database' }), { maxTaken: 0 });
@@ -178,6 +183,14 @@ test('uitval: één melding, één bericht bij herstel; een aanvraag wekt de age
   const r = await draai(ctx({ plek: 'database', nu }), { maxTaken: 1, meteen: ['verkoop.aanvragen'] });
   assert.equal(r.gedaan[0]?.soort, 'verkoop.aanvragen');
   assert.ok((await db.sql(`select 1 from agents.leads where kanaal = 'site' and koopintentie = 90`)).length >= 2);
+});
+
+test('leads: een passende omvang gaat voor de grootste keten', async () => {
+  await opslag.leads([['keten.nl', 400], ['klein.nl', 6], ['middel.nl', 20]].map(([d, omvang]) => lead({ sleutel: d, organisatie: d, website: `https://${d}/`, omvang })));
+  await db.sql(`update agents.leads set onderzocht = now() where sleutel not in ('keten.nl', 'klein.nl', 'middel.nl')`);
+  const gezien = [];
+  await voerUit({ id: 0, soort: 'leads.verrijken', agent: 'leads', invoer: {} }, ctx({ haal: async (u) => { gezien.push(new URL(u).hostname); return { status: 200, tekst: '<a href="/contact">Contact</a>', url: u }; } }));
+  assert.deepEqual([...new Set(gezien)], ['middel.nl', 'klein.nl', 'keten.nl']);
 });
 
 test('controle: elke vraag van agents/controle.js werkt op de echte database', async () => {

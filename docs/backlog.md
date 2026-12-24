@@ -154,6 +154,8 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B33 | **Zelfverbeterende lus:** agents meten elke functie, kiezen een verbetering, laten bouwen en testen, meten het effect, draaien terug als het slechter is en leren welke aanpak werkt | agentplan | ✅ draait sinds 24-12-2026; eerste oordeel na 14 dagen cijfers |
 | B34 | **BriefBuddy van begin tot eind** ([briefbuddy.md](briefbuddy.md)): onderzoek hoe het was en hoe het moet, één naam op de hele site, drie stappen, antwoord maken voor alle afzenders, gegevens uit je brief overnemen, AI-model dat je verhaal netjes opschrijft, test die naam en links bewaakt | vraag eigenaar | ✅ gebouwd; AI-knop verschijnt zodra de gratis sleutel van Cloudflare er is (eigenaar, 5 minuten) |
 | B35 | Inkomsten van Daisycon en TradeTracker samen in het weekrapport, alleen in de privé-database | agentplan | ✅ |
+| B36 | **Agentorganisatie naar een hoger niveau** ([audit](agents-audit.md)): start vanuit de database, elk uur en bij elke aanvraag; uitvalmelding; nachtelijke kopie; kansenlijst met aanbestedingen; koopintentie; trechter van negen fasen; vier soorten omzet; koers per vier weken; kwaliteit per thema; één overzicht in `/beheer/` | agentdocumenten eigenaar | ✅ live op 24-12-2026; scores opnieuw op 8 januari |
+| B37 | Gebruik van de rekenhulp op andere websites tellen (alleen de domeinnaam, uit te zetten met `?tellen=nee`), en de code direct op `/voor-organisaties/` | agentdocumenten eigenaar | ✅ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

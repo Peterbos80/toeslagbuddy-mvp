@@ -56,6 +56,6 @@ export const TAKEN = {
   'techniek.workflows': { agent: 'techniek', waar: 'github', elk: 1, max: 2, waarde: 7, kans: 0.5, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Elke mislukte automatisering van de laatste twee dagen heeft een opdracht.' },
   'techniek.limieten': { agent: 'techniek', elk: 1, max: 3, waarde: 8, kans: 0.3, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Bij 80% van een gratis limiet stopt het verzamelen vanzelf en staat het in het rapport.' },
   'techniek.gegevens': { agent: 'techniek', elk: 7, max: 14, waarde: 4, kans: 0.3, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Geen leads zonder bron, geen persoonsgegevens, geen dubbele organisaties.' },
-  'techniek.kwaliteit': { agent: 'techniek', elk: 7, max: 7, waarde: 5, kans: 0.5, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Elk thema heeft controles op echte gegevens; zonder bewijs geen 10, en een nieuwe fout wordt een opdracht.' },
+  'techniek.kwaliteit': { agent: 'techniek', elk: 1, max: 7, waarde: 5, kans: 0.5, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Elk thema heeft controles op echte gegevens; zonder bewijs geen 10, en een nieuwe fout wordt een opdracht.' },
   'techniek.agents': { agent: 'techniek', elk: 1, max: 2, waarde: 6, kans: 0.4, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Vastgelopen taken zijn vrijgegeven; drie keer mislukt wordt een opdracht.' },
 };

@@ -16,6 +16,10 @@
     {
       "sleutel": "register:corporaties",
       "wat": "Er is geen openbare lijst met websites; het register is uitgezet"
+    },
+    {
+      "sleutel": "koers:gekwalificeerd:2026-12",
+      "wat": "De grootste ketens hebben al een eigen rekentool; organisaties met een passende omvang gaan nu voor"
     }
   ]
 }

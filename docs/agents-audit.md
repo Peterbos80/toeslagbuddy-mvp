@@ -132,3 +132,98 @@ Volgorde: eerst wat klanten kost of risico geeft, dan wat de organisatie zelfsta
 | | Rapport met 16 punten, één overzicht in /beheer/, wekelijkse kwaliteitscontrole per thema | rapport, beheer, Techniek | elk thema heeft controles met bewijs |
 
 **Terugdraaien:** elke stap is een eigen commit; de database krijgt alleen toevoegingen, dus de vorige versie van de code blijft werken.
+
+## 8. Eindscores (24 december 2026, na de verbeteringen)
+
+De techniek is gebouwd, getest en live. Een 10 staat er nergens. Dat is met opzet: een 10 vraagt minstens 14 dagen in de praktijk, en voor de commerciële thema's echte klanten. De wekelijkse controle (`techniek.kwaliteit`) meet dit zelf en geeft vóór die tijd ook nooit een 10.
+
+| # | Thema | Begin | Nu | Wat is er gedaan, met bewijs | Waarom nog geen 10 |
+|---|---|---|---|---|---|
+| 1 | Architectuur | 8 | 9 | één orkestrator met twee startpunten; een slot voorkomt dubbel werk (`test/db/agents-zelfstandig.test.js`) | 14 dagen praktijk |
+| 2 | Autonomie | 5 | 8 | de database startte de agents zelf, zonder GitHub; elk uur en bij elke aanvraag | 14 dagen op rij |
+| 3 | Marktintelligentie | 5 | 7 | doorlopende kansenlijst: 48 kansen op de eerste dag, uit doelgroepen, aanbestedingen en eigen zoekgedrag | nog geen kans die een klant werd |
+| 4 | Leadgeneratie | 5 | 6 | koopintentie, 60 websites per dag, alle registers achter elkaar | nog één klantdoelgroep gelezen; de rest volgt vanzelf |
+| 5 | Marketing en SEO | 7 | 7 | de code van de rekenhulp staat nu direct op `/voor-organisaties/`; experimenten voor organisaties | te weinig bezoek om iets te bewijzen |
+| 6 | Sales en conversie | 4 | 6 | aanvraag wordt meteen verwerkt; negen fasen met conversie en zwakste stap | 0 echte aanvragen |
+| 7 | Partnerships | 4 | 5 | partners tellen mee in kansen, prioriteit en controle | contact leggen vraagt een mens |
+| 8 | Product-market fit | 3 | 3 | alleen meetbaar gemaakt: welke website gebruikt de rekenhulp, en blijft dat zo | 0 organisaties die hem gebruiken |
+| 9 | Verdienmodel | 5 | 7 | gerealiseerd, in afwachting, verwacht en mogelijk staan apart; een aanname heet overal aanname | geen bewezen betalende klant |
+| 10 | CRM | 7 | 8 | elke stap met datum en wie hem zette; alles wissen met één knop | weinig stappen om te toetsen |
+| 11 | Data en geheugen | 6 | 8 | versies met herkomst; elke nacht een kopie, herstel getest | eerste nachtelijke kopie op de echte database moet nog bewezen worden |
+| 12 | AI-kwaliteit | 7 | 8 | wekelijkse controle op persoonsgegevens en getallen zonder bron | AI-model van BriefBuddy nog niet gekoppeld |
+| 13 | Experimenten | 4 | 7 | vijf experimenten met hypothese, doelgroep, looptijd, grens en conclusie | nog geen uitslag |
+| 14 | Beveiliging | 8 | 9 | tekst van buiten kan geen opdracht zijn; rechten van elke tabel getest | 14 dagen praktijk; geen test door een buitenstaander |
+| 15 | Privacy en wet | 7 | 8 | geen belbriefje voor eenmanszaak, vof of maatschap; de telling van de rekenhulp staat in de privacytekst en is uit te zetten | geen jurist heeft meegekeken |
+| 16 | Foutbestendigheid | 7 | 8 | tijdslimiet per taak, melding bij uitval, vastgelopen werk komt vrij | uitval alleen nagebootst in tests |
+| 17 | Monitoring | 6 | 8 | één overzicht in `/beheer/`: agents, werk, limieten, trechter, omzet, kwaliteit | 14 dagen praktijk |
+| 18 | Efficiëntie | 8 | 9 | licht werk zonder de site te bouwen; 0 tokens; 15 van 500 MB | 14 dagen praktijk |
+| 19 | Operationele autonomie | 6 | 8 | een ja of nee van de eigenaar wordt meteen een taak | werkelijke tijd per week nog meten |
+| 20 | Strategische sturing | 4 | 7 | elke vier weken een koers die de prioriteiten verschuift | nog niet bewezen dat bijsturen helpt |
+
+**Gemiddeld: van 5,8 naar 7,3.**
+
+Aanvullende thema's: reservekopie en herstel 2 → 8 · testautomatisering 9 · acceptatietests per agent 8 → 9 · versiebeheer van prompts 5 → 9 ([werksessie.md](werksessie.md)) · versiebeheer van instellingen 9 · onafhankelijk van één AI-model 8 · afhankelijk van één leverancier 6 → 7 (twee startpunten) · toegankelijkheid 9 · documentatie 8 → 9 · incidenten 5 → 8 (herstelstappen) · gebruikersfeedback 5 → 6 · financiële rapportage 5 → 7 · onafhankelijke kwaliteitscontrole 3 → 7.
+
+**Eerste bijsturing door de agents zelf (24 december, 19:54 UTC).** De cijferagent vond de zwakste stap: van 24 onderzochte organisaties bleven er 3 over (13%, streven 30%). Oorzaak: de grootste ketens gingen voor, en die hebben vaak al een eigen rekentool. Nu gaan organisaties met een passende omvang voor. Het effect is te zien zodra er 100 zijn onderzocht.
+
+## 9. Wat bewust hetzelfde bleef
+
+Eén orkestrator, negen agents, één klantadministratie, één takenlijst en één weekrapport. Ook de verbeterlus, de mailregels (hoogstens drie, alleen met toestemming) en de kwaliteitspoort bleven. Nieuw zijn vijf taaksoorten binnen bestaande agents: kansenlijst, gebruik van de rekenhulp, trechter, koers en kwaliteit.
+
+## 10. Planning
+
+| Wanneer | Wat | Wie |
+|---|---|---|
+| Elke dag | klantwerk elk uur, zwaar werk drie keer, werksessie om 10:37 | agents en Claude |
+| 25 tot 28 december | registers van gemeenten, sociale diensten en onderwijs lezen; eerste nachtelijke kopie controleren | agents |
+| 7 januari | eerste oordeel per functie (14 dagen cijfers) | agents |
+| 8 januari | scores van de technische thema's opnieuw, met 14 dagen bewijs | Claude |
+| 21 januari | tweede koers | agents |
+| 29 januari | beslisrapport: wat krijgt aandacht, wat gaat weg | agents, eigenaar leest |
+| 28 februari | is er zakelijke vraag? Minstens drie organisaties | eigenaar beslist |
+
+## 11. Testen en accepteren
+
+| Onderdeel | Test |
+|---|---|
+| Regels van elke agent | `test/agents.test.js`, `test/agents-zelfstandig.test.js` |
+| Hele keten in een echte Postgres: aanvraag, mail, besluit, uitval, kopie en herstel, wissen, rechten | `test/db/agents.test.js`, `test/db/agents-zelfstandig.test.js` |
+| Overzicht, wissen en toegankelijkheid in `/beheer/` | `test/e2e/beheer.e2e.js` |
+| Tellen op een andere website, en uitzetten | `test/e2e/organisaties.e2e.js` |
+| Live: antwoord van de functie in Supabase, weigeren zonder geheim | rooktest in `supabase-installeren.yml` |
+| Live: hartslag, uitval, kopie, kansen, kwaliteit | `agents.yml` met `controle` |
+
+Per taaksoort staat het acceptatiecriterium in `agents/register.js` (veld `klaar`).
+
+## 12. Verwachte commerciële impact
+
+Dit zijn verwachtingen, geen resultaten.
+
+| Verbetering | Waarom het helpt | Zekerheid |
+|---|---|---|
+| Aanvraag binnen minuten beantwoord in plaats van uren | wie snel antwoord krijgt, plaatst de rekenhulp eerder | redelijk |
+| Zien wie de rekenhulp gebruikt | dit zijn de warmste leads: ze doen al mee | redelijk, zodra er gebruikers zijn |
+| Code direct op de pagina | één stap minder | redelijk |
+| Kansenlijst en aanbestedingen | laat zien wie nu al betaalt | onzeker: gemeenten kopen traag en vragen een KvK |
+| Koers op de zwakste stap | tijd gaat naar wat klanten kost | onzeker tot er bezoek is |
+
+De agents kunnen zelf geen vraag maken. € 20.000 per jaar vraagt betalende organisaties, en dus een KvK-inschrijving. Zonder die stap blijven partnerlinks en advertenties over; de schatting daarvan staat in `/beheer/`.
+
+## 13. Wat een mens moet beslissen
+
+1. KvK-inschrijving en een betaald aanbod (pas bij drie organisaties die meedoen).
+2. Contracten, prijzen, aanbestedingen en betaalde diensten.
+3. Bellen of niet; de belbriefjes liggen klaar, het hoeft niet.
+4. Partnerorganisaties persoonlijk benaderen.
+5. Accounts op eigen naam, zoals Cloudflare en de WordPress-pluginlijst.
+
+## 14. Wat niet kan voor € 0
+
+- Agents die de hele dag met een groot taalmodel nadenken. Vaste regels doen het dagelijkse werk, Claude denkt één keer per dag mee.
+- Een gegarandeerd starttijdstip bij GitHub. Daarom doet Supabase het klantwerk.
+- Automatisch bellen, brieven op papier en mail zonder toestemming: dat kost geld of mag niet.
+- Een externe beveiligingstest of een jurist.
+
+## 15. Eindoordeel
+
+De organisatie werkt technisch zelfstandig en is eerlijk over wat ze niet weet. Commercieel is ze nog onbewezen: er zijn geen klanten en te weinig bezoek om van te leren. De volgende winst komt daarom niet uit nog meer agents, maar uit de eerste organisaties die de rekenhulp plaatsen.

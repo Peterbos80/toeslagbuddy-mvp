@@ -64,11 +64,15 @@ export async function kwaliteit({ opslag, nu }) {
   ];
   const themas = scoor(c, t.dagen);
   const gemiddeld = Math.round((themas.reduce((a, x) => a + (x.score || 0), 0) / themas.length) * 10) / 10;
+  // Weer in orde? Dan verdwijnt de opdracht vanzelf van het bord
+  const sleutel = (wat) => `kwaliteit:${wat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  const nog = themas.flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => sleutel(y.wat)));
+  await opslag.sql(`update agents.taken set status = 'vervallen', afgerond = now() where uitvoerder = 'claude' and status = 'open' and sleutel like 'kwaliteit:%' and not (sleutel = any ('{${nog.map((x) => `"${x}"`).join(',')}}'::text[]))`);
   await opslag.onthoud('kwaliteit', { op: iso(nu), gemiddeld, themas });
   const was = new Set((g.kwaliteit?.themas || []).flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => y.wat)));
   const fout = themas.flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => ({ thema: x.naam, ...y }))), erbij = fout.filter((f) => !was.has(f.wat));
   return {
     samenvatting: `Kwaliteit gemiddeld ${String(gemiddeld).replace('.', ',')}. ${fout.length ? `Niet in orde: ${fout.map((f) => `${f.wat.toLowerCase()} (${f.bewijs})`).join('; ')}`.slice(0, 700) : 'Geen fouten gevonden'}.`, nieuw: erbij.length,
-    vervolg: fout.slice(0, 3).map((f) => ({ sleutel: `kwaliteit:${f.wat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', prioriteit: 7, invoer: { titel: `Niet in orde: ${f.wat.toLowerCase()}`, reden: `${f.thema}: ${f.bewijs}` } })),
+    vervolg: fout.slice(0, 3).map((f) => ({ sleutel: sleutel(f.wat), soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', prioriteit: 7, invoer: { titel: `Niet in orde: ${f.wat.toLowerCase()}`, reden: `${f.thema}: ${f.bewijs}` } })),
   };
 }

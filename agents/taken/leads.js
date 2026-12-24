@@ -54,14 +54,14 @@ export function productfit(segment, html, omvang) {
   const heeft = HEEFT[segment]?.test(html) || false;
   const basis = { kinderopvang: 85, corporaties: 70, gemeenten: 55, 'sociale-diensten': 65, onderwijs: 55 }[segment] ?? 50;
   let fit = heeft ? 30 : basis;
-  if (segment === 'kinderopvang' && omvang >= 25) fit -= 10; // grote ketens bouwen zelf
+  if (segment === 'kinderopvang' && omvang >= 25) fit -= 10; // grote ketens bouwen zelf (zie EERST)
   if (segment === 'gemeenten' && omvang && omvang < 40000) fit += 10; // kleinere gemeenten hebben zelden eigen hulpmiddelen
   return { fit: Math.max(0, Math.min(100, fit)), heeft };
 }
 
 export function contactpagina(html, basis) {
   const links = [...html.matchAll(/<a\b[^>]*href="([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(([, h, t]) => [h, t.replace(/<[^>]+>/g, ' ').trim()]);
-  const gek = links.find(([h, t]) => /^contact/i.test(t) && !/^(mailto|tel):/i.test(h)) || links.find(([h]) => /\/contact[^/]*\/?$/i.test(h) && !/^(mailto|tel):/i.test(h));
+  const gek = links.find(([h, t]) => /^contact|neem contact op|contact ?(&amp;|&|en) ?(locaties?|route|adres)|(over ons|adres|locaties?) ?(&amp;|&|en) ?contact/i.test(t) && !/^(mailto|tel):/i.test(h)) || links.find(([h]) => /\/contact[^/]*\/?$/i.test(h) && !/^(mailto|tel):/i.test(h));
   if (!gek) return '';
   try {
     const u = new URL(gek[0].replace(/&amp;/g, '&'), basis);
@@ -84,6 +84,9 @@ async function onderzoek(l, { haal, nu, kansen }) {
   };
 }
 
+// Van groot naar klein, maar wie waarschijnlijk al een eigen hulpmiddel heeft komt achteraan:
+// van de 24 grootste ketens in de kinderopvang bleven er maar 3 over (24-12-2026)
+const EERST = `case when l.segment = 'kinderopvang' and l.omvang >= 25 then 1 when l.segment = 'gemeenten' and l.omvang >= 40000 then 1 else 0 end`;
 const basisvelden = 'l.sleutel, l.soort, l.organisatie, l.website, l.segment, l.omvang, l.waarde_per_jaar, l.waarde_soort, l.bron, l.kanaal';
 async function reeks(rijen, ctx) {
   const kansen = Object.fromEntries((await ctx.opslag.geheugen('segmenten', [])).map((s) => [s.id, s.reactie?.kans ?? 0.05]));
@@ -95,7 +98,7 @@ async function reeks(rijen, ctx) {
 
 export async function verrijken(ctx) {
   const rijen = await ctx.opslag.sql(`select ${basisvelden} from agents.leads l where l.onderzocht is null and l.website is not null and l.soort = 'klant'
-    order by l.koopintentie desc, row_number() over (partition by l.segment order by l.omvang desc nulls last, l.id), l.waarde_per_jaar desc nulls last, l.id limit 60`);
+    order by l.koopintentie desc, row_number() over (partition by l.segment order by ${EERST}, l.omvang desc nulls last, l.id), l.waarde_per_jaar desc nulls last, l.id limit 60`);
   if (!rijen.length) return { samenvatting: 'Alle leads zijn onderzocht.', nieuw: 0 };
   const leads = await reeks(rijen, ctx);
   const goed = leads.filter((l) => l.status === 'gekwalificeerd').length;

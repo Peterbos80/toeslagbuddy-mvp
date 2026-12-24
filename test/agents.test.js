@@ -90,6 +90,7 @@ test('websites: robots.txt telt, contactpagina alleen op het eigen domein, besta
   assert.equal(magLezen('User-agent: *\nDisallow: /admin'), true);
   assert.equal(magLezen('User-agent: GoogleBot\nDisallow: /\n\nUser-agent: *\nDisallow:'), true);
   assert.equal(contactpagina('<a href="/contact/">Contact</a>', 'https://www.x.nl/'), 'https://www.x.nl/contact/');
+  assert.equal(contactpagina('<a href="/bereik-ons">Neem contact op</a>', 'https://www.x.nl/'), 'https://www.x.nl/bereik-ons');
   assert.equal(contactpagina('<a href="mailto:jan@x.nl">Contact</a><a href="https://facebook.com/contact">Contact</a>', 'https://x.nl/'), '');
   assert.ok(productfit('kinderopvang', '<p>Welkom</p>', 5).fit > productfit('kinderopvang', 'Gebruik onze rekentool', 5).fit);
 });
