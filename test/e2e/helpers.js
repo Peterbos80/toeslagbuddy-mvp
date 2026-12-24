@@ -29,8 +29,10 @@ export async function start() {
   const browser = await (soort || chromium).launch(opties);
   // Statistieken (GoatCounter) nooit echt laden in tests: geen telling, geen netwerk
   const nieuw = browser.newContext.bind(browser);
-  browser.newContext = async (...a) => {
-    const ctx = await nieuw(...a);
+  browser.newContext = async (o = {}) => {
+    const { isMobile, ...rest } = o;
+    const ctx = await nieuw(process.env.TB_BROWSER === 'firefox' ? rest : o);
+    if (soort) ctx.grantPermissions = async () => {}; // kopiëren mag daar na een klik altijd
     // De verwachte bedragen in deze tests zijn die van 2027. Komt er later
     // automatisch een nieuwer jaar bij (officieel-data.js), dan rekenen de
     // tests toch met 2027: dat jaar staat bij het laden aan als het er is.

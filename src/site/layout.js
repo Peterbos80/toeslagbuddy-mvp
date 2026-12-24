@@ -187,6 +187,8 @@ export function uitlegVideo(id, { kop = '' } = {}) {
   }
   const v = uitlegManifest[id];
   if (!v) return '';
+  const webp = v.poster.replace(/\.jpg$/, '.webp'); // half zo zwaar; de jpg blijft voor Google en deelplaatjes
+  const poster = existsSync(new URL(`../../public${webp}`, import.meta.url)) ? webp : v.poster;
   const duur = `${Math.floor(v.duur / 60)}:${String(Math.round(v.duur % 60)).padStart(2, '0')}`;
   // VideoObject: zo kan de video in Google (video-resultaten) en in AI-antwoorden verschijnen
   const schema = {
@@ -203,7 +205,7 @@ export function uitlegVideo(id, { kop = '' } = {}) {
     publisher: { '@type': 'Organization', name: config.naam, url: config.url },
   };
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
-<figure class="uitlegvideo">${kop}<div class="uv-beeld"><video controls preload="none" playsinline poster="${esc(v.poster)}" aria-label="${esc(v.titel)} (video, ${duur})"><source src="${esc(v.src)}" type="video/mp4">${v.vtt ? `<track kind="captions" srclang="nl" label="Nederlands" src="${esc(v.vtt)}">` : ''}</video></div>
+<figure class="uitlegvideo">${kop}<div class="uv-beeld"><video controls preload="none" playsinline poster="${esc(poster)}" aria-label="${esc(v.titel)} (video, ${duur})"><source src="${esc(v.src)}" type="video/mp4">${v.vtt ? `<track kind="captions" srclang="nl" label="Nederlands" src="${esc(v.vtt)}">` : ''}</video></div>
 <figcaption><span>${esc(v.titel)} · ${duur}${v.stem ? '' : ' · met ondertitels, zonder geluid'}${v.ai ? ' · beelden gemaakt met AI' : ''}</span><details><summary>Lees de tekst</summary><p>${esc(v.transcript)}</p></details></figcaption></figure>`;
 }
 
@@ -383,7 +385,7 @@ ${afgeschermd(page) ? `<script src="/js/framebuster.js?v=${page.versie}"></scrip
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="${S.rss}" href="/nieuws/feed.xml">
 <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-kop.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/thema.js?v=${page.versie}"></script>
 <link rel="stylesheet" href="/css/site.css?v=${page.versie}">${[].concat(page.css || []).map((c) => `\n<link rel="stylesheet" href="/css/${c}.css?v=${page.versie}">`).join('')}
 ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`).join('\n')}

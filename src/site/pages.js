@@ -917,14 +917,14 @@ ${partnerBlok('zorgverzekering')}
 
 <h2>Wat kost de zorgverzekering in 2027?</h2>
 <p class="bijgewerkt-op">Bijgewerkt op 28 november 2026, nadat alle verzekeraars hun premies bekend hadden gemaakt.</p>
-<table>
+<div class="tabel-scroll" tabindex="0" role="region" aria-label="Tabel"><table>
 <thead><tr><td></td><th scope="col">2026</th><th scope="col">2027</th></tr></thead>
 <tbody>
 <tr><th scope="row">Gemiddelde basispremie per maand</th><td>€&nbsp;158</td><td>ongeveer €&nbsp;173</td></tr>
 <tr><th scope="row">Verplicht eigen risico per jaar</th><td>€&nbsp;385</td><td>€&nbsp;400</td></tr>
 <tr><th scope="row">Maximale zorgtoeslag per maand (alleenstaand)</th><td>€&nbsp;129</td><td>ongeveer €&nbsp;140</td></tr>
 </tbody>
-</table>
+</table></div>
 <p>De premie stijgt dus meer dan de zorgtoeslag. Het verschil tussen de goedkoopste en de duurste basisverzekering is volgens vergelijkingssites ruim € 600 per jaar, voor dezelfde basisdekking. Juist dit jaar loont vergelijken dus.</p>
 <p><small>Bronnen: eigen risico en verwachte zorgtoeslag: Rijksoverheid (Prinsjesdag, 15 september 2026). Gemiddelde premie: ongewogen gemiddelde van alle polissen, berekend door vergelijkingssites; het kabinet rekende met € 169. De definitieve zorgtoeslag voor 2027 staat op toeslagen.nl. <a href="/toeslagen-2027/">Alles over toeslagen ${VOLGEND}</a>.</small></p>
 

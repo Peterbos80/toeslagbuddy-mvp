@@ -10,7 +10,6 @@ import { start, paginas } from './helpers.js';
 let s;
 before(async () => { s = await start(); });
 after(async () => { await s.stop(); });
-const FIREFOX = process.env.TB_BROWSER === 'firefox'; // kent isMobile niet
 
 // Breedte × hoogte in CSS-pixels; samen dekken ze vrijwel elk toestel
 const MATEN = [
@@ -28,6 +27,8 @@ test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, asyn
   let i = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
     const ctx = await s.browser.newContext({ hasTouch: true, reducedMotion: 'reduce' });
+    // Ook zonder afbreekwoordenboek (oude Android, sommige computers) moet het passen
+    await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const e = document.createElement('style'); e.textContent = '*{hyphens:manual!important;-webkit-hyphens:manual!important}'; document.head.append(e); }));
     const p = await ctx.newPage();
     let pad;
     p.on('pageerror', (e) => fouten.push(`${pad}: ${e.message}`));
@@ -36,8 +37,14 @@ test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, asyn
       await p.goto(s.basis + pad);
       for (const [width, height] of MATEN) {
         await p.setViewportSize({ width, height });
-        const over = await p.evaluate(() => new Promise((r) => { requestAnimationFrame(() => r(document.documentElement.scrollWidth - document.documentElement.clientWidth)); }));
-        if (over > 1) mis.push(`${pad} op ${width} px: ${over} px te breed`);
+        const over = await p.evaluate(() => new Promise((r) => { requestAnimationFrame(() => {
+          const W = document.documentElement.clientWidth, d = document.documentElement.scrollWidth - W;
+          if (d <= 1) return r(null);
+          const uit = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && Math.max(b.right, b.left + e.scrollWidth) > W + 1; });
+          const e = uit.filter((x) => !uit.some((y) => y !== x && x.contains(y))).pop();
+          return r(`${d} px te breed door ${e ? `<${e.tagName.toLowerCase()} class="${e.getAttribute('class') || ''}"> ${e.textContent.trim().slice(0, 40)}` : '?'}`);
+        }); }));
+        if (over) mis.push(`${pad} op ${width} px: ${over}`);
       }
     }
     await ctx.close();
@@ -50,8 +57,8 @@ test(`met de vinger: menu, rekenhulp en Helder op ${TOESTELLEN.length} toestelle
   const fouten = [];
   let i = 0;
   const een = async (naam) => {
-    const { defaultBrowserType, isMobile, ...d } = devices[naam];
-    const ctx = await s.browser.newContext({ ...d, ...(FIREFOX ? {} : { isMobile }), reducedMotion: 'reduce' });
+    const { defaultBrowserType, ...d } = devices[naam];
+    const ctx = await s.browser.newContext({ ...d, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     p.on('pageerror', (e) => fouten.push(`${naam}: ${e.message}`));
     await p.goto(`${s.basis}/zorgtoeslag-berekenen/`);

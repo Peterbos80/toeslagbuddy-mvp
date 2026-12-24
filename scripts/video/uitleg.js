@@ -333,6 +333,7 @@ async function main() {
       rmSync(beeld, { force: true });
       // Poster: een rustig moment uit de eerste scène
       spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-ss', String(Math.min(2.6, scenes[0].duur - 0.2)), '-i', mp4, '-frames:v', '1', '-q:v', '3', join(UIT, `${id}.jpg`)]);
+      if (formaat.naam === 'liggend') spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', join(UIT, `${id}.jpg`), '-vf', 'scale=960:-2', '-quality', '72', join(UIT, `${id}.webp`)]);
       const credits = [...new Map(scenes.filter((x) => x.bron?.soort === 'stock').map((x) => [x.bron.credit.url, x.bron.credit])).values()];
       const klaar = `${duur.toFixed(1)} s${metStem ? ' met stem' : ' zonder stem'}, gerenderd in ${((Date.now() - begin) / 1000).toFixed(0)} s`;
       if (formaat.naam !== 'liggend') {
