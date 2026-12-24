@@ -1,15 +1,29 @@
 {
- "bijgewerkt": "2026-12-23",
+ "bijgewerkt": "2026-12-24",
  "links": {
   "energie": {
    "url": "https://ds1.nl/c/?si=13017&li=1573346&wi=464394&ws=",
    "campagne": "Daisycon: Energievergelijker NL",
-   "id": 13017
+   "id": 13017,
+   "vergelijker": true
+  },
+  "mobiel": {
+   "url": "https://ds1.nl/c/?si=13022&li=1573356&wi=464394&ws=",
+   "campagne": "Daisycon: Sim only-vergelijker",
+   "id": 13022,
+   "vergelijker": true
   },
   "boekhouden": {
    "url": "https://ds1.nl/c/?si=13019&li=1573352&wi=464394&ws=",
    "campagne": "Daisycon: Boekhoudsoftware-vergelijker",
-   "id": 13019
+   "id": 13019,
+   "vergelijker": true
   }
+ },
+ "media": 464394,
+ "tools": {
+  "energie": 13017,
+  "internet": 13021,
+  "mobiel": 13022
  }
 }
