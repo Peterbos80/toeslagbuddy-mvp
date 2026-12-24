@@ -77,8 +77,8 @@ test('alleen info@, privacy@ en security@toeslagbuddy.nl staan in de site', { sk
   }
   assert.deepEqual(gevonden, []);
   // En de footer toont info@ op elke pagina
-  // (behalve de widget en de vergelijker: losse vensters voor in een iframe, zonder kop en voet)
-  for (const f of html.filter((x) => !/^\/(widget\/snelcheck|vergelijker)\//.test(pad(x)))) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
+  // (behalve de widgets en de vergelijker: losse vensters voor in een iframe, zonder kop en voet)
+  for (const f of html.filter((x) => !/^\/(widget\/[^/]+|vergelijker)\//.test(pad(x)))) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
 });
 
 test('geen geheime Supabase-sleutel (service_role) in de site', { skip }, () => {

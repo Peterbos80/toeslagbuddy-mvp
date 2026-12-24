@@ -10,7 +10,6 @@
     "build:test": "TB_ZONDER_SUPABASE=1 node build.js",
     "serve": "node serve.js",
     "dev": "node build.js && node serve.js",
-    "deploy": "bash scripts/deploy.sh",
     "social": "node social/render.js",
     "post": "node social/post.js",
     "test:e2e": "TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/*.e2e.js",

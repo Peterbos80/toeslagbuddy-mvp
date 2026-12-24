@@ -37,3 +37,6 @@ export function download(knop, naam, tekst) {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 }
+
+// Unieke code; crypto.randomUUID bestaat pas vanaf iOS 15.4
+export const nieuwId = () => (crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));

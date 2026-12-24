@@ -1,0 +1,74 @@
+// Eigen bezoekersteller: alleen aantallen per dag in onze eigen database (Supabase, EU).
+// Geen cookies, niets op het apparaat, geen herkenning. Er gaat nooit iets mee dat iemand
+// invult: alleen de pagina, waar iemand vandaan komt, telefoon of computer, en vaste namen
+// van gebeurtenissen (dezelfde die ook de statistieken gebruiken).
+const BEKEND = [
+  [/(^|\.)gemini\.google\./, 'gemini'], [/(^|\.)google\./, 'google'], [/(^|\.)bing\.com$/, 'bing'], [/(^|\.)duckduckgo\.com$/, 'duckduckgo'], [/(^|\.)ecosia\.org$/, 'ecosia'],
+  [/(^|\.)(chatgpt|openai)\.com$/, 'chatgpt'], [/(^|\.)perplexity\.ai$/, 'perplexity'], [/(^|\.)copilot\.microsoft\.com$/, 'copilot'], [/(^|\.)claude\.ai$/, 'claude'],
+  [/(^|\.)facebook\.com$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)linkedin\.com$|^lnkd\.in$/, 'linkedin'], [/(^|\.)(whatsapp\.com|wa\.me)$/, 'whatsapp'], [/^t\.co$|(^|\.)x\.com$/, 'x'], [/(^|\.)reddit\.com$/, 'reddit'],
+];
+
+/** Waar komt iemand vandaan? null = geen nieuw bezoek (doorgeklikt binnen de site, ververst of terug). */
+export function bronVan({ verwijzer = '', zoek = '', host = '', soort = 'navigate' }) {
+  if (soort === 'reload' || soort === 'back_forward') return null;
+  const q = new URLSearchParams(zoek);
+  const label = (q.get('ref') || q.get('utm_source') || '').toLowerCase();
+  let h = '';
+  try { h = new URL(verwijzer).hostname.toLowerCase(); } catch { /* geen verwijzer */ }
+  if (h && h === host) return null;
+  if (/^[a-z][a-z-]{1,19}$/.test(label)) return label;
+  if (!h) return 'direct';
+  return BEKEND.find(([re]) => re.test(h))?.[1] || h.replace(/^www\./, '').replace(/[^a-z0-9.-]/g, '').slice(0, 60) || 'direct';
+}
+
+export const schoonPad = (pad) => (String(pad).toLowerCase().replace(/index\.html$/, '').match(/^\/[a-z0-9/-]{0,90}$/) || [null])[0];
+
+/** Luister mee met de bestaande tellingen, ook als de statistiekdienst (nog) niet geladen is. */
+export function haakIn(w, stuur) {
+  const gc = (w.goatcounter ||= {});
+  let echt = gc.count;
+  const count = (v, ...rest) => {
+    if (v?.event && v.path) stuur(String(v.path));
+    return echt?.call(gc, v, ...rest);
+  };
+  Object.defineProperty(gc, 'count', { configurable: true, enumerable: true, get: () => count, set: (f) => { echt = f; } });
+}
+
+// Vier signalen om de site te verbeteren, elk hoogstens één keer per pagina: een rekenhulp
+// begonnen, echt gelezen, laadsnelheid (LCP) en een fout in onze eigen code.
+function extra(w, meld) {
+  const d = w.document, gemeld = new Set();
+  const een = (naam) => { if (!gemeld.has(naam)) { gemeld.add(naam); meld(naam); } };
+  if (d.querySelector('[data-niet-gevonden]')) return een('niet-gevonden');
+  d.addEventListener('input', (e) => { const c = e.target.closest?.('form[data-calc]')?.dataset.calc; if (c) een(`start-${c.toLowerCase()}`); });
+  w.addEventListener('error', (e) => { if (String(e.filename || '').startsWith(w.location.origin)) een('fout-script'); });
+  // Gelezen = een halve minuut in beeld én voorbij de helft van de pagina
+  let tijd = 0, diep = false;
+  w.addEventListener('scroll', () => { diep ||= w.scrollY + w.innerHeight > d.documentElement.scrollHeight / 2; }, { passive: true });
+  const klok = w.setInterval(() => {
+    if (d.visibilityState !== 'visible') return;
+    if (++tijd >= 30 && diep) { een('gelezen'); w.clearInterval(klok); }
+  }, 1000);
+  let lcp = 0;
+  try { new w.PerformanceObserver((l) => { for (const x of l.getEntries()) lcp = x.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch { /* oude browser */ }
+  d.addEventListener('visibilitychange', () => { if (d.visibilityState === 'hidden' && lcp) een(`snelheid-${lcp <= 2500 ? 'goed' : lcp <= 4000 ? 'matig' : 'slecht'}`); });
+}
+
+export function startTeller({ url, sleutel }, w = window) {
+  const pagina = schoonPad(w.location.pathname);
+  // Robots en testen niet meetellen; /beheer/ is geen bezoek
+  if (!url || !sleutel || !pagina || w.navigator.webdriver || pagina.startsWith('/beheer/')) return;
+  const stuur = (d) => {
+    try {
+      w.fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/tel_bezoek`, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: sleutel, 'Content-Type': 'application/json' }, body: JSON.stringify({ d }) }).catch(() => {});
+    } catch { /* tellen mag niets breken */ }
+  };
+  haakIn(w, (naam) => stuur({ p: pagina, e: naam.toLowerCase().replace(/[^a-z0-9/-]/g, '-').slice(0, 98) }));
+  const bekeken = () => {
+    const b = bronVan({ verwijzer: w.document.referrer, zoek: w.location.search, host: w.location.hostname, soort: w.performance.getEntriesByType?.('navigation')[0]?.type });
+    stuur({ p: pagina, ...(b ? { b, a: w.matchMedia('(max-width: 760px)').matches ? 'm' : 'c' } : {}) });
+  };
+  extra(w, (e) => stuur({ p: pagina, e }));
+  if (w.document.prerendering) w.document.addEventListener('prerenderingchange', bekeken, { once: true });
+  else bekeken();
+}

@@ -14,7 +14,7 @@
 .f-knoppen { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .f-knoppen .knop, .f-knoppen .knop-licht { width: auto; }
 .f-klein { font-size: .9rem; color: var(--zacht); }
-.f-raster { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.f-raster { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 @media (min-width: 760px) { .f-raster.twee { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 980px) { .f-raster.drie { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .f-kaart { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--radius); padding: 28px; box-shadow: var(--schaduw); }
@@ -73,7 +73,7 @@ a.f-kaart .f-meer { display: inline-flex; gap: 6px; align-items: center; margin-
 .f-demo .f-regel:nth-of-type(4) { animation-delay: .36s; }
 
 /* ── Stappen 'zo werkt het' ── */
-.f-stappen { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); counter-reset: stap; }
+.f-stappen { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); counter-reset: stap; }
 .f-stap { position: relative; padding: 28px; border-radius: var(--radius); background: var(--vlak-2); }
 .f-stap::before { counter-increment: stap; content: counter(stap); font-family: var(--font-kop); font-size: 3rem; font-weight: 500; line-height: 1; color: var(--sectie); display: block; margin-bottom: 14px; }
 .f-stap h3 { margin: 0 0 6px; }
@@ -93,7 +93,7 @@ a.f-kaart .f-meer { display: inline-flex; gap: 6px; align-items: center; margin-
 .f-band .knop:hover { background: var(--merk-vast-hover); color: #fff; }
 
 /* ── Prijzen ── */
-.f-prijzen { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); align-items: stretch; }
+.f-prijzen { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); align-items: stretch; }
 .f-prijs { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--radius-l); padding: 32px; display: flex; flex-direction: column; box-shadow: var(--schaduw); }
 .f-prijs.uit { border: 2px solid var(--merk); box-shadow: var(--schaduw-hoog); position: relative; }
 .f-prijs.uit::before { content: attr(data-label); position: absolute; top: -13px; left: 28px; background: var(--merk-vast); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 99px; padding: 4px 12px; }
@@ -124,7 +124,7 @@ a.f-kaart .f-meer { display: inline-flex; gap: 6px; align-items: center; margin-
 .f-keuze label:hover { border-color: var(--tekst); }
 .f-keuze input:checked + label { border-color: var(--merk); background: var(--merk-licht); color: var(--merk-donker); box-shadow: inset 0 0 0 1px var(--merk); }
 .f-keuze input:focus-visible + label { outline: 2px solid var(--merk); outline-offset: 2px; }
-.f-keuze.kaarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.f-keuze.kaarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
 .f-uitkomst { position: sticky; top: 140px; background: var(--vlak-2); border-radius: var(--radius-l); padding: clamp(22px, 4vw, 36px); min-height: 260px; }
 .f-uitkomst[data-leeg] { display: grid; place-items: center; text-align: center; color: var(--zacht); }
 .f-uitkomst .f-kop { font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--zacht); margin: 0 0 6px; }
@@ -159,7 +159,7 @@ a.f-kaart .f-meer { display: inline-flex; gap: 6px; align-items: center; margin-
 .f-kern { background: var(--vlak-2); border-radius: var(--radius); padding: 22px 26px; margin: 24px 0; }
 .f-kern h2 { margin: 0 0 8px; font-size: 1.15rem; font-family: var(--font); font-weight: 700; }
 .f-kern ul { margin: 0; }
-.f-gidsen { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.f-gidsen { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 
 /* ── Checklist ── */
 .f-check-kop { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--radius); padding: 18px 22px; position: sticky; top: 124px; z-index: 5; box-shadow: var(--schaduw); }
@@ -226,7 +226,7 @@ a.f-kaart .f-meer { display: inline-flex; gap: 6px; align-items: center; margin-
 .fa-kaart > h2 a { letter-spacing: 0; text-transform: none; font-size: .92rem; }
 .fa-kolommen { display: grid; gap: 20px; }
 @media (min-width: 760px) { .fa-kolommen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fa-tegels { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 20px; }
+.fa-tegels { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); margin-bottom: 20px; }
 .fa-tegel { background: var(--vlak); border: 1px solid var(--lijn); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--tekst); display: grid; gap: 2px; transition: border-color .15s var(--ease), transform .15s var(--ease); }
 a.fa-tegel:hover { border-color: var(--lijn-sterk); transform: translateY(-2px); color: var(--tekst); }
 .fa-tegel span { color: var(--zacht); font-size: .88rem; display: flex; gap: 6px; align-items: center; }

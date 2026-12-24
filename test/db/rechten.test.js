@@ -30,7 +30,7 @@ test('RLS staat aan op elke tabel', async () => {
 test('elke security-definer-functie heeft een lege search_path', async () => {
   const rijen = await db.sql(
     `select p.proname, p.proconfig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-     where n.nspname in ('public', 'private') and p.prosecdef`,
+     where n.nspname in ('public', 'private', 'agents') and p.prosecdef`,
   );
   assert.ok(rijen.length > 20);
   for (const r of rijen) assert.deepEqual(r.proconfig, ['search_path=""'], r.proname);
@@ -47,12 +47,13 @@ test('anon: geen tabellen lezen en alleen bericht_plaatsen uitvoeren', async () 
   assert.match(await db.fout(db.als(null, `select public.organisatie_aanmaken('x')`)), /permission denied/);
   assert.match(await db.fout(db.als(null, `select private.is_beheerder()`)), /permission denied/);
   assert.match(await db.fout(db.als(null, `select private.opruimen()`)), /permission denied/);
-  // Alleen deze functies zijn voor anon (formulieren en afmelden van DealBuddy-mails)
+  // Alleen deze functies zijn voor anon: formulieren, afmelden van mails en de bezoekersteller
+  // (telt alleen op, met een vaste lijst van velden; zie test/db/agents.test.js)
   const rijen = await db.sql(
     `select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-     where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'execute')`,
+     where n.nspname in ('public', 'private', 'agents') and has_function_privilege('anon', p.oid, 'execute') and (n.nspname <> 'agents' or has_schema_privilege('anon', n.oid, 'usage'))`,
   );
-  assert.deepEqual(rijen.map((r) => r.proname).sort(), ['beoordelingen_openbaar', 'bericht_plaatsen', 'deals_afmelden']);
+  assert.deepEqual(rijen.map((r) => r.proname).sort(), ['beoordelingen_openbaar', 'bericht_plaatsen', 'deals_afmelden', 'mail_afmelden', 'tel_bezoek']);
 });
 
 test('authenticated: interne functies en beheerfuncties zijn dicht', async () => {

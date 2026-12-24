@@ -1,0 +1,12 @@
+# Elke maand kijken of een pakket of GitHub-actie een (veiligheids)update heeft.
+# Updates komen als voorstel; publiceren gebeurt pas als alle tests slagen.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups: { alles: { patterns: ['*'] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { alles: { patterns: ['*'] } }

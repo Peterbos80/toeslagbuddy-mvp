@@ -27,7 +27,11 @@ export const telling = (n) => (n < 5 ? KLEIN : n);
 export const afgerond = (bedrag) => Math.min(MAX_BEDRAG, Math.max(0, Math.round(bedrag / 500) * 500));
 
 function nieuweId() {
-  return globalThis.crypto.randomUUID();
+  const c = globalThis.crypto;
+  if (c.randomUUID) return c.randomUUID();
+  // iPhone met iOS 15.3 of ouder: zelf een versie 4-code maken
+  const h = [...c.getRandomValues(new Uint8Array(16))].map((b, i) => (i === 6 ? (b & 15) | 64 : i === 8 ? (b & 63) | 128 : b).toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
 // Per soort: het aantal cliënten met minstens één signaal van die soort

@@ -71,6 +71,7 @@ export function beoordeelBlok(id, { open = false } = {}) {
   form.addEventListener('change', (e) => {
     if (e.target.name !== 'sterren') return;
     if (!gestart) gestart = Date.now();
+    s.querySelectorAll('.bo-rij label').forEach((l, i) => l.classList.toggle('aan', i < e.target.value));
     s.querySelector('[data-bo-woord]').textContent = STERREN[e.target.value - 1];
     s.querySelector('[data-bo-meer]').hidden = false;
   });

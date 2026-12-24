@@ -1,5 +1,9 @@
 // Scripts voor elke pagina: mobiel menu, voorlezen en meten van partnerklikken.
 import { lokaleStem, bijStemmen } from './stem.js';
+import { CONFIG } from './config.js';
+import { startTeller } from './teller.js';
+
+startTeller({ url: CONFIG.supabaseUrl, sleutel: CONFIG.supabaseAnonKey });
 
 // Wachtrij voor Plausible-events tot het script geladen is (voorheen inline)
 window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
@@ -204,6 +208,14 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
     }
   };
   chatKnop.addEventListener('click', () => chat());
+  // Links naar Helder op logische plekken (onder veelgestelde vragen, bij een uitkomst,
+  // op de contactpagina): openen het gesprek hier; zonder JavaScript gaan ze naar /vraag/
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-helder]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    chat(a.dataset.helder ? { doel: a.dataset.helder, begin: true } : { blijf: true });
+  });
   // Eén keer per bezoek een klein ballonnetje met wat Helder hier voor je kan doen
   let gezien = !HELDER_TIP;
   try { gezien ||= sessionStorage.getItem('tb-helder-tip') === '1'; } catch { /* opslag uit */ }

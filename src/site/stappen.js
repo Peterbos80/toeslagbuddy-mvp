@@ -580,7 +580,7 @@ ${clientenCheck()}
 <h2>Cliënt met een brief van Dienst Toeslagen?</h2>
 <p>Met de <a href="/brief-van-toeslagen/">uitleg per brief</a> zie je samen met je cliënt wat een brief betekent, wat er moet gebeuren en vóór welke datum. Er zit ook een rekenhulp voor de betalingsregeling bij (maximaal 24 maanden, met rente). De datum zet je met één klik in de agenda. Moet er bezwaar komen, of een verzoek om herziening of een ingebrekestelling? Met de <a href="/brief-maken/">brievenmaker</a> staat de brief in 2 minuten klaar, met de termijn en wat je meestuurt.</p>
 <h2>De snelcheck op de website van je organisatie</h2>
-<p>Zet de toeslagen-snelcheck met één regel code op jullie eigen site: geen cookies, geen tracking, en de bedragen blijven vanzelf actueel. <a href="/widget/">Bekijk de widget en kopieer de code</a>.</p>
+<p>Zet de toeslagen-snelcheck met één regel code op jullie eigen site: geen cookies, geen tracking, en de bedragen blijven vanzelf actueel. <a href="/widget/">Bekijk de widget en kopieer de code</a>, of kijk <a href="/voor-organisaties/">wat er is per soort organisatie</a>.</p>
 <h2>Privacy</h2>
 <ul>
 <li>De controle draait helemaal in je eigen browser. De lijst gaat niet naar ToeslagBuddy of naar iemand anders.</li>
@@ -596,12 +596,12 @@ ${clientenCheck()}
 <h2 id="pilot">Doe mee met de pilot (gratis)</h2>
 <p>We zoeken bewindvoerders, budgetcoaches en schuldhulpverleners die de controle vier weken in hun werk gebruiken en ons vertellen wat beter moet. Wat je krijgt:</p>
 <ul>
-<li>een korte online demo van 15 minuten;</li>
-<li>hulp bij het inlezen van de export uit je eigen systeem;</li>
+<li>per e-mail de stappen om meteen te beginnen;</li>
+<li>antwoord op je vragen over het inlezen van je export;</li>
 <li>als eerste toegang tot nieuwe onderdelen, zoals een seintje als een cliënt opnieuw gecontroleerd moet worden.</li>
 </ul>
-<p>We vragen alleen je naam en e-mailadres om contact op te nemen. Stuur geen gegevens van cliënten mee.</p>
-${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Ongeveer hoeveel cliënten heb je?', 'text', false], ['tijd', 'Welk deel van je werk rond toeslagen kost je nu de meeste tijd?', 'textarea', false], ['waarde', 'Wat zou zo’n controle je na de pilot per maand waard zijn? (alleen een peiling)', 'text', false]], 'Meld je aan voor de pilot')}
+<p>Stuur geen gegevens van cliënten mee.</p>
+${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Ongeveer hoeveel cliënten heb je?', 'text', false], ['tijd', 'Welk deel van je werk rond toeslagen kost je nu de meeste tijd?', 'textarea', false], ['waarde', 'Wat zou zo’n controle je na de pilot per maand waard zijn? (alleen een peiling)', 'text', false]], 'Meld je aan voor de pilot', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.')}
 <p>Mis je iets, of wil je de controle in je eigen werkwijze inpassen? Laat het weten via het <a href="/contact/">contactformulier</a>.</p>`,
     faq: [
       ['Kost dit iets?', `Nee. De controle is gratis, zonder account en zonder abonnement. Rekenregels ${JAAR}.`],
@@ -636,6 +636,7 @@ ${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'nam
 <li>Klikt iemand door, dan opent ToeslagBuddy in een nieuw tabblad, met de volledige check, uitleg en bronnen.</li>
 </ul>
 <p>Vragen, of liever een andere versie? Mail naar <a href="mailto:info@toeslagbuddy.nl">info@toeslagbuddy.nl</a>.</p>
+<p>Kinderopvang? Dan is er een <a href="/voor-organisaties/kinderopvang/">rekenhulp met jullie eigen uurtarief</a>. Bekijk ook <a href="/voor-organisaties/">wat er is per soort organisatie</a>.</p>
 <p>Wil je voor een hele cliëntenlijst tegelijk controleren of de toeslagen kloppen? Gebruik dan <a href="/hulpverleners/">ToeslagBuddy voor hulpverleners</a>.</p>`,
     faq: [
       ['Kost de widget iets?', 'Nee. De widget is gratis, ook voor organisaties.'],

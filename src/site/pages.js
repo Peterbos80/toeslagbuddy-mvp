@@ -46,6 +46,7 @@ const maxInkomenZorg = (jaar, partner) => {
 const datumNL = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' });
 const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
+import { organisatiePaginas } from './organisaties.js';
 import { kansenPaginas, themaKaart } from './kansen-pages.js';
 import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
@@ -808,6 +809,9 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <section data-beheer-scherm="dashboard" hidden>
 <div class="pro-balk"><p class="pro-welkom">Ingelogd als <strong data-beheer-wie></strong></p>
 <p class="pro-knoppen"><button type="button" class="knop-licht" data-beheer-vernieuwen>Vernieuwen</button> <button type="button" class="knop-licht" data-beheer-uitloggen>Uitloggen</button></p></div>
+<h2>Agents</h2>
+<p class="subtiel">Wat de AI-agents vonden en wat jij deze week doet. Bel of schrijf alleen; mail een organisatie pas als die daar ja op zei.</p>
+<div data-beheer-agents></div>
 <h2>Cijfers</h2>
 <div class="tegels" data-beheer-tegels></div>
 <h2>Controles per week</h2>
@@ -1086,6 +1090,7 @@ ${tabel(['Wat', 'Prijs'], [
     h1: 'Contact',
     intro: 'Vraag, tip of een fout gevonden? Laat een bericht achter. We reageren meestal binnen één werkdag.',
     body: () => `
+<p class="helder-link"><a href="/vraag/" data-helder><img src="/img/helder.svg" alt="" width="36" height="36"><span>Vraag over toeslagen, een brief of je vaste lasten? <strong>Helder antwoordt meteen</strong></span></a></p>
 ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail (om je te kunnen antwoorden)', 'email', true, 'email'], ['bericht', 'Je bericht', 'textarea', true]], 'Verstuur bericht')}
 <p class="let-op"><strong>Let op:</strong> wij kunnen niet in je persoonlijke toeslagdossier kijken. Voor vragen over je eigen toeslag bel je gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>. Stuur ons nooit je BSN of DigiD-gegevens.</p>`,
   },
@@ -1114,6 +1119,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   // ───────────────────────────── STAP 3, MIJN BUDDY, HULPVERLENERS ─────────────────────────────
   ...stappenPaginas,
   ...hulpPaginas,
+  ...organisatiePaginas,
   ...kansenPaginas,
 
   // ───────────────────────────── JURIDISCH (nieuw) ─────────────────────────────

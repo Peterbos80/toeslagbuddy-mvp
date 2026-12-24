@@ -1,0 +1,65 @@
+// Revenue & Analytics: meten, een eerlijke prognose en leren wat werkt.
+import { iso, DAG, geleerd } from '../kern.js';
+
+export const JAARDOEL = 20000;
+const meting = (dag, maat, waarde, bron, kanaal = 'totaal') => ({ dag, maat, kanaal, waarde, bron, soort: 'meting' });
+
+export async function meten({ opslag, tradetracker, nu }) {
+  const gisteren = iso(nu - DAG), vandaag = iso(nu);
+  const m = [], ontbreekt = [];
+  for (const r of await opslag.sql(`select soort, count(*)::int as n from public.berichten where soort <> 'weekrapport' and (aangemaakt at time zone 'Europe/Amsterdam')::date = '${gisteren}' group by soort`)) m.push(meting(gisteren, 'berichten', r.n, 'formulieren', r.soort));
+  const b = (await opslag.sql(`select count(*)::int as n, coalesce(round(avg(sterren), 2), 0)::float as gem from public.beoordelingen`))[0];
+  m.push(meting(vandaag, 'beoordelingen', b.n, 'beoordelingen op de site'));
+  for (const r of await opslag.sql(`select status, count(*)::int as n from agents.leads group by status`)) m.push(meting(vandaag, 'leads', r.n, 'leadadministratie', r.status));
+  // Eigen teller: de laatste drie dagen, zodat een gemiste run geen gat laat
+  const t = await opslag.sql(`select to_char(dag, 'YYYY-MM-DD') as dag, soort, naam, sum(aantal)::int as n from agents.teller where dag between date '${gisteren}' - 2 and date '${gisteren}' group by dag, soort, naam order by n desc`);
+  const bezoek = {}, weergave = {}, aantal = {};
+  for (const r of t) {
+    if (r.soort === 'pagina') weergave[r.dag] = (weergave[r.dag] || 0) + r.n;
+    else if (r.soort === 'bron') { bezoek[r.dag] = (bezoek[r.dag] || 0) + r.n; if ((aantal[`b${r.dag}`] = (aantal[`b${r.dag}`] || 0) + 1) <= 15) m.push(meting(r.dag, 'verwijzer', r.n, 'eigen teller', r.naam.slice(0, 80))); }
+    else if (r.soort === 'gebeurtenis' && (aantal[`g${r.dag}`] = (aantal[`g${r.dag}`] || 0) + 1) <= 150) m.push(meting(r.dag, 'gebeurtenis', r.n, 'eigen teller', r.naam.slice(0, 80)));
+  }
+  for (const [dag, n] of Object.entries(weergave)) m.push(meting(dag, 'weergaven', n, 'eigen teller'), meting(dag, 'bezoeken', bezoek[dag] || 0, 'eigen teller'));
+  if (!t.length) ontbreekt.push('bezoekcijfers: de teller telde de laatste drie dagen niets');
+  // Commissies komen later binnen: steeds de laatste 45 dagen opnieuw lezen
+  const tt = await tradetracker(iso(nu - 45 * DAG), vandaag);
+  if (tt) {
+    const per = {};
+    for (const t of tt) { if (/rejected/i.test(t.status)) continue; const k = `${t.dag}`; (per[k] ||= { som: 0, n: 0 }).som += t.commissie; per[k].n++; }
+    for (const [dag, x] of Object.entries(per)) m.push(meting(dag, 'commissie', Math.round(x.som * 100) / 100, 'TradeTracker', 'tradetracker'), meting(dag, 'conversies', x.n, 'TradeTracker', 'tradetracker'));
+    m.push(meting(vandaag, 'omzetbron', 1, 'TradeTracker', 'tradetracker'));
+  } else ontbreekt.push('TradeTracker');
+  await opslag.onthoud('ontbreekt', ontbreekt);
+  return { samenvatting: `${m.length} waarden gemeten.${ontbreekt.length ? ` Ontbreekt: ${ontbreekt.join(', ')}.` : ''}`, metingen: m, nieuw: m.length };
+}
+
+/** Prognose per maand uit conversies en commissie, met een eerlijke bandbreedte. */
+export function voorspel({ dagen, commissie, conversies }) {
+  if (dagen < 14 || conversies < 5) return { soort: 'te-weinig', dagen, conversies, nodig: Math.max(0, 5 - conversies) };
+  const perMaand = (commissie / dagen) * 30;
+  const marge = 1.64 / Math.sqrt(conversies);
+  return { soort: 'hypothese', dagen, conversies, laag: Math.max(0, Math.round(perMaand * (1 - marge))), midden: Math.round(perMaand), hoog: Math.round(perMaand * (1 + marge)), deelVanDoel: Math.round(((perMaand * 12) / JAARDOEL) * 100) };
+}
+
+export async function prognose({ opslag }) {
+  const r = (await opslag.sql(`select coalesce(sum(waarde) filter (where maat = 'commissie'), 0)::float as commissie, coalesce(sum(waarde) filter (where maat = 'conversies'), 0)::int as conversies,
+    (select count(distinct dag)::int from agents.metingen where maat = 'omzetbron' and dag > current_date - 90) as dagen from agents.metingen where dag > current_date - 90`))[0];
+  const klanten = Number((await opslag.sql(`select count(*)::int as n from agents.leads where status = 'klant'`))[0].n);
+  const p = { ...voorspel({ dagen: r.dagen, commissie: r.commissie, conversies: r.conversies }), klanten, commissie90: r.commissie };
+  await opslag.onthoud('prognose', p);
+  return { samenvatting: p.soort === 'te-weinig' ? `Nog te weinig gegevens voor een prognose: ${p.conversies} conversies in ${p.dagen} gemeten dagen (nodig: 5 conversies in 14 dagen).` : `Prognose € ${p.laag}–€ ${p.hoog} per maand op grond van ${p.conversies} conversies in ${p.dagen} dagen.`, nieuw: 1 };
+}
+
+export async function leren({ opslag }) {
+  // Doelgroepen: wie reageert er op contact?
+  const seg = await opslag.sql(`select l.segment, count(distinct l.id) filter (where g.naar = 'benaderd')::int as geprobeerd, count(distinct l.id) filter (where g.naar in ('interesse', 'demo', 'pilot', 'klant'))::int as gelukt
+    from agents.leads l join agents.lead_log g on g.lead = l.id group by l.segment`);
+  const bezwaren = await opslag.sql(`select bezwaar, count(*)::int as n from agents.leads where bezwaar is not null group by bezwaar order by n desc limit 5`);
+  // Agents: welk werk levert vaker iets op? Bijsturen binnen 0,7–1,3, zodat niets ooit stilvalt
+  const werk = await opslag.sql(`select agent, count(*)::int as n, count(*) filter (where coalesce((resultaat->>'nieuw')::numeric, 0) > 0)::int as raak from agents.taken where status = 'klaar' and afgerond > now() - interval '60 days' group by agent`);
+  const doelgroepen = Object.fromEntries(seg.map((s) => [s.segment, geleerd(s.gelukt, s.geprobeerd)]));
+  const gewichten = Object.fromEntries(werk.filter((w) => w.n >= 10).map((w) => [w.agent, Math.round((0.7 + 0.6 * (w.raak / w.n)) * 100) / 100]));
+  await opslag.onthoud('geleerd', { doelgroepen, bezwaren, gewichten });
+  const gemeten = Object.entries(doelgroepen).filter(([, g]) => g.soort === 'meting');
+  return { samenvatting: gemeten.length ? `Gemeten reactie: ${gemeten.map(([k, g]) => `${k} ${Math.round(g.kans * 100)}%`).join(', ')}.` : `Nog geen doelgroep met tien of meer contacten; de kansen blijven hypotheses.`, nieuw: gemeten.length };
+}

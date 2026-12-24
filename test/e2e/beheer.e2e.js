@@ -52,6 +52,25 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.equal(await tekst(p.locator('[data-beheer-tegel=niet-doorgestuurd] strong')), '1');
   await axe(p, 'beheer-dashboard');
 
+  // Agents: weekrapport, besluit en leads; namen uit de database zijn tekst, geen HTML
+  const agents = p.locator('[data-beheer-agents]');
+  assert.match(await tekst(agents.locator('[data-beheer-bezoek]')), /Bezoeken vandaag ?12.*Partnerkliks/);
+  assert.match(await tekst(agents), /Weekrapport 2026-W53.*WAT JIJ DEZE WEEK KUNT DOEN.*Bureau Voorbeeld <b>/);
+  await agents.locator('[data-lead="2"] summary').first().click();
+  assert.match(await tekst(agents.locator('[data-lead="2"]')), /Klaar om te bellen.*BELBRIEFJE/);
+  await axe(p, 'beheer-agents');
+  await agents.locator('[data-besluit="1"] [data-antwoord=nee]').click();
+  await p.waitForFunction(() => !document.querySelector('[data-besluit]'));
+  await agents.locator('[data-lead="2"] [data-lead-actie=benaderd]').click();
+  await p.waitForSelector('[data-lead="2"][data-status=benaderd]');
+  await agents.locator('[data-lead="2"] summary', { hasText: 'link per mail' }).click();
+  await agents.locator('[data-lead="2"] input[type=email]').fill('info@voorbeeld.nl');
+  await agents.locator('[data-lead="2"] form button').click();
+  await p.waitForSelector('[data-lead="2"][data-status=interesse]');
+  assert.match(await tekst(agents.locator('[data-lead="2"]')), /Mails gaan automatisch: 0 van 3/);
+  await agents.locator('[data-lead="2"] [data-lead-actie=uitgeschreven]').click();
+  await p.waitForFunction(() => !document.querySelector('[data-lead="2"]'));
+
   // Acties
   const rij = (naam) => p.locator('[data-beheer-organisaties] tbody tr', { hasText: naam });
   await rij('Bewindvoering De Brug').locator('[data-beheer-actie=actief]').click();

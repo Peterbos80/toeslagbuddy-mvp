@@ -1,6 +1,7 @@
 // Documentenkluis: je belangrijke papieren versleuteld op dit apparaat.
 // Wachtwoord en sleutel blijven in deze browser; de sleutel staat alleen in
 // het geheugen zolang de kluis open is. Opslag in IndexedDB.
+import { nieuwId } from './hulp-gedeeld.js';
 import { CATEGORIEEN, MAX_BESTAND, nieuweKluis, openKluis, versleutel, ontsleutel, versleutelJson, ontsleutelJson, wachtwoordFout, bestandFout, bewaarTot, naarKopie, vanKopie, zelfdeKluis } from './kluis.js';
 
 const app = document.querySelector('[data-kluis]');
@@ -194,7 +195,7 @@ if (app) {
       try {
         const titel = f.querySelector('#kl-titel').value.trim() || bestand.name.replace(/\.[a-z0-9]+$/i, '');
         const info = { titel: titel.slice(0, 80), categorie: f.querySelector('#kl-cat').value, jaar, type: bestand.type || 'application/octet-stream', naam: bestand.name.slice(0, 120), grootte: bestand.size };
-        const doc = { id: crypto.randomUUID(), aangemaakt: new Date().toISOString(), info: await versleutelJson(sleutel, info), inhoud: await versleutel(sleutel, new Uint8Array(await bestand.arrayBuffer())) };
+        const doc = { id: nieuwId(), aangemaakt: new Date().toISOString(), info: await versleutelJson(sleutel, info), inhoud: await versleutel(sleutel, new Uint8Array(await bestand.arrayBuffer())) };
         await zetDoc(doc);
         f.reset();
         await verversLijst();

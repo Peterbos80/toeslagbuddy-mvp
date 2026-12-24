@@ -2,7 +2,7 @@
 
 Legenda: ✅ live en getest · ◐ gedeeltelijk · 🔜 volgende · 💡 later · ⛔ geblokkeerd (staat erbij waardoor)
 
-Bijgewerkt op 23 december 2026. Het **strategisch businessplan** (23-12-2026) is hierin verwerkt.
+Bijgewerkt op 24 december 2026. Het **strategisch businessplan** (23-12-2026) is hierin verwerkt.
 Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek in de volgorde.
 
 ## Uitgangspunten (vast)
@@ -34,7 +34,7 @@ een KvK nodig heeft (betaalde abonnementen, facturen) blijft ⛔.
 | 1 | Homepage aanscherpen (BriefBuddy op de homepage, menu op behoefte) | Claude | ✅ |
 | 1 | Prijzen consistent: alles gratis, geen oude proefperiodes of abonnementen meer zichtbaar; transparantiepagina `/over/` | Claude | ✅ |
 | 1 | Actualiteit: 2027 op alle pagina's met officiële bedragen, automatische controle elke 6 uur | Claude | ✅ |
-| 1 | Analytics: stappen in de klantreis (`funnel-…`), partnerklik per partner en plek, BriefBuddy per soort brief | Claude | ✅ (cijfers in het weekrapport ⛔ `GOATCOUNTER_TOKEN`) |
+| 1 | Analytics: stappen in de klantreis (`funnel-…`), partnerklik per partner en plek, BriefBuddy per soort brief | Claude | ✅ (cijfers uit de eigen teller, B29) |
 | 2 | BriefBuddy testen: live op `/brief-uitleggen/` met prijsproef "€ 2,99 per maand?" | Claude | ✅ |
 | 2 | Familie testen: prijsproef op `/familie/` (gedeelde administratie voor familie) | Claude | ✅ |
 | 2 | **Chat met Helder op elke pagina:** vragen, berekenen en geplakte brieven uitleggen, zonder server en zonder taalmodel | Claude | ✅ |
@@ -103,7 +103,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B1 | **BriefBuddy voor alle afzenders:** plak de tekst van een brief (of kopieer hem met de camera van je telefoon) → afzender, soort brief, bedragen, data, uiterste datum, wat je moet doen, en direct door naar bezwaarbrief, agenda of rekenhulp. Alles op het apparaat. | 3 Kans 1 (zeer hoog), 5.1 | ✅ (`/brief-uitleggen/`) |
 | B2 | Navigatie op behoefte: Toeslagen · Brieven · Vaste lasten · Mijn Buddy · Hulpverleners | 7 Navigatie | ✅ |
 | B3 | Homepage: één belofte, één primaire knop ("Start gratis check"), voorbeeldresultaat met bron | 7.1 | ✅ |
-| B4 | Meetplan: events voor check gestart/voltooid, brief uitgelegd/gemaakt, partnerklik per partner; wekelijks KPI-overzicht in het behoeftescan-issue | 10 KPI-dashboard | ✅ (KPI-cijfers ⛔ GOATCOUNTER_TOKEN) |
+| B4 | Meetplan: events voor check gestart/voltooid, brief uitgelegd/gemaakt, partnerklik per partner; wekelijks KPI-overzicht in het behoeftescan-issue | 10 KPI-dashboard | ✅ (cijfers uit de eigen teller, B29) |
 | B5 | Prijsproef zonder betaling: "Zou je hiervoor betalen?" bij herinneringen per mail, documentenkluis en gezinsdeling (anoniem geteld) | 4, 6, 9 week 3–4 | ✅ |
 | B6 | Hulpverleners: voor wie, welk probleem, gratis lijstcontrole, privacy, pilot aanmelden | 5.2, 7 Zakelijke pagina | ✅ |
 | B7 | Pagina "Wat kost het? Niets. Zo verdienen we geld" (de prijzenpagina uit het plan) | 7 Prijzen, 11 Affiliate | ✅ |
@@ -124,13 +124,20 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B22 | Nieuws → thema → 'Geldt dit voor mij?' (`src/calc/nieuwsthemas.js`), op gewicht gesorteerd. Een bericht zonder thema of een nieuw officieel bericht komt elke dag in het behoeftescan-issue; de werksessie past de pagina aan met de officiële bron | 7, 10 | ✅ |
 | B23 | Campagnes voor verduurzamen (isolatie, warmtepomp): partnerblok staat klaar, de agent meldt aan zodra er een passende campagne is | 6 | ◐ |
 
+| B24 | **Alle apparaten.** Doel: minstens 90% van de toestellen, streven 100%. Elke pagina op 15 schermmaten (280 tot 1920 px, ook telefoon op zijn kant), 14 nagebootste telefoons en tablets, ondergrens iPhone met iOS 15 (`test/apparaten.test.js`, `test/e2e/apparaten.e2e.js`, vóór elke publicatie). Elke woensdag alle browsertests in Safari en Firefox (`apparaten.yml`). Browserversies die alles kunnen: ±98% van het Nederlandse gebruik (caniuse, december 2026) | 1 | ✅ in Chrome · ◐ Safari en Firefox: eerste run nakijken |
+| B25 | **Helder op elke logische plek:** knop op elke Nederlandse pagina, en een link onder de veelgestelde vragen, bij elke uitkomst, op de contactpagina en op de 404-pagina | 3 | ✅ |
+| B26 | Helder in het Engels, voor de Engelse pagina's (daar staat de knop nu niet, omdat Helder alleen Nederlands kent) | 3 | 💡 |
+| B27 | **AI-agentorganisatie** ([agents.md](agents.md)): zeven agents en een orkestrator, drie runs per dag, weekrapport op maandag | agentplan | ◐ gebouwd, eerste echte run volgt |
+| B28 | Rekenhulpen voor organisaties: `/voor-organisaties/`, kinderopvang met eigen uurtarief, mail met de code na een aanvraag, `/afmelden/` | agentplan | ✅ |
+| B29 | Eigen bezoekersteller zonder cookies, met wekelijkse verbeteropdrachten en effectmeting | agentplan | ✅ (telt vanaf de eerste publicatie) |
+| B30 | Eén route naar de live site (GitHub Pages); de oude TransIP-route is weg. Maandelijkse updates (Dependabot) en wekelijkse veiligheidscontrole (CodeQL) | Samenvatting h. 3, 7 | ✅ |
+
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.
 
 ## Wacht op jou (⛔)
 
 - **KvK-inschrijving** als je abonnementen of zakelijke licenties wilt (plan hoofdstuk 6). Zonder KvK blijven die uit.
-- **GoatCounter-sleutel** als GitHub-secret `GOATCOUNTER_TOKEN` (GoatCounter → Settings → API → read statistics): dan komen bezoekers, onbeantwoorde vragen en KPI's elke maandag in het behoeftescan-issue.
 - **Interviews** (plan bijlage B): 10 korte gesprekken met hulpverleners; de vragen en mails staan in [validatie-bewindvoerders.md](validatie-bewindvoerders.md) en [outreach.md](outreach.md).
 - bol: API-sleutels zodra de site is goedgekeurd. Awin: aanmelden.
 

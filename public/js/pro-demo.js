@@ -3,6 +3,7 @@
 // Voor verkoopdemo's en browsertests; er gaat niets naar een server.
 //   ?verlopen=1      de proef van je organisatie is voorbij
 //   ?onbereikbaar=1  de server lijkt onbereikbaar (R16)
+import { nieuwId } from './hulp-gedeeld.js';
 const SLEUTEL = 'toeslagbuddy-demo-db';
 export const DEMO_CODE = '123456';
 const DAG = 864e5;
@@ -36,7 +37,8 @@ function bewaar(db) {
   }
 }
 
-const id = () => crypto.randomUUID();
+const id = nieuwId;
+const kopie = (x) => JSON.parse(JSON.stringify(x));
 const nu = () => new Date().toISOString();
 const emailOk = (e) => typeof e === 'string' && e.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 async function sha256(t) {
@@ -323,6 +325,37 @@ const FUNCTIES = {
   beheer_berichten(db) {
     beheerder(db);
     return [...db.berichten].sort((a, b) => b.aangemaakt.localeCompare(a.aangemaakt));
+  },
+  beheer_agents(db) {
+    beheerder(db);
+    db.agents ||= {
+      rapport: { week: '2026-W53', tekst: 'ToeslagBuddy weekrapport 2026-W53\n\nWAT JIJ DEZE WEEK KUNT DOEN (hoogstens een halfuur)\n- Mag, hoeft niet: bel 1 organisatie met het belbriefje.', gemaakt: new Date().toISOString() },
+      bezoek: { sinds: '2026-12-24', vandaag: 12, gisteren: 34, week: 210, maand: 640, partnerkliks: 9, paginas: [{ naam: '/zorgtoeslag-berekenen/', n: 80 }], bronnen: [{ naam: 'google', n: 300 }] },
+      besluiten: [{ id: 1, vraag: 'Drie organisaties doen mee aan de pilot. Wil je een betaald abonnement aanbieden?', toelichting: 'Voorbeeld van een besluit dat alleen jij neemt.', gevraagd: new Date().toISOString() }],
+      leads: [
+        { id: 1, organisatie: 'Bureau Voorbeeld <b>', website: 'https://voorbeeld.nl/', segment: 'bewindvoerders', contactroute: null, behoefte: null, score: 90, waarde_per_jaar: null, status: 'interesse', toestemming: 'zelf_contact', mails: 1, voorstel: 'Beste lezer, dank voor je aanmelding.' },
+        { id: 2, organisatie: 'Kinderopvang Voorbeeld', website: 'https://voorbeeld.nl/', segment: 'kinderopvang', contactroute: 'https://voorbeeld.nl/contact', behoefte: 'Ouders vragen wat de opvang netto kost.', score: 78, waarde_per_jaar: 300, status: 'gekwalificeerd', toestemming: 'geen', mails: 0, voorstel: 'BELBRIEFJE\n1. Goedemiddag …' },
+      ],
+      aantallen: { interesse: 1, gekwalificeerd: 1 },
+      agents: [{ agent: 'leads', klaar: 7, mislukt: 0, open: 1, laatst: new Date().toISOString() }],
+    };
+    return kopie(db.agents);
+  },
+  beheer_agents_besluit(db, { besluit, antwoord }) {
+    const d = FUNCTIES.beheer_agents(db) && db.agents;
+    if (antwoord !== 'later') d.besluiten = d.besluiten.filter((b) => b.id !== besluit);
+    return kopie(d);
+  },
+  beheer_lead_mag_mailen(db, { lead }) {
+    const d = FUNCTIES.beheer_agents(db) && db.agents;
+    Object.assign(d.leads.find((l) => l.id === lead), { toestemming: 'gegeven', status: 'interesse' });
+    return kopie(d);
+  },
+  beheer_lead_zetten(db, { lead, status: nieuw }) {
+    const d = FUNCTIES.beheer_agents(db) && db.agents;
+    if (['afgevallen', 'uitgeschreven'].includes(nieuw)) d.leads = d.leads.filter((l) => l.id !== lead);
+    else d.leads.find((l) => l.id === lead).status = nieuw;
+    return kopie(d);
   },
   beheer_beoordelingen(db) {
     beheerder(db);

@@ -1,0 +1,99 @@
+// Elke pagina op elk soort scherm: telefoons (ook heel smal en op hun kant), tablets,
+// laptops en grote schermen. Plus: aanraken op nagebootste iPhones, iPads en
+// Android-toestellen. Draait in Chromium vóór elke publicatie, en wekelijks ook in
+// Safari (WebKit) en Firefox: .github/workflows/apparaten.yml.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { devices } from 'playwright';
+import { start, paginas } from './helpers.js';
+
+let s;
+before(async () => { s = await start(); });
+after(async () => { await s.stop(); });
+const FIREFOX = process.env.TB_BROWSER === 'firefox'; // kent isMobile niet
+
+// Breedte × hoogte in CSS-pixels; samen dekken ze vrijwel elk toestel
+const MATEN = [
+  [280, 650], // gevouwen vouwtelefoon
+  [320, 568], // iPhone SE (1e generatie)
+  [360, 740], [375, 667], [390, 844], [412, 915], [430, 932], // de meeste telefoons
+  [600, 960], [768, 1024], [820, 1180], // kleine en gewone tablets
+  [667, 375], [844, 390], // telefoon op zijn kant
+  [1024, 768], [1366, 768], [1920, 1080], // tablet op zijn kant, laptop, groot scherm
+];
+
+test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, async () => {
+  const lijst = [...(await paginas()), '/afmelden/', '/widget/snelcheck/', '/widget/kinderopvang/'];
+  const mis = [], fouten = [];
+  let i = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    const ctx = await s.browser.newContext({ hasTouch: true, reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    let pad;
+    p.on('pageerror', (e) => fouten.push(`${pad}: ${e.message}`));
+    while (i < lijst.length) {
+      pad = lijst[i++];
+      await p.goto(s.basis + pad);
+      for (const [width, height] of MATEN) {
+        await p.setViewportSize({ width, height });
+        const over = await p.evaluate(() => new Promise((r) => { requestAnimationFrame(() => r(document.documentElement.scrollWidth - document.documentElement.clientWidth)); }));
+        if (over > 1) mis.push(`${pad} op ${width} px: ${over} px te breed`);
+      }
+    }
+    await ctx.close();
+  }));
+  assert.deepEqual([mis, fouten], [[], []]);
+});
+
+const TOESTELLEN = ['iPhone SE', 'iPhone 8', 'iPhone 13 Mini', 'iPhone 15 Pro Max', 'iPhone 15 landscape', 'Galaxy S8', 'Galaxy S24', 'Galaxy A55', 'Pixel 7', 'Moto G4', 'iPad Mini', 'iPad (gen 7)', 'iPad Pro 11 landscape', 'Galaxy Tab S9'];
+test(`met de vinger: menu, rekenhulp en Helder op ${TOESTELLEN.length} toestellen`, async () => {
+  const fouten = [];
+  let i = 0;
+  const een = async (naam) => {
+    const { defaultBrowserType, isMobile, ...d } = devices[naam];
+    const ctx = await s.browser.newContext({ ...d, ...(FIREFOX ? {} : { isMobile }), reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => fouten.push(`${naam}: ${e.message}`));
+    await p.goto(`${s.basis}/zorgtoeslag-berekenen/`);
+    // Velden die te klein zijn, laten een iPhone inzoomen
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]), select, textarea')].filter((e) => e.getBoundingClientRect().width > 2 && parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.name)), [], naam);
+    const form = p.locator('form[data-calc]').first();
+    await form.locator('input[name=inkomen]').fill('24000');
+    await form.locator('button[type=submit]').tap();
+    await p.locator('[data-result] .resultaat').first().waitFor();
+    assert.match(await p.locator('[data-result]').first().innerText(), /€\s?\d+/, naam);
+    // Vanuit de uitkomst door naar Helder; het gesprek past op het scherm
+    await p.locator('[data-result] a[data-helder=verandert]').tap();
+    await p.locator('.chat-paneel:not([hidden]) .hb-gesprek > *').first().waitFor();
+    const maat = await p.evaluate(() => { const r = document.querySelector('.chat-paneel').getBoundingClientRect(); const sl = document.querySelector('.chat-sluit').getBoundingClientRect(); return [r.left >= 0, r.top >= 0, r.right <= innerWidth + 1, r.bottom <= innerHeight + 1, r.height >= Math.min(innerHeight, 480) - 1, Math.min(sl.width, sl.height) >= 40]; });
+    assert.deepEqual(maat, [true, true, true, true, true, true], `${naam}: ${maat}`);
+    await p.locator('.chat-sluit').tap();
+    assert.ok(await p.locator('.chat-paneel').isHidden(), naam);
+    // Het menu gaat open met de vinger en een link erin werkt
+    const menu = p.locator('header.site [aria-controls][aria-expanded]:visible').first();
+    if (await menu.count()) {
+      await menu.tap();
+      assert.equal(await menu.getAttribute('aria-expanded'), 'true', naam);
+    }
+    await ctx.close();
+  };
+  await Promise.all(Array.from({ length: 4 }, async () => { while (i < TOESTELLEN.length) await een(TOESTELLEN[i++]); }));
+  assert.deepEqual(fouten, []);
+});
+
+test('Helder is op elke logische plek te bereiken', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 1200, height: 900 }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const zonder = [];
+  for (const pad of await paginas()) {
+    if (/^\/(en|beheer|vraag|instagram)\//.test(pad)) continue; // Engels, beheer, en waar Helder zelf staat
+    await p.goto(s.basis + pad);
+    if (!(await p.locator('.chat-knop').count())) zonder.push(pad);
+  }
+  assert.deepEqual(zonder, []);
+  await p.goto(`${s.basis}/contact/`);
+  await p.locator('main a[data-helder]').first().click();
+  await p.locator('.chat-paneel:not([hidden])').waitFor();
+  assert.equal(new URL(p.url()).pathname, '/contact/');
+  await ctx.close();
+});

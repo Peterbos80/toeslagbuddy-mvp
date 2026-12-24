@@ -97,6 +97,8 @@ export default {
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
         ['/hulpverleners/#check', 'Cliëntenlijst controleren'],
+        ['/voor-organisaties/', 'Voor organisaties'],
+        ['/voor-organisaties/kinderopvang/', 'Kinderopvang'],
         ['/widget/', 'Widget voor je website'],
         ['/brief-uitleggen/', 'Brief uitleggen'],
         ['/brief-maken/', 'Bezwaarbrief maken'],
@@ -172,6 +174,7 @@ export default {
         ['/over/', 'Over ons'],
         ['/beoordelingen/', 'Beoordelingen'],
         ['/hulpverleners/', 'Voor hulpverleners'],
+        ['/voor-organisaties/', 'Voor organisaties'],
         ['/widget/', 'Snelcheck op je eigen website'],
         ['/nieuws/', 'Nieuws over toeslagen'],
         ['/bronnen/', 'Bronnen en rekenregels'],
@@ -233,6 +236,7 @@ export default {
     stopLezen: '⏹ Stop met voorlezen',
     rekenhulp: 'Rekenhulp',
     faqKop: 'Veelgestelde vragen',
+    faqHelder: 'Staat je vraag er niet bij? <strong>Vraag het Helder</strong>',
     zijbalk: {
       besparenKop: 'Stap 3: vaste lasten omlaag',
       besparenTekst: 'Toeslag is geld erbij. Met een goedkopere zorgverzekering, energie of telefoon hou je nog meer over.',

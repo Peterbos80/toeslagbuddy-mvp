@@ -48,7 +48,3 @@ Dit voorkomt dat iemand anders jouw domein aan een eigen GitHub-site koppelt.
 
 1. Ga naar je GitHub-profiel → **Settings** → **Pages** → **Add a domain** en vul `toeslagbuddy.nl` in.
 2. GitHub geeft je een `TXT`-record. Zet dat bij TransIP in de DNS en klik daarna op **Verify**.
-
-## Liever toch TransIP-webhosting?
-
-Dat kan ook. Zet de secrets `TRANSIP_HOST`, `TRANSIP_USER` en `TRANSIP_PASSWORD` (je SFTP-gegevens) in GitHub. De workflow *Test en deploy naar TransIP* uploadt dan naar je webhostingpakket. Laat de DNS in dat geval op de standaardinstellingen van TransIP staan.

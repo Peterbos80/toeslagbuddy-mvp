@@ -1,0 +1,31 @@
+name: Veiligheidscontrole van de code (CodeQL)
+
+# Zoekt elke week en bij elke wijziging in de scripts naar bekende beveiligingsfouten.
+# Gratis zolang deze repository openbaar is. Uitkomst: tabblad Security op GitHub.
+on:
+  push:
+    branches: [claude/toeslagbuddy-mvp]
+    paths: ['**.js', '**.ts', '.github/workflows/codeql.yml']
+  schedule:
+    - cron: '20 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: codeql
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4

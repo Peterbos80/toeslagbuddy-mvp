@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { createRequire } from 'node:module';
-import { chromium } from 'playwright';
+import { chromium, webkit, firefox } from 'playwright';
 
 const DIST = join(import.meta.dirname, '../../dist');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.vtt': 'text/vtt' };
@@ -23,8 +23,10 @@ export async function start() {
   });
   await new Promise((r) => server.listen(0, r));
   const basis = `http://localhost:${server.address().port}`;
-  const opties = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
-  const browser = await chromium.launch(opties);
+  // TB_BROWSER=webkit (Safari, iPhone, iPad) of firefox: zie .github/workflows/apparaten.yml
+  const soort = { webkit, firefox }[process.env.TB_BROWSER];
+  const opties = !soort && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
+  const browser = await (soort || chromium).launch(opties);
   // Statistieken (GoatCounter) nooit echt laden in tests: geen telling, geen netwerk
   const nieuw = browser.newContext.bind(browser);
   browser.newContext = async (...a) => {

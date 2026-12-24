@@ -59,6 +59,9 @@ export function privacyBodyEn({ config }) {
     ],
     ['Email to info@, privacy@ or security@', 'Your email address and your message', 'Answering your question. Legal basis: legitimate interest (f)', 'Our email provider (forwarding to our mailbox)', 'Up to 12 months'],
     ['Visiting the website (hosting)', 'IP address, requested page, browser and time in the server log', 'Keeping the website running safely. Legal basis: legitimate interest (f)', `${hosting[0]}. ${hosting[1]}`, 'Decided by the hosting provider; we do not use these logs'],
+    ...(config.pro?.supabaseUrl
+      ? [['Our own visitor counter', 'Daily totals only: page viewed, the website you came from (domain only), phone or computer, whether a calculator was started and finished, loading speed, errors and clicks on partner links. Never what you enter. No cookies and no recognition of individuals', 'Seeing what helps visitors and improving the site. Legal basis: legitimate interest (f)', 'Supabase (Frankfurt). Your IP address is technically needed for the connection; we do not store it with the totals. Not on the admin page', 'Totals: 400 days']]
+      : []),
     [
       'Visitor statistics',
       stats ? 'Anonymous totals: page visited, referring site, country, type of device. No cookies, no IP address stored' : '–',

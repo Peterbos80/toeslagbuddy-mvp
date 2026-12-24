@@ -54,6 +54,16 @@ async function maak(doel) {
   // Zodra het gesprek loopt de voorbeeldvragen weg, zodat er meer ruimte is
   const gesprek = root.querySelector('.hb-gesprek');
   new MutationObserver(() => paneel.classList.toggle('chat-bezig', gesprek.children.length > 0)).observe(gesprek, { childList: true });
+  // Toetsenbord open op een telefoon: het invoerveld blijft zichtbaar erboven
+  const vv = window.visualViewport;
+  const pas = () => {
+    const vol = window.matchMedia('(max-width: 600px), (max-height: 480px)').matches;
+    const toets = vol && !paneel.hidden && vv.scale < 1.05 && window.innerHeight - vv.height > 100;
+    paneel.style.height = toets ? `${vv.height}px` : '';
+    paneel.style.top = toets ? `${vv.offsetTop}px` : '';
+    paneel.style.bottom = toets ? 'auto' : '';
+  };
+  if (vv) for (const e of ['resize', 'scroll']) vv.addEventListener(e, pas);
   paneel.querySelector('.chat-sluit').addEventListener('click', sluit);
   paneel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); sluit(); } });
 }
@@ -76,10 +86,10 @@ function sluit() {
 }
 
 /** Open of sluit de chat. `doel` is wat bij de pagina past; met `begin` start dat gesprek meteen. */
-export async function wissel(k, { doel = null, begin = false } = {}) {
+export async function wissel(k, { doel = null, begin = false, blijf = false } = {}) {
   knop = k;
   if (!paneel) await maak(doel);
-  if (paneel.hidden || begin) {
+  if (paneel.hidden || begin || blijf) {
     open();
     if (begin && doel) helder.start(doel);
   } else sluit();

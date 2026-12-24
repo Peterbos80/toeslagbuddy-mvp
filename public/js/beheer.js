@@ -106,8 +106,9 @@ formulier('form[data-beheer-mfa]', mfa);
 async function dashboard() {
   try {
     const stat = await adapter.rpc('beheer_statistieken');
-    const [orgs, berichten, beoordelingen] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen')]);
+    const [orgs, berichten, beoordelingen, agents] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null)]);
     $('[data-beheer-wie]').textContent = email;
+    renderAgents(agents);
     renderCijfers(stat);
     renderOrganisaties(orgs);
     renderBerichten(berichten);
@@ -219,6 +220,68 @@ function renderBerichten(lijst) {
         el('p', { class: 'bericht-tekst' }, b.tekst || '(geen tekst)'),
       ),
     ),
+  );
+}
+
+// ── Agents: weekrapport, besluiten en leads (docs/agents.md) ──
+const LEAD_STATUS = {
+  nieuw: ['Nieuw', 'badge-grijs'], gekwalificeerd: ['Klaar om te bellen', 'badge-blauw'], benaderd: ['Benaderd', 'badge-geel'], interesse: ['Interesse', 'badge-groen'],
+  demo: ['Demo', 'badge-groen'], pilot: ['Pilot', 'badge-groen'], klant: ['Klant', 'badge-groen'],
+};
+const LEAD_ACTIES = [['benaderd', 'Gebeld of geschreven'], ['interesse', 'Interesse'], ['pilot', 'Doet mee'], ['klant', 'Klant'], ['afgevallen', 'Geen interesse'], ['uitgeschreven', 'Niet meer benaderen']];
+const veiligeUrl = (u) => (/^https?:\/\//.test(u || '') ? u : null);
+
+async function agentsActie(rpc, args, tekst) {
+  try {
+    renderAgents(await adapter.rpc(rpc, args));
+    melding(status, tekst, 'ok');
+  } catch (e) {
+    melding(status, foutTekst(e), 'fout');
+  }
+}
+
+function renderAgents(d) {
+  const vak = $('[data-beheer-agents]');
+  if (!d) return vak.replaceChildren(el('p', { class: 'subtiel' }, 'De agents zijn nog niet geïnstalleerd.'));
+  const knop = (tekst, doe, data = {}) => el('button', { type: 'button', class: 'knop-licht', onclick: doe, ...data }, tekst);
+  const besluiten = d.besluiten.map((b) =>
+    el('article', { class: 'client', 'data-besluit': b.id }, el('h3', {}, b.vraag), b.toelichting ? el('p', {}, b.toelichting) : null,
+      el('p', { class: 'pro-knoppen' }, ...[['ja', 'Ja'], ['nee', 'Nee'], ['later', 'Later']].map(([w, t]) => knop(t, () => agentsActie('beheer_agents_besluit', { besluit: b.id, antwoord: w }, `Besluit opgeslagen: ${t.toLowerCase()}.`), { 'data-antwoord': w, 'aria-label': `${t}: ${b.vraag}` })))));
+  const lead = (l) => {
+    const [naam, kleur] = LEAD_STATUS[l.status] || [l.status, 'badge-grijs'];
+    const links = [[l.website, 'Website'], [l.contactroute, 'Contactpagina']].filter(([u]) => veiligeUrl(u)).map(([u, t]) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${t} van ${l.organisatie} (nieuw venster)` }, t));
+    const mailen = ['zelf_contact', 'gegeven'].includes(l.toestemming)
+      ? el('p', { class: 'subtiel' }, `Mails gaan automatisch: ${Number(l.mails) || 0} van 3 verstuurd.`)
+      : el('details', {}, el('summary', {}, 'Ze willen de link per mail'), el('form', {
+        class: 'pro-knoppen', 'data-lead-mail': l.id, onsubmit: (e) => {
+          e.preventDefault();
+          agentsActie('beheer_lead_mag_mailen', { lead: l.id, adres: e.target.elements.adres.value.trim() }, `Opgeslagen. ${l.organisatie} krijgt bij de volgende ronde mail.`);
+        },
+      }, el('label', { for: `mail-${l.id}` }, 'Mailadres (alleen als ze ja zeiden)'), el('input', { id: `mail-${l.id}`, name: 'adres', type: 'email', required: '', autocomplete: 'off' }), el('button', { type: 'submit', class: 'knop-licht' }, 'Mag mailen')));
+    return el('article', { class: 'client', 'data-lead': l.id, 'data-status': l.status },
+      el('header', {}, el('h3', {}, l.organisatie), el('span', { class: `badge ${kleur}` }, naam)),
+      el('p', { class: 'subtiel' }, `${l.segment} · score ${l.score}${l.waarde_per_jaar ? ` · mogelijk ${euroNl(l.waarde_per_jaar)} per jaar (aanname)` : ''}`),
+      l.behoefte ? el('p', {}, l.behoefte) : null,
+      links.length ? el('p', { class: 'pro-knoppen' }, ...links) : null,
+      l.voorstel ? el('details', {}, el('summary', {}, 'Belbriefje en brief'), el('p', { class: 'bericht-tekst' }, l.voorstel)) : null,
+      mailen,
+      el('p', { class: 'pro-knoppen' }, ...LEAD_ACTIES.filter(([w]) => w !== l.status).map(([w, t]) => knop(t, () => agentsActie('beheer_lead_zetten', { lead: l.id, status: w, notitie: null }, `Opgeslagen: ${l.organisatie}.`), { 'data-lead-actie': w, 'aria-label': `${t}: ${l.organisatie}` }))));
+  };
+  const eerst = d.leads.filter((l) => l.voorstel || ['interesse', 'demo', 'pilot', 'benaderd', 'klant'].includes(l.status));
+  const totaal = Object.values(d.aantallen || {}).reduce((a, n) => a + Number(n), 0);
+  const b = d.bezoek;
+  const top = (kop, r, naam) => scrollVak(kop, tabel([kop, '30 dagen'], r.map((x) => [naam(x.naam), String(x.n)]), kop));
+  const bezoek = !b?.sinds ? el('p', { class: 'subtiel' }, 'De bezoekersteller heeft nog niets geteld.') : el('div', { 'data-beheer-bezoek': '' },
+    el('div', { class: 'tegels' }, ...[['Bezoeken vandaag', b.vandaag], ['Gisteren', b.gisteren], ['7 dagen', b.week], ['30 dagen', b.maand], ['Partnerkliks (30 dagen)', b.partnerkliks]].map(([t, n]) => el('div', { class: 'tegel' }, el('span', {}, t), el('strong', {}, String(n))))),
+    el('p', { class: 'subtiel' }, `Eigen teller, sinds ${datumNl(b.sinds)}. Eén bezoek is één keer binnenkomen; robots tellen niet mee.`),
+    el('details', {}, el('summary', {}, 'Meest bekeken en waar bezoekers vandaan komen'), top('Pagina', b.paginas, (n) => n), top('Herkomst', b.bronnen, (n) => n)));
+  vak.replaceChildren(
+    bezoek,
+    ...besluiten,
+    d.rapport ? el('details', { open: '' }, el('summary', {}, `Weekrapport ${d.rapport.week}`), el('p', { class: 'bericht-tekst', 'data-weekrapport': '' }, d.rapport.tekst)) : el('p', { class: 'subtiel' }, 'Het eerste weekrapport komt maandag.'),
+    el('p', {}, `${totaal} organisaties in de administratie. Hieronder staan de ${eerst.length} waar nu iets mee kan.`),
+    ...(eerst.length ? eerst.map(lead) : [el('p', { class: 'subtiel' }, 'Nog geen leads met een voorstel.')]),
+    d.agents.length ? scrollVak('Agents', tabel(['Agent', 'Klaar (7 dagen)', 'Mislukt', 'Open', 'Laatst'], d.agents.map((a) => [a.agent, String(a.klaar), String(a.mislukt), String(a.open), a.laatst ? datumNl(a.laatst, true) : '–']), 'Werk per agent')) : null,
   );
 }
 

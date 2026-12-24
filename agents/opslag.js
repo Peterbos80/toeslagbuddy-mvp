@@ -1,0 +1,64 @@
+// De taakadministratie in Supabase (schema agents). `sql` is een functie die één query
+// uitvoert en rijen teruggeeft: in GitHub Actions de beheer-API, in de tests PGlite.
+// Alle gegevens gaan als één geciteerde JSON-tekst mee, nooit los in een query geplakt.
+const NUL = String.fromCharCode(0);
+export const q = (s) => `'${String(s).split(NUL).join('').replace(/'/g, "''")}'`;
+export const j = (v) => `${q(JSON.stringify(v).replaceAll('\\u0000', ''))}::jsonb`;
+const getal = (v) => (v === null || v === undefined ? v : Number(v));
+
+export function maakOpslag(sql) {
+  const een = async (query) => (await sql(query))[0];
+  return {
+    sql,
+    // Slot: twee runs tegelijk doen nooit hetzelfde werk. Een slot vervalt na 40 minuten.
+    async slot(wie) {
+      const r = await sql(`insert into agents.geheugen (sleutel, waarde) values ('slot', ${j({ wie })})
+        on conflict (sleutel) do update set waarde = excluded.waarde, bijgewerkt = now()
+        where agents.geheugen.bijgewerkt < now() - interval '40 minutes' returning sleutel`);
+      return r.length > 0;
+    },
+    vrij: () => sql(`delete from agents.geheugen where sleutel = 'slot'`),
+    async geheugen(sleutel, anders = null) {
+      return (await een(`select waarde from agents.geheugen where sleutel = ${q(sleutel)}`))?.waarde ?? anders;
+    },
+    onthoud: (sleutel, waarde) => sql(`select agents.onthoud(${q(sleutel)}, ${j(waarde)})`),
+    async taken(lijst) {
+      return lijst.length ? Number((await een(`select agents.taken_toevoegen(${j(lijst)}) as n`)).n) : 0;
+    },
+    async pak(overslaan = []) {
+      return een(`select * from agents.taak_pakken(array(select jsonb_array_elements_text(${j(overslaan)})))`);
+    },
+    klaar: (id, uitkomst) => sql(`update agents.taken set status = 'klaar', afgerond = now(), fout = null, resultaat = ${j(uitkomst)}, bronnen = ${j(uitkomst.bronnen || [])} where id = ${Number(id)}`),
+    mislukt: (id, fout, uren) => sql(`update agents.taken set fout = ${q(String(fout).slice(0, 500))}, ${uren === null ? `status = 'mislukt', afgerond = now()` : `status = 'open', niet_voor = now() + interval '${Number(uren)} hours'`} where id = ${Number(id)}`),
+    // Taken die door een afgebroken run zijn blijven hangen
+    async vrijgeven() {
+      return (await sql(`update agents.taken set status = 'open' where status = 'bezig' and gestart < now() - interval '1 hour' returning id`)).length;
+    },
+    async takenOver(uitvoerder) {
+      return sql(`select id, sleutel, soort, agent, van, invoer, prioriteit, deadline, aangemaakt from agents.taken where status = 'open' and uitvoerder = ${q(uitvoerder)} order by prioriteit desc, id limit 40`);
+    },
+    async afvinken(sleutels) {
+      return sleutels.length ? (await sql(`update agents.taken set status = 'klaar', afgerond = now(), resultaat = '{"samenvatting":"Gedaan door Claude","nieuw":1}' where status = 'open' and uitvoerder = 'claude' and sleutel in (select jsonb_array_elements_text(${j(sleutels)})) returning id`)).length : 0;
+    },
+    async leads(lijst) {
+      if (!lijst.length) return { nieuw: 0, bijgewerkt: 0 };
+      let nieuw = 0, bijgewerkt = 0;
+      for (let i = 0; i < lijst.length; i += 150) {
+        const { r } = await een(`select agents.leads_opslaan(${j(lijst.slice(i, i + 150))}) as r`);
+        nieuw += r.nieuw; bijgewerkt += r.bijgewerkt;
+      }
+      return { nieuw, bijgewerkt };
+    },
+    async meet(lijst) {
+      return lijst.length ? Number((await een(`select agents.meet(${j(lijst)}) as n`)).n) : 0;
+    },
+    async besluiten(lijst) {
+      return lijst.length ? (await sql(`insert into agents.besluiten (sleutel, vraag, toelichting, soort, invoer)
+        select x.sleutel, x.vraag, x.toelichting, x.soort, coalesce(x.invoer, '{}') from jsonb_to_recordset(${j(lijst)}) as x(sleutel text, vraag text, toelichting text, soort text, invoer jsonb)
+        on conflict (sleutel) do nothing returning id`)).length : 0;
+    },
+    log: (agent, tekst, { taak = null, niveau = 'info', ms = null } = {}) =>
+      sql(`insert into agents.logboek (agent, taak, niveau, tekst, ms) values (${q(agent)}, ${taak === null ? 'null' : Number(taak)}, ${q(niveau)}, ${q(String(tekst).slice(0, 1000))}, ${ms === null ? 'null' : Math.round(ms)})`),
+    getal,
+  };
+}

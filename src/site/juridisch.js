@@ -92,6 +92,27 @@ function privacyBody({ config }) {
       : []),
     ['E-mail aan info@, privacy@ of security@', 'Je e-mailadres en je bericht', 'Je vraag beantwoorden. Grondslag: gerechtvaardigd belang (f)', 'Onze e-mailprovider (doorsturen naar onze mailbox)', 'Maximaal 12 maanden'],
     ['Bezoek aan de website (hosting)', 'IP-adres, opgevraagde pagina, browser en tijdstip in het serverlogboek', 'De website veilig laten werken. Grondslag: gerechtvaardigd belang (f)', `${hosting[0]}. ${hosting[1]}`, 'Bepaald door de hostingpartij; wij gebruiken deze logboeken niet'],
+    ...(config.pro.supabaseUrl
+      ? [[
+        'Eigen bezoekersteller',
+        'Alleen aantallen per dag: bekeken pagina, van welke website je komt (alleen het domein), telefoon of computer, of een rekenhulp is gestart en afgerond, of de pagina is gelezen, hoe snel hij laadde, foutmeldingen en kliks op partnerlinks. Nooit wat je invult. Geen cookies en geen herkenning van personen',
+        'Zien wat bezoekers helpt en de site verbeteren. Grondslag: gerechtvaardigd belang (f)',
+        'Supabase (Frankfurt). Je IP-adres is technisch nodig voor de verbinding; wij slaan het niet op bij de aantallen. Op de pagina voor hulpverleners tellen we alleen het bezoek, nooit iets uit een cliëntenlijst. Niet op de beheerpagina',
+        'Aantallen: 400 dagen',
+      ], [
+        'Aanvragen van organisaties',
+        'Naam, e-mailadres, organisatie en wat je verder invult',
+        'Je de rekenhulp of controle sturen waar je om vraagt: hoogstens drie e-mails, met een afmeldlink. Grondslag: toestemming (a)',
+        'Supabase (Frankfurt) en Brevo (Frankrijk), die de mails verstuurt',
+        'Je naam en e-mailadres 90 dagen in de database. Meld je je af, dan onthouden we alleen dat we je niet meer mogen mailen',
+      ], [
+        'Organisaties uit openbare registers',
+        'Naam, website en contactpagina van organisaties zoals kinderopvang, gemeenten en woningcorporaties. Geen namen van medewerkers. Een e-mailadres alleen als de organisatie zelf toestemming gaf',
+        'Bepalen voor welke organisaties onze gratis hulpmiddelen nuttig zijn. Grondslag: gerechtvaardigd belang (f)',
+        'Supabase (Frankfurt). Bronnen: onder meer het Landelijk Register Kinderopvang en het Register van Overheidsorganisaties',
+        'Een jaar na het laatste onderzoek. Wil je niet in deze lijst staan? Mail privacy@toeslagbuddy.nl',
+      ]]
+      : []),
     [
       'Bezoekersstatistieken',
       stats ? 'Anonieme totalen: bezochte pagina, verwijzende site, land, soort apparaat, klikken op partnerlinks. Bij Helder en de chat: dat de chat is geopend, welk soort antwoord je kreeg en, als er geen antwoord was, het onderwerp uit een vaste woordenlijst (nooit je vraag zelf). Bij BriefBuddy en bij een brief in de chat: welke soort brief het was, uit een vaste lijst (nooit de tekst). Bij een rekenhulp: dat er is gerekend (nooit wat je invulde). Bij een korte vraag als ‘Zou je hiervoor betalen?’: welke knop je koos. Geen cookies, geen IP-adres opgeslagen' : '–',

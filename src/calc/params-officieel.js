@@ -52,7 +52,7 @@ export function kinderopvangParams(jaar) {
   if (!o) return null;
   const { maxUurprijs, tabel } = o.kinderopvangtoeslag;
   const hoogste = tabel[0][1];
-  const laatsteMax = tabel.filter((r) => r[1] === hoogste).at(-1);
+  const laatsteMax = tabel.filter((r) => r[1] === hoogste).pop();
   return { ...KINDEROPVANGTOESLAG, maxUurprijs, tabel, inkomenMaximaalPercentage: laatsteMax[0], maximaalPercentage: hoogste, bronnen: BRONNEN.kinderopvangtoeslag(jaar) };
 }
 

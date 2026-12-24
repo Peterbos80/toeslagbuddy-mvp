@@ -18,6 +18,8 @@ import { layout, advertentie, nieuwsbrief, esc, icoon, partnerBlok, uitlegVideo 
 import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig } from './src/site/vindbaar.js';
 import { teksten } from './src/i18n/i18n.js';
 import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
+import { kinderopvangWidget } from './src/site/organisaties.js';
+import { metTerugval } from './src/site/css-terugval.js';
 import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { speeltNuHome, kansenHome, missieHome } from './src/site/kansen-pages.js';
@@ -114,7 +116,7 @@ function faqHtml(faq, S) {
   if (!faq || !faq.length) return '';
   return `<section class="faq"><h2>${S.faqKop}</h2>${faq
     .map(([q, a]) => `<details><summary>${esc(q)}</summary><div><p>${a}</p></div></details>`)
-    .join('')}</section>`;
+    .join('')}${S.faqHelder ? `<p class="helder-link"><a href="/vraag/" data-helder><img src="/img/helder.svg" alt="" width="36" height="36" loading="lazy"><span>${S.faqHelder}</span></a></p>` : ''}</section>`;
 }
 
 // Snelcheck "Kan ik recht hebben?" bovenaan de startpagina (public/js/snelcheck.js)
@@ -285,30 +287,32 @@ ${zijbalk(page.slug, S)}
   if (!page.noindex) sitemap.push(page);
 }
 
-// Widget: de snelcheck los, om in een iframe op een andere site te zetten
-// (bibliotheek, wijkteam, budgetcoach). Geen kop, geen voet, geen cookies,
+// Widgets: een rekenhulp los, om in een iframe op een andere site te zetten
+// (bibliotheek, wijkteam, kinderopvang). Geen kop, geen voet, geen cookies,
 // geen statistieken of advertenties; links openen ToeslagBuddy in een nieuw tabblad.
-{
-  const sc = snelcheckHtml('nl').replace('data-snelcheck hidden', 'data-snelcheck data-widget hidden');
-  const cspWidget = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
-  mkdirSync(join(DIST, 'widget', 'snelcheck'), { recursive: true });
-  writeFileSync(join(DIST, 'widget', 'snelcheck', 'index.html'), `<!doctype html>
+const cspWidget = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
+for (const w of [
+  { pad: 'snelcheck', titel: 'Toeslagen-snelcheck', canoniek: '/widget/', script: 'snelcheck.js', html: snelcheckHtml('nl').replace('data-snelcheck hidden', 'data-snelcheck data-widget hidden'), noot: 'Je antwoorden blijven op je apparaat.' },
+  { pad: 'kinderopvang', titel: 'Rekenhulp kinderopvangtoeslag', canoniek: '/voor-organisaties/kinderopvang/', script: 'widget-kinderopvang.js', html: kinderopvangWidget, noot: 'Wat je invult, blijft op je apparaat.' },
+]) {
+  mkdirSync(join(DIST, 'widget', w.pad), { recursive: true });
+  writeFileSync(join(DIST, 'widget', w.pad, 'index.html'), `<!doctype html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${cspWidget}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Toeslagen-snelcheck | ${config.naam}</title>
-<link rel="canonical" href="${config.url}/widget/">
+<title>${w.titel} | ${config.naam}</title>
+<link rel="canonical" href="${config.url}${w.canoniek}">
 <link rel="stylesheet" href="/css/site.css?v=${versie}">
 </head>
 <body class="widget">
 <main id="main">
-${sc}
-<p class="widget-voet">Gratis van <a href="${config.url}/?ref=widget" target="_blank" rel="noopener">${config.naam}<span class="skip"> (opent in nieuw tabblad)</span></a>. Je antwoorden blijven op je apparaat.</p>
+${w.html}
+<p class="widget-voet">Gratis van <a href="${config.url}/?ref=widget" target="_blank" rel="noopener">${config.naam}<span class="skip"> (opent in nieuw tabblad)</span></a>. ${w.noot}</p>
 </main>
-<script type="module" src="/js/snelcheck.js?v=${versie}"></script>
+<script type="module" src="/js/${w.script}?v=${versie}"></script>
 </body>
 </html>
 `);
@@ -337,7 +341,7 @@ writeFileSync(
     { slug: '/404.html', title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet.', h1: 'Pagina niet gevonden', versie, noindex: true },
     `<div class="hero" data-niet-gevonden><h1>Deze pagina bestaat niet (meer)</h1><p class="intro">Misschien is hij verhuisd. Kies hieronder waar je mee verder wilt.</p>
 ${stappenbalk(0)}
-<p><a class="knop" href="/">Naar de toeslagen-check</a> <a class="knop-licht" href="/mijn-buddy/">Mijn Buddy</a></p>
+<p><a class="knop" href="/">Naar de toeslagen-check</a> <a class="knop-licht" href="/mijn-buddy/">Mijn Buddy</a> <a class="knop-licht" href="/vraag/" data-helder>Vraag het Helder</a></p>
 <p lang="en">Page not found. <a href="/en/">Go to the English allowances check</a>.</p></div>`,
   ),
 );
@@ -469,6 +473,9 @@ console.log(`✓ ${pages.length} pagina's gebouwd in dist/ (versie ${versie}), p
 }
 
 function minifyCss(s) {
+  return metTerugval(klein(s));
+}
+function klein(s) {
   return s
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')

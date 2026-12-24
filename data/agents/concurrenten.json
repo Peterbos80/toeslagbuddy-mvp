@@ -1,0 +1,14 @@
+{
+  "bijgewerkt": "2026-12-24",
+  "uitleg": "Openbare pagina's die de marktagent wekelijks bekijkt op wijzigingen in titel en prijzen.",
+  "concurrenten": [
+    { "naam": "RekenBuddy", "voor": "bezoekers", "url": "https://rekenbuddy.nl/" },
+    { "naam": "De VoorzieningenWijzer", "voor": "gemeenten en corporaties", "url": "https://www.voorzieningenwijzer.nl/" },
+    { "naam": "Bereken Je Recht (Stimulansz)", "voor": "gemeenten", "url": "https://www.stimulansz.nl/" },
+    { "naam": "Rekentool Kinderopvang", "voor": "kinderopvang", "url": "https://www.rekentoolkinderopvang.nl/" },
+    { "naam": "Netto Bijdrage", "voor": "kinderopvang", "url": "https://www.nettobijdrage.nl/" },
+    { "naam": "Kinderopvang Rekentool", "voor": "kinderopvang", "url": "https://www.kinderopvang-rekentool.nl/" },
+    { "naam": "Berekenen.nl", "voor": "websites die een rekenhulp willen", "url": "https://www.berekenen.nl/" },
+    { "naam": "Geldfit", "voor": "bezoekers en werkgevers", "url": "https://geldfit.nl/" }
+  ]
+}

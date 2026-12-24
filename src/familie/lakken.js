@@ -24,6 +24,25 @@ export function isIban(s) {
 
 const MAANDEN = 'januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december';
 
+// Wat er niet vlak vóór mag staan (een bedrag of een langer getal). Als losse
+// controle en niet als (?<!…): iPhones en iPads tot en met iOS 16.3 kennen dat
+// niet en laden dan het hele script niet.
+const BSN_VORM = /\b\d{3,4}[ .]?\d{2,3}[ .]?\d{2,3}\b(?!\d|,\d)/;
+const NIET_VOOR_BSN = /[\d,.€]$|€\s$/;
+const TEL_VORM = /(?:\+31|0031|\b0)(?:[ -]?\d){8,10}\b(?![-/.]\d)/;
+const NIET_VOOR_TEL = /[\d€,.-]$/;
+function vervang(t, vorm, nietVoor, doe) {
+  const re = new RegExp(vorm.source, 'g');
+  let uit = '', pos = 0, m;
+  while ((m = re.exec(t))) {
+    if (nietVoor.test(t.slice(Math.max(0, m.index - 2), m.index))) { re.lastIndex = m.index + 1; continue; }
+    uit += t.slice(pos, m.index) + doe(m[0]);
+    pos = m.index + m[0].length;
+    re.lastIndex = pos;
+  }
+  return uit + t.slice(pos);
+}
+
 export function lak(tekst) {
   const gevonden = { bsn: 0, iban: 0, geboortedatum: 0, email: 0, telefoon: 0 };
   let t = String(tekst || '');
@@ -39,7 +58,7 @@ export function lak(tekst) {
     return `${voor}[GEBOORTEDATUM]`;
   });
   // BSN: 8 of 9 cijfers (ook met punten of spaties) die de elfproef doorstaan
-  t = t.replace(/(?<![\d,.€])(?<!€\s)\b\d{3,4}[ .]?\d{2,3}[ .]?\d{2,3}\b(?!\d|,\d)/g, (m) => {
+  t = vervang(t, BSN_VORM, NIET_VOOR_BSN, (m) => {
     const c = m.replace(/\D/g, '');
     if ((c.length !== 8 && c.length !== 9) || !isBsn(c)) return m;
     gevonden.bsn++;
@@ -49,7 +68,7 @@ export function lak(tekst) {
     gevonden.email++;
     return '[E-MAIL]';
   });
-  t = t.replace(/(?<![\d€,.-])(?:\+31|0031|\b0)(?:[ -]?\d){8,10}\b(?![-/.]\d)/g, (m) => {
+  t = vervang(t, TEL_VORM, NIET_VOOR_TEL, (m) => {
     const cijfers = m.replace(/\D/g, '');
     const lang = m.startsWith('+') ? 11 : m.startsWith('0031') ? 13 : 10;
     if (cijfers.length !== lang) return m;
@@ -61,9 +80,11 @@ export function lak(tekst) {
 
 // Vangnet aan de serverkant: staat er nog een geldig BSN in?
 export function bevatBsn(tekst) {
-  for (const m of String(tekst || '').matchAll(/(?<![\d,.€])(?<!€\s)\b\d{3,4}[ .]?\d{2,3}[ .]?\d{2,3}\b(?!\d|,\d)/g)) {
-    const c = m[0].replace(/\D/g, '');
-    if ((c.length === 8 || c.length === 9) && isBsn(c)) return true;
-  }
-  return false;
+  let ja = false;
+  vervang(String(tekst || ''), BSN_VORM, NIET_VOOR_BSN, (m) => {
+    const c = m.replace(/\D/g, '');
+    if ((c.length === 8 || c.length === 9) && isBsn(c)) ja = true;
+    return m;
+  });
+  return ja;
 }

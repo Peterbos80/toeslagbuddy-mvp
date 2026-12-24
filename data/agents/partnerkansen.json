@@ -1,0 +1,18 @@
+{
+  "bijgewerkt": "2026-12-24",
+  "uitleg": "Organisaties die ToeslagBuddy bij hun achterban kunnen brengen. De partneragent zet ze als partnerkans in de administratie.",
+  "kansen": [
+    { "organisatie": "NVVK", "website": "https://www.nvvk.nl/", "segment": "branche", "model": "Vermelding als gratis hulpmiddel voor leden", "behoefte": "Leden helpen dagelijks mensen die toeslagen missen", "productfit": 75 },
+    { "organisatie": "Horus", "website": "https://www.horus-bewindvoering.nl/", "segment": "branche", "model": "Gratis pilot voor leden, met terugkoppeling", "behoefte": "Leden moeten per cliënt toeslagen controleren met een krappe vergoeding", "productfit": 80 },
+    { "organisatie": "NBPB", "website": "https://www.nbpb.nl/", "segment": "branche", "model": "Gratis pilot voor leden, met terugkoppeling", "behoefte": "Kleine kantoren zonder eigen rekenhulp", "productfit": 80 },
+    { "organisatie": "Brancheorganisatie Kinderopvang", "website": "https://www.kinderopvang.nl/", "segment": "branche", "model": "Rekenhulp als ledenvoordeel", "behoefte": "Leden krijgen elk jaar vragen over de netto kosten", "productfit": 75 },
+    { "organisatie": "BVOK", "website": "https://www.bvok.nl/", "segment": "branche", "model": "Rekenhulp als ledenvoordeel voor kleinere opvang", "behoefte": "Kleine organisaties hebben zelden een eigen rekenhulp", "productfit": 80 },
+    { "organisatie": "Woonbond", "website": "https://www.woonbond.nl/", "segment": "huurders", "model": "Verwijzing vanaf de pagina over huurtoeslag", "behoefte": "Huurders vragen naar huurtoeslag en brieven", "productfit": 65 },
+    { "organisatie": "Aedes", "website": "https://aedes.nl/", "segment": "branche", "model": "Vermelding bij schulden en armoede", "behoefte": "Corporaties zoeken hulp tegen huurachterstand", "productfit": 70 },
+    { "organisatie": "SchuldHulpMaatje", "website": "https://schuldhulpmaatje.nl/", "segment": "vrijwilligers", "model": "Hulpmiddel voor vrijwilligers en link", "behoefte": "Vrijwilligers lopen papieren en toeslagen na", "productfit": 75 },
+    { "organisatie": "Humanitas", "website": "https://www.humanitas.nl/", "segment": "vrijwilligers", "model": "Hulpmiddel voor Thuisadministratie en link", "behoefte": "Vrijwilligers leggen brieven uit", "productfit": 70 },
+    { "organisatie": "Unie KBO", "website": "https://www.uniekbo.nl/", "segment": "ouderen", "model": "Artikel en link over hoger pensioen en toeslag", "behoefte": "Leden met een hoger pensioen krijgen minder toeslag", "productfit": 65 },
+    { "organisatie": "ANBO-PCOB", "website": "https://www.anbo-pcob.nl/", "segment": "ouderen", "model": "Artikel en link over hoger pensioen en toeslag", "behoefte": "Leden met een hoger pensioen krijgen minder toeslag", "productfit": 65 },
+    { "organisatie": "Landelijke Studentenvakbond", "website": "https://lsvb.nl/", "segment": "studenten", "model": "Link vanaf de pagina over zorgtoeslag", "behoefte": "Studenten missen zorgtoeslag vanaf 18 jaar", "productfit": 60 }
+  ]
+}

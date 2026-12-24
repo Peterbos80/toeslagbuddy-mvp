@@ -156,7 +156,7 @@ export function nieuwsbrief(page = {}) {
 
 // Formulier dat via de database (Supabase, functie bericht_plaatsen) naar de
 // beheerder gaat; zie public/js/formulier.js. velden: [naam, label, type, verplicht, autocomplete]
-export function formulier(soort, onderwerp, velden, knop) {
+export function formulier(soort, onderwerp, velden, knop, noot = '') {
   return `<form class="aanvraag" data-formulier="${esc(soort)}" data-onderwerp="${esc(onderwerp)}" novalidate>
 ${velden
   .map(([naam, label, type = 'text', verplicht = false, auto = 'off']) => {
@@ -168,7 +168,8 @@ ${velden
   })
   .join('\n')}
 <input type="checkbox" name="botcheck" class="skip" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="knop" type="submit">${esc(knop)}</button>
+${noot ? `<p class="subtiel">${esc(noot)}</p>
+` : ''}<button class="knop" type="submit">${esc(knop)}</button>
 <p class="formulier-status" role="status" aria-live="polite"></p>
 </form>`;
 }

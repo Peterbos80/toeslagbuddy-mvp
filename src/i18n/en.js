@@ -145,6 +145,7 @@ export default {
     stopLezen: '⏹ Stop reading',
     rekenhulp: 'Calculator',
     faqKop: 'Frequently asked questions',
+    faqHelder: 'Is your question not listed? <strong>Ask our assistant Helder</strong> (in Dutch)',
     zijbalk: {
       besparenKop: 'Also: lower costs',
       besparenTekst: 'An allowance is money in. With cheaper health insurance or energy you keep even more.',

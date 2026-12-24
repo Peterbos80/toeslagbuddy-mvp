@@ -129,6 +129,12 @@ function deelBlok() {
 <button type="button" class="knop-licht" data-spiek>${T.spiekbriefje}</button></div>`;
 }
 
+// Bij een uitkomst komt vaak de volgende vraag; Helder begint daar meteen mee
+function helderBlok() {
+  return `<div class="helder-verder"><img src="/img/helder.svg" alt="" width="44" height="44"><div><p><strong>Nog een vraag bij deze uitkomst?</strong> Helder rekent met je mee.</p>
+<p class="knoppen"><a class="knop-licht" href="/vraag/" data-helder="verandert">Er verandert iets</a><a class="knop-licht" href="/vraag/" data-helder="betalen">Ik kan iets niet betalen</a><a class="knop-licht" href="/vraag/" data-helder>Iets anders</a></p></div></div>`;
+}
+
 // Spiekbriefje: de uitkomst op één A4 (printen of als pdf bewaren), zonder
 // account en zonder dat er iets naar een server gaat.
 function spiekbriefje(knop) {
@@ -469,7 +475,7 @@ function render(form, { focus = false } = {}) {
     uit.innerHTML = `<p class="melding">${T.vulInkomen}</p>`;
     return false;
   }
-  uit.innerHTML = reken[calc](d) + jaarstrookBlok(calc, d) + voorschotBlok(calc, d) + meerOverhouden(calc, d, perMaandVan(calc, d)) + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
+  uit.innerHTML = reken[calc](d) + jaarstrookBlok(calc, d) + voorschotBlok(calc, d) + meerOverhouden(calc, d, perMaandVan(calc, d)) + (TAAL === 'nl' ? helderBlok() : '') + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
   // Persoonlijke uitleg door een persona, direct onder de eerste uitkomst
   const eerste = uit.querySelector('.resultaat');
   if (eerste && RUW[calc]) {

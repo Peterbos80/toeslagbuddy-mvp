@@ -51,20 +51,6 @@ Je hebt alleen Node.js 20 of nieuwer nodig. Er zijn geen npm-pakketten nodig.
 
 **Aanbevolen: GitHub Pages met je TransIP-domein.** Dit is gratis en bij elke push naar `main` automatisch live. De stappen staan in [docs/hosting.md](docs/hosting.md).
 
-### Alternatief: TransIP-webhosting
-
-1. **Domein en hosting.** Koop bij TransIP een domein (bijvoorbeeld `toeslagbuddy.nl`) met een webhostingpakket. Zet SSL (Let's Encrypt) aan in het controlepaneel.
-2. **Domein instellen.** Zet je domein in `site.config.js` bij `url`.
-3. **SFTP-gegevens opzoeken.** Die staan in het controlepaneel bij je webhostingpakket (SFTP/SSH): server, gebruikersnaam en wachtwoord. De website-map is meestal `www`.
-4. **Uploaden.** Kies één van deze twee manieren.
-   - **Handmatig:**
-     ```bash
-     TRANSIP_HOST=… TRANSIP_USER=… TRANSIP_PASSWORD=… npm run deploy
-     ```
-     Dit vereist `lftp`. Je kunt ook de inhoud van `dist/` met FileZilla naar de map `www` slepen. Vergeet `.htaccess` niet: dat bestand is verborgen.
-   - **Automatisch bij elke push naar `main`:** zet in GitHub bij *Settings → Secrets and variables → Actions* de secrets `TRANSIP_HOST`, `TRANSIP_USER` en `TRANSIP_PASSWORD`. Als de map geen `www` heet, voeg dan ook `TRANSIP_REMOTE_DIR` toe.
-5. **Aanmelden bij Google.** Meld de site aan bij [Google Search Console](https://search.google.com/search-console) en dien `https://jouwdomein.nl/sitemap.xml` in.
-
 ## Geld verdienen instellen (`site.config.js`)
 
 - **Partnerlinks (affiliate).** Meld je aan bij Daisycon, TradeTracker en/of Awin. Zoek daar campagnes voor zorgverzekering, energie, internet en kinderopvang. Plak je trackinglinks bij `partners`. Blokken verschijnen automatisch onder de passende rekenuitkomst en zijn gemarkeerd als *partnerlink*.

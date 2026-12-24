@@ -1,0 +1,116 @@
+{
+  "bijgewerkt": "2026-12-24",
+  "uitleg": "Zakelijke doelgroepen, gewogen door de marktagent. 'waarde' is wat een klant per jaar kan opleveren en is overal een aanname tot er echte klanten zijn. Bij 'bewijs' controleert de marktagent elke week of de tekst nog op de bronpagina staat.",
+  "segmenten": [
+    {
+      "id": "kinderopvang",
+      "naam": "Kinderopvangorganisaties",
+      "behoefte": "Ouders vragen vóór de inschrijving wat de opvang netto kost. Een rekenhulp met het eigen uurtarief geeft meteen antwoord en scheelt telefoontjes.",
+      "product": "Rekenhulp kinderopvangtoeslag met eigen uurtarief op de eigen website",
+      "pagina": "/voor-organisaties/kinderopvang/",
+      "waarde": { "bedrag": 300, "soort": "aanname", "uitleg": "abonnement van € 25 per maand voor een versie in eigen huisstijl" },
+      "beslissnelheid": 0.8,
+      "route": "telefoon",
+      "register": "kinderopvang",
+      "bewijs": [
+        { "url": "https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2024/aanbod-kinderopvang-in-nederland-2017-2023/3-dynamiek-aanbieders-kinderopvang", "bewering": "2.115 aanbieders van kinderopvang in 2023", "zoek": "2[.\\s]?115" },
+        { "url": "https://www.partou.nl/rekentool", "bewering": "Grote ketens hebben zelf een rekentool; kleinere organisaties vaak niet", "zoek": "reken" }
+      ]
+    },
+    {
+      "id": "corporaties",
+      "naam": "Woningcorporaties",
+      "behoefte": "Huurders die hun huurtoeslag missen, lopen eerder huurachterstand op. Corporaties betalen al voor hulp die gemiste regelingen vindt.",
+      "product": "Snelcheck en brievenhulp voor huurders op de eigen website, met verwijzing vanuit huurincasso",
+      "pagina": "/voor-organisaties/",
+      "waarde": { "bedrag": 1200, "soort": "aanname", "uitleg": "ruim onder wat corporaties voor vergelijkbare hulp betalen" },
+      "beslissnelheid": 0.4,
+      "route": "telefoon",
+      "register": "corporaties",
+      "bewijs": [
+        { "url": "https://aedes.nl/schulden-en-armoede/de-voorzieningenwijzer", "bewering": "Corporaties betalen een licentie van ongeveer € 3.500 en € 1.000 per gemeente voor De VoorzieningenWijzer", "zoek": "3[.\\s]?500" }
+      ]
+    },
+    {
+      "id": "gemeenten",
+      "naam": "Gemeenten",
+      "behoefte": "Inwoners laten regelingen liggen. Gemeenten zoeken laagdrempelige hulpmiddelen die in begrijpelijke taal doorverwijzen.",
+      "product": "Snelcheck op de gemeentesite en uitleg bij brieven, later met de eigen gemeentelijke regelingen erin",
+      "pagina": "/voor-organisaties/",
+      "waarde": { "bedrag": 1500, "soort": "aanname", "uitleg": "inkoop onder de aanbestedingsdrempel" },
+      "beslissnelheid": 0.2,
+      "route": "telefoon",
+      "register": "gemeenten",
+      "bewijs": [
+        { "url": "https://www.binnenlandsbestuur.nl/sociaal/stimulansz/krimpen-aan-den-ijssel-blij-met-bereken-je-recht", "bewering": "Gemeenten kopen rekenhulpen voor inwoners in", "zoek": "Bereken Je Recht" }
+      ]
+    },
+    {
+      "id": "sociale-diensten",
+      "naam": "Kredietbanken en regionale sociale diensten",
+      "behoefte": "Bij elke intake moet worden nagegaan of iemand alle toeslagen krijgt. Dat gebeurt nu vaak met de hand.",
+      "product": "Cliëntenlijst controleren op gemiste toeslagen en te hoge voorschotten",
+      "pagina": "/hulpverleners/",
+      "waarde": { "bedrag": 948, "soort": "aanname", "uitleg": "€ 79 per maand" },
+      "beslissnelheid": 0.3,
+      "route": "telefoon",
+      "register": "sociale-diensten",
+      "bewijs": [
+        { "url": "https://organisaties.overheid.nl/archive/exportOO_gemeenschappelijke_regelingen.xml", "bewering": "Openbaar register van samenwerkende gemeenten", "zoek": "Kredietbank" }
+      ]
+    },
+    {
+      "id": "werkgevers",
+      "naam": "Werkgevers met veel lagere lonen",
+      "behoefte": "Geldzorgen bij personeel kosten verzuim. Een toeslagencheck is hulp die niets over de medewerker aan de werkgever vertelt.",
+      "product": "Snelcheck voor intranet en een uitlegpagina bij loonsverhoging",
+      "pagina": "/voor-organisaties/",
+      "waarde": { "bedrag": 600, "soort": "aanname", "uitleg": "jaarbedrag per werkgever" },
+      "beslissnelheid": 0.4,
+      "route": "inkomend",
+      "register": null,
+      "bewijs": [
+        { "url": "https://www.kvk.nl/personeel/zo-help-je-een-werknemer-met-geldzorgen/", "bewering": "Medewerkers met geldzorgen zijn vaker ziek en minder productief", "zoek": "geldzorgen" },
+        { "url": "https://www.wijzeringeldzaken.nl/pers/financieel-gezonde-werknemers/62-werkgevers-heeft-werknemers-met-financiele-problemen.pdf", "bewering": "62% van de werkgevers heeft werknemers met financiële problemen", "zoek": "" }
+      ]
+    },
+    {
+      "id": "bewindvoerders",
+      "naam": "Bewindvoerders en budgetcoaches",
+      "behoefte": "Jaarlijks per cliënt nagaan of alle toeslagen kloppen, en dat kunnen laten zien aan de rechtbank.",
+      "product": "Cliëntenlijst controleren op gemiste toeslagen en te hoge voorschotten",
+      "pagina": "/hulpverleners/",
+      "waarde": { "bedrag": 948, "soort": "aanname", "uitleg": "€ 79 per maand; let op: de branche zegt zelf dat de vergoeding te laag is" },
+      "beslissnelheid": 0.5,
+      "route": "branche",
+      "register": null,
+      "bewijs": [
+        { "url": "https://nos.nl/artikel/2506286-bewindvoerders-zelf-financieel-in-het-nauw-weiger-nieuwe-dossiers", "bewering": "Bewindvoerders zitten financieel krap: dat maakt een betaald abonnement moeilijker", "zoek": "ewindvoerder" }
+      ]
+    },
+    {
+      "id": "onderwijs",
+      "naam": "Mbo, hbo en universiteiten",
+      "behoefte": "Studenten met geldzorgen vallen vaker uit. Veel achttienjarigen weten niet dat ze zorgtoeslag kunnen krijgen.",
+      "product": "Snelcheck op de studentensite, met de pagina voor wie 18 wordt",
+      "pagina": "/voor-organisaties/",
+      "waarde": { "bedrag": 500, "soort": "aanname", "uitleg": "jaarbedrag per school" },
+      "beslissnelheid": 0.3,
+      "route": "telefoon",
+      "register": "onderwijs",
+      "bewijs": []
+    },
+    {
+      "id": "software",
+      "naam": "Softwareleveranciers (kinderopvang, bewind, HR, boekhouden)",
+      "behoefte": "Een actuele toeslagberekening zelf bijhouden kost elk jaar werk.",
+      "product": "Rekenhulp om in te bouwen, met elk jaar de officiële bedragen",
+      "pagina": "/voor-organisaties/",
+      "waarde": { "bedrag": 3000, "soort": "hypothese", "uitleg": "licentie voor één leverancier met veel klanten" },
+      "beslissnelheid": 0.3,
+      "route": "telefoon",
+      "register": null,
+      "bewijs": []
+    }
+  ]
+}

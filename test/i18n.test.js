@@ -184,7 +184,7 @@ test('build: taal, hreflang-paren wederzijds, x-default = Nederlands, canonical 
     const inhoud = readFileSync(f, 'utf8');
     const slug = slugVan(f);
     if (slug.startsWith('/social/')) continue; // intern contentoverzicht (noindex), geen sitepagina
-    if (slug.startsWith('/widget/snelcheck/')) continue; // losse snelcheck voor in een iframe op andere sites (noindex)
+    if (/^\/widget\/[^/]+\//.test(slug)) continue; // losse rekenhulpen voor in een iframe op andere sites (noindex)
     if (slug.startsWith('/vergelijker/')) continue; // venster met de partnervergelijker, alleen voor in ons eigen iframe (noindex)
     const lang = inhoud.match(/<html lang="(\w+)">/)[1];
     assert.equal(lang, slug.startsWith('/en/') ? 'en' : 'nl', slug);

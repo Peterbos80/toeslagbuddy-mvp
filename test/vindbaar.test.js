@@ -9,7 +9,7 @@ const cfg = { naam: 'ToeslagBuddy', url: 'https://www.voorbeeld.example', vindba
 test('robots.txt: alles open behalve de apps, AI-zoekrobots welkom, sitemap erbij', () => {
   const r = robotsTxt(cfg);
   assert.match(r, /User-agent: \*\nAllow: \/\nDisallow: \/beheer\//);
-  assert.match(r, /Disallow: \/widget\//);
+  assert.doesNotMatch(r, /Disallow: \/widget\//, 'de widgetpagina moet te vinden zijn');
   for (const robot of AI_ROBOTS) assert.ok(r.includes(`User-agent: ${robot}`), robot);
   assert.match(r, /Sitemap: https:\/\/www\.voorbeeld\.example\/sitemap\.xml/);
   assert.doesNotMatch(r, /Disallow: \/\n/);

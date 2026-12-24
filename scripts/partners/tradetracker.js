@@ -182,6 +182,7 @@ export function maakClient({ customerID, passphrase, haal = fetch, url = 'https:
     campagnes: (siteID, opties) => roep('getCampaigns', { affiliateSiteID: siteID, options: opties }, true),
     aanmelden: (siteID, campaignID) => roep('changeCampaignSubscription', { affiliateSiteID: siteID, campaignID, subscriptionAction: 'subscribe' }),
     afmelden: (siteID, campaignID) => roep('changeCampaignSubscription', { affiliateSiteID: siteID, campaignID, subscriptionAction: 'unsubscribe' }),
+    transacties: (siteID, opties) => roep('getConversionTransactions', { affiliateSiteID: siteID, options: opties }, true),
     feeds: (siteID) => roep('getFeeds', { affiliateSiteID: siteID, options: { assignmentStatus: 'accepted' } }, true),
   };
 }

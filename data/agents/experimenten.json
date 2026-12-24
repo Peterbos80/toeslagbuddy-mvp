@@ -1,0 +1,8 @@
+{
+  "bijgewerkt": "2026-12-24",
+  "uitleg": "Vragen die de groeiagent met tellingen beantwoordt. teller en noemer zijn patronen (regex) voor getelde gebeurtenissen in de eigen teller. minimaal = aantal keer dat de noemer geteld moet zijn voordat er een uitslag komt.",
+  "experimenten": [
+    { "id": "helder-gids", "vraag": "Maken mensen het gesprek met Helder af?", "teller": "^helder-gids-[a-z]+-klaar$", "noemer": "^helder-gids-[a-z]+$", "drempel": 0.4, "minimaal": 100 },
+    { "id": "check-naar-partner", "vraag": "Klikt minstens 3% na een berekening door naar een partner?", "teller": "^partner-", "noemer": "^event-(alles|zorg|huur|kgb|kot)", "drempel": 0.03, "minimaal": 300 }
+  ]
+}

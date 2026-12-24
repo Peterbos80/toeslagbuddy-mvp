@@ -1,0 +1,45 @@
+name: Apparaten (Safari, Firefox en Chrome)
+
+# Draait alle browsertests in de drie motoren die samen vrijwel elk toestel dekken:
+#   webkit   = Safari op iPhone, iPad en Mac (elke browser op een iPhone gebruikt deze)
+#   firefox  = Firefox
+#   chromium = Chrome, Edge, Samsung Internet, Opera (ook al vóór elke publicatie)
+# Publiceert niets. Gaat er iets stuk, dan staat dat hier rood.
+
+on:
+  schedule:
+    - cron: '40 3 * * 3' # elke woensdagochtend
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apparaten
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+    env:
+      TB_BROWSER: ${{ matrix.browser }}
+      TB_ZONDER_SUPABASE: 1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node build.js
+      - name: Schermmaten, toestellen en Helder
+        run: node --test --test-concurrency=1 test/e2e/apparaten.e2e.js
+      - name: Alle andere browsertests
+        if: always()
+        run: node --test --test-concurrency=2 $(ls test/e2e/*.e2e.js | grep -v apparaten)

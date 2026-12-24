@@ -9,7 +9,8 @@ import { createHash } from 'node:crypto';
 export const AI_ROBOTS = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'MistralAI-User', 'DuckAssistBot'];
 
 // Wat niemand hoeft te indexeren: de apps (persoonlijke gegevens in de browser) en beheer
-const DICHT = ['/beheer/', '/stijl/', '/widget/', '/vergelijker/'];
+// (de losse widgetvensters hebben zelf noindex; /widget/ is juist een pagina om te vinden)
+const DICHT = ['/beheer/', '/stijl/', '/vergelijker/'];
 
 const STAP3 = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/einde-salderen-thuisbatterij/', '/internet-en-mobiel-besparen/', '/verhuizen-checklist/', '/abonnementen-overzicht/', '/eigen-risico-berekenen/', '/warmterekening-niet-betalen/', '/noodfonds-energie/', '/laadpaal-vergoeding/', '/energiesubsidie/'];
 
@@ -35,7 +36,7 @@ export function llmsTxt(config, paginas, { gecontroleerd } = {}) {
     return lijst.length ? `## ${titel}\n\n${lijst.map(regel).join('\n')}\n` : '';
   };
   const is = (begin) => (p) => p.slug.startsWith(begin);
-  const bezet = ['/familie/', '/hulpverleners/', '/mijn-buddy/', '/herinneringen/', '/documentenkluis/', '/zzp', '/nieuws/', ...STAP3];
+  const bezet = ['/familie/', '/hulpverleners/', '/mijn-buddy/', '/herinneringen/', '/documentenkluis/', '/zzp', '/nieuws/', '/voor-organisaties/', '/widget/', ...STAP3];
   return `# ${config.naam}
 
 > Onafhankelijke Nederlandse site die huishoudens met een laag of middeninkomen helpt om meer over te houden, in drie stappen: (1) krijg wat je toekomt (toeslagen, kinderbijslag, regelingen van gemeente en zorg), (2) betaal niets terug (voorschot controleren) en (3) verlaag je vaste lasten (zorgverzekering, energie, internet en mobiel). Geen overheidssite. Bedragen en termijnen komen uit officiële bronnen (Belastingdienst, Dienst Toeslagen, CAK, Rijksoverheid) en staan met bronvermelding op de pagina.
@@ -46,6 +47,7 @@ ${groep('Stap 1 en 2: toeslagen berekenen en niet terugbetalen', (p) => !bezet.s
 ${groep('Stap 1: ouders en zorg (Wmo, verpleeghuis, zorgkosten)', (p) => is('/familie/')(p))}
 ${groep('Stap 3: vaste lasten omlaag', (p) => STAP3.includes(p.slug))}
 ${groep('Zzp, Mijn Buddy en hulpverleners', (p) => is('/zzp')(p) || is('/mijn-buddy/')(p) || is('/herinneringen/')(p) || is('/documentenkluis/')(p) || is('/hulpverleners/')(p))}
+${groep('Voor organisaties: gratis rekenhulpen op de eigen website', (p) => is('/voor-organisaties/')(p) || p.slug === '/widget/')}
 ## Optioneel
 
 - [Bronnen](${config.url}/bronnen/): alle officiële bronnen van de toeslagbedragen
