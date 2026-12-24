@@ -37,8 +37,12 @@ export function maakOpslag(sql) {
     async takenOver(uitvoerder) {
       return sql(`select id, sleutel, soort, agent, van, invoer, prioriteit, deadline, aangemaakt from agents.taken where status = 'open' and uitvoerder = ${q(uitvoerder)} order by prioriteit desc, id limit 40`);
     },
-    async afvinken(sleutels) {
-      return sleutels.length ? (await sql(`update agents.taken set status = 'klaar', afgerond = now(), resultaat = '{"samenvatting":"Gedaan door Claude","nieuw":1}' where status = 'open' and uitvoerder = 'claude' and sleutel in (select jsonb_array_elements_text(${j(sleutels)})) returning id`)).length : 0;
+    // Afgerond werk uit data/agents/klaar.json: een sleutel, of { sleutel, commit, wat }. De commit is nodig om te kunnen terugdraaien
+    async afvinken(lijst) {
+      const klaar = lijst.map((x) => (typeof x === 'string' ? { sleutel: x } : x)).filter((x) => x?.sleutel)
+        .map((x) => ({ sleutel: x.sleutel, commit: /^[0-9a-f]{7,40}$/.test(x.commit || '') ? x.commit : null, wat: String(x.wat || 'Gedaan door Claude').slice(0, 200) }));
+      return klaar.length ? (await sql(`update agents.taken t set status = 'klaar', afgerond = now(), resultaat = jsonb_strip_nulls(jsonb_build_object('samenvatting', x.wat, 'nieuw', 1, 'commit', x.commit))
+        from jsonb_to_recordset(${j(klaar)}) as x(sleutel text, commit text, wat text) where t.status = 'open' and t.uitvoerder = 'claude' and t.sleutel = x.sleutel returning t.id`)).length : 0;
     },
     async leads(lijst) {
       if (!lijst.length) return { nieuw: 0, bijgewerkt: 0 };

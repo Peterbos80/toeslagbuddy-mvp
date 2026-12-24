@@ -1,0 +1,18 @@
+{
+  "uitleg": "Elke functie van de site: wat hij de bezoeker belooft, op welke pagina's hij staat en waaraan je ziet dat iemand hem echt gebruikt. De productagent (agents/taken/product.js) beheert ze allemaal. 'gebruik' is een patroon op de namen van de eigen teller; zonder patroon wordt alleen bezoek geteld.",
+  "functies": [
+    { "id": "toeslagen", "naam": "Toeslagen berekenen", "belofte": "Zie in twee minuten waar je recht op hebt.", "paginas": ["/", "/zorgtoeslag-berekenen/", "/huurtoeslag-berekenen/", "/kindgebonden-budget-berekenen/", "/kinderopvangtoeslag-berekenen/", "/kinderbijslag-berekenen/", "/zzp-toeslagen/", "/toeslagpartner/", "/vermogensgrens-toeslagen/"], "gebruik": "^event-", "drempel": 0.1 },
+    { "id": "brief-uitleggen", "naam": "BriefBuddy: brief begrijpen", "belofte": "Snap wat een brief van je vraagt en wanneer.", "paginas": ["/brief-uitleggen/", "/brief-van-toeslagen/"], "gebruik": "^(briefbuddy|helder-brief)-", "drempel": 0.2 },
+    { "id": "brief-maken", "naam": "BriefBuddy: brief maken", "belofte": "Een nette brief voor bezwaar, uitstel of een betalingsregeling.", "paginas": ["/brief-maken/", "/toeslag-terugbetalen/"], "gebruik": "^(brief-gemaakt|briefbuddy-ai-gebruikt)", "drempel": 0.15 },
+    { "id": "helder", "naam": "Vraag het Helder", "belofte": "Stel je vraag en krijg een gecontroleerd antwoord.", "paginas": ["/vraag/"], "gebruik": "^(helder|chat-open)-", "drempel": 0.3 },
+    { "id": "kansen", "naam": "Kansencheck", "belofte": "Zie welke hulp en kortingen bij jou passen.", "paginas": ["/kansen/", "/alle-regelingen/", "/regelingen-laag-inkomen/"], "gebruik": "^kansencheck", "drempel": 0.2 },
+    { "id": "gemeente", "naam": "Hulp van je gemeente", "belofte": "Vul je postcode in en zie de lokale regelingen.", "paginas": ["/regelingen-gemeente/"], "gebruik": "^gemeente-", "drempel": 0.3 },
+    { "id": "energie", "naam": "Energie en warmte", "belofte": "Een lagere rekening, en hulp als je niet kunt betalen.", "paginas": ["/energie-besparen/", "/warmterekening-niet-betalen/", "/noodfonds-energie/", "/energiesubsidie/", "/laadpaal-vergoeding/", "/einde-salderen-thuisbatterij/"], "gebruik": "^(rekenhulp-|noodfonds-|brief-gemaakt|vergelijker-energie|event-)", "drempel": 0.1 },
+    { "id": "vaste-lasten", "naam": "Vaste lasten verlagen", "belofte": "Zie wat je kunt besparen op internet, mobiel, zorgverzekering en abonnementen.", "paginas": ["/besparen/", "/internet-en-mobiel-besparen/", "/zorgverzekering-overstappen/", "/abonnementen-overzicht/", "/eigen-risico-berekenen/"], "gebruik": "^(partner-|vergelijker-|event-)", "drempel": 0.05 },
+    { "id": "familie", "naam": "Ouders en zorg", "belofte": "Hulp bij geld en regelingen voor je ouders.", "paginas": ["/familie/*"], "gebruik": "^event-", "drempel": 0.05 },
+    { "id": "buddy", "naam": "Mijn Buddy", "belofte": "Je lijstje: wat moet je nog regelen, en wanneer.", "paginas": ["/mijn-buddy/", "/documentenkluis/", "/herinneringen/"], "gebruik": "", "drempel": 0 },
+    { "id": "nieuws", "naam": "Nieuws: geldt dit voor mij?", "belofte": "Weet meteen of een verandering jou raakt.", "paginas": ["/nieuws/", "/toeslagen-2027/", "/hoger-inkomen-toeslag/"], "gebruik": "^impact-inkomen-", "drempel": 0.05 },
+    { "id": "hulpverleners", "naam": "Voor hulpverleners", "belofte": "Mist je cliënt geld, of dreigt een terugbetaling?", "paginas": ["/hulpverleners/"], "gebruik": "", "drempel": 0 },
+    { "id": "organisaties", "naam": "Voor organisaties", "belofte": "Een gratis rekenhulp op je eigen site.", "paginas": ["/voor-organisaties/*", "/widget/"], "gebruik": "", "drempel": 0 }
+  ]
+}

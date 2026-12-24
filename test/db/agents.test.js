@@ -8,6 +8,7 @@ import { maakOpslag } from '../../agents/opslag.js';
 import { draai, voerUit } from '../../agents/orkestrator.js';
 import { TAKEN } from '../../agents/register.js';
 import { inzichten } from '../../agents/taken/inzichten.js';
+import { effect, functies, leren, verbeteren } from '../../agents/taken/product.js';
 import { meten } from '../../agents/taken/cijfers.js';
 
 let db, opslag;
@@ -179,19 +180,34 @@ test('teller en verbetercirkel: tellen, kans zien, verbeteren, effect meten en t
   await db.sql(`insert into agents.teller (dag, soort, naam, pagina, aantal) select current_date - d, x.soort, x.naam, x.pagina, x.n from generate_series(1, 27) d,
     (values ('pagina', '/huur/', '', 40), ('bron', 'google', '/huur/', 30), ('gebeurtenis', 'start-huur', '/huur/', 20), ('gebeurtenis', 'event-huur', '/huur/', 4), ('gebeurtenis', 'partner-energie', '/huur/', 2), ('pagina', '/weg/', '', 40)) x (soort, naam, pagina, n)`);
   await db.sql(`insert into agents.teller values (current_date - 1, 'gebeurtenis', 'niet-gevonden', '/oud-adres/', 9)`);
-  let u = await inzichten(ctx());
-  assert.deepEqual(u.vervolg.map((v) => v.sleutel), ['weg:/oud-adres/', 'inzicht:afmaken:/huur/']);
-  assert.match(u.vervolg[1].invoer.reden, /20% rondt af, doel 50%/);
-
-  // Twintig dagen geleden verbeterd, daarna ging het slechter → opdracht om terug te draaien, één keer
+  // De lus: meten → kiezen → (bouwen) → effect meten → terugdraaien → leren
+  const nu = () => ctx({ nu: new Date() });
+  let u = await inzichten(nu());
+  assert.deepEqual(u.vervolg.map((v) => v.sleutel), [`weg:/oud-adres/:${new Date().toISOString().slice(0, 7)}`]);
+  u = await verbeteren(nu());
+  const [v] = u.vervolg;
+  assert.equal(u.vervolg.length, 1, 'één verbetering per pagina tegelijk');
+  assert.equal(v.invoer.pagina, '/huur/');
+  assert.equal(v.invoer.maat, 'afmaken');
+  assert.match(v.invoer.reden, /20% rondt af, doel 50%\. Aanpak '/);
   await opslag.taken(u.vervolg);
-  await db.sql(`update agents.taken set status = 'klaar', afgerond = now() - interval '14 days' - interval '26 hours' where sleutel = 'inzicht:afmaken:/huur/'`);
-  await db.sql(`update agents.teller set aantal = 1 where naam = 'event-huur' and dag > current_date - 15`);
-  u = await inzichten(ctx());
-  assert.equal(u.vervolg[0].sleutel, 'terug:afmaken:/huur/');
-  assert.match(u.vervolg[0].invoer.reden, /van 20% naar 5%/);
-  u = await inzichten(ctx());
-  assert.ok(!u.vervolg.some((v) => v.sleutel.startsWith('terug:')));
+  assert.equal((await verbeteren(nu())).vervolg.length, 0, 'niet dubbel zolang hij openstaat');
+
+  // Bijna drie weken geleden verbeterd, daarna ging het slechter → opdracht om terug te draaien, één keer
+  await db.sql(`update agents.taken set status = 'klaar', resultaat = '{"commit":"abc1234"}', afgerond = now() - interval '16 days' where sleutel = '${v.sleutel}'`);
+  await db.sql(`update agents.teller set aantal = 1 where naam = 'event-huur' and dag > current_date - 16`);
+  u = await effect(nu());
+  assert.equal(u.vervolg.length, 1);
+  assert.equal(u.vervolg[0].soort, 'product.terugdraaien');
+  assert.match(u.vervolg[0].invoer.reden, /ging van 20% naar 5%/);
+  assert.equal(u.vervolg[0].invoer.commit, 'abc1234');
+  assert.equal((await effect(nu())).vervolg.length, 0);
+  // Daarna kiest de lus een andere aanpak voor die pagina, en het beheer ziet het oordeel per functie
+  await inzichten(nu());
+  const opnieuw = (await verbeteren(nu())).vervolg.find((x) => x.invoer.pagina === '/huur/');
+  if (opnieuw) assert.notEqual(opnieuw.invoer.aanpak, v.invoer.aanpak, 'niet twee keer dezelfde aanpak');
+  assert.match((await leren(nu())).samenvatting, /Tempo \d per week/);
+  assert.match((await functies(nu())).samenvatting, /functies beoordeeld/);
 
   // Meten zet de tellingen om in bezoeken; het beheerscherm toont ze
   const m = await meten(ctx({ nu: new Date() }));
@@ -199,7 +215,11 @@ test('teller en verbetercirkel: tellen, kans zien, verbeteren, effect meten en t
   const baas = await db.gebruiker('telbaas@x.nl');
   await db.sql(`insert into public.beheerders (user_id) values ('${baas.id}')`);
   await db.sql(`insert into auth.mfa_factors (user_id, status) values ('${baas.id}', 'verified')`);
-  const b = (await db.als({ ...baas, aal: 'aal2' }, 'select public.beheer_agents() as d'))[0].d.bezoek;
+  const alles = (await db.als({ ...baas, aal: 'aal2' }, 'select public.beheer_agents() as d'))[0].d;
+  assert.ok(alles.verbeteren.functies.kaart.length > 10);
+  assert.deepEqual([alles.verbeteren.effecten.length, alles.verbeteren.effecten[0].uitkomst], [1, 'slechter']);
+  assert.ok(alles.verbeteren.lus.perWeek >= 1);
+  const b = alles.bezoek;
   assert.deepEqual([Number(b.vandaag), Number(b.gisteren), b.bronnen[0].naam], [1, 30, 'google']);
 });
 
@@ -224,7 +244,7 @@ test('afgeschermd: bezoekers en gewone gebruikers kunnen nergens bij; de beheerd
   await assert.rejects(db.als(baas, 'select public.beheer_agents()'), /geen_beheerder/, 'zonder tweede stap niet');
   const sterk = { ...baas, aal: 'aal2' };
   const d = (await db.als(sterk, 'select public.beheer_agents() as d'))[0].d;
-  assert.ok(d.leads.length > 2 && d.rapport.tekst.length > 200 && d.agents.length === 7);
+  assert.ok(d.leads.length > 2 && d.rapport.tekst.length > 200 && d.agents.length === 8, JSON.stringify([d.leads.length, d.rapport.tekst.length, d.agents.map((a) => a.agent)]));
   assert.equal(d.leads[0].status, 'interesse', 'lopende kansen bovenaan');
   const id = (await db.sql(`select id from agents.leads where sleutel = 'opvang0.nl'`))[0].id;
   await db.als(sterk, `select public.beheer_lead_zetten(${id}, 'uitgeschreven', 'Heeft al iets')`);

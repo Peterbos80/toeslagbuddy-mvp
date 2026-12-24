@@ -10,7 +10,8 @@ import { magLezen, productfit, contactpagina } from '../agents/taken/leads.js';
 import { voorspel } from '../agents/taken/cijfers.js';
 import { uitslag } from '../agents/taken/groei.js';
 import { voorstel, mail } from '../agents/taken/verkoop.js';
-import { vindKansen, effect } from '../agents/taken/inzichten.js';
+import { vindKansen } from '../agents/taken/inzichten.js';
+import { effect } from '../agents/lus.js';
 import { bronVan, schoonPad, haakIn } from '../public/js/teller.js';
 import { tradetracker, maakVerstuurder } from '../agents/draai.js';
 
@@ -24,7 +25,7 @@ test('register: elke taak hoort bij één agent, heeft een uitvoerder, een ritme
     assert.ok(t.elk > 0 && t.max >= t.elk && t.klaar.length > 20, soort);
     assert.ok(magZelf(t.actie), `${soort} mag zonder toestemming`);
   }
-  assert.equal(Object.keys(AGENTS).length, 8);
+  assert.equal(Object.keys(AGENTS).length, 9);
   for (const a of Object.keys(AGENTS)) if (a !== 'orkestrator') assert.ok(Object.values(TAKEN).some((t) => t.agent === a), a);
 });
 

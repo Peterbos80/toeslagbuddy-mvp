@@ -2,7 +2,7 @@
 //   node agents/draai.js            normale run
 //   node agents/draai.js --rapport  ook meteen het weekrapport maken
 // De logs van deze repository zijn openbaar: hier verschijnen alleen aantallen.
-import { readFileSync, existsSync } from 'node:fs';
+import { appendFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { maakApi } from '../scripts/supabase-installeren.js';
 import { maakClient } from '../scripts/partners/tradetracker.js';
@@ -93,4 +93,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const m of stand.mislukt) console.log(`✗ ${m.soort}`);
   console.log(`Weekrapport: ${stand.rapport ? `${stand.rapport.week} gemaakt` : 'niet aan de beurt'}`);
   console.log(`Opdrachtenbord: ${await werkBordBij(bordMarkdown(stand, nu))} (${stand.bord.length} open)`);
+  // Eén verbetering per run automatisch terugdraaien (agents.yml, taak 'terugdraaien')
+  const terug = stand.bord.find((t) => t.soort === 'product.terugdraaien' && /^[0-9a-f]{7,40}$/.test(t.invoer?.commit || ''));
+  if (terug && process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `terug=${JSON.stringify({ sleutel: terug.sleutel, commit: terug.invoer.commit })}\n`);
 }

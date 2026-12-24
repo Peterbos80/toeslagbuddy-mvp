@@ -4,11 +4,11 @@ Doel: € 20.000 omzet per jaar, met hoogstens 30 tot 60 minuten werk per week v
 
 ## In het kort
 
-Drie keer per dag (07:07, 11:07 en 15:07 UTC) start GitHub `.github/workflows/agents.yml`. De orkestrator kijkt wat aan de beurt is, verdeelt het werk over zeven agents, keurt wat zij opleveren en geeft vervolgwerk door. Op maandag gaat er één weekrapport naar info@toeslagbuddy.nl. Alles staat ook in /beheer/.
+Drie keer per dag (07:07, 11:07 en 15:07 UTC) start GitHub `.github/workflows/agents.yml`. De orkestrator kijkt wat aan de beurt is, verdeelt het werk over acht agents, keurt wat zij opleveren en geeft vervolgwerk door. Op maandag gaat er één weekrapport naar info@toeslagbuddy.nl. Alles staat ook in /beheer/.
 
 | Laag | Wat | Tokens |
 |---|---|---|
-| Vast werk | Zeven agents met vaste regels in GitHub Actions | 0 |
+| Vast werk | Acht agents met vaste regels in GitHub Actions | 0 |
 | Denkwerk | De dagelijkse werksessie van Claude: pagina's schrijven, storingen herstellen, kansen beoordelen | ja, alleen als er opdrachten op het bord staan |
 | Beslissen | De eigenaar: contracten, geld, betaalde diensten. Bellen mag, hoeft niet | – |
 
@@ -53,7 +53,23 @@ Reclame per e-mail mag alleen met toestemming vooraf (Telecommunicatiewet, artik
 
 De eigen teller (`public/js/teller.js` → `agents.teller`) bewaart dagtotalen: pagina, herkomst (alleen de domeinnaam), telefoon of computer, rekenhulp begonnen en afgerond, partnerklik, fouten, laadsnelheid. Geen cookies, geen IP-adres, nooit wat iemand invult. Totalen blijven 400 dagen staan.
 
-`cijfers.inzichten` kijkt elke week waar bezoekers afhaken, welke pagina's fouten geven of traag zijn en welke vragen Helder niet kan beantwoorden. Daaruit komen hoogstens drie verbeteropdrachten per week. Veertien dagen na een verbetering vergelijkt hij voor en na. Werd het slechter, dan komt er een opdracht om het terug te draaien.
+`cijfers.inzichten` kijkt elke week waar bezoekers afhaken, welke pagina's fouten geven of traag zijn en welke adressen niet bestaan. Wat daarmee gebeurt, regelt de verbeterlus.
+
+## De zelfverbeterende lus
+
+De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert alle functies in `data/agents/functies.json`. Hij werkt in een kring:
+
+1. **Meten.** Elke functie krijgt elke week een oordeel: groeit, houden, verbeteren, krimpt, sluimert of te vroeg. Een doel is wat onze eigen betere pagina's halen, zodra er vijf gemeten zijn.
+2. **Kiezen.** De beste kansen worden opdrachten, elk met één aanpak uit `data/agents/aanpakken.json`. De aanpak die het vaakst hielp gaat voor; af en toe probeert hij een andere.
+3. **Bouwen en testen.** De dagelijkse werksessie van Claude voert de opdracht uit, één commit per verbetering. Publiceren kan alleen als alle tests groen zijn.
+4. **Effect meten.** Na 14 dagen (bij weinig bezoek na 28 of 42) vergelijkt hij voor en na, gecorrigeerd voor wat de rest van de site deed. Hij kijkt ook of iets anders op die pagina slechter werd.
+5. **Houden of terugdraaien.** Slechter? Dan haalt GitHub de wijziging er zelf weer uit (`agents/terugdraaien.js`): `git revert`, alle tests, publiceren. Zonder AI. Botst het met later werk, dan komt het op het bord.
+6. **Leren.** Elke uitslag telt mee voor de volgende keuze.
+7. **Zichzelf bijstellen.** Elke week kijkt de lus naar zijn eigen resultaten: gaat er veel mis, dan rustiger; helpt er veel, dan sneller (0 tot 3 per week). Werkt voor een maat geen enkele aanpak, dan vraagt hij om nieuwe ideeën, en die komen in de lijst.
+
+**Grenzen.** De lus verandert nooit rekenregels, officiële bedragen, privacy, veiligheid, geld, de database, automatiseringen, de tests die dat bewaken of zijn eigen regels. Dat staat vast in `buitenGrens()` en wordt getest. Controleren kan met `node agents/terugdraaien.js --controleer <commit>`.
+
+**Eerlijk.** Zonder genoeg bezoek zegt de lus 'te vroeg' en verandert hij niets. Bij ongeveer 100 weergaven van een pagina in vier weken komt de eerste opdracht.
 
 ## Waar staat wat
 
@@ -65,7 +81,8 @@ De eigen teller (`public/js/teller.js` → `agents.teller`) bewaart dagtotalen: 
 
 1. Lees het issue *Agents: opdrachtenbord*. Staat er niets, dan is er geen werk.
 2. Voer de opdrachten uit, hoogste eerst.
-3. Zet de sleutel in `data/agents/klaar.json`. De volgende run vinkt hem af.
+3. Een verbetering (`verbeter:…`) is precies één commit, met alleen de genoemde aanpak op de genoemde pagina, binnen de grenzen van de lus.
+4. Zet in `data/agents/klaar.json` de sleutel, bij een verbetering als `{ "sleutel": "…", "commit": "…", "wat": "…" }`. De volgende run vinkt hem af. Zonder commit kan een verbetering niet vanzelf worden teruggedraaid.
 
 ## Tokens en kosten
 
@@ -76,7 +93,7 @@ De eigen teller (`public/js/teller.js` → `agents.teller`) bewaart dagtotalen: 
 
 | Fase | Wat | Status |
 |---|---|---|
-| 1 | Kern, takenlijst, zeven agents, database, weekrapport, tests | gebouwd |
+| 1 | Kern, takenlijst, agents, database, weekrapport, tests | gebouwd |
 | 2 | Pagina's en rekenhulp voor organisaties, mailreeks met toestemming, afmelden | gebouwd |
 | 3 | Eigen teller, inzichten en effectmeting | gebouwd |
 | 4 | Eerste echte runs: registers en bronnen controleren, drempels bijstellen | loopt |

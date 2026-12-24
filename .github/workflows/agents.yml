@@ -1,7 +1,7 @@
 name: AI-agentorganisatie
 
-# Elke dag: de orkestrator verdeelt het werk over zeven agents (markt, leads, groei,
-# verkoop, partners, cijfers en techniek). Uitleg: docs/agents.md.
+# Elke dag: de orkestrator verdeelt het werk over acht agents (markt, leads, groei,
+# verkoop, partners, cijfers, product en techniek). Uitleg: docs/agents.md.
 # Kost niets: vaste regels in GitHub Actions en de bestaande gratis database.
 # De logs zijn openbaar en tonen alleen aantallen; alles over organisaties en
 # omzet staat in de afgeschermde database en in /beheer/.
@@ -29,6 +29,8 @@ jobs:
   orkestrator:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      terug: ${{ steps.agents.outputs.terug }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -44,6 +46,7 @@ jobs:
           node build.js
           node scripts/behoefte.js > /dev/null || true
       - name: Agents
+        id: agents
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
@@ -53,3 +56,35 @@ jobs:
           TRADETRACKER_SITE_ID: ${{ secrets.TRADETRACKER_SITE_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node agents/draai.js ${{ inputs.rapport && '--rapport' || '' }}
+
+  # Een verbetering die aantoonbaar slechter werkte, gaat er vanzelf weer uit: git revert,
+  # alle tests, en alleen als alles groen is naar de site. Lukt dat niet, dan blijft de
+  # opdracht op het bord staan. Grenzen: buitenGrens() in agents/lus.js.
+  terugdraaien:
+    needs: orkestrator
+    if: needs.orkestrator.outputs.terug != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: claude/toeslagbuddy-mvp
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Terugdraaien en testen
+        env:
+          TERUG: ${{ needs.orkestrator.outputs.terug }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node agents/terugdraaien.js "$TERUG" || { [ $? -eq 2 ] && exit 0; exit 1; }
+          git pull -q --rebase origin claude/toeslagbuddy-mvp && git push -q origin HEAD:claude/toeslagbuddy-mvp
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" -f ref=claude/toeslagbuddy-mvp

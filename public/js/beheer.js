@@ -277,12 +277,27 @@ function renderAgents(d) {
     el('details', {}, el('summary', {}, 'Meest bekeken en waar bezoekers vandaan komen'), top('Pagina', b.paginas, (n) => n), top('Herkomst', b.bronnen, (n) => n)));
   vak.replaceChildren(
     bezoek,
+    verbeterlus(d.verbeteren),
     ...besluiten,
     d.rapport ? el('details', { open: '' }, el('summary', {}, `Weekrapport ${d.rapport.week}`), el('p', { class: 'bericht-tekst', 'data-weekrapport': '' }, d.rapport.tekst)) : el('p', { class: 'subtiel' }, 'Het eerste weekrapport komt maandag.'),
     el('p', {}, `${totaal} organisaties in de administratie. Hieronder staan de ${eerst.length} waar nu iets mee kan.`),
     ...(eerst.length ? eerst.map(lead) : [el('p', { class: 'subtiel' }, 'Nog geen leads met een voorstel.')]),
     d.agents.length ? scrollVak('Agents', tabel(['Agent', 'Klaar (7 dagen)', 'Mislukt', 'Open', 'Laatst'], d.agents.map((a) => [a.agent, String(a.klaar), String(a.mislukt), String(a.open), a.laatst ? datumNl(a.laatst, true) : '–']), 'Werk per agent')) : null,
   );
+}
+
+// De zelfverbeterende lus: hoe doet elke functie het, wat loopt er en wat hielp
+const FUNCTIE_STATUS = { groeit: ['Groeit', 'badge-groen'], houden: ['Goed', 'badge-groen'], verbeteren: ['Verbeteren', 'badge-geel'], krimpt: ['Krimpt', 'badge-geel'], sluimert: ['Sluimert', 'badge-geel'], 'te-vroeg': ['Te vroeg', 'badge-grijs'] };
+const UITSLAG = { beter: 'Hielp', slechter: 'Slechter, teruggedraaid', 'geen-verschil': 'Geen verschil', 'te-weinig': 'Te weinig bezoek' };
+function verbeterlus(v) {
+  if (!v?.functies?.kaart?.length) return el('p', { class: 'subtiel' }, 'De verbeterlus heeft nog geen functies beoordeeld.');
+  const kaart = v.functies.kaart, bezig = v.bezig || [], effecten = v.effecten || [];
+  return el('details', { 'data-verbeterlus': '' },
+    el('summary', {}, `Verbeterlus: ${kaart.length} functies, ${bezig.length} ${bezig.length === 1 ? 'opdracht' : 'opdrachten'} open`),
+    v.lus ? el('p', {}, `Tempo: ${v.lus.perWeek} per week. ${v.lus.reden}`) : null,
+    scrollVak('Functies', tabel(['Functie', 'Oordeel', 'Weergaven (28 dagen)', 'Gebruikt', 'Waarom'], kaart.map((f) => [f.naam, (FUNCTIE_STATUS[f.status] || [f.status])[0], String(f.bezoek), f.gebruik === null ? '–' : String(f.gebruik), f.reden]), 'Oordeel per functie')),
+    bezig.length ? el('ul', {}, ...bezig.map((b) => el('li', {}, el('strong', {}, b.titel), ` ${b.reden || ''}`))) : null,
+    effecten.length ? scrollVak('Uitslagen', tabel(['Pagina', 'Aanpak', 'Uitslag', 'Dagen gemeten'], effecten.map((e) => [e.pagina, e.aanpak || '–', UITSLAG[e.uitkomst] || e.uitkomst, String(e.dagen || '–')]), 'Uitslagen van verbeteringen')) : null);
 }
 
 const BO_STATUS = { zichtbaar: ['Zichtbaar', 'badge-groen'], wacht: ['Wacht op lezen', 'badge-geel'], verborgen: ['Tekst verborgen', 'badge-grijs'] };

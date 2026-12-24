@@ -18,6 +18,7 @@ export const AGENTS = {
   verkoop: { naam: 'Sales', doel: 'Van eerste interesse tot klant: aanvragen, voorstellen en opvolging.' },
   partners: { naam: 'Partnership', doel: 'Vindt partners en houdt bij welke onderwerpen nog geen partner hebben.' },
   cijfers: { naam: 'Revenue & Analytics', doel: 'Meet wat er gebeurt, maakt een eerlijke prognose en leert wat werkt.' },
+  product: { naam: 'Product & Improvement', doel: 'Beheert elke functie van de site: kiest verbeteringen, meet of ze hielpen, draait terug wat slechter werd en leert daarvan.' },
   techniek: { naam: 'Automation & Technical', doel: 'Bewaakt automatiseringen, gegevenskwaliteit en gratis limieten.' },
 };
 
@@ -38,8 +39,12 @@ export const TAKEN = {
   'partners.kansen': { agent: 'partners', elk: 14, max: 42, waarde: 6, kans: 0.4, minuten: 1, risico: 0, actie: 'onderzoek', klaar: 'Elke kans heeft een model, een bron en een volgende stap.' },
   'cijfers.meten': { agent: 'cijfers', elk: 1, max: 1, waarde: 9, kans: 1, minuten: 1, risico: 0, actie: 'meten', klaar: 'Alleen getelde waarden heten meting; ontbrekende bronnen staan als ontbrekend.' },
   'cijfers.prognose': { agent: 'cijfers', elk: 7, max: 7, waarde: 6, kans: 1, minuten: 1, risico: 0, actie: 'meten', klaar: 'Een prognose is een bandbreedte met het aantal dagen meting erbij, of zegt dat er te weinig gegevens zijn.' },
-  'cijfers.inzichten': { agent: 'cijfers', elk: 7, max: 7, waarde: 9, kans: 0.6, minuten: 1, risico: 0, actie: 'meten', klaar: 'Hoogstens drie verbeteringen per week, elk met een gemeten reden; na twee weken blijkt of het hielp.' },
+  'cijfers.inzichten': { agent: 'cijfers', elk: 7, max: 7, waarde: 9, kans: 0.6, minuten: 1, risico: 0, actie: 'meten', klaar: 'Elke kans heeft een gemeten reden en genoeg tellingen; hoogstens één per pagina.' },
   'cijfers.leren': { agent: 'cijfers', elk: 7, max: 7, waarde: 7, kans: 0.6, minuten: 1, risico: 0, actie: 'meten', klaar: 'Een doelgroep of kanaal heet pas een meting vanaf tien reacties; anders hypothese.' },
+  'product.effect': { agent: 'product', elk: 1, max: 1, waarde: 9, kans: 0.7, minuten: 1, risico: 0, actie: 'meten', klaar: 'Voor en na vergeleken met de rest van de site; slechter leidt altijd tot terugdraaien.' },
+  'product.leren': { agent: 'product', elk: 7, max: 7, waarde: 7, kans: 0.6, minuten: 1, risico: 0, actie: 'meten', klaar: 'Tempo, ondergrens en gewichten volgen uit de eigen uitslagen, met de reden erbij.' },
+  'product.verbeteren': { agent: 'product', elk: 7, max: 7, waarde: 6, kans: 0.6, minuten: 1, risico: 0, actie: 'inhoud', klaar: 'Nooit meer opdrachten dan het tempo toelaat, elk met één aanpak die op die pagina nog niet is geprobeerd.' },
+  'product.functies': { agent: 'product', elk: 7, max: 7, waarde: 5, kans: 0.6, minuten: 1, risico: 0, actie: 'meten', klaar: 'Elke functie heeft een oordeel met reden; zonder genoeg gegevens heet dat te vroeg.' },
   'techniek.workflows': { agent: 'techniek', elk: 1, max: 2, waarde: 7, kans: 0.5, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Elke mislukte automatisering van de laatste twee dagen heeft een opdracht.' },
   'techniek.limieten': { agent: 'techniek', elk: 1, max: 3, waarde: 8, kans: 0.3, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Bij 80% van een gratis limiet stopt het verzamelen vanzelf en staat het in het rapport.' },
   'techniek.gegevens': { agent: 'techniek', elk: 7, max: 14, waarde: 4, kans: 0.3, minuten: 1, risico: 0, actie: 'bewaken', klaar: 'Geen leads zonder bron, geen persoonsgegevens, geen dubbele organisaties.' },

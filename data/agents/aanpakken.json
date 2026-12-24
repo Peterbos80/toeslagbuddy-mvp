@@ -1,0 +1,42 @@
+{
+  "uitleg": "Manieren om een pagina te verbeteren, per maat. De productagent kiest de aanpak die tot nu toe het vaakst hielp en probeert af en toe een andere. Werkt er voor een maat niets, dan vraagt hij om nieuwe aanpakken; die komen hier bij.",
+  "aanpakken": {
+    "afmaken": [
+      { "id": "minder-velden", "doe": "Haal vragen weg of zet ze achter 'meer opties', zolang de uitkomst gelijk blijft." },
+      { "id": "uitleg-bij-veld", "doe": "Zet bij elk lastig veld waar je het antwoord vindt, met een voorbeeld." },
+      { "id": "tussenstand", "doe": "Laat al een voorlopige uitkomst zien zodra dat kan." },
+      { "id": "mild-bij-fouten", "doe": "Accepteer meer schrijfwijzen en leg bij een fout uit wat er wel kan." }
+    ],
+    "starten": [
+      { "id": "formulier-hoger", "doe": "Zet het eerste veld in beeld zonder te scrollen, ook op een telefoon." },
+      { "id": "uitkomst-tonen", "doe": "Laat boven het formulier een voorbeeld van de uitkomst zien." },
+      { "id": "kortere-inleiding", "doe": "Maak de inleiding hoogstens twee zinnen." },
+      { "id": "duidelijke-knop", "doe": "Zeg op de knop wat je krijgt, niet wat je doet." }
+    ],
+    "partner": [
+      { "id": "na-de-uitkomst", "doe": "Zet de partnerplek direct onder de uitkomst of het antwoord." },
+      { "id": "bedrag-noemen", "doe": "Noem het eerlijke, onderbouwde voordeel in de titel." },
+      { "id": "minder-keuzes", "doe": "Laat één partner zien in plaats van meerdere." },
+      { "id": "eerst-uitleg", "doe": "Leg eerst onafhankelijk uit waar je op moet letten." }
+    ],
+    "gelezen": [
+      { "id": "antwoord-eerst", "doe": "Geef het antwoord in de eerste twee zinnen." },
+      { "id": "korter", "doe": "Haal een derde van de tekst weg en houd de bronnen." },
+      { "id": "tussenkoppen", "doe": "Maak van elke tussenkop de vraag die iemand heeft." },
+      { "id": "volgende-stap", "doe": "Zet halverwege een duidelijke volgende stap of rekenhulp." }
+    ],
+    "snelheid": [
+      { "id": "later-laden", "doe": "Laad scripts en beelden pas als ze nodig zijn." },
+      { "id": "kleinere-beelden", "doe": "Maak beelden kleiner en geef ze vaste afmetingen." },
+      { "id": "minder-script", "doe": "Haal ongebruikte code van deze pagina." }
+    ],
+    "fouten": [
+      { "id": "oorzaak", "doe": "Zoek de oorzaak, herstel die en schrijf er een test bij." }
+    ],
+    "daling": [
+      { "id": "bijwerken", "doe": "Werk bedragen, datums en titel bij en controleer de bron." },
+      { "id": "titel", "doe": "Laat titel en omschrijving aansluiten op wat mensen nu zoeken." },
+      { "id": "links", "doe": "Verwijs vanaf drie goed bezochte pagina's naar deze pagina." }
+    ]
+  }
+}

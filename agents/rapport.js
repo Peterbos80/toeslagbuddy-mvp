@@ -17,6 +17,8 @@ export async function maakRapport({ opslag, nu }, { week, mail = true }) {
   const omzet = Number((await sql(`select coalesce(sum(waarde), 0)::float as n from agents.metingen where maat = 'commissie' and dag > current_date - 7`))[0].n);
   const gelezen = (await sql(`select 1 as x from agents.metingen where maat = 'omzetbron' and dag > current_date - 7 limit 1`)).length > 0;
   const effecten = await opslag.geheugen('effecten', []);
+  const lus = await opslag.geheugen('lus', null);
+  const kaart = (await opslag.geheugen('functies', {})).kaart || [];
   const bronnen = await sql(`select kanaal, sum(waarde)::int as n from agents.metingen where maat = 'verwijzer' and dag > current_date - 8 group by kanaal order by n desc limit 5`);
   const bezoek = (await sql(`select coalesce(sum(waarde), 0)::int as n, count(*)::int as dagen from agents.metingen where maat = 'bezoeken' and dag > current_date - 8`))[0];
   const per = await sql(`select agent, count(*) filter (where status = 'klaar')::int as klaar, count(*) filter (where status = 'mislukt')::int as mis, count(*) filter (where status = 'klaar' and coalesce((resultaat->>'nieuw')::numeric, 0) > 0)::int as raak from agents.taken where coalesce(afgerond, now()) > now() - interval '7 days' and uitvoerder = 'automaat' group by agent order by agent`);
@@ -44,7 +46,7 @@ ${lijst(nieuw.filter((n) => n.gevonden || n.goed).map((n) => `${n.segment}: ${n.
 6. Verkoopkansen (bel deze eerst)
 ${lijst(top.map((t) => `${t.organisatie} (${t.segment}, score ${t.score}) ${t.contactroute || ''}`))}${opv?.stil && Object.keys(opv.stil).length ? `\n- Blijft liggen: ${Object.entries(opv.stil).map(([k, n]) => `${n}× ${k}`).join(', ')}` : ''}
 7. Partnerkansen: ${partner} organisaties. Partnerlinks voor ${(dekking?.heeft || []).join(', ') || 'nog niets'}; nog zonder ${(dekking?.mist || []).slice(0, 5).join(', ') || 'niets'}
-8. Conversie: ${(exp || []).map((e) => `${e.vraag} ${e.klaar ? `${Math.round(e.deel * 1000) / 10}%` : `nog ${e.nog} tellingen nodig`}`).join(' ') || 'nog niet gemeten'}${effecten.length ? `\n- Verbeteringen: ${['beter', 'geen-verschil', 'slechter'].map((k) => `${effecten.filter((e) => e.uitkomst === k).length} ${k.replace('-', ' ')}`).join(', ')}` : ''}${bronnen.length ? `\n- Bezoekers komen van: ${bronnen.map((b) => `${b.kanaal} (${b.n})`).join(', ')}` : ''}
+8. Conversie: ${(exp || []).map((e) => `${e.vraag} ${e.klaar ? `${Math.round(e.deel * 1000) / 10}%` : `nog ${e.nog} tellingen nodig`}`).join(' ') || 'nog niet gemeten'}${effecten.length ? `\n- Verbeteringen: ${['beter', 'geen-verschil', 'slechter'].map((k) => `${effecten.filter((e) => e.uitkomst === k).length} ${k.replace('-', ' ')}`).join(', ')}` : ''}${lus ? `\n- Verbeterlus: ${lus.perWeek} per week. ${lus.reden}` : ''}${kaart.length ? `\n- Functies: ${kaart.filter((f) => !['houden', 'te-vroeg'].includes(f.status)).map((f) => `${f.naam} ${f.status}`).join(', ') || `${kaart.length} beoordeeld, geen bijzonderheden`}` : ''}${bronnen.length ? `\n- Bezoekers komen van: ${bronnen.map((b) => `${b.kanaal} (${b.n})`).join(', ')}` : ''}
 9. Omzet deze week: ${gelezen ? `${euro(omzet)} (gemeten, TradeTracker)` : 'niet gemeten'}. ${prog?.soort === 'hypothese' ? `Verwachting ${euro(prog.laag)} tot ${euro(prog.hoog)} per maand.` : 'Te weinig gegevens voor een verwachting.'} Bezoeken: ${bezoek.dagen ? `${bezoek.n} in ${bezoek.dagen} dagen` : 'niet gemeten'}
 10. Agents
 ${lijst(per.map((p) => `${AGENTS[p.agent]?.naam || p.agent}: ${p.klaar} klaar, ${p.raak} met resultaat${p.mis ? `, ${p.mis} mislukt` : ''}`))}

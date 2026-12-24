@@ -337,6 +337,12 @@ const FUNCTIES = {
         { id: 2, organisatie: 'Kinderopvang Voorbeeld', website: 'https://voorbeeld.nl/', segment: 'kinderopvang', contactroute: 'https://voorbeeld.nl/contact', behoefte: 'Ouders vragen wat de opvang netto kost.', score: 78, waarde_per_jaar: 300, status: 'gekwalificeerd', toestemming: 'geen', mails: 0, voorstel: 'BELBRIEFJE\n1. Goedemiddag …' },
       ],
       aantallen: { interesse: 1, gekwalificeerd: 1 },
+      verbeteren: {
+        functies: { kaart: [{ id: 'toeslagen', naam: 'Toeslagen berekenen', bezoek: 420, gebruik: 96, trend: null, status: 'houden', reden: 'Doet wat hij belooft.' }, { id: 'kansen', naam: 'Kansencheck', bezoek: 130, gebruik: 9, trend: null, status: 'verbeteren', reden: '7% gebruikt hem echt, doel 20%.' }] },
+        lus: { perWeek: 2, reden: 'Nog te weinig uitslagen om iets bij te stellen.' },
+        effecten: [{ pagina: '/kansen/', maat: 'starten', aanpak: 'formulier-hoger', uitkomst: 'beter', dagen: 14 }],
+        bezig: [{ titel: 'Kansencheck: verbeteren', reden: '7% gebruikt hem echt, doel 20%.' }],
+      },
       agents: [{ agent: 'leads', klaar: 7, mislukt: 0, open: 1, laatst: new Date().toISOString() }],
     };
     return kopie(db.agents);

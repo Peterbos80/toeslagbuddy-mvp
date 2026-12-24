@@ -14,11 +14,12 @@ import * as verkoop from './taken/verkoop.js';
 import * as partners from './taken/partners.js';
 import * as meten from './taken/cijfers.js';
 import { inzichten } from './taken/inzichten.js';
+import * as product from './taken/product.js';
 import * as techniek from './taken/techniek.js';
 
 const cijfers = { ...meten, inzichten };
 
-const MODULES = { markt, leads, groei, verkoop, partners, cijfers, techniek };
+const MODULES = { markt, leads, groei, verkoop, partners, cijfers, product, techniek };
 export const uitvoerderVan = (soort) => { const [a, t] = soort.split('.'); return MODULES[a]?.[t]; };
 const VERZAMELEN = ['leads.zoeken', 'leads.verrijken', 'leads.actualiseren'];
 
@@ -103,5 +104,5 @@ Laatste run: ${stand.gedaan.length} taken klaar, ${stand.mislukt.length} mislukt
 ## Opdrachten voor de dagelijkse werksessie
 ${(stand.bord || []).map(regel).join('\n') || '_Geen._'}
 
-Klaar? Zet de sleutel in \`data/agents/klaar.json\`; de volgende run vinkt hem af. Leads, omzet en rapporten staan alleen in /beheer/.`;
+Klaar? Zet in \`data/agents/klaar.json\` de sleutel, bij een verbetering als \`{ "sleutel", "commit", "wat" }\`; de volgende run vinkt hem af. Leads, omzet en rapporten staan alleen in /beheer/.`;
 }
