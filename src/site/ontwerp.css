@@ -1076,3 +1076,51 @@ body.widget .snelcheck { margin: 0; }
 .bo-lijst p { margin: 0 0 4px; }
 .bo-tekst { overflow-wrap: anywhere; max-width: 62ch; }
 @media print { .beoordeel { display: none; } }
+
+/* ── Dit speelt nu, kansen en missie ── */
+.speelt-nu { margin: 8px 0 34px; }
+.thema-raster { list-style: none; margin: 16px 0 14px; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .thema-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.thema { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--lijn); border-top: 4px solid var(--goud); border-radius: var(--radius); background: var(--vlak); box-shadow: var(--schaduw); }
+.thema h3 { margin: 0; font-size: 1.22rem; line-height: 1.3; }
+.thema p { margin: 0; }
+.thema-wie { font-size: .9rem; font-weight: 600; color: var(--zacht); }
+.thema-wie svg { width: 16px; height: 16px; vertical-align: -3px; }
+.thema-datum { display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; white-space: nowrap; padding: 3px 10px; border-radius: 99px; background: var(--goud-licht); color: var(--goud-tekst); }
+.thema-raster .thema-actie { margin-top: auto; padding-top: 6px; }
+.thema-lijst { list-style: none; margin: 8px 0 30px; padding: 0; display: grid; gap: 16px; }
+.thema.groot { padding: 24px; gap: 10px; }
+.thema.groot h3 { font-size: 1.4rem; }
+.thema.groot ol { margin: 0; padding-left: 22px; }
+.thema-doen { font-weight: 700; }
+.thema-actie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.thema-bron { font-size: .92rem; }
+.nieuws-impact { margin: 10px 0 0; }
+.kansen-band { display: grid; gap: 16px; align-items: center; margin: 8px 0 34px; padding: 26px; border-radius: var(--radius-l); background: var(--lucht); color: var(--tekst); }
+.kansen-band h2 { margin: 0 0 6px; }
+.kansen-band p { margin: 0; max-width: 58ch; }
+.kansen-band-knoppen { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 860px) { .kansen-band { grid-template-columns: minmax(0, 1fr) auto; padding: 32px; } .kansen-band-knoppen { flex-direction: column; align-items: stretch; } .kansen-band-knoppen a { text-align: center; } }
+.kansen-raster { list-style: none; margin: 12px 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.kans { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--lijn); border-left: 4px solid var(--merk-vast); border-radius: 16px; background: var(--vlak); }
+.kans.k-lager { border-left-color: var(--goud); }
+.kans.k-let-op { border-left-color: var(--rood); }
+.kans h4 { margin: 0; font-size: 1.1rem; }
+.kans p { margin: 0; }
+.kans > p:last-child { margin-top: auto; padding-top: 6px; }
+.kans-waarde { font-weight: 700; color: var(--merk); }
+.kans-wanneer { font-size: .92rem; color: var(--zacht); }
+.kan-teller { margin: 14px 0 4px; }
+.gem-zoek { display: grid; gap: 12px; align-items: end; max-width: 560px; }
+@media (min-width: 560px) { .gem-zoek { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+.gem-regels { margin: 4px 0 0; padding-left: 18px; font-size: .95rem; }
+.gem-regels a { overflow-wrap: anywhere; }
+.vl-kaart.plat:hover { transform: none; border-color: var(--lijn); }
+.brief-tekst { width: 100%; padding: 16px 18px; border: 1px solid var(--veld-rand); border-radius: 12px; background: var(--vlak); color: var(--tekst); font: inherit; line-height: 1.55; resize: vertical; }
+.stappen-lijst { margin: 0 0 24px; padding-left: 24px; display: grid; gap: 10px; }
+.missie { margin: 10px 0 34px; padding: 28px; border-radius: var(--radius-l); border: 1px solid var(--lijn); background: var(--vlak); box-shadow: var(--schaduw); }
+.missie h2 { margin-top: 0; }
+.missie-zin { font-family: var(--font-kop); font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1.25; color: var(--merk); margin: 0 0 12px; }
+.missie p:not(.missie-zin) { max-width: 66ch; }
+
+.tabel-scroll caption { text-align: left; padding: 0 0 8px; font-weight: 600; }

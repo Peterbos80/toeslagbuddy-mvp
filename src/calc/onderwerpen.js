@@ -11,6 +11,8 @@ student studiefinanciering stufi scheiding samenwonen trouwen overlijden zwanger
 aow pensioen bijstand uitkering ww wajong wia zzp ondernemer werkloos ziek arbeidsongeschikt
 mantelzorg pgb wmo verpleeghuis zorgkosten risico zorgverzekering premie
 energie thuisbatterij salderen zonnepanelen warmtepomp isolatie internet mobiel
+warmtenet stadsverwarming blokverwarming warmterekening noodfonds laadpaal thuisladen ere subsidie isde warmtefonds energiecoach
+gemeente postcode stadspas kindpakket pensioenverhoging indexatie minimumloon
 huurverhoging huurcontract servicekosten kale huurprijs medebewoner onderhuur
 buitenland emigreren emigratie nieuwkomer statushouder verblijfsvergunning nationaliteit
 alimentatie kinderalimentatie coouderschap pleegkind gastouder bso kinderdagverblijf opvang

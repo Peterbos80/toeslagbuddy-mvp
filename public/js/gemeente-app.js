@@ -1,0 +1,46 @@
+// Postcode of gemeente → geldende regels van die gemeente. De postcode blijft op
+// het apparaat: we laden één tabel voor heel Nederland en zoeken hier.
+import { postcodeGemeente, vindGemeente, lijktPostcode, voorGemeente, vraagAanGemeente, LOKALE_THEMAS } from './lokaal.js';
+import { postcodes, lokaal } from './gemeente-data.js';
+import { esc, tel, kopieer } from './hulp-gedeeld.js';
+
+const app = document.querySelector('[data-gemeente]');
+if (app) {
+  const form = app.querySelector('form');
+  const uit = app.querySelector('[data-gemeente-uit]');
+  const invoer = form.elements.plaats;
+  // /regelingen-gemeente/#woning zet dat onderwerp bovenaan
+  const eerst = LOKALE_THEMAS[location.hash.slice(1)] ? location.hash.slice(1) : null;
+  const jaar = (d) => (d ? String(d).slice(0, 4) : '');
+  invoer.addEventListener('focus', () => { postcodes().catch(() => {}); }, { once: true });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = invoer.value.trim();
+    invoer.removeAttribute('aria-invalid');
+    const fout = (t) => { invoer.setAttribute('aria-invalid', 'true'); uit.innerHTML = `<p class="melding" role="alert">${t}</p>`; invoer.focus(); };
+    if (!q) return fout('Vul je postcode of gemeente in, bijvoorbeeld 3511 AB of Utrecht.');
+    let tabel;
+    let data;
+    uit.innerHTML = '<p class="subtiel">Even zoeken…</p>';
+    try { [tabel, data] = await Promise.all([postcodes(), lokaal()]); } catch { return fout('Het zoeken lukt nu even niet. Probeer het zo opnieuw.'); }
+    const g = lijktPostcode(q) ? postcodeGemeente(tabel, q) : vindGemeente(tabel.namen, q);
+    if (!g) return fout(lijktPostcode(q) ? 'Deze postcode kennen we niet. Controleer de cijfers, of vul je gemeente in.' : 'Deze gemeente vinden we niet. Woon je in een dorp? Vul dan je postcode in.');
+    const lijst = voorGemeente(data, g) || voorGemeente({ gemeenten: { [g]: {} } }, g);
+    if (eerst) lijst.sort((a, b) => (b.id === eerst) - (a.id === eerst));
+    const met = lijst.filter((t) => t.regels.length);
+    const zonder = lijst.filter((t) => !t.regels.length);
+    uit.innerHTML = `<div class="bu-uitkomst">
+<h3 tabindex="-1" data-kop>Gemeente ${esc(g)}: ${met.length} soorten hulp met eigen regels</h3>
+<ul class="kansen-raster">${met.map((t) => `<li class="kans k-erbij"><h4>${esc(t.naam)}</h4><p>${esc(t.uitleg)}</p><p class="kans-wanneer">${esc(t.voor)}</p>
+<ul class="gem-regels">${t.regels.map((r) => `<li><a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(r.titel)}</a>${jaar(r.sinds) ? ` <span class="subtiel">(geldt sinds ${jaar(r.sinds)})</span>` : ''}</li>`).join('')}</ul></li>`).join('')}</ul>
+${zonder.length ? `<h3>Vraag hier ook naar</h3><p>Hiervoor vonden we geen aparte regel van jouw gemeente. Dat betekent niet dat het er niet is.</p><ul>${zonder.map((t) => `<li><strong>${esc(t.naam)}</strong>${t.altijd ? ' (bestaat in elke gemeente)' : ''}: ${esc(t.uitleg)}</li>`).join('')}</ul>` : ''}
+<h3 id="gem-brief">Stuur deze vraag naar je gemeente</h3>
+<textarea class="brief-tekst" rows="16" aria-labelledby="gem-brief" readonly>${esc(vraagAanGemeente(g, lijst.filter((t) => ['inkomenstoeslag', 'bijzonder', 'minima', 'kwijtschelding', 'energie'].includes(t.id)).map((t) => t.id)))}</textarea>
+<p class="bh-acties"><button type="button" class="knop" data-kopieer>Kopieer de vraag</button> <a class="knop-licht" href="/kansen/">Bekijk ook de landelijke regelingen</a></p>
+<p class="subtiel">Uit de officiële regelingenbank van de overheid. De titels zijn van de gemeente zelf. Vraag altijd na of je nog kunt aanvragen.</p>
+</div>`;
+    kopieer(uit.querySelector('[data-kopieer]'), () => { tel('gemeente-vraag-gekopieerd', 'Vraag aan gemeente'); return uit.querySelector('textarea').value; });
+    uit.querySelector('[data-kop]').focus();
+    tel('gemeente-gezocht', 'Regelingen per gemeente'); // nooit de gemeente of postcode zelf
+  });
+}

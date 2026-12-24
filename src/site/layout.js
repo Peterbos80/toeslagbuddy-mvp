@@ -202,7 +202,15 @@ export function uitlegVideo(id, { kop = '' } = {}) {
   };
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 <figure class="uitlegvideo">${kop}<div class="uv-beeld"><video controls preload="none" playsinline poster="${esc(v.poster)}" aria-label="${esc(v.titel)} (video, ${duur})"><source src="${esc(v.src)}" type="video/mp4">${v.vtt ? `<track kind="captions" srclang="nl" label="Nederlands" src="${esc(v.vtt)}">` : ''}</video></div>
-<figcaption><span>${esc(v.titel)} · ${duur}${v.stem ? '' : ' · met ondertitels, zonder geluid'}${v.ai ? ' · beelden gemaakt met AI' : ''}${v.credits?.length ? ` · beelden: ${v.credits.map((c) => `<a href="${esc(c.url)}" rel="noopener">${esc(c.fotograaf)}</a> (${esc(c.platform || 'Pexels')})`).join(', ')}` : ''}</span><details><summary>Lees de tekst</summary><p>${esc(v.transcript)}</p></details></figcaption></figure>`;
+<figcaption><span>${esc(v.titel)} · ${duur}${v.stem ? '' : ' · met ondertitels, zonder geluid'}${v.ai ? ' · beelden gemaakt met AI' : ''}</span><details><summary>Lees de tekst</summary><p>${esc(v.transcript)}</p></details></figcaption></figure>`;
+}
+
+// De makers van de stockbeelden in de video's, één keer, voor het colofon
+export function videoMakers() {
+  uitlegVideo('');
+  const uit = new Map();
+  for (const v of Object.values(uitlegManifest || {})) for (const c of v.credits || []) uit.set(`${c.fotograaf}|${c.platform || 'Pexels'}`, { naam: c.fotograaf, platform: c.platform || 'Pexels', url: c.fotograafUrl || c.url });
+  return [...uit.values()].sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
 }
 
 // Partnerblok in de pagina zelf (niet alleen na een berekening)
@@ -238,7 +246,7 @@ function seizoenHtml(page) {
 }
 
 // Stap 3 (vaste lasten): deze pagina's horen bij het onderdeel Besparen
-export const BESPAREN = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/einde-salderen-thuisbatterij/', '/internet-en-mobiel-besparen/', '/verhuizen-checklist/', '/abonnementen-overzicht/', '/eigen-risico-berekenen/'];
+export const BESPAREN = ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/einde-salderen-thuisbatterij/', '/internet-en-mobiel-besparen/', '/verhuizen-checklist/', '/abonnementen-overzicht/', '/eigen-risico-berekenen/', '/warmterekening-niet-betalen/', '/noodfonds-energie/', '/laadpaal-vergoeding/', '/energiesubsidie/'];
 export function sectieVan(page) {
   if (page.sectie) return page.sectie;
   const s = page.slug || '';

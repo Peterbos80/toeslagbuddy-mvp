@@ -1,4 +1,4 @@
-// Behoeftescanner (elke maandag, .github/workflows/behoefte.yml). Leest de
+// Behoeftescanner (elke dag, .github/workflows/behoefte.yml). Leest de
 // gebouwde site (dist/), het nieuws en – met een GoatCounter-sleutel – welke
 // onderwerpen Helder niet kon beantwoorden. Schrijft data/behoefte.json en
 // werkt één vast GitHub-issue bij.
@@ -66,9 +66,10 @@ if (!existsSync(join(DIST, 'js/vraagbaak-index.json'))) {
 }
 const index = JSON.parse(readFileSync(join(DIST, 'js/vraagbaak-index.json'), 'utf8'));
 const nieuwsBestand = join(import.meta.dirname, '../data/nieuws.json');
-const nieuws = existsSync(nieuwsBestand) ? JSON.parse(readFileSync(nieuwsBestand, 'utf8')).items || [] : [];
+const nieuwsData = existsSync(nieuwsBestand) ? JSON.parse(readFileSync(nieuwsBestand, 'utf8')) : {};
+const nieuws = nieuwsData.items || [];
 const hits = await goatcounterHits();
-const rapport = analyseer({ index, nieuws, hits: hits || [], titels: titels(), nieuwsteJaar: NIEUWSTE_JAAR, nu: new Date() });
+const rapport = analyseer({ index, nieuws, kandidaten: nieuwsData.kandidaten || [], hits: hits || [], titels: titels(), nieuwsteJaar: NIEUWSTE_JAAR, nu: new Date() });
 writeFileSync(join(import.meta.dirname, '../data/behoefte.json'), `${JSON.stringify(rapport, null, 2)}\n`);
 console.log(`✓ Behoeftescan: ${rapport.helder.length} Helder-onderwerpen, ${rapport.nieuws.length} nieuwsgaten, ${rapport.momenten.filter((m) => !m.bestaat).length} ontbrekende momenten, ${rapport.oud.length} oude titels`);
 await issue(rapportMarkdown(rapport, { metHelder: hits !== null }));

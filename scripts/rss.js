@@ -61,3 +61,11 @@ export function samenvoegen(nieuw, oud, max = 60) {
     .sort((a, b) => (b.datum || '').localeCompare(a.datum || ''))
     .slice(0, max);
 }
+
+/** Nieuws-sitemap (zoals die van Rijksoverheid.nl): titel, link en datum. */
+export function leesNieuwsSitemap(xml, bron) {
+  return (xml.match(/<url>[\s\S]*?<\/url>/gi) || []).map((b) => {
+    const datum = new Date(zonderHtml(veld(b, 'news:publication_date') || veld(b, 'lastmod')));
+    return { titel: zonderHtml(veld(b, 'news:title')), link: zonderHtml(veld(b, 'loc')), datum: isNaN(datum) ? null : datum.toISOString(), bron, samenvatting: '' };
+  }).filter((i) => i.titel && /^https:\/\//.test(i.link));
+}

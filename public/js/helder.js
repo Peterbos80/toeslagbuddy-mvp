@@ -7,6 +7,8 @@ import { euro } from './toeslagen.js';
 import { datumTekst, googleAgendaUrl } from './buddy.js';
 import { leesBrief } from './brieflezer.js';
 import { onderwerpenIn } from './onderwerpen.js';
+import { gemeenteIn, themasIn, voorGemeente, postcodeGemeente } from './lokaal.js';
+import { postcodes, lokaal } from './gemeente-data.js';
 
 const versie = new URL(import.meta.url).searchParams.get('v') || '';
 const NAMEN = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebondenBudget: 'Kindgebonden budget', kinderbijslag: 'Kinderbijslag' };
@@ -14,9 +16,10 @@ const VOORBEELDEN = [
   'Ik verdien € 2.200 per maand en betaal € 800 huur',
   'Moet ik mijn toeslag terugbetalen?',
   'Ik heb een brief van Toeslagen gekregen',
-  'Krijg ik zorgtoeslag als student?',
+  'Mijn pensioen gaat omhoog, wat nu?',
   'We wonen samen en hebben 2 kinderen van 3 en 7',
-  'Hoe hoog is het eigen risico?',
+  'Ik kan mijn warmterekening niet betalen',
+  'Welke hulp geeft de gemeente Utrecht?',
 ];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -45,6 +48,26 @@ function berekeningHtml(b, s) {
 <p class="subtiel">Ik ging uit van: ${aannames.join(', ')}. Klopt iets niet? Zeg het gewoon, bijvoorbeeld “met partner” of “huur 750”.</p>
 ${noten.map((n) => `<p class="subtiel">${n}</p>`).join('')}
 <p><a class="knop-licht" href="/#check">Doe de complete check</a></p></div>`;
+}
+
+// Noemt iemand een gemeente of postcode, dan zoekt Helder de lokale regels erbij.
+// De tabellen worden pas geladen als de vraag erover lijkt te gaan.
+const LOKAAL = /gemeente|postcode|regeling|subsidie|stadspas|kindpakket|kwijtscheld|bijstand|inkomenstoeslag|recht op|\bhulp\b|woon|wonen|\b[1-9]\d{3} ?[a-z]{2}\b/i;
+async function gemeenteBlok(tekst) {
+  if (!LOKAAL.test(tekst)) return null;
+  try {
+    const tabel = await postcodes();
+    const pc = tekst.match(/\b[1-9]\d{3} ?[A-Za-z]{2}\b/) || tekst.match(/postcode\D{0,12}\b([1-9]\d{3})\b/i);
+    const g = (pc && postcodeGemeente(tabel, pc[1] || pc[0])) || gemeenteIn(tabel.namen, tekst);
+    if (!g) return null;
+    const themas = themasIn(tekst);
+    const lijst = (voorGemeente(await lokaal(), g, themas) || []);
+    const met = lijst.filter((t) => t.regels.length).slice(0, 4);
+    const rij = met.map((t) => `<li><strong>${esc(t.naam)}</strong>: ${esc(t.uitleg)} <a href="${esc(t.regels[0].url)}" rel="noopener">Bekijk de regel</a></li>`).join('');
+    return `<div class="hb-reken"><p class="hb-reken-kop">Hulp van de gemeente ${esc(g)}</p>${met.length ? `<ul>${rij}</ul>` : `<p>Ik vond hiervoor geen aparte regel van de gemeente ${esc(g)}. Dat betekent niet dat het er niet is. Vraag ernaar bij je gemeente.</p>`}
+<p class="subtiel">Uit de officiële regelingenbank van de overheid. Vraag altijd na of je nog kunt aanvragen.</p>
+<p><a class="knop-licht" href="/regelingen-gemeente/${themas[0] ? `#${themas[0]}` : ''}">Alles van je gemeente, met een kant-en-klare vraag</a></p></div>`;
+  } catch { return null; }
 }
 
 function bronHtml(d) {
@@ -223,12 +246,14 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     }
     const r = beantwoord(tekst, z, situatie);
     situatie = r.situatie;
-    const el = voegToe('helder', `${antwoordHtml(r)}${acties()}`);
+    const plaats = r.soort === 'bsn' || r.soort === 'praat' ? null : await gemeenteBlok(tekst);
+    const hoofd = plaats && (r.soort === 'onbekend' || r.soort === 'twijfel') && !r.berekening.length && !r.brief ? '' : antwoordHtml(r);
+    const el = voegToe('helder', `${plaats || ''}${hoofd}${acties()}`);
     bindActies(el);
     if (voorlezen) spreek(voorleesTekst(el));
     // Geen antwoord: tel alleen onderwerpen uit een vaste lijst, nooit de vraag zelf
     const ow = onderwerpenIn(tekst).join('-');
-    tel(r.soort === 'onbekend' && !r.berekening.length && !r.brief ? `helder-geen-antwoord${ow ? `/${ow}` : ''}` : r.soort === 'twijfel' && ow ? `helder-twijfel/${ow}` : `helder-${r.berekening.length ? 'berekening' : r.soort}${r.beste ? r.beste.u.replace(/#.*$/, '').replace(/\/$/, '').replace(/\//g, '-') : ''}`);
+    tel(plaats ? 'helder-gemeente' : r.soort === 'onbekend' && !r.berekening.length && !r.brief ? `helder-geen-antwoord${ow ? `/${ow}` : ''}` : r.soort === 'twijfel' && ow ? `helder-twijfel/${ow}` : `helder-${r.berekening.length ? 'berekening' : r.soort}${r.beste ? r.beste.u.replace(/#.*$/, '').replace(/\/$/, '').replace(/\//g, '-') : ''}`);
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); vraag(invoer.value); });

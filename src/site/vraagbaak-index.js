@@ -10,7 +10,7 @@ import { join } from 'node:path';
 // De widget is een kopie van de snelcheck.
 const OVERSLAAN = /^\/(en|beheer|stijl|instagram|pro|deals|wizard|nieuws|widget\/snelcheck|familie\/app|familie\/prijzen|familie\/partner|familie\/voorwaarden|familie\/privacy|blog)\b/;
 const ZONDER_KOPJES = /^\/(bronnen|familie\/bronnen|familie\/gids|familie|privacy|colofon|disclaimer|toegankelijkheid|contact|over)\/$/;
-const OFFICIEEL = /^https:\/\/(www\.)?(belastingdienst\.nl|rijksoverheid\.nl|svb\.nl|overtoeslagen\.nl|duo\.nl|uwv\.nl|nibud\.nl|wetten\.overheid\.nl|juridischloket\.nl|geldfit\.nl|zorginstituutnederland\.nl|volkshuisvestingnederland\.nl|hetcak\.nl|government\.nl|toeslagen\.nl)\b/;
+const OFFICIEEL = /^https:\/\/(www\.)?(belastingdienst\.nl|rijksoverheid\.nl|svb\.nl|overtoeslagen\.nl|duo\.nl|uwv\.nl|nibud\.nl|wetten\.overheid\.nl|juridischloket\.nl|geldfit\.nl|acm\.nl|consument\.acm\.nl|rvo\.nl|noodfondsenergie\.nl|emissieautoriteit\.nl|lokaleregelgeving\.overheid\.nl|zorginstituutnederland\.nl|volkshuisvestingnederland\.nl|hetcak\.nl|government\.nl|toeslagen\.nl)\b/;
 
 const AFZENDER = { 'belastingdienst.nl': 'Dienst Toeslagen', 'overtoeslagen.nl': 'Dienst Toeslagen', 'toeslagen.nl': 'Dienst Toeslagen', 'rijksoverheid.nl': 'Rijksoverheid', 'wetten.overheid.nl': 'Overheid.nl', 'svb.nl': 'SVB', 'hetcak.nl': 'CAK', 'volkshuisvestingnederland.nl': 'Volkshuisvesting Nederland', 'zorginstituutnederland.nl': 'Zorginstituut' };
 const ontsnapt = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' };
@@ -71,7 +71,8 @@ export function maakIndex(dist) {
     const titel = tekst((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]).replace(/\s*[|–-]\s*ToeslagBuddy.*$/, '');
     const h1 = tekst((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1]);
     const omschrijving = ((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-    const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '';
+    // 'Dit speelt nu' wisselt elke dag: niet in de antwoorden van Helder
+    const main = ((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '').replace(/<section class="speelt-nu"[\s\S]*?<\/section>/, '');
     const paginaBronnen = bronlinks(main);
     // Rekenhulpen zonder bron in de tekst: de officiële bron van dat onderwerp uit /bronnen/
     if (!paginaBronnen.length) {

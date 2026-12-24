@@ -3,6 +3,7 @@
 // komen uit site.config.js → bedrijf. Geen juridisch advies: laat deze teksten
 // toetsen door een jurist (docs/compliance-checklist.md).
 import { JAAR } from '../calc/params.js';
+import { videoMakers } from './layout.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const VERSIE_JURIDISCH = '23 december 2026';
@@ -190,10 +191,12 @@ ${gegevensLijst(config)}
 <li>De persona’s die je uitkomst uitleggen, zijn <strong>fictief</strong>. De getekende persona wordt op je eigen apparaat gemaakt.</li>
 <li>Realistische video’s zijn gemaakt met AI (HeyGen). Ze hebben altijd een zichtbaar label ‘AI-gegenereerde video · fictief persoon’.</li>
 <li>Bij het schrijven van teksten en code gebruiken we AI-hulpmiddelen. Rekenregels en bedragen controleren we zelf, met tests.</li>
-<li>Er is geen chatbot en we geven geen persoonlijk advies met AI.</li>
+<li>Helder, onze vraagbaak, is geen AI-model. Hij zoekt het antwoord op in onze eigen gecontroleerde teksten en rekent met onze rekenhulpen.</li>
 </ul>
+<h2 id="beelden">Beelden in de video’s</h2>
+<p>In de uitlegvideo’s gebruiken we gratis beelden van Pixabay en Pexels. Met dank aan de makers: ${videoMakers().map((m) => `<a href="${m.url}" rel="noopener nofollow">${m.naam}</a> (${m.platform})`).join(', ')}.</p>
 <h2>Advertenties en partnerlinks</h2>
-<p>De site wordt betaald met partnerlinks en later mogelijk advertenties. Die zijn altijd herkenbaar als ‘Partnerlink’ of advertentie en hebben geen invloed op de berekening. Op de pagina voor hulpverleners staan nooit advertenties.</p>
+<p>De site wordt betaald met partnerlinks en advertenties. Die zijn altijd herkenbaar als ‘Partnerlink’ of advertentie en hebben geen invloed op de berekening. Op de pagina voor hulpverleners staan nooit advertenties.</p>
 <h2>Techniek</h2>
 <p>ToeslagBuddy is een statische website zonder eigen server. De lettertypes (Fraunces en Figtree, Open Font License) staan op onze eigen server, dus je browser haalt niets op bij andere partijen. Lees ook onze <a href="/privacy/">privacyverklaring</a> en de <a href="/toegankelijkheid/">toegankelijkheidsverklaring</a>.</p>
 <h2>Beveiligingsprobleem gevonden?</h2>

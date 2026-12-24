@@ -30,6 +30,7 @@ export const ONDERWERPEN = {
   // toevallig 'energie' of 'internet' noemen ook mee)
   zorgverzekering: { zoek: ['zorgverzekering', 'zorgverzekeringen'], past: /zorgverzeker|zorgpolis|ziektekosten|basisverzekering|zorgvergelijk/i, branche: /verzeker|insurance|zorg|financ|vergelijk/i },
   energie: { zoek: ['energie', 'energieleverancier'], past: /energie|stroom|energiecontract|groene stroom/i, branche: /energie|nuts|utilit|vergelijk|duurzaam/i },
+  verduurzamen: { zoek: ['warmtepomp', 'isolatie', 'zonnepanelen'], past: /warmtepomp|isolatie|isoler|spouwmuur|verduurzam|zonnepane|thuisbatterij/i, branche: /energie|duurzaam|wonen|huis|bouw|klus|vergelijk/i },
   internet: { zoek: ['internet', 'glasvezel'], past: /internet|glasvezel|tv[- ]?abonnement|wifi/i, branche: /telecom|internet|mobiel|telefo|tv\b|vergelijk/i },
   kinderopvang: { zoek: ['kinderopvang'], past: /kinderopvang|gastouder|bso\b|buitenschoolse/i, branche: /kinderopvang|opvang|onderwijs|gezin/i },
   boekhouden: { zoek: ['boekhouden', 'boekhoudprogramma'], past: /boekhoud|facturatie|facturen|administratie/i, branche: /software|zakelijk|b2b|financ|administratie/i },

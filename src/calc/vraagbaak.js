@@ -18,7 +18,7 @@ const STOP = new Set(('ik je jij jou u uw mijn me mij we wij ons onze de het een
 
 // Stukken van samengestelde woorden: 'zorgtoeslag' telt ook als 'zorg' en 'toeslag'.
 const DELEN = ['kinderopvang', 'opvang', 'toeslag', 'zorg', 'huur', 'kind', 'budget', 'bijslag', 'vermogen', 'inkomen', 'terug', 'betaal', 'risico',
-  'verzeker', 'energie', 'internet', 'student', 'partner', 'regeling', 'premie', 'grens', 'bezwaar', 'aanvra', 'brief', 'verpleeg', 'erf', 'zonne', 'salder'];
+  'verzeker', 'energie', 'internet', 'student', 'partner', 'regeling', 'premie', 'grens', 'bezwaar', 'aanvra', 'brief', 'verpleeg', 'erf', 'zonne', 'salder', 'warmte', 'laadpaal', 'subsidie', 'isolatie', 'noodfonds', 'gemeente', 'pensioen'];
 
 // Woorden die mensen gebruiken → woorden die in de teksten staan
 const SYNONIEMEN = {
@@ -36,7 +36,7 @@ const SYNONIEMEN = {
   beschikking: 'brief beschikking', voorschot: 'voorschot', definitieve: 'definitieve berekening', envelop: 'brief', post: 'brief',
   spaargeld: 'vermogen spaargeld', sparen: 'vermogen', gespaard: 'vermogen', spaarrekening: 'vermogen', beleggingen: 'vermogen', erfenis: 'erfenis vermogen', bank: 'vermogen',
   salaris: 'inkomen', loon: 'inkomen', verdien: 'inkomen', verdienen: 'inkomen', bruto: 'inkomen toetsingsinkomen', netto: 'inkomen', uitkering: 'inkomen uitkering', bijstand: 'bijstand regelingen',
-  pensioen: 'aow pensioen', gepensioneerd: 'aow', oudedag: 'aow', aow: 'aow',
+  pensioen: 'aow pensioen', pensioenverhoging: 'pensioen hoger inkomen omhoog', pensioenindexatie: 'pensioen hoger inkomen omhoog', indexatie: 'pensioen hoger omhoog', gepensioneerd: 'aow', oudedag: 'aow', aow: 'aow',
   studeren: 'student', studiefinanciering: 'student studiefinanciering', duo: 'student', studentenkamer: 'student kamer huur', mbo: 'student', hbo: 'student', universiteit: 'student',
   zzp: 'zzp zelfstandig', zzper: 'zzp', zelfstandige: 'zzp', freelancer: 'zzp', ondernemer: 'zzp', eenmanszaak: 'zzp', kvk: 'zzp',
   samenwonen: 'toeslagpartner partner', samenwonend: 'toeslagpartner partner', getrouwd: 'toeslagpartner partner', trouwen: 'toeslagpartner partner', vriend: 'partner', vriendin: 'partner', man: 'partner', vrouw: 'partner',
@@ -49,6 +49,11 @@ const SYNONIEMEN = {
   gemeente: 'gemeente regelingen', minima: 'regelingen', voedselbank: 'regelingen', kwijtschelding: 'kwijtschelding regelingen', bijzondere: 'bijzondere bijstand',
   ouders: 'ouders', moeder: 'ouders', vader: 'ouders', verpleeghuis: 'verpleeghuis', mantelzorg: 'mantelzorg', wmo: 'wmo', testament: 'testament erfenis', erfbelasting: 'erfbelasting',
   zonnepanelen: 'zonnepanelen salderen', salderen: 'salderen zonnepanelen', thuisbatterij: 'thuisbatterij salderen',
+  stadsverwarming: 'warmte stadsverwarming warmterekening warmtebedrijf', stadswarmte: 'warmte stadsverwarming', warmtenet: 'warmte stadsverwarming warmterekening', blokverwarming: 'warmte stadsverwarming verhuurder', warmterekening: 'warmte warmterekening stadsverwarming', warmtebedrijf: 'warmte warmtebedrijf',
+  noodfonds: 'noodfonds energie steun', energiefonds: 'noodfonds energie steun', energietoeslag: 'noodfonds energie steun', energiesteun: 'noodfonds energie steun', afsluiten: 'afgesloten afsluiten betalingsregeling', afgesloten: 'afgesloten afsluiten betalingsregeling',
+  laadpaal: 'laadpaal thuisladen vergoeding', thuisladen: 'laadpaal thuisladen vergoeding', ere: 'laadpaal thuisladen vergoeding ere', eres: 'laadpaal thuisladen vergoeding ere', opladen: 'thuisladen laadpaal', laden: 'thuisladen laadpaal',
+  subsidie: 'subsidie', isoleren: 'isolatie subsidie', isolatie: 'isolatie subsidie', warmtepomp: 'warmtepomp subsidie', isde: 'isde subsidie isolatie warmtepomp', dubbelglas: 'glas subsidie', triple: 'glas subsidie', verduurzamen: 'subsidie isolatie',
+  stadspas: 'gemeente regelingen minima', kindpakket: 'gemeente regelingen', postcode: 'postcode gemeente', plaatselijk: 'gemeente regelingen', lokale: 'gemeente regelingen', lokaal: 'gemeente regelingen',
   verhuizen: 'verhuizen wijziging', verhuis: 'verhuizen wijziging', wijziging: 'wijziging doorgeven', doorgeven: 'doorgeven wijziging',
   rekenen: 'berekenen', uitrekenen: 'berekenen', berekening: 'berekenen', hoeveel: 'hoeveel berekenen',
   omhoog: 'stijgt hoger verhoging', gestegen: 'stijgt hoger wijziging doorgeven', stijgt: 'hoger wijziging', verhoging: 'hoger',
@@ -62,7 +67,12 @@ const UITDRUKKINGEN = [
   [/\b(komt|komen|gaat|gaan|trekt|trekken)\b.{0,25}\b(wonen|in)\b/, 'samenwonen toeslagpartner'],
   [/\bterug (geven|betalen|storten|sturen|moeten)\b/, 'terugbetalen'],
   [/\bvaste lasten\b/, 'besparen vaste lasten'],
-  [/\bmet pensioen\b/, 'aow'],
+  [/\bmet pensioen\b/, 'aow aow aow'],
+  [/\bhuur\b.{0,30}\b(omhoog|hoger|stijgt|verhoogd)\b/, 'huur huurtoeslag huurverhoging doorgeven'],
+  [/\bwanneer\b.{0,25}\b(geld|uitbetaald|betaald)\b/, 'uitbetaling betaaldatum'],
+  [/\bpensioen\b.{0,30}\b(omhoog|hoger|stijgt|erbij|verhoogd|geindexeerd)\b|\b(hoger|meer)\b.{0,12}\bpensioen\b/, 'pensioen omhoog hoger inkomen doorgeven terugbetalen'],
+  [/\b(rekening|warmte|energie|gas|stroom)\b.{0,40}\bniet\b.{0,20}\bbetalen\b/, 'betalingsregeling afgesloten energie rekening betalen noodfonds'],
+  [/\bstroom\b.{0,30}\b(beschikbaar|piek|piekuren)\b/, 'piekuren vergoeding laadpaal'],
   [/\bmag ik (sparen|hebben)\b/, 'vermogensgrens vermogen'],
 ];
 

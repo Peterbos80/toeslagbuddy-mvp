@@ -1,0 +1,42 @@
+name: Regelingen per gemeente
+
+# Elke week: de geldende regels van alle gemeenten opnieuw ophalen uit de
+# officiële regelingenbank van de overheid. Het script bewaart niets als het
+# resultaat verdacht klein is; de site neemt de lijst mee bij de volgende
+# dagelijkse publicatie.
+on:
+  schedule:
+    - cron: '43 3 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lokaal
+  cancel-in-progress: false
+
+jobs:
+  ophalen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: claude/toeslagbuddy-mvp
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/lokaal.js
+      - name: Opslaan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lokaal.json
+          git diff --cached --quiet && { echo "Niets veranderd"; exit 0; }
+          git commit -m "Regelingen per gemeente bijgewerkt $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin claude/toeslagbuddy-mvp && git push origin HEAD:claude/toeslagbuddy-mvp && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

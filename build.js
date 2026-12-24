@@ -19,6 +19,8 @@ import { teksten } from './src/i18n/i18n.js';
 import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
 import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
+import { speeltNuHome, kansenHome, missieHome } from './src/site/kansen-pages.js';
+import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { schrijfIndex } from './src/site/vraagbaak-index.js';
 import { NIEUWSTE_JAAR } from './src/calc/params-officieel.js';
 
@@ -67,6 +69,15 @@ for (const [naam, code] of Object.entries(js)) {
   const metVersie = code.replace(/(from |import\()'(?:\.\.\/[\w-]+\/|\.\/)([\w-]+)\.js'/g, `$1'./$2.js?v=${versie}'`);
   writeFileSync(join(DIST, 'js', naam), metVersie);
 }
+
+// Lokale regels en postcodetabel: pas geladen als iemand ze nodig heeft
+for (const naam of ['lokaal', 'postcodes']) cpSync(join(ROOT, 'data', `${naam}.json`), join(DIST, 'js', `${naam}.json`));
+const lokaalInfo = (() => {
+  const d = JSON.parse(readFileSync(join(ROOT, 'data/lokaal.json'), 'utf8'));
+  return { aantal: Object.keys(d.gemeenten).length, datum: new Date(d.bijgewerkt).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) };
+})();
+// Wat speelt er nu? Het nieuws bepaalt de volgorde, de tekst is vooraf gecontroleerd
+const speeltNu = weegThemas(nieuws.items, new Date());
 
 const zijbalk = (slug, S) => {
   const z = S.zijbalk;
@@ -175,7 +186,9 @@ function doorverwijzing(van, naar, versie) {
 function onderdelenHtml() {
   const o = (klasse, url, ico, titel, tekst, meer) =>
     `<a class="onderdeel o-${klasse}" href="${url}"><span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
-  return `${stappenHome()}
+  return `${speeltNuHome(speeltNu)}
+${stappenHome()}
+${kansenHome()}
 <section class="onderdelen" aria-labelledby="onderdelen-kop">
 <h2 id="onderdelen-kop">Help je iemand anders?</h2>
 <div class="onderdelen-raster">
@@ -183,7 +196,8 @@ ${o('familie', '/familie/', 'zorg', 'Je ouders of je partner', 'Eigen bijdrage v
 ${o('pro', '/hulpverleners/', 'koffer', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: controleer gratis een hele cliëntenlijst op gemiste toeslagen.', 'Naar voor hulpverleners')}
 </div>
 ${uitlegVideo('toeslagen')}
-</section>`;
+</section>
+${missieHome}`;
 }
 
 // Verdienen, eerlijk: een partnerblok op de informatiepagina waar het bij het
@@ -229,7 +243,7 @@ for (const page of pages) {
   // Score van deze rekenhulp (startpagina: van alles samen); alleen in het Nederlands
   if (page.taal === 'nl' && (page.calc || page.toonScore)) page.score = score(beoordelingen, home || page.toonScore ? undefined : page.calc);
   if (page.slug === '/beoordelingen/') page.noindex = page.score.aantal < config.reviews.minimum;
-  const body = page.body({ config, beoordelingen, bronnen: page.bronnen ? bronnenHtml() : '' });
+  const body = page.body({ config, beoordelingen, lokaal: lokaalInfo, themas: speeltNu, bronnen: page.bronnen ? bronnenHtml() : '' });
   const html = `
 <div class="hero">
 <div class="hero-deco" aria-hidden="true"><span class="munt"></span><span class="munt"></span><span class="munt"></span><span class="munt"></span></div>
@@ -358,11 +372,13 @@ writeFileSync(
 // Eigen RSS-feed met het nieuws
 {
   const x = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // Elk bericht krijgt mee wat je kunt doen, als we er een gecontroleerd antwoord op hebben
+  const actie = (i) => { const t = themaVan(i); return t && t.check ? ` Wat betekent dit voor jou? ${t.check[1]}: ${config.url}${t.check[0]}` : ''; };
   writeFileSync(
     join(DIST, 'nieuws/feed.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>ToeslagBuddy – nieuws over toeslagen</title><link>${config.url}/nieuws/</link><description>Dagelijks nieuws over toeslagen en inkomen</description><language>nl</language>
-${nieuws.items.map((i) => `<item><title>${x(i.titel)}</title><link>${x(i.link)}</link>${i.datum ? `<pubDate>${new Date(i.datum).toUTCString()}</pubDate>` : ''}<description>${x(i.samenvatting || '')}</description><guid>${x(i.link)}</guid></item>`).join('\n')}
+${nieuws.items.map((i) => `<item><title>${x(i.titel)}</title><link>${x(i.link)}</link>${i.datum ? `<pubDate>${new Date(i.datum).toUTCString()}</pubDate>` : ''}<description>${x(`${i.samenvatting || ''}${actie(i)}`.trim())}</description><guid>${x(i.link)}</guid></item>`).join('\n')}
 </channel></rss>
 `,
   );

@@ -79,6 +79,14 @@ const config = {
       punten: ['Vergelijken is gratis en zonder verplichtingen', 'Je nieuwe leverancier zegt je oude contract voor je op', 'Je stroom en gas lopen gewoon door'],
       voet: 'Heb je een vast contract? Kijk eerst of er een opzegvergoeding geldt.',
     },
+    verduurzamen: {
+      url: '',
+      titel: 'Vergelijk offertes voor je woning',
+      tekst: 'Vraag meer dan één offerte aan voor isolatie of een warmtepomp. Zo zie je wat een normale prijs is.',
+      knop: 'Vergelijk offertes',
+      punten: ['Offertes aanvragen is gratis', 'Vraag of het bedrijf aan de eisen voor de ISDE-subsidie voldoet'],
+      voet: 'Check eerst of je gemeente ook subsidie geeft. Die moet je soms vóór de opdracht aanvragen.',
+    },
     internet: {
       url: '',
       titel: 'Goedkoper internet en tv',

@@ -117,6 +117,12 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B15 | Onderscheid van rekensites (zoals RekenBuddy): slogan 'Van check tot geregeld', op de startpagina meteen wat er ná het bedrag komt (aanvragen, brief, bezwaar, herinnering) met een voorbeeldbrief, vervolgstappen na elke berekening, uitleg op `/over/`, menu past op elke breedte | 1 | ✅ |
 | B16 | Beoordelingen: 'Hielp dit je?' na een berekening of brief, `/beoordelingen/`, sterren voor Google vanaf 5 echte scores (`aggregateRating`), filter tegen persoonsgegevens, beheer in `/beheer/`. Trustpilot-link: vul `reviews.trustpilot` in `site.config.js` in | 5 | ✅ (Trustpilot-account: jij) |
 | B17 | Pagina's lichter maken. Gemeten op 24-12-2026 (telefoonformaat, zonder derden): startpagina 327 kB en zorgtoeslag 245 kB, tegen 96 en 125 kB bij RekenBuddy (startpagina en toeslagentool). Doel: onder 200 kB zonder iets weg te halen | 1 | 🔜 |
+| B18 | Lichte huisstijl (wit, lichtblauw, groen, geel), donker alleen als bezoeker dat kiest; onderzoek in `docs/huisstijl.md` | 7 | ✅ |
+| B19 | Kansencheck `/kansen/`: 'toeslag' = alles waar je recht op hebt of kans op maakt; missie en visie op `/over/` | 3, 7 | ✅ |
+| B20 | Hulp per gemeente op postcode `/regelingen-gemeente/`, ook in Helder. Regels: `scripts/lokaal.js` (elke dinsdag automatisch). Postcodes: CBS-tabel (`data/postcodes.json`), één keer per jaar vernieuwen na gemeentelijke herindelingen | 3 | ✅ |
+| B21 | Energie: `/warmterekening-niet-betalen/`, `/noodfonds-energie/`, `/energiesubsidie/`, `/laadpaal-vergoeding/`. Controleren: 4 januari (Noodfonds open), 5 januari (ISDE open), 8 mei (Noodfonds dicht) | 3, 4 | ✅ |
+| B22 | Nieuws → thema → 'Geldt dit voor mij?' (`src/calc/nieuwsthemas.js`), op gewicht gesorteerd. Een bericht zonder thema of een nieuw officieel bericht komt elke dag in het behoeftescan-issue; de werksessie past de pagina aan met de officiële bron | 7, 10 | ✅ |
+| B23 | Campagnes voor verduurzamen (isolatie, warmtepomp): partnerblok staat klaar, de agent meldt aan zodra er een passende campagne is | 6 | ◐ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

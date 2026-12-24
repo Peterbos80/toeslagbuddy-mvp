@@ -54,6 +54,13 @@ export const regelingen = [
   // ── Wonen ──
   { id: 'huurverlaging', naam: 'Huurverlaging bij een te hoge huur of inkomensdaling', uitvoerder: 'Huurcommissie / verhuurder', categorie: 'Wonen', doelgroepen: ['huurder', 'laag-inkomen'], wat: 'Een lagere huur als je huur te hoog is voor de kwaliteit van de woning, of soms als je inkomen daalt.', voorWie: 'Huurders; de regels verschillen voor sociale huur en middenhuur.', aanvragen: 'Bij je verhuurder of de Huurcommissie', link: 'https://www.huurcommissie.nl' },
 
+  // ── Energie en duurzaam wonen (gecontroleerd 24 december 2026) ──
+  { id: 'noodfonds', naam: 'Noodfonds Energie', uitvoerder: 'Noodfonds Energie', categorie: 'Energie', doelgroepen: ['laag-inkomen', 'energie', 'student', 'aow', 'huurder'], wat: 'Steun van € 120 tot € 1.800 als je een groot deel van je inkomen kwijt bent aan energie.', voorWie: 'Huishoudens met een laag of middeninkomen en hoge energiekosten, ook met stadsverwarming.', aanvragen: 'Van 4 januari tot en met 7 mei 2027 (DigiD)', link: 'https://www.noodfondsenergie.nl/', rekenhulp: '/noodfonds-energie/' },
+  { id: 'isde', naam: 'ISDE-subsidie voor isolatie, warmtepomp en zonneboiler', uitvoerder: 'RVO', categorie: 'Energie', doelgroepen: ['koopwoning', 'energie'], wat: 'Een vast bedrag terug nadat je huis is geïsoleerd of een warmtepomp of zonneboiler is geplaatst.', voorWie: 'Mensen die in hun eigen koopwoning wonen.', aanvragen: 'Bij de RVO, vanaf 5 januari 2027, binnen 24 maanden na de klus', link: 'https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren', meer: '/energiesubsidie/' },
+  { id: 'warmtefonds', naam: 'Energiebespaarlening', uitvoerder: 'Nationaal Warmtefonds', categorie: 'Energie', doelgroepen: ['koopwoning', 'laag-inkomen', 'energie'], wat: 'Geld lenen om je huis te verduurzamen, zonder rente bij een laag inkomen.', voorWie: 'Eigenaren van een koopwoning.', aanvragen: 'Bij het Nationaal Warmtefonds', link: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/energie-thuis/subsidie-isolatie-huis', meer: '/energiesubsidie/' },
+  { id: 'gemeente-isolatie', naam: 'Subsidie van je gemeente voor isolatie', uitvoerder: 'Gemeente', categorie: 'Energie', doelgroepen: ['koopwoning', 'energie'], wat: 'Veel gemeenten geven eigen subsidie voor isolatie, soms bovenop de landelijke subsidie.', voorWie: 'Meestal eigenaren van een slecht geïsoleerde koopwoning.', aanvragen: 'Bij je gemeente, vaak vóórdat je begint', link: 'https://lokaleregelgeving.overheid.nl/', meer: '/regelingen-gemeente/#woning' },
+  { id: 'thuisladen', naam: 'Vergoeding voor thuisladen (ERE)', uitvoerder: 'Inboekdienstverlener', categorie: 'Energie', doelgroepen: ['energie', 'koopwoning'], wat: 'Geld voor de stroom die je thuis in je elektrische auto laadt: gemiddeld ongeveer € 0,10 per kWh, min de kosten van de tussenpersoon.', voorWie: 'Mensen met een eigen laadpaal met een gecertificeerde meter.', aanvragen: 'Via een inboekdienstverlener, per kalenderjaar', link: 'https://www.emissieautoriteit.nl/documenten/2026/02/02/inboeken-elektriciteit-particulieren', rekenhulp: '/laadpaal-vergoeding/' },
+
   // ── Fondsen ──
   { id: 'leergeld', naam: 'Stichting Leergeld', uitvoerder: 'Fonds', categorie: 'Fondsen', doelgroepen: ['gezin', 'alleenstaande-ouder', 'laag-inkomen'], wat: 'Schoolspullen, een fiets, laptop of schoolreis voor kinderen van 4 tot 18.', voorWie: 'Gezinnen met een laag inkomen.', aanvragen: 'Via de Leergeld-stichting in je regio', link: 'https://www.leergeld.nl' },
   { id: 'jeugdfonds', naam: 'Jeugdfonds Sport & Cultuur', uitvoerder: 'Fonds', categorie: 'Fondsen', doelgroepen: ['gezin', 'alleenstaande-ouder', 'laag-inkomen'], wat: 'Betaalt contributie en spullen voor sport, muziek, dans of theater.', voorWie: 'Kinderen uit gezinnen met weinig geld, via een intermediair zoals school of wijkteam.', aanvragen: 'Via een intermediair (school, wijkteam)', link: 'https://www.jeugdfondssportencultuur.nl' },
@@ -65,6 +72,8 @@ export const DOELGROEPEN = [
   ['gezin', 'Gezin met kinderen'],
   ['alleenstaande-ouder', 'Alleenstaande ouder'],
   ['huurder', 'Huurder'],
+  ['koopwoning', 'Koopwoning'],
+  ['energie', 'Energie'],
   ['student', 'Student'],
   ['aow', 'AOW'],
   ['zzp', 'Zzp'],

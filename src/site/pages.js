@@ -46,6 +46,8 @@ const maxInkomenZorg = (jaar, partner) => {
 const datumNL = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' });
 const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
+import { kansenPaginas, themaKaart } from './kansen-pages.js';
+import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
 import { regelingen, DOELGROEPEN, GECONTROLEERD as REG_GECONTROLEERD } from './regelingen.js';
@@ -70,9 +72,11 @@ const NIEUWS_BESTAND = new URL('../../data/nieuws.json', import.meta.url);
 export const nieuws = existsSync(NIEUWS_BESTAND) ? JSON.parse(readFileSync(NIEUWS_BESTAND, 'utf8')) : { bijgewerkt: null, items: [] };
 const datumNl = (iso) => (iso ? new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 const escN = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Onder elk bericht: geldt dit voor mij? Alleen als er een gecontroleerd antwoord is
+const impactLink = (i) => { const t = themaVan(i); return t?.check ? `<p class="nieuws-impact"><a class="knop-licht" href="${t.check[0]}">${t.check[1]}</a></p>` : ''; };
 const nieuwsLijst = (items) =>
   `<ul class="nieuws-lijst">${items
-    .map((i) => `<li><a href="${escN(i.link)}" rel="noopener" target="_blank">${escN(i.titel)}</a><span class="meta">${escN(i.bron)}${i.datum ? ' · ' + datumNl(i.datum) : ''}</span>${i.samenvatting ? `<p>${escN(i.samenvatting)}</p>` : ''}</li>`)
+    .map((i) => `<li><a href="${escN(i.link)}" rel="noopener" target="_blank">${escN(i.titel)}</a><span class="meta">${escN(i.bron)}${i.datum ? ' · ' + datumNl(i.datum) : ''}</span>${i.samenvatting ? `<p>${escN(i.samenvatting)}</p>` : ''}${impactLink(i)}</li>`)
     .join('')}</ul>`;
 import { ZZP } from '../calc/params.js';
 
@@ -478,6 +482,7 @@ ${kgbTabel()}
     intro: 'Ook met AOW en pensioen heb je vaak recht op toeslagen. Veel ouderen laten geld liggen. Doe de check.',
     calc: 'alles',
     body: () => `
+<p class="let-op"><strong>Gaat je pensioen of AOW in 2027 omhoog?</strong> Dan kan je toeslag te hoog zijn en moet je later terugbetalen. <a href="/hoger-inkomen-toeslag/#aow">Check in 1 minuut of dit voor jou geldt</a>.</p>
 <h2>Zorgtoeslag met AOW</h2>
 <p>Met alleen AOW en een klein pensioen heb je meestal recht op zorgtoeslag. De inkomensgrens is ${euro(Z.maxInkomenAlleen)} voor alleenstaanden en ${euro(Z.maxInkomenPartner)} voor partners samen.</p>
 <h2>Huurtoeslag met AOW</h2>
@@ -501,6 +506,7 @@ ${kgbTabel()}
     h1: 'Regelingen bij een laag inkomen',
     intro: 'Toeslagen van de Belastingdienst zijn niet het enige. Je gemeente, het UWV en de SVB hebben ook regelingen. Dit zijn de belangrijkste.',
     body: () => `
+<p class="let-op"><strong>Wat heeft jouw gemeente?</strong> <a href="/regelingen-gemeente/">Zoek op je postcode</a> en zie de regels van je eigen gemeente. Wil je alles in één lijst? Doe de <a href="/kansen/">kansencheck</a>.</p>
 <h2 id="kwijtschelding">Kwijtschelding gemeentelijke belastingen</h2>
 <p>Met een laag inkomen en weinig vermogen hoef je gemeentelijke belastingen (zoals afvalstoffenheffing en rioolheffing) en waterschapsbelasting soms niet te betalen. Vraag kwijtschelding aan bij je gemeente of via de belastingsamenwerking in je regio, meestal binnen 3 maanden na de aanslag.</p>
 <h2 id="bijzondere-bijstand">Bijzondere bijstand</h2>
@@ -966,21 +972,26 @@ ${regelingen
 ${alleCheckLink}`,
     faq: [
       ['Welke toeslagen zijn er in Nederland?', 'Dienst Toeslagen keert vier toeslagen uit: zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag. Daarnaast zijn er kinderbijslag (SVB), uitkeringen en aanvullingen (UWV, SVB, gemeente) en belastingkortingen.'],
-      ['Waar vind ik de regelingen van mijn gemeente?', 'Op de website van je gemeente, meestal onder ‘inkomen’, ‘minima’ of ‘geldzaken’. Bijna elke gemeente heeft bijzondere bijstand, kwijtschelding, een individuele inkomenstoeslag en een meedoenregeling.'],
+      ['Waar vind ik de regelingen van mijn gemeente?', '<a href="/regelingen-gemeente/">Zoek op je postcode</a>, of kijk op de website van je gemeente onder ‘inkomen’, ‘minima’ of ‘geldzaken’. Bijna elke gemeente heeft bijzondere bijstand, kwijtschelding, een individuele inkomenstoeslag en een meedoenregeling.'],
     ],
   },
 
   {
     slug: '/nieuws/',
     kort: 'Nieuws',
-    title: 'Nieuws over toeslagen – dagelijks bijgewerkt',
-    description: 'Het laatste nieuws over zorgtoeslag, huurtoeslag, kinderopvangtoeslag, kindgebonden budget, kinderbijslag en inkomen. Elke dag bijgewerkt uit officiële bronnen.',
-    h1: 'Nieuws over toeslagen',
-    intro: 'Elke dag verzamelen we het nieuws van de Rijksoverheid en andere officiële bronnen over toeslagen en inkomen.',
-    body: () => `
-${nieuws.bijgewerkt ? `<p class="subtiel">Laatst bijgewerkt: ${datumNl(nieuws.bijgewerkt)}. Abonneer je via <a href="/nieuws/feed.xml">RSS</a>.</p>` : ''}
+    title: 'Nieuws over toeslagen, energie en geld: wat betekent het voor jou?',
+    description: 'Elke dag het nieuws over toeslagen, energie en regelingen, met bij elk onderwerp de vraag die telt: geldt dit voor mij, en wat moet ik nu doen?',
+    h1: 'Wat speelt er nu, en wat moet jij doen?',
+    intro: 'Nieuws over geld is vaak vaag. Wij zoeken elke dag uit voor wie het geldt en wat je kunt doen. Het belangrijkste staat bovenaan.',
+    body: ({ themas = [] } = {}) => `
+${themas.length ? `<h2 id="themas">Het belangrijkste eerst</h2>
+<ul class="thema-lijst">${themas.map((t) => themaKaart(t, { groot: true })).join('\n')}</ul>` : ''}
+<h2 id="berichten">Laatste nieuws</h2>
+${nieuws.bijgewerkt ? `<p class="subtiel">Laatst bijgewerkt: ${datumNl(nieuws.bijgewerkt)}. Volg het nieuws via <a href="/nieuws/feed.xml">RSS</a>.</p>` : ''}
 ${nieuws.items.length ? nieuwsLijst(nieuws.items) : '<p>Nog geen nieuws. Kom morgen terug.</p>'}
-<p class="hint">Titels en samenvattingen komen van de genoemde bron. Klik door voor het volledige bericht.</p>
+<h2>Hoe bepalen we wat belangrijk is?</h2>
+<p>We tellen vier dingen op: hoeveel mensen het raakt, om hoeveel geld het gaat, of er een datum aankomt en hoe vaak het in het nieuws is. Onze uitleg en stappen schrijven we zelf, met de officiële bron. Bedragen nemen we nooit over uit een nieuwsbericht.</p>
+<p class="hint">Titels en samenvattingen bij het laatste nieuws komen van de genoemde bron. Klik door voor het hele bericht.</p>
 ${alleCheckLink}`,
   },
 
@@ -1007,12 +1018,25 @@ ${bronnen}
     h1: 'Over ToeslagBuddy',
     intro: 'Wij vinden dat niemand geld moet laten liggen of moet terugbetalen omdat de regels te ingewikkeld zijn. Hier lees je eerlijk hoe ToeslagBuddy werkt.',
     body: ({ config }) => `
-<p>ToeslagBuddy is een onafhankelijke, gratis hulp bij toeslagen, brieven en vaste lasten. In gewone taal, zonder account, en je gegevens blijven op je eigen apparaat.</p>
+<p>ToeslagBuddy is een onafhankelijke, gratis hulp bij toeslagen, regelingen, brieven en vaste lasten. In gewone taal, zonder account, en je gegevens blijven op je eigen apparaat.</p>
+<h2 id="missie">Onze missie</h2>
+<p><strong>Niemand laat geld liggen of komt in de problemen omdat de regels te ingewikkeld zijn.</strong></p>
+<p>Hulp die niemand kan vinden, helpt niemand. Wie het geld het hardst nodig heeft, heeft vaak de minste tijd en rust om alles uit te zoeken. Daarom brengen wij het bij elkaar: van toeslag tot energiesteun, van een brief van de overheid tot een regeling van je gemeente.</p>
+<h2>Waar we naartoe willen</h2>
+<p>Een Nederland waarin je in een paar minuten ziet waar je recht op hebt, het meteen kunt regelen en het ook mag houden. Zonder angst voor een blauwe envelop.</p>
+<p>Het woord ‘toeslag’ nemen we daarom ruim: alles wat je extra kunt krijgen. En een ‘buddy’ laat je niet alleen met een bedrag op een scherm, maar helpt tot het geregeld is.</p>
+<h3>Zo werken we daaraan</h3>
+<ul>
+<li><strong>Vinden:</strong> met de <a href="/kansen/">kansencheck</a> zie je alles wat bij jouw situatie past, ook van <a href="/regelingen-gemeente/">je gemeente</a>.</li>
+<li><strong>Begrijpen:</strong> bij elk <a href="/nieuws/">nieuwsbericht</a> zeggen we voor wie het geldt en wat je moet doen.</li>
+<li><strong>Regelen:</strong> we zetten brieven en vragen klaar en rekenen je uiterste datum uit.</li>
+<li><strong>Houden:</strong> we helpen je wijzigingen op tijd door te geven, zodat je niets hoeft terug te betalen.</li>
+</ul>
 <h2>Wie zit erachter?</h2>
 <p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
 <p>Er zijn meer websites met ‘Buddy’ in de naam. Daar horen wij niet bij: ToeslagBuddy staat op zichzelf. Je herkent ons aan het groene €-teken en het adres <strong>www.toeslagbuddy.nl</strong>.</p>
 <h2>Wat maakt ToeslagBuddy anders?</h2>
-<p>Een bedrag uitrekenen is het begin. Wij helpen ook met wat daarna komt: <a href="/toeslagen-aanvragen/">aanvragen</a>, <a href="/brief-uitleggen/">een brief begrijpen</a>, <a href="/brief-maken/">bezwaar maken of in delen terugbetalen</a> en <a href="/herinneringen/">op tijd aan alles denken</a>. We doen alleen toeslagen, brieven en vaste lasten, en dat zo goed mogelijk.</p>
+<p>Een bedrag uitrekenen is het begin. Wij helpen ook met wat daarna komt: <a href="/toeslagen-aanvragen/">aanvragen</a>, <a href="/brief-uitleggen/">een brief begrijpen</a>, <a href="/brief-maken/">bezwaar maken of in delen terugbetalen</a> en <a href="/herinneringen/">op tijd aan alles denken</a>. Alles draait om één vraag: hoe hou jij meer over?</p>
 <h2>Wat kost het? Niets.</h2>
 ${tabel(['Wat', 'Prijs'], [
   ['Alle rekenhulpen en de toeslagencheck', 'Gratis'],
@@ -1089,6 +1113,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   // ───────────────────────────── STAP 3, MIJN BUDDY, HULPVERLENERS ─────────────────────────────
   ...stappenPaginas,
   ...hulpPaginas,
+  ...kansenPaginas,
 
   // ───────────────────────────── JURIDISCH (nieuw) ─────────────────────────────
   ...juridischePaginas,

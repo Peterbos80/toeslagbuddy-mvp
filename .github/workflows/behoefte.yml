@@ -1,13 +1,13 @@
 name: Behoeftescan
 
-# Elke maandag: waar zoeken mensen naar, en waar ontbreekt een antwoord?
+# Elke dag: wat speelt er, waar zoeken mensen naar, en waar ontbreekt een antwoord?
 # Leest de gebouwde site, het nieuws en (met de secret GOATCOUNTER_TOKEN)
 # welke onderwerpen Helder niet kon beantwoorden. Werkt één vast issue bij;
 # de dagelijkse werksessie pakt de punten op. Er worden geen
 # persoonsgegevens gebruikt: Helder telt alleen onderwerpen uit een vaste lijst.
 on:
   schedule:
-    - cron: '17 5 * * 1'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:

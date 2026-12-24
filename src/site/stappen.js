@@ -32,6 +32,9 @@ export const STAP_OP = {
   '/toeslagen-student/': 1,
   '/toeslagen-alleenstaande-ouder/': 1,
   '/toeslagen-aow/': 1,
+  '/kansen/': 1,
+  '/regelingen-gemeente/': 1,
+  '/hoger-inkomen-toeslag/': 2,
   '/toeslag-terugbetalen/': 2,
   '/brief-van-toeslagen/': 2,
   '/brief-maken/': 2,
@@ -39,6 +42,10 @@ export const STAP_OP = {
   '/toetsingsinkomen/': 2,
   '/zzp-toeslagen/': 2,
   '/besparen/': 3,
+  '/warmterekening-niet-betalen/': 3,
+  '/noodfonds-energie/': 3,
+  '/laadpaal-vergoeding/': 3,
+  '/energiesubsidie/': 3,
   '/zorgverzekering-overstappen/': 3,
   '/energie-besparen/': 3,
   '/einde-salderen-thuisbatterij/': 3,
@@ -148,6 +155,10 @@ export const stappenPaginas = [
 <div class="vl-raster">
 ${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'De goedkoopste en duurste basisverzekering schelen ruim € 50 per maand, voor dezelfde basisdekking.', `Overstappen kan tot en met 31 december ${JAAR}`)}
 ${tegel('/energie-besparen/', 'bliksem', 'Energie', 'Vergelijk je contract, zet je maandbedrag goed en kijk of je gemeente helpt bij een laag inkomen.', 'Variabel contract: altijd. Vast contract: aan het einde.')}
+${tegel('/noodfonds-energie/', 'hand', 'Noodfonds Energie', 'Steun van € 120 tot € 1.800 als je veel van je inkomen kwijt bent aan energie. Doe de check in een minuut.', 'Aanvragen van 4 januari tot en met 7 mei 2027')}
+${tegel('/warmterekening-niet-betalen/', 'waarschuwing', 'Stadsverwarming te duur?', 'Zie wat warmte in 2027 hoogstens mag kosten, wat je rechten zijn en maak een brief voor een betalingsregeling.', 'Hogere prijzen vanaf 1 januari 2027')}
+${tegel('/energiesubsidie/', 'huis', 'Subsidie voor je woning', 'Isolatie, glas of een warmtepomp: wat krijg je terug van het Rijk en van je gemeente?', 'Aanvragen vanaf 5 januari 2027')}
+${tegel('/laadpaal-vergoeding/', 'bliksem', 'Geld voor thuisladen', 'Laad je je elektrische auto thuis? Bereken je vergoeding en lees waar je op moet letten.', 'Contract loopt per kalenderjaar')}
 ${tegel('/eigen-risico-berekenen/', 'rekenmachine', 'Eigen risico', 'Een vrijwillig eigen risico geeft premiekorting, maar kost je meer als je zorg nodig hebt. Reken uit wat voor jou slim is.', 'Kies je eigen risico vóór 1 januari')}
 ${tegel('/internet-en-mobiel-besparen/', 'telefoon', 'Internet en mobiel', 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing.', 'Na de contractperiode: maandelijks opzegbaar')}
 </div>
@@ -199,7 +210,12 @@ ${partnerBlok('energie', 'energie-besparen')}
 <li>Huur je? Vraag je verhuurder naar isolatie of energiebesparende maatregelen.</li>
 </ul>
 <h2>Kun je je energierekening niet betalen?</h2>
-<p>Neem op tijd contact op met je leverancier en vraag om een betalingsregeling. Leveranciers mogen je in de winter niet zomaar afsluiten. Vraag je gemeente ook naar bijzondere bijstand of een energiefonds. Zie <a href="/regelingen-laag-inkomen/">regelingen bij een laag inkomen</a>.</p>
+<ol>
+<li><strong>Vraag meteen om een betalingsregeling.</strong> Zolang je daarover in overleg bent, mag je leverancier je niet afsluiten. <a href="/warmterekening-niet-betalen/#brief">Maak de brief</a>.</li>
+<li><strong>Check het Noodfonds Energie.</strong> Van 4 januari tot en met 7 mei 2027 kun je steun aanvragen. <a href="/noodfonds-energie/">Doe de check</a>.</li>
+<li><strong>Vraag je gemeente om hulp</strong>, zoals bijzondere bijstand of een energiecoach. <a href="/regelingen-gemeente/">Zoek op je postcode</a>.</li>
+</ol>
+<p>Je leverancier moet je drie keer schriftelijk herinneren voordat hij je mag afsluiten. Reageer altijd: wie niets laat horen, kan wel worden afgesloten. Heb je stadsverwarming? Lees <a href="/warmterekening-niet-betalen/">wat je rechten zijn</a>.</p>
 ${buddyTip('de einddatum van je energiecontract')}
 ${eerlijk}`,
     faq: [
