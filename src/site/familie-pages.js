@@ -1,6 +1,7 @@
 // Ouders en zorg (/familie/): gratis rekenhulpen, checklist en gidsen voor
 // ouderen en mantelzorgers. build.js roept bouwFamilie() aan. Regels en bedragen komen uit
 // data/familie/regels/ (met officiële bron); rekenen gebeurt met src/familie/.
+import { briefBuddyBlok } from './briefbuddy-blok.js';
 import { join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -288,6 +289,7 @@ function checklist() {
 <div class="f-check-kop"><strong data-check-tekst>0 van ${FASES.reduce((n, f) => n + f.stappen.length, 0)} gedaan</strong><div class="f-balk" role="img" aria-label="Voortgang"><i data-check-balk></i></div><button type="button" class="knop-licht" data-check-print>${icoon('download', 'klein')} Print</button></div>
 ${FASES.map((f) => `<section class="f-fase"><h2>${esc(f.titel)}</h2>${f.stappen.map((s) => `<div class="f-check${s.belangrijk ? ' belangrijk' : ''}"><input type="checkbox" id="c-${s.id}" data-stap="${s.id}"><div><label for="c-${s.id}">${esc(s.titel)}</label><p>${esc(s.tekst)}</p>${s.bron ? bronLink(s.bron) : ''}</div></div>`).join('')}</section>`).join('')}
 <div class="f-kern" style="margin-top:40px"><h2>En de toeslagen?</h2><p>Na een overlijden kan het recht op zorgtoeslag, huurtoeslag of kindgebonden budget veranderen. Wie alleen overblijft, krijgt soms juist méér. Geef de wijziging binnen 4 weken door, dan hoef je later niets terug te betalen.</p><p class="f-knoppen" style="margin-top:14px"><a class="knop" href="/familie/gids/toeslagen-na-overlijden-partner/">Lees wat er verandert</a><a class="knop-licht" href="/#check">Reken de nieuwe toeslag uit</a></p></div>
+${briefBuddyBlok({ kop: 'Brief gekregen op naam van de overledene?', tekst: 'BriefBuddy legt uit van wie de brief is, wat er moet gebeuren en vóór welke datum. Kun je niet op tijd betalen? Dan maakt hij ook je antwoord.' })}
 <p class="f-klein">Deze checklist is algemene informatie en geen juridisch advies. Bij schulden, een testament met bijzondere bepalingen of onenigheid: vraag een notaris of het Juridisch Loket. Bronnen gecontroleerd op ${datumLang(REGELS.overlijden.gecontroleerdOp)}.</p>
 </div>`;
   return pagina({ slug, title: 'Checklist na een overlijden: wat moet je regelen?', description: 'Checklist voor nabestaanden: wat moet je regelen na een overlijden, in welke volgorde en vóór wanneer? Met de termijnen voor erfbelasting, belastingaangifte en toeslagen, en de officiële bronnen.', h1: 'Checklist na een overlijden', kort: 'Checklist na een overlijden', kruimel: KRUIMEL(slug, 'Checklist na een overlijden'), html, script: ['familie-checklist.js'], schemas: [{ '@context': 'https://schema.org', '@type': 'HowTo', name: 'Wat moet je regelen na een overlijden?', inLanguage: 'nl-NL', step: FASES.flatMap((f) => f.stappen).map((s) => ({ '@type': 'HowToStep', name: s.titel, text: s.tekst })) }] });

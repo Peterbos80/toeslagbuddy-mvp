@@ -232,6 +232,7 @@ export function vergelijkerBlok(sleutel, plek = 'pagina') {
 export function configJson(page) {
   // Supabase-adres en anon key op elke pagina: de formulieren gebruiken ze ook
   const c = { supabaseUrl: config.pro.supabaseUrl, supabaseAnonKey: config.pro.supabaseAnonKey };
+  if (config.briefAi && config.pro.supabaseUrl) c.briefAi = true;
   if (config.reviews?.trustpilot) c.trustpilot = config.reviews.trustpilot;
   if (page.calc) c.partners = JSON.parse(partnersJson());
   if (page.pro) c.pro = { proefDagen: config.pro.proefDagen, prijsPerMaand: config.pro.prijsPerMaand };

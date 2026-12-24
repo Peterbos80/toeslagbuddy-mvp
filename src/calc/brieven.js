@@ -1,4 +1,4 @@
-// Brievenmaker: brieven aan Dienst Toeslagen volgens de officiële eisen
+// BriefBuddy, stap 2: brieven aan Dienst Toeslagen volgens de officiële eisen
 // (belastingdienst.nl, gecontroleerd 23 december 2026) en de Algemene wet
 // bestuursrecht. Werkt in de browser én in Node; niets wordt verstuurd.
 import { plusDagen, BEZWAAR_DAGEN } from './terugbetalen.js';

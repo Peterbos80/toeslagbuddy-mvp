@@ -58,7 +58,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 |---|---|---|
 | Persoonlijk overzicht | ✅ | `/mijn-buddy/`: momenten van de komende 12 maanden, naar je agenda |
 | Toeslagen- en regelingencheck | ✅ | check op `/`, 2027 en 2026, 34 regelingen op `/alle-regelingen/` |
-| BriefBuddy: brief uitleggen, acties en termijnen | ◐ | toeslagbrieven (`/brief-van-toeslagen/`), bezwaar en herziening (`/brief-maken/`), vragen (`/vraag/`); **andere afzenders nog niet** → B1 |
+| BriefBuddy: brief begrijpen, antwoord maken, op tijd versturen | ✅ | `/brief-uitleggen/` (13 afzenders), `/brief-maken/` (15 ontvangers), AI-model voor je eigen verhaal → B34 |
 | Herinneringen en deadlines | ◐ | agenda-bestand en Google Agenda; **geen e-mail** → B11 |
 | Documentenkluis | 💡 | alleen lokaal op het apparaat, na prijsproef → B14 |
 | Abonnementen en contracten | ◐ | vaste lasten: energie, internet, zorgverzekering; opzegtermijnen volgen → B13 |
@@ -101,7 +101,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 |---|---|---|---|
 | B0 | Titels en bedragen naar 2027 (huurtoeslag, kinderopvangtoeslag, vermogens- en inkomensgrenzen) | 7 Resultaat: bron en datum | ✅ |
 | B1 | **BriefBuddy voor alle afzenders:** plak de tekst van een brief (of kopieer hem met de camera van je telefoon) → afzender, soort brief, bedragen, data, uiterste datum, wat je moet doen, en direct door naar bezwaarbrief, agenda of rekenhulp. Alles op het apparaat. | 3 Kans 1 (zeer hoog), 5.1 | ✅ (`/brief-uitleggen/`) |
-| B2 | Navigatie op behoefte: Toeslagen · Brieven · Vaste lasten · Mijn Buddy · Hulpverleners | 7 Navigatie | ✅ |
+| B2 | Navigatie op behoefte: Toeslagen · BriefBuddy · Vaste lasten · Mijn Buddy · Hulpverleners | 7 Navigatie | ✅ |
 | B3 | Homepage: één belofte, één primaire knop ("Start gratis check"), voorbeeldresultaat met bron | 7.1 | ✅ |
 | B4 | Meetplan: events voor check gestart/voltooid, brief uitgelegd/gemaakt, partnerklik per partner; wekelijks KPI-overzicht in het behoeftescan-issue | 10 KPI-dashboard | ✅ (cijfers uit de eigen teller, B29) |
 | B5 | Prijsproef zonder betaling: "Zou je hiervoor betalen?" bij herinneringen per mail, documentenkluis en gezinsdeling (anoniem geteld) | 4, 6, 9 week 3–4 | ✅ |
@@ -127,13 +127,14 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B24 | **Alle apparaten.** Doel: minstens 90% van de toestellen, streven 100%. Elke pagina op 15 schermmaten (280 tot 1920 px, ook telefoon op zijn kant), 14 nagebootste telefoons en tablets, ondergrens iPhone met iOS 15 (`test/apparaten.test.js`, `test/e2e/apparaten.e2e.js`, vóór elke publicatie). Elke woensdag alle browsertests in Safari en Firefox (`apparaten.yml`). Browserversies die alles kunnen: ±98% van het Nederlandse gebruik (caniuse, december 2026) | 1 | ✅ in Chrome · ◐ Safari en Firefox: eerste run nakijken |
 | B25 | **Helder op elke logische plek:** knop op elke Nederlandse pagina, en een link onder de veelgestelde vragen, bij elke uitkomst, op de contactpagina en op de 404-pagina | 3 | ✅ |
 | B26 | Helder in het Engels, voor de Engelse pagina's (daar staat de knop nu niet, omdat Helder alleen Nederlands kent) | 3 | 💡 |
-| B27 | **AI-agentorganisatie** ([agents.md](agents.md)): zeven agents en een orkestrator, drie runs per dag, weekrapport op maandag | agentplan | ◐ gebouwd, eerste echte run volgt |
+| B27 | **AI-agentorganisatie** ([agents.md](agents.md)): acht agents en een orkestrator, drie runs per dag, weekrapport op maandag | agentplan | ✅ draait sinds 24-12-2026 |
 | B28 | Rekenhulpen voor organisaties: `/voor-organisaties/`, kinderopvang met eigen uurtarief, mail met de code na een aanvraag, `/afmelden/` | agentplan | ✅ |
 | B29 | Eigen bezoekersteller zonder cookies, met wekelijkse verbeteropdrachten en effectmeting | agentplan | ✅ (telt vanaf de eerste publicatie) |
 | B30 | Eén route naar de live site (GitHub Pages); de oude TransIP-route is weg. Maandelijkse updates (Dependabot) en wekelijkse veiligheidscontrole (CodeQL) | Samenvatting h. 3, 7 | ✅ |
 | B31 | **Pagina voor hulpverleners opnieuw**, vanuit de vraag van de markt: 'mist je cliënt geld, of dreigt een terugbetaling?' Eerst de uitkomst, dan het formulier, per cliënt of als lijst, met notitie voor het dossier. Onderbouwing: [validatie-bewindvoerders.md](validatie-bewindvoerders.md) | 4 | ✅ |
 | B32 | **Menselijke stem in de uitlegvideo's:** open Nederlands spraakmodel (Parkiet) met één vaste stem, elk fragment teruggeluisterd en gemeten (`.github/workflows/stem.yml`). Bij elke video staat 'computerstem' | 7 | ◐ |
 | B33 | **Zelfverbeterende lus:** agents meten elke functie, kiezen een verbetering, laten bouwen en testen, meten het effect, draaien terug als het slechter is en leren welke aanpak werkt | agentplan | ◐ |
+| B34 | **BriefBuddy van begin tot eind** ([briefbuddy.md](briefbuddy.md)): onderzoek hoe het was en hoe het moet, één naam op de hele site, drie stappen, antwoord maken voor alle afzenders, gegevens uit je brief overnemen, AI-model dat je verhaal netjes opschrijft, test die naam en links bewaakt | vraag eigenaar | ✅ gebouwd; AI-knop verschijnt zodra de gratis sleutel van Cloudflare er is (eigenaar, 5 minuten) |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

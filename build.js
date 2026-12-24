@@ -20,6 +20,7 @@ import { teksten } from './src/i18n/i18n.js';
 import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
 import { kinderopvangWidget } from './src/site/organisaties.js';
 import { metTerugval } from './src/site/css-terugval.js';
+import { BB_PAGINAS, bbStappen } from './src/site/briefbuddy-blok.js';
 import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { speeltNuHome, kansenHome, missieHome } from './src/site/kansen-pages.js';
@@ -148,6 +149,8 @@ export const DOORVERWIJZINGEN = {
   '/blog/2025/08/laatste-week-toeslagen-2024-deadline-1-september/': '/toeslagen-aanvragen/',
   // December 2026: de site in drie stappen. Deals en vliegtickets zijn eruit,
   // Pro is gratis 'Voor hulpverleners', Familie is 'Ouders en zorg'.
+  '/briefbuddy/': '/brief-uitleggen/',
+  '/brievenmaker/': '/brief-maken/',
   '/deals/': '/besparen/',
   '/deals/vluchten/': '/besparen/',
   '/deals/over/': '/besparen/',
@@ -271,7 +274,7 @@ ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" ari
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
 ${home && page.taal === 'nl' ? onderdelenHtml() : ''}
 ${advertentie('slotInhoud', page)}
-${page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : ''}
+${page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : page.slug in BB_PAGINAS ? bbStappen(BB_PAGINAS[page.slug]) : ''}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
 ${body}
 ${verdienHtml(page, body)}

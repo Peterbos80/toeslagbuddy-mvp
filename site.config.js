@@ -190,6 +190,9 @@ const config = {
   // Trustpilot-pagina in (https://nl.trustpilot.com/review/toeslagbuddy.nl); de
   // link verschijnt dan voor iedereen, ongeacht de score. Een gemiddelde tonen
   // we pas vanaf `minimum` beoordelingen.
+  // BriefBuddy met AI-model. supabase-installeren.yml zet dit zelf op true zodra de sleutel
+  // van Cloudflare er is; dan verschijnen de knop, de uitleg en de privacytekst tegelijk.
+  briefAi: false,
   reviews: {
     trustpilot: '',
     minimum: 5,

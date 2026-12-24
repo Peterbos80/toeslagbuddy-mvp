@@ -292,7 +292,7 @@ export default {
     // De brievenhulp is er alleen in het Nederlands; app.js toont deze teksten daarom (nog) niet
     moAanvragen: 'How to apply',
     moLabelBrief: 'Step 2 · Pay nothing back',
-    moBrief: 'After you apply you get a letter. Unclear or incorrect? We explain it and help you object if needed.',
+    moBrief: 'After you apply you get a letter. Unclear or incorrect? BriefBuddy (in Dutch) explains it and helps you object if needed.',
     moBriefKnop: 'Have your letter explained',
     moZorg: 'The cheapest and most expensive basic health insurance differ by more than <strong>€ 50 per month</strong>, for the same cover.',
     moZorgKnop: 'Compare health insurance (Dutch)',

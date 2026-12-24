@@ -79,14 +79,14 @@ function bronHtml(d) {
   return `<p class="hb-bron">${delen.join('<br>')}</p>`;
 }
 
-// Bezwaar, herziening of in gebreke stellen: de termijn en een knop naar de brievenmaker
+// Bezwaar, herziening of in gebreke stellen: de termijn en een knop naar BriefBuddy
 function briefHtml(b) {
   if (!b) return '';
-  if (b.wat === 'traag') return `<div class="hb-reken"><p class="hb-reken-kop">Dienst Toeslagen te laat?</p><p>Is hun beslistermijn voorbij, dan kun je ze <strong>in gebreke stellen</strong>. Ze krijgen dan nog 2 weken. De brievenmaker rekent uit of het al mag en maakt de brief.</p><p><a class="knop" href="${esc(b.url)}">Maak je brief →</a></p></div>`;
+  if (b.wat === 'traag') return `<div class="hb-reken"><p class="hb-reken-kop">Dienst Toeslagen te laat?</p><p>Is hun beslistermijn voorbij, dan kun je ze <strong>in gebreke stellen</strong>. Ze krijgen dan nog 2 weken. BriefBuddy rekent uit of het al mag en maakt de brief.</p><p><a class="knop" href="${esc(b.url)}">Maak je brief →</a></p></div>`;
   let termijn = '<p>Bezwaar maken kan tot <strong>6 weken na de datum op de brief</strong>. Noem de datum van je brief, dan reken ik uit tot wanneer.</p>';
   if (b.uiterlijk && !b.verlopen) termijn = `<p>Je brief is van <strong>${datumTekst(b.datum)}</strong>. Bezwaar maken kan tot en met <strong>${datumTekst(b.uiterlijk)}</strong> (${b.dagenOver === 0 ? 'vandaag' : `nog ${b.dagenOver} dagen`}). Verstuur je brief een paar dagen eerder.</p>`;
   if (b.uiterlijk && b.verlopen) termijn = `<p>Je brief is van <strong>${datumTekst(b.datum)}</strong>. De 6 weken voor bezwaar zijn voorbij. Je kunt Dienst Toeslagen wel vragen de beslissing te <strong>herzien</strong>: dat kan tot 5 jaar na het einde van het toeslagjaar.</p>`;
-  const extra = b.brief === 'voorschot' ? '<p class="subtiel">Klopt je voorschot niet door je inkomen, huur of opvang? Dan is geen bezwaar nodig: geef het door in Mijn toeslagen.</p>' : b.brief === 'definitief' ? '<p class="subtiel">Tegen een definitieve berekening gebruik je het officiële bezwaarformulier. De brievenmaker geeft je de tekst om in te vullen.</p>' : '';
+  const extra = b.brief === 'voorschot' ? '<p class="subtiel">Klopt je voorschot niet door je inkomen, huur of opvang? Dan is geen bezwaar nodig: geef het door in Mijn toeslagen.</p>' : b.brief === 'definitief' ? '<p class="subtiel">Tegen een definitieve berekening gebruik je het officiële bezwaarformulier. BriefBuddy geeft je de tekst om in te vullen.</p>' : '';
   return `<div class="hb-reken"><p class="hb-reken-kop">Bezwaar of herziening</p>${termijn}${extra}<p><a class="knop" href="${esc(b.url)}">Maak je brief in 2 minuten →</a></p></div>`;
 }
 
@@ -127,8 +127,8 @@ function briefUitlegHtml(r, { geplakt, bsn }) {
   const links = [...r.acties, ...(r.soort?.links || [])].slice(0, 3);
   if (links.length) delen.push(`<p class="hb-acties">${links.map(([u, t], i) => `<a class="${i === 0 && r.acties.length ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)}</a>`).join(' ')}</p>`);
   delen.push(geplakt
-    ? '<p class="hb-bron">Automatische uitleg met vaste teksten, geen persoonlijk advies. De tekst van je brief blijft op je apparaat. Alles op een rij, met agenda-bestand: <a href="/brief-uitleggen/">Brief uitleggen</a>.</p>'
-    : '<p class="hb-bron">Wil je de precieze datum weten? Plak hier de tekst van je brief, of gebruik <a href="/brief-uitleggen/">Brief uitleggen</a>.</p>');
+    ? '<p class="hb-bron">Automatische uitleg met vaste teksten, geen persoonlijk advies. De tekst van je brief blijft op je apparaat. Alles op een rij, met agenda-bestand: <a href="/brief-uitleggen/">BriefBuddy</a>.</p>'
+    : '<p class="hb-bron">Wil je de precieze datum weten? Plak hier de tekst van je brief, of gebruik <a href="/brief-uitleggen/">BriefBuddy</a>.</p>');
   return delen.join('\n');
 }
 

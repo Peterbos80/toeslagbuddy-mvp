@@ -1,0 +1,57 @@
+# BriefBuddy: van brief naar antwoord
+
+## Onderzoek: hoe het was (24 december 2026)
+
+| Wat | Hoe het was |
+|---|---|
+| Namen | zes door elkaar: BriefBuddy, brievenmaker, Brief maken, Bezwaarbrief maken, Brief uitleggen, Brief van Toeslagen |
+| Links | 26 pagina's noemden een brief, 4 noemden BriefBuddy, 7 hadden geen enkele link |
+| Uitleggen | brieven van 13 afzenders |
+| Antwoord maken | alleen voor Dienst Toeslagen, en een losse brief voor het warmtebedrijf |
+| Overnemen | kenmerk en bedrag moest je opnieuw typen |
+| AI-model | geen; je eigen verhaal kwam letterlijk in de brief |
+
+## Hoe het nu is
+
+Eén naam en één route: **1 Begrijp je brief → 2 Maak je antwoord → 3 Verstuur op tijd.**
+De drie stappen staan boven elke BriefBuddy-pagina.
+
+| Onderdeel | Waar |
+|---|---|
+| Begrijpen, 13 afzenders | `/brief-uitleggen/`, `src/calc/brieflezer.js` |
+| Antwoord maken, 15 ontvangers | `/brief-maken/`, `src/calc/briefbuddy.js` (Dienst Toeslagen: `src/calc/brieven.js`) |
+| Dezelfde BriefBuddy op een andere pagina | `<section data-brief-maken data-van="warmte" data-wat="betalen">` |
+| Verwijzing op andere pagina's | `briefBuddyBlok()` in `src/site/briefbuddy-blok.js` |
+| Overnemen van datum, kenmerk en bedrag | `sessionStorage` `tb-brief`; nooit in het webadres |
+| Bewaking van naam en links | `test/briefbuddy-site.test.js` (blokkeert publiceren) |
+
+## Het AI-model
+
+Het model doet één ding: iemands eigen verhaal omzetten in een nette alinea. Termijnen,
+adressen, rechten en vaste zinnen komen uit onze gecontroleerde teksten.
+
+1. **Afschermen** op het apparaat (`schermAf`): naam, adres, postcode, telefoon, mail, IBAN, BSN en kenmerken worden codes.
+2. **Laten zien** wat er weggaat. Pas na "Ja, verstuur" gaat het één keer naar de server.
+3. **Server** (`supabase/functions/brief-ai`): weigert persoonsgegevens, telt per uur, bewaart en logt geen tekst.
+4. **Model**: Gemma 4 26B, met Mistral Small als reserve, bij Cloudflare Workers AI.
+5. **Controleren** (`keur`), op de server én in de browser: een bedrag, datum, naam of juridische term die niet in het verhaal staat = afgekeurd. Dan blijft de eigen tekst staan.
+6. **Nalezen**: de tekst is aan te passen en met één tik terug te draaien.
+
+**Kosten: € 0.** Het gratis pakket geeft 10.000 neurons per dag; een brief kost er ongeveer 22 (dus zo'n 450 per dag).
+Is dat op, dan weigert Cloudflare. Er komt geen rekening, want er staat geen betaalmethode in het account.
+
+### Aanzetten (eenmalig, ongeveer 5 minuten)
+
+1. Maak een gratis account op https://dash.cloudflare.com/sign-up. Kies het gratis pakket en vul geen betaalgegevens in.
+2. Open **Workers AI** en kies **Use REST API**. Klik op **Create a Workers AI API Token** en maak hem aan. Kopieer het token en de **Account ID**.
+3. Zet ze op https://github.com/Peterbos80/toeslagbuddy-mvp/settings/secrets/actions als `CLOUDFLARE_AI_TOKEN` en `CLOUDFLARE_ACCOUNT_ID`.
+4. Start de workflow **Supabase installeren (één klik)**.
+
+De rest gaat vanzelf: de sleutel gaat naar de server, een rooktest schrijft één verzonnen verhaal op, en de site
+wordt opnieuw gepubliceerd met de knop, de uitleg en de privacytekst (`briefAi` in `site.config.js`).
+Zonder sleutel werkt BriefBuddy volledig, maar dan zonder AI-knop.
+
+### Proef
+
+`.github/workflows/briefbuddy-proef.yml` laat het model twaalf verzonnen verhalen opschrijven en telt hoeveel
+er door de controle komen. Zonder sleutel draait de workflow zelf een kleinere versie van hetzelfde open model.

@@ -31,6 +31,8 @@ jobs:
       BREVO_SMTP_KEY: ${{ secrets.BREVO_SMTP_KEY }}
       DOORSTUUR_EMAIL: ${{ secrets.DOORSTUUR_EMAIL }}
       TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
       BOL_CLIENT_ID: ${{ secrets.BOL_CLIENT_ID }}
       BOL_CLIENT_SECRET: ${{ secrets.BOL_CLIENT_SECRET }}
     steps:
@@ -59,8 +61,9 @@ jobs:
           deploy bericht-doorsturen --no-verify-jwt
           deploy herinnering-aanmelden --no-verify-jwt
           deploy beoordeling --no-verify-jwt
+          deploy brief-ai --no-verify-jwt
           deploy deals-zoek
-      - name: Rooktest herinneringen en beoordelingen (zonder echte mail, slaat niets op)
+      - name: Rooktest herinneringen, beoordelingen en BriefBuddy (zonder echte mail, slaat niets op)
         if: ${{ !inputs.alleen_testen }}
         run: node scripts/supabase-installeren.js --rooktest
       - name: Openstaande berichten opnieuw versturen

@@ -91,6 +91,16 @@ if (app) {
     laatste = null;
     vak.focus();
   });
+  // Naar 'Brief maken': datum, kenmerk en bedrag gaan mee, alleen in dit tabblad (niet in het webadres)
+  uit.addEventListener('click', (e) => {
+    if (!laatste || !e.target.closest('a[href^="/brief-maken/"]')) return;
+    const teBetalen = laatste.bedragen.find((b) => b.label === 'te betalen') || laatste.bedragen[0];
+    try {
+      sessionStorage.setItem('tb-brief', JSON.stringify({
+        van: laatste.afzender?.id, datum: laatste.dagtekening || '', nummer: laatste.kenmerken[0]?.waarde || '', bedrag: teBetalen ? String(teBetalen.bedrag).replace('.', ',') : '',
+      }));
+    } catch { /* zonder opslag vult iemand het zelf in */ }
+  });
   uit.addEventListener('click', (e) => {
     const knop = e.target.closest('[data-bu-ics]');
     if (!knop || !laatste) return;

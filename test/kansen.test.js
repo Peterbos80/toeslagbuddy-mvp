@@ -1,4 +1,4 @@
-// Kansen, gemeente op postcode, impactcheck, laadpaal, nieuws → thema en de energiebrief.
+// Kansen, gemeente op postcode, impactcheck, laadpaal, en nieuws → thema.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -8,7 +8,6 @@ import { zorgtoeslag } from '../src/calc/toeslagen.js';
 import { laadvergoeding } from '../src/calc/laadpaal.js';
 import { SITUATIES, KANSEN, kansenVoor } from '../src/calc/kansen.js';
 import { THEMAS, themaVan, weegThemas, gaten } from '../src/calc/nieuwsthemas.js';
-import { energieBrief, ENERGIE_BRIEVEN } from '../src/calc/brieven-overig.js';
 import { analyseer, rapportMarkdown } from '../scripts/behoefte-lib.js';
 import { leesNieuwsSitemap } from '../scripts/rss.js';
 
@@ -140,12 +139,3 @@ test('nieuws-sitemap van Rijksoverheid', () => {
   assert.deepEqual(leesNieuwsSitemap(xml, 'Rijksoverheid').map((i) => [i.titel, i.link, i.datum]), [['Noodfonds & energie', 'https://www.rijksoverheid.nl/a', '2026-12-23T09:00:00.000Z']]);
 });
 
-test('brief aan het energiebedrijf: compleet, ook zonder invulling', () => {
-  for (const soort of Object.keys(ENERGIE_BRIEVEN)) for (const warmte of [true, false]) {
-    const b = energieBrief({ soort, warmte });
-    assert.doesNotMatch(b.tekst, /undefined|null|NaN/, soort);
-    assert.ok(b.tekst.length > 200, soort);
-    assert.doesNotMatch(b.tekst, /BSN/i);
-  }
-  assert.match(energieBrief({ soort: 'regeling', warmte: true, naam: 'J. Jansen', perMaand: '50' }).tekst, /J\. Jansen/);
-});

@@ -1,4 +1,5 @@
 // Alle pagina's van de site. Elke pagina richt zich op één zoekvraag.
+import { briefBuddyBlok } from './briefbuddy-blok.js';
 import { beoordelingenPagina } from './beoordelingen.js';
 import {
   JAAR,
@@ -703,7 +704,7 @@ ${alleCheckLink}`,
 </ol>
 <h2>Moet je toch terugbetalen?</h2>
 <p>Je mag in één keer betalen, of in delen in maximaal 24 maanden. Daarvoor hoef je niet te bellen: betaal het eerste maandbedrag vóór de datum in de brief. Over wat nog openstaat, betaal je sinds 1 januari 2026 rente (4,3% per jaar). Lukt 24 maanden niet, omdat je dan te weinig overhoudt om van te leven? Vraag dan een persoonlijke betalingsregeling aan. Klopt de definitieve berekening niet? Maak bezwaar binnen 6 weken na de datum op de brief.</p>
-<p><a class="knop-licht" href="/brief-van-toeslagen/">Brief gekregen? Zo lees je hem en reken je je betalingsregeling uit →</a></p>`,
+${briefBuddyBlok({ kop: 'Brief over terugbetalen gekregen?', tekst: 'BriefBuddy legt je brief uit en maakt je bezwaar als het bedrag niet klopt. Betalen in delen? <a href="/brief-van-toeslagen/#regeling">Reken je betalingsregeling uit</a>.', wat: 'klopt', maak: 'Maak je bezwaarbrief' })}`,
     faq: [
       ['Hoe lang heb ik om een toeslag terug te betalen?', 'Je mag in delen terugbetalen, in maximaal 24 maanden. Houd je dan te weinig over om van te leven, vraag dan een persoonlijke betalingsregeling aan.'],
       ['Moet ik rente betalen over een terugvordering?', 'Ja, als je in delen terugbetaalt. Sinds 1 januari 2026 is de invorderingsrente 4,3% per jaar over het bedrag dat nog openstaat. Betaal je in één keer en op tijd, dan betaal je geen rente.'],
@@ -738,7 +739,7 @@ ${zorg2027Tabel()}
 ${tabel(['Wanneer', 'Wat'], [
   ['12 november', 'Zorgverzekeraars maken premies bekend; overstappen kan tot 31 december'],
   ['Eind november', `Definitieve bedragen huurtoeslag en toeslagen ${VOLGEND}`],
-  ['Begin december', `Brief met je voorschot voor ${VOLGEND}`],
+  ['Begin december', `Brief met je voorschot voor ${VOLGEND}. Snap je hem niet? <a href="/brief-uitleggen/">Laat BriefBuddy hem uitleggen</a>`],
   [`1 januari ${VOLGEND}`, 'Nieuwe bedragen gaan in; peildatum voor je vermogen'],
 ])}
 ${alleCheckLink}
@@ -997,6 +998,7 @@ ${nieuws.items.length ? nieuwsLijst(nieuws.items) : '<p>Nog geen nieuws. Kom mor
 <h2>Hoe bepalen we wat belangrijk is?</h2>
 <p>We tellen vier dingen op: hoeveel mensen het raakt, om hoeveel geld het gaat, of er een datum aankomt en hoe vaak het in het nieuws is. Onze uitleg en stappen schrijven we zelf, met de officiële bron. Bedragen nemen we nooit over uit een nieuwsbericht.</p>
 <p class="hint">Titels en samenvattingen bij het laatste nieuws komen van de genoemde bron. Klik door voor het hele bericht.</p>
+${briefBuddyBlok({ kop: 'Brief over een wijziging gekregen?', tekst: 'BriefBuddy legt uit wat de brief voor jou betekent, vóór welke datum je iets moet doen, en maakt zo nodig je antwoord.' })}
 ${alleCheckLink}`,
   },
 
@@ -1045,7 +1047,7 @@ ${bronnen}
 <h2>Wat kost het? Niets.</h2>
 ${tabel(['Wat', 'Prijs'], [
   ['Alle rekenhulpen en de toeslagencheck', 'Gratis'],
-  ['BriefBuddy en de brievenmaker', 'Gratis'],
+  ['BriefBuddy: brieven begrijpen en maken', 'Gratis'],
   ['Mijn Buddy (je deadlines in je agenda)', 'Gratis'],
   ['Helder (vraag het in gewone taal)', 'Gratis'],
   ['Cliëntenlijst controleren voor hulpverleners', 'Gratis'],

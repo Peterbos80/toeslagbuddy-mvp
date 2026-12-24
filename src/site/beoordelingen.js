@@ -16,8 +16,8 @@ export const ONDERDELEN = {
   alles: 'Alle toeslagen berekenen',
   zzp: 'Toeslagbewaker voor zzp’ers',
   toetsingsinkomen: 'Toetsingsinkomen berekenen',
-  'brief-uitleggen': 'Brief laten uitleggen',
-  'brief-maken': 'Brief maken',
+  'brief-uitleggen': 'BriefBuddy: brief begrijpen',
+  'brief-maken': 'BriefBuddy: brief maken',
   site: 'De hele site',
 };
 

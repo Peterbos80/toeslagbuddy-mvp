@@ -25,7 +25,7 @@ export const THEMAS = [
     woorden: /warmtenet|stadsverwarming|stadswarmte|blokverwarming|warmtetarie|warmterekening|warmteprij/i,
     kop: 'Stadsverwarming mag in 2027 veel duurder worden', wie: 'Je woning zit op een warmtenet',
     wat: 'De hoogste prijs die een warmtebedrijf mag vragen stijgt in 2027 van € 40,97 naar € 59,31 per gigajoule. Je kunt niet overstappen, maar je hebt wel rechten als je de rekening niet kunt betalen.',
-    doen: ['Bekijk wat jij hoogstens gaat betalen.', 'Lukt betalen niet? Vraag meteen een betalingsregeling. Wij zetten de brief klaar.', 'Vraag vanaf 4 januari steun aan bij het Noodfonds Energie.'],
+    doen: ['Bekijk wat jij hoogstens gaat betalen.', 'Lukt betalen niet? Vraag meteen een betalingsregeling. BriefBuddy zet je brief klaar.', 'Vraag vanaf 4 januari steun aan bij het Noodfonds Energie.'],
     check: ['/warmterekening-niet-betalen/', 'Wat betekent dit voor mij?'], bron: ['ACM: warmtetarieven', 'https://consument.acm.nl/stadsverwarming-en-blokverwarming/warmtetarieven'],
   },
   {
@@ -82,7 +82,7 @@ export const THEMAS = [
     kop: 'Toeslag terugbetalen? Dit zijn je rechten', wie: 'Je kreeg een brief dat je moet terugbetalen',
     wat: 'Je kunt in delen betalen, uitstel vragen of bezwaar maken binnen 6 weken na de datum op de brief.',
     doen: ['Laat je brief uitleggen.', 'Kies: in delen betalen of bezwaar maken.', 'Controleer meteen je voorschot voor dit jaar.'],
-    check: ['/brief-uitleggen/', 'Leg mijn brief uit'], bron: ['Belastingdienst: toeslag terugbetalen', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/hoe-kan-ik-toeslag-terugbetalen'],
+    check: ['/brief-uitleggen/', 'Laat je brief uitleggen'], bron: ['Belastingdienst: toeslag terugbetalen', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/hoe-kan-ik-toeslag-terugbetalen'],
   },
   {
     id: 'gemeente', bereik: 3, geld: 2,

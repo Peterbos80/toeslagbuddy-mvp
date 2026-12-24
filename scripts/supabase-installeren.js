@@ -107,10 +107,10 @@ export function authInstellingen({ site, smtpUser, smtpKey, afzender }) {
 }
 
 // Alleen de openbare anon key; de service_role key komt nooit in de site
-export function zetInConfig(tekst, { url, anon }) {
+export function zetInConfig(tekst, { url, anon, ai }) {
   if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)) throw new Error(`Onverwachte Supabase-url: ${url}`);
   if (!anon || /service_role/.test(Buffer.from(anon.split('.')[1] || '', 'base64').toString())) throw new Error('Geen geldige anon key');
-  return tekst.replace(/supabaseUrl: '[^']*'/, `supabaseUrl: '${url}'`).replace(/supabaseAnonKey: '[^']*'/, `supabaseAnonKey: '${anon}'`);
+  return tekst.replace(/supabaseUrl: '[^']*'/, `supabaseUrl: '${url}'`).replace(/supabaseAnonKey: '[^']*'/, `supabaseAnonKey: '${anon}'`).replace(/briefAi: (true|false)/, (was) => (ai === undefined ? was : `briefAi: ${Boolean(ai)}`));
 }
 
 // Alleen controleren welke onderdelen van de Management API dit token mag gebruiken (verandert niets)
@@ -211,13 +211,35 @@ export async function rooktestBeoordelingen(ref, { haal = fetch, site = 'https:/
   return uit.every(([ok]) => ok);
 }
 
+// Rooktest van BriefBuddy met AI: persoonsgegevens worden geweigerd en, als de sleutel er
+// is, schrijft het model één verzonnen verhaal op.
+export async function rooktestBriefAi(ref, { haal = fetch, site = 'https://www.toeslagbuddy.nl' } = {}) {
+  const url = `https://${ref}.supabase.co/functions/v1/brief-ai`;
+  const post = async (verhaal) => {
+    const r = await haal(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: site }, body: JSON.stringify({ verhaal, van: 'energie', doel: 'betalen', gestart_op: Date.now() - 10000, website: '' }) });
+    return [r.status, await r.json().catch(() => ({}))];
+  };
+  const uit = [];
+  const stand = await haal(url, { headers: { Origin: site } });
+  const { ai } = await stand.json().catch(() => ({}));
+  uit.push([stand.status === 200 && typeof ai === 'boolean' && stand.headers.get('access-control-allow-origin') === site, `bereikbaar, AI-model ${ai ? 'gekoppeld' : 'nog niet gekoppeld'}`]);
+  if (ai) {
+    const [s1, d1] = await post('Mijn burgerservicenummer is 123456782 en ik kan dit niet betalen.');
+    uit.push([s1 === 400 && d1.fout === 'persoonsgegevens', `persoonsgegevens geweigerd (HTTP ${s1})`]);
+    const [s2, d2] = await post('ik kan die 780 euro niet betalen in 1x. ik heb een uitkering en houd per maand 60 euro over. in delen lukt wel');
+    uit.push([s2 === 200 && /780/.test(d2.tekst || ''), `verhaal opgeschreven (HTTP ${s2} ${d2.fout ?? ''})`]);
+  }
+  for (const [ok, tekst] of uit) console.log(`${ok ? '✓' : '✗'} BriefBuddy: ${tekst}`);
+  return uit.every(([ok]) => ok);
+}
+
 async function main() {
   const e = process.env;
   if (process.argv.includes('--rooktest')) {
     if (!e.SUPABASE_PROJECT_REF) return console.log('SUPABASE_PROJECT_REF ontbreekt.');
     const { default: cfg } = await import('../site.config.js');
     const ref = e.SUPABASE_PROJECT_REF.trim();
-    const goed = [await rooktestHerinneringen(ref, { site: cfg.url }), await rooktestBeoordelingen(ref, { site: cfg.url, anon: cfg.pro.supabaseAnonKey })];
+    const goed = [await rooktestHerinneringen(ref, { site: cfg.url }), await rooktestBeoordelingen(ref, { site: cfg.url, anon: cfg.pro.supabaseAnonKey }), await rooktestBriefAi(ref, { site: cfg.url })];
     if (!goed.every(Boolean)) process.exitCode = 1;
     return;
   }
@@ -282,6 +304,11 @@ async function main() {
       console.log(`– Herinneringen per mail nog niet ingericht: ${err.message}`);
     }
   }
+  // BriefBuddy met AI (gratis pakket van Cloudflare Workers AI); zonder sleutel blijft de knop weg
+  if (e.CLOUDFLARE_ACCOUNT_ID && e.CLOUDFLARE_AI_TOKEN) {
+    geheimen.push({ name: 'CLOUDFLARE_ACCOUNT_ID', value: e.CLOUDFLARE_ACCOUNT_ID.trim() }, { name: 'CLOUDFLARE_AI_TOKEN', value: e.CLOUDFLARE_AI_TOKEN.trim() });
+    console.log('✓ AI-model voor BriefBuddy gekoppeld');
+  } else console.log('– BriefBuddy nog zonder AI-model (CLOUDFLARE_ACCOUNT_ID en CLOUDFLARE_AI_TOKEN ontbreken, zie docs/briefbuddy.md)');
   if (e.TRAVELPAYOUTS_TOKEN) geheimen.push({ name: 'TRAVELPAYOUTS_TOKEN', value: e.TRAVELPAYOUTS_TOKEN });
   if (e.BOL_CLIENT_ID && e.BOL_CLIENT_SECRET) geheimen.push({ name: 'BOL_CLIENT_ID', value: e.BOL_CLIENT_ID }, { name: 'BOL_CLIENT_SECRET', value: e.BOL_CLIENT_SECRET });
   await api.geheimen(geheimen);
@@ -296,7 +323,7 @@ on conflict (sleutel) do update set waarde = excluded.waarde;`);
   const sleutels = await api.sleutels();
   const anon = (Array.isArray(sleutels) ? sleutels : []).find((k) => k.name === 'anon')?.api_key;
   const pad = join(ROOT, 'site.config.js');
-  writeFileSync(pad, zetInConfig(readFileSync(pad, 'utf8'), { url, anon }));
+  writeFileSync(pad, zetInConfig(readFileSync(pad, 'utf8'), { url, anon, ai: Boolean(e.CLOUDFLARE_ACCOUNT_ID && e.CLOUDFLARE_AI_TOKEN) }));
   console.log('✓ Openbare url en anon key in site.config.js gezet');
 }
 

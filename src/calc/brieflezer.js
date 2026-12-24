@@ -2,10 +2,11 @@
 // telefoon gekopieerd) en zegt van wie hij is, wat voor brief het is, welke
 // bedragen en datums erin staan, vóór welke datum je iets moet doen en wat.
 // Alles gebeurt op het apparaat: er gaat geen tekst naar een server of naar
-// een AI-dienst. Vaste, gecontroleerde teksten; bij twijfel zeggen we dat.
+// een AI-model. Vaste, gecontroleerde teksten; bij twijfel zeggen we dat.
 import { BRIEVEN as TOESLAGBRIEVEN } from './terugbetalen.js';
 import { plusDagen, BEZWAAR_DAGEN } from './terugbetalen.js';
 import { dagenTot } from './buddy.js';
+import { antwoordenBij } from './briefbuddy.js';
 
 const RO = 'https://www.rijksoverheid.nl';
 const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/nl';
@@ -307,6 +308,8 @@ function bouwUitleg({ afzender, soort, dag, uiterst, bedragen = [], kenmerken = 
     acties.push([`/brief-maken/?wat=klopt&brief=${brief}${dag ? `&datum=${dag}` : ''}`, 'Klopt het niet? Maak je bezwaarbrief']);
   }
   if (afzender?.id === 'toeslagen' && /terugbetalen|aanmaning|herinnering|dwangbevel/.test(soort?.id || '')) acties.push(['/toeslag-terugbetalen/', 'Terugbetalen: zo voorkom je het en zo regel je het']);
+
+  acties.push(...antwoordenBij(afzender?.id, soort));
 
   const zekerheid = !afzender ? 'laag' : soort && afzender.score >= 2 ? 'hoog' : soort ? 'middel' : 'laag';
   return {

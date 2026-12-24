@@ -1,10 +1,6 @@
-// Stadsverwarming: hoogste kosten in 2026 en 2027, en de brief aan het warmtebedrijf
+// Stadsverwarming: hoogste kosten in 2026 en 2027 (de brief maakt BriefBuddy: brief-maken.js)
 import { maxWarmtekosten } from './warmte.js';
-import { zetEnergiebrief } from './energiebrief.js';
 import { eur, getal, tel, meldFouten, naarKop } from './hulp-gedeeld.js';
-
-const brief = document.querySelector('[data-energiebrief]');
-if (brief) zetEnergiebrief(brief, { warmte: brief.hasAttribute('data-warmte-brief') });
 
 const app = document.querySelector('[data-warmte]');
 if (app) {

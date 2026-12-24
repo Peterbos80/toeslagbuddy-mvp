@@ -528,7 +528,9 @@ test('brief van Toeslagen: brief kiezen, termijn in de agenda en betalingsregeli
   const app = p.locator('[data-brief-hulp]');
   await app.locator('input[name=brief]').first().waitFor({ state: 'attached' });
   assert.equal(await app.locator('input[name=brief]').count(), 8);
-  await app.locator('input[name=brief][value=definitief]').check({ force: true });
+  // Zonder force: dan scrolt de browser ook als de Helder-knop erboven zweeft, net als een bezoeker
+  const kies = (w) => app.locator('label.bh-keuze', { has: p.locator(`input[value=${w}]`) }).click();
+  await kies('definitief');
   assert.match(await tekst(app.locator('[data-bh-uitleg]')), /Definitieve berekening/);
   assert.match(p.url(), /#definitief$/);
   // 6 weken na de datum op de brief, in de toekomst
@@ -541,7 +543,7 @@ test('brief van Toeslagen: brief kiezen, termijn in de agenda en betalingsregeli
   const [dl] = await Promise.all([p.waitForEvent('download'), app.locator('[data-bh-ics]').click()]);
   assert.equal(dl.suggestedFilename(), 'toeslagen-definitief.ics');
   // Aanmaning: spoed en hulplijn
-  await app.locator('input[name=brief][value=aanmaning]').check({ force: true });
+  await kies('aanmaning');
   assert.match(await tekst(app.locator('.bh-spoed')), /0800 0543/);
   // Betalingsregeling
   const f = p.locator('[data-bh-regeling]');

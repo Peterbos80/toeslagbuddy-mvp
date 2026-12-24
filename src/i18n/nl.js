@@ -25,7 +25,7 @@ export default {
     // Hoofdmenu: de onderdelen van de site. [sleutel, url, tekst]
     secties: [
       ['toeslagen', '/', 'Toeslagen'],
-      ['brieven', '/brief-uitleggen/', 'Brieven'],
+      ['brieven', '/brief-uitleggen/', 'BriefBuddy'],
       ['deals', '/besparen/', 'Vaste lasten'],
       ['familie', '/familie/', 'Ouders en zorg'],
       ['buddy', '/mijn-buddy/', 'Mijn Buddy'],
@@ -45,7 +45,7 @@ export default {
       familie: ['/familie/rekenhulp/wmo/', 'Bereken de eigen bijdrage'],
       deals: ['/zorgverzekering-overstappen/', 'Vergelijk premies'],
       pro: ['/hulpverleners/#check', 'Cliënt controleren'],
-      brieven: ['/brief-uitleggen/', 'Brief uitleggen'],
+      brieven: ['/brief-uitleggen/', 'Plak je brief'],
       zzp: ['/zzp-toeslagen/', 'Open de toeslagbewaker'],
       buddy: ['/#check', 'Start de check'],
       vraag: ['/#check', 'Start de check'],
@@ -67,9 +67,9 @@ export default {
         ['/nieuws/', 'Nieuws'],
       ],
       brieven: [
-        ['/brief-uitleggen/', 'Brief uitleggen'],
+        ['/brief-uitleggen/', 'Brief begrijpen'],
+        ['/brief-maken/', 'Brief maken'],
         ['/brief-van-toeslagen/', 'Brief van Toeslagen'],
-        ['/brief-maken/', 'Bezwaarbrief maken'],
         ['/vraag/', 'Vraag het Helder'],
       ],
       familie: [
@@ -100,8 +100,8 @@ export default {
         ['/voor-organisaties/', 'Voor organisaties'],
         ['/voor-organisaties/kinderopvang/', 'Kinderopvang'],
         ['/widget/', 'Widget voor je website'],
-        ['/brief-uitleggen/', 'Brief uitleggen'],
-        ['/brief-maken/', 'Bezwaarbrief maken'],
+        ['/brief-uitleggen/', 'BriefBuddy: brief begrijpen'],
+        ['/brief-maken/', 'BriefBuddy: brief maken'],
       ],
       buddy: [],
       zzp: [
@@ -143,9 +143,9 @@ export default {
       ['2. Betaal niets terug', [
         ['/toeslag-terugbetalen/', 'Terugbetalen voorkomen'],
         ['/hoger-inkomen-toeslag/', 'Hoger inkomen of pensioen'],
-        ['/brief-uitleggen/', 'Brief gekregen? Laat hem uitleggen'],
+        ['/brief-uitleggen/', 'BriefBuddy: brief begrijpen'],
+        ['/brief-maken/', 'BriefBuddy: brief maken'],
         ['/brief-van-toeslagen/', 'Brief van Toeslagen: wat nu?'],
-        ['/brief-maken/', 'Bezwaar of herziening: brief maken'],
         ['/toetsingsinkomen/', 'Toetsingsinkomen berekenen'],
         ['/zzp-toeslagen/', 'Zzp’ers: toeslagbewaker'],
         ['/inkomensgrenzen-toeslagen/', `Inkomensgrenzen ${JAAR}`],
@@ -379,7 +379,7 @@ export default {
     bedragenVan: (jaar, van) => `De bedragen voor ${jaar} zijn nog niet bekend; dit is gerekend met de bedragen van ${van}.`,
     moKop: 'Je weet het bedrag. Zo regel je de rest',
     moLabelBrief: 'Stap 2 · Niets terugbetalen',
-    moBrief: 'Na je aanvraag krijg je een brief. Snap je hem niet, of klopt hij niet? Wij leggen hem uit en maken zo nodig je bezwaar.',
+    moBrief: 'Na je aanvraag krijg je een brief. Snap je hem niet, of klopt hij niet? BriefBuddy legt hem uit en maakt zo nodig je bezwaar.',
     moBriefKnop: 'Laat je brief uitleggen',
     moLabelErbij: 'Stap 1 · Geld erbij',
     moLabelOmlaag: 'Stap 3 · Vaste lasten omlaag',

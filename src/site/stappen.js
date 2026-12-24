@@ -36,9 +36,6 @@ export const STAP_OP = {
   '/regelingen-gemeente/': 1,
   '/hoger-inkomen-toeslag/': 2,
   '/toeslag-terugbetalen/': 2,
-  '/brief-van-toeslagen/': 2,
-  '/brief-maken/': 2,
-  '/brief-uitleggen/': 2,
   '/toetsingsinkomen/': 2,
   '/zzp-toeslagen/': 2,
   '/besparen/': 3,
@@ -83,8 +80,8 @@ export function verschilHome(nu = new Date()) {
 <p class="vs-intro">Een bedrag uitrekenen kan op veel plekken. De lastige vragen komen daarna. Daar helpen we je ook mee, gratis en zonder account.</p>
 <ul class="vs-vragen">
 ${vraag('/toeslagen-aanvragen/', 'taak', 'Hoe vraag ik het aan?', 'Stap voor stap, met de uiterste datum.')}
-${vraag('/brief-uitleggen/', 'brief', 'Wat staat er in deze brief?', 'Plak de tekst en zie wat je moet doen, en vóór wanneer.')}
-${vraag('/brief-maken/', 'document', 'Het klopt niet, of ik kan niet betalen', 'Maak in een paar minuten je bezwaar of verzoek.')}
+${vraag('/brief-uitleggen/', 'brief', 'Wat staat er in deze brief?', 'BriefBuddy zegt wat je moet doen, en vóór wanneer.')}
+${vraag('/brief-maken/', 'document', 'Het klopt niet, of ik kan niet betalen', 'BriefBuddy maakt je bezwaar of betalingsverzoek.')}
 ${vraag('/herinneringen/', 'kalender', 'Hoe vergeet ik niets?', 'Een mail op de vaste momenten van het jaar.')}
 </ul>
 </div>
@@ -97,7 +94,7 @@ ${vraag('/herinneringen/', 'kalender', 'Hoe vergeet ik niets?', 'Een mail op de 
 <div><dt>In één keer lukt niet?</dt><dd>In ${r.maanden} delen van € ${r.maandbedrag}, plus ongeveer € ${r.rente} rente in totaal.</dd></div>
 <div><dt>Niet mee eens?</dt><dd>Bezwaar maken kan tot en met <strong>${lang(plusDagen(briefdatum, BEZWAAR_DAGEN))}</strong>.</dd></div>
 </dl>
-<a class="knop" href="/brief-uitleggen/">Laat je eigen brief uitleggen</a></div>
+<a class="knop" href="/brief-uitleggen/">Laat je brief uitleggen</a></div>
 </figure>
 </section>`;
 }
@@ -511,7 +508,7 @@ ${jaaroverzicht().map((m) => `<li><strong>${m.wanneer}</strong> (${LIJSTEN[m.lij
 </section>
 <h2>Wat bewaar je erin?</h2>
 <ul>
-<li>De <strong>definitieve berekening</strong> van je toeslagen, en brieven van Dienst Toeslagen</li>
+<li>De <strong>definitieve berekening</strong> van je toeslagen, en brieven van Dienst Toeslagen (<a href="/brief-uitleggen/">BriefBuddy legt ze uit</a>)</li>
 <li>Je <strong>jaaropgaven</strong> en de <strong>aangifte</strong> inkomstenbelasting</li>
 <li>Je <strong>huurcontract</strong> en brieven over huurverhoging</li>
 <li>Je <strong>zorgpolis</strong> en de jaaropgave van je zorgverzekeraar</li>

@@ -2,6 +2,7 @@
 // toegankelijkheidsverklaring. De gegevens van de beheerder
 // komen uit site.config.js → bedrijf. Geen juridisch advies: laat deze teksten
 // toetsen door een jurist (docs/compliance-checklist.md).
+import { metAi } from './briefbuddy-blok.js';
 import { JAAR } from '../calc/params.js';
 import { videoMakers } from './layout.js';
 
@@ -67,6 +68,10 @@ function privacyBody({ config }) {
     ['Toeslagbewaker voor zzp’ers', 'Je bewaarde checks (winst, inkomen, datum)', 'Je eigen overzicht, alleen als je op ‘Bewaar’ klikt', 'Niemand. Het staat alleen in de opslag van je eigen browser', 'Tot je het zelf wist'],
     ['Mijn Buddy', 'Wat je aanklikt: of je huurt, toeslag krijgt of een wisselend inkomen hebt, geboortemaand en bijnaam van je kinderen, einddatum van je contracten en wat je hebt afgevinkt', 'Je eigen tijdlijn en agendabestand maken', 'Niemand. Het staat alleen in de opslag van je eigen browser', 'Tot je het zelf wist'],
     ['Documentenkluis', 'De documenten die je toevoegt, met naam, soort en jaar', 'Je eigen papieren bewaren', 'Niemand. Ze worden met je wachtwoord versleuteld en staan alleen in de opslag van je eigen browser. Wij kunnen er niet bij', 'Tot je ze zelf verwijdert of je browsergegevens wist'],
+    ['BriefBuddy: brief begrijpen en brief maken', 'De tekst van je brief en wat je invult voor je antwoord', 'Je brief uitleggen en je antwoord klaarzetten', 'Niemand. Het lezen en maken gebeurt op je eigen apparaat. De datum, het kenmerk en het bedrag uit je brief gaan mee naar ‘Brief maken’ in hetzelfde tabblad', 'Tot je het tabblad sluit'],
+    ...(metAi()
+      ? [['BriefBuddy: AI schrijft je verhaal netjes op (alleen als je daarvoor kiest)', 'Alleen wat je in je eigen woorden vertelt. Je naam, adres, telefoonnummer, e-mailadres, rekeningnummer, BSN en kenmerken halen we er eerst op je eigen apparaat uit. Je ziet vooraf precies wat we versturen', 'Een nette tekst voor je brief maken. Grondslag: jouw toestemming (a), elke keer opnieuw. Vertel je iets over je gezondheid, dan geldt je uitdrukkelijke toestemming ook daarvoor', 'Supabase geeft de tekst door aan een AI-model bij Cloudflare (Verenigde Staten). Dat kan buiten de EU gebeuren, onder de standaardcontractbepalingen van de Europese Commissie. Je tekst wordt niet gebruikt om AI te trainen', 'We bewaren je verhaal en de tekst niet. Tegen misbruik tellen we per uur een onherkenbare code (hash) van je IP-adres']]
+      : []),
     ['Cliëntenlijst (voor hulpverleners)', 'De cliëntgegevens die een hulpverlener inleest', 'De controle voor de hulpverlener', 'Niemand. De controle draait in de browser van de hulpverlener en er wordt niets verstuurd. De hulpverlener is zelf verantwoordelijk voor deze gegevens', 'Niet bij ons'],
     [
       'Berichten via het contactformulier',
@@ -158,6 +163,7 @@ ${tabel(['Onderdeel', 'Welke gegevens', 'Waarom (doel en grondslag)', 'Wie helpt
 <ul>
 <li><strong>Toeslagbewaker:</strong> je bewaarde checks, alleen als je op ‘Bewaar’ klikt. Wissen kan met ‘Alles wissen’.</li>
 <li><strong>Mijn Buddy:</strong> wat je aanklikt en wat je hebt afgevinkt. Wissen kan met ‘Wis alles’. Met ‘Bewaar als bestand’ neem je het mee naar een ander apparaat.</li>
+<li><strong>BriefBuddy:</strong> de datum, het kenmerk en het bedrag uit je brief, zodat je ze niet opnieuw hoeft in te vullen. Dit verdwijnt als je het tabblad sluit.</li>
 <li><strong>Checklist na een overlijden:</strong> welke stappen je hebt afgevinkt.</li>
 <li><strong>Groter lezen:</strong> of je de grotere letters hebt aangezet.</li>
 </ul>
@@ -165,7 +171,10 @@ ${tabel(['Onderdeel', 'Welke gegevens', 'Waarom (doel en grondslag)', 'Wie helpt
 <h2>Voorlezen en video’s</h2>
 <p>De voorleesknop en de uitleg door een persona gebruiken alleen een stem die op je eigen apparaat draait. Is die er niet, dan zie je alleen de ondertitels. Zo gaat er geen tekst met jouw bedragen naar een spraakdienst. De AI-video’s zijn vooraf gemaakt met HeyGen. Jouw gegevens gaan niet naar HeyGen: je persoonlijke bedragen staan alleen in de ondertiteling op je eigen apparaat.</p>
 
-<h2>Partnerlinks</h2>
+${metAi() ? `<h2 id="ai">AI in BriefBuddy</h2>
+<p>In BriefBuddy kun je een AI-model je verhaal netjes laten opschrijven. Dat gebeurt alleen als je op de knop tikt en daarna ‘Ja, verstuur’ kiest. De brief die je hebt gekregen, gaat nooit naar het AI-model. Het model beslist niets over jou: het herschrijft alleen je eigen woorden, en jij leest het na. Wil je dit niet, dan werkt BriefBuddy ook zonder AI.</p>
+
+` : ''}<h2>Partnerlinks</h2>
 <p>Sommige links naar vergelijkingssites zijn partnerlinks. Klik je erop en sluit je iets af, dan krijgen wij misschien een vergoeding. Jij betaalt niets extra. Na het klikken gelden de privacyregels van die website.</p>
 
 <h2>Gegevens buiten de EU</h2>
@@ -216,7 +225,7 @@ ${gegevensLijst(config)}
 <li>Realistische video’s zijn gemaakt met AI (HeyGen). Ze hebben altijd een zichtbaar label ‘AI-gegenereerde video · fictief persoon’.</li>
 <li>De stem in de uitlegvideo’s is een <strong>computerstem</strong>, geen echt persoon. We maken hem met het open Nederlandse spraakmodel <a href="https://github.com/pevers/parkiet" rel="noopener nofollow">Parkiet</a> van Peter Evers (licentie RAIL-M). De teksten schrijven en controleren we zelf.</li>
 <li>Bij het schrijven van teksten en code gebruiken we AI-hulpmiddelen. Rekenregels en bedragen controleren we zelf, met tests.</li>
-<li>Helder, onze vraagbaak, is geen AI-model. Hij zoekt het antwoord op in onze eigen gecontroleerde teksten en rekent met onze rekenhulpen.</li>
+${metAi() ? '<li>BriefBuddy kan je eigen verhaal netjes laten opschrijven door een AI-model (een open model van Google of Mistral, bij Cloudflare). Alleen als je daarvoor kiest. We controleren of het model niets verzint, en jij leest het na. De regels en termijnen in de brief komen niet van AI.</li>\n' : ''}<li>Helder, onze vraagbaak, is geen AI-model. Hij zoekt het antwoord op in onze eigen gecontroleerde teksten en rekent met onze rekenhulpen.</li>
 </ul>
 <h2 id="beelden">Beelden in de video’s</h2>
 <p>In de uitlegvideo’s gebruiken we gratis beelden van Pixabay en Pexels. Met dank aan de makers: ${videoMakers().map((m) => `<a href="${m.url}" rel="noopener nofollow">${m.naam}</a> (${m.platform})`).join(', ')}.</p>

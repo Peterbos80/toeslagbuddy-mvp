@@ -96,11 +96,14 @@ test('warmterekening: hoogste kosten en een brief voor een betalingsregeling', a
   await p.fill('#wrm-gj', '25');
   await p.getByRole('button', { name: 'Reken uit' }).click();
   assert.match(await tekst(p.locator('[data-warmte-uit]')), /hoogstens €\s\d+ per maand/);
-  await p.fill('#eb-naam', 'J. Jansen');
-  await p.fill('#eb-perMaand', '50');
-  assert.match(await p.inputValue('[data-energiebrief] textarea'), /J\. Jansen/);
-  await p.selectOption('#eb-soort', 'schuldhulp');
-  assert.equal(await p.locator('#eb-perMaand').isVisible(), false);
+  // Dezelfde BriefBuddy als op /brief-maken/, met het warmtebedrijf al gekozen
+  assert.equal(await p.locator('#bm-van').count(), 0);
+  await p.fill('[name=perMaand]', '50');
+  await p.fill('[name=organisatie]', 'Warmte Best');
+  assert.match(await p.locator('[data-bm-tekst]').innerText(), /Aan: Warmte Best[\s\S]*€ 50 per maand betalen[\s\S]*mijn warmte niet afsluit/);
+  await p.check('input[name=wat][value=schuldhulp]');
+  assert.equal(await p.locator('[name=perMaand]').count(), 0);
+  assert.match(await p.locator('[data-bm-tekst]').innerText(), /aangemeld voor schuldhulpverlening/);
   await toets(p, 'warmte');
   await ctx.close();
 });

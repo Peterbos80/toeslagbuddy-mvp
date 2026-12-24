@@ -4,6 +4,8 @@
 //   stap 3: /eigen-risico-berekenen/ loont een vrijwillig eigen risico?
 // De inhoud staat ook zonder JavaScript op de pagina (voor zoekmachines en
 // voor wie JavaScript uit heeft); het script voegt de keuzehulp toe.
+import { BRON as BB_BRON } from '../calc/briefbuddy.js';
+import { aiUitleg, metAi } from './briefbuddy-blok.js';
 import { partnerBlok, icoon, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
 import { BRIEVEN, RENTE, MAX_MAANDEN } from '../calc/terugbetalen.js';
@@ -89,7 +91,7 @@ export const hulpPaginas = [
 
 <h2>Bezwaar maken of een wijziging doorgeven?</h2>
 <p>Gaat het over je toeslag van dit jaar of vorig jaar, en heb je nog geen definitieve berekening? Dan hoef je meestal geen bezwaar te maken. Geef een wijziging door in Mijn toeslagen of de app Toeslagen. Heb je wél een definitieve berekening en klopt die niet? Maak dan bezwaar binnen 6 weken na de datum op de brief.</p>
-<p><a class="knop" href="/brief-maken/">Maak je bezwaarbrief in 2 minuten →</a></p>
+<p><a class="knop" href="/brief-maken/?wat=klopt">Maak je bezwaarbrief met BriefBuddy →</a> <a class="knop-licht" href="/brief-uitleggen/">Plak je brief in BriefBuddy →</a></p>
 <h2>Te laat met betalen: zo snel gaat het</h2>
 ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaalt'], [
   ['Betalingsherinnering', '10 werkdagen', 'Je krijgt een aanmaning, met kosten'],
@@ -110,14 +112,14 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
   },
   {
     slug: '/brief-uitleggen/',
-    kort: 'Brief uitleggen',
-    title: 'Brief gekregen? Gratis uitgelegd: van wie, wat en wanneer',
+    kort: 'Brief begrijpen',
+    title: 'BriefBuddy: snap je brief en zie wat je moet doen (gratis)',
     description: 'Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.',
     h1: 'Brief gekregen? Plak hem hier',
-    intro: 'BriefBuddy zegt van wie je brief is, wat hij betekent, vóór welke datum je iets moet doen en wat je moet doen. De tekst blijft op je eigen apparaat: er gaat niets naar ons of naar een AI-dienst.',
+    intro: 'BriefBuddy zegt van wie je brief is, wat hij betekent en vóór welke datum je iets moet doen. Daarna maakt hij je antwoord. Je brief blijft op je eigen apparaat.',
     script: ['brief-uitleggen.js', 'interesse.js'],
     body: () => `
-<section class="rekenkaart bu-app" data-brief-uitleggen aria-label="BriefBuddy">
+<section class="rekenkaart bu-app" data-brief-uitleggen aria-label="BriefBuddy: brief begrijpen">
 <form novalidate>
 <div class="mb-veld"><label for="bu-tekst">Tekst van je brief</label>
 <textarea id="bu-tekst" rows="9" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld: Belastingdienst. Datum 4 november 2026. Aanslag inkomstenbelasting 2025. Te betalen € 340,00 vóór 4 januari 2027."></textarea></div>
@@ -146,30 +148,52 @@ ${tabel(['Van', 'Brieven'], [
 <li><strong>Herkennen.</strong> BriefBuddy zoekt naar vaste woorden van elke afzender, zoals ‘voorlopige aanslag’, ‘aanmaning’ of ‘bestuursrechtelijke premie’.</li>
 <li><strong>Datums en bedragen.</strong> De datum van de brief, de datum waarvóór je moet betalen, en de bedragen. Bij overheidsbesluiten rekent BriefBuddy de bezwaartermijn uit: 6 weken na de datum op de brief.</li>
 <li><strong>Wat je doet.</strong> Vaste, gecontroleerde teksten per soort brief, met links naar de officiële uitleg. Zet de datum met één tik in je agenda.</li>
+<li><strong>Je antwoord.</strong> Klopt het niet, of kun je niet betalen? BriefBuddy neemt de datum, het kenmerk en het bedrag over en <a href="/brief-maken/">maakt je brief</a>.</li>
 </ol>
 <p class="let-op"><strong>Geen persoonlijk advies.</strong> BriefBuddy is een automatische hulp, geen mens en geen jurist. Twijfel je, bel dan de afzender of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek, je gemeente (schuldhulp) of Het Juridisch Loket.</p>`,
     faq: [
-      ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst wordt op je eigen apparaat gelezen en gaat niet naar ToeslagBuddy of naar een AI-dienst. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
+      ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst van je brief wordt op je eigen apparaat gelezen en gaat nergens naartoe, ook niet naar een AI-model. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
       ['Welke brieven kan BriefBuddy uitleggen?', 'Brieven van Dienst Toeslagen, de Belastingdienst (voorlopige aanslag, aanslag, aangifte), het CJIB, het CAK, de SVB, DUO, UWV, je gemeente of waterschap, je zorgverzekeraar, je energieleverancier, incassobureaus, deurwaarders en pensioenfondsen.'],
       ['Hoe lang heb ik om bezwaar te maken?', 'Tegen een besluit van de overheid maak je bezwaar binnen 6 weken na de datum op de brief. Tegen een verkeersboete stel je binnen 6 weken beroep in bij de officier van justitie. Bij een zorgverzekeraar of bedrijf is er geen bezwaar; je dient dan een klacht in.'],
       ['Wat als ik een brief van een deurwaarder krijg?', 'Reageer altijd vóór de datum in de brief, ook als je het eens bent met de schuld. Bel je gemeente voor gratis schuldhulp of Het Juridisch Loket voor gratis juridisch advies.'],
+      ['Kan BriefBuddy ook een brief terugschrijven?', 'Ja. Na de uitleg kun je meteen je antwoord maken: bezwaar, een verzoek om een betalingsregeling, of een brief dat de rekening niet klopt. Voor de overheid, energie- en warmtebedrijven, zorgverzekeraars en incassobureaus.'],
       ['Is dit advies?', 'Nee. BriefBuddy geeft algemene uitleg met vaste teksten. Voor je eigen situatie bel je de afzender of een hulporganisatie.'],
     ],
   },
   {
     slug: '/brief-maken/',
     kort: 'Brief maken',
-    title: 'Bezwaar maken tegen je toeslag: brief maken in 2 minuten (gratis)',
-    description: 'Bezwaar, herziening of ingebrekestelling bij Dienst Toeslagen? Kies je situatie, vul in en print je brief. Met de juiste termijn, het adres en wat je meestuurt. Niets wordt opgeslagen.',
-    h1: 'Brief aan Dienst Toeslagen maken',
-    intro: 'Klopt je toeslag niet, of wacht je te lang op een beslissing? Kies wat je wilt regelen. Je ziet meteen of je een brief nodig hebt, tot wanneer het kan, en je brief staat klaar om te printen.',
+    title: 'BriefBuddy: bezwaarbrief of betalingsregeling maken (gratis)',
+    description: 'Bezwaar maken, een betalingsregeling vragen of een rekening betwisten? BriefBuddy maakt je brief aan Toeslagen, gemeente, energiebedrijf of incassobureau, met de juiste termijn.',
+    h1: 'Maak je antwoord op een brief',
+    intro: `Klopt er iets niet, of kun je niet betalen? ${metAi() ? 'Vertel het in je eigen woorden. BriefBuddy schrijft het netjes op en zet je brief klaar' : 'BriefBuddy zet je brief klaar'}, met de juiste regels en de datum waarop hij binnen moet zijn. Jij leest hem na en verstuurt hem.`,
     script: ['brief-maken.js'],
     body: () => `
-<section class="rekenkaart bh-app bm-app" data-brief-maken aria-label="Brievenmaker">
-<p class="subtiel">De brievenmaker wordt geladen… Werkt hij niet? Hieronder staat alles wat in je brief moet.</p>
+<section class="rekenkaart bh-app bm-app" data-brief-maken aria-label="BriefBuddy: brief maken">
+<p class="subtiel">BriefBuddy wordt geladen… Werkt hij niet? Hieronder staat alles wat in je brief moet.</p>
 </section>
 
-<h2>Eerst: heb je wel een brief nodig?</h2>
+${aiUitleg()}
+
+<h2 id="versturen">Verstuur je brief op tijd</h2>
+<ol>
+<li><strong>Lees alles na.</strong> Klopt elk bedrag, elke datum en elk nummer? Vul de [invulplekken] in.</li>
+<li><strong>Zet je handtekening</strong> onder een bezwaar of beroep. Zonder handtekening is het niet compleet.</li>
+<li><strong>Stuur kopieën mee</strong> van de brief en van je bewijs. Bewaar de originelen zelf.</li>
+<li><strong>Verstuur hem een paar dagen eerder.</strong> Aangetekend is het veiligst: dan kun je bewijzen dat je op tijd was. Zet de uiterste datum met de knop bij je brief in je agenda.</li>
+<li><strong>Geen antwoord?</strong> Na bezwaar moet de overheid meestal binnen 6 of 12 weken beslissen. Duurt het langer, dan kun je haar in gebreke stellen.</li>
+</ol>
+
+<h2>Aan wie kun je schrijven?</h2>
+${tabel(['Aan', 'Wat BriefBuddy voor je maakt'], [
+  ['Dienst Toeslagen', 'Bezwaar, verzoek om herziening of ingebrekestelling, en uitleg over terugbetalen in delen'],
+  ['Belastingdienst, gemeente, waterschap, SVB, UWV, DUO, CAK', 'Bezwaar binnen 6 weken, een betalingsregeling of uitstel bij schuldhulp'],
+  ['CJIB', 'Beroep tegen een verkeersboete, binnen 6 weken'],
+  ['Energieleverancier of warmtebedrijf', 'Betalingsregeling, melding van schuldhulp, of een klacht over de rekening'],
+  ['Zorgverzekeraar, incassobureau of ander bedrijf', 'De rekening klopt niet, een betalingsregeling, of uitstel bij schuldhulp'],
+])}
+
+<h2>Heb je wel een brief nodig bij Dienst Toeslagen?</h2>
 ${tabel(['Je situatie', 'Wat je doet'], [
   ['Je inkomen, huur of opvanguren zijn veranderd', 'Geef een wijziging door in Mijn toeslagen of de app Toeslagen. Geen bezwaar nodig.'],
   ['Je kunt het bedrag niet in één keer terugbetalen', 'Betalingsregeling: betaal het eerste maandbedrag vóór de datum in de brief. Geen brief nodig.'],
@@ -180,7 +204,7 @@ ${tabel(['Je situatie', 'Wat je doet'], [
   ['Dienst Toeslagen beslist te laat', 'Stel ze in gebreke. Ze krijgen dan nog 2 weken.'],
 ])}
 
-<h2>Wat moet er in een bezwaar?</h2>
+<h2>Wat moet er in een bezwaar tegen je toeslag?</h2>
 <ul class="vinkjes">
 <li>Je naam, adres en een telefoonnummer waarop je overdag bereikbaar bent.</li>
 <li>Het beschikkingsnummer. Dat staat bovenaan de eerste bladzijde van de brief.</li>
@@ -198,11 +222,14 @@ ${tabel(['Je situatie', 'Wat je doet'], [
 <p>Vraag Dienst Toeslagen dan om de beslissing te <strong>herzien</strong>. Zet bovenaan je brief "Verzoek om een beslissing te herzien", met het beschikkingsnummer, je burgerservicenummer, naam, adres en telefoonnummer, en waarom het niet klopt. Zet je BSN rechtsboven op elke bijlage. Dat kan tot 5 jaar na het einde van het jaar waarover de beslissing gaat. Je krijgt binnen 8 weken antwoord.</p>
 
 <h2>Waarom verstuurt ToeslagBuddy de brief niet voor je?</h2>
-<p>Dienst Toeslagen neemt bezwaar alleen aan per post of via hun eigen formulieren, met jouw handtekening. Wij zien en bewaren je gegevens ook niet: de brief wordt op je eigen apparaat gemaakt. Je burgerservicenummer vul je met de hand in.</p>
-<p class="bron">Bronnen: Belastingdienst, <a href="${BRIEF_BRON.terugvordering}" rel="noopener">bezwaar tegen terugbetalen</a>, <a href="${BRIEF_BRON.definitief}" rel="noopener">bezwaar tegen de definitieve berekening</a>, <a href="${BRIEF_BRON.voorschot}" rel="noopener">bezwaar tegen een voorschot</a>, <a href="${BRIEF_BRON.herziening}" rel="noopener">verzoek om herziening</a>, <a href="${BRIEF_BRON.ingebrekestelling}" rel="noopener">in gebreke stellen</a> en <a href="${BRIEF_BRON.persoonlijk}" rel="noopener">persoonlijke betalingsregeling</a>. Gecontroleerd op 23 december 2026.</p>`,
+<p>Dienst Toeslagen neemt bezwaar alleen aan per post of via hun eigen formulieren, met jouw handtekening. Ook andere organisaties willen je handtekening of je eigen e-mailadres. Wij bewaren je gegevens niet: de brief wordt op je eigen apparaat gemaakt. Je burgerservicenummer vul je met de hand in.</p>
+<p class="bron">Bronnen: Belastingdienst, <a href="${BRIEF_BRON.terugvordering}" rel="noopener">bezwaar tegen terugbetalen</a>, <a href="${BRIEF_BRON.definitief}" rel="noopener">bezwaar tegen de definitieve berekening</a>, <a href="${BRIEF_BRON.voorschot}" rel="noopener">bezwaar tegen een voorschot</a>, <a href="${BRIEF_BRON.herziening}" rel="noopener">verzoek om herziening</a>, <a href="${BRIEF_BRON.ingebrekestelling}" rel="noopener">in gebreke stellen</a> en <a href="${BRIEF_BRON.persoonlijk}" rel="noopener">persoonlijke betalingsregeling</a>. Andere brieven: Rijksoverheid, <a href="${BB_BRON.bezwaar[0]}" rel="noopener">bezwaar maken</a>, en ACM, <a href="${BB_BRON.rekening[0]}" rel="noopener">niet eens met de rekening</a>. Gecontroleerd op 24 december 2026.</p>`,
     faq: [
-      ['Hoe maak ik bezwaar tegen mijn toeslag?', 'Stuur binnen 6 weken na de datum op de brief een brief naar Dienst Toeslagen, Postbus 4510, 6401 JA Heerlen. Zet erin: je naam, adres, telefoonnummer, het beschikkingsnummer, waarom je het niet eens bent, kopieën als bewijs, de datum en je handtekening. Tegen een definitieve berekening gebruik je het officiële bezwaarformulier. Met de brievenmaker op deze pagina staat je brief in 2 minuten klaar.'],
-      ['Kan ik bezwaar per e-mail sturen?', 'Nee. Dienst Toeslagen neemt bezwaar alleen aan per post. Print je brief, onderteken hem en stuur hem op, het liefst aangetekend.'],
+      ['Hoe maak ik bezwaar tegen mijn toeslag?', 'Stuur binnen 6 weken na de datum op de brief een brief naar Dienst Toeslagen, Postbus 4510, 6401 JA Heerlen. Zet erin: je naam, adres, telefoonnummer, het beschikkingsnummer, waarom je het niet eens bent, kopieën als bewijs, de datum en je handtekening. Tegen een definitieve berekening gebruik je het officiële bezwaarformulier. Met BriefBuddy op deze pagina staat je brief in 2 minuten klaar.'],
+      ['Hoe maak ik een brief aan mijn energiebedrijf, gemeente of incassobureau?', 'Kies hierboven van wie de brief is en daarna wat je wilt, bijvoorbeeld ‘Ik kan het niet in één keer betalen’. Vul in wat je per maand kunt missen. Stuur de brief vóór de uiterste betaaldatum. Je energie- of warmtebedrijf mag je niet afsluiten zolang je in overleg bent over een betalingsregeling.'],
+      ['Wat doe ik als een rekening niet klopt?', 'Laat het bedrijf schriftelijk weten waarom je niet betaalt, en betaal het deel waar je het wel mee eens bent. Het bedrijf moet kunnen laten zien waarom je moet betalen. BriefBuddy maakt de brief.'],
+      ['Is er een voorbeeld van een bezwaarbrief voor toeslagen?', 'Ja. Kies hierboven ‘Dienst Toeslagen’ en ‘Het bedrag of de berekening klopt niet’. Je ziet dan meteen de bezwaarbrief, met invulplekken voor je eigen gegevens. Je kunt hem printen of kopiëren.'],
+      ['Kan ik bezwaar per e-mail sturen?', 'Bij Dienst Toeslagen niet. Zij nemen bezwaar alleen aan per post. Print je brief, onderteken hem en stuur hem op, het liefst aangetekend. Bij andere organisaties staat op de brief of het ook online kan.'],
       ['Ik ben te laat voor bezwaar. Kan ik nog iets doen?', 'Ja. Vraag om de beslissing te herzien. Dat kan tot 5 jaar na het einde van het jaar waarover de beslissing gaat. Je krijgt binnen 8 weken antwoord.'],
       ['Krijg ik uitstel van betaling als ik bezwaar maak?', 'Meestal wel: je hoeft dan niet te betalen tot je bezwaar is beoordeeld. Niet als je zelf verkeerde gegevens doorgaf of een boete kreeg. Krijg je geen gelijk, dan betaal je alsnog, met rente.'],
       ['Hoe lang duurt het voordat ik antwoord krijg op mijn bezwaar?', 'Dienst Toeslagen moet binnen 12 weken na de datum van de brief beslissen. Dat mag met 6 weken worden verlengd. Hoor je daarna niets, dan kun je ze in gebreke stellen: ze krijgen dan nog 2 weken.'],

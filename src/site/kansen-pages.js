@@ -15,7 +15,6 @@ import { SITUATIES, KANSEN } from '../calc/kansen.js';
 import { LOKALE_THEMAS, LOKAAL_BRON } from '../calc/lokaal.js';
 import { WARMTE, WARMTE_BRON, maxWarmtekosten, NOODFONDS } from '../calc/warmte.js';
 import { LAADPAAL_BRON } from '../calc/laadpaal.js';
-import { ENERGIE_BRIEVEN } from '../calc/brieven-overig.js';
 
 const e2 = (n) => euro(n, 2);
 const bron = (lijst) => `<p class="bron">Bronnen: ${lijst.map(([t, u]) => `<a href="${u}" rel="noopener">${t}</a>`).join(' · ')} (gecontroleerd op 24 december 2026).</p>`;
@@ -193,7 +192,7 @@ ${bron([['Belastingdienst: mijn toeslag klopt niet', 'https://www.belastingdiens
     description: 'Stadsverwarming wordt in 2027 fors duurder. Bereken wat je hoogstens betaalt, lees wanneer je niet mag worden afgesloten en maak gratis een brief voor een betalingsregeling.',
     h1: 'Kun je je warmterekening niet meer betalen?',
     intro: 'De prijs van stadsverwarming mag in 2027 flink omhoog, en overstappen kan niet. Er is wel hulp. Reken uit wat het hoogstens kost, lees je rechten en maak meteen een brief.',
-    script: ['warmte-app.js'],
+    script: ['warmte-app.js', 'brief-maken.js'],
     body: () => {
       const a = maxWarmtekosten(25, 2026);
       const b = maxWarmtekosten(25, 2027);
@@ -232,8 +231,9 @@ ${tabel(['Hoogste prijs, inclusief btw', '2026', '2027'], [
 <li>Afsluiten is <strong>gevaarlijk voor je gezondheid</strong>. Je hebt dan een verklaring nodig van een arts die niet je eigen arts is.</li>
 </ul>
 <p>Voordat het bedrijf je mag afsluiten, moet je drie keer schriftelijk een herinnering krijgen, met steeds twee weken ertussen. Reageer altijd. Wie niet reageert of afspraken niet nakomt, kan wel worden afgesloten.</p>
-<h2 id="brief">Maak je brief</h2>
-<section class="rekenkaart" data-energiebrief data-warmte-brief aria-label="Brief aan je warmtebedrijf"></section>
+<h2 id="brief">Maak je brief met BriefBuddy</h2>
+<p>Heb je al een brief van je warmtebedrijf gekregen? <a href="/brief-uitleggen/">Laat BriefBuddy hem uitleggen</a>. Of maak hier meteen je antwoord.</p>
+<section class="rekenkaart bh-app bm-app" data-brief-maken data-van="warmte" data-wat="betalen" aria-label="BriefBuddy: brief aan je warmtebedrijf"></section>
 <h2>Loopt je warmte via je verhuurder of vve?</h2>
 <p>Dan gelden de hoogste prijzen van de ACM meestal niet. Je betaalt de warmte via je servicekosten. Klopt het bedrag niet, vraag je verhuurder dan om een overzicht. Kom je er als huurder niet uit, dan kun je naar de Huurcommissie.</p>
 <h2>Klacht over je warmtebedrijf</h2>

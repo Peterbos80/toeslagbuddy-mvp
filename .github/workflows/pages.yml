@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: '15 5 * * *' # elke ochtend rond 07:15: nieuws ophalen en opnieuw publiceren
   workflow_run:
-    workflows: ["AI-video's maken", "Uitlegvideo's maken", "Partneragent (campagnes kiezen en aanmelden)"]
+    workflows: ["AI-video's maken", "Uitlegvideo's maken", "Partneragent (campagnes kiezen en aanmelden)", "Supabase installeren (één klik)"]
     types: [completed]
   workflow_dispatch:
 

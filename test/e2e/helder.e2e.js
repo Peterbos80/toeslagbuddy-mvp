@@ -28,7 +28,7 @@ test('helder: vraag typen geeft een antwoord met link en officiële bron', async
   assert.match(await tekst(p.locator('#helder-vraag')), /automatische chatassistent, geen mens/);
   const a = await vraag(p, '#helder-vraag', 'Hoe maak ik bezwaar?');
   assert.match(a, /bezwaar/i);
-  assert.ok(await p.locator('#helder-vraag .hb-helder').last().locator('a[href^="/brief-van-toeslagen/"]').count(), 'link naar de pagina');
+  assert.ok(await p.locator('#helder-vraag .hb-helder').last().locator('a[href^="/brief-maken/"], a[href^="/brief-van-toeslagen/"]').count(), 'link naar BriefBuddy');
   assert.ok(await p.locator('#helder-vraag .hb-helder').last().locator('a[href^="https://"]').count(), 'officiële bron');
   await ctx.close();
 });

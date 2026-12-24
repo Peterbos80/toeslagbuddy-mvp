@@ -1358,3 +1358,20 @@ body.widget .snelcheck { margin: 0; }
 .hv-momenten strong, .hv-momenten span { display: block; }
 .hv-momenten span { font-size: .95rem; color: var(--zacht); }
 @media print { [data-print='client'] .inhoud > :not(#hv-uitkomst), [data-print='lijst'] .inhoud > :not(#pro-uitkomst), .hv-dossier textarea { display: none !important; } .hv-print { display: block; white-space: pre-wrap; font: inherit; } }
+
+/* BriefBuddy: één hulp in drie stappen, het blok op andere pagina's en de AI-knop */
+.bb-blok { display: flex; gap: 14px; align-items: flex-start; margin: 26px 0; padding: 18px 20px; border-radius: var(--radius); background: var(--blauw-licht); border: 1px solid var(--lijn); }
+.bb-blok p { margin: 0 0 10px; }
+.bb-blok .bb-kop { font-size: 1.1rem; margin-bottom: 4px; }
+.bb-blok .mb-knoppen { margin: 12px 0 0; }
+.bm-van { max-width: 420px; margin-bottom: 14px; }
+.bm-over { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--goed-licht); }
+.bm-over .link-knop { min-height: 32px; padding: 4px 6px; }
+.ai-vraag, .ai-klaar, .ai-bezig { margin: 8px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--vlak-2); border: 1px solid var(--lijn); }
+.ai-vraag p, .ai-klaar p, .ai-klaar ul { margin: 0 0 10px; }
+.ai-vraag blockquote { margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid var(--merk); background: var(--vlak); border-radius: 0 10px 10px 0; overflow-wrap: anywhere; }
+.ai-vraag mark { background: var(--goud-licht); color: var(--tekst); padding: 0 3px; border-radius: 4px; }
+.bm-verhaal .mb-knoppen { margin: 4px 0 0; }
+@media (max-width: 480px) { .bb-blok { flex-direction: column; padding: 16px; } }
+.bm-afzender summary::after { content: '▾'; margin-left: 8px; color: var(--merk); }
+.bm-afzender[open] summary::after { content: '▴'; }

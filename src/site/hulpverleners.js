@@ -150,8 +150,8 @@ ${uitlegVideo('pro')}
 
 <h2>Hulp bij wat eruit komt</h2>
 <ul>
-<li><strong>Moet je cliënt terugbetalen of klopt een beslissing niet?</strong> <a href="/brief-maken/">Maak een brief</a> voor bezwaar, uitstel of een betalingsregeling.</li>
-<li><strong>Een brief die je cliënt niet begrijpt?</strong> <a href="/brief-uitleggen/">Laat de brief uitleggen</a>: wat staat er, wat moet je doen en vóór welke datum.</li>
+<li><strong>Moet je cliënt terugbetalen of klopt een beslissing niet?</strong> <a href="/brief-maken/">Maak een brief met BriefBuddy</a>: bezwaar, een betalingsregeling of uitstel bij schuldhulp.</li>
+<li><strong>Een brief die je cliënt niet begrijpt?</strong> <a href="/brief-uitleggen/">Laat BriefBuddy de brief uitleggen</a>: wat staat er, wat moet je doen en vóór welke datum.</li>
 <li><strong>Laag inkomen?</strong> Bekijk de <a href="/regelingen-gemeente/">regelingen van de gemeente</a>, zoals bijzondere bijstand en kwijtschelding.</li>
 <li><strong>Kinderopvang?</strong> Die zit niet in deze controle. Gebruik de <a href="/kinderopvangtoeslag-berekenen/">rekenhulp voor kinderopvangtoeslag</a>.</li>
 <li><strong>Willen cliënten zelf iets nakijken?</strong> Zet de <a href="/widget/">snelcheck op de website van je organisatie</a>.</li>
@@ -168,6 +168,7 @@ ${uitlegVideo('pro')}
 <p>We zoeken hulpverleners die de controle vier weken gebruiken en vertellen wat er mist. Het is gratis. Je krijgt antwoord op je vragen en je ziet nieuwe onderdelen als eerste. Stuur geen gegevens van cliënten mee.</p>
 ${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Ongeveer hoeveel cliënten heb je?', 'text', false], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['waarde', 'Wat zou zo’n controle je per maand waard zijn? (alleen een peiling)', 'text', false]], 'Meld je aan', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.')}`,
   faq: [
+    ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],
     ['Kost dit iets?', 'Nee. Je hebt geen account of abonnement nodig.'],
     ['Waarom staat dit op ToeslagBuddy?', 'Mensen die een toeslag missen of moeten terugbetalen, hebben vaak een hulpverlener. Met deze controle help je jouw cliënten met dezelfde rekenregels als de rest van de website.'],
     ['Welke toeslagen controleer je?', 'Zorgtoeslag, huurtoeslag en kindgebonden budget. Je krijgt ook een seintje over kinderbijslag, vermogen vlak onder de grens, kinderen die 18 worden en regelingen van de gemeente.'],

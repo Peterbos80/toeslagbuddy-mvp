@@ -314,7 +314,7 @@ export const ZEKER = 6; // score waarboven Helder het antwoord stellig geeft
  */
 // Brief aan Dienst Toeslagen: bezwaar, herziening of in gebreke stellen.
 // Met een datum in de vraag rekent Helder de termijn uit en verwijst door
-// naar de brievenmaker, al ingevuld.
+// naar BriefBuddy, al ingevuld.
 export function briefActie(vraag, nu = new Date()) {
   const t = normaliseer(vraag);
   const traag = /\b(in gebreke|ingebrekestelling|te laat met beslissen|nog (steeds |altijd )?(geen|niks|niets) (antwoord|reactie|beslissing|gehoord)|hoor (maar )?(niets|niks)|duurt (zo |veel te |te )?lang)\b/.test(t);
