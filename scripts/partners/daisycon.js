@@ -468,7 +468,7 @@ export async function voerUit({ argv = process.argv.slice(2), env = process.env,
   if (!media) throw new Error('Geen media (website) gevonden in Daisycon. Is toeslagbuddy.nl al toegevoegd en goedgekeurd?');
   bewaar({ publisher: pub, media });
 
-  // Commissies worden later goed- of afgekeurd: steeds de laatste 45 dagen opnieuw
+  // Commissies worden later goed- of afgekeurd: steeds de laatste 120 dagen opnieuw
   if (meet && !droog) {
     try {
       const dag = (d) => d.toISOString().slice(0, 10);

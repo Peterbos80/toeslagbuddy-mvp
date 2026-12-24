@@ -4,11 +4,16 @@ Doel: € 20.000 omzet per jaar, met hoogstens 30 tot 60 minuten werk per week v
 
 ## In het kort
 
-Drie keer per dag (07:07, 11:07 en 15:07 UTC) start GitHub `.github/workflows/agents.yml`. De orkestrator kijkt wat aan de beurt is, verdeelt het werk over acht agents, keurt wat zij opleveren en geeft vervolgwerk door. Op maandag gaat er één weekrapport naar info@toeslagbuddy.nl. Alles staat ook in /beheer/.
+De agents starten op twee manieren:
+
+- **De database** (Supabase) start ze elk uur, en meteen als een organisatie iets aanvraagt. Dit is het klantwerk: aanvragen, mails met toestemming, trechter, koers en controle.
+- **GitHub** start ze drie keer per dag (`.github/workflows/agents.yml`, vaak uren te laat). Dit is het zware werk: registers en websites lezen, marktkansen en bezoekcijfers.
+
+Het is één orkestrator met één takenlijst. Een slot zorgt dat ze nooit tegelijk werken. De orkestrator kijkt wat aan de beurt is, verdeelt het werk over acht agents, keurt wat zij opleveren en geeft vervolgwerk door. Op maandag gaat er één weekrapport met zestien punten naar info@toeslagbuddy.nl. Alles staat ook in /beheer/.
 
 | Laag | Wat | Tokens |
 |---|---|---|
-| Vast werk | Acht agents met vaste regels in GitHub Actions | 0 |
+| Vast werk | Acht agents met vaste regels in Supabase en GitHub Actions | 0 |
 | Denkwerk | De dagelijkse werksessie van Claude: pagina's schrijven, storingen herstellen, kansen beoordelen | ja, alleen als er opdrachten op het bord staan |
 | Beslissen | De eigenaar: contracten, geld, betaalde diensten. Bellen mag, hoeft niet | – |
 
@@ -19,20 +24,23 @@ De volledige lijst met ritme, waarde en acceptatiecriterium per taak staat in `a
 | Agent | Werk |
 |---|---|
 | Chief AI Orchestrator | prioriteit, verdeling, kwaliteit, deadlines, leren, rapport |
-| Market Intelligence | doelgroepen wegen en bronnen controleren, concurrenten volgen |
-| Lead Generation | organisaties uit openbare registers, website bekijken, scoren |
-| Growth & Marketing | zoekkansen, landingspagina's, experimenten |
-| Sales | aanvragen automatisch beantwoorden per e-mail (hoogstens drie), opvolging, belbriefjes voor wie wil bellen |
+| Market Intelligence | doorlopende kansenlijst (doelgroepen, openbare aanbestedingen, eigen zoekgedrag), bronnen controleren, concurrenten volgen |
+| Lead Generation | organisaties uit openbare registers, website bekijken, scoren, koopintentie bepalen |
+| Growth & Marketing | zoekkansen, landingspagina's, experimenten met hypothese, looptijd en conclusie |
+| Sales | aanvragen automatisch beantwoorden per e-mail (hoogstens drie), opvolging, belbriefjes voor wie wil bellen (alleen rechtspersonen), volgen welke websites de rekenhulp echt gebruiken |
 | Partnership | onderwerpen zonder partner, partnerkansen |
-| Revenue & Analytics | eigen bezoekersteller lezen, verbeterkansen vinden, het effect van elke verbetering meten, prognose met bandbreedte |
-| Automation & Technical | automatiseringen, gratis limieten, gegevenskwaliteit, vastgelopen taken |
+| Revenue & Analytics | eigen bezoekersteller lezen, verbeterkansen vinden, het effect van elke verbetering meten, trechter van negen fasen, omzet in vier soorten, koers voor de komende vier weken |
+| Automation & Technical | automatiseringen, gratis limieten, gegevenskwaliteit, vastgelopen taken, wekelijkse kwaliteitscontrole op twintig thema's |
 
 ## Hoe de orkestrator kiest
 
-- **Prioriteit** = waarde × kans × (1 − risico) × geleerd gewicht ÷ √minuten. Werk dat te laat is schuift omhoog.
+- **Prioriteit** weegt acht dingen: waarde, kans, bereik, risico, werk voor de eigenaar, tijd, wachttijd tot resultaat en wat eerder werkte. Bij elke taak staat waarom hij gekozen is. Werk dat te laat is schuift omhoog.
+- **Koers:** elke vier weken kijkt de cijferagent waar de trechter het meest lekt en verlegt hij de aandacht, hoogstens een factor twee.
 - **Ritme:** levert een taak niets nieuws op, dan komt hij minder vaak terug (tot een maximum). Bij nieuws gaat hij terug naar het normale ritme.
 - **Fouten:** na 1 uur en na 6 uur opnieuw. Na drie keer wordt het een opdracht op het bord.
 - **Leren:** een doelgroep heet pas een *meting* vanaf tien contacten. Daarvoor is het een *hypothese*.
+- **Tijdslimiet:** een taak die blijft hangen, stopt na acht minuten (in de database na veertig seconden).
+- **Besluiten:** zeg je ja of nee in /beheer/, dan wordt dat meteen een taak.
 - **Kwaliteitspoort:** geen lead zonder bron, geen getal zonder herkomst, geen persoonsgegevens.
 
 ## Wat agents mogen
@@ -48,6 +56,8 @@ Reclame per e-mail mag alleen met toestemming vooraf (Telecommunicatiewet, artik
 1. Google: `/voor-organisaties/`, `/voor-organisaties/kinderopvang/`, `/widget/` en `/hulpverleners/`.
 2. De rekenhulpen op andere websites hebben onderaan een link naar ToeslagBuddy.
 3. Wie het formulier invult, krijgt meteen de code en de stappen per mail.
+4. Zet een organisatie de rekenhulp op de eigen website, dan zien we dat aan de domeinnaam (nooit wie de bezoekers zijn). Bij echt gebruik wordt die organisatie vanzelf een lead.
+5. Openbare aanbestedingen (TenderNed) laten zien wie nu betaalt voor hulp met geld en regelingen. Inschrijven doen we niet; het is een teken van vraag.
 
 ## Meten en verbeteren
 
@@ -77,7 +87,17 @@ De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert a
 - **Afgeschermd (Supabase, schema `agents`):** taken, leads, metingen, logboek, rapporten en besluiten. De site kan er niet bij. /beheer/ wel, met inlogcode én authenticator-app.
 - **Bewaren:** bezoekerstotalen 400 dagen, logboek 60 dagen, taken 180 dagen, leads waar nooit iets mee is gedaan 1 jaar.
 
+## Als er iets misgaat
+
+- **Uitval:** werkt de database of GitHub te lang niet, dan krijg je één mail (en één als het weer werkt).
+- **Reservekopie:** elke nacht om 02:47 UTC, 14 dagen bewaard, terugzetten met `agents.kopie_terugzetten(dag)`.
+- **Geheugen:** van elke waarde blijven eerdere versies bewaard, met welke agent hem schreef.
+- **Wissen:** vraagt een organisatie om verwijdering, dan haalt 'Gegevens wissen' in /beheer/ alles weg, ook uit de kopieën.
+- **Herstelstappen:** zie de tabel in [werksessie.md](werksessie.md).
+
 ## Voor de dagelijkse werksessie
+
+De volledige opdracht staat in [werksessie.md](werksessie.md). Kort:
 
 1. Lees het issue *Agents: opdrachtenbord*. Staat er niets, dan is er geen werk.
 2. Voer de opdrachten uit, hoogste eerst.
@@ -86,7 +106,7 @@ De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert a
 
 ## Tokens en kosten
 
-- De drie runs per dag gebruiken geen taalmodel: 0 tokens, € 0.
+- De runs in GitHub en Supabase gebruiken geen taalmodel: 0 tokens, € 0. Supabase staat 500.000 starts per maand toe; wij gebruiken er ongeveer 750.
 - De werksessie van Claude valt binnen het bestaande abonnement. Schatting per dag met werk op het bord: 30.000 tot 60.000 tokens uitvoer en 200.000 tot 400.000 nieuwe tokens invoer. Zonder opdrachten: vrijwel niets.
 
 ## Fasen
@@ -97,24 +117,25 @@ De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert a
 | 2 | Pagina's en rekenhulp voor organisaties, mailreeks met toestemming, afmelden | gebouwd |
 | 3 | Eigen teller, inzichten en effectmeting | gebouwd |
 | 4 | Eerste echte runs: registers en bronnen controleren, drempels bijstellen | loopt |
-| 5 | Besluit over een betaalde versie (KvK) | pas bij drie organisaties die meedoen |
+| 5 | Tweede startpunt, uitvalmelding, kopie, gebruik van de rekenhulp, kansenlijst, trechter, koers en kwaliteitscontrole ([audit](agents-audit.md)) | gebouwd en live |
+| 6 | Besluit over een betaalde versie (KvK) | pas bij drie organisaties die meedoen |
 
 ## Grenzen
 
 - Agents volgen vaste regels. Ze begrijpen geen gesprek en bedenken geen nieuwe strategie.
 - Bedragen per klant zijn aannames tot er klanten zijn.
 - Betaald aanbieden vraagt een KvK-inschrijving. Dat besluit komt pas bij de eigenaar als drie organisaties meedoen.
-- GitHub Actions is gratis zolang deze repository openbaar is.
+- GitHub Actions is gratis zolang deze repository openbaar is. GitHub bedoelt het voor werk aan dit project; daarom draait het klantwerk in Supabase.
 
 ## Testen
 
-`node --test test/agents.test.js test/db/agents.test.js` test de regels en de hele keten in een echte Postgres-database.
+`node --test test/agents*.test.js test/db/agents*.test.js` test de regels en de hele keten in een echte Postgres-database.
 
 ## Inkomsten
 
 | Bron | Hoe | Waar |
 |---|---|---|
-| TradeTracker | de cijferagent leest elke dag de transacties van de laatste 45 dagen | `agents.metingen` (privé) |
+| TradeTracker | de cijferagent leest elke dag de transacties van de laatste 120 dagen | `agents.metingen` (privé) |
 | Daisycon | de dagelijkse partnerrun leest ze, omdat de sleutel van Daisycon maar één keer per dag ververst mag worden | `agents.metingen` (privé) |
 
 Alleen een dagtotaal (commissie en aantal). Afgekeurde transacties tellen als 0. Bedragen staan nooit in de
