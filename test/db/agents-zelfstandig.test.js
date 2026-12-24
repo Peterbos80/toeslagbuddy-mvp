@@ -209,7 +209,7 @@ test('commercieel: kanalen, kosten en opbrengst en betalingsbereidheid uit echte
   await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', e: 'gelezen' });
   assert.deepEqual(await db.sql(`select naam, pagina, aantal from agents.teller where soort = 'kanaal' order by pagina`), [{ naam: 'google', pagina: '/partner/', aantal: 1 }, { naam: 'google', pagina: '/rekenhulp/', aantal: 1 }]);
   const nieuw = ctx({ nu });
-  for (const soort of ['cijfers.economie', 'groei.kanalen', 'markt.segmenten']) await voerUit({ id: 0, soort, agent: soort.split('.')[0], invoer: {} }, nieuw);
+  for (const soort of ['cijfers.economie', 'groei.kanalen', 'markt.segmenten', 'cijfers.betalen']) await voerUit({ id: 0, soort, agent: soort.split('.')[0], invoer: {} }, nieuw);
   const e = await opslag.geheugen('economie'), k = await opslag.geheugen('kanalen'), b = await opslag.geheugen('betalen');
   assert.deepEqual(e.scenarios.map((s) => s.naam), ['conservatief', 'realistisch', 'ambitieus']);
   assert.ok(e.aannames > 5 && e.werk.klaar > 0 && e.werk.succes > 0.5, JSON.stringify(e.werk));

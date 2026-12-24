@@ -19,7 +19,10 @@ export function trede({ bewijs = 0, interesse = 0, betaald = 0, blijft = 0 }) {
 }
 
 /** Per doelgroep hoe zeker het is dat iemand betaalt, met de reden. Bezoekers betalen niet zelf: daar telt de partner. */
-async function betalen(opslag, lijst, gezien) {
+export async function betalen({ opslag, lees }) {
+  const { segmenten: lijst } = lees('data/agents/segmenten.json');
+  const gezien = Object.fromEntries((await opslag.geheugen('segmenten', [])).map((s) => [s.id, s.bewijsGezien]));
+  const vorige = Object.fromEntries((await opslag.geheugen('betalen', [])).map((b) => [b.id, b.trede]));
   const rijen = Object.fromEntries((await opslag.sql(`select l.segment, count(*) filter (where agents.rang(l.status) >= 4)::int as interesse, count(*) filter (where l.status = 'klant')::int as betaald,
     count(*) filter (where l.status = 'klant' and exists (select 1 from agents.lead_log g where g.lead = l.id and g.naar = 'klant' and g.op < now() - interval '45 days'))::int as blijft,
     count(*) filter (where l.kenmerken ->> 'budget' in ('tot-15', '15-35', '35-plus'))::int as noemt, count(*) filter (where l.kenmerken ->> 'budget' is not null)::int as gevraagd from agents.leads l where l.soort = 'klant' group by l.segment`)).map((r) => [r.segment, r]));
@@ -31,7 +34,8 @@ async function betalen(opslag, lijst, gezien) {
   const b = (await opslag.sql(`select (select coalesce(sum(aantal), 0)::int from agents.teller where soort = 'gebeurtenis' and naam like 'partner-%' and dag > current_date - 90) as kliks, coalesce(sum(waarde) filter (where maat = 'conversies'), 0)::int as verkocht, coalesce(sum(waarde) filter (where maat = 'commissie_goed'), 0)::float as goed, count(distinct date_trunc('month', dag)) filter (where maat = 'commissie_goed' and waarde > 0)::int as maanden from agents.metingen where dag > current_date - 365`))[0];
   uit.unshift({ id: 'bezoekers', naam: 'Bezoekers (via partners)', trede: trede({ bewijs: 1, interesse: b.kliks + b.verkocht, betaald: b.goed > 0 ? 1 : 0, blijft: b.maanden >= 3 ? 1 : 0 }), waarom: b.goed > 0 ? `goedgekeurde commissie in ${b.maanden} ${b.maanden === 1 ? 'maand' : 'maanden'}` : b.verkocht ? `${b.verkocht} afgesloten, nog niet goedgekeurd` : b.kliks ? 'er wordt op partnerlinks geklikt' : 'nog geen klik op een partnerlink' });
   await opslag.onthoud('betalen', uit);
-  return uit;
+  const hoger = uit.filter((b) => vorige[b.id] && TREDEN.indexOf(b.trede) > TREDEN.indexOf(vorige[b.id])), hoogste = Math.max(...uit.map((b) => TREDEN.indexOf(b.trede)));
+  return { samenvatting: `Betaalt iemand? Verst: “${TREDE_NAAM[TREDEN[hoogste]].toLowerCase()}”.${hoger.length ? ` Een stap verder: ${hoger.map((b) => b.naam).join(', ')}.` : ''}`, nieuw: hoger.length };
 }
 
 export async function segmenten({ opslag, lees, haal, nu }) {
@@ -39,7 +43,7 @@ export async function segmenten({ opslag, lees, haal, nu }) {
   const vorige = await opslag.geheugen('segmenten', []);
   const teller = Object.fromEntries((await opslag.sql(`select l.segment, count(*)::int as leads, count(*) filter (where l.status not in ('nieuw', 'gekwalificeerd'))::int as benaderd,
     count(*) filter (where l.status in ('interesse', 'demo', 'pilot', 'klant'))::int as positief from agents.leads l where l.soort = 'klant' group by l.segment`)).map((r) => [r.segment, r]));
-  const uit = [], bronnen = [], onbevestigd = [], bewezen = {};
+  const uit = [], bronnen = [], onbevestigd = [];
   for (const s of lijst) {
     const t = teller[s.id] || { leads: 0, benaderd: 0, positief: 0 };
     let gezien = 0, stuk = 0;
@@ -49,7 +53,6 @@ export async function segmenten({ opslag, lees, haal, nu }) {
       if (a.status === 200 && (!b.zoek || new RegExp(b.zoek, 'i').test(zonderTags(a.tekst)))) gezien++;
       else { stuk++; onbevestigd.push(`${s.naam}: ${domein(b.url)}`); }
     }
-    bewezen[s.id] = gezien;
     const reactie = geleerd(t.positief, t.benaderd);
     // Waarde × snelheid × kans op reactie; bewijs dat we zelf hebben gezien telt mee
     const punten = Math.round(Math.log10(1 + s.waarde.bedrag) * 20 * s.beslissnelheid * (0.5 + reactie.kans * 5) * (stuk && !gezien ? 0.8 : 1));
@@ -57,13 +60,12 @@ export async function segmenten({ opslag, lees, haal, nu }) {
   }
   uit.sort((a, b) => b.punten - a.punten);
   await opslag.onthoud('segmenten', uit);
-  const ladder = await betalen(opslag, lijst, bewezen), hoogste = Math.max(...ladder.map((x) => TREDEN.indexOf(x.trede)));
   const nieuwe = uit.filter((s) => !vorige.some((v) => v.id === s.id));
   const top = vorige.length && vorige[0].id !== uit[0].id;
   // Kansrijkste doelgroepen zonder leads: de leadagent krijgt meteen werk
   const vervolg = uit.filter((s) => s.register && !s.leads).slice(0, 2).map((s) => ({ sleutel: `leads.zoeken:${s.register}`, soort: 'leads.zoeken', agent: 'leads', invoer: { register: s.register } }));
   return {
-    samenvatting: `Doelgroepen gewogen. Bovenaan: ${uit.slice(0, 3).map((s) => s.naam.toLowerCase()).join(', ')}. Betalingsbereidheid: verst is “${TREDE_NAAM[TREDEN[hoogste]].toLowerCase()}”.${onbevestigd.length ? ` Bron niet bevestigd: ${onbevestigd.join('; ')}.` : ''}`,
+    samenvatting: `Doelgroepen gewogen. Bovenaan: ${uit.slice(0, 3).map((s) => s.naam.toLowerCase()).join(', ')}.${onbevestigd.length ? ` Bron niet bevestigd: ${onbevestigd.join('; ')}.` : ''}`,
     nieuw: nieuwe.length + (top ? 1 : 0), vervolg, bronnen: [...new Set(bronnen)],
   };
 }

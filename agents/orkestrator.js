@@ -23,7 +23,7 @@ import { kwaliteit } from './taken/kwaliteit.js';
 import { economie } from './taken/economie.js';
 import { kanalen } from './taken/kanalen.js';
 
-const cijfers = { ...meten, inzichten, trechter, strategie, economie };
+const cijfers = { ...meten, inzichten, trechter, strategie, economie, betalen: markt.betalen };
 
 const MODULES = { markt: { ...markt, kansen }, leads, groei: { ...groei, kanalen }, verkoop: { ...verkoop, gebruik }, partners, cijfers, product, techniek: { ...techniek, kwaliteit } };
 export const uitvoerderVan = (soort) => { const [a, t] = soort.split('.'); return MODULES[a]?.[t]; };
@@ -97,7 +97,7 @@ export async function draai(ctx, { maxTaken = 24, maxMs = 12 * 60000, rapport = 
     ctx = { ...ctx, gewichten };
     await opslag.taken(aanDeBeurt(ritmes, nu, gewichten));
     // Een gebeurtenis (iemand vraagt iets aan) wacht niet op het ritme
-    await opslag.taken(meteen.map((soort) => ({ sleutel: soort, soort, agent: TAKEN[soort].agent, prioriteit: 99 })));
+    await opslag.taken(meteen.map((soort, i) => ({ sleutel: soort, soort, agent: TAKEN[soort].agent, prioriteit: 99 - i })));
 
     while (stand.gedaan.length + stand.mislukt.length < maxTaken && klok() - start < maxMs) {
       const pauze = (await opslag.geheugen('pauze', {})).verzamelen;

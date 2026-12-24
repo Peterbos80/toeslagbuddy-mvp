@@ -41,7 +41,7 @@ async function werk(reden: string) {
     const aanvraag = reden === 'aanvraag';
     // Nieuwe code? Dan meteen nakijken of alles nog klopt
     const vernieuwd = (await opslag.geheugen('code', {})).versie !== VERSIE;
-    const meteen = [...(aanvraag ? ['verkoop.aanvragen'] : []), ...(vernieuwd ? ['techniek.kwaliteit'] : [])];
+    const meteen = [...(aanvraag ? ['verkoop.aanvragen'] : []), ...(vernieuwd ? ['cijfers.betalen', 'cijfers.economie', 'groei.kanalen', 'groei.experiment', 'techniek.kwaliteit'] : [])];
     // Is GitHub net bezig, dan wacht een aanvraag even; het uurwerk komt vanzelf terug
     for (let i = 0; i < (aanvraag ? 5 : 1); i++) {
       if (i) await new Promise((r) => setTimeout(r, 10000));
