@@ -142,25 +142,25 @@ De techniek is gebouwd, getest en live. Een 10 staat er nergens. Dat is met opze
 | 1 | Architectuur | 8 | 9 | één orkestrator met twee startpunten; een slot voorkomt dubbel werk (`test/db/agents-zelfstandig.test.js`) | 14 dagen praktijk |
 | 2 | Autonomie | 5 | 8 | de klok in de database startte de agents om 20:07 UTC zelf, zonder mens en zonder GitHub; ook bij elke aanvraag | 14 dagen op rij |
 | 3 | Marktintelligentie | 5 | 7 | doorlopende kansenlijst: 48 kansen op de eerste dag (8 doelgroepen, 40 aanbestedingen waarvan 8 nog open); eigen zoekgedrag telt mee zodra er genoeg bezoek is | nog geen kans die een klant werd |
-| 4 | Leadgeneratie | 5 | 6 | koopintentie, 60 websites per dag, alle registers achter elkaar | nog één klantdoelgroep gelezen; de rest volgt vanzelf |
+| 4 | Leadgeneratie | 5 | 5 | koopintentie, 60 websites per dag, alle registers achter elkaar | nog één klantdoelgroep gelezen; de rest volgt vanzelf |
 | 5 | Marketing en SEO | 7 | 7 | de code van de rekenhulp staat nu direct op `/voor-organisaties/`; experimenten voor organisaties | te weinig bezoek om iets te bewijzen |
 | 6 | Sales en conversie | 4 | 6 | aanvraag wordt meteen verwerkt; negen fasen met conversie en zwakste stap | 0 echte aanvragen |
-| 7 | Partnerships | 4 | 5 | partners tellen mee in kansen, prioriteit en controle | contact leggen vraagt een mens |
+| 7 | Partnerships | 4 | 4 | partners tellen mee in kansen, prioriteit en controle | contact leggen vraagt een mens |
 | 8 | Product-market fit | 3 | 3 | alleen meetbaar gemaakt: welke website gebruikt de rekenhulp, en blijft dat zo | 0 organisaties die hem gebruiken |
 | 9 | Verdienmodel | 5 | 7 | gerealiseerd, in afwachting, verwacht en mogelijk staan apart; een aanname heet overal aanname | geen bewezen betalende klant |
 | 10 | CRM | 7 | 8 | elke stap met datum en wie hem zette; alles wissen met één knop | weinig stappen om te toetsen |
-| 11 | Data en geheugen | 6 | 8 | versies met herkomst; elke nacht een kopie, herstel getest | eerste nachtelijke kopie op de echte database moet nog bewezen worden |
+| 11 | Data en geheugen | 6 | 7 | versies met herkomst; elke nacht een kopie, herstel getest | eerste nachtelijke kopie op de echte database moet nog bewezen worden |
 | 12 | AI-kwaliteit | 7 | 8 | dagelijkse controle op persoonsgegevens en getallen zonder bron | AI-model van BriefBuddy nog niet gekoppeld |
-| 13 | Experimenten | 4 | 7 | vijf experimenten met hypothese, doelgroep, looptijd, grens en conclusie | nog geen uitslag |
+| 13 | Experimenten | 4 | 6 | vijf experimenten met hypothese, doelgroep, looptijd, grens en conclusie | nog geen uitslag |
 | 14 | Beveiliging | 8 | 9 | tekst van buiten kan geen opdracht zijn; rechten van elke tabel getest | 14 dagen praktijk; geen test door een buitenstaander |
 | 15 | Privacy en wet | 7 | 8 | geen belbriefje voor eenmanszaak, vof of maatschap; de telling van de rekenhulp staat in de privacytekst en is uit te zetten | geen jurist heeft meegekeken |
 | 16 | Foutbestendigheid | 7 | 8 | tijdslimiet per taak, melding bij uitval, vastgelopen werk komt vrij | uitval alleen nagebootst in tests |
-| 17 | Monitoring | 6 | 8 | één overzicht in `/beheer/`: agents, werk, limieten, trechter, omzet, kwaliteit | 14 dagen praktijk |
+| 17 | Monitoring | 6 | 7 | één overzicht in `/beheer/`: agents, werk, limieten, trechter, omzet, kwaliteit | 14 dagen praktijk |
 | 18 | Efficiëntie | 8 | 9 | licht werk zonder de site te bouwen; 0 tokens; 15 van 500 MB | 14 dagen praktijk |
 | 19 | Operationele autonomie | 6 | 8 | een ja of nee van de eigenaar wordt meteen een taak | werkelijke tijd per week nog meten |
 | 20 | Strategische sturing | 4 | 7 | elke vier weken een koers die de prioriteiten verschuift | nog niet bewezen dat bijsturen helpt |
 
-**Gemiddeld: van 5,8 naar 7,3.**
+**Gemiddeld: van 5,8 naar 7,1.** De automatische meting op de echte database kwam op 24 december om 20:12 UTC ook op 7,1 uit. Per thema wijkt die soms af, omdat hij alleen telt wat hij zelf kan nagaan. Zo keurt hij de kopie en de uitvalcontrole pas goed als die 's nachts en elk uur echt hebben gelopen.
 
 Aanvullende thema's: reservekopie en herstel 2 → 8 · testautomatisering 9 · acceptatietests per agent 8 → 9 · versiebeheer van prompts 5 → 9 ([werksessie.md](werksessie.md)) · versiebeheer van instellingen 9 · onafhankelijk van één AI-model 8 · afhankelijk van één leverancier 6 → 7 (twee startpunten) · toegankelijkheid 9 · documentatie 8 → 9 · incidenten 5 → 8 (herstelstappen) · gebruikersfeedback 5 → 6 · financiële rapportage 5 → 7 · onafhankelijke kwaliteitscontrole 3 → 7.
 
