@@ -7,8 +7,10 @@ import { euro } from './toeslagen.js';
 import { datumTekst, googleAgendaUrl } from './buddy.js';
 import { leesBrief } from './brieflezer.js';
 import { onderwerpenIn } from './onderwerpen.js';
-import { gemeenteIn, themasIn, voorGemeente, postcodeGemeente } from './lokaal.js';
+import { gemeenteIn, themasIn, voorGemeente, postcodeGemeente, vindGemeente } from './lokaal.js';
 import { postcodes, lokaal } from './gemeente-data.js';
+import { herkenDoel, uitZin } from './helder-gids.js';
+import { maakGids, doelenHtml } from './gids-ui.js';
 
 const versie = new URL(import.meta.url).searchParams.get('v') || '';
 const NAMEN = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebondenBudget: 'Kindgebonden budget', kinderbijslag: 'Kinderbijslag' };
@@ -53,12 +55,12 @@ ${noten.map((n) => `<p class="subtiel">${n}</p>`).join('')}
 // Noemt iemand een gemeente of postcode, dan zoekt Helder de lokale regels erbij.
 // De tabellen worden pas geladen als de vraag erover lijkt te gaan.
 const LOKAAL = /gemeente|postcode|regeling|subsidie|stadspas|kindpakket|kwijtscheld|bijstand|inkomenstoeslag|recht op|\bhulp\b|woon|wonen|\b[1-9]\d{3} ?[a-z]{2}\b/i;
-async function gemeenteBlok(tekst) {
-  if (!LOKAAL.test(tekst)) return null;
+async function gemeenteBlok(tekst, { zeker = false } = {}) {
+  if (!zeker && !LOKAAL.test(tekst)) return null;
   try {
     const tabel = await postcodes();
-    const pc = tekst.match(/\b[1-9]\d{3} ?[A-Za-z]{2}\b/) || tekst.match(/postcode\D{0,12}\b([1-9]\d{3})\b/i);
-    const g = (pc && postcodeGemeente(tabel, pc[1] || pc[0])) || gemeenteIn(tabel.namen, tekst);
+    const pc = tekst.match(/\b[1-9]\d{3} ?[A-Za-z]{2}\b/) || tekst.match(/postcode\D{0,12}\b([1-9]\d{3})\b/i) || (zeker && tekst.match(/^\s*[1-9]\d{3}\s*$/));
+    const g = (pc && postcodeGemeente(tabel, pc[1] || pc[0])) || (zeker && vindGemeente(tabel.namen, tekst)) || gemeenteIn(tabel.namen, tekst);
     if (!g) return null;
     const themas = themasIn(tekst);
     const lijst = (voorGemeente(await lokaal(), g, themas) || []);
@@ -182,23 +184,27 @@ export function start(root) {
   try { if (root.dataset.voorbeelden) voorbeelden = JSON.parse(root.dataset.voorbeelden); } catch { /* standaardvragen */ }
   const Herkenner = window.SpeechRecognition || window.webkitSpeechRecognition;
   root.innerHTML = `
+<div class="hb-bericht hb-helder chat-welkom"><img class="hg-gezicht" src="/img/helder.svg" alt="" width="56" height="56"><p class="hg-hoi"><strong>Hoi, ik ben Helder. Waarmee kan ik je helpen?</strong></p>
+<p class="hg-hoi-uitleg">Kies iets. Ik zeg wat ik van je nodig heb en vraag het één voor één.</p>
+${doelenHtml(root.dataset.doel || null)}</div>
 <div class="hb-gesprek" role="log" aria-live="polite" aria-label="Gesprek met Helder"></div>
 <form class="hb-vraag" novalidate>
-<label for="hb-invoer-${root.id || 'x'}" class="hb-label">Typ of zeg wat je wilt weten, of plak een brief</label>
+<label for="hb-invoer-${root.id || 'x'}" class="hb-label">Of stel zelf je vraag. Een brief plakken kan ook.</label>
 <div class="hb-rij">
-<textarea id="hb-invoer-${root.id || 'x'}" name="vraag" rows="1" autocomplete="off" enterkeyhint="send" maxlength="8000" placeholder="Typ je vraag, vertel je situatie of plak een brief"></textarea>
+<textarea id="hb-invoer-${root.id || 'x'}" name="vraag" rows="1" autocomplete="off" enterkeyhint="send" maxlength="8000" placeholder="Typ je vraag"></textarea>
 ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-label="Inspreken"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg></button>' : ''}
 <button type="submit" class="knop hb-stuur">Vraag</button>
 </div>
 </form>
 <div class="hb-voorbeelden" role="group" aria-label="Voorbeeldvragen">${voorbeelden.slice(0, compact ? 3 : 6).map((v) => `<button type="button" class="hb-chip">${esc(v)}</button>`).join('')}</div>
-<p class="hb-melding subtiel">Helder is een automatische vraagbaak, geen mens. Antwoorden komen uit de gecontroleerde teksten van deze site, met de officiële bron erbij. Je vraag blijft op je apparaat${Herkenner ? '; bij inspreken zet je browser spraak om in tekst (in Chrome via Google)' : ''}. <a href="/vraag/#zo-werkt-helder">Zo werkt Helder</a></p>`;
+<p class="hb-melding subtiel">Helder is een automatische chatassistent, geen mens. Antwoorden komen uit gecontroleerde teksten met de officiële bron. Wat je vertelt blijft op je apparaat${Herkenner ? '; bij inspreken zet je browser spraak om in tekst (in Chrome via Google)' : ''}. <a href="/vraag/#zo-werkt-helder">Zo werkt Helder</a></p>`;
 
   const gesprek = root.querySelector('.hb-gesprek');
   const form = root.querySelector('form');
   const invoer = form.vraag;
   const mic = root.querySelector('.hb-mic');
   let situatie = {};
+  let verteld = {}; // wat iemand in gewone zinnen vertelde, voor het begeleide gesprek
   let voorlezen = false;
 
   const voegToe = (wie, html) => {
@@ -213,8 +219,23 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
   const acties = () => `<div class="hb-acties">${'speechSynthesis' in window ? '<button type="button" class="hb-lees knop-stil">Lees voor</button>' : ''}<button type="button" class="hb-wis knop-stil">Begin opnieuw</button></div>`;
   const bindActies = (el) => {
     el.querySelector('.hb-lees')?.addEventListener('click', () => spreek(voorleesTekst(el)));
-    el.querySelector('.hb-wis')?.addEventListener('click', () => { situatie = {}; gesprek.innerHTML = ''; invoer.focus(); });
+    el.querySelector('.hb-wis')?.addEventListener('click', () => { situatie = {}; verteld = {}; gids.stop(); gesprek.innerHTML = ''; root.closest('.chat-paneel')?.classList.remove('chat-bezig'); root.querySelector('.hg-doel')?.focus(); });
   };
+  const gids = maakGids({
+    root,
+    voegToe,
+    tel,
+    briefHtml: (r) => briefUitlegHtml(r, { geplakt: false }),
+    gemeenteHtml: (plaats) => gemeenteBlok(plaats, { zeker: true }),
+    klaar: (el) => { el.insertAdjacentHTML('beforeend', acties()); bindActies(el); if (voorlezen) spreek(voorleesTekst(el)); },
+  });
+  // Een doel kiezen: op de startkaarten, onder een antwoord of na een resultaat
+  root.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-hg-doel]');
+    if (!k) return;
+    if (!k.matches('.hg-aanvullen')) voegToe('jij', `<p>${esc(k.querySelector('.hg-doel-naam')?.textContent || k.textContent)}</p>`);
+    gids.start(k.dataset.hgDoel, verteld);
+  });
   // Het invoerveld groeit mee met de tekst (bijvoorbeeld een geplakte brief)
   const passHoogte = () => { invoer.style.height = 'auto'; invoer.style.height = `${Math.min(invoer.scrollHeight, 220)}px`; };
   invoer.addEventListener('input', passHoogte);
@@ -229,14 +250,24 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     voegToe('jij', geplakt ? `<p><em>Je plakte een brief (${tekst.length} tekens).</em> Die blijft op je apparaat.</p>` : `<p>${esc(tekst)}</p>`);
     invoer.value = '';
     passHoogte();
+    // Midden in een begeleid gesprek: eerst kijken of dit het antwoord op de vraag is
+    const inGesprek = gids.actief();
+    if (inGesprek && !geplakt && !lijktBsn(tekst)) {
+      if (gids.antwoord(tekst)) return;
+    }
     const brief = geplakt ? leesBrief(tekst) : briefVraag(tekst);
     if (brief) {
+      gids.stop();
       const el = voegToe('helder', `${briefUitlegHtml(brief, { geplakt, bsn: geplakt && lijktBsn(tekst) })}${acties()}`);
       bindActies(el);
       if (voorlezen) spreek(voorleesTekst(el));
       tel(`helder-brief-${brief.afzender?.id || 'onbekend'}-${brief.soort?.id || 'onbekend'}`);
       return;
     }
+    // Vertelt iemand een situatie die Helder stap voor stap kan uitzoeken, dan begint dat gesprek meteen
+    verteld = { ...verteld, ...uitZin(tekst) };
+    const doel = !inGesprek && !lijktBsn(tekst) && herkenDoel(tekst);
+    if (doel) { gids.start(doel.doel, { ...verteld, ...doel.antwoorden }); return; }
     let z;
     try {
       z = await zoeker();
@@ -248,9 +279,11 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     situatie = r.situatie;
     const plaats = r.soort === 'bsn' || r.soort === 'praat' ? null : await gemeenteBlok(tekst);
     const hoofd = plaats && (r.soort === 'onbekend' || r.soort === 'twijfel') && !r.berekening.length && !r.brief ? '' : antwoordHtml(r);
-    const el = voegToe('helder', `${plaats || ''}${hoofd}${acties()}`);
+    const aanvullen = !inGesprek && r.berekening.length ? '<p><button type="button" class="knop hg-aanvullen" data-hg-doel="recht">Maak het compleet met een paar korte vragen</button></p>' : '';
+    const el = voegToe('helder', `${plaats || ''}${hoofd}${aanvullen}${acties()}`);
     bindActies(el);
     if (voorlezen) spreek(voorleesTekst(el));
+    if (inGesprek) gids.herhaal();
     // Geen antwoord: tel alleen onderwerpen uit een vaste lijst, nooit de vraag zelf
     const ow = onderwerpenIn(tekst).join('-');
     tel(plaats ? 'helder-gemeente' : r.soort === 'onbekend' && !r.berekening.length && !r.brief ? `helder-geen-antwoord${ow ? `/${ow}` : ''}` : r.soort === 'twijfel' && ow ? `helder-twijfel/${ow}` : `helder-${r.berekening.length ? 'berekening' : r.soort}${r.beste ? r.beste.u.replace(/#.*$/, '').replace(/\/$/, '').replace(/\//g, '-') : ''}`);
@@ -259,6 +292,11 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
   form.addEventListener('submit', (e) => { e.preventDefault(); vraag(invoer.value); });
   root.querySelectorAll('.hb-chip').forEach((b) => b.addEventListener('click', () => vraag(b.textContent)));
   invoer.addEventListener('focus', () => zoeker().catch(() => {}), { once: true });
+
+  // Een link als /vraag/#helder-betalen begint meteen met dat gesprek
+  const uitLink = !compact && location.hash.match(/^#helder-(\w+)$/)?.[1];
+  if (uitLink) gids.start(uitLink);
+  root.helder = { start: (id) => gids.start(id, verteld), bezig: () => gesprek.children.length > 0 };
 
   if (mic) {
     let herkenner = null;
@@ -286,7 +324,7 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
       herkenner.onend = () => {
         mic.setAttribute('aria-pressed', 'false');
         mic.classList.remove('luistert');
-        invoer.placeholder = 'Typ of zeg wat je wilt weten';
+        invoer.placeholder = 'Typ je vraag';
         herkenner = null;
         if (definitief.trim()) { voorlezen = true; tel('helder-spraak'); vraag(definitief); }
       };

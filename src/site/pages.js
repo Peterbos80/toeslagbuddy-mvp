@@ -111,8 +111,8 @@ export const pages = [
     script: ['snelcheck.js', 'helder.js'],
     body: () => `
 <section class="helder-blok" aria-labelledby="helder-kop">
-<h2 id="helder-kop">Liever gewoon vragen? Vraag het Helder</h2>
-<p>Typ of zeg wat je wilt weten, of vertel je situatie. Je krijgt meteen antwoord in gewone taal, met de officiële bron erbij. Noem je je inkomen en huur, dan rekent Helder het direct voor je uit.</p>
+<div class="hg-kop-rij"><img src="/img/helder.svg" alt="" width="64" height="64" loading="lazy"><div><h2 id="helder-kop">Liever samen uitzoeken? Vraag het Helder</h2>
+<p>Helder is onze chatassistent. Kies waar je hulp bij wilt. Helder laat zien wat hij van je nodig heeft, vraagt het één voor één en geeft meteen antwoord.</p></div></div>
 <div class="helder" id="helder-home" data-vraagbaak data-compact></div>
 <noscript><p>Helder werkt met JavaScript. Gebruik anders de <a href="#check">check</a> hierboven.</p></noscript>
 </section>

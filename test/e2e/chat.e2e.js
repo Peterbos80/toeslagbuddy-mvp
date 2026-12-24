@@ -48,7 +48,8 @@ test('chat: knop op elke pagina, vraag, berekening en context-voorbeelden', asyn
   await p.locator('#chat-paneel').waitFor();
   assert.equal(await knop.getAttribute('aria-expanded'), 'true');
   assert.match(await tekst(p.locator('#chat-paneel')), /geen mens/i);
-  assert.equal(await p.evaluate(() => document.activeElement?.tagName), 'TEXTAREA', 'focus in het invoerveld');
+  assert.equal(await p.evaluate(() => document.activeElement?.dataset.hgDoel), 'recht', 'focus op de eerste keuze, passend bij de pagina');
+  assert.equal(await p.locator('#chat-paneel .hg-doel').count(), 6);
   assert.equal(await p.locator('#chat-paneel .hb-chip').count(), 3);
   const a = await vraag(p, 'Ik verdien € 2.200 per maand en betaal € 800 huur');
   assert.match(a, /Huurtoeslag/);

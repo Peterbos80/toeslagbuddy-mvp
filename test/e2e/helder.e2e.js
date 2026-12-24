@@ -25,7 +25,7 @@ test('helder: vraag typen geeft een antwoord met link en officiële bron', async
   const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', bypassCSP: true });
   const p = await open(ctx, s.basis + '/vraag/', fouten);
   assert.match(await tekst(p.locator('h1')), /Helder/);
-  assert.match(await tekst(p.locator('#helder-vraag')), /automatische vraagbaak, geen mens/);
+  assert.match(await tekst(p.locator('#helder-vraag')), /automatische chatassistent, geen mens/);
   const a = await vraag(p, '#helder-vraag', 'Hoe maak ik bezwaar?');
   assert.match(a, /bezwaar/i);
   assert.ok(await p.locator('#helder-vraag .hb-helder').last().locator('a[href^="/brief-van-toeslagen/"]').count(), 'link naar de pagina');
@@ -51,12 +51,13 @@ test('helder: voorbeeldvraag, BSN-waarschuwing en opnieuw beginnen', async () =>
   const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', bypassCSP: true });
   const p = await open(ctx, s.basis + '/vraag/', fouten);
   await p.locator('#helder-vraag .hb-chip').nth(1).click();
-  await p.locator('#helder-vraag .hb-helder').first().waitFor();
-  assert.match(await tekst(p.locator('#helder-vraag .hb-helder').first()), /terug/i);
+  await p.locator('#helder-vraag .hb-gesprek .hb-helder').first().waitFor();
+  assert.match(await tekst(p.locator('#helder-vraag .hb-gesprek .hb-helder').first()), /terug/i);
   const b = await vraag(p, '#helder-vraag', 'mijn bsn is 111222333');
   assert.match(b, /BSN/);
   await p.locator('#helder-vraag .hb-wis').last().click();
-  assert.equal(await p.locator('#helder-vraag .hb-bericht').count(), 0);
+  assert.equal(await p.locator('#helder-vraag .hb-gesprek .hb-bericht').count(), 0);
+  assert.ok(await p.locator('#helder-vraag .hg-doel').first().isVisible(), 'de keuzes staan er weer');
   await ctx.close();
 });
 

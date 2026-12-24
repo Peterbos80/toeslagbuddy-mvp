@@ -243,6 +243,26 @@ function dagtekening(tekst, datums) {
   return datums[0]?.iso || null;
 }
 
+const toeslagSoort = (b) => ({
+  id: `toeslagen-${b.id}`, afzender: 'toeslagen', naam: b.naam, betekenis: b.betekenis, doen: b.doen,
+  termijn: b.termijn === 'bezwaar' ? 'bezwaar' : b.termijn ? 'betalen' : null,
+  termijnTekst: b.termijnTekst, termijnLabel: b.termijnLabel, spoed: b.spoed,
+  links: [[`/brief-van-toeslagen/#${b.id}`, 'Meer over deze brief'], ...b.links.map(([u, l]) => [u.startsWith('#') ? `/brief-van-toeslagen/${u}` : u, l])],
+});
+
+/** Alle soorten brieven van één afzender, voor als iemand zelf kiest. */
+export const soortenVan = (afzender) => (afzender === 'toeslagen' ? TOESLAGBRIEVEN.map(toeslagSoort) : SOORTEN.filter((s) => s.afzender === afzender));
+
+/**
+ * Dezelfde uitleg als leesBrief, maar dan voor een brief die iemand zelf koos.
+ * `datum` is de datum op de brief (bezwaar) of de datum waarvóór je moet reageren.
+ */
+export function uitlegVoor(afzenderId, soortId, datum = null, nu = new Date()) {
+  const a = AFZENDERS.find((x) => x.id === afzenderId) || null;
+  const soort = a ? soortenVan(a.id).find((x) => x.id === soortId) || null : null;
+  return bouwUitleg({ afzender: a && { ...a, score: 2 }, soort, dag: soort?.termijn === 'bezwaar' ? datum : null, uiterst: soort?.termijn === 'bezwaar' ? null : datum }, nu);
+}
+
 export function leesBrief(tekst, nu = new Date()) {
   const t = normaal(tekst);
   if (t.replace(/[^a-z]/g, '').length < 20) return { leeg: true };
@@ -258,14 +278,7 @@ export function leesBrief(tekst, nu = new Date()) {
   if (afzender?.id === 'toeslagen') {
     const hit = TOESLAG_HERKEN.find(([, re]) => re.test(t));
     toeslagbrief = hit ? TOESLAGBRIEVEN.find((b) => b.id === hit[0]) : null;
-    if (toeslagbrief) {
-      soort = {
-        id: `toeslagen-${toeslagbrief.id}`, afzender: 'toeslagen', naam: toeslagbrief.naam, betekenis: toeslagbrief.betekenis, doen: toeslagbrief.doen,
-        termijn: toeslagbrief.termijn === 'bezwaar' ? 'bezwaar' : toeslagbrief.termijn ? 'betalen' : null,
-        termijnTekst: toeslagbrief.termijnTekst, termijnLabel: toeslagbrief.termijnLabel, spoed: toeslagbrief.spoed,
-        links: [[`/brief-van-toeslagen/#${toeslagbrief.id}`, 'Meer over deze brief'], ...toeslagbrief.links.map(([u, l]) => [u.startsWith('#') ? `/brief-van-toeslagen/${u}` : u, l])],
-      };
-    }
+    if (toeslagbrief) soort = toeslagSoort(toeslagbrief);
   } else if (afzender) {
     let beste = null;
     for (const s of SOORTEN.filter((x) => x.afzender === afzender.id && !(x.uitsluiten && x.uitsluiten.test(t)))) {
@@ -275,6 +288,10 @@ export function leesBrief(tekst, nu = new Date()) {
     soort = beste ? beste.s : null;
   }
 
+  return bouwUitleg({ afzender, soort, dag, uiterst, bedragen, kenmerken }, nu);
+}
+
+function bouwUitleg({ afzender, soort, dag, uiterst, bedragen = [], kenmerken = [] }, nu) {
   // Termijnen
   const termijnen = [];
   const voeg = (label, iso) => { if (iso) termijnen.push({ label, datum: iso, dagenOver: dagenTot(iso, nu) }); };

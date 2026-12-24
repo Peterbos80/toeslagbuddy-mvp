@@ -167,6 +167,15 @@ if (lijst) {
 
 // Chat met Helder: knop rechtsonder op elke pagina (niet waar Helder al groot op de pagina staat)
 const VERSIE = new URL(import.meta.url).searchParams.get('v') || '';
+// Wat Helder op deze pagina als eerste aanbiedt: [pad, zin in het ballonnetje, doel]
+const HELDER_TIP = [
+  [/brief|bezwaar|terugbetalen/, 'Brief gekregen? Ik zeg wat je moet doen en vóór wanneer.', 'brief'],
+  [/warmterekening|noodfonds|laag-inkomen/, 'Lukt betalen niet? Ik zoek samen met je uit wat kan.', 'betalen'],
+  [/hoger-inkomen|verhuizen|toeslagpartner|alleenstaande|toetsingsinkomen/, 'Verandert er iets? Ik reken uit wat dat met je toeslag doet.', 'verandert'],
+  [/gemeente|subsidie/, 'Geef me je postcode, dan zoek ik de hulp van je gemeente.', 'gemeente'],
+  [/besparen|verzekering|abonnementen|eigen-risico|salderen|laadpaal/, 'Zal ik helpen om je vaste lasten te verlagen?', 'lager'],
+  [/toeslag|budget|kinderbijslag|kansen|regelingen|inkomensgrens|vermogensgrens/, 'Zal ik uitzoeken waar je recht op hebt? Je krijgt een paar korte vragen.', 'recht'],
+].find(([re]) => re.test(location.pathname));
 if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vraagbaak]:not([data-compact])') && !location.pathname.startsWith('/beheer/') && !document.body.classList.contains('zonder-chat')) {
   const chatKnop = document.createElement('button');
   chatKnop.type = 'button';
@@ -174,19 +183,41 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
   chatKnop.setAttribute('aria-haspopup', 'dialog');
   chatKnop.setAttribute('aria-expanded', 'false');
   chatKnop.setAttribute('aria-controls', 'chat-paneel');
-  chatKnop.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 6.5a1.5 1.5 0 1 0 0 .01Zm5 0a1.5 1.5 0 1 0 0 .01Zm5 0a1.5 1.5 0 1 0 0 .01Z"/></svg><span>Vraag het Helder</span>';
+  chatKnop.innerHTML = '<img src="/img/helder.svg" alt="" width="40" height="40"><span>Vraag het Helder</span>';
   document.body.append(chatKnop);
   let bezig = false;
-  chatKnop.addEventListener('click', async () => {
+  let tip = null;
+  const wegMetTip = () => {
+    tip?.remove();
+    tip = null;
+    try { sessionStorage.setItem('tb-helder-tip', '1'); } catch { /* opslag uit */ }
+  };
+  const chat = async (opties = {}) => {
     if (bezig) return;
     bezig = true;
+    wegMetTip();
     try {
       const { wissel } = await import(`./chat.js?v=${VERSIE}`);
-      await wissel(chatKnop);
+      await wissel(chatKnop, { doel: HELDER_TIP?.[2] || 'recht', ...opties });
     } finally {
       bezig = false;
     }
-  });
+  };
+  chatKnop.addEventListener('click', () => chat());
+  // Eén keer per bezoek een klein ballonnetje met wat Helder hier voor je kan doen
+  let gezien = !HELDER_TIP;
+  try { gezien ||= sessionStorage.getItem('tb-helder-tip') === '1'; } catch { /* opslag uit */ }
+  if (!gezien) {
+    setTimeout(() => {
+      if (bezig || document.documentElement.classList.contains('chat-open') || document.activeElement?.matches('input, select, textarea')) return;
+      tip = document.createElement('div');
+      tip.className = 'chat-tip';
+      tip.innerHTML = `<button type="button" class="chat-tip-tekst">${HELDER_TIP[1]}</button><button type="button" class="chat-tip-weg" aria-label="Sluit deze tip"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg></button>`;
+      tip.querySelector('.chat-tip-tekst').addEventListener('click', () => chat({ begin: true }));
+      tip.querySelector('.chat-tip-weg').addEventListener('click', wegMetTip);
+      chatKnop.before(tip);
+    }, 9000);
+  }
 }
 
 // Kopieerknoppen: <button data-kopieer-van="id"> kopieert de tekst van dat element

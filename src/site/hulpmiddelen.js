@@ -32,26 +32,27 @@ export const hulpPaginas = [
     title: 'Vraag het Helder: antwoord op je vraag over toeslagen',
     description: 'Stel je vraag over toeslagen, terugbetalen, brieven of vaste lasten. Helder antwoordt direct in gewone taal, met de officiële bron, en rekent je toeslag uit.',
     h1: 'Vraag het Helder',
-    intro: 'Typ of zeg wat je wilt weten, of vertel je situatie. Helder zoekt het antwoord op in de gecontroleerde teksten van ToeslagBuddy en rekent je toeslag direct uit. Met de officiële bron erbij.',
+    intro: 'Helder is onze chatassistent. Kies waar je hulp bij wilt. Je ziet meteen wat Helder van je nodig heeft, beantwoordt één vraag tegelijk en krijgt direct je antwoord.',
     script: ['helder.js'],
     body: () => `
 <div class="helder helder-groot" id="helder-vraag" data-vraagbaak></div>
 <noscript><p>Helder werkt met JavaScript. Gebruik anders de <a href="/#check">complete check</a> of bekijk <a href="/toeslagen-aanvragen/">toeslagen aanvragen</a>.</p></noscript>
 <h2 id="zo-werkt-helder">Zo werkt Helder</h2>
 <ul>
+<li><strong>Stap voor stap.</strong> Kies een onderwerp. Bovenaan zie je wat Helder nodig heeft, bijvoorbeeld je inkomen en je huur. Wat je hebt verteld, krijgt een vinkje. Tik erop om het te wijzigen. Weet je iets niet? Dan helpt Helder je verder.</li>
 <li><strong>Geen verzonnen antwoorden.</strong> Helder is geen chatbot die zelf tekst bedenkt. Helder zoekt het best passende antwoord in de teksten van deze site. Die teksten zijn gecontroleerd en verwijzen naar de officiële bron.</li>
 <li><strong>Direct uitgerekend.</strong> Noem je je inkomen, huur, partner of kinderen, dan rekent Helder met dezelfde rekenmotor als onze rekenhulpen. Je ziet welke gegevens Helder heeft gebruikt, zodat je kunt controleren of het klopt.</li>
 <li><strong>Altijd de officiële bedragen.</strong> De bedragen worden elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO.</li>
 <li><strong>Privé.</strong> Je vraag blijft op je eigen apparaat. We slaan niets op en je hebt geen account nodig. Kan Helder je vraag niet beantwoorden, dan tellen we alleen het onderwerp uit een vaste lijst (zoals ‘thuisbatterij’), zodat we weten welk antwoord ontbreekt. Je vraag zelf gaat nergens heen. Typ nooit je BSN in; Helder waarschuwt als je dat per ongeluk doet.</li>
 <li><strong>Inspreken.</strong> Tik op de microfoon en zeg je vraag. Je browser zet je stem om in tekst; in Chrome gebeurt dat via Google. Helder leest het antwoord dan ook voor. Liever niet? Typ je vraag gewoon.</li>
-<li><strong>Een automatische vraagbaak, geen mens.</strong> Helder geeft informatie, geen persoonlijk advies. Alleen Dienst Toeslagen beslist hoeveel toeslag je krijgt.</li>
+<li><strong>Een automatische chatassistent, geen mens.</strong> Helder geeft informatie, geen persoonlijk advies. Alleen Dienst Toeslagen beslist hoeveel toeslag je krijgt.</li>
 </ul>
 <h2>Waarom geen gewone AI-chatbot?</h2>
 <p>Bij geld en toeslagen moet een antwoord kloppen. In een onderzoek uit 2026 naar 39 chatbots van gemeenten was 64% van de antwoorden fout en maar 10% goed (<a href="https://www.binnenlandsbestuur.nl/digitaal/chatbots-beantwoorden-tien-procent-vragen-goed" rel="noopener">Binnenlands Bestuur</a>). Chatbots die zelf tekst maken, kunnen bedragen of regels verzinnen. Helder doet dat niet: als Helder het niet zeker weet, zegt Helder dat en verwijst je door.</p>
 <h2>Liever iemand spreken?</h2>
 <p>Bel gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>. Heb je geldzorgen? Bel Geldfit: <a href="tel:08008115">0800 8115</a>. Hulpverleners vinden onze gratis rekenhulpen op <a href="/hulpverleners/">Voor hulpverleners</a>.</p>`,
     faq: [
-      ['Wie is Helder?', 'Helder is de automatische vraagbaak van ToeslagBuddy. Helder beantwoordt vragen over toeslagen, terugbetalen, brieven van Dienst Toeslagen en vaste lasten, met de officiële bron erbij. Helder is geen mens en geeft geen persoonlijk advies.'],
+      ['Wie is Helder?', 'Helder is de automatische chatassistent van ToeslagBuddy. Helder beantwoordt vragen over toeslagen, terugbetalen, brieven van Dienst Toeslagen en vaste lasten, met de officiële bron erbij. Helder is geen mens en geeft geen persoonlijk advies.'],
       ['Kan Helder mijn toeslag uitrekenen?', 'Ja. Vertel je inkomen per maand of per jaar, of je samenwoont, je kale huur en de leeftijden van je kinderen. Helder rekent dan zorgtoeslag, huurtoeslag, kindgebonden budget en kinderbijslag uit met de officiële bedragen. Het is een indicatie.'],
       ['Wordt mijn vraag opgeslagen?', 'Nee. Helder werkt in je browser en verstuurt je vraag nergens heen. Alleen bij inspreken zet je browser je stem om in tekst; in Chrome gebeurt dat via Google.'],
       ['Kan Helder een bericht naar de Belastingdienst sturen?', 'Nee. Dienst Toeslagen neemt geen e-mail aan. Wijzigingen geef je door in Mijn toeslagen of de app Toeslagen, met je eigen DigiD. Een bezwaar kan ook per post.'],

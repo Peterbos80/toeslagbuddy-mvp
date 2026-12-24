@@ -28,7 +28,7 @@ test('elke pagina: CSP-meta direct na charset, als eerste in <head>', { skip }, 
     const head = lees(f).match(/<head>\s*([\s\S]*?)<\/head>/)[1];
     const tags = head.match(/<[a-z][^>]*>/gi);
     assert.match(tags[0], /^<meta charset="utf-8">$/, pad(f));
-    assert.match(tags[1], /^<meta http-equiv="Content-Security-Policy" content="[^"]*default-src 'self'/, pad(f));
+    assert.match(tags[1], /^<meta http-equiv="Content-Security-Policy" content="[^"]*default-src '(self|none)'/, pad(f)); // 'none' is strenger: het venster van de vergelijker
     assert.ok(!/script-src[^;]*'unsafe-inline'/.test(tags[1]), `${pad(f)}: geen unsafe-inline voor scripts`);
     assert.ok(!/unsafe-eval/.test(tags[1]), pad(f));
   }
@@ -77,8 +77,8 @@ test('alleen info@, privacy@ en security@toeslagbuddy.nl staan in de site', { sk
   }
   assert.deepEqual(gevonden, []);
   // En de footer toont info@ op elke pagina
-  // (behalve de widget: een losse snelcheck in een iframe op een andere site, zonder kop en voet)
-  for (const f of html.filter((x) => !pad(x).startsWith('/widget/snelcheck/'))) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
+  // (behalve de widget en de vergelijker: losse vensters voor in een iframe, zonder kop en voet)
+  for (const f of html.filter((x) => !/^\/(widget\/snelcheck|vergelijker)\//.test(pad(x)))) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
 });
 
 test('geen geheime Supabase-sleutel (service_role) in de site', { skip }, () => {
