@@ -30,6 +30,10 @@ export const VRAGEN = {
   'kansenlijst': `select soort as wat, count(*)::int as n, count(*) filter (where (kenmerken ->> 'open')::boolean)::int as nog_open from agents.kansen group by 1`,
   'koopintentie': `select koopintentie::text as wat, count(*)::int as n from agents.leads group by 1 order by 1`,
   'koers': `select waarde ->> 'fase' as wat, waarde ->> 'koers' as koers, waarde -> 'gewichten' as gewichten from agents.geheugen where sleutel = 'strategie'`,
+  'twee cijfers': `select waarde ->> 'op' as op, waarde ->> 'organisatie' as organisatie, waarde ->> 'commercieel' as commercieel from agents.geheugen where sleutel = 'kwaliteit'`,
+  'sturen op geld': `select (select jsonb_array_length(waarde -> 'scenarios') from agents.geheugen where sleutel = 'economie') as scenarios, (select waarde ->> 'aannames' from agents.geheugen where sleutel = 'economie') as aannames,
+    (select string_agg(x.o || ' ' || x.n, ', ' order by x.o) from (select k ->> 'oordeel' as o, count(*) as n from agents.geheugen, jsonb_array_elements(waarde) k where sleutel = 'kanalen' group by 1) x) as kanalen,
+    (select string_agg(x.t || ' ' || x.n, ', ' order by x.t) from (select b ->> 'trede' as t, count(*) as n from agents.geheugen, jsonb_array_elements(waarde) b where sleutel = 'betalen' group by 1) x) as betalen`,
   'kwaliteit per thema': `select t.x ->> 'naam' as wat, t.x ->> 'score' as score, (select string_agg((c ->> 'wat') || case when c ->> 'ok' = 'false' then ' ✗' else ' –' end, '; ') from jsonb_array_elements(t.x -> 'controles') c where c ->> 'ok' is distinct from 'true') as nog_niet from agents.geheugen g, jsonb_array_elements(g.waarde -> 'themas') t(x) where g.sleutel = 'kwaliteit'`,
   'grootte': `select 'database' as wat, round(pg_database_size(current_database()) / 1048576.0)::int as mb`,
 };
