@@ -2,9 +2,9 @@
 
 24 december 2026. Vervolg op [agents-audit.md](agents-audit.md), met een strengere schaal en twee losse cijfers: hoe goed is de organisatie, en brengt ze geld op? Een hoog cijfer voor techniek telt nooit mee voor commercie.
 
-**Kort gezegd:** de organisatie krijgt een **8,1**, de commercie een **4,0**. De techniek werkt. Er is nog geen klant, geen aanvraag en nog geen € 1 goedgekeurde omzet. € 20.000 in 2027 is onwaarschijnlijk zolang er niets verkocht mag worden.
+**Kort gezegd:** de organisatie krijgt een **7,8**, de commercie een **5,3**. Dat hebben de agents zelf gemeten op de echte database (24 december, 21:41 UTC). De 5,3 betekent: gebouwd en getest, maar nog zonder resultaat. De techniek werkt. Er is nog geen klant, geen aanvraag en nog geen € 1 goedgekeurde omzet. € 20.000 in 2027 is onwaarschijnlijk zolang er niets verkocht mag worden.
 
-**Schaal:** 1 niet aanwezig · 2 idee · 3 ontworpen · 4 deels gebouwd · 5 gebouwd · 6 getest · 7 gekoppeld · 8 in gebruik · 9 bewezen in de praktijk · 10 langdurig bewezen en effectief. Zonder echte klanten komt een commercieel thema niet boven een 6.
+**Schaal:** 1 niet aanwezig · 2 idee · 3 ontworpen · 4 deels gebouwd · 5 gebouwd · 6 getest · 7 gekoppeld · 8 in gebruik · 9 bewezen in de praktijk · 10 langdurig bewezen en effectief. Zonder echt resultaat komt een commercieel thema niet boven een 6. Wat korter dan drie dagen draait, komt niet boven een 8.
 
 ## A. Wat bestaat er, en werkt het echt?
 
@@ -38,18 +38,18 @@
 
 | Thema | Nu | Thema | Nu | Thema | Nu |
 |---|---|---|---|---|---|
-| Architectuur | 9 | CRM | 7 | Efficiëntie | 9 |
-| Orkestratie | 8 | Data | 8 | Back-ups | 7 (getest; eerste nacht volgt) |
+| Architectuur | 8 | CRM | 8 | Efficiëntie | 8 |
+| Orkestratie | 8 | Data en geheugen | 5 (kopie van vannacht ontbreekt nog) | Back-ups | 6 (herstel getest, eerste nacht volgt) |
 | Communicatie tussen agents | 8 | Kwaliteitscontrole | 8 | Testautomatisering | 9 |
-| Leren | 6 | Beveiliging | 8 | Versiebeheer van opdrachten | 9 |
+| Leren | 5 | Beveiliging | 8 | Versiebeheer van opdrachten | 8 |
 | Marktintelligentie | 6 | Tekst van buiten als opdracht | 8 | Los van één AI-model | 8 |
-| Leads beoordelen | 5 | AVG | 8 (geen jurist) | Documentatie | 9 |
-| Marketing | 6 | Betrouwbaarheid | 7 | Incidenten | 7 |
+| Leads beoordelen | 4 | AVG | 8 (geen jurist) | Documentatie | 8 |
+| Marketing | 6 | Betrouwbaarheid | 8 | Incidenten | 7 |
 | Sales | 5 | Monitoring | 8 | Continuïteit | 7 |
-| Partnerships | 3 | Schaalbaarheid | 8 | Feedback van klanten | 4 |
+| Partnerships | 3 | Schaalbaarheid | 7 | Feedback van klanten | 4 |
 | Productontwikkeling | 6 | Goedkeuring en escalatie | 8 | Financiële rapportage | 6 |
 
-De agents meten hun eigen cijfers elke dag opnieuw (`techniek.kwaliteit`) en zetten ze in `/beheer/`.
+De zwakste punten: partners (3), leads (4) en feedback van klanten (4). De agents meten 22 van deze thema's elke dag zelf opnieuw (`techniek.kwaliteit`) en zetten ze in `/beheer/`; de overige cijfers zijn een handmatige beoordeling.
 
 ## C. Commerciële analyse
 
