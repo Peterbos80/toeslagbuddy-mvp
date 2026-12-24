@@ -63,12 +63,14 @@ export function startTeller({ url, sleutel }, w = window) {
       w.fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/tel_bezoek`, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: sleutel, 'Content-Type': 'application/json' }, body: JSON.stringify({ d }) }).catch(() => {});
     } catch { /* tellen mag niets breken */ }
   };
-  haakIn(w, (naam) => stuur({ p: pagina, e: naam.toLowerCase().replace(/[^a-z0-9/-]/g, '-').slice(0, 98) }));
+  // Alleen op de pagina waar iemand binnenkomt weten we het kanaal; er wordt niets onthouden
+  const kanaal = bronVan({ verwijzer: w.document.referrer, zoek: w.location.search, host: w.location.hostname, soort: w.performance.getEntriesByType?.('navigation')[0]?.type });
+  const daad = (e) => stuur({ p: pagina, e, ...(kanaal && /^(partner-|start-|code-gekopieerd$)/.test(e) ? { b: kanaal } : {}) });
+  haakIn(w, (naam) => daad(naam.toLowerCase().replace(/[^a-z0-9/-]/g, '-').slice(0, 98)));
   const bekeken = () => {
-    const b = bronVan({ verwijzer: w.document.referrer, zoek: w.location.search, host: w.location.hostname, soort: w.performance.getEntriesByType?.('navigation')[0]?.type });
-    stuur({ p: pagina, ...(b ? { b, a: w.matchMedia('(max-width: 760px)').matches ? 'm' : 'c' } : {}) });
+    stuur({ p: pagina, ...(kanaal ? { b: kanaal, a: w.matchMedia('(max-width: 760px)').matches ? 'm' : 'c' } : {}) });
   };
-  extra(w, (e) => stuur({ p: pagina, e }));
+  extra(w, daad);
   if (w.document.prerendering) w.document.addEventListener('prerenderingchange', bekeken, { once: true });
   else bekeken();
 }

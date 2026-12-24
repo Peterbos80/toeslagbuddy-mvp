@@ -184,9 +184,9 @@ test('gegevensbestanden: elk segment heeft behoefte, route en een gelabelde waar
   for (const k of lees('partnerkansen').kansen) assert.ok(/^https:\/\//.test(k.website) && k.model && k.productfit, k.organisatie);
   for (const e of lees('experimenten').experimenten) {
     for (const v of ['hypothese', 'doelgroep', 'verwacht', 'actie', 'meetmethode', 'looptijd', 'bij_ja', 'bij_nee']) assert.ok(e[v], `${e.id}: ${v}`);
-    for (const b of [e.teller, e.noemer]) b.naar ? assert.ok(b.naar.length) : [b.naam, b.pagina || ''].forEach((r) => new RegExp(r));
+    for (const b of [e.teller, e.noemer]) b.naar || b.budget ? assert.ok((b.naar || b.budget).length) : [b.naam, b.pagina || ''].forEach((r) => new RegExp(r));
     // Organisaties zijn er minder dan bezoekers; onder de twintig zegt een percentage niets
-    assert.ok(e.minimaal >= (e.noemer.naar ? 20 : 100), e.id);
+    assert.ok(e.minimaal >= (e.noemer.naar ? 20 : e.noemer.budget ? 10 : 100), e.id);
   }
   const t = lees('aanbestedingen');
   new RegExp(t.wel); new RegExp(t.niet);

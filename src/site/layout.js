@@ -155,7 +155,8 @@ export function nieuwsbrief(page = {}) {
 }
 
 // Formulier dat via de database (Supabase, functie bericht_plaatsen) naar de
-// beheerder gaat; zie public/js/formulier.js. velden: [naam, label, type, verplicht, autocomplete]
+// beheerder gaat; zie public/js/formulier.js. velden: [naam, label, type, verplicht, autocomplete];
+// bij type 'keuze' staan op de laatste plek de antwoorden
 export function formulier(soort, onderwerp, velden, knop, noot = '') {
   return `<form class="aanvraag" data-formulier="${esc(soort)}" data-onderwerp="${esc(onderwerp)}" novalidate>
 ${velden
@@ -163,7 +164,9 @@ ${velden
     const id = `f-${soort}-${naam}`;
     const veld = type === 'textarea'
       ? `<textarea id="${id}" name="${naam}"${verplicht ? ' required' : ''} rows="5"></textarea>`
-      : `<input id="${id}" name="${naam}" type="${type}" autocomplete="${auto}"${verplicht ? ' required' : ''}>`;
+      : type === 'keuze'
+        ? `<select id="${id}" name="${naam}"><option value="">Kies een antwoord</option>${auto.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`
+        : `<input id="${id}" name="${naam}" type="${type}" autocomplete="${auto}"${verplicht ? ' required' : ''}>`;
     return `<div class="veld"><label for="${id}">${esc(label)}${verplicht ? '' : ' <small>(optioneel)</small>'}</label>${veld}</div>`;
   })
   .join('\n')}

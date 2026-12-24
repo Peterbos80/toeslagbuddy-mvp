@@ -291,6 +291,22 @@ function renderAgents(d) {
 }
 
 // Eén overzicht van de agentorganisatie: loopt alles, wat levert het op, waar zit het lek
+// Kosten en opbrengst: drie scenario's naar het jaardoel, wat echt gemeten is en hoe het werk loopt
+const TREDE = { verondersteld: 'Vermoeden', onderbouwd: 'Behoefte onderbouwd', interesse: 'Interesse getoond', betalingsbereid: 'Heeft betaald', omzet: 'Blijft betalen' };
+function economie(e, tegel, pct) {
+  if (!e?.scenarios) return null;
+  const n = (x) => (x === null || x === undefined ? 'niet haalbaar' : x.toLocaleString('nl-NL')), w = e.werkelijk, k = e.werk;
+  const rij = (naam, f) => [naam, ...e.scenarios.map(f)];
+  return el('details', { 'data-economie': '', open: '' }, el('summary', {}, `Wat is er nodig voor ${euroNl(e.doel)} per jaar?`),
+    scrollVak('Scenario\'s', tabel(['', ...e.scenarios.map((s) => s.naam[0].toUpperCase() + s.naam.slice(1))], [
+      rij('Opbrengst per 1.000 bezoeken', (s) => centen(s.per1000)), rij('Alleen bezoekers, per maand', (s) => n(s.alleenBezoek)), rij('Of alleen betalende organisaties', (s) => n(s.alleenOrganisaties)),
+      rij('Of samen', (s) => `${n(s.mix.organisaties)} organisaties en ${n(s.mix.bezoek)} bezoeken`), rij('Waarde van één klant (LTV)', (s) => euroNl(s.ltv)), rij('Werving per klant (CAC)', (s) => `€ 0 en ${String(s.cac.uren).replace('.', ',')} uur`), rij('Opbrengst per uur van jou', (s) => euroNl(s.perUur)),
+    ], 'Scenario\'s naar het jaardoel')),
+    el('p', { class: 'subtiel' }, `${e.aannames} van deze waarden zijn aannames, ${Object.keys(e.gemeten || {}).length} zijn gemeten.${e.nu ? ` Het bezoek van nu zou ${centen(e.nu.laag)} tot ${centen(e.nu.hoog)} per maand opleveren (hypothese).` : ' Voor een schatting met het bezoek van nu zijn zeven dagen tellingen nodig.'}`),
+    el('div', { class: 'tegels' }, tegel('Nettoresultaat (12 maanden)', centen(w.netto), `omzet ${centen(w.omzet)}, kosten ${centen(w.kosten)}`), tegel('Betalende organisaties', String(w.klanten), w.churn === null ? 'opzeggen: nog niet te meten' : `${pct(w.churn)} stopte`),
+      tegel('Werk dat lukt (28 dagen)', pct(k.succes), `${k.klaar} klaar, ${k.mislukt} mislukt`), tegel('Beschikbaar', pct(k.beschikbaar), 'geplande starts die lukten'), tegel('Jouw hulp nodig', `${k.antwoorden}×`, `${k.vragen} ${k.vragen === 1 ? 'vraag' : 'vragen'} open`)),
+    k.agents?.length ? scrollVak('Bijdrage per agent', tabel(['Agent', 'Klaar', 'Mislukt', 'Minuten', 'Levert op'], k.agents.map((a) => [AGENT_NAAM[a.agent] || a.agent, String(a.klaar), String(a.mislukt), String(a.minuten ?? 0).replace('.', ','), a.bijdrage === null ? a.wat : `${a.bijdrage} ${a.wat}`]), 'Bijdrage per agent in 28 dagen')) : null);
+}
 function organisatie(s) {
   if (!s) return [];
   const uur = (t) => (t ? (Date.now() - new Date(t)) / 3600000 : null);
@@ -299,19 +315,23 @@ function organisatie(s) {
   const o = s.omzet, t = s.trechter, k = s.kwaliteit, exp = s.experimenten || [];
   const tegel = (naam, waarde, uitleg) => el('div', { class: 'tegel' }, el('span', {}, naam), el('strong', {}, waarde), uitleg ? el('small', {}, uitleg) : null);
   const pct = (x) => (x === null || x === undefined ? '–' : `${Math.round(x * 100)}%`);
+  const komma = (n) => String(n ?? '–').replace('.', ',');
   return [el('div', { 'data-beheer-organisatie': '' },
     el('p', {}, el('span', { class: `badge ${s.storing ? 'badge-geel' : goed ? 'badge-groen' : 'badge-grijs'}`, 'data-agents-stand': s.storing ? 'storing' : goed ? 'goed' : 'wacht' }, s.storing ? 'Agents staan stil' : goed ? 'Agents werken' : 'Agents starten nog'),
       ` ${s.storing ? s.storing.waarom : `Klantwerk ${slag(s.hartslag?.database)}, zwaar werk ${slag(s.hartslag?.github)}, reservekopie ${slag(s.kopie)}.`}`),
     o ? el('div', { class: 'tegels' }, tegel('Gerealiseerd (12 maanden)', centen(o.gerealiseerd?.jaar), 'goedgekeurd, van € 20.000'), tegel('In afwachting', centen(o.wacht?.bedrag), 'een deel valt nog af'),
-      tegel('Verwacht per jaar', o.verwacht?.soort === 'hypothese' ? `${euroNl(o.verwacht.laag)} – ${euroNl(o.verwacht.hoog)}` : 'te vroeg', o.verwacht?.soort === 'hypothese' ? 'hypothese' : 'te weinig gegevens'), k ? tegel('Kwaliteit', `${String(k.gemiddeld).replace('.', ',')} van 10`, 'zonder bewijs geen 10') : null) : null,
+      tegel('Verwacht per jaar', o.verwacht?.soort === 'hypothese' ? `${euroNl(o.verwacht.laag)} – ${euroNl(o.verwacht.hoog)}` : 'te vroeg', o.verwacht?.soort === 'hypothese' ? 'hypothese' : 'te weinig gegevens'), k ? tegel('Organisatie', `${komma(k.organisatie)} van 10`, 'techniek en veiligheid') : null, k ? tegel('Commercieel', `${komma(k.commercieel)} van 10`, 'klanten en omzet') : null) : null,
     s.strategie ? el('p', { 'data-koers': '' }, el('strong', {}, `Koers: ${s.strategie.koers}. `), s.strategie.waarom) : null,
     t?.fasen ? el('details', {}, el('summary', {}, 'Van kans tot klant'), tabel(['Fase', 'Aantal', 'Gaat door', 'Streven', 'Zekerheid'], t.fasen.map((f) => [f.naam, String(f.aantal), pct(f.conversie), pct(f.norm), f.soort || '–']), 'Van kans tot klant')) : null,
+    economie(s.economie, tegel, pct),
+    s.betalen?.length ? el('details', { 'data-betalen': '' }, el('summary', {}, 'Betaalt iemand hiervoor?'), tabel(['Doelgroep', 'Zekerheid', 'Waarom'], s.betalen.map((b) => [b.naam, TREDE[b.trede] || b.trede, b.waarom]), 'Betalingsbereidheid per doelgroep')) : null,
+    s.kanalen?.length ? el('details', { 'data-kanalen': '' }, el('summary', {}, `Kanalen (${s.kanalen.filter((x) => x.stand === 'aan').length} aan)`), scrollVak('Kanalen', tabel(['Kanaal', 'Bezoek (28 dagen)', 'Rekent', 'Partnerklik', 'Verwacht per maand', 'Jouw tijd', 'Mag dit?', 'Oordeel'], s.kanalen.map((x) => [x.naam, String(x.bezoek), String(x.gebruikt), String(x.partner), x.stand === 'nee' ? '–' : `${centen(x.perMaand)} (aanname)`, x.uren ? `${x.uren} uur per maand` : 'geen', x.recht, x.oordeel]), 'Bezoek en waarde per kanaal'))) : null,
     s.kansen?.length ? el('details', {}, el('summary', {}, `Beste marktkansen (${s.kansen.length})`), el('ul', {}, ...s.kansen.map((x) => el('li', {}, el('strong', {}, x.titel), `${x.klantwaarde ? ` · ${euroNl(x.klantwaarde)} per jaar (${x.waarde_soort})` : ''}. ${x.onderbouwing} `, veiligeUrl(x.bron) ? el('a', { href: x.bron, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Bron van ${x.titel} (nieuw venster)` }, 'Bron') : null, el('br'), `Volgende stap: ${x.vervolgstap}.`)))) : null,
     s.lopend?.length || s.gedaan?.length ? el('details', {}, el('summary', {}, 'Wat de agents nu doen'),
       s.lopend?.length ? tabel(['Werk', 'Wie', 'Stand'], s.lopend.map((x) => [x.wat, x.uitvoerder === 'claude' ? 'Dagelijkse werksessie' : AGENT_NAAM[x.agent] || x.agent, x.status === 'bezig' ? 'bezig' : x.deadline ? `vóór ${datumNl(x.deadline)}` : 'wacht']), 'Lopend werk') : null,
       s.gedaan?.length ? tabel(['Wanneer', 'Wie', 'Resultaat'], s.gedaan.map((x) => [datumNl(x.op, true), AGENT_NAAM[x.agent] || x.agent, x.tekst]), 'Laatst gedaan') : null) : null,
     exp.length ? el('details', {}, el('summary', {}, `Experimenten (${exp.length})`), tabel(['Vraag', 'Hypothese', 'Dag', 'Resultaat', 'Conclusie'], exp.map((e) => [e.vraag, e.hypothese || '–', `${e.dag ?? 0} van ${e.looptijd ?? '–'}`, e.resultaat || '–', e.conclusie || 'loopt nog']), 'Experimenten')) : null,
-    k?.themas ? el('details', {}, el('summary', {}, 'Kwaliteit per thema'), tabel(['Thema', 'Score', 'Bewijs'], k.themas.map((x) => [x.naam, x.score === null ? '–' : String(x.score), x.controles.map((c) => `${c.ok === true ? '✓' : c.ok === false ? '✗' : '–'} ${c.wat}: ${c.bewijs}`).join('. ')]), 'Kwaliteit per thema')) : null)];
+    k?.themas ? el('details', {}, el('summary', {}, 'Kwaliteit per thema'), tabel(['Thema', 'Soort', 'Score', 'Bewijs'], k.themas.map((x) => [x.naam, x.soort || '–', x.score === null ? '–' : String(x.score), x.controles.map((c) => `${c.ok === true ? '✓' : c.ok === false ? '✗' : '–'} ${c.wat}: ${c.bewijs}`).join('. ')]), 'Kwaliteit per thema')) : null)];
 }
 
 // De zelfverbeterende lus: hoe doet elke functie het, wat loopt er en wat hielp

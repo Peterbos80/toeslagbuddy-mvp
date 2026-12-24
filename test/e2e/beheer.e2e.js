@@ -57,7 +57,12 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.match(await tekst(agents.locator('[data-beheer-bezoek]')), /Bezoeken vandaag ?12.*Partnerkliks/);
   const org = agents.locator('[data-beheer-organisatie]');
   assert.equal(await org.locator('[data-agents-stand]').getAttribute('data-agents-stand'), 'goed');
-  assert.match(await tekst(org), /Klantwerk net, zwaar werk 5 uur geleden.*Gerealiseerd.*€ 12,50.*In afwachting.*€ 27,50.*te vroeg.*7,1 van 10.*Koers: Gevonden worden/);
+  assert.match(await tekst(org), /Klantwerk net, zwaar werk 5 uur geleden.*Gerealiseerd.*€ 12,50.*In afwachting.*€ 27,50.*te vroeg.*8,1 van 10.*5,2 van 10.*Koers: Gevonden worden/);
+  const geld = await p.locator('[data-economie]').innerText();
+  assert.match(geld, /Wat is er nodig voor € 20\.000 per jaar/);
+  assert.match(geld.replace(/\s+/g, ' '), /realistisch.*€ 15,00.*111\.112.*20 organisaties en 77\.778 bezoeken/i);
+  assert.match(await p.locator('[data-kanalen]').textContent(), /Verboden zonder toestemming/);
+  assert.match(await p.locator('[data-betalen]').textContent(), /Interesse getoond/);
   for (const d of await org.locator('details').all()) await d.locator('summary').click();
   assert.match(await tekst(org), /Interesse getoond ?1 ?3% ?10% ?meting.*Gemeente Voorbeeld <b>.*Volgende stap: Bied.*Dagelijkse werksessie.*loopt nog.*✓ Weekrapport verstuurd/);
   assert.match(await tekst(agents), /Weekrapport 2026-W53.*WAT JIJ DEZE WEEK KUNT DOEN.*Bureau Voorbeeld <b>/);

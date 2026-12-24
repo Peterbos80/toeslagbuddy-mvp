@@ -6,12 +6,13 @@ import { q, j } from './opslag.js';
 
 const euro = (n) => `€ ${Math.round(n).toLocaleString('nl-NL')}`;
 const cent = (n) => `€ ${Number(n || 0).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const komma = (n) => String(n ?? '?').replace('.', ',');
 const lijst = (r, anders = '- Geen.') => (r.length ? r.map((x) => `- ${x}`).join('\n') : anders);
 const kort = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1).trimEnd()}…` : String(t));
 
 export async function maakRapport({ opslag, nu }, { week, mail = true }) {
   const sql = opslag.sql, een = async (query) => (await sql(query))[0];
-  const g = Object.fromEntries(await Promise.all(['ontbreekt', 'pauze', 'geleerd', 'dekking', 'experimenten', 'opvolgen', 'effecten', 'lus', 'functies', 'trechter', 'omzet', 'strategie', 'gebruik', 'kwaliteit', 'hartslag'].map(async (k) => [k, await opslag.geheugen(k)])));
+  const g = Object.fromEntries(await Promise.all(['ontbreekt', 'pauze', 'geleerd', 'dekking', 'experimenten', 'opvolgen', 'effecten', 'lus', 'functies', 'trechter', 'omzet', 'strategie', 'gebruik', 'kwaliteit', 'hartslag', 'economie', 'kanalen', 'betalen'].map(async (k) => [k, await opslag.geheugen(k)])));
   const kansen = await sql(`select titel, vervolgstap, waarde_soort, klantwaarde::float as klantwaarde, gevonden > now() - interval '7 days' as nieuw from agents.kansen where status <> 'afgevallen' order by (gevonden > now() - interval '7 days') desc, score desc limit 4`);
   const nieuweKansen = (await een(`select count(*)::int as n from agents.kansen where gevonden > now() - interval '7 days'`)).n;
   const nieuw = await sql(`select segment, count(*) filter (where aangemaakt > now() - interval '7 days')::int as gevonden, count(*) filter (where status = 'gekwalificeerd' and onderzocht > now() - interval '7 days')::int as goed from agents.leads where soort = 'klant' group by segment order by goed desc, gevonden desc`);
@@ -44,7 +45,11 @@ export async function maakRapport({ opslag, nu }, { week, mail = true }) {
     exp.some((e) => e.uitkomst === 'nee') && 'Een aanname bleek niet te kloppen; zie conversie.',
   ].filter(Boolean).slice(0, 3);
   const pct = (x) => `${Math.round(x * 100)}%`;
-  const inhoud = { week, nieuw, aanvragen, fase, partner, bezoek, per, trechter: t, omzet: o, strategie: g.strategie, kwaliteit: g.kwaliteit?.gemiddeld ?? null, besluiten };
+  const inhoud = { week, nieuw, aanvragen, fase, partner, bezoek, per, trechter: t, omzet: o, strategie: g.strategie, kwaliteit: g.kwaliteit ? { organisatie: g.kwaliteit.organisatie, commercieel: g.kwaliteit.commercieel } : null, economie: g.economie, kanalen: g.kanalen, betalen: g.betalen, besluiten };
+  // Wat is er nodig, welk kanaal levert iets op en betaalt er al iemand?
+  const real = g.economie?.scenarios?.[1], werk = g.economie?.werk, kan = (g.kanalen || []).filter((k) => k.stand === 'aan'), nl = (n) => (n === null || n === undefined ? '?' : n.toLocaleString('nl-NL'));
+  const druk = [...kan].sort((a, b) => b.bezoek - a.bezoek).filter((k) => k.bezoek).slice(0, 3);
+  const verst = ['omzet', 'betalingsbereid', 'interesse', 'onderbouwd'].map((t) => (g.betalen || []).filter((b) => b.trede === t)).find((l) => l.length) || [];
   const tekst = `ToeslagBuddy weekrapport ${week}
 
 WAT JIJ DEZE WEEK KUNT DOEN (hoogstens een halfuur)
@@ -62,11 +67,13 @@ ${lijst(top.map((x) => `${kort(x.organisatie, 60)} (${x.segment}, score ${x.scor
 7. Partnerkansen: ${partner} organisaties. Partnerlinks voor ${(g.dekking?.heeft || []).join(', ') || 'nog niets'}; nog zonder ${(g.dekking?.mist || []).slice(0, 4).join(', ') || 'niets'}
 8. Conversie: ${t?.lek ? `zwakste stap is ${t.lek.naam.toLowerCase()} (${t.lek.reden}).` : 'nog niet te meten.'}
 ${lijst([...exp.filter((e) => e.conclusie).slice(0, 2).map((e) => `${e.vraag} ${e.conclusie}: ${e.resultaat}`), ...(exp.some((e) => !e.conclusie) ? [`${exp.filter((e) => !e.conclusie).length} experimenten lopen nog`] : []), ...(g.effecten?.length ? [`Verbeteringen aan de site: ${['beter', 'geen-verschil', 'slechter'].map((k) => `${g.effecten.filter((e) => e.uitkomst === k).length} ${k.replace('-', ' ')}`).join(', ')}`] : []), ...(bronnen.length ? [`Bezoekers komen van ${bronnen.map((b) => `${b.kanaal} (${b.n})`).join(', ')}; ${bezoek.n} bezoeken in ${bezoek.dagen} dagen`] : [`Bezoeken: ${bezoek.dagen ? `${bezoek.n} in ${bezoek.dagen} dagen` : 'niet gemeten'}`])])}
+Kanalen (28 dagen): ${druk.map((k) => `${k.naam} ${nl(k.bezoek)}`).join(', ') || 'nog geen bezoek gemeten'}${kan.some((k) => k.oordeel === 'levert niets op') ? `. Levert niets op: ${kan.filter((k) => k.oordeel === 'levert niets op').map((k) => k.naam).join(', ')}` : ''}
+Betaalt iemand al? ${verst.length ? `Verst: ${kort(verst.map((b) => `${b.naam} (${b.trede}: ${b.waarom})`).join('; '), 220)}` : 'nog niet onderzocht'}
 9. Gerealiseerde omzet: ${gelezen.length && o.gerealiseerd ? `${cent(o.gerealiseerd.maand)} in 30 dagen, ${cent(o.gerealiseerd.jaar)} in een jaar (gemeten bij ${gelezen.join(' en ')}). Wacht op goedkeuring: ${cent(o.wacht.bedrag)}` : 'niet gemeten'}. Doel: € 20.000 per jaar
-10. Verwachte omzet: ${o.verwacht?.soort === 'hypothese' ? `${euro(o.verwacht.laag)} tot ${euro(o.verwacht.hoog)} per jaar (hypothese)` : 'te weinig gegevens voor een verwachting'}. Mogelijk uit gesprekken: ${euro(o.mogelijk?.bedrag || 0)} (aanname, pas met een KvK-nummer)
-11. Agents${g.kwaliteit ? `, kwaliteit ${String(g.kwaliteit.gemiddeld).replace('.', ',')} van 10` : ''}
+10. Verwachte omzet: ${o.verwacht?.soort === 'hypothese' ? `${euro(o.verwacht.laag)} tot ${euro(o.verwacht.hoog)} per jaar (hypothese)` : 'te weinig gegevens voor een verwachting'}. Mogelijk uit gesprekken: ${euro(o.mogelijk?.bedrag || 0)} (aanname, pas met een KvK-nummer)${real ? `\nNodig voor ${euro(g.economie.doel)}: ${nl(real.alleenBezoek)} bezoeken per maand, of ${nl(real.alleenOrganisaties)} betalende organisaties, of ${nl(real.mix.organisaties)} organisaties en ${nl(real.mix.bezoek)} bezoeken (realistisch, ${g.economie.aannames} aannames)${g.economie.nu ? `. Met het bezoek van nu: ${cent(g.economie.nu.laag)} tot ${cent(g.economie.nu.hoog)} per maand (hypothese)` : ''}` : ''}
+11. Agents${g.kwaliteit ? `. Organisatie ${komma(g.kwaliteit.organisatie)}, commercieel ${komma(g.kwaliteit.commercieel)} (van 10)` : ''}
 ${lijst(per.map((p) => `${AGENTS[p.agent]?.naam || p.agent}: ${p.klaar} klaar, ${p.raak} met resultaat${p.mis ? `, ${p.mis} mislukt` : ''}`))}
-12. Kosten: € 0. Database ${g.pauze?.mb ?? '?'} van 500 MB${g.pauze?.verzamelen ? ', verzamelen gestopt' : ''}
+12. Kosten: € 0 extra, ${werk?.succes != null ? `${pct(werk.succes)} van het werk lukt` : 'werk nog niet gemeten'}, ${werk?.antwoorden ?? 0} keer jouw hulp nodig in vier weken. Database ${g.pauze?.mb ?? '?'} van 500 MB${g.pauze?.verzamelen ? ', verzamelen gestopt' : ''}
 13. Technische problemen
 ${lijst([...(mis ? [`${mis} taken mislukt`] : []), ...(g.ontbreekt || []).map((x) => `Ontbreekt: ${kort(x, 120)}`), ...slecht.slice(0, 3).map((x) => kort(x, 140)), ...letop.map((l) => kort(l.tekst, 140))].slice(0, 6))}
 14. Commerciële risico's

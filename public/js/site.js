@@ -232,6 +232,8 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
   }
 }
 
+// WordPress-plugin gedownload (alleen het aantal)
+document.querySelectorAll('[data-plugin]').forEach((a) => a.addEventListener('click', () => window.goatcounter?.count?.({ path: 'plugin-gedownload', title: 'WordPress-plugin', event: true })));
 // Kopieerknoppen: <button data-kopieer-van="id"> kopieert de tekst van dat element
 document.addEventListener('click', (e) => {
   const knop = e.target.closest('[data-kopieer-van]');

@@ -1,0 +1,22 @@
+{
+  "bijgewerkt": "2026-12-24",
+  "uitleg": "Aannames voor de rekensom naar € 20.000 per jaar. Per waarde drie scenario's: [conservatief, realistisch, ambitieus]. Zodra er genoeg tellingen zijn, vervangt agents/taken/economie.js een aanname door de meting; soort en bron staan er altijd bij.",
+  "doel": 20000,
+  "bezoek": {
+    "advertentie": { "waarden": [0, 3, 8], "soort": "aanname", "bron": "euro per 1.000 bezoeken; Google heeft de site nog niet goedgekeurd, dus nu is dit € 0" },
+    "klik": { "waarden": [0.01, 0.02, 0.04], "soort": "aanname", "bron": "deel van de bezoeken dat op een partnerlink klikt" },
+    "sluit": { "waarden": [0.02, 0.04, 0.06], "soort": "aanname", "bron": "deel van de kliks dat iets afsluit" },
+    "commissie": { "waarden": [15, 25, 40], "soort": "aanname", "bron": "euro per afgesloten contract; de netwerken tonen dit alleen na inloggen" },
+    "goedgekeurd": { "waarden": [0.6, 0.75, 0.85], "soort": "aanname", "bron": "deel dat de adverteerder goedkeurt" },
+    "inhouding": { "waarden": [0.2, 0.2, 0.2], "soort": "bron", "bron": "Daisycon rekent 20% van de commissie voor de vergelijkers (daisycon.com, campagne 13017, gelezen op 24-12-2026)" }
+  },
+  "organisaties": {
+    "prijs": { "waarden": [180, 300, 600], "soort": "aanname", "bron": "euro per jaar; nog nooit aangeboden en niemand heeft ja gezegd" },
+    "behoud": { "waarden": [0.6, 0.75, 0.85], "soort": "aanname", "bron": "deel dat een jaar later nog klant is" },
+    "wordt_klant": { "waarden": [0.01, 0.03, 0.05], "soort": "aanname", "bron": "deel van de gekwalificeerde organisaties dat klant wordt" },
+    "steun": { "waarden": [3, 2, 1], "soort": "aanname", "bron": "uren hulp per klant per jaar" },
+    "aantal_in_mix": { "waarden": [5, 20, 35], "soort": "aanname", "bron": "betalende organisaties in een gemengd scenario" }
+  },
+  "eigenaar": { "uren_per_week": { "waarden": [1, 0.75, 0.5], "soort": "aanname", "bron": "streven: 30 tot 60 minuten per week" } },
+  "kosten": { "vast_per_jaar": 15, "soort": "aanname", "bron": "domeinnaam; al het andere draait op gratis versies" }
+}

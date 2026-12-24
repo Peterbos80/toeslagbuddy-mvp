@@ -3,6 +3,9 @@
 import { formulier } from './layout.js';
 
 const NOOT = 'Je krijgt hoogstens drie e-mails over deze aanvraag, elk met een afmeldlink.';
+// Eerlijke prijsvraag: er is niets te koop. De antwoorden zijn vast, zodat we alleen kunnen tellen (agents/taken/verkoop.js)
+export const BUDGET = ['Alleen als het gratis is', 'Tot € 15', '€ 15 tot € 35', 'Meer dan € 35', 'Weet ik niet'];
+const prijs = ['budget', 'Wat mag een versie met jullie eigen kleuren en regelingen per maand kosten? Die is er nog niet; we willen weten of jullie hem zouden gebruiken', 'keuze', false, BUDGET];
 const code = (pad, titel, hoogte) => `&lt;iframe src="https://www.toeslagbuddy.nl${pad}" title="${titel}" width="100%" height="${hoogte}" style="border:0;max-width:720px" loading="lazy"&gt;&lt;/iframe&gt;`;
 const veilig = `<ul>
 <li><strong>Geen account, geen cookies en geen advertenties</strong> in de rekenhulp.</li>
@@ -11,6 +14,15 @@ const veilig = `<ul>
 <li><strong>We tellen alleen hoe vaak de rekenhulp wordt gebruikt.</strong> Per website, met alleen jullie domeinnaam. Niets over bezoekers.</li>
 <li><strong>Onderaan staat een link naar ToeslagBuddy.</strong> Daar kunnen bezoekers verder rekenen en een brief laten uitleggen.</li>
 </ul>`;
+
+// Zelf installeren in WordPress: geen code plakken (wordpress/toeslagbuddy-rekenhulp)
+const wordpress = `<h2 id="wordpress">Gebruik je WordPress?</h2>
+<ol class="kort">
+<li><a href="/download/toeslagbuddy-rekenhulp.zip" download data-plugin>Download de gratis plugin</a> (zip, 5 kB).</li>
+<li>Ga in WordPress naar Plugins, kies ‘Nieuwe plugin’ en dan ‘Plugin uploaden’.</li>
+<li>Zet op je pagina het blok ‘ToeslagBuddy rekenhulp’. Je kiest daar welke rekenhulp je wilt en vult voor kinderopvang jullie uurtarief in.</li>
+</ol>
+`;
 
 export const organisatiePaginas = [
   {
@@ -45,16 +57,17 @@ export const organisatiePaginas = [
 <h2>Zo werkt het</h2>
 <ol class="kort">
 <li>Kopieer de code hierboven. Voor de kinderopvang staat de code op <a href="/voor-organisaties/kinderopvang/">een eigen pagina</a>, met jullie uurtarief.</li>
-<li>Plak de code op je website in een HTML-blok. In WordPress heet dat ‘Aangepaste HTML’.</li>
+<li>Plak de code op je website in een HTML-blok. Gebruik je WordPress? Dan is <a href="#wordpress">de plugin</a> makkelijker.</li>
 <li>Klaar. De bedragen blijven vanzelf actueel.</li>
 </ol>
 
+${wordpress}
 <h2>Veilig voor je bezoekers</h2>
 ${veilig}
 
 <h2 id="aanvragen">Laat de code naar je mailen</h2>
 <p>Handig als een collega de website beheert. Je krijgt de link en de stappen in je mailbox.</p>
-${formulier('organisatie', 'Rekenhulp voor organisaties', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['doel', 'Voor wie wil je het gebruiken?', 'text', false], ['wens', 'Wat zou het voor jullie beter maken? Bijvoorbeeld eigen kleuren of eigen regelingen', 'textarea', false]], 'Mail mij de code', NOOT)}
+${formulier('organisatie', 'Rekenhulp voor organisaties', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['doel', 'Voor wie wil je het gebruiken?', 'text', false], ['wens', 'Wat zou het voor jullie beter maken? Bijvoorbeeld eigen kleuren of eigen regelingen', 'textarea', false], prijs], 'Mail mij de code', NOOT)}
 
 <h2>Waarom is dit gratis?</h2>
 <p>ToeslagBuddy wil dat mensen het geld krijgen waar ze recht op hebben. De website verdient aan partnerlinks en advertenties op de eigen pagina’s, niet in de rekenhulp op jullie website. <a href="/over/">Lees wie erachter zit</a>.</p>`,
@@ -91,6 +104,7 @@ ${formulier('organisatie', 'Rekenhulp voor organisaties', [['organisatie', 'Orga
 <p><button type="button" class="knop" data-kopieer-van="ko-code">Kopieer de code</button></p>
 <p>Veranderen jullie tarieven? Maak dan hier een nieuwe code en vervang de oude.</p>
 
+${wordpress}
 <h2>Wat ouders zien</h2>
 <ul>
 <li>wat de opvang per maand kost, hoeveel toeslag ze ongeveer krijgen en wat ze zelf betalen;</li>
@@ -104,7 +118,7 @@ ${veilig}
 
 <h2 id="aanvragen">Laat de code naar je mailen</h2>
 <p>Handig als een collega de website beheert. Je krijgt de link en de stappen in je mailbox.</p>
-${formulier('organisatie-kinderopvang', 'Rekenhulp kinderopvang', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['locaties', 'Hoeveel locaties hebben jullie?', 'text', false], ['wens', 'Wat zou de rekenhulp voor jullie beter maken?', 'textarea', false]], 'Mail mij de code', NOOT)}
+${formulier('organisatie-kinderopvang', 'Rekenhulp kinderopvang', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['locaties', 'Hoeveel locaties hebben jullie?', 'text', false], ['wens', 'Wat zou de rekenhulp voor jullie beter maken?', 'textarea', false], prijs], 'Mail mij de code', NOOT)}
 <p>Geen kinderopvang? Bekijk <a href="/voor-organisaties/">wat er is voor andere organisaties</a>.</p>`,
     faq: [
       ['Kost de rekenhulp iets?', 'Nee. Je hebt geen account of contract nodig en je kunt hem weer weghalen wanneer je wilt.'],

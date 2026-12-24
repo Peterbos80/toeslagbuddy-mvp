@@ -1,5 +1,7 @@
 # 360°-audit van de AI-agentorganisatie
 
+> Er is een nieuwere beoordeling op twee losse cijfers: [agents-herbeoordeling.md](agents-herbeoordeling.md).
+
 Datum: 24 december 2026. Uitgangspunt: de bestaande organisatie verbeteren, niet opnieuw bouwen. Uitleg van de organisatie zelf staat in `docs/agents.md`.
 
 **Hoe is dit gemeten?** Niet uit documentatie, maar uit de runs van GitHub Actions, de echte database (`node agents/controle.js`, alleen lezen) en de tests. Bezoekcijfers en omzet staan hier niet, want deze repository is openbaar. Die staan in `/beheer/`.

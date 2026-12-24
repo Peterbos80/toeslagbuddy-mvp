@@ -25,4 +25,8 @@ export function startWidgetTeller({ url, sleutel }, w = window) {
   stuur({ p, b });
 }
 
+/** Via de WordPress-plugin geplaatst? Dan krijgen links naar ToeslagBuddy dat als herkomst mee. */
+export const metHerkomst = (href, zoek) => (new URLSearchParams(zoek).get('via') === 'wordpress' ? href.replace(/([?&])ref=widget\b/, '$1ref=wordpress') : href);
+if (typeof document !== 'undefined') document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href*="ref=widget"]'); if (a) a.href = metHerkomst(a.href, location.search); }, true);
+
 if (typeof window !== 'undefined') startWidgetTeller({ url: CONFIG.supabaseUrl, sleutel: CONFIG.supabaseAnonKey });

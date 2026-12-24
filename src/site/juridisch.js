@@ -100,7 +100,7 @@ function privacyBody({ config }) {
     ...(config.pro.supabaseUrl
       ? [[
         'Eigen bezoekersteller',
-        'Alleen aantallen per dag: bekeken pagina, van welke website je komt (alleen het domein), telefoon of computer, of een rekenhulp is gestart en afgerond, of de pagina is gelezen, hoe snel hij laadde, foutmeldingen en kliks op partnerlinks. Nooit wat je invult. Geen cookies en geen herkenning van personen',
+        'Alleen aantallen per dag: bekeken pagina, van welke website je komt (alleen het domein), telefoon of computer, of een rekenhulp is gestart en afgerond, of de pagina is gelezen, hoe snel hij laadde, foutmeldingen en kliks op partnerlinks. Op de pagina waar je binnenkomt tellen we ook per website van herkomst hoe vaak een rekenhulp wordt gestart of een partnerlink wordt aangeklikt. Nooit wat je invult. Geen cookies en geen herkenning van personen',
         'Zien wat bezoekers helpt en de site verbeteren. Grondslag: gerechtvaardigd belang (f)',
         'Supabase (Frankfurt). Je IP-adres is technisch nodig voor de verbinding; wij slaan het niet op bij de aantallen. Op de pagina voor hulpverleners tellen we alleen het bezoek, nooit iets uit een cliëntenlijst. Niet op de beheerpagina',
         'Aantallen: 400 dagen',

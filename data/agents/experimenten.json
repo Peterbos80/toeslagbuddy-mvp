@@ -31,6 +31,18 @@
       "hypothese": "Kinderopvang krijgt vaak de vraag wat het netto kost en wil dat kwijt", "doelgroep": "Kinderopvangorganisaties met 3 tot 25 locaties", "verwacht": "Minstens 10% zegt ja tegen de link", "actie": "Belbriefje of brief met de rekenhulp op hun eigen tarief", "meetmethode": "organisaties met interesse gedeeld door benaderde organisaties",
       "start": "2026-12-24", "looptijd": 180, "teller": { "naar": ["interesse", "demo", "pilot", "klant"], "segment": "kinderopvang" }, "noemer": { "naar": ["benaderd"], "segment": "kinderopvang" }, "drempel": 0.1, "minimaal": 20,
       "bij_ja": "Meer kinderopvang benaderen en de prijs toetsen", "bij_nee": "Andere doelgroep voorop zetten"
+    },
+    {
+      "id": "plugin-downloads", "soort": "kanaal", "vraag": "Downloadt minstens 3% van de bezoekers van de pagina's voor organisaties de WordPress-plugin?",
+      "hypothese": "Een plugin haalt de drempel van code plakken weg", "doelgroep": "Organisaties met een WordPress-website", "verwacht": "Minstens 3% downloadt de plugin", "actie": "Gratis plugin op de pagina's voor organisaties", "meetmethode": "downloads gedeeld door bekeken pagina's voor organisaties",
+      "start": "2026-12-25", "looptijd": 120, "teller": { "soort": "gebeurtenis", "naam": "^plugin-gedownload$" }, "noemer": { "soort": "pagina", "naam": "^/(voor-organisaties/.*|widget/)$" }, "drempel": 0.03, "minimaal": 100,
+      "bij_ja": "Aanmelden bij de officiële WordPress-winkel", "bij_nee": "Plugin laten staan, geen tijd meer in steken"
+    },
+    {
+      "id": "noemt-een-bedrag", "soort": "zakelijk", "vraag": "Noemt minstens de helft van de aanvragers een bedrag voor een versie in eigen kleuren?",
+      "hypothese": "Organisaties willen betalen voor een versie in hun eigen huisstijl", "doelgroep": "Organisaties die de rekenhulp aanvragen", "verwacht": "Minstens 50% kiest een bedrag boven € 0", "actie": "Eén vrijwillige prijsvraag in het aanvraagformulier; er wordt niets verkocht", "meetmethode": "aanvragen met een bedrag gedeeld door aanvragen met een antwoord",
+      "start": "2026-12-25", "looptijd": 180, "teller": { "budget": ["tot-15", "15-35", "35-plus"] }, "noemer": { "budget": ["gratis", "tot-15", "15-35", "35-plus"] }, "drempel": 0.5, "minimaal": 10,
+      "bij_ja": "Prijs en pakket uitwerken voor het KvK-besluit", "bij_nee": "Rekenhulp gratis houden en alleen op bereik sturen"
     }
   ]
 }

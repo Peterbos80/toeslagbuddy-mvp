@@ -1,6 +1,7 @@
 // Bouwt de complete statische site in dist/. Uploaden naar TransIP kan
 // daarna met `npm run deploy` of via de GitHub Action.
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { maakZip } from './scripts/zip.js';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -215,16 +216,22 @@ ${missieHome}`;
 // onderwerp past. Een blok verschijnt alleen als de partnerlink is ingevuld
 // in site.config.js; rekenhulpen tonen partners pas na de uitkomst.
 // Familie krijgt nooit partnerlinks: dat onderdeel leeft van abonnementen.
+// Per pagina de onderwerpen op volgorde; het eerste met een goedgekeurde partner komt op de pagina.
+// Bij schulden, een rekening die je niet kunt betalen en zorg voor een ouder staat er bewust geen overstaplink.
 const PARTNER_OP = {
-  '/besparen/': 'zorgverzekering',
-  '/toeslagen-aow/': 'zorgverzekering',
-  '/toeslagen-2027/': 'zorgverzekering',
-  '/regelingen-laag-inkomen/': 'energie',
-  '/toeslagen-student/': 'internet',
-  '/toeslagen-alleenstaande-ouder/': 'kinderopvang',
-  '/toeslag-terugbetalen/': 'belastinghulp',
-  '/toetsingsinkomen/': 'belastinghulp',
-  '/zzp-toeslagen/': 'boekhouden',
+  '/besparen/': ['zorgverzekering'],
+  '/toeslagen-aow/': ['zorgverzekering', 'energie'],
+  '/zorgverzekering-overstappen/': ['zorgverzekering', 'energie'],
+  '/inkomensgrenzen-toeslagen/': ['energie'],
+  '/hoger-inkomen-toeslag/': ['energie'],
+  '/alle-regelingen/': ['energie'],
+  '/toeslagen-2027/': ['zorgverzekering'],
+  '/regelingen-laag-inkomen/': ['energie'],
+  '/toeslagen-student/': ['internet'],
+  '/toeslagen-alleenstaande-ouder/': ['kinderopvang', 'energie'],
+  '/toeslag-terugbetalen/': ['belastinghulp'],
+  '/toetsingsinkomen/': ['belastinghulp'],
+  '/zzp-toeslagen/': ['boekhouden'],
 };
 // Doorverwijzen binnen de eigen site: [onderdeel, url, icoon, kop, tekst, knop]
 const KRUIS_OP = {
@@ -236,7 +243,8 @@ const KRUIS_OP = {
 };
 function verdienHtml(page, body) {
   if (page.taal !== 'nl') return '';
-  const partner = PARTNER_OP[page.slug] && !body.includes('class="partner"') ? partnerBlok(PARTNER_OP[page.slug]) : '';
+  const onderwerp = (PARTNER_OP[page.slug] || []).find((o) => config.partners[o]?.url);
+  const partner = onderwerp && !/class="partner[ "]/.test(body) ? partnerBlok(onderwerp, 'onderaan') : '';
   const k = KRUIS_OP[page.slug];
   const kruis = k ? `<aside class="kruis o-${k[0]}" aria-label="Ook handig"><span class="o-ico">${icoon(k[2], 'groot')}</span><div><h3>${esc(k[3])}</h3><p>${esc(k[4])}</p><a class="knop-licht" href="${k[1]}">${esc(k[5])} →</a></div></aside>` : '';
   return partner + kruis;
@@ -319,7 +327,7 @@ for (const w of [
 <body class="widget">
 <main id="main">
 ${w.html}
-<p class="widget-voet">Gratis van <a href="${config.url}/?ref=widget" target="_blank" rel="noopener">${config.naam}<span class="skip"> (opent in nieuw tabblad)</span></a>. ${w.noot}</p>
+<p class="widget-voet">Gratis van <a href="${config.url}/?ref=widget" target="_blank" rel="noopener">${config.naam}<span class="skip"> (opent in nieuw tabblad)</span></a>. ${w.noot} <a href="${config.url}/voor-organisaties/?ref=widget" target="_blank" rel="noopener">Ook op jouw website?<span class="skip"> (opent in nieuw tabblad)</span></a></p>
 </main>
 <script type="application/json" id="tb-config">${configJson({})}</script>
 <script type="module" src="/js/widget-teller.js?v=${versie}"></script>
@@ -412,6 +420,12 @@ if (config.adsense.client) {
 }
 
 // CNAME voor GitHub Pages (eigen domein)
+// WordPress-plugin: één zip met een vaste naam, zodat websites hem kunnen installeren
+{
+  const map = join(ROOT, 'wordpress/toeslagbuddy-rekenhulp');
+  mkdirSync(join(DIST, 'download'), { recursive: true });
+  writeFileSync(join(DIST, 'download/toeslagbuddy-rekenhulp.zip'), maakZip(readdirSync(map).sort().map((n) => [`toeslagbuddy-rekenhulp/${n}`, readFileSync(join(map, n))])));
+}
 writeFileSync(join(DIST, 'CNAME'), `${new URL(config.url).host}\n`);
 
 // .htaccess voor Apache (TransIP webhosting)

@@ -20,15 +20,17 @@ import { gebruik } from './taken/gebruik.js';
 import { kansen } from './taken/kansen.js';
 import { trechter, strategie } from './taken/strategie.js';
 import { kwaliteit } from './taken/kwaliteit.js';
+import { economie } from './taken/economie.js';
+import { kanalen } from './taken/kanalen.js';
 
-const cijfers = { ...meten, inzichten, trechter, strategie };
+const cijfers = { ...meten, inzichten, trechter, strategie, economie };
 
-const MODULES = { markt: { ...markt, kansen }, leads, groei, verkoop: { ...verkoop, gebruik }, partners, cijfers, product, techniek: { ...techniek, kwaliteit } };
+const MODULES = { markt: { ...markt, kansen }, leads, groei: { ...groei, kanalen }, verkoop: { ...verkoop, gebruik }, partners, cijfers, product, techniek: { ...techniek, kwaliteit } };
 export const uitvoerderVan = (soort) => { const [a, t] = soort.split('.'); return MODULES[a]?.[t]; };
 const VERZAMELEN = ['leads.zoeken', 'leads.verrijken', 'leads.actualiseren'];
 
 /** Vervolgtaken aanvullen met prioriteit en afzender. */
-const vervolgen = (lijst, van, nu) => lijst.map((v) => ({ ...v, van, prioriteit: v.prioriteit ?? prioriteit(TAKEN[v.soort] || { waarde: 5, kans: 0.5, minuten: 2 }), deadline: v.deadline ?? (v.uitvoerder === 'claude' ? iso(+nu + 14 * DAG) : undefined) }));
+const vervolgen = (lijst, van, nu, gewichten = {}) => lijst.map((v) => ({ ...v, van, prioriteit: Math.round((v.prioriteit ?? prioriteit(TAKEN[v.soort] || { waarde: 5, kans: 0.5, minuten: 2 })) * (gewichten[v.agent] || 1) * 100) / 100, deadline: v.deadline ?? (v.uitvoerder === 'claude' ? iso(+nu + 14 * DAG) : undefined) }));
 
 /** Een taak die blijft hangen, houdt de rest niet op: na de limiet is hij mislukt en wordt niets opgeslagen. */
 async function metLimiet(belofte, ms) {
@@ -53,7 +55,7 @@ export async function voerUit(taak, ctx) {
   if (fout.length) throw new Error(`afgekeurd: ${fout.join(', ')}`);
   uitkomst.leads = r;
   uitkomst.gemeten = await opslag.meet(u.metingen || []);
-  uitkomst.vervolg = await opslag.taken(vervolgen(u.vervolg || [], taak.agent, ctx.nu));
+  uitkomst.vervolg = await opslag.taken(vervolgen(u.vervolg || [], taak.agent, ctx.nu, ctx.gewichten));
   uitkomst.besluiten = await opslag.besluiten(u.besluiten || []);
   return uitkomst;
 }
@@ -92,6 +94,7 @@ export async function draai(ctx, { maxTaken = 24, maxMs = 12 * 60000, rapport = 
     // Wat de agents leerden × waar de strategie nu op stuurt, begrensd zodat niets stilvalt
     const geleerd = (await opslag.geheugen('geleerd', {})).gewichten || {}, koers = (await opslag.geheugen('strategie', {})).gewichten || {};
     const gewichten = Object.fromEntries([...new Set([...Object.keys(geleerd), ...Object.keys(koers)])].map((a) => [a, Math.round(Math.min(2, Math.max(0.5, (geleerd[a] || 1) * (koers[a] || 1))) * 100) / 100]));
+    ctx = { ...ctx, gewichten };
     await opslag.taken(aanDeBeurt(ritmes, nu, gewichten));
     // Een gebeurtenis (iemand vraagt iets aan) wacht niet op het ritme
     await opslag.taken(meteen.map((soort) => ({ sleutel: soort, soort, agent: TAKEN[soort].agent, prioriteit: 99 })));

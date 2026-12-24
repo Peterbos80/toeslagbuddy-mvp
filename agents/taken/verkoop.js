@@ -24,6 +24,10 @@ Peter Bos
 ToeslagBuddy (particulier initiatief)`;
 }
 
+// Vaste antwoorden uit het formulier; iets anders tellen we niet
+const BUDGET = [[/^alleen als het gratis/i, 'gratis'], [/^tot € 15/i, 'tot-15'], [/^€ 15 tot € 35/i, '15-35'], [/^meer dan € 35/i, '35-plus'], [/^weet ik niet/i, 'weet-niet']];
+export const budgetVan = (tekst) => BUDGET.find(([re]) => re.test(veld(tekst, 'Wat mag een versie')))?.[1] || null;
+
 export async function aanvragen({ opslag, nu }) {
   const rijen = await opslag.sql(`select b.id, b.soort, b.tekst, b.aangemaakt from public.berichten b
     where (b.soort like '%pilot%' or b.soort like '%organisatie%' or b.soort like '%zakelijk%') and b.aangemaakt > now() - interval '90 days'
@@ -34,7 +38,7 @@ export async function aanvragen({ opslag, nu }) {
     const organisatie = veld(b.tekst, 'Organisatie').slice(0, 200);
     return {
       sleutel: `aanvraag:${b.id}`, organisatie: organisatie.length > 1 ? organisatie : 'Aanvraag via de site', segment: /kinderopvang/i.test(b.soort) ? 'kinderopvang' : /organisatie/i.test(b.soort) ? 'organisaties' : 'bewindvoerders',
-      kanaal: 'site', status: 'interesse', toestemming: 'zelf_contact', koopintentie: 90, score: 90, productfit: 90, bron: 'Aanvraagformulier op de site', bericht: b.id, voorstel: antwoord({ organisatie }),
+      kanaal: 'site', status: 'interesse', toestemming: 'zelf_contact', koopintentie: 90, score: 90, productfit: 90, bron: 'Aanvraagformulier op de site', bericht: b.id, ...(budgetVan(b.tekst) ? { kenmerken: { budget: budgetVan(b.tekst) } } : {}), voorstel: antwoord({ organisatie }),
       vervolgactie: 'Krijgt automatisch mail; bellen mag ook', onderzocht: nu.toISOString(),
     };
   });

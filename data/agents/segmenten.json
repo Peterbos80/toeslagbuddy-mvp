@@ -26,6 +26,7 @@
       "waarde": { "bedrag": 1200, "soort": "aanname", "uitleg": "ruim onder wat corporaties voor vergelijkbare hulp betalen" },
       "beslissnelheid": 0.4,
       "route": "telefoon",
+      "markt_betaalt": "ongeveer € 3.500 licentie per jaar voor De VoorzieningenWijzer (Aedes)",
       "register": null,
       "register_reden": "Er is geen openbare lijst met websites van corporaties (gezocht op 24-12-2026). De agent vraagt er niet meer om; aanvragen via /voor-organisaties/ blijven welkom.",
       "bewijs": [

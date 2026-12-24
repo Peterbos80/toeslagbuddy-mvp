@@ -14,7 +14,7 @@ import { leesAanbestedingen, soortKoper, kansscore } from '../agents/taken/kanse
 import { bereken, FASEN } from '../agents/taken/strategie.js';
 import { omzetsoorten } from '../agents/taken/cijfers.js';
 import { besluit } from '../agents/taken/groei.js';
-import { scoor, THEMAS } from '../agents/taken/kwaliteit.js';
+import { scoor, THEMAS, plafond, cijfers } from '../agents/taken/kwaliteit.js';
 import { bordMarkdown, ALLEEN_GITHUB } from '../agents/orkestrator.js';
 import { bestanden, bundel, versie } from '../scripts/agents-bundel.js';
 import { rooktestAgents } from '../scripts/supabase-installeren.js';
@@ -114,10 +114,15 @@ test('experiment: conclusie bij genoeg gegevens of aan het eind van de looptijd,
   assert.match(besluit(e, { klaar: true, uitkomst: 'onbeslist', deel: 0.1, laag: 0.05, hoog: 0.15 }, 95).conclusie, /Geen duidelijk verschil/);
 });
 
-test('kwaliteit: twintig thema\'s; onbewezen is nooit een 10 en een fout telt zwaarder', () => {
-  assert.equal(THEMAS.length, 20);
+test('kwaliteit: twee cijfers, 22 thema\'s; onbewezen is nooit een 10 en een fout telt zwaarder', () => {
+  assert.equal(THEMAS.length, 22);
   const s = scoor([[1, 'a', true, 'x'], [1, 'b', true, 'x'], [2, 'a', true, 'x'], [2, 'b', null, 'x'], [3, 'a', true, 'x'], [3, 'b', false, 'x'], [4, 'a', false, 'x']], 14);
   assert.deepEqual(s.slice(0, 5).map((x) => x.score), [10, 8, 5, 1, null]);
+  // Commercie zonder bewezen resultaat komt niet boven een 6, hoe goed het ook gebouwd is
+  assert.equal(scoor([[4, 'a', true, 'x'], [4, 'b', true, 'x'], [4, 'c', true, 'x'], [4, 'd', null, 'x']], 30)[3].score, 6);
+  assert.deepEqual([plafond({ nr: 1, alles: true, dagen: 2 }), plafond({ nr: 1, alles: true, dagen: 5 }), plafond({ nr: 1, alles: true, dagen: 14 })], [8, 9, 10]);
+  const twee = cijfers(scoor([[1, 'a', true, 'x'], [9, 'a', false, 'x']], 14));
+  assert.deepEqual(twee, { organisatie: 10, commercieel: 1 }, 'goede techniek verbergt geen zwakke verkoop');
   assert.equal(scoor([[1, 'a', true, 'x']], 13)[0].score, 9, 'alles goed, maar nog geen 14 dagen in de praktijk');
   assert.equal(scoor(Array.from({ length: 30 }, (_, i) => [1, `${i}`, i ? true : null, '']), 14)[0].score, 9);
 });

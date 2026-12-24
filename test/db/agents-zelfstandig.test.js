@@ -91,10 +91,11 @@ test('trechter, omzetsoorten, koers en kwaliteit rekenen met de echte administra
   assert.equal(t.fasen.length, 9);
   assert.equal(t.fasen.find((f) => f.id === 'pilot').aantal, 2, 'wie afviel, telt mee voor hoe ver hij kwam');
   assert.ok(s.koers && s.waarom && Math.max(...Object.values(s.gewichten)) === 1.5);
-  assert.equal(k.themas.length, 20);
+  assert.equal(k.themas.length, 22);
+  assert.ok(k.organisatie > k.commercieel && k.commercieel >= 1, `${k.organisatie} / ${k.commercieel}`);
   assert.ok(k.themas.every((x) => x.score >= 1 && x.controles.every((c) => typeof c.bewijs === 'string')), JSON.stringify(k.themas.filter((x) => !x.score)));
   assert.ok(k.themas.find((x) => x.nr === 9).score < 10, 'zonder klanten nooit een 10');
-  assert.equal(k.themas.find((x) => x.nr === 14).score, 9, JSON.stringify(k.themas.find((x) => x.nr === 14)));
+  assert.equal(k.themas.find((x) => x.nr === 14).score, 8, JSON.stringify(k.themas.find((x) => x.nr === 14)));
   // Wat weer in orde is, verdwijnt van het bord; wat nog fout is, blijft staan
   await opslag.taken([{ sleutel: 'kwaliteit:bron-bij-elke-lead', soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', invoer: { titel: 'Oud' } }, { sleutel: 'kwaliteit:genoeg-onderzocht', soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', invoer: { titel: 'Nog fout' } }]);
   await voerUit({ id: 0, soort: 'techniek.kwaliteit', agent: 'techniek', invoer: {} }, ctx());
@@ -198,6 +199,40 @@ test('controle: elke vraag van agents/controle.js werkt op de echte database', a
   for (const [kop, q] of Object.entries(VRAGEN)) if (!/cron\./.test(q)) await db.sql(q).catch((e) => assert.fail(`${kop}: ${e.message}`));
 });
 
+test('commercieel: kanalen, kosten en opbrengst en betalingsbereidheid uit echte tellingen', async () => {
+  const tel = (o) => db.sql(`select public.tel_bezoek('${JSON.stringify(o)}'::jsonb)`);
+  for (let i = 0; i < 4; i++) await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', a: 'm' });
+  await tel({ p: '/zorgtoeslag-berekenen/', b: 'whatsapp', a: 'm' });
+  await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', e: 'start-zorgtoeslag' });
+  await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', e: 'partner-energie' });
+  await tel({ p: '/zorgtoeslag-berekenen/', e: 'partner-energie' });
+  await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', e: 'gelezen' });
+  assert.deepEqual(await db.sql(`select naam, pagina, aantal from agents.teller where soort = 'kanaal' order by pagina`), [{ naam: 'google', pagina: '/partner/', aantal: 1 }, { naam: 'google', pagina: '/rekenhulp/', aantal: 1 }]);
+  const nieuw = ctx({ nu });
+  for (const soort of ['cijfers.economie', 'groei.kanalen', 'markt.segmenten']) await voerUit({ id: 0, soort, agent: soort.split('.')[0], invoer: {} }, nieuw);
+  const e = await opslag.geheugen('economie'), k = await opslag.geheugen('kanalen'), b = await opslag.geheugen('betalen');
+  assert.deepEqual(e.scenarios.map((s) => s.naam), ['conservatief', 'realistisch', 'ambitieus']);
+  assert.ok(e.aannames > 5 && e.werk.klaar > 0 && e.werk.succes > 0.5, JSON.stringify(e.werk));
+  assert.equal(e.nu, null, 'zonder zeven dagen tellingen geen schatting');
+  assert.equal(e.werkelijk.klanten, 0);
+  const z = k.find((x) => x.id === 'zoeken');
+  assert.deepEqual([z.bezoek, z.gebruikt, z.partner, z.oordeel], [4, 1, 1, 'te vroeg']);
+  assert.equal(k.find((x) => x.id === 'doorgeven').bezoek, 1);
+  assert.equal(k.find((x) => x.id === 'bulkmail').oordeel, 'uitgesloten');
+  assert.equal((await een(`select count(*)::int as n from agents.besluiten where sleutel = 'kanaal:wordpress'`)).n, 1);
+  // Kliks zijn interesse, geen omzet; en zonder betalende klant staat nergens dat iemand betaalt
+  assert.equal(b[0].trede, 'betalingsbereid', 'één maand goedgekeurde commissie is nog geen terugkerende omzet');
+  assert.ok(!b.some((x) => ['betalingsbereid', 'omzet'].includes(x.trede) && x.id !== 'bezoekers'), JSON.stringify(b));
+});
+
+test('de prijsvraag uit het formulier komt als vast antwoord bij de organisatie, nooit als vrije tekst', async () => {
+  const { budgetVan } = await import('../../agents/taken/verkoop.js');
+  const vraag = 'Wat mag een versie met jullie eigen kleuren en regelingen per maand kosten? Die is er nog niet; we willen weten of jullie hem zouden gebruiken';
+  assert.equal(budgetVan(`Organisatie: X\n${vraag}: € 15 tot € 35`), '15-35');
+  assert.equal(budgetVan(`Organisatie: X\n${vraag}: Bel Jan op 06-12345678`), null);
+  assert.equal(budgetVan('Organisatie: X'), null);
+});
+
 test('beheer: het hele overzicht en wissen, alleen voor de beheerder met MFA', async () => {
   await assert.rejects(db.als(null, 'select public.beheer_lead_wissen(1)'), /permission denied/i);
   await assert.rejects(db.als(null, 'select * from agents.kopieen'), /permission denied/i);
@@ -208,7 +243,7 @@ test('beheer: het hele overzicht en wissen, alleen voor de beheerder met MFA', a
   await db.sql(`insert into auth.mfa_factors (user_id, status) values ('${baas.id}', 'verified')`);
   baas.aal = 'aal2';
   const d = await db.rpc(baas, 'beheer_agents');
-  for (const k of ['hartslag', 'kopie', 'trechter', 'omzet', 'strategie', 'kwaliteit', 'experimenten', 'kansen', 'lopend', 'gedaan']) assert.ok(d.stand[k], k);
+  for (const k of ['hartslag', 'kopie', 'trechter', 'omzet', 'strategie', 'kwaliteit', 'experimenten', 'kansen', 'lopend', 'gedaan', 'economie', 'kanalen', 'betalen']) assert.ok(d.stand[k], k);
   assert.ok(d.stand.kansen.length >= 5 && d.stand.lopend.length && d.stand.gedaan.length);
   const zon = d.leads.find((l) => l.organisatie === 'Stichting Zon');
   const na = await db.rpc(baas, 'beheer_lead_wissen', { lead: zon.id });

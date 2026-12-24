@@ -47,7 +47,9 @@ export function uitslag({ teller, noemer, drempel, minimaal }) {
 
 /** Tellen in de eigen teller of in de leadadministratie, sinds de start van het experiment. */
 async function telling(opslag, b, start) {
-  const r = b.naar
+  const r = b.budget
+    ? await opslag.sql(`select count(*)::int as n from agents.leads where kanaal = 'site' and kenmerken ->> 'budget' in (${b.budget.map(q).join(', ')}) and aangemaakt >= date ${q(start)}`)
+    : b.naar
     ? await opslag.sql(`select count(distinct g.lead)::int as n from agents.lead_log g join agents.leads l on l.id = g.lead where g.naar in (${b.naar.map(q).join(', ')}) and g.op >= date ${q(start)}${b.segment ? ` and l.segment = ${q(b.segment)}` : ''}`)
     : await opslag.sql(`select coalesce(sum(aantal), 0)::int as n from agents.teller where soort = ${q(b.soort)} and naam ~ ${q(b.naam)} and pagina ~ ${q(b.pagina || '')} and dag >= date ${q(start)}`);
   return Number(r[0].n);

@@ -1,0 +1,202 @@
+{
+ "bijgewerkt": "2026-12-24",
+ "uitleg": "Alle wegen waarlangs bezoekers en organisaties binnenkomen. stand: aan (agents doen het), eigenaar (mag alleen als de eigenaar het zelf doet of goedkeurt) of nee. conversie en schaal 1-5, uren = tijd van de eigenaar per maand, bezoek = aanname voor het aantal bezoeken per maand na zes maanden [laag, hoog]. De groeiagent telt het echte bezoek erbij.",
+ "kanalen": [
+  {
+   "id": "zoeken",
+   "naam": "Google, Bing en AI-zoekmachines",
+   "hoe": "Pagina's die een vraag beantwoorden, elke dag bijgewerkt en aangemeld",
+   "bronnen": "^(google|bing|duckduckgo|ecosia|chatgpt|perplexity|gemini|copilot|claude)$",
+   "stand": "aan",
+   "conversie": 4,
+   "schaal": 5,
+   "uren": 0,
+   "weken": 16,
+   "bezoek": [
+    2000,
+    12000
+   ],
+   "recht": "Geen toestemming nodig"
+  },
+  {
+   "id": "rekenhulp",
+   "naam": "Rekenhulp op andere websites",
+   "hoe": "Organisaties plaatsen zelf de code; onderaan staat een link naar ToeslagBuddy",
+   "bronnen": "^widget$",
+   "stand": "aan",
+   "conversie": 4,
+   "schaal": 5,
+   "uren": 0,
+   "weken": 10,
+   "bezoek": [
+    100,
+    1500
+   ],
+   "recht": "Organisatie kiest zelf"
+  },
+  {
+   "id": "wordpress",
+   "naam": "WordPress-plugin",
+   "hoe": "Eén bestand installeren in plaats van code plakken",
+   "bronnen": "^wordpress$",
+   "stand": "aan",
+   "conversie": 4,
+   "schaal": 5,
+   "uren": 0,
+   "weken": 12,
+   "bezoek": [
+    50,
+    1000
+   ],
+   "recht": "Organisatie kiest zelf",
+   "besluit": {
+    "vraag": "Mag de rekenhulp ook in de officiële WordPress-winkel staan?",
+    "toelichting": "Daar zoeken websites zelf naar een rekenhulp. Het is gratis en kost jou één keer ongeveer 15 minuten: een account maken op wordpress.org en het bestand uploaden. Claude zet alles klaar."
+   }
+  },
+  {
+   "id": "doorgeven",
+   "naam": "Bezoekers die het doorgeven",
+   "hoe": "Deelknop bij elke uitkomst, via WhatsApp of link",
+   "bronnen": "^(whatsapp|deel|spiekbriefje)$",
+   "stand": "aan",
+   "conversie": 3,
+   "schaal": 4,
+   "uren": 0,
+   "weken": 8,
+   "bezoek": [
+    20,
+    300
+   ],
+   "recht": "Bezoeker kiest zelf"
+  },
+  {
+   "id": "mail",
+   "naam": "Herinneringen per mail",
+   "hoe": "Mensen melden zich zelf aan voor een seintje",
+   "bronnen": "^(mail|herinnering|brevo)$",
+   "stand": "aan",
+   "conversie": 5,
+   "schaal": 4,
+   "uren": 0,
+   "weken": 8,
+   "bezoek": [
+    20,
+    300
+   ],
+   "recht": "Alleen met dubbele aanmelding"
+  },
+  {
+   "id": "social",
+   "naam": "Instagram, Facebook en YouTube",
+   "hoe": "Elke week automatisch berichten en korte video's",
+   "bronnen": "^(instagram|facebook|youtube|tiktok|linkedin|x)$",
+   "stand": "aan",
+   "conversie": 2,
+   "schaal": 4,
+   "uren": 0,
+   "weken": 8,
+   "bezoek": [
+    50,
+    800
+   ],
+   "recht": "Eigen kanalen"
+  },
+  {
+   "id": "andere-sites",
+   "naam": "Links van andere websites",
+   "hoe": "Wijkteams, bibliotheken en gemeenten die naar een pagina verwijzen",
+   "bronnen": "^(?!www\\.)[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+   "stand": "eigenaar",
+   "conversie": 4,
+   "schaal": 4,
+   "uren": 1,
+   "weken": 12,
+   "bezoek": [
+    100,
+    1000
+   ],
+   "recht": "Persoonlijk vragen mag; geen bulkmail"
+  },
+  {
+   "id": "branche",
+   "naam": "Brancheverenigingen",
+   "hoe": "Vermelding als gratis hulpmiddel voor leden",
+   "bronnen": null,
+   "stand": "eigenaar",
+   "conversie": 4,
+   "schaal": 4,
+   "uren": 1,
+   "weken": 12,
+   "bezoek": [
+    0,
+    500
+   ],
+   "recht": "Persoonlijk contact door de eigenaar"
+  },
+  {
+   "id": "telefoon",
+   "naam": "Organisaties bellen",
+   "hoe": "Belbriefje staat klaar in /beheer/",
+   "bronnen": null,
+   "stand": "eigenaar",
+   "conversie": 5,
+   "schaal": 1,
+   "uren": 4,
+   "weken": 2,
+   "bezoek": [
+    0,
+    100
+   ],
+   "recht": "Alleen rechtspersonen, nooit automatisch"
+  },
+  {
+   "id": "forums",
+   "naam": "Forums en communities",
+   "hoe": "Eerlijk antwoorden met een link als dat mag",
+   "bronnen": "^(reddit|tweakers|forum\\..+)$",
+   "stand": "eigenaar",
+   "conversie": 3,
+   "schaal": 2,
+   "uren": 2,
+   "weken": 4,
+   "bezoek": [
+    50,
+    500
+   ],
+   "recht": "Regels van het forum; geen automatische berichten"
+  },
+  {
+   "id": "advertenties",
+   "naam": "Betaalde advertenties",
+   "hoe": "Google Ads of Meta Ads",
+   "bronnen": null,
+   "stand": "nee",
+   "conversie": 4,
+   "schaal": 5,
+   "uren": 1,
+   "weken": 1,
+   "bezoek": [
+    0,
+    0
+   ],
+   "recht": "Mag wel, maar kost geld: uitgesloten door de eigenaar"
+  },
+  {
+   "id": "bulkmail",
+   "naam": "Ongevraagde e-mail aan organisaties",
+   "hoe": "Lijst mailen zonder toestemming",
+   "bronnen": null,
+   "stand": "nee",
+   "conversie": 1,
+   "schaal": 5,
+   "uren": 0,
+   "weken": 1,
+   "bezoek": [
+    0,
+    0
+   ],
+   "recht": "Verboden zonder toestemming (Telecommunicatiewet artikel 11.7)"
+  }
+ ]
+}

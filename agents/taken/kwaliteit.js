@@ -1,9 +1,19 @@
 // Automation & Technical, deel 2: de dagelijkse, onafhankelijke controle van de organisatie zelf.
 // Elke controle leest echte gegevens (✓ goed, ✗ fout, – nog geen bewijs). Een thema krijgt alleen
-// een 10 als alles goed is én de organisatie 14 dagen in de praktijk draait; anders is een 9 het hoogst. Zie docs/agents-audit.md.
+// een 10 als alles goed is én de organisatie 14 dagen in de praktijk draait. Techniek en commercie
+// krijgen elk een eigen cijfer, zodat goede techniek nooit zwakke verkoop verbergt. Zie docs/agents-audit.md.
 import { iso, persoonsgegevens } from '../kern.js';
 
-export const THEMAS = ['Architectuur', 'Zelfstandigheid', 'Markt', 'Leads', 'Marketing en SEO', 'Verkoop', 'Partners', 'Past het product bij de markt?', 'Verdienmodel', 'Klantadministratie', 'Geheugen', 'AI-kwaliteit', 'Experimenten', 'Beveiliging', 'Privacy en wet', 'Foutbestendigheid', 'Toezicht', 'Efficiëntie', 'Weinig werk voor de eigenaar', 'Strategie'];
+export const THEMAS = ['Architectuur', 'Zelfstandigheid', 'Markt', 'Leads', 'Marketing en SEO', 'Verkoop', 'Partners', 'Past het product bij de markt?', 'Verdienmodel', 'Klantadministratie', 'Geheugen', 'AI-kwaliteit', 'Experimenten', 'Beveiliging', 'Privacy en wet', 'Foutbestendigheid', 'Toezicht', 'Efficiëntie', 'Weinig werk voor de eigenaar', 'Strategie', 'Acquisitiekanalen', 'Kosten en opbrengst'];
+
+// Thema's die over klanten en omzet gaan
+export const COMMERCIEEL = [3, 4, 5, 6, 7, 8, 9, 20, 21, 22];
+
+/** Het hoogste cijfer dat past bij het bewijs: gebouwd en getest is een 6, een paar dagen in gebruik een 8, 14 dagen een 10. */
+export function plafond({ nr, alles, dagen }) {
+  if (COMMERCIEEL.includes(nr) && !alles) return 6;
+  return dagen < 3 ? 8 : dagen < 14 || !alles ? 9 : 10;
+}
 
 /** controles: [themanummer, naam, true | false | null, bewijs] → score per thema */
 export function scoor(controles, dagen = 0) {
@@ -13,13 +23,17 @@ export function scoor(controles, dagen = 0) {
     if (!c.length) return { nr: i + 1, naam, score: null, controles: c };
     // Onbewezen telt half: het is geen fout, maar ook geen resultaat
     const ruw = Math.round(((goed + leeg / 2) / c.length) * 10);
-    return { nr: i + 1, naam, score: Math.max(1, Math.min(goed === c.length && dagen >= 14 ? 10 : 9, ruw)), controles: c };
+    return { nr: i + 1, naam, soort: COMMERCIEEL.includes(i + 1) ? 'commercieel' : 'organisatie', score: Math.max(1, Math.min(plafond({ nr: i + 1, alles: goed === c.length, dagen }), ruw)), controles: c };
   });
 }
 
+const gem = (l) => { const x = l.filter((t) => t.score !== null); return x.length ? Math.round((x.reduce((a, t) => a + t.score, 0) / x.length) * 10) / 10 : null; };
+/** Twee cijfers, nooit bij elkaar opgeteld. */
+export const cijfers = (themas) => ({ organisatie: gem(themas.filter((t) => t.soort === 'organisatie')), commercieel: gem(themas.filter((t) => t.soort === 'commercieel')) });
+
 export async function kwaliteit({ opslag, nu }) {
   const een = async (q) => (await opslag.sql(q))[0];
-  const g = Object.fromEntries(await Promise.all(['trechter', 'strategie', 'gebruik', 'experimenten', 'dekking', 'omzet', 'hartslag', 'ontbreekt', 'kwaliteit', 'pauze'].map(async (k) => [k, await opslag.geheugen(k)])));
+  const g = Object.fromEntries(await Promise.all(['trechter', 'strategie', 'gebruik', 'experimenten', 'dekking', 'omzet', 'hartslag', 'ontbreekt', 'kwaliteit', 'pauze', 'kanalen', 'economie', 'betalen'].map(async (k) => [k, await opslag.geheugen(k)])));
   const t = await een(`select count(*) filter (where status = 'klaar')::int as klaar, count(*) filter (where status = 'mislukt')::int as mislukt, count(distinct soort) filter (where status = 'klaar')::int as soorten,
     (select count(*)::int from agents.taken where status = 'open' and uitvoerder = 'automaat' and niet_voor < now() - interval '4 days') as oud, (select count(*)::int from agents.taken where status = 'open' and uitvoerder = 'claude' and deadline < current_date) as telaat,
     (select count(distinct (op at time zone 'Europe/Amsterdam')::date)::int from agents.logboek where op > now() - interval '14 days') as dagen from agents.taken where uitvoerder = 'automaat' and afgerond > now() - interval '7 days'`);
@@ -39,6 +53,7 @@ export async function kwaliteit({ opslag, nu }) {
     ? (await een(`select count(*)::int as n from cron.job_run_details d join cron.job j on j.jobid = d.jobid where j.jobname = 'toeslagbuddy-agents-wacht' and d.status = 'succeeded' and d.start_time > now() - interval '3 hours'`)).n > 0 : null;
   const uur = (plek) => (g.hartslag?.[plek] ? (nu - new Date(g.hartslag[plek])) / 3600000 : null);
   const db = uur('database'), gh = uur('github'), exp = g.experimenten || [], pilots = g.trechter?.fasen?.find((f) => f.id === 'pilot')?.aantal || 0, klanten = g.trechter?.fasen?.find((f) => f.id === 'klant')?.aantal || 0;
+  const kan = (g.kanalen || []).filter((x) => x.stand === 'aan'), ec = g.economie, tr = (g.betalen || []).filter((x) => ['betalingsbereid', 'omzet'].includes(x.trede));
   const klaarExp = exp.filter((e) => e.conclusie).length, gelezen = !(g.ontbreekt || []).some((x) => /TradeTracker|Daisycon/.test(x));
   const c = [
     [1, 'Beide startpunten werken', db === null || gh === null ? null : db < 4 && gh < 48, `database ${db === null ? 'nog niet' : `${Math.round(db)} uur geleden`}, GitHub ${gh === null ? 'nog niet' : `${Math.round(gh)} uur geleden`}`], [1, 'Geen werk dat blijft liggen', t.oud === 0, `${t.oud} taken ouder dan vier dagen`],
@@ -61,18 +76,20 @@ export async function kwaliteit({ opslag, nu }) {
     [18, 'Ruim binnen de gratis limieten', !(g.pauze?.verzamelen) && (g.pauze?.mb || 0) < 400, `database ${g.pauze?.mb ?? '?'} van 500 MB`],
     [19, 'Besluiten worden uitgevoerd', r.blijftliggen === 0, `${r.blijftliggen} blijven liggen`], [19, 'Hoogstens drie vragen aan de eigenaar', r.besluiten <= 3, `${r.besluiten} open`], [19, 'Opdrachten op tijd', t.telaat === 0, `${t.telaat} te laat`],
     [20, 'Koers van de laatste vijf weken', g.strategie?.op ? (nu - new Date(g.strategie.op)) / 86400000 <= 35 : null, g.strategie?.koers || 'nog geen koers'], [20, 'Doel in zicht', (g.omzet?.gerealiseerd?.jaar || 0) >= 20000 ? true : null, 'jaardoel € 20.000'],
+    [21, 'Minstens vijf kanalen staan aan', kan.length >= 5, `${kan.length} kanalen`], [21, 'Bezoek uit meer dan één kanaal', kan.filter((x) => x.bezoek > 0).length >= 2 ? true : null, `${kan.filter((x) => x.bezoek > 0).length} kanalen met bezoek`], [21, 'Een kanaal werkt aantoonbaar', kan.some((x) => x.oordeel === 'werkt') ? true : null, kan.length ? kan.map((x) => x.oordeel).filter((x, i, l) => l.indexOf(x) === i).join(', ') : 'nog niet gemeten'],
+    [22, 'Rekensom naar het jaardoel', Boolean(ec?.scenarios?.length), ec ? `${ec.aannames} aannames` : 'nog niet gemaakt'], [22, 'Aannames vervangen door metingen', ec && Object.keys(ec.gemeten || {}).length >= 3 ? true : null, `${Object.keys(ec?.gemeten || {}).length} gemeten`], [22, 'Iemand heeft betaald', tr.length ? true : null, tr.length ? tr.map((x) => x.naam).join(', ') : 'nog niemand'],
   ];
   const themas = scoor(c, t.dagen);
-  const gemiddeld = Math.round((themas.reduce((a, x) => a + (x.score || 0), 0) / themas.length) * 10) / 10;
+  const twee = cijfers(themas);
   // Weer in orde? Dan verdwijnt de opdracht vanzelf van het bord
   const sleutel = (wat) => `kwaliteit:${wat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   const nog = themas.flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => sleutel(y.wat)));
   await opslag.sql(`update agents.taken set status = 'vervallen', afgerond = now() where uitvoerder = 'claude' and status = 'open' and sleutel like 'kwaliteit:%' and not (sleutel = any ('{${nog.map((x) => `"${x}"`).join(',')}}'::text[]))`);
-  await opslag.onthoud('kwaliteit', { op: iso(nu), gemiddeld, themas });
+  await opslag.onthoud('kwaliteit', { op: iso(nu), ...twee, themas });
   const was = new Set((g.kwaliteit?.themas || []).flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => y.wat)));
   const fout = themas.flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => ({ thema: x.naam, ...y }))), erbij = fout.filter((f) => !was.has(f.wat));
   return {
-    samenvatting: `Kwaliteit gemiddeld ${String(gemiddeld).replace('.', ',')}. ${fout.length ? `Niet in orde: ${fout.map((f) => `${f.wat.toLowerCase()} (${f.bewijs})`).join('; ')}`.slice(0, 700) : 'Geen fouten gevonden'}.`, nieuw: erbij.length,
+    samenvatting: `Organisatie ${String(twee.organisatie).replace('.', ',')}, commercieel ${String(twee.commercieel).replace('.', ',')}. ${fout.length ? `Niet in orde: ${fout.map((f) => `${f.wat.toLowerCase()} (${f.bewijs})`).join('; ')}`.slice(0, 700) : 'Geen fouten gevonden'}.`, nieuw: erbij.length,
     vervolg: fout.slice(0, 3).map((f) => ({ sleutel: sleutel(f.wat), soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', prioriteit: 7, invoer: { titel: `Niet in orde: ${f.wat.toLowerCase()}`, reden: `${f.thema}: ${f.bewijs}` } })),
   };
 }

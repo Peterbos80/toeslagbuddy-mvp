@@ -156,6 +156,8 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B35 | Inkomsten van Daisycon en TradeTracker samen in het weekrapport, alleen in de privé-database | agentplan | ✅ |
 | B36 | **Agentorganisatie naar een hoger niveau** ([audit](agents-audit.md)): start vanuit de database, elk uur en bij elke aanvraag; uitvalmelding; nachtelijke kopie; kansenlijst met aanbestedingen; koopintentie; trechter van negen fasen; vier soorten omzet; koers per vier weken; kwaliteit per thema; één overzicht in `/beheer/` | agentdocumenten eigenaar | ✅ live op 24-12-2026; scores opnieuw op 8 januari |
 | B37 | Gebruik van de rekenhulp op andere websites tellen (alleen de domeinnaam, uit te zetten met `?tellen=nee`), en de code direct op `/voor-organisaties/` | agentdocumenten eigenaar | ✅ |
+| B38 | **Sturen op geld, met twee losse cijfers** ([herbeoordeling](agents-herbeoordeling.md)): organisatie en commercie apart, drie scenario's naar € 20.000, betaalladder per doelgroep, twaalf kanalen met oordeel na acht weken, prijsvraag in het aanvraagformulier | opdracht eigenaar 24-12 | ✅ |
+| B39 | **WordPress-plugin** met de rekenhulp als blok ([bron](../wordpress/toeslagbuddy-rekenhulp)), getest in WordPress 6.5; aanmelden bij de WordPress-winkel vraagt één keer een account van de eigenaar | B38 | ✅ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

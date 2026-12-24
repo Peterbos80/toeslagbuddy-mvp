@@ -65,6 +65,8 @@ De eigen teller (`public/js/teller.js` → `agents.teller`) bewaart dagtotalen: 
 
 `cijfers.inzichten` kijkt elke week waar bezoekers afhaken, welke pagina's fouten geven of traag zijn en welke adressen niet bestaan. Wat daarmee gebeurt, regelt de verbeterlus.
 
+**Sturen op geld.** Elke week rekent `cijfers.economie` drie scenario's naar € 20.000 uit (`data/agents/economie.json`), kijkt `groei.kanalen` wat elk kanaal oplevert (`data/agents/kanalen.json`) en zet `markt.segmenten` per doelgroep hoe zeker het is dat iemand betaalt. Een aanname wordt pas vervangen als er genoeg geteld is. Een kanaal zonder resultaat na acht weken krijgt één verbetering en daarna geen tijd meer.
+
 ## De zelfverbeterende lus
 
 De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert alle functies in `data/agents/functies.json`. Hij werkt in een kring:
