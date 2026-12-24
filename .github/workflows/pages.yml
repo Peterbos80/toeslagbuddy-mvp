@@ -23,8 +23,8 @@ jobs:
   bouwen:
     runs-on: ubuntu-24.04 # Playwright 1.56 ondersteunt Ubuntu 26.04 (ubuntu-latest) nog niet
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -64,7 +64,7 @@ jobs:
           node scripts/og-paginas.js
           grep -q '"supabaseUrl":"https://' dist/index.html || { echo "Supabase-instelling ontbreekt in de gebouwde site"; exit 1; }
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: dist
 
@@ -75,8 +75,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Vorige stand van de pagina's onthouden (voor IndexNow)
