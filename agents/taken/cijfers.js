@@ -25,10 +25,12 @@ export async function meten({ opslag, tradetracker, nu }) {
   const tt = await tradetracker(iso(nu - 45 * DAG), vandaag);
   if (tt) {
     const per = {};
-    for (const t of tt) { if (/rejected/i.test(t.status)) continue; const k = `${t.dag}`; (per[k] ||= { som: 0, n: 0 }).som += t.commissie; per[k].n++; }
+    for (const t of tt) { const x = (per[t.dag] ||= { som: 0, n: 0 }); if (!/rejected/i.test(t.status)) { x.som += t.commissie; x.n++; } }
     for (const [dag, x] of Object.entries(per)) m.push(meting(dag, 'commissie', Math.round(x.som * 100) / 100, 'TradeTracker', 'tradetracker'), meting(dag, 'conversies', x.n, 'TradeTracker', 'tradetracker'));
     m.push(meting(vandaag, 'omzetbron', 1, 'TradeTracker', 'tradetracker'));
   } else ontbreekt.push('TradeTracker');
+  // Daisycon schrijft zijn dagtotalen zelf, in de dagelijkse partnerrun (scripts/partners/daisycon.js)
+  if (!(await opslag.sql(`select 1 as x from agents.metingen where maat = 'omzetbron' and kanaal = 'daisycon' and dag > date '${vandaag}' - 3 limit 1`)).length) ontbreekt.push('Daisycon');
   await opslag.onthoud('ontbreekt', ontbreekt);
   return { samenvatting: `${m.length} waarden gemeten.${ontbreekt.length ? ` Ontbreekt: ${ontbreekt.join(', ')}.` : ''}`, metingen: m, nieuw: m.length };
 }

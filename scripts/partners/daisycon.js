@@ -29,8 +29,10 @@
 //            (voor DealBuddy), één per regel. Leest alleen het versleutelde
 //            bestand en ververst GEEN token (dus geen botsing met de dagelijkse run).
 //
-// Bewust NIET: opbrengsten, transacties of IP-adressen opvragen, opslaan of
-// loggen (de repository is openbaar). Geheimen komen nooit in logs of foutmeldingen.
+// Inkomsten: alleen een dagtotaal (commissie en aantal) gaat naar de privé-database van de
+// agents (schema agents, zie docs/agents.md). Nooit bedragen of aantallen in logs of bestanden:
+// de repository is openbaar. IP-adressen, leeftijd en andere klantgegevens uit de transacties
+// gebruiken we niet. Geheimen komen nooit in logs of foutmeldingen.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,6 +73,8 @@ export const PADEN = {
   aanmelden: (pub, programma, media) => `/publishers/${pub}/programs/${programma}/subscriptions/${media}`,
   commissies: (pub, media) => `/publishers/${pub}/media/${media}/commissions`,
   categorieen: () => '/categories',
+  // Swagger: start en end verplicht; status zit per onderdeel (open, approved, disapproved)
+  transacties: (pub) => `/publishers/${pub}/transactions`,
   feeds: (pub) => `/publishers/${pub}/productfeeds.v2/program`,
   feedsV1: (pub) => `/publishers/${pub}/productfeeds`,
 };
@@ -219,6 +223,7 @@ export function maakClient({ clientId, clientSecret = '', terug = DAISYCON.terug
     commissies: (pub, media) => alles(PADEN.commissies(pub, media)),
     categorieen: () => alles(PADEN.categorieen()),
     aanmelden: (pub, programma, media) => roep('POST', PADEN.aanmelden(pub, programma, media)),
+    transacties: (pub, van, tot) => alles(PADEN.transacties(pub), { start: `${van} 00:00:00`, end: `${tot} 23:59:59` }),
     feeds: (pub, programma) => alles(PADEN.feeds(pub), { program_id: programma }),
     feedsV1: (pub, media) => alles(PADEN.feedsV1(pub), { media_id: media, placeholder_media_id: media }),
   };
@@ -375,7 +380,23 @@ const schrijf = (pad, tekst) => {
   writeFileSync(pad, tekst);
 };
 
-export async function voerUit({ argv = process.argv.slice(2), env = process.env, haal = fetch, map = MAP, log = console.log, vandaag = new Date(), wacht } = {}) {
+/** Dagtotalen uit de transacties van onze website. Een afgekeurde dag wordt 0, zodat een oud bedrag nooit blijft staan. */
+export function inkomsten(transacties, mediaId, vandaag) {
+  const per = {};
+  for (const t of transacties || []) for (const d of t?.parts || []) {
+    if (d.media_id && Number(d.media_id) !== Number(mediaId)) continue;
+    const dag = String(d.date || t.date || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dag)) continue;
+    const x = (per[dag] ||= { som: 0, n: 0 });
+    if (d.status === 'disapproved') continue;
+    x.som += Number(d.commission) || 0;
+    x.n++;
+  }
+  const rij = (dag, maat, waarde) => ({ dag, maat, kanaal: 'daisycon', waarde, bron: 'Daisycon', soort: 'meting' });
+  return [...Object.entries(per).flatMap(([dag, x]) => [rij(dag, 'commissie', Math.round(x.som * 100) / 100), rij(dag, 'conversies', x.n)]), rij(vandaag, 'omzetbron', 1)];
+}
+
+export async function voerUit({ argv = process.argv.slice(2), env = process.env, haal = fetch, map = MAP, log = console.log, vandaag = new Date(), wacht, meet = null } = {}) {
   const vlag = (v) => argv.includes(v);
   const f = bestanden(map);
   const { DAISYCON_CLIENT_ID: clientId, DAISYCON_CLIENT_SECRET: clientSecret = '', DAISYCON_SLEUTEL: sleutel } = env;
@@ -446,6 +467,18 @@ export async function voerUit({ argv = process.argv.slice(2), env = process.env,
   if (!media) throw new Error('Geen media (website) gevonden in Daisycon. Is toeslagbuddy.nl al toegevoegd en goedgekeurd?');
   bewaar({ publisher: pub, media });
 
+  // Commissies worden later goed- of afgekeurd: steeds de laatste 45 dagen opnieuw
+  if (meet && !droog) {
+    try {
+      const dag = (d) => d.toISOString().slice(0, 10);
+      await meet(inkomsten(await dc.transacties(pub, dag(new Date(vandaag - 45 * 86400000)), dag(vandaag)), media, dag(vandaag)));
+      log('✓ Inkomsten bijgewerkt in de privé-database');
+    } catch (e) {
+      // Alleen het soort fout: een databasefout kan bedragen bevatten
+      log(`(inkomsten niet bijgewerkt: ${/HTTP \d{3}/.exec(e?.message || '')?.[0] || 'fout'})`);
+    }
+  }
+
   const ruw = await dc.programmas(pub, media);
   const abonnementen = await dc.abonnementen(pub, media);
   // Vergoedingen en categorieën zijn 'mooi meegenomen': mislukt het, dan kiezen we op naam
@@ -513,7 +546,15 @@ export async function voerUit({ argv = process.argv.slice(2), env = process.env,
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
-    await voerUit();
+    const { SUPABASE_ACCESS_TOKEN: token, SUPABASE_PROJECT_REF: ref } = process.env;
+    let meet = null;
+    if (token && ref) {
+      const { maakApi } = await import('../supabase-installeren.js');
+      const { maakOpslag } = await import('../../agents/opslag.js');
+      const api = maakApi({ token, ref });
+      meet = (lijst) => maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; }).meet(lijst);
+    }
+    await voerUit({ meet });
   } catch (e) {
     // Meldingen zijn al geschoond in de client; voor de zekerheid nogmaals
     const env = process.env;

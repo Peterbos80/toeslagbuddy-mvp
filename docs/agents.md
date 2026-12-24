@@ -109,3 +109,13 @@ De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert a
 ## Testen
 
 `node --test test/agents.test.js test/db/agents.test.js` test de regels en de hele keten in een echte Postgres-database.
+
+## Inkomsten
+
+| Bron | Hoe | Waar |
+|---|---|---|
+| TradeTracker | de cijferagent leest elke dag de transacties van de laatste 45 dagen | `agents.metingen` (privé) |
+| Daisycon | de dagelijkse partnerrun leest ze, omdat de sleutel van Daisycon maar één keer per dag ververst mag worden | `agents.metingen` (privé) |
+
+Alleen een dagtotaal (commissie en aantal). Afgekeurde transacties tellen als 0. Bedragen staan nooit in de
+logs of in de repository, want die zijn openbaar; je ziet ze in het weekrapport in `/beheer/`.

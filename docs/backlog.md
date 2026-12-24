@@ -151,8 +151,9 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B30 | Eén route naar de live site (GitHub Pages); de oude TransIP-route is weg. Maandelijkse updates (Dependabot) en wekelijkse veiligheidscontrole (CodeQL) | Samenvatting h. 3, 7 | ✅ |
 | B31 | **Pagina voor hulpverleners opnieuw**, vanuit de vraag van de markt: 'mist je cliënt geld, of dreigt een terugbetaling?' Eerst de uitkomst, dan het formulier, per cliënt of als lijst, met notitie voor het dossier. Onderbouwing: [validatie-bewindvoerders.md](validatie-bewindvoerders.md) | 4 | ✅ |
 | B32 | **Menselijke stem in de uitlegvideo's:** open Nederlands spraakmodel (Parkiet) met één vaste stem, elk fragment teruggeluisterd en gemeten (`.github/workflows/stem.yml`). Bij elke video staat 'computerstem' | 7 | ◐ |
-| B33 | **Zelfverbeterende lus:** agents meten elke functie, kiezen een verbetering, laten bouwen en testen, meten het effect, draaien terug als het slechter is en leren welke aanpak werkt | agentplan | ◐ |
+| B33 | **Zelfverbeterende lus:** agents meten elke functie, kiezen een verbetering, laten bouwen en testen, meten het effect, draaien terug als het slechter is en leren welke aanpak werkt | agentplan | ✅ draait sinds 24-12-2026; eerste oordeel na 14 dagen cijfers |
 | B34 | **BriefBuddy van begin tot eind** ([briefbuddy.md](briefbuddy.md)): onderzoek hoe het was en hoe het moet, één naam op de hele site, drie stappen, antwoord maken voor alle afzenders, gegevens uit je brief overnemen, AI-model dat je verhaal netjes opschrijft, test die naam en links bewaakt | vraag eigenaar | ✅ gebouwd; AI-knop verschijnt zodra de gratis sleutel van Cloudflare er is (eigenaar, 5 minuten) |
+| B35 | Inkomsten van Daisycon en TradeTracker samen in het weekrapport, alleen in de privé-database | agentplan | ✅ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

@@ -6,8 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
   maakVerifier, maakChallenge, autorisatieUrl, versleutel, ontsleutel, schoon, maakClient,
-  normaliseer, kies, plan, actief, trackingLink, feedLink, vergoedingen, kiesMedia, voerUit, bestanden, DAISYCON,
-} from '../scripts/partners/daisycon.js';
+  normaliseer, kies, plan, actief, trackingLink, feedLink, vergoedingen, kiesMedia, voerUit, bestanden, DAISYCON, inkomsten } from '../scripts/partners/daisycon.js';
 import { MAX_PER_ONDERWERP, MAX_AANMELDINGEN_PER_RUN } from '../scripts/partners/tradetracker.js';
 import { koppelPartners } from '../src/site/partners.js';
 
@@ -197,6 +196,7 @@ test('daisycon: koppelen in twee stappen, daarna een volledige run met nieuwe re
     'GET /publishers/11/media': { body: [{ id: 42, location: 'https://toeslagbuddy.nl', status: 'active', approval_status: 'approved' }] },
     'GET /publishers/11/programs': { body: PROGRAMMAS, totaal: PROGRAMMAS.length },
     'GET /publishers/11/media/42/subscriptions': { body: ABONNEMENTEN },
+    'GET /publishers/11/transactions': { body: [{ date: '2026-12-20T10:00:00', parts: [{ media_id: 42, status: 'open', commission: 77.31 }] }] },
     'GET /publishers/11/media/42/commissions': { body: COMMISSIES },
     'GET /categories': { body: CATEGORIEEN },
     'POST /publishers/11/programs/2/subscriptions/42': { body: { media_id: 42, status: 'open' } },
@@ -204,7 +204,11 @@ test('daisycon: koppelen in twee stappen, daarna een volledige run met nieuwe re
     'GET /publishers/11/productfeeds.v2/program': { body: [{ id: 1, url: '//daisycon.io/datafeed/?media_id=#MEDIA_ID#&program_id=5', language_code: 'nl' }, { id: 2, url: '//daisycon.io/datafeed/?program_id=5&l=de', language_code: 'de' }] },
   });
   regels.length = 0;
-  await voerUit({ argv: [], env, haal: api.haal, map, log, vandaag: VANDAAG, wacht: async () => {} });
+  const gemeten = [];
+  await voerUit({ argv: [], env, haal: api.haal, map, log, vandaag: VANDAAG, wacht: async () => {}, meet: async (l) => gemeten.push(...l) });
+  assert.equal(gemeten.find((x) => x.maat === 'commissie')?.waarde, 77.31, 'inkomsten gaan naar de privé-database');
+  const vraagT = api.verzoeken.find((v) => v.sleutel === 'GET /publishers/11/transactions');
+  assert.deepEqual([vraagT.query.start, vraagT.query.end], ['2026-11-07 00:00:00', '2026-12-22 23:59:59']);
   const staat = ontsleutel(readFileSync(f.staat, 'utf8'), SLEUTEL, 'token');
   assert.equal(staat.refresh_token, 'rt-2', 'nieuwe refresh token bewaard');
   assert.equal(staat.publisher, 11);
@@ -216,7 +220,8 @@ test('daisycon: koppelen in twee stappen, daarna een volledige run met nieuwe re
   assert.equal(api.verzoeken.find((v) => v.sleutel === 'GET /publishers/11/programs').query.placeholder_media_id, '42');
   const uit = JSON.parse(readFileSync(f.uit, 'utf8'));
   assert.deepEqual(uit, { bijgewerkt: '2026-12-22', links: { energie: { url: 'https://ds1.nl/c/?si=5&li=1&wi=42&ws=', campagne: 'Energie Direct', id: 5, vergelijker: false } }, media: 42, tools: {} });
-  assert.ok(!api.verzoeken.some((v) => /transactions|statistics|financial|clicks/.test(v.url)), 'nooit opbrengsten of transacties opvragen');
+  const openbaar = regels.join('\n') + readFileSync(f.uit, 'utf8');
+  assert.ok(!/77[.,]31|commissie van|"conversies"/.test(openbaar), 'inkomsten nooit in de log of in een bestand');
   assert.ok(!regels.join('\n').match(/at-\d|rt-\d|code-abc/), 'geen tokens in de log');
 
   // De site neemt de link over
@@ -298,4 +303,19 @@ test('daisycon: vergelijker krijgt voorrang als hoofdlink, andere aanbieders als
   assert.deepEqual(p.links.energie.opties.map((o) => o.id), [31, 33]);
   assert.deepEqual(p.tools, { energie: 32 });
   assert.equal(p.stand.energie.goed, 4);
+});
+
+test('daisycon: inkomsten per dag, alleen onze website, afgekeurd wordt 0 en geen klantgegevens', () => {
+  const t = [
+    { date: '2026-12-20T10:00:00', anonymous_ip: '10.0.0.0', age: '40', parts: [{ media_id: 5, status: 'open', commission: 25 }, { media_id: 5, status: 'approved', commission: 10.005, date: '2026-12-21T09:00:00' }] },
+    { date: '2026-12-19T10:00:00', parts: [{ media_id: 5, status: 'disapproved', commission: 40 }] },
+    { date: '2026-12-19T10:00:00', parts: [{ media_id: 9, status: 'approved', commission: 99 }] },
+    { date: 'onzin', parts: [{ media_id: 5, status: 'open', commission: 1 }] },
+  ];
+  const r = inkomsten(t, 5, '2026-12-22');
+  const van = (dag, maat) => r.find((x) => x.dag === dag && x.maat === maat)?.waarde;
+  assert.deepEqual([van('2026-12-20', 'commissie'), van('2026-12-20', 'conversies'), van('2026-12-19', 'commissie'), van('2026-12-19', 'conversies'), van('2026-12-22', 'omzetbron')], [25, 1, 0, 0, 1]);
+  assert.ok(Math.abs(van('2026-12-21', 'commissie') - 10) < 0.02);
+  assert.ok(!/10\.0\.0|40/.test(JSON.stringify(r)));
+  assert.deepEqual(inkomsten([], 5, '2026-12-22').map((x) => x.maat), ['omzetbron']);
 });
