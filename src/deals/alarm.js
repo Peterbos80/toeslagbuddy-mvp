@@ -3,7 +3,7 @@
 //
 // Regel: { id, type: 'product'|'categorie'|'zoekterm'|'vlucht', waarde,
 //          minKorting (procent 0–95), maxPrijs?, inclusiefVerzending: true, maand? }
-// Deal:  samenvatting uit deals.json (zie src/site/deals-pages.js → dealSamenvatting)
+// Deal:  samenvatting uit deals.json (scripts/deals)
 
 export const TYPES = ['product', 'categorie', 'zoekterm', 'vlucht'];
 

@@ -264,7 +264,7 @@ ${page.calc ? `<span class="bijgewerkt">${S.bijgewerkt(NIEUWSTE_JAAR)}</span>` :
 <p class="intro">${esc(page.intro)}</p>
 ${home ? `</div>\n<div class="hero-check">${snelcheckHtml(page.taal)}</div>\n<div class="hero-meer">` : ''}
 ${page.calc ? `<ul class="vertrouwen" aria-label="${S.vertrouwenLabel}">
-${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag'].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} en ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
+${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag'].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} ${page.taal === 'en' ? 'and' : 'en'} ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
 </ul>${page.score ? scoreRegel(page.score, config.reviews.minimum) : ''}` : ''}
 ${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startCheck} ↓</a></p>
 <nav class="snel" aria-label="${S.snelLabel}"><span>${S.snelKies}</span> ${S.snel.map(([u, n]) => `<a href="${u}">${n}</a>`).join(' ')}</nav>` : ''}
