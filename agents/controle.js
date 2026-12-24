@@ -44,8 +44,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   if (process.argv.includes('--bronnen')) {
     console.log('\n■ Openbare bronnen');
-    for (const [naam, url] of [['TenderNed', 'https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page=0&size=1'], ['Overheidsorganisaties', 'https://organisaties.overheid.nl/archive/exportOO_gemeenten.xml']]) {
-      const a = await haal(url, { ms: 25000, max: 5e6 });
+    for (const [naam, url] of [['TenderNed', 'https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page=0&size=1'], ['Overheidsorganisaties', 'https://organisaties.overheid.nl/archive/exportOO_gemeenschappelijke_regelingen.xml']]) {
+      const a = await haal(url, { ms: 25000, max: 3e7 });
       console.log(`  ${naam}: ${a.status || a.fout}`);
     }
   }

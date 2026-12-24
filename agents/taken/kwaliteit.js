@@ -1,4 +1,4 @@
-// Automation & Technical, deel 2: de wekelijkse, onafhankelijke controle van de organisatie zelf.
+// Automation & Technical, deel 2: de dagelijkse, onafhankelijke controle van de organisatie zelf.
 // Elke controle leest echte gegevens (✓ goed, ✗ fout, – nog geen bewijs). Een thema krijgt alleen
 // een 10 als alles goed is én de organisatie 14 dagen in de praktijk draait; anders is een 9 het hoogst. Zie docs/agents-audit.md.
 import { iso, persoonsgegevens } from '../kern.js';

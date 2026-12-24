@@ -38,9 +38,12 @@ async function werk(reden: string) {
   try {
     const opslag = maakOpslag(async (query: string) => [...await db.unsafe(query)]);
     const data = await gegevens();
-    const meteen = reden === 'aanvraag' ? ['verkoop.aanvragen'] : [];
+    const aanvraag = reden === 'aanvraag';
+    // Nieuwe code? Dan meteen nakijken of alles nog klopt
+    const vernieuwd = (await opslag.geheugen('code', {})).versie !== VERSIE;
+    const meteen = [...(aanvraag ? ['verkoop.aanvragen'] : []), ...(vernieuwd ? ['techniek.kwaliteit'] : [])];
     // Is GitHub net bezig, dan wacht een aanvraag even; het uurwerk komt vanzelf terug
-    for (let i = 0; i < (meteen.length ? 5 : 1); i++) {
+    for (let i = 0; i < (aanvraag ? 5 : 1); i++) {
       if (i) await new Promise((r) => setTimeout(r, 10000));
       const stand = await draai({
         opslag, haal, lees: (pad: string) => data[pad] ?? null, html: () => null, bestaat: () => true, github: () => Promise.resolve(null), tradetracker: () => Promise.resolve(null),

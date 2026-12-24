@@ -30,7 +30,7 @@ De volledige lijst met ritme, waarde en acceptatiecriterium per taak staat in `a
 | Sales | aanvragen automatisch beantwoorden per e-mail (hoogstens drie), opvolging, belbriefjes voor wie wil bellen (alleen rechtspersonen), volgen welke websites de rekenhulp echt gebruiken |
 | Partnership | onderwerpen zonder partner, partnerkansen |
 | Revenue & Analytics | eigen bezoekersteller lezen, verbeterkansen vinden, het effect van elke verbetering meten, trechter van negen fasen, omzet in vier soorten, koers voor de komende vier weken |
-| Automation & Technical | automatiseringen, gratis limieten, gegevenskwaliteit, vastgelopen taken, wekelijkse kwaliteitscontrole op twintig thema's |
+| Automation & Technical | automatiseringen, gratis limieten, gegevenskwaliteit, vastgelopen taken, dagelijkse kwaliteitscontrole op twintig thema's |
 
 ## Hoe de orkestrator kiest
 

@@ -135,13 +135,13 @@ Volgorde: eerst wat klanten kost of risico geeft, dan wat de organisatie zelfsta
 
 ## 8. Eindscores (24 december 2026, na de verbeteringen)
 
-De techniek is gebouwd, getest en live. Een 10 staat er nergens. Dat is met opzet: een 10 vraagt minstens 14 dagen in de praktijk, en voor de commerciële thema's echte klanten. De wekelijkse controle (`techniek.kwaliteit`) meet dit zelf en geeft vóór die tijd ook nooit een 10.
+De techniek is gebouwd, getest en live. Een 10 staat er nergens. Dat is met opzet: een 10 vraagt minstens 14 dagen in de praktijk, en voor de commerciële thema's echte klanten. De dagelijkse controle (`techniek.kwaliteit`) meet dit zelf en geeft vóór die tijd ook nooit een 10.
 
 | # | Thema | Begin | Nu | Wat is er gedaan, met bewijs | Waarom nog geen 10 |
 |---|---|---|---|---|---|
 | 1 | Architectuur | 8 | 9 | één orkestrator met twee startpunten; een slot voorkomt dubbel werk (`test/db/agents-zelfstandig.test.js`) | 14 dagen praktijk |
-| 2 | Autonomie | 5 | 8 | de database startte de agents zelf, zonder GitHub; elk uur en bij elke aanvraag | 14 dagen op rij |
-| 3 | Marktintelligentie | 5 | 7 | doorlopende kansenlijst: 48 kansen op de eerste dag, uit doelgroepen, aanbestedingen en eigen zoekgedrag | nog geen kans die een klant werd |
+| 2 | Autonomie | 5 | 8 | de klok in de database startte de agents om 20:07 UTC zelf, zonder mens en zonder GitHub; ook bij elke aanvraag | 14 dagen op rij |
+| 3 | Marktintelligentie | 5 | 7 | doorlopende kansenlijst: 48 kansen op de eerste dag (8 doelgroepen, 40 aanbestedingen waarvan 8 nog open); eigen zoekgedrag telt mee zodra er genoeg bezoek is | nog geen kans die een klant werd |
 | 4 | Leadgeneratie | 5 | 6 | koopintentie, 60 websites per dag, alle registers achter elkaar | nog één klantdoelgroep gelezen; de rest volgt vanzelf |
 | 5 | Marketing en SEO | 7 | 7 | de code van de rekenhulp staat nu direct op `/voor-organisaties/`; experimenten voor organisaties | te weinig bezoek om iets te bewijzen |
 | 6 | Sales en conversie | 4 | 6 | aanvraag wordt meteen verwerkt; negen fasen met conversie en zwakste stap | 0 echte aanvragen |
@@ -150,7 +150,7 @@ De techniek is gebouwd, getest en live. Een 10 staat er nergens. Dat is met opze
 | 9 | Verdienmodel | 5 | 7 | gerealiseerd, in afwachting, verwacht en mogelijk staan apart; een aanname heet overal aanname | geen bewezen betalende klant |
 | 10 | CRM | 7 | 8 | elke stap met datum en wie hem zette; alles wissen met één knop | weinig stappen om te toetsen |
 | 11 | Data en geheugen | 6 | 8 | versies met herkomst; elke nacht een kopie, herstel getest | eerste nachtelijke kopie op de echte database moet nog bewezen worden |
-| 12 | AI-kwaliteit | 7 | 8 | wekelijkse controle op persoonsgegevens en getallen zonder bron | AI-model van BriefBuddy nog niet gekoppeld |
+| 12 | AI-kwaliteit | 7 | 8 | dagelijkse controle op persoonsgegevens en getallen zonder bron | AI-model van BriefBuddy nog niet gekoppeld |
 | 13 | Experimenten | 4 | 7 | vijf experimenten met hypothese, doelgroep, looptijd, grens en conclusie | nog geen uitslag |
 | 14 | Beveiliging | 8 | 9 | tekst van buiten kan geen opdracht zijn; rechten van elke tabel getest | 14 dagen praktijk; geen test door een buitenstaander |
 | 15 | Privacy en wet | 7 | 8 | geen belbriefje voor eenmanszaak, vof of maatschap; de telling van de rekenhulp staat in de privacytekst en is uit te zetten | geen jurist heeft meegekeken |

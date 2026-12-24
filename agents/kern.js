@@ -40,7 +40,7 @@ export function aanDeBeurt(ritmes, nu, gewichten = {}) {
   return Object.entries(TAKEN).flatMap(([soort, t]) => {
     const r = ritmes[soort];
     // Een paar uur speling, zodat een dagelijkse taak niet telkens een dag opschuift
-    const dagen = r?.dagen || t.elk;
+    const dagen = Math.min(r?.dagen || t.elk, t.max || Infinity);
     const over = r?.laatst ? (nu - new Date(r.laatst)) / DAG - dagen + Math.min(0.25, dagen / 4) : 0;
     if (over < 0) return [];
     const o = { gewicht: gewichten[t.agent] || 1, dagenTeLaat: over };
