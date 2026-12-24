@@ -1,0 +1,40 @@
+name: BriefBuddy, proef met het AI-model
+
+# Laat taalmodellen twaalf verzonnen verhalen netjes opschrijven en controleert of ze
+# niets verzinnen. Zonder Cloudflare-sleutel met GitHub Models (gratis, zelfde
+# soort open modellen), met sleutel met het model dat de site echt gebruikt.
+
+on:
+  push:
+    branches: [claude/toeslagbuddy-mvp]
+    paths: [src/calc/brief-ai.js, scripts/briefbuddy-proef.js, test/fixtures/briefbuddy-verhalen.json]
+  workflow_dispatch:
+    inputs:
+      modellen:
+        description: Modellen, met komma's ertussen (leeg = vanzelf)
+        default: ''
+
+permissions:
+  contents: read
+  models: read
+
+concurrency:
+  group: briefbuddy-proef
+  cancel-in-progress: true
+
+jobs:
+  proef:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Proef
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+          MODELLEN: ${{ inputs.modellen }}
+        run: node scripts/briefbuddy-proef.js
