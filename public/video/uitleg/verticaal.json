@@ -5,8 +5,8 @@
   "poster": "/video/uitleg/toeslagen-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 31.9,
-  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "duur": 27.9,
+  "stem": "parkiet-11",
   "ai": false,
   "credits": [
    {
@@ -28,16 +28,16 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "ecf04b72e540"
+  "hash": "ab90d350a9cc"
  },
  "pro": {
-  "titel": "Alle cliënten in één keer gecontroleerd",
+  "titel": "Mist je cliënt geld, of dreigt een terugbetaling?",
   "src": "/video/uitleg/pro-verticaal.mp4",
   "poster": "/video/uitleg/pro-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 32.4,
-  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "duur": 32.8,
+  "stem": "parkiet-11",
   "ai": false,
   "credits": [
    {
@@ -59,7 +59,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "d1aa2c4afb78"
+  "hash": "5077cf1fc320"
  },
  "zzp": {
   "titel": "Toeslagbewaker voor zzp’ers",
@@ -67,8 +67,8 @@
   "poster": "/video/uitleg/zzp-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 26.3,
-  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "duur": 23.7,
+  "stem": "parkiet-11",
   "ai": false,
   "credits": [
    {
@@ -84,7 +84,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "27f74ccaad56"
+  "hash": "1e0ec36e4dd0"
  },
  "zorgtoeslag": {
   "titel": "Zorgtoeslag in 1 minuut",
@@ -92,8 +92,8 @@
   "poster": "/video/uitleg/zorgtoeslag-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 21.8,
-  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "duur": 20.5,
+  "stem": "parkiet-11",
   "ai": false,
   "credits": [
    {
@@ -109,7 +109,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "cd6b44d2f31d"
+  "hash": "c5ead82a8b1a"
  },
  "verpleeghuis": {
   "titel": "Wat kost het verpleeghuis?",
@@ -117,8 +117,8 @@
   "poster": "/video/uitleg/verpleeghuis-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 35.2,
-  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "duur": 34.8,
+  "stem": "parkiet-11",
   "ai": false,
   "credits": [
    {
@@ -134,7 +134,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "ae4ebf1eec97"
+  "hash": "a19b25b25a51"
  },
  "na-overlijden": {
   "titel": "Na een overlijden: wat moet er geregeld?",
@@ -142,8 +142,8 @@
   "poster": "/video/uitleg/na-overlijden-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 24.1,
-  "stem": "chatterbox (21/21), referentie nl_NL-ronnie-medium",
+  "duur": 23.5,
+  "stem": "parkiet-11",
   "ai": false,
   "credits": [
    {
@@ -159,6 +159,6 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "542936e55883"
+  "hash": "c828eb1be10b"
  }
 }
