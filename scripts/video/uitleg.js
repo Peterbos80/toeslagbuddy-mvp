@@ -84,8 +84,8 @@ const bestandHash = (p) => (p ? createHash('sha256').update(readFileSync(p)).dig
 // telt daarbij haar eigen stijl en instellingen op.
 export function vingerafdruk(video, scenes, formaat = FORMATEN.liggend, stem = null) {
   const basis = [STIJL, STIJL_FILM, video, scenes.map((s) => [s.duur, !!s.wav, bestandHash(s.clip), s.bron?.label || '']), MASTER];
-  // Een andere (Google-)stem betekent opnieuw renderen; Piper/Chatterbox houden de oude vingerafdruk
-  if (stem && String(stem).startsWith('google-')) basis.push(stem);
+  // Een andere vaste stem (Parkiet of Google) betekent opnieuw renderen; Piper/Chatterbox houden de oude vingerafdruk
+  if (stem && /^(google-|parkiet)/.test(String(stem))) basis.push(stem);
   const invoer = formaat.naam === 'liggend' ? basis : [...basis, formaat.naam, formaat.stijl, formaat.breedte, formaat.hoogte, formaat.schaal, formaat.crf, formaat.ondertitelMax, formaat.band];
   return createHash('sha256').update(JSON.stringify(invoer)).digest('hex').slice(0, 12);
 }

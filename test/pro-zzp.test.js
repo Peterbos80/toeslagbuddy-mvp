@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { leesCsv, checkClient, checkLijst, actielijstCsv, VOORBEELD_CSV, getal } from '../src/calc/pro.js';
+import { leesCsv, checkClient, checkLijst, actielijstCsv, VOORBEELD_CSV, getal, oordeel, acties, dossiernotitie, controlemomenten } from '../src/calc/pro.js';
 import { zzpCheck, herinneringIcs } from '../src/calc/zzp.js';
 
 test('pro: CSV met puntkomma, aliassen en Nederlandse getallen', () => {
@@ -61,4 +61,30 @@ test('zzp: agenda-herinnering is geldig iCalendar', () => {
   const ics = herinneringIcs('https://www.toeslagbuddy.nl/zzp-toeslagen/', new Date('2026-09-28T10:00:00Z'));
   assert.match(ics, /BEGIN:VCALENDAR[\s\S]*RRULE:FREQ=MONTHLY[\s\S]*END:VCALENDAR/);
   assert.match(ics, /DTSTART:20261001T080000Z/);
+});
+
+test('hulpverleners: oordeel, acties zonder herhaling en notitie voor het dossier (2027)', () => {
+  const rij = { clientnr: 'C-005', leeftijd: '38', partner: 'ja', inkomen: '47000', vermogen: '5000', huurt: 'ja', kale_huur: '880', personen: '4', volwassenen: '2', kinderen: '4/9', voorschot_zorgtoeslag: '211', voorschot_huurtoeslag: '421', voorschot_kgb: '430' };
+  const c = checkClient(rij, { jaar: 2027 });
+  assert.equal(oordeel(c).soort, 'terug');
+  const a = acties(c);
+  assert.equal(a.length, 1, 'drie toeslagen te hoog, maar één actie');
+  assert.equal(a[0].redenen.length, 3);
+  assert.match(a[0].doen, /binnen 4 weken/);
+  const n = dossiernotitie(rij, c, { datum: new Date(2026, 11, 24) });
+  assert.match(n, /Controle toeslagen 2027\r\nDatum: 24 december 2026\r\nCliënt: C-005/);
+  assert.match(n, /Dienst Toeslagen beslist/);
+  // Alles in orde: ook dat hoort in het dossier
+  const goed = checkClient({ leeftijd: '30', inkomen: '60000' }, { jaar: 2027 });
+  assert.equal(oordeel(goed).soort, 'klopt');
+  assert.match(dossiernotitie({ inkomen: '60000' }, goed), /Geen actie nodig\./);
+});
+
+test('hulpverleners: vier vaste controlemomenten, altijd in de toekomst en op volgorde', () => {
+  for (const nu of [new Date(2026, 11, 24), new Date(2027, 0, 12), new Date(2027, 7, 2)]) {
+    const m = controlemomenten(nu);
+    assert.equal(m.length, 4);
+    const vandaag = `${nu.getFullYear()}-${String(nu.getMonth() + 1).padStart(2, '0')}-${String(nu.getDate()).padStart(2, '0')}`;
+    assert.ok(m.every((x, i) => x.datum >= vandaag && (!i || x.datum >= m[i - 1].datum)), m.map((x) => x.datum).join());
+  }
 });

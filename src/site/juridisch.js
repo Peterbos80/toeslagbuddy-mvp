@@ -214,6 +214,7 @@ ${gegevensLijst(config)}
 <ul>
 <li>De persona’s die je uitkomst uitleggen, zijn <strong>fictief</strong>. De getekende persona wordt op je eigen apparaat gemaakt.</li>
 <li>Realistische video’s zijn gemaakt met AI (HeyGen). Ze hebben altijd een zichtbaar label ‘AI-gegenereerde video · fictief persoon’.</li>
+<li>De stem in de uitlegvideo’s is een <strong>computerstem</strong>, geen echt persoon. We maken hem met het open Nederlandse spraakmodel <a href="https://github.com/pevers/parkiet" rel="noopener nofollow">Parkiet</a> van Peter Evers (licentie RAIL-M). De teksten schrijven en controleren we zelf.</li>
 <li>Bij het schrijven van teksten en code gebruiken we AI-hulpmiddelen. Rekenregels en bedragen controleren we zelf, met tests.</li>
 <li>Helder, onze vraagbaak, is geen AI-model. Hij zoekt het antwoord op in onze eigen gecontroleerde teksten en rekent met onze rekenhulpen.</li>
 </ul>

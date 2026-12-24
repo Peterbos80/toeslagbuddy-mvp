@@ -9,7 +9,7 @@
 import { icoon, partnerBlok, vergelijkerBlok, formulier, interesseBlok } from './layout.js';
 import { betalingsregeling, plusDagen, BEZWAAR_DAGEN } from '../calc/terugbetalen.js';
 import { tabel } from './tabellen.js';
-import { KOLOMMEN } from '../calc/pro.js';
+import { hulpverlenersPagina } from './hulpverleners.js';
 import { JAAR } from '../calc/params.js';
 import { LIJSTEN, jaaroverzicht } from '../calc/herinneringen.js';
 
@@ -56,7 +56,6 @@ export const STAP_OP = {
   '/mijn-buddy/': 0,
   '/herinneringen/': 0,
   '/documentenkluis/': 0,
-  '/hulpverleners/': 0,
 };
 
 export function stappenbalk(huidig) {
@@ -119,24 +118,6 @@ ${kaart(3, '/besparen/', 'Verlaag je vaste lasten', 'Zorgverzekering, energie, i
 }
 
 // Cliëntenlijst controleren (public/js/pro-app.js); alles lokaal in de browser
-function clientenCheck() {
-  return `<section class="rekenkaart" aria-label="Cliëntenlijst">
-<div class="pro-knoppen">
-<label class="knop-licht" style="cursor:pointer">📄 CSV-bestand kiezen<input type="file" id="pro-bestand" accept=".csv,text/csv" hidden></label>
-<button type="button" class="knop-licht" id="pro-voorbeeld">Voorbeeld laden</button>
-<button type="button" class="knop-licht" id="pro-sjabloon">Sjabloon downloaden</button>
-</div>
-<div>
-<label for="pro-invoer" class="label">Of plak hier je lijst (met kopregel):</label>
-<textarea id="pro-invoer" spellcheck="false" placeholder="${KOLOMMEN.map(([k]) => k).join(';')}"></textarea>
-<p><button type="button" class="knop" id="pro-controleer">Controleer lijst</button></p>
-</div>
-<p class="privacy-noot">🔒 De controle draait in je eigen browser. Cliëntgegevens gaan niet naar ons of naar iemand anders.</p>
-</section>
-<div id="pro-uitkomst" aria-live="polite"></div>
-<details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Scheidingsteken puntkomma of komma. Ja/nee-velden mogen ook j/n of 1/0 zijn. Onbekende kolommen worden genegeerd.</p>${tabel(['Kolom', 'Betekenis'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>`;
-}
-
 const tegel = (url, ico, kop, tekst, wanneer) => `<a class="vl-kaart" href="${url}"><span class="o-ico">${icoon(ico, 'groot')}</span><strong>${kop}</strong><span>${tekst}</span><span class="vl-wanneer">${icoon('klok', 'klein')} ${wanneer}</span></a>`;
 
 const eerlijk = `<aside class="let-op" aria-label="Zo verdient ToeslagBuddy"><strong>Zo verdient ToeslagBuddy.</strong> Bij vaste lasten kunnen partnerlinks staan naar vergelijkers of aanbieders. Kies je via zo’n link, dan krijgen wij een vergoeding van die partij. Jij betaalt niets extra. Partners hebben geen invloed op de uitleg, en we zetten er altijd “Partnerlink” bij.</aside>`;
@@ -558,57 +539,7 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
       ['Hoe lang moet ik mijn toeslagpapieren bewaren?', 'Ons advies is minstens 5 jaar na het jaar waar ze over gaan. Je kunt Dienst Toeslagen tot 5 jaar na het einde van het toeslagjaar vragen een beslissing te herzien, en de Belastingdienst kan tot 5 jaar terug een navorderingsaanslag opleggen.'],
     ],
   },
-  {
-    slug: '/hulpverleners/',
-    kort: 'Voor hulpverleners',
-    afgeschermd: true,
-    title: 'Hulpverleners: cliëntenlijst gratis controleren op toeslagen',
-    description: 'Voor bewindvoerders, budgetcoaches en schuldhulp: controleer gratis een hele cliëntenlijst op gemiste toeslagen en te hoge voorschotten, in je eigen browser.',
-    h1: 'Voor hulpverleners',
-    intro: 'Voor bewindvoerders, budgetcoaches, schuldhulpverleners en maatschappelijk werkers. Controleer gratis een hele cliëntenlijst op gemiste toeslagen en terugbetalingen.',
-    script: ['pro-app.js'],
-    body: () => `
-<h2>Waarom staat dit op ToeslagBuddy?</h2>
-<p>Juist de mensen die toeslagen missen of moeten terugbetalen, hebben vaak een hulpverlener. Met deze gratis controle doe je stap 1 (<em>krijg wat je toekomt</em>) en stap 2 (<em>betaal niets terug</em>) voor al je cliënten tegelijk, in plaats van per persoon.</p>
-<h2 id="check">Cliëntenlijst controleren</h2>
-<ol class="kort">
-<li>Download het sjabloon of gebruik een export uit je eigen systeem.</li>
-<li>Kies het bestand of plak de lijst hieronder.</li>
-<li>Je ziet per cliënt of er geld blijft liggen of een voorschot te hoog is, en je downloadt een actielijst.</li>
-</ol>
-${clientenCheck()}
-<h2>Cliënt met een brief van Dienst Toeslagen?</h2>
-<p>Met de <a href="/brief-van-toeslagen/">uitleg per brief</a> zie je samen met je cliënt wat een brief betekent, wat er moet gebeuren en vóór welke datum. Er zit ook een rekenhulp voor de betalingsregeling bij (maximaal 24 maanden, met rente). De datum zet je met één klik in de agenda. Moet er bezwaar komen, of een verzoek om herziening of een ingebrekestelling? Met de <a href="/brief-maken/">brievenmaker</a> staat de brief in 2 minuten klaar, met de termijn en wat je meestuurt.</p>
-<h2>De snelcheck op de website van je organisatie</h2>
-<p>Zet de toeslagen-snelcheck met één regel code op jullie eigen site: geen cookies, geen tracking, en de bedragen blijven vanzelf actueel. <a href="/widget/">Bekijk de widget en kopieer de code</a>, of kijk <a href="/voor-organisaties/">wat er is per soort organisatie</a>.</p>
-<h2>Privacy</h2>
-<ul>
-<li>De controle draait helemaal in je eigen browser. De lijst gaat niet naar ToeslagBuddy of naar iemand anders.</li>
-<li>Gebruik een cliëntnummer in plaats van een naam. Kolommen met namen of een burgerservicenummer (BSN) worden genegeerd.</li>
-<li>Geen account, geen abonnement, geen kosten.</li>
-</ul>
-<h2>Handig voor je cliënt</h2>
-<ul>
-<li><strong>Spiekbriefje:</strong> na elke berekening in een <a href="/zorgtoeslag-berekenen/">rekenhulp</a> print je een overzicht voor je cliënt.</li>
-<li><strong>Mijn Buddy:</strong> zet samen met je cliënt de deadlines in zijn of haar agenda, zoals het einde van de aanvraagtermijn en de belastingaangifte. <a href="/mijn-buddy/">Open Mijn Buddy</a>.</li>
-<li><strong>Ouders en zorg:</strong> eigen bijdrage Wmo en verpleeghuis, aftrek zorgkosten. <a href="/familie/">Naar ouders en zorg</a>.</li>
-</ul>
-<h2 id="pilot">Doe mee met de pilot (gratis)</h2>
-<p>We zoeken bewindvoerders, budgetcoaches en schuldhulpverleners die de controle vier weken in hun werk gebruiken en ons vertellen wat beter moet. Wat je krijgt:</p>
-<ul>
-<li>per e-mail de stappen om meteen te beginnen;</li>
-<li>antwoord op je vragen over het inlezen van je export;</li>
-<li>als eerste toegang tot nieuwe onderdelen, zoals een seintje als een cliënt opnieuw gecontroleerd moet worden.</li>
-</ul>
-<p>Stuur geen gegevens van cliënten mee.</p>
-${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Ongeveer hoeveel cliënten heb je?', 'text', false], ['tijd', 'Welk deel van je werk rond toeslagen kost je nu de meeste tijd?', 'textarea', false], ['waarde', 'Wat zou zo’n controle je na de pilot per maand waard zijn? (alleen een peiling)', 'text', false]], 'Meld je aan voor de pilot', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.')}
-<p>Mis je iets, of wil je de controle in je eigen werkwijze inpassen? Laat het weten via het <a href="/contact/">contactformulier</a>.</p>`,
-    faq: [
-      ['Kost dit iets?', `Nee. De controle is gratis, zonder account en zonder abonnement. Rekenregels ${JAAR}.`],
-      ['Ben ik verwerker of verwerkingsverantwoordelijke als ik dit gebruik?', 'Jij blijft verantwoordelijk voor de gegevens van je cliënten. Omdat de controle in je eigen browser draait en wij niets ontvangen, zijn wij geen verwerker.'],
-      ['Hoe nauwkeurig is de controle?', 'De controle gebruikt dezelfde rekenregels als de rekenhulpen op de site, met de officiële bedragen. Het is een indicatie: Dienst Toeslagen beslist.'],
-    ],
-  },
+  hulpverlenersPagina,
   {
     slug: '/widget/',
     sectie: 'pro',

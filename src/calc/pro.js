@@ -1,8 +1,10 @@
-// ToeslagBuddy Pro: controleert een hele cliëntenlijst in één keer.
-// Bedoeld voor bewindvoerders, budgetcoaches en schuldhulpverleners.
+// Controle voor hulpverleners (/hulpverleners/): mist een cliënt geld, of dreigt
+// er een terugbetaling? Voor één cliënt of een hele lijst. Per punt staat erbij
+// wat de hulpverlener moet doen, en er komt een notitie voor het dossier uit.
 // Draait volledig in de browser: cliëntgegevens verlaten het apparaat niet.
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kinderbijslag, laagInkomen } from './toeslagen.js';
 import { ZORGTOESLAG, HUURTOESLAG, KINDGEBONDEN_BUDGET } from './params.js';
+import { BASISJAAR, zorgtoeslagParams, huurtoeslagParams, kgbVermogen } from './params-officieel.js';
 
 // Afwijking per maand waaronder we geen signaal geven (afronding, kleine verschillen)
 const MARGE_PER_MAAND = 10;
@@ -26,14 +28,15 @@ export const KOLOMMEN = [
   ['langdurig_laag_inkomen', 'Al 3 jaar of langer laag inkomen (ja/nee)'],
 ];
 
+// Bedragen passen bij 2027: één cliënt mist huurtoeslag, één mist alles, bij één steeg het inkomen
 export const VOORBEELD_CSV = [
   KOLOMMEN.map(([k]) => k).join(';'),
-  'C-001;42;nee;18500;1200;ja;690;1;1;0;nee;;129;0;0;ja',
-  'C-002;35;nee;24000;300;ja;745;3;1;0;nee;4/11;129;420;600;nee',
-  'C-003;68;ja;31000;52000;ja;820;2;2;0;ja;;246;380;0;ja',
+  'C-001;42;nee;18500;1200;ja;690;1;1;0;nee;;140;0;0;ja',
+  'C-002;38;ja;36000;5000;ja;880;4;2;0;nee;4/9;211;421;430;nee',
+  'C-003;71;ja;28000;9000;ja;720;2;2;0;ja;;270;438;0;nee',
   'C-004;19;nee;9000;0;ja;560;1;1;0;nee;;0;0;0;nee',
-  'C-005;29;ja;47000;5000;ja;880;4;2;0;nee;1/3;150;120;210;nee',
-  'C-006;54;nee;21000;36000;ja;610;1;1;0;nee;17;129;360;230;ja',
+  'C-005;38;ja;47000;5000;ja;880;4;2;0;nee;4/9;211;421;430;nee',
+  'C-006;54;nee;21000;36000;ja;610;2;1;0;nee;17;140;366;569;ja',
 ].join('\n');
 
 // ── CSV ──────────────────────────────────────────────────────────────
@@ -131,7 +134,7 @@ const leeftijden = (v) =>
     .filter((n) => Number.isFinite(n) && n >= 0 && n < 18);
 
 // ── Check per cliënt ────────────────────────────────────────────────
-export function checkClient(rij) {
+export function checkClient(rij, { jaar = BASISJAAR } = {}) {
   const c = {
     clientnr: rij.clientnr || '?',
     leeftijd: rij.leeftijd ? getal(rij.leeftijd) : undefined,
@@ -154,9 +157,10 @@ export function checkClient(rij) {
   };
 
   const recht = {
-    zorgtoeslag: zorgtoeslag({ partner: c.partner, inkomen: c.inkomen, vermogen: c.vermogen, leeftijd: c.leeftijd }),
+    zorgtoeslag: zorgtoeslag({ jaar, partner: c.partner, inkomen: c.inkomen, vermogen: c.vermogen, leeftijd: c.leeftijd }),
     huurtoeslag: c.huurt
       ? huurtoeslag({
+          jaar,
           kaleHuur: c.kaleHuur,
           inkomen: c.inkomen + c.inkomenMedebewoners,
           vermogen: c.vermogen,
@@ -167,11 +171,12 @@ export function checkClient(rij) {
         })
       : null,
     kindgebondenBudget: c.kinderen.length
-      ? kindgebondenBudget({ partner: c.partner, inkomen: c.inkomen, vermogen: c.vermogen, kinderen: c.kinderen })
+      ? kindgebondenBudget({ jaar, partner: c.partner, inkomen: c.inkomen, vermogen: c.vermogen, kinderen: c.kinderen })
       : null,
   };
 
   const signalen = [];
+  const aanvragen = (naam) => `Vraag ${naam.toLowerCase()} aan in Mijn toeslagen. Over ${jaar} kan dat tot 1 september ${jaar + 1}.`;
   const NAAM = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebondenBudget: 'Kindgebonden budget' };
 
   for (const k of Object.keys(NAAM)) {
@@ -186,6 +191,7 @@ export function checkClient(rij) {
         toeslag: NAAM[k],
         bedragJaar: berekend * 12,
         tekst: `${NAAM[k]} lijkt niet aangevraagd. Mogelijk recht op ± € ${berekend} per maand.`,
+        doen: aanvragen(NAAM[k]),
       });
     } else if (verschil < -MARGE_PER_MAAND) {
       signalen.push({
@@ -195,8 +201,12 @@ export function checkClient(rij) {
         bedragJaar: -verschil * 12,
         tekst:
           berekend === 0
-            ? `${NAAM[k]}: waarschijnlijk géén recht (${r ? r.reden : 'geen situatie voor deze toeslag'}). Voorschot van € ${voorschot} p/m stopzetten om terugvordering te voorkomen.`
-            : `${NAAM[k]}: voorschot € ${voorschot} p/m is hoger dan berekend recht (± € ${berekend}). Inkomen of situatie bijwerken in Mijn toeslagen.`,
+            ? `${NAAM[k]}: waarschijnlijk géén recht (${r ? r.reden : 'geen situatie voor deze toeslag'}). Het voorschot is nu € ${voorschot} p/m.`
+            : `${NAAM[k]}: voorschot € ${voorschot} p/m is hoger dan berekend recht (± € ${berekend}).`,
+        doen:
+          berekend === 0
+            ? `Zet ${NAAM[k].toLowerCase()} stop in Mijn toeslagen en zet geld opzij voor wat al te veel is betaald.`
+            : 'Geef het juiste inkomen of de wijziging door in Mijn toeslagen. Doe dat binnen 4 weken na de verandering.',
       });
     } else if (voorschot > 0 && verschil > MARGE_PER_MAAND) {
       signalen.push({
@@ -204,7 +214,8 @@ export function checkClient(rij) {
         prioriteit: 2,
         toeslag: NAAM[k],
         bedragJaar: verschil * 12,
-        tekst: `${NAAM[k]}: voorschot € ${voorschot} p/m is lager dan berekend recht (± € ${berekend}). Controleer het opgegeven inkomen.`,
+        tekst: `${NAAM[k]}: voorschot € ${voorschot} p/m is lager dan berekend recht (± € ${berekend}).`,
+        doen: 'Kijk in Mijn toeslagen met welk inkomen, welke huur en welk gezin wordt gerekend, en verbeter wat niet klopt.',
       });
     }
   }
@@ -218,14 +229,17 @@ export function checkClient(rij) {
   }
 
   // Vermogensgrenzen: dichtbij of erboven
+  const zt = (jaar > BASISJAAR && zorgtoeslagParams(jaar)) || ZORGTOESLAG;
+  const ht = (jaar > BASISJAAR && huurtoeslagParams(jaar)) || HUURTOESLAG;
+  const kv = jaar > BASISJAAR ? kgbVermogen(jaar) : null;
   const grenzen = [
-    ['zorgtoeslag', c.partner ? ZORGTOESLAG.vermogensgrensPartner : ZORGTOESLAG.vermogensgrensAlleen],
-    ...(c.huurt ? [['huurtoeslag', HUURTOESLAG.vermogensgrensPerPersoon * c.volwassenen]] : []),
-    ...(c.kinderen.length ? [['kindgebonden budget', c.partner ? KINDGEBONDEN_BUDGET.vermogensgrensPartner : KINDGEBONDEN_BUDGET.vermogensgrensAlleen]] : []),
+    ['zorgtoeslag', c.partner ? zt.vermogensgrensPartner : zt.vermogensgrensAlleen],
+    ...(c.huurt ? [['huurtoeslag', ht.vermogensgrensPerPersoon * c.volwassenen]] : []),
+    ...(c.kinderen.length ? [['kindgebonden budget', kv ? (c.partner ? kv.partner : kv.alleen) : c.partner ? KINDGEBONDEN_BUDGET.vermogensgrensPartner : KINDGEBONDEN_BUDGET.vermogensgrensAlleen]] : []),
   ];
   for (const [naam, grens] of grenzen) {
     if (c.vermogen <= grens && c.vermogen >= grens * 0.9) {
-      signalen.push({ soort: 'vermogen', prioriteit: 2, toeslag: naam, bedragJaar: 0, tekst: `Vermogen (€ ${Math.round(c.vermogen)}) zit dicht bij de grens voor ${naam} (€ ${grens}). Let op de peildatum 1 januari.` });
+      signalen.push({ soort: 'vermogen', prioriteit: 2, toeslag: naam, bedragJaar: 0, tekst: `Vermogen (${euroHeel(c.vermogen)}) zit dicht bij de grens voor ${naam} (${euroHeel(grens)}). Let op de peildatum 1 januari.`, doen: `Kijk op 1 januari hoeveel er op de rekeningen staat. Boven de grens vervalt het recht voor het hele jaar.` });
     }
   }
 
@@ -249,6 +263,7 @@ export function checkClient(rij) {
   const som = (soort) => signalen.filter((s) => s.soort === soort).reduce((t, s) => t + s.bedragJaar, 0);
   return {
     clientnr: c.clientnr,
+    jaar,
     recht,
     voorschot: c.voorschot,
     signalen,
@@ -257,8 +272,8 @@ export function checkClient(rij) {
   };
 }
 
-export function checkLijst(rijen) {
-  const clienten = rijen.filter((r) => Object.values(r).some((v) => String(v).trim())).map(checkClient);
+export function checkLijst(rijen, opties = {}) {
+  const clienten = rijen.filter((r) => Object.values(r).some((v) => String(v).trim())).map((r) => checkClient(r, opties));
   return {
     clienten,
     totaal: {
@@ -270,12 +285,89 @@ export function checkLijst(rijen) {
   };
 }
 
+const euroHeel = (n) => `€ ${Math.round(n).toLocaleString('nl-NL')}`;
+
+/** De uitkomst in één zin: wat is er aan de hand met deze cliënt? */
+export function oordeel(c) {
+  const mist = Math.round(c.gemistPerJaar / 12);
+  const teveel = Math.round(c.risicoPerJaar / 12);
+  if (mist && teveel) {
+    return { soort: 'beide', kop: 'Hier klopt meer niet', tekst: `Deze cliënt mist waarschijnlijk ongeveer ${euroHeel(mist)} per maand en krijgt ook ongeveer ${euroHeel(teveel)} per maand te veel.` };
+  }
+  if (mist) return { soort: 'mist', kop: 'Deze cliënt mist waarschijnlijk geld', tekst: `Ongeveer ${euroHeel(mist)} per maand. Dat is ${euroHeel(c.gemistPerJaar)} per jaar.` };
+  if (teveel) return { soort: 'terug', kop: 'Hier dreigt een terugbetaling', tekst: `Deze cliënt krijgt ongeveer ${euroHeel(teveel)} per maand te veel. Na een jaar is dat ${euroHeel(c.risicoPerJaar)}.` };
+  if (c.signalen.some((s) => s.prioriteit === 2)) return { soort: 'let-op', kop: 'De toeslagen kloppen, maar er verandert iets', tekst: 'Er staat hieronder iets om op tijd te regelen.' };
+  return { soort: 'klopt', kop: 'De toeslagen kloppen', tekst: 'We vonden geen groot verschil tussen wat je cliënt krijgt en waar recht op is.' };
+}
+
+const TOESLAGNAAM = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebondenBudget: 'Kindgebonden budget' };
+
+/** Per toeslag: wat krijgt de cliënt nu, en waar is recht op? (per maand) */
+export function vergelijking(c) {
+  return Object.entries(TOESLAGNAAM)
+    .filter(([k]) => c.recht[k] || c.voorschot[k])
+    .map(([k, naam]) => ({ naam, nu: c.voorschot[k], recht: c.recht[k]?.recht ? c.recht[k].perMaand : 0 }));
+}
+
+/** Wat moet er gebeuren? Dezelfde actie voor meer toeslagen staat er één keer. */
+export function acties(c) {
+  const uit = new Map();
+  for (const s of c.signalen.filter((x) => x.prioriteit <= 2)) {
+    const sleutel = s.doen || s.tekst;
+    if (!uit.has(sleutel)) uit.set(sleutel, { soort: s.soort, doen: sleutel, redenen: [] });
+    if (s.doen) uit.get(sleutel).redenen.push(s.tekst);
+  }
+  return [...uit.values()];
+}
+
+/** Platte tekst voor het cliëntdossier: wat is ingevuld, wat komt eruit, wat moet er gebeuren. */
+export function dossiernotitie(rij, c, { datum = new Date() } = {}) {
+  const ingevuld = KOLOMMEN.slice(1)
+    .filter(([k]) => String(rij[k] ?? '').trim() !== '')
+    .map(([k, uitleg]) => `- ${uitleg.replace(/ \((ja\/nee|bijv\..*?|geen .*?)\)|, gescheiden door.*$/g, '')}: ${rij[k]}`);
+  const o = oordeel(c);
+  return [
+    `Controle toeslagen ${c.jaar}`,
+    `Datum: ${datum.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+    `Cliënt: ${c.clientnr}`,
+    '',
+    'Ingevuld',
+    ...ingevuld,
+    '',
+    'Uitkomst per maand',
+    ...vergelijking(c).map((v) => `- ${v.naam}: krijgt nu ${euroHeel(v.nu)}, recht op ongeveer ${euroHeel(v.recht)}`),
+    `${o.kop}. ${o.tekst}`,
+    '',
+    'Actie',
+    ...(acties(c).length ? acties(c).flatMap((a) => [`[ ] ${a.doen}`, ...a.redenen.map((r) => `    ${r}`)]) : ['Geen actie nodig.']),
+    '',
+    'Berekend met ToeslagBuddy (toeslagbuddy.nl/hulpverleners). Dit is een indicatie. Dienst Toeslagen beslist.',
+  ].join('\r\n');
+}
+
+/** De vier vaste controles per jaar, vanaf vandaag gesorteerd (voor in de agenda). */
+export function controlemomenten(nu = new Date()) {
+  const vandaag = `${nu.getFullYear()}-${String(nu.getMonth() + 1).padStart(2, '0')}-${String(nu.getDate()).padStart(2, '0')}`;
+  const vast = [
+    ['01-12', 'nieuw-jaar', 'Januari', 'Vermogen en nieuw voorschot controleren', 'Noteer het vermogen op 1 januari en vergelijk het voorschot van dit jaar met waar je cliënt recht op heeft.'],
+    ['06-15', 'definitief', 'Juni', 'Definitieve berekeningen controleren', 'Klopt de definitieve berekening over vorig jaar? Bezwaar maken kan binnen 6 weken na de datum op de brief.'],
+    ['08-01', 'aanvragen', 'Augustus', 'Laatste kans: toeslag over vorig jaar aanvragen', 'Zorgtoeslag, huurtoeslag en kindgebonden budget over vorig jaar aanvragen kan tot 1 september.'],
+    ['12-01', 'volgend-jaar', 'December', 'Inkomen voor volgend jaar bijwerken', 'Controleer met welk inkomen en welke huur Dienst Toeslagen volgend jaar rekent.'],
+  ];
+  return vast
+    .map(([md, id, maand, titel, tekst]) => {
+      const j = nu.getFullYear() + (`${nu.getFullYear()}-${md}` < vandaag ? 1 : 0);
+      return { id: `hulpverlener-${id}`, datum: `${j}-${md}`, maand, titel, tekst, url: '/hulpverleners/#check' };
+    })
+    .sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
 // Actielijst als CSV (puntkomma, opent direct goed in Nederlandse Excel)
 export function actielijstCsv(resultaat) {
-  const regels = [['clientnr', 'prioriteit', 'soort', 'regeling', 'bedrag_per_jaar', 'actie'].join(';')];
+  const regels = [['clientnr', 'prioriteit', 'soort', 'regeling', 'bedrag_per_jaar', 'uitkomst', 'wat_te_doen'].join(';')];
   for (const c of resultaat.clienten) {
     for (const s of c.signalen) {
-      regels.push([c.clientnr, s.prioriteit, s.soort, s.toeslag, Math.round(s.bedragJaar), s.tekst].map(celCsv).join(';'));
+      regels.push([c.clientnr, s.prioriteit, s.soort, s.toeslag, Math.round(s.bedragJaar), s.tekst, s.doen || ''].map(celCsv).join(';'));
     }
   }
   return '﻿' + regels.join('\r\n');

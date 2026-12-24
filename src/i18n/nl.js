@@ -44,7 +44,7 @@ export default {
       toeslagen: ['/#check', 'Start de check'],
       familie: ['/familie/rekenhulp/wmo/', 'Bereken de eigen bijdrage'],
       deals: ['/zorgverzekering-overstappen/', 'Vergelijk premies'],
-      pro: ['/hulpverleners/#check', 'Lijst controleren'],
+      pro: ['/hulpverleners/#check', 'Cliënt controleren'],
       brieven: ['/brief-uitleggen/', 'Brief uitleggen'],
       zzp: ['/zzp-toeslagen/', 'Open de toeslagbewaker'],
       buddy: ['/#check', 'Start de check'],
@@ -96,7 +96,7 @@ export default {
       ],
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
-        ['/hulpverleners/#check', 'Cliëntenlijst controleren'],
+        ['/hulpverleners/#check', 'Toeslagen van je cliënt controleren'],
         ['/voor-organisaties/', 'Voor organisaties'],
         ['/voor-organisaties/kinderopvang/', 'Kinderopvang'],
         ['/widget/', 'Widget voor je website'],

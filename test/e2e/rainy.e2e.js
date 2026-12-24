@@ -26,6 +26,8 @@ async function open(ctx, url, { verwacht = null } = {}) {
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
     if (verwacht && verwacht.test(m.text())) return;
+    // Firefox noemt een geblokkeerd of afgebroken verzoek naar buiten een CORS-fout; dat is hier juist het scenario
+    if (/^\[JavaScript Error: "Cross-Origin Request Blocked/.test(m.text())) return;
     fouten.push(`${url}: ${m.text()}`);
   });
   await page.goto(url);
@@ -317,7 +319,7 @@ test('hulpverleners en beheer: CSP-meta, geen scripts van derden, geen CSP-overt
     assert.match(beleid, /script-src 'self';/, pad);
     const bronnen = await p.$$eval('script[src]', (els) => els.map((e) => e.src));
     for (const b of bronnen) assert.ok(b.startsWith(s.basis + '/'), `${pad}: extern script ${b}`);
-    if (pad === '/hulpverleners/') await p.click('#pro-voorbeeld');
+    if (pad === '/hulpverleners/') { await p.click('[data-hv=lijst]'); await p.click('#pro-voorbeeld'); }
     assert.deepEqual(await p.evaluate(() => window.__csp), [], pad);
     await p.close();
   }

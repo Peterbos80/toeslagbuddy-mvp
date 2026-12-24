@@ -206,7 +206,7 @@ export function uitlegVideo(id, { kop = '' } = {}) {
   };
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 <figure class="uitlegvideo">${kop}<div class="uv-beeld"><video controls preload="none" playsinline poster="${esc(poster)}" aria-label="${esc(v.titel)} (video, ${duur})"><source src="${esc(v.src)}" type="video/mp4">${v.vtt ? `<track kind="captions" srclang="nl" label="Nederlands" src="${esc(v.vtt)}">` : ''}</video></div>
-<figcaption><span>${esc(v.titel)} · ${duur}${v.stem ? '' : ' · met ondertitels, zonder geluid'}${v.ai ? ' · beelden gemaakt met AI' : ''}</span><details><summary>Lees de tekst</summary><p>${esc(v.transcript)}</p></details></figcaption></figure>`;
+<figcaption><span>${esc(v.titel)} · ${duur}${v.stem ? ' · computerstem' : ' · met ondertitels, zonder geluid'}${v.ai ? ' · beelden gemaakt met AI' : ''}</span><details><summary>Lees de tekst</summary><p>${esc(v.transcript)}</p></details></figcaption></figure>`;
 }
 
 // De makers van de stockbeelden in de video's, één keer, voor het colofon

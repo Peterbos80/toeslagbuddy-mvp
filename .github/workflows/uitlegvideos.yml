@@ -2,7 +2,7 @@ name: Uitlegvideo's maken
 
 # Maakt de uitlegvideo's van Familie, Besparen en Toeslagen: geanimeerde
 # scènes in de huisstijl (scripts/video/uitleg-scenes.js), ingebrande
-# ondertitels en een open-source Nederlandse voice-over (Piper). Geen
+# ondertitels en een open Nederlandse computerstem (Parkiet, zie stem.yml). Geen
 # pratende hoofden, geen echte personen. Draait alleen opnieuw als de
 # scènes veranderen; de video's gaan naar public/video/uitleg/ in git.
 
@@ -16,12 +16,9 @@ on:
       ai_max:
         description: 'Maximaal aantal nieuwe AI-beelden (Veo) in deze run; 0 = geen'
         default: '12'
-  workflow_run:
-    workflows: ["AI-beelden maken (gratis, Kaggle)"]
-    types: [completed]
   push:
     paths:
-      - scripts/video/uitleg-scenes.js
+      # Nieuwe teksten: eerst "Menselijke stem maken" (stem.yml); die start deze taak daarna zelf
       - scripts/video/uitleg.js
       - data/video/beelden/*.mp4
 
@@ -83,6 +80,9 @@ jobs:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
           GOOGLE_TTS_STEM: ${{ vars.GOOGLE_TTS_STEM }}
         run: |
+          # Eerst de vaste menselijke stem (Parkiet, .github/workflows/stem.yml): die is al ingesproken
+          node scripts/video/uitleg.js --teksten /tmp/teksten.json
+          if python3 scripts/video/stem_parkiet.py klaar --teksten /tmp/teksten.json --stem data/video/stem --uit /tmp/stem; then exit 0; fi
           # Met een Google-sleutel: Chirp 3 HD (menselijk, binnen het gratis maandtegoed)
           if [ -n "$GOOGLE_TTS_KEY" ]; then
             node scripts/video/uitleg.js --teksten /tmp/teksten.json
@@ -95,10 +95,13 @@ jobs:
           .tts/bin/pip install -q chatterbox-tts piper-tts==1.8.0
           node scripts/video/uitleg.js --teksten /tmp/teksten.json
           .tts/bin/python scripts/video/uitleg_stem.py --teksten /tmp/teksten.json --map ~/.cache/piper --uit /tmp/stem
+          # Dezelfde klank als de vaste stem, zodat een enkel ontbrekend fragment niet opvalt
+          [ -f data/video/stem/referentie.flac ] && ffmpeg -y -loglevel error -i data/video/stem/referentie.flac /tmp/stem/referentie.wav
           mkdir -p /tmp/stem-nat
           node scripts/video/stem_kies.js opdracht /tmp/teksten.json /tmp/stem /tmp/stem-nat
           timeout 75m .tts/bin/python scripts/video/stem_natuurlijk.py --opdracht /tmp/stem-nat/opdracht.json --doorgaan --expressie 0.4 --cfg 0.45 || echo "Chatterbox niet (helemaal) gelukt: Piper blijft waar nodig"
           node scripts/video/stem_kies.js kies /tmp/stem /tmp/stem-nat
+          python3 scripts/video/stem_parkiet.py klaar --teksten /tmp/teksten.json --stem data/video/stem --uit /tmp/stem || true
       - name: Video's renderen
         env:
           OPNIEUW: ${{ github.event.inputs.opnieuw }}

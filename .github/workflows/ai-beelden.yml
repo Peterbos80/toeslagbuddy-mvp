@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: ai-beelden
@@ -77,6 +78,8 @@ jobs:
           cat /tmp/uit/log.json 2>/dev/null || true
       - name: Verwerken en bewaren
         if: steps.sleutel.outputs.ok == '1' && steps.klaar.outputs.aantal != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           sudo apt-get install -y ffmpeg > /dev/null
           node scripts/video/kaggle-beelden.js verwerk --uit /tmp/uit
@@ -86,7 +89,10 @@ jobs:
           git diff --cached --quiet && { echo "Geen nieuwe beelden"; exit 0; }
           git commit -m "AI-beelden gemaakt (Wan 2.1 op Kaggle) $(date -u +%F)"
           for i in 1 2 3 4; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/uitlegvideos.yml/dispatches" -f ref="${GITHUB_REF_NAME}"
+              exit 0
+            fi
             sleep $((i * 5))
           done
           exit 1

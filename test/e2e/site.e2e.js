@@ -107,14 +107,54 @@ test('zzp-toeslagbewaker en agenda-herinnering', async () => {
   await ctx.close();
 });
 
-test('hulpverleners: voorbeeldlijst, filter en export, zonder account', async () => {
+test('hulpverleners: eerst de uitkomst, één cliënt controleren, notitie voor het dossier en volgende cliënt', async () => {
   const ctx = await s.browser.newContext({ acceptDownloads: true });
   const p = await open(ctx, s.basis + '/hulpverleners/', fouten);
-  assert.match(await tekst(p.locator('main')), /Waarom staat dit op ToeslagBuddy/);
+  // Wat heb je eraan? Dat staat boven het formulier, met echte bedragen
+  const vb = await tekst(p.locator('.hv-vbs'));
+  assert.match(vb, /Mist geld/);
+  assert.match(vb, /Krijgt te veel/);
+  assert.match(vb, /€ \d{3} per maand/);
   assert.equal(await p.locator('a[href*="/aanmelden/"], a[href*="/inloggen/"]').count(), 0);
+  // Leeg versturen: duidelijke fout, geen uitkomst
+  await p.click('#hv-een button[type=submit]');
+  assert.match(await tekst(p.locator('[data-hv-fout]')), /Vul de leeftijd van je cliënt in/);
+  await p.fill('#hv-leeftijd', '42');
+  await p.fill('#hv-inkomen', '18.500');
+  await p.click('label[for=hv-huurt-ja]');
+  await p.fill('#hv-kale_huur', '690');
+  await p.fill('#hv-voorschot_zorgtoeslag', '140');
+  await p.click('#hv-een button[type=submit]');
+  const uit = await tekst(p.locator('#hv-uitkomst'));
+  assert.match(uit, /Deze cliënt mist waarschijnlijk geld/);
+  assert.match(uit, /Vraag huurtoeslag aan in Mijn toeslagen\. Over 2027 kan dat tot 1 september 2028/);
+  assert.match(await p.locator('#hv-notitie').inputValue(), /Controle toeslagen 2027[\s\S]*Huurtoeslag: krijgt nu € 0, recht op ongeveer € \d{3}[\s\S]*\[ \] Vraag huurtoeslag aan/);
+  // Een BSN als cliëntnummer mag niet
+  await p.evaluate(() => { document.querySelector('.hv-meer').open = true; });
+  await p.fill('#hv-clientnr', '111222333');
+  await p.click('#hv-een button[type=submit]');
+  assert.match(await tekst(p.locator('[data-hv-fout]')), /lijkt op een BSN/);
+  await p.fill('#hv-clientnr', 'A-7');
+  await p.click('#hv-een button[type=submit]');
+  await p.click('[data-hv-volgende]');
+  assert.match(await tekst(p.locator('.tegels')), /Cliënten gecontroleerd 1/);
+  assert.match(await tekst(p.locator('article.client')), /A-7/);
+  assert.equal(await p.inputValue('#hv-inkomen'), '', 'het formulier is leeg voor de volgende cliënt');
+  const [agenda] = await Promise.all([p.waitForEvent('download'), p.click('[data-hv-agenda]')]);
+  assert.equal(agenda.suggestedFilename(), 'controles-toeslagen.ics');
+  await ctx.close();
+});
+
+test('hulpverleners: hele lijst met voorbeeld, filter en export', async () => {
+  const ctx = await s.browser.newContext({ acceptDownloads: true });
+  const p = await open(ctx, s.basis + '/hulpverleners/', fouten);
+  await p.click('[data-hv=lijst]');
+  assert.equal(await p.locator('#hv-een').isVisible(), false);
   await p.click('#pro-voorbeeld');
   assert.match(await tekst(p.locator('.tegels')), /Cliënten gecontroleerd 6/);
-  assert.ok((await p.locator('article.client').count()) >= 1);
+  assert.match(await tekst(p.locator('#pro-uitkomst')), /Hier dreigt een terugbetaling/);
+  const metActie = await p.locator('article.client').count();
+  assert.ok(metActie >= 1 && metActie < 6);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#pro-export')]);
   assert.match(dl.suggestedFilename(), /^actielijst-toeslagen-\d{4}-\d{2}-\d{2}\.csv$/);
   await p.uncheck('#pro-filter');

@@ -196,7 +196,7 @@ ${kansenHome()}
 <h2 id="onderdelen-kop">Help je iemand anders?</h2>
 <div class="onderdelen-raster">
 ${o('familie', '/familie/', 'zorg', 'Je ouders of je partner', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.', 'Naar ouders en zorg')}
-${o('pro', '/hulpverleners/', 'koffer', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: controleer gratis een hele cliëntenlijst op gemiste toeslagen.', 'Naar voor hulpverleners')}
+${o('pro', '/hulpverleners/', 'koffer', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: zie in een minuut of je cliënt geld mist of straks moet terugbetalen.', 'Controleer een cliënt')}
 </div>
 ${uitlegVideo('toeslagen')}
 </section>
@@ -235,7 +235,7 @@ function verdienHtml(page, body) {
 }
 
 // Uitlegvideo bovenaan de pagina van het onderwerp (scripts/video/uitleg-scenes.js)
-const VIDEO_OP = { '/hulpverleners/': 'pro', '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoeslag' };
+const VIDEO_OP = { '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoeslag' };
 
 const beoordelingen = leesBeoordelingen();
 const sitemap = [];
@@ -265,7 +265,7 @@ ${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startC
 </div>
 </div>
 ${home && page.taal === 'nl' ? verschilHome() : ''}
-<div class="raster">
+<div class="raster${page.zonderZij ? ' raster-breed' : ''}">
 <div class="inhoud">
 ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${forms[page.calc](page.taal)}\n</section>` : ''}
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
@@ -279,7 +279,7 @@ ${faqHtml(page.faq, S)}
 ${page.taal === 'nl' ? nieuwsbrief(page) : ''}
 ${advertentie('slotOnder', page)}
 </div>
-${zijbalk(page.slug, S)}
+${page.zonderZij ? '' : zijbalk(page.slug, S)}
 </div>`;
   const dir = join(DIST, page.slug);
   mkdirSync(dir, { recursive: true });

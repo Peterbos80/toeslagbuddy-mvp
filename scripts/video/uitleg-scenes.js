@@ -50,37 +50,37 @@ ${regel('waarschuwing', 'rood', 'Huurtoeslag', 'voorschot te hoog: pas het aan',
   },
   {
     id: 'pro',
-    titel: 'Alle cliënten in één keer gecontroleerd',
+    titel: 'Mist je cliënt geld, of dreigt een terugbetaling?',
     kleur: '#1f63b5',
     kleurTekst: '#1f63b5',
     scenes: [
       {
-        tekst: 'Als bewindvoerder of budgetcoach wil je dat elke cliënt krijgt waar hij recht op heeft. Maar alles per cliënt narekenen kost uren.',
+        tekst: 'Je cliënt gaat meer verdienen, of verhuist. Klopt de toeslag dan nog? Als bewindvoerder of budgetcoach wil je dat zeker weten.',
         film: 'An office desk of a Dutch financial counsellor with stacks of client folders, a laptop and a cup of coffee, late afternoon light, slow dolly-in.',
         stock: ['office paperwork', 'office desk document', 'office folder', 'office desk'],
-        beeld: `<div class="titel smal"><p class="etiket in">Voor hulpverleners</p><h1 class="in" style="animation-delay:.3s">Alle cliënten in <em>één keer</em> gecontroleerd</h1></div>`,
+        beeld: `<div class="titel smal"><p class="etiket in">Voor hulpverleners</p><h1 class="in" style="animation-delay:.3s">Mist je cliënt geld, of dreigt een <em>terugbetaling</em>?</h1></div>`,
       },
       {
-        tekst: 'Zet je cliëntenlijst erin. De controle draait in je eigen browser, dus de gegevens blijven bij jou.',
+        tekst: 'Vul de situatie van je cliënt in. Dat gebeurt in je eigen browser, dus de gegevens blijven bij jou.',
         film: 'A professional woman at an office desk uploading a spreadsheet on her laptop, seen from the side, natural light, slow push-in.',
         stock: ['woman laptop office', 'office computer woman', 'office laptop'],
         beeld: `<div class="twee"><div class="tekstblok"><p class="etiket in">Privé</p><h2 class="in" style="animation-delay:.2s">Gegevens blijven <em>bij jou</em></h2></div>
-${kaart(`<p class="kop">Cliëntenlijst</p>
-${regel('upload', 'blauw', 'clienten-november.xlsx', '48 cliënten ingelezen', '', 0.5)}
+${kaart(`<p class="kop">Controleer je cliënt</p>
+${regel('gebruiker', 'blauw', 'Gezin met twee kinderen', 'Inkomen steeg naar € 47.000', '', 0.5)}
 ${regel('slot', 'groen', 'Controle in je eigen browser', 'Er gaat niets naar een server', '', 1.0)}`)}</div>`,
       },
       {
-        tekst: 'Binnen een minuut zie je wie geld misloopt, wie een te hoog voorschot heeft, en welke regeling nog kan worden aangevraagd.',
+        tekst: 'Je ziet meteen of je cliënt geld mist, of juist te veel krijgt. En ook wat je moet doen. De notitie voor het dossier staat al klaar.',
         film: 'Close-up of hands holding a printed report with charts next to a laptop on an office desk, shallow depth of field, slow drift.',
         stock: ['report office', 'document laptop', 'business report', 'chart paper'],
-        beeld: `<div class="twee"><div class="tekstblok"><p class="etiket in">Actielijst</p><h2 class="in" style="animation-delay:.2s">Wie heeft <em>nu</em> aandacht nodig?</h2></div>
-${kaart(`${regel('euro', 'goud', 'Cliënt 12: mist zorgtoeslag', 'Aanvragen kan nog', 'actie', 0.5)}
-${regel('waarschuwing', 'rood', 'Cliënt 31: voorschot te hoog', 'Terugvordering dreigt', 'actie', 0.9)}
-${regel('vink', 'groen', '46 cliënten in orde', 'Geen actie nodig', '', 1.3)}`)}</div>`,
+        beeld: `<div class="twee"><div class="tekstblok"><p class="etiket in">De uitkomst</p><h2 class="in" style="animation-delay:.2s">Dit moet er <em>nu</em> gebeuren</h2></div>
+${kaart(`${regel('waarschuwing', 'rood', 'Krijgt € 378 per maand te veel', 'Terugbetaling dreigt', 'actie', 0.5)}
+${regel('taak', 'goud', 'Geef het nieuwe inkomen door', 'Binnen 4 weken', 'actie', 0.9)}
+${regel('document', 'groen', 'Notitie voor het dossier', 'Klaar om te kopiëren', '', 1.3)}`)}</div>`,
       },
       {
-        tekst: 'Gratis voor hulpverleners, op toeslagbuddy punt n l, schuine streep hulpverleners.',
-        ondertitel: 'Gratis voor hulpverleners, op toeslagbuddy.nl/hulpverleners',
+        tekst: 'Heb je een hele lijst? Die controleer je in één keer. Gratis, op toeslagbuddy punt n l, schuine streep hulpverleners.',
+        ondertitel: 'Heb je een hele lijst? Die controleer je in één keer. Gratis, op toeslagbuddy.nl/hulpverleners',
         beeld: `<div class="slot"><span class="logo in">€</span><h2 class="in" style="animation-delay:.25s"><em>Gratis</em> voor hulpverleners</h2><p class="url in" style="animation-delay:.6s">toeslagbuddy.nl/hulpverleners</p></div>`,
       },
     ],

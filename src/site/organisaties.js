@@ -31,7 +31,7 @@ export const organisatiePaginas = [
 <tr><td>Gemeente of wijkteam</td><td>Welke hulp mis ik nog?</td><td><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/regelingen-gemeente/">regelingen per gemeente</a></td></tr>
 <tr><td>Mbo, hbo of universiteit</td><td>Ik word 18. Krijg ik zorgtoeslag?</td><td><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/toeslagen-student/">uitleg voor studenten</a></td></tr>
 <tr><td>Werkgever</td><td>Houd ik iets over van mijn loonsverhoging?</td><td><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/hoger-inkomen-toeslag/">rekenhulp bij een hoger inkomen</a></td></tr>
-<tr><td>Bewindvoerder of schuldhulp</td><td>Klopt het voor al mijn cliënten?</td><td><a href="/hulpverleners/">Een hele cliëntenlijst controleren</a></td></tr>
+<tr><td>Bewindvoerder of schuldhulp</td><td>Klopt het voor al mijn cliënten?</td><td><a href="/hulpverleners/">Controle per cliënt of voor je hele lijst</a></td></tr>
 </tbody>
 </table>
 </div>

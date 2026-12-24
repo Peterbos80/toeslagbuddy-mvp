@@ -1,0 +1,19 @@
+name: Omgeving voor de stem
+description: Python met Parkiet (via transformers), Whisper en UTMOS, op de processor
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - uses: actions/cache@v5
+      with:
+        path: |
+          .hf
+          ~/.cache/torch
+        key: parkiet-v1
+    - shell: bash
+      run: |
+        sudo apt-get install -y -q ffmpeg
+        pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
+        pip install -q "transformers==4.57.1" "accelerate>=1,<2" "faster-whisper>=1.1,<2" "librosa>=0.11,<0.12" soundfile

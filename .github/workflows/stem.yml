@@ -1,0 +1,111 @@
+name: Menselijke stem maken (Parkiet)
+
+# Spreekt de teksten van de uitlegvideo's in met Parkiet, een open Nederlands
+# spraakmodel. Eenmalig wordt één vaste stem gekozen (data/video/stem/referentie.flac);
+# daarna worden alleen nieuwe of gewijzigde teksten ingesproken. Gratis: draait op de
+# gewone GitHub-runners. Na afloop maakt "Uitlegvideo's maken" de video's opnieuw.
+
+on:
+  workflow_dispatch:
+    inputs:
+      nieuwe_stem:
+        description: 'Opnieuw een vaste stem kiezen'
+        type: boolean
+        default: false
+  push:
+    paths:
+      - scripts/video/uitleg-scenes.js
+      - scripts/video/stem_parkiet.py
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: stem
+  cancel-in-progress: false
+
+env:
+  HF_HOME: ${{ github.workspace }}/.hf
+  HF_HUB_DISABLE_TELEMETRY: '1'
+
+jobs:
+  nodig:
+    runs-on: ubuntu-24.04
+    outputs:
+      referentie: ${{ steps.kijk.outputs.referentie }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: kijk
+        env:
+          NIEUW: ${{ github.event.inputs.nieuwe_stem }}
+        run: |
+          if [ ! -f data/video/stem/referentie.flac ] || [ "$NIEUW" = "true" ]; then echo "referentie=ja" >> "$GITHUB_OUTPUT"; else echo "referentie=nee" >> "$GITHUB_OUTPUT"; fi
+
+  kandidaten:
+    needs: nodig
+    if: needs.nodig.outputs.referentie == 'ja'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        zaden: ['11,12', '21,22', '31,32', '41,42', '51,52', '61,62']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/stem-omgeving
+      - run: python scripts/video/stem_parkiet.py referentie --uit kandidaten --zaden "${{ matrix.zaden }}"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kandidaten-${{ strategy.job-index }}
+          path: kandidaten
+
+  kiezen:
+    needs: [nodig, kandidaten]
+    if: always() && needs.nodig.outputs.referentie == 'ja' && needs.kandidaten.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          path: kandidaten
+      - run: sudo apt-get install -y -q ffmpeg
+      - run: python3 scripts/video/stem_parkiet.py kies --map kandidaten --naar data/video/stem
+      - uses: ./.github/actions/bewaar
+        with:
+          pad: data/video/stem
+          bericht: 'Vaste stem voor de uitlegvideo’s gekozen'
+
+  spreken:
+    needs: [nodig, kiezen]
+    if: always() && (needs.nodig.outputs.referentie == 'nee' || needs.kiezen.result == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        deel: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/video/uitleg.js --teksten /tmp/teksten.json
+      - uses: ./.github/actions/stem-omgeving
+      - run: python scripts/video/stem_parkiet.py spreek --teksten /tmp/teksten.json --stem data/video/stem --deel "${{ matrix.deel }}/6"
+      - uses: ./.github/actions/bewaar
+        if: always()
+        with:
+          pad: data/video/stem
+          bericht: 'Uitlegvideo’s ingesproken (deel ${{ matrix.deel }})'
+
+  video:
+    needs: spreken
+    if: always() && needs.spreken.result != 'cancelled' && needs.spreken.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/uitlegvideos.yml/dispatches" -f ref="${{ github.ref_name }}"
