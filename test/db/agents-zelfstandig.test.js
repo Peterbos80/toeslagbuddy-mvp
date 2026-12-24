@@ -94,7 +94,7 @@ test('trechter, omzetsoorten, koers en kwaliteit rekenen met de echte administra
   assert.equal(k.themas.length, 20);
   assert.ok(k.themas.every((x) => x.score >= 1 && x.controles.every((c) => typeof c.bewijs === 'string')), JSON.stringify(k.themas.filter((x) => !x.score)));
   assert.ok(k.themas.find((x) => x.nr === 9).score < 10, 'zonder klanten nooit een 10');
-  assert.equal(k.themas.find((x) => x.nr === 14).score, 10, JSON.stringify(k.themas.find((x) => x.nr === 14)));
+  assert.equal(k.themas.find((x) => x.nr === 14).score, 9, JSON.stringify(k.themas.find((x) => x.nr === 14)));
   // De koers verlegt de volgorde: gewicht staat in de uitleg bij de taak
   await db.sql(`delete from agents.geheugen where sleutel = 'ritmes'`);
   await draai(ctx({ plek: 'database' }), { maxTaken: 0 });

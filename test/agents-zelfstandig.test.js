@@ -116,9 +116,10 @@ test('experiment: conclusie bij genoeg gegevens of aan het eind van de looptijd,
 
 test('kwaliteit: twintig thema\'s; onbewezen is nooit een 10 en een fout telt zwaarder', () => {
   assert.equal(THEMAS.length, 20);
-  const s = scoor([[1, 'a', true, 'x'], [1, 'b', true, 'x'], [2, 'a', true, 'x'], [2, 'b', null, 'x'], [3, 'a', true, 'x'], [3, 'b', false, 'x'], [4, 'a', false, 'x']]);
+  const s = scoor([[1, 'a', true, 'x'], [1, 'b', true, 'x'], [2, 'a', true, 'x'], [2, 'b', null, 'x'], [3, 'a', true, 'x'], [3, 'b', false, 'x'], [4, 'a', false, 'x']], 14);
   assert.deepEqual(s.slice(0, 5).map((x) => x.score), [10, 8, 5, 1, null]);
-  assert.equal(scoor(Array.from({ length: 30 }, (_, i) => [1, `${i}`, i ? true : null, '']))[0].score, 9);
+  assert.equal(scoor([[1, 'a', true, 'x']], 13)[0].score, 9, 'alles goed, maar nog geen 14 dagen in de praktijk');
+  assert.equal(scoor(Array.from({ length: 30 }, (_, i) => [1, `${i}`, i ? true : null, '']), 14)[0].score, 9);
 });
 
 test('twee startpunten: zwaar werk alleen op GitHub, klantwerk ook in de database', () => {

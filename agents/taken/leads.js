@@ -23,7 +23,10 @@ export async function zoeken({ opslag, lees, haal, nu }, invoer = {}) {
     bron: r.bron, vervolgactie: 'Website onderzoeken', kanaal: 'onderzoek', kenmerken: { gevonden: nu.toISOString().slice(0, 10) },
   }));
   await opslag.onthoud('registers', beurt);
-  return { samenvatting: `${leads.length} organisaties uit het register voor ${s.naam.toLowerCase()}.`, leads, nieuw: null, bronnen: [r.bron] };
+  // Nog een ongelezen register? Dan meteen door, zodat er snel meer dan één doelgroep is
+  const volgende = kandidaten.find((x) => !beurt[x.register])?.register;
+  return { samenvatting: `${leads.length} organisaties uit het register voor ${s.naam.toLowerCase()}.`, leads, nieuw: null, bronnen: [r.bron],
+    vervolg: volgende ? [{ sleutel: `leads.zoeken:${volgende}`, soort: 'leads.zoeken', agent: 'leads', prioriteit: 6, invoer: { register: volgende } }] : [] };
 }
 
 /** Leest robots.txt: mag deze pagina voor alle robots? */

@@ -33,7 +33,7 @@ export const VRAGEN = {
   'kwaliteit per thema': `select t.x ->> 'naam' as wat, t.x ->> 'score' as score, (select string_agg((c ->> 'wat') || case when c ->> 'ok' = 'false' then ' ✗' else ' –' end, '; ') from jsonb_array_elements(t.x -> 'controles') c where c ->> 'ok' is distinct from 'true') as nog_niet from agents.geheugen g, jsonb_array_elements(g.waarde -> 'themas') t(x) where g.sleutel = 'kwaliteit'`,
   'grootte': `select 'database' as wat, round(pg_database_size(current_database()) / 1048576.0)::int as mb`,
 };
-const regel = (r) => Object.entries(r).map(([k, v]) => (k === 'wat' ? v : `${k}=${v}`)).join('  ');
+const regel = (r) => Object.entries(r).map(([k, v]) => (k === 'wat' ? v : `${k}=${v && typeof v === 'object' ? JSON.stringify(v) : v}`)).join('  ');
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
@@ -44,7 +44,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   if (process.argv.includes('--bronnen')) {
     console.log('\n■ Openbare bronnen');
-    for (const [naam, url] of [['TenderNed', 'https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page=0&size=1'], ['Register kinderopvang', 'https://www.landelijkregisterkinderopvang.nl/'], ['Overheidsorganisaties', 'https://organisaties.overheid.nl/']]) {
+    for (const [naam, url] of [['TenderNed', 'https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page=0&size=1'], ['Overheidsorganisaties', 'https://organisaties.overheid.nl/archive/exportOO_gemeenten.xml']]) {
       const a = await haal(url, { ms: 25000, max: 5e6 });
       console.log(`  ${naam}: ${a.status || a.fout}`);
     }

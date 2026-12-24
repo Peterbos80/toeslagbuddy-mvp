@@ -1,19 +1,19 @@
 // Automation & Technical, deel 2: de wekelijkse, onafhankelijke controle van de organisatie zelf.
 // Elke controle leest echte gegevens (✓ goed, ✗ fout, – nog geen bewijs). Een thema krijgt alleen
-// een 10 als alles goed is; zonder bewijs is een 9 het hoogst. Zie docs/agents-audit.md.
+// een 10 als alles goed is én de organisatie 14 dagen in de praktijk draait; anders is een 9 het hoogst. Zie docs/agents-audit.md.
 import { iso, persoonsgegevens } from '../kern.js';
 
 export const THEMAS = ['Architectuur', 'Zelfstandigheid', 'Markt', 'Leads', 'Marketing en SEO', 'Verkoop', 'Partners', 'Past het product bij de markt?', 'Verdienmodel', 'Klantadministratie', 'Geheugen', 'AI-kwaliteit', 'Experimenten', 'Beveiliging', 'Privacy en wet', 'Foutbestendigheid', 'Toezicht', 'Efficiëntie', 'Weinig werk voor de eigenaar', 'Strategie'];
 
 /** controles: [themanummer, naam, true | false | null, bewijs] → score per thema */
-export function scoor(controles) {
+export function scoor(controles, dagen = 0) {
   return THEMAS.map((naam, i) => {
     const c = controles.filter(([nr]) => nr === i + 1).map(([, wat, ok, bewijs]) => ({ wat, ok, bewijs: String(bewijs) }));
     const goed = c.filter((x) => x.ok === true).length, leeg = c.filter((x) => x.ok === null).length;
     if (!c.length) return { nr: i + 1, naam, score: null, controles: c };
     // Onbewezen telt half: het is geen fout, maar ook geen resultaat
     const ruw = Math.round(((goed + leeg / 2) / c.length) * 10);
-    return { nr: i + 1, naam, score: Math.max(1, goed === c.length ? 10 : Math.min(9, ruw)), controles: c };
+    return { nr: i + 1, naam, score: Math.max(1, Math.min(goed === c.length && dagen >= 14 ? 10 : 9, ruw)), controles: c };
   });
 }
 
@@ -62,7 +62,7 @@ export async function kwaliteit({ opslag, nu }) {
     [19, 'Besluiten worden uitgevoerd', r.blijftliggen === 0, `${r.blijftliggen} blijven liggen`], [19, 'Hoogstens drie vragen aan de eigenaar', r.besluiten <= 3, `${r.besluiten} open`], [19, 'Opdrachten op tijd', t.telaat === 0, `${t.telaat} te laat`],
     [20, 'Koers van de laatste vijf weken', g.strategie?.op ? (nu - new Date(g.strategie.op)) / 86400000 <= 35 : null, g.strategie?.koers || 'nog geen koers'], [20, 'Doel in zicht', (g.omzet?.gerealiseerd?.jaar || 0) >= 20000 ? true : null, 'jaardoel € 20.000'],
   ];
-  const themas = scoor(c);
+  const themas = scoor(c, t.dagen);
   const gemiddeld = Math.round((themas.reduce((a, x) => a + (x.score || 0), 0) / themas.length) * 10) / 10;
   await opslag.onthoud('kwaliteit', { op: iso(nu), gemiddeld, themas });
   const was = new Set((g.kwaliteit?.themas || []).flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => y.wat)));
