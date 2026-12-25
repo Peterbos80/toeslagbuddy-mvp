@@ -1,7 +1,7 @@
 // Gesimuleerde databasetest: beoordelingen plaatsen, openbaar lezen en beheren.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nieuweDb } from './helpers.js';
+import { nieuweDb, ruimBinnenHetUur } from './helpers.js';
 
 const dienst = { id: null, rol: 'service_role' };
 const plaats = (db, x = {}) => db.rpc(dienst, 'beoordeling_plaatsen', { p_onderdeel: 'zorgtoeslag', p_sterren: 5, p_tekst: 'Heel duidelijk', p_voornaam: 'Sam', p_status: 'zichtbaar', p_ip: null, ...x });
@@ -28,6 +28,7 @@ test('beoordelingen: lage en hoge scores tellen, alleen zichtbare teksten zijn o
 });
 
 test('beoordelingen: hoogstens 5 per IP per uur, en het IP staat nergens leesbaar', async () => {
+  await ruimBinnenHetUur();
   const db = await nieuweDb();
   for (let i = 0; i < 5; i++) assert.equal(await plaats(db, { p_ip: '9.9.9.9' }), true);
   assert.equal(await plaats(db, { p_ip: '9.9.9.9' }), false);

@@ -126,3 +126,11 @@ export function aggregaat(extra = {}) {
     ...extra,
   };
 }
+
+/** Limieten tellen per heel uur. Begint er bijna een nieuw uur, wacht dan even: anders start de
+    telling midden in de test opnieuw (dat hield op 25-12-2026 een publicatie tegen). */
+export async function ruimBinnenHetUur(marge = 45, nu = Date.now) {
+  const over = 3600 - (Math.floor(nu() / 1000) % 3600);
+  if (over <= marge) await new Promise((r) => setTimeout(r, (over + 1) * 1000));
+  return over;
+}

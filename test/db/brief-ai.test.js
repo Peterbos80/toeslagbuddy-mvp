@@ -1,11 +1,12 @@
 // BriefBuddy met AI: de limiet per uur telt per bezoeker en voor de hele site, zonder IP-adres te bewaren.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nieuweDb } from './helpers.js';
+import { nieuweDb, ruimBinnenHetUur } from './helpers.js';
 
 const dienst = { id: null, rol: 'service_role' };
 
 test('limiet: 8 keer per uur per bezoeker, 120 voor de hele site; alleen voor de server', async () => {
+  await ruimBinnenHetUur();
   const db = await nieuweDb();
   const mag = async (ip) => (await db.als(dienst, `select public.brief_ai_mag('${ip}') as r`))[0].r;
   for (let i = 0; i < 8; i++) assert.equal(await mag('9.9.9.9'), 'ja');

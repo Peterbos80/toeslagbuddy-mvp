@@ -2,7 +2,7 @@
 // van de formulieren, beheer met MFA en bewaartermijnen. Zie test/db/helpers.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nieuweDb, aggregaat } from './helpers.js';
+import { nieuweDb, aggregaat, ruimBinnenHetUur } from './helpers.js';
 
 const eerder = (sec = 30) => new Date(Date.now() - sec * 1000).toISOString();
 const bericht = (extra = {}) => ({ soort: 'contact', onderwerp: 'Vraag over zorgtoeslag', email: 'jan@example.nl', naam: 'Jan', tekst: 'Hallo', taal: 'nl', gestart_op: eerder(), ...extra });
@@ -40,6 +40,7 @@ test('R14: honeypot, minimale invultijd en grenzen op lengte', async () => {
 });
 
 test('R14: maximaal 3 per uur per e-mailadres en 30 per uur in totaal', async () => {
+  await ruimBinnenHetUur();
   const db = await nieuweDb();
   for (let i = 0; i < 3; i++) await db.rpc(null, 'bericht_plaatsen', bericht({ email: 'Spam@Example.nl' }));
   assert.match(await db.fout(db.rpc(null, 'bericht_plaatsen', bericht({ email: 'spam@example.nl' }))), /te_veel/);

@@ -1,7 +1,7 @@
 // Gesimuleerde databasetest: limieten voor de aanmeldingen voor herinneringen.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nieuweDb } from './helpers.js';
+import { nieuweDb, ruimBinnenHetUur } from './helpers.js';
 
 const dienst = { id: null, rol: 'service_role' };
 
@@ -12,6 +12,7 @@ test('herinneringen: alleen de Edge Function mag de limiet vragen', async () => 
 });
 
 test('herinneringen: hoogstens 2 per adres en 5 per IP per uur; geen adres in de database', async () => {
+  await ruimBinnenHetUur();
   const db = await nieuweDb();
   const mag = (email, ip) => db.rpc(dienst, 'herinnering_toegestaan', { p_email: email, p_ip: ip });
   assert.equal(await mag('Jan@Example.nl ', '1.1.1.1'), true);
