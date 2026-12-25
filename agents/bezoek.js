@@ -13,6 +13,9 @@ const top = (soort) => `(select coalesce(jsonb_agg(jsonb_build_array(naam, n) or
 export const VRAAG = `select to_char(now() at time zone 'Europe/Amsterdam', 'YYYY-MM-DD HH24:MI') as op, min(dag)::text as sinds,
   jsonb_build_object('vandaag', ${som('bron', `dag = ${DAG}`)}, 'gisteren', ${som('bron', `dag = ${DAG} - 1`)}, 'week', ${som('bron', `dag > ${DAG} - 7`)}) as bezoeken,
   jsonb_build_object('vandaag', ${som('pagina', `dag = ${DAG}`)}, 'gisteren', ${som('pagina', `dag = ${DAG} - 1`)}, 'week', ${som('pagina', `dag > ${DAG} - 7`)}) as weergaven,
+  -- Tekenen van echte mensen: verder lezen, een rekenhulp beginnen, een tweede pagina openen
+  jsonb_build_object('verschillende_paginas', (select count(distinct naam)::int from agents.teller where soort = 'pagina' and dag = ${DAG}), 'gelezen', ${som('gebeurtenis', `naam = 'gelezen' and dag = ${DAG}`)},
+    'rekenhulp_begonnen', ${som('gebeurtenis', `naam like 'start-%' and dag = ${DAG}`)}, 'gebeurtenissen', ${top('gebeurtenis')}, 'apparaten', ${top('apparaat')}) as signalen,
   ${top('pagina')} as paginas, ${top('bron')} as bronnen from agents.teller`;
 
 const oaep = (key) => ({ key, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' });
