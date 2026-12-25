@@ -14,7 +14,7 @@ Datum: 24 december 2026. Uitgangspunt: de bestaande organisatie verbeteren, niet
 4. **Een ja van de eigenaar deed niets.** Het besluit werd afgevinkt, maar er volgde geen taak.
 5. **Bellen mag niet bij iedereen.** De ACM eist toestemming voor bellen naar een eenmanszaak, vof of maatschap. De belbriefjes maakten dat onderscheid niet.
 6. **Er is geen reservekopie.** Het gratis pakket van Supabase maakt er geen.
-7. **Leads komen uit één doelgroep.** 774 kinderopvangorganisaties, waarvan 24 onderzocht en 3 gekwalificeerd. Koopintentie werd niet gemeten.
+7. **Leads komen uit één doelgroep.** Alleen kinderopvang, en daarvan is nog maar een klein deel onderzocht (aantallen staan in /beheer/). Koopintentie werd niet gemeten.
 
 ## 2. Wat bestaat al
 
@@ -95,7 +95,7 @@ Een 10 mag alleen als iets werkt, getest is, gemeten wordt en in de praktijk bet
 | 1 | Architectuur | 8 | één register, elke taak één eigenaar, database weigert dubbel werk | één startpunt, en dat is te laat |
 | 2 | Autonomie | 5 | taken starten, hervatten en geven elkaar werk | geen enkele run startte nog uit zichzelf |
 | 3 | Marktintelligentie | 5 | acht doelgroepen met bron, vijf concurrenten gevolgd | ontdekt niets buiten de lijst |
-| 4 | Leadgeneratie | 5 | 774 leads met bron, geen dubbele | één doelgroep, 24 onderzocht, geen koopintentie |
+| 4 | Leadgeneratie | 5 | elke lead heeft een bron, geen dubbele | één doelgroep, klein deel onderzocht, geen koopintentie |
 | 5 | Marketing en SEO | 7 | pagina's per doelgroep, dagelijkse behoeftescan, technische SEO getest | geen zakelijke zoekcijfers |
 | 6 | Sales en conversie | 4 | aanvraag → mail → opvolging getest | nog nooit een echte aanvraag; geen conversie per fase |
 | 7 | Partnerships | 4 | 12 partnerkansen, 5 goedgekeurde campagnes | geen voortgang, contact vraagt een mens |

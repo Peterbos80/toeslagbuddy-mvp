@@ -85,7 +85,7 @@ async function onderzoek(l, { haal, nu, kansen }) {
 }
 
 // Van groot naar klein, maar wie waarschijnlijk al een eigen hulpmiddel heeft komt achteraan:
-// van de 24 grootste ketens in de kinderopvang bleven er maar 3 over (24-12-2026)
+// van de grootste ketens in de kinderopvang bleef maar een klein deel over (24-12-2026)
 const EERST = `case when l.segment = 'kinderopvang' and l.omvang >= 25 then 1 when l.segment = 'gemeenten' and l.omvang >= 40000 then 1 else 0 end`;
 const basisvelden = 'l.sleutel, l.soort, l.organisatie, l.website, l.segment, l.omvang, l.waarde_per_jaar, l.waarde_soort, l.bron, l.kanaal';
 async function reeks(rijen, ctx) {

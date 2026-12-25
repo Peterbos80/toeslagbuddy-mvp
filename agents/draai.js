@@ -71,7 +71,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (stand.bezet) { console.log('Er loopt al een run.'); process.exit(0); }
   const per = {};
   for (const g of stand.gedaan) (per[g.soort] ||= { n: 0, nieuw: 0 }), per[g.soort].n++, (per[g.soort].nieuw += g.nieuw), (per[g.soort].let_op ||= g.let_op);
-  for (const [soort, p] of Object.entries(per)) console.log(`✓ ${soort}: ${p.n}×, ${p.nieuw} nieuw${p.let_op ? ', let op (zie /beheer/)' : ''}`);
+  for (const [soort, p] of Object.entries(per)) console.log(`✓ ${soort}: ${p.n}×${p.nieuw ? ', iets nieuws' : ''}${p.let_op ? ', let op (zie /beheer/)' : ''}`);
   for (const m of stand.mislukt) console.log(`✗ ${m.soort}`);
   console.log(`Weekrapport: ${stand.rapport ? `${stand.rapport.week} gemaakt` : 'niet aan de beurt'}`);
   console.log(`Opdrachtenbord: ${await werkBordBij(bordMarkdown(stand, nu))} (${stand.bord.length} open)`);

@@ -91,6 +91,6 @@ export async function kwaliteit({ opslag, nu }) {
   const fout = themas.flatMap((x) => x.controles.filter((y) => y.ok === false).map((y) => ({ thema: x.naam, ...y }))), erbij = fout.filter((f) => !was.has(f.wat));
   return {
     samenvatting: `Organisatie ${String(twee.organisatie).replace('.', ',')}, commercieel ${String(twee.commercieel).replace('.', ',')}. ${fout.length ? `Niet in orde: ${fout.map((f) => `${f.wat.toLowerCase()} (${f.bewijs})`).join('; ')}`.slice(0, 700) : 'Geen fouten gevonden'}.`, nieuw: erbij.length,
-    vervolg: fout.slice(0, 3).map((f) => ({ sleutel: sleutel(f.wat), soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', prioriteit: 7, invoer: { titel: `Niet in orde: ${f.wat.toLowerCase()}`, reden: `${f.thema}: ${f.bewijs}` } })),
+    vervolg: fout.slice(0, 3).map((f) => ({ sleutel: sleutel(f.wat), soort: 'techniek.kwaliteit', agent: 'techniek', uitvoerder: 'claude', prioriteit: 7, invoer: { titel: `Niet in orde: ${f.wat.toLowerCase()}`, reden: `${f.thema}: ${f.bewijs}`, openbaar: f.thema } })),
   };
 }

@@ -1,23 +1,24 @@
-// Bewijst wat er echt werkt: leest de database (alleen lezen) en laat aantallen zien.
+// Bewijst wat er echt werkt: leest de database (alleen lezen) en laat zien óf iets er is en wanneer het liep.
 //   node agents/controle.js            staat van de organisatie
 //   node agents/controle.js --bronnen  ook: zijn de openbare bronnen bereikbaar?
-// De log is openbaar: geen namen, geen omzet, geen bezoekersaantallen.
+// De log is openbaar: geen namen en geen aantallen van leads, mails, berichten, omzet of bezoek
+// (test/agents-openbaar.test.js bewaakt dat). De echte cijfers staan in /beheer/.
 import { maakApi } from '../scripts/supabase-installeren.js';
 import { maakOpslag } from './opslag.js';
 import { haal } from './net.js';
 
 export const VRAGEN = {
-  'leads per soort en status': `select soort || '/' || status as wat, count(*)::int as n from agents.leads group by 1 order by 2 desc`,
-  'leads per doelgroep': `select segment as wat, count(*)::int as n, count(*) filter (where onderzocht is not null)::int as onderzocht, count(*) filter (where contactroute is not null)::int as route from agents.leads group by 1 order by 2 desc`,
-  'toestemming': `select toestemming as wat, count(*)::int as n from agents.leads group by 1`,
-  'mails': `select status as wat, count(*)::int as n from agents.mails group by 1`,
-  'overgangen in de trechter': `select coalesce(van, '-') || ' → ' || naar as wat, count(*)::int as n from agents.lead_log group by 1`,
+  'leads per soort en status': `select distinct soort || '/' || status as wat from agents.leads order by 1`,
+  'leads per doelgroep': `select segment as wat, bool_or(onderzocht is not null) as onderzocht, bool_or(contactroute is not null) as route, to_char(max(onderzocht), 'MM-DD') as laatst from agents.leads group by 1 order by 1`,
+  'toestemming': `select distinct toestemming as wat from agents.leads order by 1`,
+  'mails': `select distinct status as wat from agents.mails order by 1`,
+  'overgangen in de trechter': `select distinct coalesce(van, '-') || ' → ' || naar as wat from agents.lead_log order by 1`,
   'taken': `select uitvoerder || '/' || status as wat, count(*)::int as n from agents.taken group by 1 order by 2 desc`,
-  'laatste uitvoering per taaksoort': `select soort as wat, count(*)::int as n, to_char(max(afgerond), 'MM-DD HH24:MI') as laatst, sum(coalesce((resultaat->>'nieuw')::numeric, 0))::int as nieuw from agents.taken where status = 'klaar' and uitvoerder = 'automaat' group by 1 order by 1`,
+  'laatste uitvoering per taaksoort': `select soort as wat, count(*)::int as n, to_char(max(afgerond), 'MM-DD HH24:MI') as laatst, sum(coalesce((resultaat->>'nieuw')::numeric, 0)) > 0 as iets_nieuws from agents.taken where status = 'klaar' and uitvoerder = 'automaat' group by 1 order by 1`,
   'mislukt': `select soort as wat, left(regexp_replace(fout, '["''].*', ''), 60) as fout, pogingen as n from agents.taken where fout is not null order by id desc limit 10`,
   'besluiten': `select soort || '/' || coalesce(antwoord, 'open') as wat, count(*)::int as n from agents.besluiten group by 1`,
   'weekrapporten': `select r.week as wat, r.gemaild, (select bool_or(b.doorgestuurd) from public.berichten b where b.soort = 'weekrapport') as doorgestuurd from agents.rapporten r order by 1`,
-  'berichten per soort': `select soort as wat, count(*)::int as n, count(*) filter (where doorgestuurd)::int as doorgestuurd from public.berichten group by 1`,
+  'berichten per soort': `select soort as wat, bool_and(doorgestuurd) as alles_doorgestuurd from public.berichten group by 1`,
   'metingen (alleen of ze er zijn)': `select maat as wat, count(distinct dag)::int as dagen, to_char(max(dag), 'MM-DD') as laatst from agents.metingen group by 1 order by 1`,
   'teller (alleen of hij telt)': `select soort as wat, count(distinct dag)::int as dagen, to_char(max(dag), 'MM-DD') as laatst from agents.teller group by 1`,
   'geheugen': `select sleutel as wat, to_char(bijgewerkt, 'MM-DD HH24:MI') as laatst, length(waarde::text) as tekens from agents.geheugen order by 1`,
@@ -25,10 +26,10 @@ export const VRAGEN = {
   'hartslag': `select e.key as wat, to_char((e.value #>> '{}')::timestamptz, 'MM-DD HH24:MI') as laatst from agents.geheugen g, jsonb_each(g.waarde) e where g.sleutel = 'hartslag'`,
   'uitval': `select case when sinds is null then 'geen' else waarom end as wat, sinds from private.agents_storing`,
   'versie in Supabase': `select waarde ->> 'versie' as wat, to_char(bijgewerkt, 'MM-DD HH24:MI') as laatst from agents.geheugen where sleutel = 'code'`,
-  'reservekopie': `select 'kopieën' as wat, count(*)::int as n, to_char(max(gemaakt), 'MM-DD HH24:MI') as laatst, max(jsonb_array_length(inhoud -> 'leads')) as leads from agents.kopieen`,
+  'reservekopie': `select 'kopieën' as wat, count(*)::int as n, to_char(max(gemaakt), 'MM-DD HH24:MI') as laatst, coalesce(max(jsonb_array_length(inhoud -> 'leads')), 0) > 0 as met_leads from agents.kopieen`,
   'versies van het geheugen': `select door as wat, count(*)::int as n from agents.geheugen_versies group by 1 order by 2 desc`,
-  'kansenlijst': `select soort as wat, count(*)::int as n, count(*) filter (where (kenmerken ->> 'open')::boolean)::int as nog_open from agents.kansen group by 1`,
-  'koopintentie': `select koopintentie::text as wat, count(*)::int as n from agents.leads group by 1 order by 1`,
+  'kansenlijst': `select soort as wat, bool_or((kenmerken ->> 'open')::boolean) as nog_open, to_char(max(gevonden), 'MM-DD') as laatst from agents.kansen group by 1`,
+  'koopintentie': `select 'gemeten' as wat, bool_or(koopintentie > 0) as er_is_interesse from agents.leads`,
   'koers': `select waarde ->> 'fase' as wat, waarde ->> 'koers' as koers, waarde -> 'gewichten' as gewichten from agents.geheugen where sleutel = 'strategie'`,
   'twee cijfers': `select waarde ->> 'op' as op, waarde ->> 'organisatie' as organisatie, waarde ->> 'commercieel' as commercieel from agents.geheugen where sleutel = 'kwaliteit'`,
   'sturen op geld': `select (select jsonb_array_length(waarde -> 'scenarios') from agents.geheugen where sleutel = 'economie') as scenarios, (select waarde ->> 'aannames' from agents.geheugen where sleutel = 'economie') as aannames,

@@ -12,7 +12,7 @@
 |---|---|---|
 | Eén orkestrator, negen agents, één takenlijst | in gebruik | hartslag van GitHub (20:35 UTC) en database (21:07 UTC) op 24 december |
 | Starten zonder mens | in gebruik | klok in Supabase elk uur, GitHub drie keer per dag, Claude één keer per dag |
-| Leads zoeken en onderzoeken | werkt, nog smal | 774 organisaties gevonden, 24 onderzocht, 14 met een route; alleen kinderopvang |
+| Leads zoeken en onderzoeken | werkt, nog smal | veel organisaties gevonden, een klein deel onderzocht; alleen kinderopvang (aantallen staan in /beheer/) |
 | Aanvraag verwerken en mailen | getest, nog niet gebruikt | 0 aanvragen, 0 mails |
 | Experimenten | loopt, nog geen uitslag | te weinig bezoek |
 | Partnerinkomsten ophalen | in gebruik | Daisycon en TradeTracker, elke dag |

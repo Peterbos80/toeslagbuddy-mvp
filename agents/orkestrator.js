@@ -136,9 +136,14 @@ export async function draai(ctx, { maxTaken = 24, maxMs = 12 * 60000, rapport = 
   }
 }
 
-/** Openbaar opdrachtenbord: alleen aantallen en opdrachten zonder namen van organisaties. */
+// Taken die hun reden halen uit leads, bezoek of omzet: daarvan komt alleen de openbare
+// omschrijving (invoer.openbaar) op het bord. Zonder die omschrijving blijft de reden weg.
+const PRIVE_REDEN = /^(kwaliteit|koers|experiment|functie|verbeter|terug|kanaal):/;
+export const openbareReden = (t) => t.invoer?.openbaar || (PRIVE_REDEN.test(t.sleutel || '') ? 'cijfers staan in /beheer/' : t.invoer?.reden || '');
+
+/** Openbaar opdrachtenbord: opdrachten zonder namen van organisaties en zonder cijfers over leads, bezoek of omzet. */
 export function bordMarkdown(stand, nu) {
-  const regel = (t) => `- [ ] \`${veilig(t.sleutel, 200)}\` **${veilig(t.invoer?.titel || t.soort)}**${t.invoer?.reden ? ` (${veilig(t.invoer.reden, 500)})` : ''}${/^https:\/\/github\.com\//.test(t.invoer?.link || '') ? ` [run](${t.invoer.link})` : ''}`;
+  const regel = (t) => `- [ ] \`${veilig(t.sleutel, 200)}\` **${veilig(t.invoer?.titel || t.soort)}**${openbareReden(t) ? ` (${veilig(openbareReden(t), 500)})` : ''}${/^https:\/\/github\.com\//.test(t.invoer?.link || '') ? ` [run](${t.invoer.link})` : ''}`;
   return `Automatisch bijgewerkt door de orkestrator op ${nu.toISOString().slice(0, 16).replace('T', ' ')} UTC. Uitleg: \`docs/agents.md\`.
 
 Laatste run: ${stand.gedaan.length} taken klaar, ${stand.mislukt.length} mislukt.

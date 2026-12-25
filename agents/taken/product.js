@@ -32,7 +32,7 @@ export async function functies({ opslag, lees, nu }) {
   // Hoogstens één functie per maand grondig onder handen, de slechtste eerst
   const zwak = kaart.filter((f) => f.status === 'sluimert' || f.status === 'verbeteren').sort((a, b) => (a.status === 'verbeteren' ? 0 : 1) - (b.status === 'verbeteren' ? 0 : 1) || b.bezoek - a.bezoek)[0];
   const doe = zwak && { sluimert: 'Maak hem beter vindbaar, voeg hem samen met een andere functie of haal hem weg (met doorverwijzing).', verbeteren: `Bekijk hem als nieuwe bezoeker en maak de belofte waar: ${lijst.find((f) => f.id === zwak.id).belofte}` }[zwak.status];
-  const vervolg = zwak ? [taak(`functie:${iso(nu).slice(0, 7)}`, 'product.functie', 6, { titel: `${zwak.naam}: ${zwak.status}`, reden: `${zwak.reden} ${doe}`, functie: zwak.id })] : [];
+  const vervolg = zwak ? [taak(`functie:${iso(nu).slice(0, 7)}`, 'product.functie', 6, { titel: `${zwak.naam}: ${zwak.status}`, reden: `${zwak.reden} ${doe}`, openbaar: doe, functie: zwak.id })] : [];
   const tel = (s) => kaart.filter((f) => f.status === s).length;
   return { samenvatting: `${kaart.length} functies beoordeeld: ${['groeit', 'houden', 'verbeteren', 'krimpt', 'sluimert', 'te-vroeg'].filter(tel).map((s) => `${tel(s)} ${s.replace('-', ' ')}`).join(', ')}.`, nieuw: vervolg.length, vervolg };
 }
@@ -54,7 +54,7 @@ export async function verbeteren({ opslag, lees, nu }) {
     if (bezet.has(k.pagina)) continue;
     const a = kiesAanpak(k.maat, k.pagina, aanpakken, effecten);
     if (!a) continue;
-    vervolg.push(taak(`verbeter:${k.maat}:${a.id}:${k.pagina}`, 'product.verbeteren', Math.min(9, k.punten / 3), { titel: k.titel, reden: `${k.reden}. Aanpak '${a.id}': ${a.doe}`, pagina: k.pagina, maat: k.maat, aanpak: a.id }));
+    vervolg.push(taak(`verbeter:${k.maat}:${a.id}:${k.pagina}`, 'product.verbeteren', Math.min(9, k.punten / 3), { titel: k.titel, reden: `${k.reden}. Aanpak '${a.id}': ${a.doe}`, openbaar: `aanpak '${a.id}': ${a.doe}`, pagina: k.pagina, maat: k.maat, aanpak: a.id }));
   }
   return { samenvatting: vers ? `${vervolg.length} verbeteringen gekozen uit ${(kans.kansen || []).length} kansen (tempo ${lus.perWeek} per week, ruimte voor ${ruimte}).` : 'Nog geen verse metingen om uit te kiezen.', nieuw: vervolg.length, vervolg };
 }
@@ -89,7 +89,7 @@ export async function effect({ opslag, nu }) {
     const slecht = u.uitkomst === 'slechter' || (bijwerking.length > 0 && u.uitkomst !== 'beter');
     effecten.push({ sleutel: t.sleutel, pagina, maat, aanpak, ...u, bijwerking, dagen: venster, op: iso(nu), commit: t.resultaat?.commit || null });
     nieuw++;
-    if (slecht) vervolg.push(taak(`terug:${maat}:${aanpak}:${pagina}`, 'product.terugdraaien', 9, { titel: `Draai terug op ${pagina}: ${titel}`, reden: u.uitkomst === 'slechter' ? `ging van ${pct(u.voor)} naar ${pct(u.na)}` : `bijwerking: ${bijwerking.join(' en ')} werd slechter`, pagina, commit: t.resultaat?.commit || null }));
+    if (slecht) vervolg.push(taak(`terug:${maat}:${aanpak}:${pagina}`, 'product.terugdraaien', 9, { titel: `Draai terug op ${pagina}: ${titel}`, reden: u.uitkomst === 'slechter' ? `ging van ${pct(u.voor)} naar ${pct(u.na)}` : `bijwerking: ${bijwerking.join(' en ')} werd slechter`, openbaar: 'de meting werd slechter na de verandering', pagina, commit: t.resultaat?.commit || null }));
   }
   await opslag.onthoud('effecten', effecten.slice(-120));
   return { samenvatting: nieuw ? `${nieuw} verbeteringen nagemeten: ${effecten.slice(-nieuw).filter((e) => e.uitkomst === 'beter').length} hielpen, ${vervolg.length} worden teruggedraaid.` : 'Geen verbetering die nu nagemeten kan worden.', nieuw, vervolg };

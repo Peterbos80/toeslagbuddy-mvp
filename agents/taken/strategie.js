@@ -74,6 +74,6 @@ export async function strategie(ctx) {
   await opslag.onthoud('strategie', nieuw);
   return {
     samenvatting: `Koers: ${koers.toLowerCase()}. ${nieuw.waarom}${nieuw.uitkomst ? ` Vorige koers (${nieuw.uitkomst.fase}): van ${nieuw.uitkomst.was ?? '?'} naar ${nieuw.uitkomst.nu ?? '?'}.` : ''}`, nieuw: zelfde ? 0 : 1,
-    vervolg: [{ sleutel: `koers:${fase}:${iso(nu).slice(0, 7)}`, soort: 'cijfers.strategie', agent: 'cijfers', uitvoerder: 'claude', prioriteit: 8, invoer: { titel: koers, reden: `${doe}. ${nieuw.waarom}` } }],
+    vervolg: [{ sleutel: `koers:${fase}:${iso(nu).slice(0, 7)}`, soort: 'cijfers.strategie', agent: 'cijfers', uitvoerder: 'claude', prioriteit: 8, invoer: { titel: koers, reden: `${doe}. ${nieuw.waarom}`, openbaar: `${doe}. De zwakste stap is “${f.naam.toLowerCase()}”` } }],
   };
 }

@@ -90,6 +90,6 @@ export async function experiment({ opslag, lees, nu }) {
   const klaar = uit.filter((e) => e.conclusie && e.conclusie !== vorige[e.id]?.conclusie);
   return {
     samenvatting: uit.map((e) => `${e.vraag} ${e.conclusie ? `${e.conclusie}: ${e.resultaat}` : e.resultaat}.`).join(' ').slice(0, 1500), nieuw: klaar.length,
-    vervolg: klaar.filter((e) => e.vervolg).map((e) => ({ sleutel: `experiment:${e.id}`, soort: 'groei.experiment', agent: 'groei', uitvoerder: 'claude', invoer: { titel: e.vervolg, reden: `${e.vraag} ${e.conclusie}: ${e.resultaat}` } })),
+    vervolg: klaar.filter((e) => e.vervolg).map((e) => ({ sleutel: `experiment:${e.id}`, soort: 'groei.experiment', agent: 'groei', uitvoerder: 'claude', invoer: { titel: e.vervolg, reden: `${e.vraag} ${e.conclusie}: ${e.resultaat}`, openbaar: `${e.vraag} ${e.conclusie}` } })),
   };
 }
