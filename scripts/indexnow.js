@@ -2,6 +2,7 @@
 // publicatie. Gebruik:
 //   node scripts/indexnow.js --bewaar oud.json     (vóór de publicatie: huidige stand ophalen)
 //   node scripts/indexnow.js --oud oud.json        (ná de publicatie: verschil melden)
+//   node scripts/indexnow.js --stand vorige.json   (vóór het bouwen: hele stand, voor lastmod in de sitemap)
 // Zonder vorige stand melden we alles één keer. IndexNow vraagt geen account:
 // de sleutel staat als bestand op de site en bewijst dat de melding van ons is.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -13,7 +14,8 @@ const MAX = 10000; // maximum per melding volgens het protocol
 
 export function verschil(oud, nieuw) {
   if (!oud || !Object.keys(oud).length) return Object.keys(nieuw);
-  return Object.keys(nieuw).filter((u) => oud[u] !== nieuw[u]);
+  // Gewijzigd, nieuw én verdwenen: IndexNow neemt ook verwijderde adressen aan, zodat ze sneller uit de index gaan
+  return [...Object.keys(nieuw).filter((u) => oud[u] !== nieuw[u]), ...Object.keys(oud).filter((u) => !(u in nieuw))];
 }
 
 export function bericht(cfg, paden) {
@@ -48,8 +50,12 @@ export async function meld({ cfg = config, oud, haalOp = fetch, wacht = 0 } = {}
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const arg = (naam) => { const i = process.argv.indexOf(naam); return i > -1 ? process.argv[i + 1] : null; };
-  const bewaar = arg('--bewaar');
-  if (bewaar) {
+  const bewaar = arg('--bewaar'), standPad = arg('--stand');
+  if (standPad) {
+    const stand = await haal(`${config.url}/inhoud.json`);
+    if (stand) writeFileSync(standPad, JSON.stringify(stand));
+    console.log(stand ? `Stand van de live site: ${Object.keys(stand.paginas || {}).length} pagina's` : 'Live stand niet bereikbaar: de sitemap krijgt geen datums');
+  } else if (bewaar) {
     const stand = await haal(`${config.url}/inhoud.json`);
     writeFileSync(bewaar, JSON.stringify(stand?.paginas || {}));
     console.log(`Vorige stand: ${Object.keys(stand?.paginas || {}).length} pagina's`);

@@ -33,7 +33,7 @@ before(async () => { db = await nieuweDb(); opslag = maakOpslag((q) => db.sql(q)
 
 test('eerste run: alle agents werken samen, van doelgroep tot voorstel en weekrapport', async () => {
   await db.sql(`insert into public.berichten (soort, onderwerp, email, naam, tekst) values ('pilot', 'Pilot hulpverleners', 'karin@bureau.nl', 'Karin', E'Organisatie of praktijk: Bureau Helder\\nCliënten: 40')`);
-  const stand = await draai(ctx(), { maxTaken: 40 });
+  const stand = await draai(ctx(), { maxTaken: 50 });
   assert.deepEqual(stand.mislukt, []);
   const soorten = new Set(stand.gedaan.map((g) => g.soort));
   for (const s of Object.keys(TAKEN)) assert.ok(soorten.has(s), `${s} is uitgevoerd`);

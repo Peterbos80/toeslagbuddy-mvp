@@ -1,12 +1,12 @@
 {
- "bijgewerkt": "2026-12-24",
- "uitleg": "Alle wegen waarlangs bezoekers en organisaties binnenkomen. stand: aan (agents doen het), eigenaar (mag alleen als de eigenaar het zelf doet of goedkeurt) of nee. conversie en schaal 1-5, uren = tijd van de eigenaar per maand, bezoek = aanname voor het aantal bezoeken per maand na zes maanden [laag, hoog]. De groeiagent telt het echte bezoek erbij.",
+ "bijgewerkt": "2026-12-25",
+ "uitleg": "Alle wegen waarlangs bezoekers en organisaties binnenkomen. stand: aan (agents doen het), eigenaar (mag alleen als de eigenaar het zelf doet of goedkeurt) of nee. conversie en schaal 1-5, uren = tijd van de eigenaar per maand, bezoek = aanname voor het aantal bezoeken per maand na zes maanden [laag, hoog]. De groeiagent telt het echte bezoek erbij. prioriteit P0 (eerst) tot P3 (bewust later); alle kanalen zijn gratis.",
  "kanalen": [
   {
    "id": "zoeken",
-   "naam": "Google, Bing en AI-zoekmachines",
+   "naam": "Google, Bing en andere zoekmachines",
    "hoe": "Pagina's die een vraag beantwoorden, elke dag bijgewerkt en aangemeld",
-   "bronnen": "^(google|bing|duckduckgo|ecosia|chatgpt|perplexity|gemini|copilot|claude)$",
+   "bronnen": "^(google|bing|duckduckgo|ecosia)$",
    "stand": "aan",
    "conversie": 4,
    "schaal": 5,
@@ -16,7 +16,25 @@
     2000,
     12000
    ],
-   "recht": "Geen toestemming nodig"
+   "recht": "Geen toestemming nodig",
+   "prioriteit": "P0"
+  },
+  {
+   "id": "ai-zoeken",
+   "naam": "AI-zoekmachines (ChatGPT, Gemini, Copilot, Perplexity)",
+   "hoe": "Dezelfde pagina's, open voor hun robots, met bron en datum. Er bestaat geen truc die een vermelding garandeert",
+   "bronnen": "^(chatgpt|perplexity|gemini|copilot|claude)$",
+   "stand": "aan",
+   "conversie": 4,
+   "schaal": 4,
+   "uren": 0,
+   "weken": 16,
+   "bezoek": [
+    50,
+    1500
+   ],
+   "recht": "Geen toestemming nodig",
+   "prioriteit": "P1"
   },
   {
    "id": "rekenhulp",
@@ -32,7 +50,8 @@
     100,
     1500
    ],
-   "recht": "Organisatie kiest zelf"
+   "recht": "Organisatie kiest zelf",
+   "prioriteit": "P1"
   },
   {
    "id": "wordpress",
@@ -52,7 +71,8 @@
    "besluit": {
     "vraag": "Mag de rekenhulp ook in de officiële WordPress-winkel staan?",
     "toelichting": "Daar zoeken websites zelf naar een rekenhulp. Het is gratis en kost jou één keer ongeveer 15 minuten: een account maken op wordpress.org en het bestand uploaden. Claude zet alles klaar."
-   }
+   },
+   "prioriteit": "P1"
   },
   {
    "id": "doorgeven",
@@ -68,13 +88,14 @@
     20,
     300
    ],
-   "recht": "Bezoeker kiest zelf"
+   "recht": "Bezoeker kiest zelf",
+   "prioriteit": "P1"
   },
   {
    "id": "mail",
-   "naam": "Herinneringen per mail",
-   "hoe": "Mensen melden zich zelf aan voor een seintje",
-   "bronnen": "^(mail|herinnering|brevo)$",
+   "naam": "Herinneringen per mail en in de agenda",
+   "hoe": "Mensen melden zich zelf aan voor een seintje of zetten de betaaldata in hun agenda",
+   "bronnen": "^(mail|herinnering|brevo|agenda)$",
    "stand": "aan",
    "conversie": 5,
    "schaal": 4,
@@ -84,23 +105,59 @@
     20,
     300
    ],
-   "recht": "Alleen met dubbele aanmelding"
+   "recht": "Alleen met dubbele aanmelding",
+   "prioriteit": "P1"
   },
   {
    "id": "social",
-   "naam": "Instagram, Facebook en YouTube",
-   "hoe": "Elke week automatisch berichten en korte video's",
-   "bronnen": "^(instagram|facebook|youtube|tiktok|linkedin|x)$",
-   "stand": "aan",
+   "naam": "Instagram en Facebook",
+   "hoe": "De agent maakt elke dag een bericht klaar; plaatsen kan pas als de eigenaar één keer de sleutels van Meta invult",
+   "bronnen": "^(instagram|facebook)$",
+   "stand": "eigenaar",
    "conversie": 2,
    "schaal": 4,
    "uren": 0,
+   "weken": 10,
+   "bezoek": [
+    20,
+    400
+   ],
+   "recht": "Eigen kanaal; de sleutels zijn van de eigenaar",
+   "prioriteit": "P2"
+  },
+  {
+   "id": "youtube",
+   "naam": "YouTube",
+   "hoe": "De uitlegvideo's van de site ook op een eigen kanaal; ze zijn vindbaar in Google en YouTube",
+   "bronnen": "^youtube$",
+   "stand": "eigenaar",
+   "conversie": 3,
+   "schaal": 4,
+   "uren": 0.5,
+   "weken": 12,
+   "bezoek": [
+    20,
+    500
+   ],
+   "recht": "Eigen kanaal; uploaden doet de eigenaar",
+   "prioriteit": "P2"
+  },
+  {
+   "id": "linkedin",
+   "naam": "LinkedIn",
+   "hoe": "Af en toe een bericht voor hulpverleners en gemeenten over een nieuw hulpmiddel",
+   "bronnen": "^linkedin$",
+   "stand": "eigenaar",
+   "conversie": 4,
+   "schaal": 2,
+   "uren": 0.5,
    "weken": 8,
    "bezoek": [
-    50,
-    800
+    10,
+    150
    ],
-   "recht": "Eigen kanalen"
+   "recht": "Eigen profiel; geen automatische berichten",
+   "prioriteit": "P2"
   },
   {
    "id": "andere-sites",
@@ -116,7 +173,8 @@
     100,
     1000
    ],
-   "recht": "Persoonlijk vragen mag; geen bulkmail"
+   "recht": "Persoonlijk vragen mag; geen bulkmail",
+   "prioriteit": "P1"
   },
   {
    "id": "branche",
@@ -132,7 +190,8 @@
     0,
     500
    ],
-   "recht": "Persoonlijk contact door de eigenaar"
+   "recht": "Persoonlijk contact door de eigenaar",
+   "prioriteit": "P2"
   },
   {
    "id": "telefoon",
@@ -148,7 +207,8 @@
     0,
     100
    ],
-   "recht": "Alleen rechtspersonen, nooit automatisch"
+   "recht": "Alleen rechtspersonen, nooit automatisch",
+   "prioriteit": "P2"
   },
   {
    "id": "forums",
@@ -164,7 +224,42 @@
     50,
     500
    ],
-   "recht": "Regels van het forum; geen automatische berichten"
+   "recht": "Regels van het forum; geen automatische berichten",
+   "prioriteit": "P2"
+  },
+  {
+   "id": "pinterest",
+   "naam": "Pinterest",
+   "hoe": "Overzichten als plaatje, bijvoorbeeld de betaaldata",
+   "bronnen": "^pinterest$",
+   "stand": "nee",
+   "conversie": 1,
+   "schaal": 3,
+   "uren": 1,
+   "weken": 16,
+   "bezoek": [
+    0,
+    0
+   ],
+   "recht": "Mag wel, maar weinig Nederlands bereik over geldzaken: bewust later",
+   "prioriteit": "P3"
+  },
+  {
+   "id": "tiktok",
+   "naam": "TikTok en X",
+   "hoe": "Korte video's of berichten",
+   "bronnen": "^(tiktok|x)$",
+   "stand": "nee",
+   "conversie": 1,
+   "schaal": 4,
+   "uren": 2,
+   "weken": 8,
+   "bezoek": [
+    0,
+    0
+   ],
+   "recht": "Automatisch plaatsen vraagt een goedgekeurde app of een betaald pakket: bewust later",
+   "prioriteit": "P3"
   },
   {
    "id": "advertenties",
@@ -180,7 +275,8 @@
     0,
     0
    ],
-   "recht": "Mag wel, maar kost geld: uitgesloten door de eigenaar"
+   "recht": "Mag wel, maar kost geld: uitgesloten door de eigenaar",
+   "prioriteit": "P3"
   },
   {
    "id": "bulkmail",
@@ -196,7 +292,8 @@
     0,
     0
    ],
-   "recht": "Verboden zonder toestemming (Telecommunicatiewet artikel 11.7)"
+   "recht": "Verboden zonder toestemming (Telecommunicatiewet artikel 11.7)",
+   "prioriteit": "P3"
   }
  ]
 }

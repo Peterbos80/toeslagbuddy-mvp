@@ -1396,3 +1396,9 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 [data-samen] .mb-veld { align-content: start; }
 [data-samen] .mb-veld.breed { grid-column: 1 / -1; }
 @media (max-width: 480px) { [data-samen-uit] th, [data-samen-uit] td { padding-inline: 8px; } }
+
+/* Lees ook: rustige lijst met de logische volgende vraag */
+.lees-ook { margin-top: 34px; padding: 18px 22px; border: 1px solid var(--lijn); border-radius: 16px; }
+.lees-ook h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.lees-ook ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.lees-ook a { display: inline-block; padding: 6px 0; font-weight: 600; }

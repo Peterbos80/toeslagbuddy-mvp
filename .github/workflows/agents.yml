@@ -78,6 +78,8 @@ jobs:
           TRADETRACKER_CUSTOMER_ID: ${{ secrets.TRADETRACKER_CUSTOMER_ID }}
           TRADETRACKER_PASSPHRASE: ${{ secrets.TRADETRACKER_PASSPHRASE }}
           TRADETRACKER_SITE_ID: ${{ secrets.TRADETRACKER_SITE_ID }}
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node agents/draai.js ${{ inputs.rapport && '--rapport' || '' }}
       # Is de code van de agents veranderd, dan krijgt Supabase vanzelf de nieuwe versie

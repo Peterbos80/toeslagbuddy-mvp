@@ -56,7 +56,7 @@ test('verificatie: alleen een nette code komt in de pagina', () => {
 
 test('IndexNow: alleen gewijzigde pagina’s, met sleutel en host; niets doen zonder wijziging', async () => {
   assert.deepEqual(verschil(null, { '/': 'a', '/x/': 'b' }), ['/', '/x/']);
-  assert.deepEqual(verschil({ '/': 'a', '/x/': 'b', '/weg/': 'c' }, { '/': 'a', '/x/': 'B', '/nieuw/': 'd' }), ['/x/', '/nieuw/']);
+  assert.deepEqual(verschil({ '/': 'a', '/x/': 'b', '/weg/': 'c' }, { '/': 'a', '/x/': 'B', '/nieuw/': 'd' }), ['/x/', '/nieuw/', '/weg/'], 'ook verdwenen pagina\'s');
   assert.deepEqual(bericht(cfg, ['/x/']), { host: 'www.voorbeeld.example', key: 'a1b2c3d4e5f60718', keyLocation: 'https://www.voorbeeld.example/a1b2c3d4e5f60718.txt', urlList: ['https://www.voorbeeld.example/x/'] });
   const log = [];
   const haalOp = async (url, opties = {}) => {

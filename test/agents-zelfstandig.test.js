@@ -133,7 +133,7 @@ test('twee startpunten: zwaar werk alleen op GitHub, klantwerk ook in de databas
   // De Edge Function heeft geen gebouwde site, geen GitHub en geen affiliate-sleutels: wie dat gebruikt, moet op GitHub staan
   for (const f of readdirSync(new URL('../agents/taken/', import.meta.url))) {
     const code = readFileSync(new URL(`../agents/taken/${f}`, import.meta.url), 'utf8');
-    for (const m of code.matchAll(/export async function (\w+)\(\{([^}]*)\}/g)) if (/\b(html|bestaat|github|tradetracker|haal)\b/.test(m[2])) {
+    for (const m of code.matchAll(/export async function (\w+)\(\{([^}]*)\}/g)) if (/\b(html|bestaat|github|tradetracker|haal|web|zoekbron)\b/.test(m[2])) {
       const soort = Object.keys(TAKEN).find((k) => k.endsWith(`.${m[1]}`) && (f.startsWith(k.split('.')[0]) || !Object.keys(AGENTS).some((a) => f === `${a}.js`)));
       assert.ok(!soort || ALLEEN_GITHUB.includes(soort), `${f}: ${m[1]}`);
     }

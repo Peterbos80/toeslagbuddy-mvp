@@ -271,7 +271,7 @@ test('R9: alleen netwerkstemmen: voorleesknop verborgen, persona met alleen onde
   await p.locator('button[type=submit]').click();
   await p.waitForSelector('[data-uitleg] .speler');
   assert.equal(await p.locator('[data-uitleg] [data-geluid]').count(), 0, 'geen geluidsknop');
-  await p.click('[data-uitleg] [data-start]', { force: true });
+  await p.click('[data-uitleg] [data-start]'); // een echte klik: wacht tot de knop stilstaat en raakbaar is
   await p.waitForFunction(() => /^1\//.test(document.querySelector('[data-uitleg] .speler-teller')?.textContent || ''));
   assert.match((await p.locator('[data-uitleg] .speler-tekstversie').textContent()).replace(/\s+/g, ' '), /€ 140 per maand/);
   await ctx.close();

@@ -307,6 +307,28 @@ function economie(e, tegel, pct) {
       tegel('Werk dat lukt (28 dagen)', pct(k.succes), `${k.klaar} klaar, ${k.mislukt} mislukt`), tegel('Beschikbaar', pct(k.beschikbaar), 'geplande starts die lukten'), tegel('Jouw hulp nodig', `${k.antwoorden}×`, `${k.vragen} ${k.vragen === 1 ? 'vraag' : 'vragen'} open`)),
     k.agents?.length ? scrollVak('Bijdrage per agent', tabel(['Agent', 'Klaar', 'Mislukt', 'Minuten', 'Levert op'], k.agents.map((a) => [AGENT_NAAM[a.agent] || a.agent, String(a.klaar), String(a.mislukt), String(a.minuten ?? 0).replace('.', ','), a.bijdrage === null ? a.wat : `${a.bijdrage} ${a.wat}`]), 'Bijdrage per agent in 28 dagen')) : null);
 }
+// Groei: worden we gevonden, komen er meer mensen, doen ze iets en levert het iets op?
+function groei(s, tegel, pct) {
+  const b = s.bereik;
+  if (!b?.bereik) return null;
+  const n = (x) => (x === null || x === undefined ? '–' : Number(x).toLocaleString('nl-NL'));
+  const was = (p) => (!p ? 'nog niet gekoppeld' : p.voor === null || p.voor === undefined ? 'vergelijken kan na 50 dagen tellen' : `was ${n(p.voor)}`);
+  const t = (naam, p, uitleg) => tegel(naam, p ? n(p.nu) : '–', uitleg || was(p)), v = b.vindbaar, i = b.betrokken, c = b.commercieel;
+  const blok = (naam, ...tegels) => [el('h4', {}, naam), el('div', { class: 'tegels' }, ...tegels)];
+  const mis = (s.controles || []).filter((x) => !x.ok);
+  return el('details', { 'data-groei': '', open: '' }, el('summary', {}, 'Groei: vinden mensen ons?'),
+    el('p', { class: 'subtiel' }, `Laatste 28 dagen tegen de 28 dagen ervoor. Bijgewerkt op ${datumNl(b.op)}.`),
+    b.zelf?.length ? el('div', { 'data-zelf': '' }, el('h4', {}, 'Dit kun alleen jij'), el('ul', {}, ...b.zelf.map((x) => el('li', {}, veiligeUrl(x.waar) ? el('a', { href: x.waar, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${x.wat} (nieuw venster)` }, x.wat) : x.wat, `. ${x.hoe} ${x.waarom}`)))) : null,
+    ...blok('Bereik', t('Bezoeken', b.bereik.bezoek), t('Getoond in Google en Bing', b.bereik.vertoningen), tegel('Websites die naar ons linken', n(b.bereik.sites), b.bereik.nieuweSites?.length ? `${b.bereik.nieuweSites.length} nieuw` : 'in 56 dagen'), t('Uit sociale media', b.bereik.social)),
+    ...blok('Vindbaarheid', t('Klikken uit zoekmachines', v.klikken), tegel('Gemiddelde plek in Google', v.positie === null ? '–' : String(v.positie).replace('.', ','), v.top10 === null ? 'nog niet gekoppeld' : `${n(v.top10)} zoekvragen in de top 10`), tegel('Pagina\'s in Google', v.index ? `${n(v.index.goed)} van ${n(v.index.totaal)}` : '–', v.index ? 'elke week nagekeken' : 'nog niet gekoppeld'), t('Bezoek uit AI-zoekmachines', v.ai, v.aiGoogle ? `${n(v.aiGoogle.vertoningen)} keer in AI-antwoorden van Google` : null), tegel('Controles op de site', v.controles ? `${v.controles.goed} van ${v.controles.totaal}` : '–', mis.length ? mis.map((x) => x.wat.toLowerCase()).join(', ') : 'alles goed')),
+    ...blok('Betrokkenheid', tegel('Pagina\'s per bezoek', i.perBezoek === null ? '–' : String(i.perBezoek).replace('.', ',')), t('Echt gelezen', i.gelezen), t('Rekenhulp begonnen', i.starten), t('Terug via mail, agenda of delen', i.terug), tegel('Snel geladen', pct(i.snel), i.snel === null ? 'te weinig metingen' : 'binnen 2,5 seconde')),
+    ...blok('Opbrengst', t('Klikken op partners', c.partner), tegel('Verkopen', n(c.conversies)), tegel('Commissie', centen(c.commissie.nu), `was ${centen(c.commissie.voor)}`)),
+    b.groepen?.length ? tabel(['Herkomst', 'Bezoek', 'Ervoor', 'Rekent', 'Partnerklik'], b.groepen.map((g) => [g.naam, n(g.nu), n(g.voor), n(g.rekent), n(g.partner)]), 'Waar bezoekers vandaan komen') : null,
+    s.zoekvragen?.length ? scrollVak('Zoekvragen', tabel(['Zoekvraag', 'Pagina', 'Getoond', 'Klikken', 'Plek'], s.zoekvragen.map((z) => [z.zoekvraag, z.pagina || '–', n(z.vertoningen), n(z.klikken), z.positie === null ? '–' : String(z.positie).replace('.', ',')]), 'Meest getoonde zoekvragen')) : null,
+    s.zoekkansen?.length ? scrollVak('Zoekkansen', tabel(['Kans', 'Waarom', 'Score', 'Zekerheid'], s.zoekkansen.map((k) => [k.titel, k.reden, String(k.totaal), k.aanname ? 'aanname' : 'gemeten']), 'Kansen op volgorde: half dringend, half gewogen op zeven punten')) : null,
+    v.index?.niet?.length ? el('p', {}, `Nog niet in Google: ${v.index.niet.map((x) => x.pagina).join(', ')}.`) : null,
+    b.groeit?.length || b.daalt?.length ? el('p', {}, `${b.groeit?.length ? `Groeit: ${b.groeit.map((x) => x.pagina).join(', ')}. ` : ''}${b.daalt?.length ? `Daalt: ${b.daalt.map((x) => x.pagina).join(', ')}.` : ''}`) : null);
+}
 function organisatie(s) {
   if (!s) return [];
   const uur = (t) => (t ? (Date.now() - new Date(t)) / 3600000 : null);
@@ -323,6 +345,7 @@ function organisatie(s) {
       tegel('Verwacht per jaar', o.verwacht?.soort === 'hypothese' ? `${euroNl(o.verwacht.laag)} – ${euroNl(o.verwacht.hoog)}` : 'te vroeg', o.verwacht?.soort === 'hypothese' ? 'hypothese' : 'te weinig gegevens'), k ? tegel('Organisatie', `${komma(k.organisatie)} van 10`, 'techniek en veiligheid') : null, k ? tegel('Commercieel', `${komma(k.commercieel)} van 10`, 'klanten en omzet') : null) : null,
     s.strategie ? el('p', { 'data-koers': '' }, el('strong', {}, `Koers: ${s.strategie.koers}. `), s.strategie.waarom) : null,
     t?.fasen ? el('details', {}, el('summary', {}, 'Van kans tot klant'), tabel(['Fase', 'Aantal', 'Gaat door', 'Streven', 'Zekerheid'], t.fasen.map((f) => [f.naam, String(f.aantal), pct(f.conversie), pct(f.norm), f.soort || '–']), 'Van kans tot klant')) : null,
+    groei(s, tegel, pct),
     economie(s.economie, tegel, pct),
     s.betalen?.length ? el('details', { 'data-betalen': '' }, el('summary', {}, 'Betaalt iemand hiervoor?'), tabel(['Doelgroep', 'Zekerheid', 'Waarom'], s.betalen.map((b) => [b.naam, TREDE[b.trede] || b.trede, b.waarom]), 'Betalingsbereidheid per doelgroep')) : null,
     s.kanalen?.length ? el('details', { 'data-kanalen': '' }, el('summary', {}, `Kanalen (${s.kanalen.filter((x) => x.stand === 'aan').length} aan)`), scrollVak('Kanalen', tabel(['Kanaal', 'Bezoek (28 dagen)', 'Rekent', 'Partnerklik', 'Verwacht per maand', 'Jouw tijd', 'Mag dit?', 'Oordeel'], s.kanalen.map((x) => [x.naam, String(x.bezoek), String(x.gebruikt), String(x.partner), x.stand === 'nee' ? '–' : `${centen(x.perMaand)} (aanname)`, x.uren ? `${x.uren} uur per maand` : 'geen', x.recht, x.oordeel]), 'Bezoek en waarde per kanaal'))) : null,

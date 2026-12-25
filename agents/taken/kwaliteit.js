@@ -33,7 +33,7 @@ export const cijfers = (themas) => ({ organisatie: gem(themas.filter((t) => t.so
 
 export async function kwaliteit({ opslag, nu }) {
   const een = async (q) => (await opslag.sql(q))[0];
-  const g = Object.fromEntries(await Promise.all(['trechter', 'strategie', 'gebruik', 'experimenten', 'dekking', 'omzet', 'hartslag', 'ontbreekt', 'kwaliteit', 'pauze', 'kanalen', 'economie', 'betalen'].map(async (k) => [k, await opslag.geheugen(k)])));
+  const g = Object.fromEntries(await Promise.all(['trechter', 'strategie', 'gebruik', 'experimenten', 'dekking', 'omzet', 'hartslag', 'ontbreekt', 'kwaliteit', 'pauze', 'kanalen', 'economie', 'betalen', 'vindbaar', 'zoekdata'].map(async (k) => [k, await opslag.geheugen(k)])));
   const t = await een(`select count(*) filter (where status = 'klaar')::int as klaar, count(*) filter (where status = 'mislukt')::int as mislukt, count(distinct soort) filter (where status = 'klaar')::int as soorten,
     (select count(*)::int from agents.taken where status = 'open' and uitvoerder = 'automaat' and niet_voor < now() - interval '4 days') as oud, (select count(*)::int from agents.taken where status = 'open' and uitvoerder = 'claude' and deadline < current_date) as telaat,
     (select count(distinct (op at time zone 'Europe/Amsterdam')::date)::int from agents.logboek where op > now() - interval '14 days') as dagen from agents.taken where uitvoerder = 'automaat' and afgerond > now() - interval '7 days'`);
@@ -60,6 +60,7 @@ export async function kwaliteit({ opslag, nu }) {
     [2, 'Elke dag zelf gestart', t.dagen >= 14 ? true : null, `${t.dagen} van de laatste 14 dagen`], [2, 'Alle soorten werk lopen', t.soorten >= 15, `${t.soorten} soorten in een week`],
     [3, 'Doorlopend nieuwe kansen', k.vers >= 3, `${k.vers} nieuw in 30 dagen`], [3, 'Kansen uit verschillende bronnen', k.bronnen >= 3 ? true : k.bronnen ? null : false, `${k.bronnen} soorten`],
     [4, 'Meer dan één doelgroep', l.segmenten >= 3, `${l.segmenten} doelgroepen`], [4, 'Genoeg onderzocht', l.onderzocht >= 100, `${l.onderzocht} van ${l.n}`], [4, 'Bron bij elke lead', l.zonderbron === 0, `${l.zonderbron} zonder bron`], [4, 'Koopintentie bekend', l.intentie > 0 ? true : null, `${l.intentie} organisaties`],
+    [5, 'Live site in orde voor zoekmachines', g.vindbaar?.controles ? g.vindbaar.controles.every((x) => x.ok) : null, g.vindbaar?.controles ? g.vindbaar.controles.filter((x) => !x.ok).map((x) => x.wat.toLowerCase()).join(', ') || `${g.vindbaar.controles.length} controles goed` : 'nog niet gecontroleerd'], [5, 'Zoekcijfers van Google of Bing', g.zoekdata?.google || g.zoekdata?.bing ? true : null, g.zoekdata?.google || g.zoekdata?.bing ? 'gekoppeld' : 'nog niet gekoppeld'],
     [5, 'Bezoekers uit zoekmachines', b.zoek > 0 ? true : null, `${b.zoek} dagen met bezoek uit een zoekmachine`], [5, 'Genoeg bezoek om van te leren', b.bezoek >= 1000 ? true : null, `${b.bezoek} bezoeken in 28 dagen`],
     [6, 'Elke aanvraag binnen vier uur verwerkt', v.aanvragen ? v.onverwerkt === 0 : null, `${v.onverwerkt} van ${v.aanvragen} te laat`], [6, 'Er zijn klanten', klanten > 0 ? true : null, `${klanten} klanten`],
     [7, 'Partner voor de meeste onderwerpen', (g.dekking?.heeft || []).length >= 5, `${(g.dekking?.heeft || []).length} onderwerpen`], [7, 'Contact met een partner', l.partners > 0 ? true : null, `${l.partners} in gesprek`],

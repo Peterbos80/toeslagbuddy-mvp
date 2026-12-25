@@ -117,8 +117,8 @@ export const hulpverlenersPagina = {
   kort: 'Voor hulpverleners',
   afgeschermd: true,
   zonderZij: true, // de zijbalk gaat over de bezoeker zelf, niet over cliënten
-  title: 'Toeslagen van je cliënten controleren: gratis voor hulpverleners',
-  description: 'Mist je cliënt een toeslag, of dreigt een terugbetaling? Zie in een minuut wat klopt, wat je moet doen en wat je in het dossier zet. Voor bewindvoerders en budgetcoaches.',
+  title: 'Toeslagen van je cliënten controleren, gratis',
+  description: 'Mist je cliënt een toeslag, of dreigt een terugbetaling? Zie in een minuut wat klopt en wat je moet doen. Voor bewindvoerders en budgetcoaches.',
   h1: 'Mist je cliënt geld, of dreigt een terugbetaling?',
   intro: 'Vul de situatie van je cliënt in. Je ziet wat klopt, wat je moet doen en wat je in het dossier zet. Gratis, voor bewindvoerders, budgetcoaches, schuldhulpverleners en maatschappelijk werkers.',
   script: ['pro-app.js'],

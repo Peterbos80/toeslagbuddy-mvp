@@ -22,10 +22,11 @@ import { trechter, strategie } from './taken/strategie.js';
 import { kwaliteit } from './taken/kwaliteit.js';
 import { economie } from './taken/economie.js';
 import { kanalen } from './taken/kanalen.js';
+import { vindbaarheid, zoekdata, bereik } from './taken/vindbaar.js';
 
-const cijfers = { ...meten, inzichten, trechter, strategie, economie, betalen: markt.betalen };
+const cijfers = { ...meten, inzichten, trechter, strategie, economie, zoekdata, bereik, betalen: markt.betalen };
 
-const MODULES = { markt: { ...markt, kansen }, leads, groei: { ...groei, kanalen }, verkoop: { ...verkoop, gebruik }, partners, cijfers, product, techniek: { ...techniek, kwaliteit } };
+const MODULES = { markt: { ...markt, kansen }, leads, groei: { ...groei, kanalen }, verkoop: { ...verkoop, gebruik }, partners, cijfers, product, techniek: { ...techniek, kwaliteit, vindbaarheid } };
 export const uitvoerderVan = (soort) => { const [a, t] = soort.split('.'); return MODULES[a]?.[t]; };
 const VERZAMELEN = ['leads.zoeken', 'leads.verrijken', 'leads.actualiseren'];
 

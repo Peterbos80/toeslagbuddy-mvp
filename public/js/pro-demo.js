@@ -343,6 +343,18 @@ const FUNCTIES = {
         strategie: { koers: 'Gevonden worden in plaats van bellen', waarom: 'De zwakste stap is “interesse getoond”: 1 van 40 (3%), streven 10%.' },
         trechter: { fasen: [{ naam: 'Kansen ontdekt', aantal: 12 }, { naam: 'Gekwalificeerd', aantal: 40, conversie: 0.4, norm: 0.3, soort: 'meting' }, { naam: 'Interesse getoond', aantal: 1, conversie: 0.025, norm: 0.1, soort: 'meting' }] },
         kwaliteit: { organisatie: 8.1, commercieel: 5.2, themas: [{ naam: 'Toezicht', soort: 'organisatie', score: 9, controles: [{ wat: 'Weekrapport verstuurd', ok: true, bewijs: '1 in acht dagen' }, { wat: 'Er zijn klanten', ok: null, bewijs: '0 klanten' }] }] },
+        bereik: {
+          op: '2026-12-25', dagen: 60, vergelijken: true,
+          bereik: { vertoningen: { nu: 12400, voor: 3100 }, bezoek: { nu: 420, voor: 150 }, sites: 6, nieuweSites: ['wijkteam-voorbeeld.nl'], social: { nu: 0, voor: 0 } },
+          vindbaar: { klikken: { nu: 310, voor: 90 }, positie: 14.2, top10: 38, index: { goed: 61, totaal: 74, niet: [{ pagina: '/voorbeeld/', status: 'Gevonden' }] }, bingIndex: null, ai: { nu: 11, voor: 2 }, aiGoogle: null, controles: { goed: 6, totaal: 7 } },
+          betrokken: { weergaven: { nu: 900, voor: 300 }, perBezoek: 2.1, gelezen: { nu: 130, voor: 40 }, starten: { nu: 96, voor: 30 }, terug: { nu: 14, voor: 3 }, agenda: { nu: 5, voor: 0 }, snel: 0.94 },
+          commercieel: { partner: { nu: 9, voor: 2 }, conversies: 1, commissie: { nu: 12.5, voor: 0 }, perPagina: [] },
+          groepen: [{ id: 'zoeken', naam: 'Zoekmachines', nu: 310, voor: 90, rekent: 70, partner: 7 }, { id: 'ai', naam: 'AI-zoekmachines', nu: 11, voor: 2, rekent: 4, partner: 0 }],
+          groeit: [{ pagina: '/toeslagpartner/', nu: 80, voor: 12 }], daalt: [], vragen: [], zelf: [{ wat: 'Koppel Bing Webmaster Tools', waar: 'https://www.bing.com/webmasters/', hoe: 'Volg stap 2.', waarom: 'Bing levert ook antwoorden van Copilot.' }], gepubliceerd: [], bijgewerkt: [],
+        },
+        controles: [{ id: 'https', wat: 'http stuurt door naar https', ok: false, bewijs: 'status 200' }],
+        zoekvragen: [{ bron: 'google', zoekvraag: 'zorgtoeslag 2027 <b>', pagina: '/zorgtoeslag-berekenen/', klikken: 12, vertoningen: 900, positie: 8.4, vertoningen_voor: 100 }],
+        zoekkansen: [{ titel: 'Beantwoord “toeslagpartner samenwonen” duidelijker', reden: 'plek 11, 240 keer getoond', score: 78, dringend: 80, totaal: 79, criteria: {}, aanname: false }],
         economie: {
           doel: 20000, aannames: 9, gemeten: {}, nu: null,
           scenarios: [['conservatief', 1.44, null, 112, 5, 1328704, 450, 10.4, 298], ['realistisch', 15, 111112, 67, 20, 77778, 1200, 1.95, 253], ['ambitieus', 73.28, 22744, 34, 35, 0, 3000, 0.74, 328]].map(([naam, per1000, alleenBezoek, alleenOrganisaties, organisaties, bezoek, ltv, uren, perUur]) => ({ naam, per1000, alleenBezoek, alleenOrganisaties, mix: { organisaties, bezoek }, ltv, cac: { euro: 0, uren }, perUur })),

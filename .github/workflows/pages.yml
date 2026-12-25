@@ -56,7 +56,12 @@ jobs:
       - name: Beoordelingen ophalen (mag mislukken; dan staat er geen score op de site)
         run: node scripts/beoordelingen.js
         continue-on-error: true
+      - name: Stand van de live site ophalen (voor een eerlijke wijzigingsdatum in de sitemap)
+        run: node scripts/indexnow.js --stand "$RUNNER_TEMP/vorige.json"
+        continue-on-error: true
       - name: De echte site bouwen (met Supabase)
+        env:
+          TB_VORIGE: ${{ runner.temp }}/vorige.json
         run: |
           mv dist/social "$RUNNER_TEMP/social"
           node build.js

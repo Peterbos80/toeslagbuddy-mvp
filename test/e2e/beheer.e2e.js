@@ -62,6 +62,10 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.match(geld, /Wat is er nodig voor € 20\.000 per jaar/);
   assert.match(geld.replace(/\s+/g, ' '), /realistisch.*€ 15,00.*111\.112.*20 organisaties en 77\.778 bezoeken/i);
   assert.match(await p.locator('[data-kanalen]').textContent(), /Verboden zonder toestemming/);
+  // Groei: vier blokken, wat alleen de eigenaar kan, en zoekvragen als tekst
+  const groei = await tekst(p.locator('[data-groei]'));
+  assert.match(groei, /Dit kun alleen jij.*Koppel Bing Webmaster Tools.*Bereik.*420.*was 150.*Vindbaarheid.*14,2.*38 zoekvragen in de top 10.*61 van 74.*AI-zoekmachines.*6 van 7.*Betrokkenheid.*94%.*Opbrengst.*€ 12,50/);
+  assert.match(await p.locator('[data-groei]').textContent(), /zorgtoeslag 2027 <b>.*Beantwoord .*gemeten.*Nog niet in Google: \/voorbeeld\/.*Groeit: \/toeslagpartner\//s);
   assert.match(await p.locator('[data-betalen]').textContent(), /Interesse getoond/);
   for (const d of await org.locator('details').all()) await d.locator('summary').click();
   assert.match(await tekst(org), /Interesse getoond ?1 ?3% ?10% ?meting.*Gemeente Voorbeeld <b>.*Volgende stap: Bied.*Dagelijkse werksessie.*loopt nog.*✓ Weekrapport verstuurd/);

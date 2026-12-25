@@ -29,7 +29,7 @@ export const organisatiePaginas = [
     slug: '/voor-organisaties/',
     sectie: 'pro',
     kort: 'Voor organisaties',
-    title: 'Toeslagen-rekentool voor je website: gratis voor organisaties',
+    title: 'Gratis toeslagen-rekentool voor je eigen website',
     description: 'Gratis rekenhulpen voor toeslagen op de website van je gemeente, woningcorporatie, school, werkgever of kinderopvang. Eén regel code, geen cookies.',
     h1: 'Help je bezoekers aan hun toeslagen, op je eigen website',
     intro: 'Voor gemeenten, woningcorporaties, scholen, werkgevers en kinderopvang. Je plakt één regel code en bezoekers zien meteen waar ze misschien recht op hebben. Gratis.',

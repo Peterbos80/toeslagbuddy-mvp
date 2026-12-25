@@ -16,7 +16,7 @@ import { pagesEn } from './src/site/pages-en.js';
 import { koppel } from './src/site/talen.js';
 import { forms } from './src/site/forms.js';
 import { layout, configJson, advertentie, nieuwsbrief, esc, icoon, partnerBlok, uitlegVideo } from './src/site/layout.js';
-import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig } from './src/site/vindbaar.js';
+import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig, inhoudAfdruk, wijzigingsdatums } from './src/site/vindbaar.js';
 import { teksten } from './src/i18n/i18n.js';
 import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
 import { kinderopvangWidget } from './src/site/organisaties.js';
@@ -254,6 +254,42 @@ function verdienHtml(page, body) {
   return partner + kruis;
 }
 
+// Lees ook: de logische volgende vraag. Zo vinden mensen (en zoekmachines) pagina's
+// die anders alleen in de voettekst staan. Teksten: de kop van de pagina zelf.
+const LEES_OOK = {
+  '/zorgtoeslag-berekenen/': ['/uitbetaaldatum-toeslagen/', '/inkomensgrenzen-toeslagen/', '/samenwonen-toeslagen/'],
+  '/huurtoeslag-berekenen/': ['/uitbetaaldatum-toeslagen/', '/samenwonen-toeslagen/', '/verhuizen-checklist/'],
+  '/kindgebonden-budget-berekenen/': ['/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/', '/inkomensgrenzen-toeslagen/'],
+  '/kinderopvangtoeslag-berekenen/': ['/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/'],
+  '/toeslagpartner/': ['/samenwonen-toeslagen/', '/uit-elkaar-toeslagen/'],
+  '/toeslagen-alleenstaande-ouder/': ['/uit-elkaar-toeslagen/', '/alle-regelingen/'],
+  '/toeslag-terugbetalen/': ['/brief-van-toeslagen/', '/brief-uitleggen/', '/toetsingsinkomen/'],
+  '/toeslagen-aow/': ['/familie/', '/familie/rekenhulp/wmo/', '/familie/rekenhulp/verpleeghuis/'],
+  '/toeslagen-2027/': ['/uitbetaaldatum-toeslagen/', '/toeslagpartner/', '/eigen-risico-berekenen/'],
+  '/toetsingsinkomen/': ['/inkomensgrenzen-toeslagen/', '/hoger-inkomen-toeslag/'],
+  '/regelingen-laag-inkomen/': ['/alle-regelingen/', '/kansen/', '/regelingen-gemeente/'],
+  '/samenwonen-toeslagen/': ['/toeslagpartner/', '/verhuizen-checklist/', '/huurtoeslag-berekenen/'],
+  '/uit-elkaar-toeslagen/': ['/toeslagpartner/', '/toeslagen-alleenstaande-ouder/', '/verhuizen-checklist/'],
+  '/uitbetaaldatum-toeslagen/': ['/toeslagen-aanvragen/', '/brief-van-toeslagen/', '/herinneringen/'],
+  '/besparen/': ['/abonnementen-overzicht/', '/eigen-risico-berekenen/', '/verhuizen-checklist/'],
+  '/zorgverzekering-overstappen/': ['/eigen-risico-berekenen/', '/zorgtoeslag-berekenen/'],
+  '/internet-en-mobiel-besparen/': ['/abonnementen-overzicht/', '/verhuizen-checklist/'],
+  '/brief-uitleggen/': ['/brief-van-toeslagen/', '/documentenkluis/'],
+  '/mijn-buddy/': ['/herinneringen/', '/documentenkluis/', '/abonnementen-overzicht/'],
+  '/voor-organisaties/': ['/widget/', '/hulpverleners/'],
+  '/en/healthcare-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
+  '/en/rent-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
+  '/en/child-budget/': ['/en/payment-dates/', '/en/child-benefit/'],
+  '/en/childcare-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
+};
+const koppen = Object.fromEntries([...pages, { slug: '/familie/', h1: 'Zorg voor je ouders: wat betaal je, en waar heb je recht op?' }, { slug: '/familie/rekenhulp/wmo/', h1: 'Eigen bijdrage Wmo' }, { slug: '/familie/rekenhulp/verpleeghuis/', h1: 'Eigen bijdrage verpleeghuis berekenen' }].map((p) => [p.slug, p.h1]));
+function leesOok(page) {
+  const lijst = (LEES_OOK[page.slug] || []).filter((u) => koppen[u]);
+  if (!lijst.length) return '';
+  const en = page.taal === 'en';
+  return `<nav class="lees-ook" aria-labelledby="lees-ook"><h2 id="lees-ook">${en ? 'Read next' : 'Lees ook'}</h2><ul>${lijst.map((u) => `<li><a href="${u}">${esc(koppen[u])}</a></li>`).join('')}</ul></nav>`;
+}
+
 // Uitlegvideo bovenaan de pagina van het onderwerp (scripts/video/uitleg-scenes.js)
 const VIDEO_OP = { '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoeslag' };
 
@@ -294,6 +330,7 @@ ${advertentie('slotInhoud', page)}
 ${page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : page.slug in BB_PAGINAS ? bbStappen(BB_PAGINAS[page.slug]) : ''}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
 ${body}
+${leesOok(page)}
 ${verdienHtml(page, body)}
 ${faqHtml(page.faq, S)}
 ${page.taal === 'nl' ? nieuwsbrief(page) : ''}
@@ -369,8 +406,12 @@ ${stappenbalk(0)}
   ),
 );
 
-// Sitemap en robots
+// Sitemap en robots. De wijzigingsdatum komt uit een vergelijking met de site die nu
+// live staat (TB_VORIGE = opgehaalde inhoud.json, zie pages.yml). Zonder die stand: geen datum.
 const vandaag = new Date().toISOString().slice(0, 10);
+const afdrukken = Object.fromEntries(sitemap.map((p) => [p.slug, inhoudAfdruk(readFileSync(join(DIST, p.slug, 'index.html'), 'utf8'))]));
+const vorigeStand = process.env.TB_VORIGE && existsSync(process.env.TB_VORIGE) ? JSON.parse(readFileSync(process.env.TB_VORIGE, 'utf8')) : null;
+const datums = wijzigingsdatums(afdrukken, vorigeStand, vandaag);
 writeFileSync(
   join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -383,7 +424,8 @@ ${sitemap
     const alt = p.hreflang
       ? [...Object.entries(p.hreflang), ['x-default', p.hreflang.nl]].map(([t, u]) => `<xhtml:link rel="alternate" hreflang="${t}" href="${config.url}${u}"/>`).join('')
       : '';
-    return `<url><loc>${config.url}${s}</loc>${alt}<lastmod>${vandaag}</lastmod><priority>${prioriteit}</priority></url>`;
+    const datum = datums[s] ? `<lastmod>${datums[s]}</lastmod>` : '';
+    return `<url><loc>${config.url}${s}</loc>${alt}${datum}<priority>${prioriteit}</priority></url>`;
   })
   .join('\n')}
 </urlset>
@@ -400,7 +442,7 @@ writeFileSync(join(DIST, 'llms.txt'), llmsTxt(config, sitemap, { gecontroleerd: 
 if (sleutelGeldig(config.vindbaar?.indexnowSleutel)) writeFileSync(join(DIST, `${config.vindbaar.indexnowSleutel}.txt`), config.vindbaar.indexnowSleutel);
 writeFileSync(
   join(DIST, 'inhoud.json'),
-  JSON.stringify({ paginas: Object.fromEntries(sitemap.map((p) => [p.slug, vingerafdruk(readFileSync(join(DIST, p.slug, 'index.html'), 'utf8'))])) }),
+  JSON.stringify({ paginas: Object.fromEntries(sitemap.map((p) => [p.slug, vingerafdruk(readFileSync(join(DIST, p.slug, 'index.html'), 'utf8'))])), inhoud: afdrukken, datums }),
 );
 
 // Agenda met de betaaldata: mensen abonneren zich, nieuwe data komen er vanzelf bij

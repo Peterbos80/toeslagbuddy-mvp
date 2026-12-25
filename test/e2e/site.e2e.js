@@ -223,7 +223,7 @@ test('persona-uitleg: juiste persona, ondertitels en bediening', async () => {
   await p.locator('button[type=submit]').click();
   const speler = p.locator('[data-uitleg] .speler');
   assert.equal(await speler.getAttribute('data-persona'), 'buddy');
-  await p.click('[data-uitleg] [data-start]', { force: true });
+  await p.click('[data-uitleg] [data-start]');
   await p.waitForFunction(() => /^1\//.test(document.querySelector('[data-uitleg] .speler-teller')?.textContent || ''));
   await p.click('[data-uitleg] [data-volgende]');
   await p.waitForTimeout(600);
@@ -327,7 +327,7 @@ test('realistische AI-video: clips met persoonlijke ondertitels en AI-label', as
   await p.locator('button[type=submit]').click();
   await p.waitForSelector('.speler-video');
   assert.match(await tekst(p.locator('.speler-video .ai-label')), /AI-gegenereerde video/);
-  await p.click('.speler-video [data-start]', { force: true });
+  await p.click('.speler-video [data-start]');
   assert.equal(await tekst(p.locator('.speler-video .speler-teller')), '1/5');
   await p.click('.speler-video [data-volgende]');
   assert.match(await tekst(p.locator('.video-ondertitel')), /€ 140 per maand/);

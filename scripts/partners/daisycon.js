@@ -382,7 +382,7 @@ const schrijf = (pad, tekst) => {
 
 /** Dagtotalen uit de transacties van onze website. Een afgekeurde dag wordt 0, zodat een oud bedrag nooit blijft staan. */
 export function inkomsten(transacties, mediaId, vandaag) {
-  const per = {};
+  const per = {}, onderwerp = {};
   for (const t of transacties || []) for (const d of t?.parts || []) {
     if (d.media_id && Number(d.media_id) !== Number(mediaId)) continue;
     const dag = String(d.date || t.date || '').slice(0, 10);
@@ -392,9 +392,12 @@ export function inkomsten(transacties, mediaId, vandaag) {
     if (d.status === 'approved') x.goed += Number(d.commission) || 0;
     x.som += Number(d.commission) || 0;
     x.n++;
+    // Onze vergelijkers sturen alleen het onderwerp mee (energie, internet …), nooit iets over de bezoeker
+    const o = [d.subid, d.sub_id, t.subid, t.sub_id].find((v) => /^[a-z][a-z-]{2,29}$/.test(String(v || '')));
+    if (o) onderwerp[`${dag}|${o}`] = (onderwerp[`${dag}|${o}`] || 0) + (Number(d.commission) || 0);
   }
   const rij = (dag, maat, waarde) => ({ dag, maat, kanaal: 'daisycon', waarde, bron: 'Daisycon', soort: 'meting' });
-  return [...Object.entries(per).flatMap(([dag, x]) => [rij(dag, 'commissie', Math.round(x.som * 100) / 100), rij(dag, 'conversies', x.n), rij(dag, 'commissie_goed', Math.round(x.goed * 100) / 100)]), rij(vandaag, 'omzetbron', 1)];
+  return [...Object.entries(per).flatMap(([dag, x]) => [rij(dag, 'commissie', Math.round(x.som * 100) / 100), rij(dag, 'conversies', x.n), rij(dag, 'commissie_goed', Math.round(x.goed * 100) / 100)]), rij(vandaag, 'omzetbron', 1), ...Object.entries(onderwerp).map(([s, som]) => { const [dag, o] = s.split('|'); return { ...rij(dag, 'commissie_onderwerp', Math.round(som * 100) / 100), kanaal: o }; })];
 }
 
 export async function voerUit({ argv = process.argv.slice(2), env = process.env, haal = fetch, map = MAP, log = console.log, vandaag = new Date(), wacht, meet = null } = {}) {

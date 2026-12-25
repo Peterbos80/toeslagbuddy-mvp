@@ -133,7 +133,7 @@ ${GIDSEN.map((g) => kaart([`/familie/gids/${g.slug}/`, g.icoon, esc(g.kort), esc
   return pagina({
     slug: '/familie/',
     title: 'Ouders en zorg: eigen bijdrage, zorgkosten en regelingen',
-    description: 'Gratis rekenhulpen voor ouderen en mantelzorgers: eigen bijdrage Wmo en verpleeghuis, aftrek zorgkosten, toeslagen voor AOW\'ers en een checklist na een overlijden. Met officiële bronnen.',
+    description: 'Gratis rekenhulpen voor ouderen en mantelzorgers: eigen bijdrage Wmo en verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.',
     h1: 'Ouders en zorg',
     kort: 'Ouders en zorg',
     kruimel: [],
@@ -183,7 +183,7 @@ function rekenhulpen() {
       slug: '/familie/rekenhulp/verpleeghuis/',
       soort: 'wlz',
       title: `Eigen bijdrage verpleeghuis berekenen (${w.jaar})`,
-      description: `Bereken de lage en hoge eigen bijdrage voor het verpleeghuis (Wlz) in ${w.jaar}, met de rekenmethode van het CAK. Met uitleg over vermogen, spaargeld en de verkoop van het huis.`,
+      description: `Bereken de lage en hoge eigen bijdrage voor het verpleeghuis (Wlz) in ${w.jaar}, volgens het CAK. Met uitleg over vermogen en de verkoop van het huis.`,
       h1: `Eigen bijdrage verpleeghuis berekenen`,
       intro: `Wat gaat je vader of moeder betalen voor het verpleeghuis of voor langdurige zorg thuis? We rekenen het na met de methode die het CAK zelf gebruikt voor ${w.jaar}.`,
       regelIds: [w.id],
@@ -253,7 +253,7 @@ ${veldEuro('kostenZonderVerhoging', 'Kosten voor genees- en heelkundige hulp', '
       slug: '/familie/rekenhulp/wmo/',
       soort: 'wmo',
       title: `Eigen bijdrage Wmo ${wmo.jaar}: wat betaal je en wat verandert er?`,
-      description: `De eigen bijdrage voor hulp via de gemeente (Wmo) is in ${wmo.jaar} maximaal ${b(wmo, 'abonnementstarief')} per maand. Zie of je ouder moet betalen, en wat het plan voor een inkomensafhankelijke bijdrage inhoudt.`,
+      description: `De eigen bijdrage voor hulp via de gemeente (Wmo) is in ${wmo.jaar} maximaal ${b(wmo, 'abonnementstarief')} per maand. Zie of je ouder moet betalen en wat er gaat veranderen.`,
       h1: 'Eigen bijdrage Wmo',
       intro: `Krijgt je ouder hulp via de gemeente, zoals huishoudelijke hulp of een traplift? In ${wmo.jaar} betaal je daarvoor een vast bedrag. Vanaf 2028 hangt de bijdrage naar verwachting af van inkomen en vermogen.`,
       regelIds: [wmo.id],
@@ -292,7 +292,7 @@ ${FASES.map((f) => `<section class="f-fase"><h2>${esc(f.titel)}</h2>${f.stappen.
 ${briefBuddyBlok({ kop: 'Brief gekregen op naam van de overledene?', tekst: 'BriefBuddy legt uit van wie de brief is, wat er moet gebeuren en vóór welke datum. Kun je niet op tijd betalen? Dan maakt hij ook je antwoord.' })}
 <p class="f-klein">Deze checklist is algemene informatie en geen juridisch advies. Bij schulden, een testament met bijzondere bepalingen of onenigheid: vraag een notaris of het Juridisch Loket. Bronnen gecontroleerd op ${datumLang(REGELS.overlijden.gecontroleerdOp)}.</p>
 </div>`;
-  return pagina({ slug, title: 'Checklist na een overlijden: wat moet je regelen?', description: 'Checklist voor nabestaanden: wat moet je regelen na een overlijden, in welke volgorde en vóór wanneer? Met de termijnen voor erfbelasting, belastingaangifte en toeslagen, en de officiële bronnen.', h1: 'Checklist na een overlijden', kort: 'Checklist na een overlijden', kruimel: KRUIMEL(slug, 'Checklist na een overlijden'), html, script: ['familie-checklist.js'], schemas: [{ '@context': 'https://schema.org', '@type': 'HowTo', name: 'Wat moet je regelen na een overlijden?', inLanguage: 'nl-NL', step: FASES.flatMap((f) => f.stappen).map((s) => ({ '@type': 'HowToStep', name: s.titel, text: s.tekst })) }] });
+  return pagina({ slug, title: 'Checklist na een overlijden: wat moet je regelen?', description: 'Wat moet je regelen na een overlijden, in welke volgorde en vóór wanneer? Checklist met termijnen voor erfbelasting, belastingaangifte en toeslagen.', h1: 'Checklist na een overlijden', kort: 'Checklist na een overlijden', kruimel: KRUIMEL(slug, 'Checklist na een overlijden'), html, script: ['familie-checklist.js'], schemas: [{ '@context': 'https://schema.org', '@type': 'HowTo', name: 'Wat moet je regelen na een overlijden?', inLanguage: 'nl-NL', step: FASES.flatMap((f) => f.stappen).map((s) => ({ '@type': 'HowToStep', name: s.titel, text: s.tekst })) }] });
 }
 
 // ── Gidsen ──
@@ -323,6 +323,7 @@ function gidsen() {
 <div class="f-kern"><h2>In het kort</h2><ul>${g.kern.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>
 ${g.html}
 <p class="f-knoppen" style="margin-top:32px"><a class="knop" href="${g.hulp[0]}">${esc(g.hulp[1])}</a></p>
+<nav class="lees-ook" aria-labelledby="lees-ook"><h2 id="lees-ook">Lees ook</h2><ul>${GIDSEN.filter((x) => x !== g).map((x) => `<li><a href="${hub}${x.slug}/">${esc(x.titel)}</a></li>`).join('')}<li><a href="/familie/bronnen/">Waar onze regels en bedragen vandaan komen</a></li></ul></nav>
 ${g.bronnen.length ? `<p class="f-bronnen"><span>Bronnen:</span> ${g.bronnen.map((b) => bronLink(b, `${BRONNEN[b]?.naam}: ${BRONNEN[b]?.titel || b}`)).join(' ')}</p>` : ''}
 <p class="f-klein">Algemene informatie, geen advies voor jouw situatie. Bij twijfel: vraag de instantie zelf, een notaris of het Juridisch Loket.</p></article>`,
       schemas: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.titel, description: g.description, inLanguage: 'nl-NL', dateModified: bijgewerkt, author: { '@type': 'Organization', name: config.naam }, publisher: { '@type': 'Organization', name: config.naam }, mainEntityOfPage: config.url + slug }],
@@ -340,7 +341,7 @@ function overige() {
   const bronnen = pagina({
     slug: '/familie/bronnen/',
     title: 'Bronnen en controles: ouders en zorg',
-    description: 'Alle officiële bronnen achter de regels en bedragen voor ouders en zorg op ToeslagBuddy, wanneer ze voor het laatst zijn gecontroleerd, en hoe onze bronnen-robot werkt.',
+    description: 'Alle officiële bronnen achter de regels en bedragen voor ouders en zorg, en wanneer ze voor het laatst zijn gecontroleerd.',
     h1: 'Bronnen en controles',
     kort: 'Bronnen',
     kruimel: KRUIMEL('/familie/bronnen/', 'Bronnen'),

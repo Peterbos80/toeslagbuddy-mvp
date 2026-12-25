@@ -63,6 +63,32 @@ export function vingerafdruk(html) {
   return createHash('sha256').update(schoon).digest('hex').slice(0, 16);
 }
 
+// Afdruk van alleen de zichtbare inhoud (titel, omschrijving en tekst). Een nieuw
+// menu of een andere kleur is geen wijziging van de pagina.
+export function inhoudAfdruk(html) {
+  const s = String(html);
+  const kop = [/<title>([\s\S]*?)<\/title>/, /<meta name="description" content="([^"]*)"/].map((r) => (s.match(r) || [])[1] || '').join('|');
+  const tekst = ((s.match(/<main[\s\S]*?<\/main>/) || [s])[0])
+    .replace(/<(script|style|nav|aside)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return createHash('sha256').update(`${kop}|${tekst}`).digest('hex').slice(0, 16);
+}
+
+/**
+ * Laatste wijziging per pagina, alleen als we hem echt weten. Google gebruikt
+ * lastmod alleen als die klopt; onbekend laten we dus weg.
+ * @param {Object} nu {slug: afdruk}  @param {{paginas?:Object, inhoud?:Object, datums?:Object}|null} vorige stand van de site die live staat
+ */
+export function wijzigingsdatums(nu, vorige, vandaag) {
+  const uit = {};
+  if (!vorige?.paginas) return uit;
+  for (const [slug, h] of Object.entries(nu)) {
+    const oud = vorige.inhoud?.[slug];
+    if (!(slug in vorige.paginas) || (oud && oud !== h)) uit[slug] = vandaag;
+    else if (vorige.datums?.[slug]) uit[slug] = vorige.datums[slug];
+  }
+  return uit;
+}
+
 // Verificatietags voor Search Console en Bing (alleen als de eigenaar ze invult)
 export function verificatie(config) {
   const v = config.vindbaar || {};

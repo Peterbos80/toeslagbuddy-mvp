@@ -10,9 +10,27 @@ const komma = (n) => String(n ?? '?').replace('.', ',');
 const lijst = (r, anders = '- Geen.') => (r.length ? r.map((x) => `- ${x}`).join('\n') : anders);
 const kort = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1).trimEnd()}…` : String(t));
 
+/** Negen vaste vragen over vindbaarheid en bereik, elk op één regel. */
+export function groei(b, kansen) {
+  if (!b) return '- Nog niet gemeten.';
+  const n = (x) => (x === null || x === undefined ? '?' : Number(x).toLocaleString('nl-NL')), tegen = (p) => (p ? `${n(p.nu)}${p.voor === null || p.voor === undefined ? '' : ` (was ${n(p.voor)})`}` : 'niet gekoppeld');
+  const l = (r, f, anders) => (r?.length ? r.slice(0, 3).map(f).join(', ') : anders), v = b.vindbaar, week = [b.gepubliceerd?.length ? `nieuw ${l(b.gepubliceerd, String)}${b.gepubliceerd.length > 3 ? ` en ${b.gepubliceerd.length - 3} meer` : ''}` : '', b.bijgewerkt?.length ? `${b.bijgewerkt.length} pagina's bijgewerkt` : ''].filter(Boolean).join('; ');
+  return [
+    `Gepubliceerd: ${week || 'niets nieuws'}`,
+    `Zichtbaar: getoond in Google en Bing ${tegen(b.bereik.vertoningen)}, aangeklikt ${tegen(v.klikken)}${v.index ? `, ${v.index.goed} van ${v.index.totaal} pagina's in Google` : ''}. Vanuit AI-zoekmachines ${tegen(v.ai)} bezoeken`,
+    `Nieuwe zoekvragen: ${l(b.vragen, (x) => `“${kort(x.zoekvraag, 50)}”`, 'nog geen gegevens')}`,
+    `Groeit: ${l(b.groeit, (x) => `${x.pagina} (${n(x.voor)} naar ${n(x.nu)})`, b.vergelijken ? 'geen pagina duidelijk' : `te vroeg, ${b.dagen} dagen geteld`)}`,
+    `Bezoek: ${tegen(b.bereik.bezoek)}, uit ${l([...b.groepen].sort((x, y) => y.nu - x.nu), (x) => `${x.naam.toLowerCase()} ${n(x.nu)}`, 'nog onbekend')}`,
+    `Werkt niet: ${l(b.daalt, (x) => `${x.pagina} (${n(x.voor)} naar ${n(x.nu)})`, b.vergelijken ? 'geen pagina daalt duidelijk' : 'te vroeg om te zeggen')}`,
+    `Nieuwe kansen: ${l(kansen, (x) => kort(x.titel, 90), 'geen')}`,
+    `Levert op: ${tegen(b.commercieel.partner)} partnerklikken, ${n(b.commercieel.conversies)} verkopen, ${cent(b.commercieel.commissie.nu)}`,
+    `Volgende week: ${kansen?.length ? kort(kansen[0].titel, 90) : 'doorgaan met meten'}${b.zelf?.length ? '; jouw stappen staan bovenaan' : ''}`,
+  ].map((x) => `- ${x}`).join('\n');
+}
+
 export async function maakRapport({ opslag, nu }, { week, mail = true }) {
   const sql = opslag.sql, een = async (query) => (await sql(query))[0];
-  const g = Object.fromEntries(await Promise.all(['ontbreekt', 'pauze', 'geleerd', 'dekking', 'experimenten', 'opvolgen', 'effecten', 'lus', 'functies', 'trechter', 'omzet', 'strategie', 'gebruik', 'kwaliteit', 'hartslag', 'economie', 'kanalen', 'betalen'].map(async (k) => [k, await opslag.geheugen(k)])));
+  const g = Object.fromEntries(await Promise.all(['ontbreekt', 'pauze', 'geleerd', 'dekking', 'experimenten', 'opvolgen', 'effecten', 'lus', 'functies', 'trechter', 'omzet', 'strategie', 'gebruik', 'kwaliteit', 'hartslag', 'economie', 'kanalen', 'betalen', 'bereik', 'zoekkansen'].map(async (k) => [k, await opslag.geheugen(k)])));
   const kansen = await sql(`select titel, vervolgstap, waarde_soort, klantwaarde::float as klantwaarde, gevonden > now() - interval '7 days' as nieuw from agents.kansen where status <> 'afgevallen' order by (gevonden > now() - interval '7 days') desc, score desc limit 4`);
   const nieuweKansen = (await een(`select count(*)::int as n from agents.kansen where gevonden > now() - interval '7 days'`)).n;
   const nieuw = await sql(`select segment, count(*) filter (where aangemaakt > now() - interval '7 days')::int as gevonden, count(*) filter (where status = 'gekwalificeerd' and onderzocht > now() - interval '7 days')::int as goed from agents.leads where soort = 'klant' group by segment order by goed desc, gevonden desc`);
@@ -34,6 +52,8 @@ export async function maakRapport({ opslag, nu }, { week, mail = true }) {
     ...(aanvragen ? [`${aanvragen === 1 ? '1 aanvraag kreeg' : `${aanvragen} aanvragen kregen`} automatisch mail. Kijk of iemand iets terugvroeg.`] : []),
     ...(top.filter((t) => !t.brief).length ? [`Mag, hoeft niet: bel ${top.filter((t) => !t.brief).length} ${top.filter((t) => !t.brief).length === 1 ? 'organisatie' : 'organisaties'} met het belbriefje uit /beheer/ (±20 minuten).`] : []),
   ];
+  // Wat alleen de eigenaar kan: hoogstens twee per week, de belangrijkste eerst
+  for (const z of (g.bereik?.zelf || []).slice(0, 2)) jij.push(`${z.wat}. ${z.hoe} ${z.waar}`);
   const o = g.omzet || {}, t = g.trechter, exp = g.experimenten || [];
   const slecht = (g.kwaliteit?.themas || []).flatMap((x) => x.controles.filter((c) => c.ok === false).map((c) => `Niet in orde: ${c.wat.toLowerCase()} (${c.bewijs})`));
   // Commerciële risico's volgen uit de cijfers, niet uit een vaste lijst
@@ -45,7 +65,7 @@ export async function maakRapport({ opslag, nu }, { week, mail = true }) {
     exp.some((e) => e.uitkomst === 'nee') && 'Een aanname bleek niet te kloppen; zie conversie.',
   ].filter(Boolean).slice(0, 3);
   const pct = (x) => `${Math.round(x * 100)}%`;
-  const inhoud = { week, nieuw, aanvragen, fase, partner, bezoek, per, trechter: t, omzet: o, strategie: g.strategie, kwaliteit: g.kwaliteit ? { organisatie: g.kwaliteit.organisatie, commercieel: g.kwaliteit.commercieel } : null, economie: g.economie, kanalen: g.kanalen, betalen: g.betalen, besluiten };
+  const inhoud = { week, nieuw, aanvragen, fase, partner, bezoek, per, trechter: t, omzet: o, strategie: g.strategie, kwaliteit: g.kwaliteit ? { organisatie: g.kwaliteit.organisatie, commercieel: g.kwaliteit.commercieel } : null, economie: g.economie, bereik: g.bereik, kanalen: g.kanalen, betalen: g.betalen, besluiten };
   // Wat is er nodig, welk kanaal levert iets op en betaalt er al iemand?
   const real = g.economie?.scenarios?.[1], werk = g.economie?.werk, kan = (g.kanalen || []).filter((k) => k.stand === 'aan'), nl = (n) => (n === null || n === undefined ? '?' : n.toLocaleString('nl-NL'));
   const druk = [...kan].sort((a, b) => b.bezoek - a.bezoek).filter((k) => k.bezoek).slice(0, 3);
@@ -54,6 +74,9 @@ export async function maakRapport({ opslag, nu }, { week, mail = true }) {
 
 WAT JIJ DEZE WEEK KUNT DOEN (hoogstens een halfuur)
 ${lijst(jij, '- Niets. Alles loopt.')}
+
+GROEI: GEVONDEN WORDEN (laatste 28 dagen)
+${groei(g.bereik, g.zoekkansen)}
 
 1. Marktkansen: ${nieuweKansen} nieuw
 ${lijst(kansen.map((k) => `${k.nieuw ? 'Nieuw: ' : ''}${kort(k.titel, 90)}${k.klantwaarde ? `, ${euro(k.klantwaarde)} per jaar (${k.waarde_soort})` : ''}`))}
@@ -81,7 +104,7 @@ ${lijst(risico)}
 15. Volgende week${g.strategie ? `. Koers: ${g.strategie.koers.toLowerCase()}` : ''}
 ${lijst(volgende.map((v) => kort(v.titel || v.soort, 110)))}
 16. Besluiten voor jou (antwoord in /beheer/)
-${lijst(besluiten.map((b) => b.vraag))}`.slice(0, 4950);
+${lijst(besluiten.map((b) => b.vraag))}`.slice(0, 8900);
 
   await sql(`insert into agents.rapporten (week, inhoud, tekst) values (${q(week)}, ${j(inhoud)}, ${q(tekst)}) on conflict (week) do update set inhoud = excluded.inhoud, tekst = excluded.tekst, gemaakt = now()`);
   // De bestaande berichtenroute stuurt het rapport door naar de eigenaar; geen extra dienst nodig

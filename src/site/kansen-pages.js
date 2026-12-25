@@ -68,8 +68,8 @@ export const kansenPaginas = [
   {
     slug: '/kansen/',
     kort: 'Kansencheck',
-    title: 'Waar heb ik recht op? Toeslagen, energie en gemeente in één check',
-    description: 'Vink je situatie aan en zie al het geld waar je misschien recht op hebt: toeslagen, Noodfonds Energie, subsidie, regelingen van je gemeente en meer. Gratis en zonder account.',
+    title: 'Waar heb ik recht op? Toeslagen, energie en gemeente',
+    description: 'Vink je situatie aan en zie waar je misschien recht op hebt: toeslagen, Noodfonds Energie, subsidie en regelingen van je gemeente. Gratis, zonder account.',
     h1: 'Waar maak jij kans op?',
     intro: 'Vink aan wat bij jou past. Je ziet meteen je persoonlijke lijst: toeslagen, hulp bij energie, geld van je gemeente en subsidies. Met de datum en wat je moet doen.',
     script: ['kansen-app.js'],
@@ -98,8 +98,8 @@ export const kansenPaginas = [
   {
     slug: '/regelingen-gemeente/',
     kort: 'Hulp van je gemeente',
-    title: 'Regelingen van je gemeente: zoek subsidie en hulp op postcode',
-    description: 'Vul je postcode in en zie welke regelingen jouw gemeente heeft: isolatiesubsidie, inkomenstoeslag, bijzondere bijstand, stadspas en kwijtschelding. Met de officiële regels.',
+    title: 'Regelingen van je gemeente: zoek hulp op postcode',
+    description: 'Vul je postcode in en zie de regelingen van jouw gemeente: isolatiesubsidie, inkomenstoeslag, bijzondere bijstand, stadspas en kwijtschelding.',
     h1: 'Welke hulp geeft jouw gemeente?',
     intro: 'Vul je postcode of gemeente in. Je ziet welke regels jouw gemeente heeft voor geld, energie en je woning, met een link naar de officiële tekst en een kant-en-klare vraag.',
     script: ['gemeente-app.js'],
@@ -188,8 +188,8 @@ ${bron([['Belastingdienst: mijn toeslag klopt niet', 'https://www.belastingdiens
   {
     slug: '/warmterekening-niet-betalen/',
     kort: 'Warmterekening te hoog',
-    title: 'Warmterekening niet betalen: stadsverwarming in 2027 en je rechten',
-    description: 'Stadsverwarming wordt in 2027 fors duurder. Bereken wat je hoogstens betaalt, lees wanneer je niet mag worden afgesloten en maak gratis een brief voor een betalingsregeling.',
+    title: 'Warmterekening niet betalen: je rechten in 2027',
+    description: 'Stadsverwarming wordt in 2027 fors duurder. Bereken wat je hoogstens betaalt, wanneer je niet mag worden afgesloten en vraag een betalingsregeling.',
     h1: 'Kun je je warmterekening niet meer betalen?',
     intro: 'De prijs van stadsverwarming mag in 2027 flink omhoog, en overstappen kan niet. Er is wel hulp. Reken uit wat het hoogstens kost, lees je rechten en maak meteen een brief.',
     script: ['warmte-app.js', 'brief-maken.js'],
@@ -255,8 +255,8 @@ ${bron([['ACM: warmtetarieven', WARMTE_BRON.tarieven], ['ACM: problemen met beta
   {
     slug: '/noodfonds-energie/',
     kort: 'Noodfonds Energie',
-    title: 'Noodfonds Energie 2027: doe de check en vraag het op tijd aan',
-    description: 'Van 4 januari tot en met 7 mei 2027 kun je steun aanvragen bij het Noodfonds Energie: € 120 tot € 1.800. Check in 1 minuut of je kans maakt en wat je nodig hebt.',
+    title: 'Noodfonds Energie 2027: doe de check en vraag aan',
+    description: 'Van 4 januari tot en met 7 mei 2027 kun je € 120 tot € 1.800 steun aanvragen bij het Noodfonds Energie. Check of je kans maakt en wat je nodig hebt.',
     h1: 'Noodfonds Energie 2027',
     intro: 'Ben je een groot deel van je inkomen kwijt aan energie? Dan kun je van 4 januari tot en met 7 mei 2027 steun aanvragen. Check hier of je kans maakt.',
     script: ['noodfonds-app.js'],
@@ -302,8 +302,8 @@ ${bron([['Noodfonds Energie: zo werkt het', WARMTE_BRON.noodfonds], ['Noodfonds 
   {
     slug: '/laadpaal-vergoeding/',
     kort: 'Vergoeding thuisladen',
-    title: 'Vergoeding voor thuisladen: wat levert je laadpaal op in 2027?',
-    description: 'Laad je je elektrische auto thuis? Dan kun je geld krijgen voor die stroom (ERE). Bereken je vergoeding, check de voorwaarden en lees waar je op let bij een tussenpersoon.',
+    title: 'Vergoeding thuisladen 2027: wat levert je laadpaal op?',
+    description: 'Laad je je auto thuis? Dan kun je geld krijgen voor die stroom (ERE). Bereken je vergoeding, check de voorwaarden en lees waar je op let.',
     h1: 'Geld terug voor thuisladen',
     intro: 'Sinds 2026 kun je een vergoeding krijgen voor de stroom die je thuis in je elektrische auto laadt. Reken uit wat het oplevert en waar je op moet letten.',
     script: ['laadpaal-app.js'],
@@ -357,8 +357,8 @@ ${bron([['Rijksoverheid: geld verdienen met je laadpaal', LAADPAAL_BRON.rijk], [
   {
     slug: '/energiesubsidie/',
     kort: 'Subsidie voor je woning',
-    title: 'Subsidie isolatie en warmtepomp 2027: wat krijg je en wanneer?',
-    description: 'De ISDE-subsidie gaat op 5 januari 2027 weer open. Bekijk wat er verandert voor isolatie, glas en warmtepompen, en zoek op postcode of je gemeente ook subsidie geeft.',
+    title: 'Subsidie isolatie en warmtepomp 2027: wat krijg je?',
+    description: 'De ISDE-subsidie gaat op 5 januari 2027 weer open. Bekijk wat er verandert voor isolatie en warmtepompen, en of je gemeente ook subsidie geeft.',
     h1: 'Subsidie voor isolatie en je warmtepomp',
     intro: 'Het geld voor 2026 is op. Op 5 januari 2027 gaat de landelijke subsidie weer open, met andere bedragen. Daarnaast hebben veel gemeenten een eigen subsidie.',
     body: () => `

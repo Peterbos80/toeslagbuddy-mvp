@@ -6,7 +6,7 @@ export const GIDSEN = [
     slug: 'administratie-ouders-regelen',
     titel: 'De administratie van je ouders regelen: zo begin je',
     kort: 'Administratie van je ouders regelen',
-    description: 'Stappenplan om de administratie van je ouder wordende vader of moeder over te nemen: toestemming, overzicht, vaste lasten, post en afspraken met broers en zussen.',
+    description: 'De administratie van je vader of moeder overnemen: toestemming, overzicht, vaste lasten, post en afspraken met broers en zussen. Stap voor stap.',
     icoon: 'document',
     kern: ['Begin met toestemming: je ouder beslist zolang dat kan.', 'Maak eerst overzicht: inkomsten, vaste lasten, contracten en contactpersonen.', 'Spreek met broers en zussen af wie wat doet, en leg uitgaven vast.'],
     html: `
@@ -28,7 +28,7 @@ export const GIDSEN = [
     slug: 'wat-kost-een-verpleeghuis',
     titel: 'Wat kost een verpleeghuis? De eigen bijdrage uitgelegd',
     kort: 'Wat kost een verpleeghuis?',
-    description: 'De eigen bijdrage voor het verpleeghuis (Wlz) in gewone taal: lage en hoge bijdrage, waarom het CAK 2 jaar terugkijkt, wat spaargeld doet en wat er gebeurt als het huis wordt verkocht.',
+    description: 'De eigen bijdrage voor het verpleeghuis (Wlz) in gewone taal: lage en hoge bijdrage, wat spaargeld doet en wat er gebeurt als het huis wordt verkocht.',
     icoon: 'huis',
     kern: ['De eerste 4 maanden betaal je de lage eigen bijdrage, daarna meestal de hoge.', 'Het CAK rekent met het inkomen en vermogen van 2 jaar geleden.', 'Is het inkomen nu veel lager? Dan kun je een aanpassing aanvragen.'],
     html: `
@@ -49,7 +49,7 @@ export const GIDSEN = [
     slug: 'toeslagen-na-overlijden-partner',
     titel: 'Toeslagen na het overlijden van je partner',
     kort: 'Toeslagen na een overlijden',
-    description: 'Wat gebeurt er met zorgtoeslag en huurtoeslag als je partner overlijdt? Welke brieven je krijgt, wat je moet controleren, en hoe de 10%-regeling terugbetalen kan voorkomen.',
+    description: 'Wat gebeurt er met je zorgtoeslag en huurtoeslag als je partner overlijdt? Welke brieven je krijgt en hoe de 10%-regeling terugbetalen kan voorkomen.',
     icoon: 'euro',
     kern: ['De gemeente geeft het overlijden door; je hoeft dat niet zelf te melden.', 'Controleer wel het inkomen: dat verandert bijna altijd.', 'Moet je terugbetalen omdat je inkomen steeg? Kijk of de 10%-regeling voor je geldt.'],
     html: `
@@ -70,7 +70,7 @@ export const GIDSEN = [
     slug: 'geld-van-je-ouders-verantwoorden',
     titel: 'Het geld van je ouders beheren zonder ruzie',
     kort: 'Geld beheren zonder ruzie',
-    description: 'Regel je de bankzaken van je vader of moeder? Zo voorkom je wantrouwen bij broers en zussen: afspraken vooraf, alles vastleggen en elke maand een overzicht delen.',
+    description: 'Regel je de bankzaken van je vader of moeder? Voorkom wantrouwen: maak vooraf afspraken, leg alles vast en deel elke maand een overzicht.',
     icoon: 'logboek',
     kern: ['Wantrouwen ontstaat zelden door fraude, vaak door onduidelijkheid.', 'Leg elke uitgave namens je ouder vast, met bon.', 'Deel elke maand een overzicht met de familie, ook als niemand erom vraagt.'],
     html: `

@@ -1,6 +1,7 @@
 // Growth & Marketing: zoekkansen, landingspagina's en experimenten.
 import { veilig } from '../kern.js';
 import { q } from '../opslag.js';
+import { weeg, zoekKansen } from './vindbaar.js';
 const slug = (t) => String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
 /** Onderwerpen waar Helder geen goed antwoord op had (vaste woordenlijst, nooit de vraag zelf). */
@@ -10,7 +11,7 @@ export function zonderAntwoord(rijen) {
   return Object.entries(per).filter(([w, n]) => n >= 5 && w.length > 2).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([onderwerp, aantal]) => ({ onderwerp, aantal }));
 }
 
-export async function zoekkansen({ opslag, lees }) {
+export async function zoekkansen({ opslag, lees, nu }) {
   const b = lees('data/behoefte.json');
   if (!b) return { samenvatting: 'De behoeftescan is er nog niet.', nieuw: 0 };
   const o = [];
@@ -19,11 +20,21 @@ export async function zoekkansen({ opslag, lees }) {
   for (const n of (b.nieuws || []).slice(0, 5)) o.push([60, `nieuws:${slug(n.titel)}`, `Nieuws zonder passende uitleg: “${veilig(n.titel, 140)}”`, 'past niet bij een bestaand thema']);
   for (const x of (b.officieel || []).slice(0, 5)) o.push([85, `officieel:${x.pagina}`, `Officieel bericht over ${x.pagina}: controleer de tekst`, 'nieuw bericht van de overheid']);
   for (const x of b.oud || []) o.push([40, `oud:${x.pagina || x.slug}`, `Zet ${x.pagina || x.slug} om naar het nieuwe jaar`, 'oud jaartal in de titel']);
-  // Hoogstens drie opdrachten per week, de belangrijkste eerst
-  const kies = o.sort((a, c) => c[0] - a[0]).slice(0, 3);
+  // Uit de zoekcijfers: bijna bovenaan, weinig aangeklikt, dalend, nieuw en nog niet in Google.
+  // De cijfers zelf blijven in de database: het opdrachtenbord is openbaar en krijgt alleen de reden.
+  const DRINGEND = { verliest: 85, bijna: 80, 'klikt-weinig': 75, nieuw: 60 };
+  const cijfers = zoekKansen(await opslag.sql(`select bron, zoekvraag, pagina, klikken, vertoningen, positie::float as positie, klikken_voor, vertoningen_voor from agents.zoekvragen`));
+  const kansen = o.map(([p, sleutel, titel, reden]) => { const pagina = titel.match(/\/[a-z0-9/-]+\//)?.[0] || null; return { sleutel, titel, reden, openbaar: reden, ...weeg({ zoekvraag: titel, pagina, vertoningen: 100, soort: 'inhoud' }), dringend: p, aanname: true }; });
+  for (const k of cijfers) kansen.push({ sleutel: `zoek:${k.soort}:${slug(`${k.pagina}-${k.zoekvraag}`)}`, titel: k.titel, reden: k.reden, openbaar: k.openbaar, score: k.score, criteria: k.criteria, dringend: DRINGEND[k.soort] });
+  const z = await opslag.geheugen('zoekdata', {}), oud = new Date(nu - 28 * 86400000).toISOString().slice(0, 10);
+  const vers = new Set((((await opslag.geheugen('vindbaar', {})) || {}).gepubliceerd || []).filter((x) => x.dag > oud).map((x) => x.pagina));
+  for (const x of (z?.index?.niet || []).filter((y) => !vers.has(y.pagina)).slice(0, 10)) kansen.push({ sleutel: `index:${slug(x.pagina)}`, titel: `Maak ${x.pagina} sterker: hij staat nog niet in Google`, reden: x.status, openbaar: 'nog niet in de index', ...weeg({ pagina: x.pagina, zoekvraag: '', vertoningen: 0, soort: 'index' }), dringend: 70 });
+  // Hoogstens drie opdrachten per week: half dringend, half de weging op zeven punten
+  const rang = kansen.map((k) => ({ ...k, totaal: Math.round((k.dringend + k.score) / 2) })).sort((a, c) => c.totaal - a.totaal), kies = rang.slice(0, 3);
+  await opslag.onthoud('zoekkansen', rang.slice(0, 12).map(({ titel, reden, score, dringend, totaal, criteria, aanname }) => ({ titel: veilig(titel, 200), reden: veilig(reden, 200), score, dringend, totaal, criteria, aanname: Boolean(aanname) })));
   return {
-    samenvatting: o.length ? `${o.length} kansen gevonden, ${kies.length} als opdracht klaargezet: ${kies.map((k) => k[2]).join('; ').slice(0, 500)}.` : 'Alle momenten en onderwerpen zijn gedekt.', nieuw: kies.length,
-    vervolg: kies.map(([p, sleutel, titel, reden]) => ({ sleutel, soort: 'groei.zoekkansen', agent: 'groei', uitvoerder: 'claude', prioriteit: p / 10, invoer: { titel, reden } })),
+    samenvatting: rang.length ? `${rang.length} kansen gevonden (${cijfers.length} uit zoekcijfers), ${kies.length} als opdracht klaargezet: ${kies.map((k) => k.titel).join('; ').slice(0, 500)}.` : 'Alle momenten en onderwerpen zijn gedekt.', nieuw: kies.length,
+    vervolg: kies.map((k) => ({ sleutel: k.sleutel, soort: 'groei.zoekkansen', agent: 'groei', uitvoerder: 'claude', prioriteit: k.totaal / 10, invoer: { titel: k.titel, reden: k.openbaar } })),
   };
 }
 

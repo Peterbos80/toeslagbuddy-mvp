@@ -35,6 +35,9 @@ export const VRAGEN = {
     (select string_agg(x.o || ' ' || x.n, ', ' order by x.o) from (select k ->> 'oordeel' as o, count(*) as n from agents.geheugen, jsonb_array_elements(waarde) k where sleutel = 'kanalen' group by 1) x) as kanalen,
     (select string_agg(x.t || ' ' || x.n, ', ' order by x.t) from (select b ->> 'trede' as t, count(*) as n from agents.geheugen, jsonb_array_elements(waarde) b where sleutel = 'betalen' group by 1) x) as betalen`,
   'kwaliteit per thema': `select t.x ->> 'naam' as wat, t.x ->> 'score' as score, (select string_agg((c ->> 'wat') || case when c ->> 'ok' = 'false' then ' ✗' else ' –' end, '; ') from jsonb_array_elements(t.x -> 'controles') c where c ->> 'ok' is distinct from 'true') as nog_niet from agents.geheugen g, jsonb_array_elements(g.waarde -> 'themas') t(x) where g.sleutel = 'kwaliteit'`,
+  'live site voor zoekmachines': `select c ->> 'wat' as wat, c ->> 'ok' as goed, c ->> 'bewijs' as bewijs from agents.geheugen, jsonb_array_elements(waarde -> 'controles') c where sleutel = 'vindbaar'`,
+  'zoekcijfers (alleen of ze er zijn)': `select b as wat, coalesce(waarde -> b, 'null'::jsonb) <> 'null'::jsonb as gekoppeld from agents.geheugen, unnest(array['google', 'bing', 'index']) b where sleutel = 'zoekdata'`,
+  'groeidashboard': `select 'bereik' as wat, waarde ->> 'op' as op, waarde ->> 'dagen' as dagen_geteld, jsonb_array_length(waarde -> 'groepen') as soorten_herkomst from agents.geheugen where sleutel = 'bereik'`,
   'grootte': `select 'database' as wat, round(pg_database_size(current_database()) / 1048576.0)::int as mb`,
 };
 const regel = (r) => Object.entries(r).map(([k, v]) => (k === 'wat' ? v : `${k}=${v && typeof v === 'object' ? JSON.stringify(v) : v}`)).join('  ');

@@ -225,6 +225,34 @@ test('commercieel: kanalen, kosten en opbrengst en betalingsbereidheid uit echte
   assert.ok(!b.some((x) => ['betalingsbereid', 'omzet'].includes(x.trede) && x.id !== 'bezoekers'), JSON.stringify(b));
 });
 
+test('vindbaarheid: zoekcijfers en tellingen worden één groeidashboard; het openbare bord krijgt geen cijfers', async () => {
+  const dag = (n) => new Date(nu - n * 86400000).toISOString().slice(0, 10);
+  const rij = (o) => ({ zoekvraag: '', pagina: '/zorgtoeslag-berekenen/', klikken: 0, vertoningen: 0, positie: null, klikken_voor: 0, vertoningen_voor: 0, ...o });
+  const bron = { dagen: [{ dag: dag(4), klikken: 7, vertoningen: 431, positie: 8 }], vragen: [rij({ zoekvraag: "zorgtoeslag '27", klikken: 1, vertoningen: 431, positie: 11 })], paginas: [rij({ klikken: 7, vertoningen: 431, positie: 11, klikken_voor: 61 })] };
+  const zoekbron = { google: async (o) => { assert.ok(o.metIndex); return { ...bron, ai: [{ pagina: '/toeslagpartner/', klikken: 1, vertoningen: 9 }], index: [{ pagina: '/', ok: true, status: 'ok' }, { pagina: '/toeslagpartner/', ok: false, status: 'Gevonden, niet geïndexeerd', gezien: null }], sitemaps: [] }; }, bing: async () => { throw new Error('Bing: HTTP 500'); } };
+  const c = ctx({ nu, zoekbron });
+  const z = await voerUit({ id: 0, soort: 'cijfers.zoekdata', agent: 'cijfers', invoer: {} }, c);
+  assert.match(z.let_op, /Bing: HTTP 500/, 'een fout bij de één houdt de ander niet tegen');
+  await voerUit({ id: 0, soort: 'cijfers.zoekdata', agent: 'cijfers', invoer: {} }, { ...c, zoekbron: { ...zoekbron, google: async (o) => { assert.equal(o.metIndex, false, 'indexstatus één keer per week'); return { ...bron, index: null, sitemaps: [] }; } } });
+  assert.equal((await een(`select count(*)::int as n from agents.zoekvragen`)).n, 2, 'opnieuw lezen geeft geen dubbele rijen');
+  await db.sql(`select public.tel_bezoek('{"p":"/toeslagpartner/","b":"chatgpt","a":"m"}'::jsonb)`);
+  await voerUit({ id: 0, soort: 'cijfers.bereik', agent: 'cijfers', invoer: {} }, c);
+  const b = await opslag.geheugen('bereik');
+  assert.deepEqual([b.bereik.vertoningen.nu, b.vindbaar.klikken.nu, b.vindbaar.klikken.voor, b.vindbaar.ai.nu, b.vindbaar.index.goed, b.vergelijken], [431, 7, 61, 1, 1, false]);
+  assert.ok(b.groepen.some((g) => g.id === 'zoeken' && g.partner >= 1) && b.zelf.some((x) => /Bing/.test(x.wat)) && !b.zelf.some((x) => /Google/.test(x.wat)));
+  const k = await voerUit({ id: 0, soort: 'groei.zoekkansen', agent: 'groei', invoer: {} }, c);
+  assert.match(k.samenvatting, /uit zoekcijfers/);
+  assert.ok((await opslag.geheugen('zoekkansen')).every((x) => Object.keys(x.criteria).length === 7));
+  const bord = JSON.stringify((await opslag.takenOver('claude')).filter((t) => t.soort === 'groei.zoekkansen'));
+  assert.doesNotMatch(bord, /431|\b61\b/);
+  // Van bezoekers en anoniem afgeschermd
+  await assert.rejects(db.als(null, 'select * from agents.zoekvragen'), /permission denied/i);
+  const { maakRapport } = await import('../../agents/rapport.js');
+  const r = await maakRapport(c, { week: '2099-W01', mail: false });
+  assert.match(r.tekst, /GROEI: GEVONDEN WORDEN[\s\S]*getoond in Google en Bing 431/);
+  assert.ok(r.tekst.length < 8900);
+});
+
 test('de prijsvraag uit het formulier komt als vast antwoord bij de organisatie, nooit als vrije tekst', async () => {
   const { budgetVan } = await import('../../agents/taken/verkoop.js');
   const vraag = 'Wat mag een versie met jullie eigen kleuren en regelingen per maand kosten? Die is er nog niet; we willen weten of jullie hem zouden gebruiken';
@@ -243,7 +271,7 @@ test('beheer: het hele overzicht en wissen, alleen voor de beheerder met MFA', a
   await db.sql(`insert into auth.mfa_factors (user_id, status) values ('${baas.id}', 'verified')`);
   baas.aal = 'aal2';
   const d = await db.rpc(baas, 'beheer_agents');
-  for (const k of ['hartslag', 'kopie', 'trechter', 'omzet', 'strategie', 'kwaliteit', 'experimenten', 'kansen', 'lopend', 'gedaan', 'economie', 'kanalen', 'betalen']) assert.ok(d.stand[k], k);
+  for (const k of ['hartslag', 'kopie', 'trechter', 'omzet', 'strategie', 'kwaliteit', 'experimenten', 'kansen', 'lopend', 'gedaan', 'economie', 'kanalen', 'betalen', 'bereik', 'zoekkansen', 'zoekvragen']) assert.ok(d.stand[k], k);
   assert.ok(d.stand.kansen.length >= 5 && d.stand.lopend.length && d.stand.gedaan.length);
   const zon = d.leads.find((l) => l.organisatie === 'Stichting Zon');
   const na = await db.rpc(baas, 'beheer_lead_wissen', { lead: zon.id });
