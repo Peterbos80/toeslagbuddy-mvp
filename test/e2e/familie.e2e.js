@@ -1,10 +1,13 @@
 // Browsertests voor Ouders en zorg (/familie/): de landingspagina, de
 // rekenhulpen met de voorbeeldbedragen van het CAK en de checklist.
+import { leesRegels } from '../../scripts/familie/regelcheck.js';
+import { actueel } from '../../src/familie/regels.js';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { start, open, axeBron, kiesThema } from './helpers.js';
 
 let s;
+const bedrag = (n) => n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fouten = [];
 const tekst = async (loc) => (await loc.innerText()).replace(/\s+/g, ' ');
 before(async () => (s = await start()));
@@ -37,8 +40,12 @@ test('ouders en zorg: landingspagina legt uit waarom het er staat, gratis en zon
   await ctx.close();
 });
 
+// De bedragen gelden per kalenderjaar. Deze test zet de klok daarom midden in
+// het jaar van de regel, zodat hij op elke dag van het jaar hetzelfde meet.
 test('rekenhulp verpleeghuis: voorbeeld van het CAK (lage en hoge bijdrage) en invoerfout', async () => {
+  const wlz = actueel(leesRegels(), 'wlz');
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', bypassCSP: true });
+  await ctx.clock.setFixedTime(new Date(`${wlz.jaar}-12-15T10:00:00`));
   const p = await open(ctx, s.basis + '/familie/rekenhulp/verpleeghuis/', fouten);
   const blok = p.locator('[data-rekenhulp]');
   // Leeg versturen: melding in gewone taal bij het veld
@@ -50,7 +57,7 @@ test('rekenhulp verpleeghuis: voorbeeld van het CAK (lage en hoge bijdrage) en i
   await blok.locator('button[type=submit]').click();
   const uit = blok.locator('[data-uitkomst]');
   await uit.locator('.f-groot').first().waitFor();
-  assert.match(await tekst(uit), /212,60/);
+  assert.ok((await tekst(uit)).includes(bedrag(wlz.bedragen.laagMin.waarde)));
   assert.match(await tekst(uit), /hoge eigen bijdrage/i);
   assert.match(await tekst(uit), /CAK stelt de bijdrage vast/);
   // De berekening is in te zien en de bron staat erbij
@@ -60,7 +67,25 @@ test('rekenhulp verpleeghuis: voorbeeld van het CAK (lage en hoge bijdrage) en i
   // Hoog inkomen: het maximum van de lage bijdrage
   await blok.locator('[name=verzamelinkomen]').fill('250000');
   await blok.locator('button[type=submit]').click();
-  await p.waitForFunction(() => document.querySelector('[data-uitkomst]').innerText.includes('1.115,80'));
+  await p.waitForFunction((max) => document.querySelector('[data-uitkomst]').innerText.includes(max), bedrag(wlz.bedragen.laagMax.waarde));
+  await ctx.close();
+});
+
+test('rekenhulp verpleeghuis: na afloop van het jaar geen oude bedragen, wel de bekende grenzen en het CAK', async () => {
+  const regels = leesRegels();
+  const wlz = actueel(regels, 'wlz');
+  const vooruit = regels[`vooruit-wlz-${wlz.jaar + 1}`];
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', bypassCSP: true });
+  await ctx.clock.setFixedTime(new Date(`${wlz.jaar + 1}-01-03T10:00:00`));
+  const p = await open(ctx, s.basis + '/familie/rekenhulp/verpleeghuis/', fouten);
+  const blok = p.locator('[data-rekenhulp]');
+  await blok.locator('[name=verzamelinkomen]').fill('18000');
+  await blok.locator('button[type=submit]').click();
+  const uit = await tekst(blok.locator('[data-uitkomst]'));
+  assert.match(uit, /rekenen we er niet mee/);
+  assert.ok(!uit.includes(bedrag(wlz.bedragen.laagMin.waarde)), 'oud bedrag getoond');
+  if (vooruit) for (const k of ['laagMin', 'laagMax', 'hoogMax']) assert.ok(uit.includes(bedrag(vooruit.bedragen[k].waarde)), k);
+  assert.ok((await blok.locator('[data-uitkomst] a[href*="hetcak.nl"]').count()) >= 1);
   await ctx.close();
 });
 
@@ -70,7 +95,18 @@ test('rekenhulpen: zorgkosten en Wmo rekenen met de officiële bedragen', async 
   // Wmo: het vaste bedrag per maand, en eerlijk over de uitgestelde wijziging
   p = await open(ctx, s.basis + '/familie/rekenhulp/wmo/', fouten);
   const wmo = await tekst(p.locator('main'));
-  assert.match(wmo, /21,80/);
+  const regels = leesRegels();
+  assert.ok(wmo.includes(bedrag(actueel(regels, 'wmo').bedragen.abonnementstarief.waarde)));
+  // De rekenhulp schakelt op 1 januari vanzelf om naar het bedrag van het nieuwe jaar
+  for (const r of Object.values(regels).filter((x) => x.id.startsWith('wmo-') && x.jaar >= actueel(regels, 'wmo').jaar)) {
+    const c2 = await s.browser.newContext({ reducedMotion: 'reduce', bypassCSP: true });
+    await c2.clock.setFixedTime(new Date(`${r.jaar}-01-02T10:00:00`));
+    const q = await open(c2, s.basis + '/familie/rekenhulp/wmo/', fouten);
+    await q.locator('[data-rekenhulp] button[type=submit]').click();
+    const uit = await tekst(q.locator('[data-uitkomst]'));
+    assert.ok(uit.toLowerCase().includes(`in ${r.jaar}`) && uit.includes(bedrag(r.bedragen.abonnementstarief.waarde)), `${r.jaar}: ${uit.slice(0, 120)}`);
+    await c2.close();
+  }
   assert.match(wmo, /uitgesteld|nog niet|voorstel/i);
   assert.doesNotMatch(wmo, /gaat in op 1 januari 2027/);
   // Zorgkosten laadt zonder fouten en heeft een formulier

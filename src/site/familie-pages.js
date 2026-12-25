@@ -9,7 +9,7 @@ import config from '../../site.config.js';
 import { esc, icoon, uitlegVideo, interesseBlok } from './layout.js';
 import { FASES } from '../familie/checklist.js';
 import { RELATIES } from '../familie/erfbelasting.js';
-import { euro, actueel } from '../familie/regels.js';
+import { euro, actueel, bruikbaar } from '../familie/regels.js';
 import { GIDSEN } from './familie-gidsen.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -178,6 +178,13 @@ function rekenhulpen() {
   const b = (r, k, d = 2) => euro(r.bedragen[k].waarde, d);
   const z = actueel(REGELS, 'zorgkosten');
   const wmo = actueel(REGELS, 'wmo');
+  // Volgend jaar al bekend? Dan staat dat erbij, en schakelt de rekenhulp op 1 januari vanzelf om
+  const wmoNa = REGELS[`wmo-${wmo.jaar + 1}`];
+  // Grenzen die het CAK al publiceerde voordat alle rekenregels voor dat jaar er zijn
+  const vooruit = REGELS[`vooruit-wlz-${w.jaar + 1}`];
+  const wlzNu = bruikbaar(w);
+  const vast = (t) => t.replace(/€ /g, '€\u00a0'); // euroteken en bedrag op één regel
+  const van = (r, laag, hoog) => vast(laag ? `${b(r, laag)} tot ${b(r, hoog)}` : `hoogstens ${b(r, hoog)}`);
   return [
     rekenhulp({
       slug: '/familie/rekenhulp/verpleeghuis/',
@@ -185,8 +192,8 @@ function rekenhulpen() {
       title: `Eigen bijdrage verpleeghuis berekenen (${w.jaar})`,
       description: `Bereken de lage en hoge eigen bijdrage voor het verpleeghuis (Wlz) in ${w.jaar}, volgens het CAK. Met uitleg over vermogen en de verkoop van het huis.`,
       h1: `Eigen bijdrage verpleeghuis berekenen`,
-      intro: `Wat gaat je vader of moeder betalen voor het verpleeghuis of voor langdurige zorg thuis? We rekenen het na met de methode die het CAK zelf gebruikt voor ${w.jaar}.`,
-      regelIds: [w.id],
+      intro: `Wat gaat je vader of moeder betalen voor het verpleeghuis of voor langdurige zorg thuis? ${wlzNu || !vooruit ? `We rekenen het na met de methode die het CAK zelf gebruikt voor ${w.jaar}.` : `Het minimum en maximum voor ${vooruit.jaar} zijn bekend. Zodra het CAK ook alle rekenregels publiceert, rekenen we het hier weer precies voor je uit.`}`,
+      regelIds: [w.id, vooruit?.id].filter(Boolean),
       formulier: `
 ${veldKeuze('zorg', 'Welke zorg krijgt je ouder?', [['instelling', 'Wonen in een verpleeghuis of zorginstelling'], ['vpt', 'Volledig pakket thuis'], ['mpt', 'Zorg thuis: modulair pakket of pgb']], { gekozen: 'instelling', kaarten: true })}
 ${veldKeuze('partner', 'Heeft je ouder een partner?', [['nee', 'Nee'], ['ja', 'Ja']], { gekozen: 'nee', hint: 'Getrouwd of geregistreerd partner. Het inkomen en vermogen van de partner tellen dan mee.' })}
@@ -205,6 +212,15 @@ ${veldEuro('arbeid', 'Inkomsten uit werk (als die er zijn)', 'Loon uit werk in d
 <li><strong>Hoge eigen bijdrage:</strong> meestal vanaf de vijfde maand in een instelling. In ${w.jaar} is dat maximaal ${b(w, 'hoogMax')} per maand.</li>
 </ul>
 <p>In sommige persoonlijke situaties blijft ook na 4 maanden de lage eigen bijdrage gelden. Wat voor jullie geldt, staat op de beschikking van het CAK.</p>
+${vooruit ? `<h2>Wat verandert er in ${vooruit.jaar}?</h2>
+<p>De bedragen gaan op 1 januari ${vooruit.jaar} iets omhoog. Het CAK rekent dan met het inkomen en vermogen van ${vooruit.peiljaar}.</p>
+<div class="tabel-scroll" tabindex="0" role="region" aria-label="Eigen bijdrage Wlz ${w.jaar} en ${vooruit.jaar}"><table class="f-tabel"><thead><tr><th>Per maand</th><th>${w.jaar}</th><th>${vooruit.jaar}</th></tr></thead><tbody>
+<tr><td>Eerste 4 maanden in een instelling, of volledig pakket thuis</td><td>${van(w, 'laagMin', 'laagMax')}</td><td>${van(vooruit, 'laagMin', 'laagMax')}</td></tr>
+<tr><td>Zorg thuis: modulair pakket of pgb</td><td>${van(w, 'mptMin', 'mptMax')}</td><td>${van(vooruit, 'mptMin', 'mptMax')}</td></tr>
+<tr><td>Langer dan 4 maanden in een instelling</td><td>${van(w, '', 'hoogMax')}</td><td>${van(vooruit, '', 'hoogMax')}</td></tr>
+<tr><td>Vermogen dat niet meetelt (alleenstaand)</td><td>${b(w, 'toetsbedragAlleen', 0)}</td><td>${b(vooruit, 'toetsbedragAlleen', 0)}</td></tr>
+<tr><td>Vermogen dat niet meetelt (met partner)</td><td>${b(w, 'toetsbedragPartner', 0)}</td><td>${b(vooruit, 'toetsbedragPartner', 0)}</td></tr></tbody></table></div>
+<p>Krijgt je ouder met AOW een korting omdat de oude ouderentoeslag is vervallen? Die wordt kleiner: in ${vooruit.jaar} gaat er twee derde af, en vanaf 2028 vervalt hij. ${bronLink('cak-wlz-2027', 'CAK: veranderingen in 2027')}</p>` : ''}
 <div class="f-kern"><h2>Drie dingen die vaak verrassen</h2><ul>
 <li><strong>Het CAK kijkt 2 jaar terug.</strong> Voor ${w.jaar} telt het inkomen en vermogen van ${w.peiljaar}.</li>
 <li><strong>Spaargeld telt mee, maar niet alles.</strong> Tot ${b(w, 'toetsbedragAlleen', 0)} (alleenstaand) of ${b(w, 'toetsbedragPartner', 0)} (met partner) telt vermogen niet mee. Van wat daarboven zit, telt 4% mee als inkomen.</li>
@@ -226,7 +242,7 @@ ${veldEuro('arbeid', 'Inkomsten uit werk (als die er zijn)', 'Loon uit werk in d
       title: `Aftrek zorgkosten ${z.jaar} berekenen: haal je de drempel?`,
       description: `Bereken de aftrek specifieke zorgkosten voor ${z.jaar}: de drempel bij jouw inkomen en de verhoging van 40% of 113%. Met de bedragen van de Belastingdienst.`,
       h1: 'Aftrek zorgkosten berekenen',
-      intro: `Veel ouderen laten de aftrek van zorgkosten liggen. Kijk of je ouder de drempel haalt in ${z.jaar}, en wat de verhoging doet.`,
+      intro: `Veel ouderen laten de aftrek van zorgkosten liggen. Kijk of je ouder de drempel haalt over ${z.jaar}, en wat de verhoging doet. De aangifte over ${z.jaar} doe je in ${z.jaar + 1}.`,
       regelIds: [z.id],
       formulier: `
 ${veldKeuze('partner', 'Is er het hele jaar een fiscale partner?', [['nee', 'Nee'], ['ja', 'Ja']], { gekozen: 'nee' })}
@@ -253,10 +269,10 @@ ${veldEuro('kostenZonderVerhoging', 'Kosten voor genees- en heelkundige hulp', '
       slug: '/familie/rekenhulp/wmo/',
       soort: 'wmo',
       title: `Eigen bijdrage Wmo ${wmo.jaar}: wat betaal je en wat verandert er?`,
-      description: `De eigen bijdrage voor hulp via de gemeente (Wmo) is in ${wmo.jaar} maximaal ${b(wmo, 'abonnementstarief')} per maand. Zie of je ouder moet betalen en wat er gaat veranderen.`,
+      description: `De eigen bijdrage voor hulp via de gemeente (Wmo) is in ${wmo.jaar} maximaal ${b(wmo, 'abonnementstarief')} per maand${wmoNa ? `, in ${wmoNa.jaar} ${b(wmoNa, 'abonnementstarief')}` : ''}. Zie of je ouder betaalt en wat er verandert.`,
       h1: 'Eigen bijdrage Wmo',
       intro: `Krijgt je ouder hulp via de gemeente, zoals huishoudelijke hulp of een traplift? In ${wmo.jaar} betaal je daarvoor een vast bedrag. Vanaf 2028 hangt de bijdrage naar verwachting af van inkomen en vermogen.`,
-      regelIds: [wmo.id],
+      regelIds: [wmo.id, wmoNa?.id].filter(Boolean),
       formulier: `
 ${veldKeuze('partner', 'Woont je ouder samen met een partner?', [['nee', 'Nee, alleen'], ['ja', 'Ja']], { gekozen: 'nee' })}
 <div data-toon="ja" hidden>${veldKeuze('beideAow', 'Hebben beiden de AOW-leeftijd?', [['ja', 'Ja, allebei'], ['nee', 'Nee, minstens één nog niet']], { gekozen: 'ja' })}</div>
@@ -265,12 +281,13 @@ ${veldEuro('inkomen', 'Jaarinkomen van het huishouden (voor het plan)', 'Alleen 
       uitleg: `
 <h2>Wat betaal je in ${wmo.jaar}?</h2>
 <p>Bijna iedereen betaalt voor hulp of ondersteuning uit de Wmo een vast bedrag van maximaal <strong>${b(wmo, 'abonnementstarief')} per maand</strong>. Het maakt niet uit hoeveel hulp je krijgt of wat je inkomen is.</p>
+${wmoNa ? `<p><strong>Vanaf 1 januari ${wmoNa.jaar} is dat ${b(wmoNa, 'abonnementstarief')} per maand.</strong> Betaal je met automatische incasso? Dan hoef je niets te doen: in januari betaal je nog de bijdrage van december. ${bronLink('cak-wmo-2027', 'CAK: eigen bijdrage 2027')}</p>` : ''}
 <ul><li>Heb je een partner en heeft minstens één van jullie de AOW-leeftijd nog niet? Dan betaal je niets.</li>
 <li>Betaal je al een eigen bijdrage voor de Wlz of voor beschermd wonen? Dan betaal je niet ook nog voor de Wmo.</li>
 <li>Sommige gemeenten vragen geen bijdrage van mensen met een laag inkomen. Vraag dit na bij de gemeente.</li></ul>
 <div class="f-kern"><h2>Het plan: een bijdrage naar inkomen en vermogen</h2><ul>
 <li>Het kabinet wil de vaste bijdrage vervangen door een bijdrage die afhangt van inkomen en vermogen.</li>
-<li><strong>De Tweede Kamer stemde op 17 december 2026 in.</strong> De nieuwe bijdrage gaat naar verwachting in op <strong>1 januari 2028</strong>; de Eerste Kamer moet nog stemmen. In 2027 blijft het vaste bedrag gelden.</li>
+<li><strong>De Tweede Kamer stemde op 17 december 2026 in.</strong> De nieuwe bijdrage gaat naar verwachting in op <strong>1 januari 2028</strong>; de Eerste Kamer moet nog stemmen. In 2027 blijft er een vast bedrag per maand gelden.</li>
 <li>De bijdrage wordt berekend met het inkomen en vermogen van <strong>2 jaar eerder</strong>. Voor 2028 telt dus je inkomen en vermogen van 2026.</li>
 <li>In het voorstel: ${euro(wmo.plan.bedragen.minimum.waarde)} per maand bij een inkomen tot ongeveer ${euro(wmo.plan.bedragen.grensAlleen.waarde, 0)} (alleenstaand) of ${euro(wmo.plan.bedragen.grensMeer.waarde, 0)} (met meer personen), oplopend tot maximaal ${euro(wmo.plan.bedragen.maximum.waarde, 0)} per maand vanaf ongeveer ${euro(wmo.plan.bedragen.maxVanafAlleen.waarde, 0)} of ${euro(wmo.plan.bedragen.maxVanafMeer.waarde, 0)}.</li></ul>${bronLink('ro-wmo-2027', 'Rijksoverheid: plan en uitstel')} ${bronLink('ro-wmo', 'Rijksoverheid: eigen bijdrage Wmo')}</div>
 <p>Gemeenten kunnen besluiten mensen met een laag inkomen geen bijdrage te laten betalen, en bij financiële problemen kan er een uitzondering komen. De bijdrage stapelt niet met de eigen bijdrage voor beschermd wonen of de Wlz, en je betaalt nooit meer dan de kostprijs van bijvoorbeeld een scootmobiel of traplift.</p>

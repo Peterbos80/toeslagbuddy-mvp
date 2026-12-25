@@ -1,5 +1,6 @@
 // Jaarcheck en het automatisch omschakelen van regels op 1 januari.
 import { test } from 'node:test';
+import { verschoven } from '../scripts/klok.mjs';
 import assert from 'node:assert/strict';
 import { check, alsTabel } from '../scripts/jaarcheck.js';
 import { actueel } from '../src/familie/regels.js';
@@ -27,4 +28,12 @@ test('actueel: op 1 januari vanzelf de nieuwe regel; zonder nieuwe de nieuwste',
   assert.equal(actueel(regels, 'wlz', new Date('2027-01-01T08:00:00')).id, 'wlz-2027');
   assert.equal(actueel(regels, 'erfbelasting', new Date('2027-03-01')).id, 'erfbelasting-2026');
   assert.equal(actueel(regels, 'bestaat-niet'), null);
+});
+
+test('klok vooruit: nu verschuift, een vaste datum blijft gelijk en een foute datum wordt geweigerd', () => {
+  const D = verschoven(Date, '2027-01-02T10:00:00Z');
+  assert.ok(Math.abs(D.now() - Date.parse('2027-01-02T10:00:00Z')) < 5000);
+  assert.equal(new D().getUTCFullYear(), 2027);
+  assert.equal(new D('2026-03-01T00:00:00Z').toISOString(), '2026-03-01T00:00:00.000Z');
+  assert.throws(() => verschoven(Date, 'morgen'), /geen datum/);
 });

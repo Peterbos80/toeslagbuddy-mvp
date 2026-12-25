@@ -1,0 +1,60 @@
+{
+ "id": "vooruit-wlz-2027",
+ "titel": "Eigen bijdrage Wlz 2027: minimum, maximum en vermogensgrens",
+ "jaar": 2027,
+ "peiljaar": 2025,
+ "geldigVanaf": "2026-12-01",
+ "geldigTot": "2027-12-31",
+ "gecontroleerdOp": "2026-12-25",
+ "status": "bevestigd",
+ "instantie": "CAK",
+ "controleerBij": "https://www.hetcak.nl/zelf-regelen/eigen-bijdrage-rekenhulp/",
+ "toelichting": "Het CAK heeft voor 2027 de grenzen gepubliceerd, maar nog niet alle rekenregels (zoals zak- en kleedgeld en de aftrek zorgverzekeringswet). Met dit bestand tonen we de grenzen; rekenen doen we pas met een volledig wlz-2027.json.",
+ "bedragen": {
+  "laagMin": {
+   "waarde": 218.6,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Lage eigen bijdrage, minimum per maand"
+  },
+  "laagMax": {
+   "waarde": 1147.8,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Lage eigen bijdrage, maximum per maand"
+  },
+  "hoogMax": {
+   "waarde": 3149.4,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Hoge eigen bijdrage, maximum per maand"
+  },
+  "mptMin": {
+   "waarde": 31.2,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Lage eigen bijdrage bij mpt of pgb, minimum per maand"
+  },
+  "mptMax": {
+   "waarde": 960.4,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Lage eigen bijdrage bij mpt of pgb, maximum per maand"
+  },
+  "toetsbedragAlleen": {
+   "waarde": 37395,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Toetsbedrag vermogen, alleenstaand"
+  },
+  "toetsbedragPartner": {
+   "waarde": 74790,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Toetsbedrag vermogen, met partner"
+  }
+ },
+ "feiten": [
+  {
+   "tekst": "Per 1 januari 2027 gaat er 2/3 van de korting af",
+   "bron": "cak-wlz-2027"
+  },
+  {
+   "tekst": "Wij berekenen de eigen bijdrage voor 2027 met het inkomen en eventueel vermogen (zoals spaargeld) van 2025",
+   "bron": "cak-wlz-2027"
+  }
+ ]
+}

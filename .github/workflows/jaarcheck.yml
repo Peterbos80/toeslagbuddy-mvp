@@ -4,6 +4,10 @@ name: Jaarcheck (klaar voor het nieuwe jaar?)
 # jaar er al zijn. Eén melding (issue) met de stand; die wordt bijgewerkt en
 # vanzelf gesloten als alles klaar is. Het bijwerken zelf doet de wekelijkse
 # AI-agent (Claude Code, geplande taak) met officiële bronnen.
+#
+# Daarnaast de proef 'twee weken vooruit': de hele site bouwen en testen met de
+# klok op over 14 dagen. Verloopt er dan een bedrag of loopt een test vast op
+# een datum, dan weten we dat vóórdat publiceren op die dag zou mislukken.
 
 on:
   schedule:
@@ -44,4 +48,36 @@ jobs:
           body="$(cat /tmp/stand.md)
 
           De wekelijkse AI-agent zoekt de officiële bedragen voor $JAAR op zodra ze gepubliceerd zijn, werkt ze bij met bronvermelding en zet ze alleen online als alle tests slagen. Tot die tijd rekent de site met de bedragen van nu; na 400 dagen zonder controle rekent een Familie-rekenhulp niet meer en verwijst naar de instantie."
+          if [ -n "$nr" ]; then gh issue edit "$nr" --body "$body"; else gh issue create --title "$titel" --body "$body"; fi
+
+  vooruit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Bouwen en testen met de klok 14 dagen vooruit
+        id: proef
+        run: |
+          export TB_KLOK="$(date -u -d '+14 days' +%Y-%m-%dT%H:%M:%SZ)" TB_ZONDER_SUPABASE=1
+          export NODE_OPTIONS="--import $PWD/scripts/klok.mjs"
+          echo "klok=$TB_KLOK" >> "$GITHUB_OUTPUT"
+          set -o pipefail
+          { npm run build:test && node --test test/*.test.js && node --test --test-concurrency=1 test/e2e/*.e2e.js; } > /tmp/proef.txt 2>&1 || { grep -E "^not ok|rror:" /tmp/proef.txt | head -30; exit 1; }
+          grep -E "^# (pass|fail)" /tmp/proef.txt
+      - name: Melding als er iets vastloopt
+        if: failure() && steps.proef.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KLOK: ${{ steps.proef.outputs.klok }}
+        run: |
+          titel="Over twee weken loopt een test vast (jaarcheck)"
+          nr=$(gh issue list --state open --search "$titel in:title" --json number --jq '.[0].number' || true)
+          body="Met de klok op ${KLOK:0:10} slagen niet alle tests. Los dit vóór die dag op, anders mislukt publiceren.
+
+          $(grep -E '^not ok' /tmp/proef.txt | head -30)"
           if [ -n "$nr" ]; then gh issue edit "$nr" --body "$body"; else gh issue create --title "$titel" --body "$body"; fi

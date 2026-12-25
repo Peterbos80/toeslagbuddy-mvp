@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { leesRegels, controleer, leesBronBestand } from '../scripts/familie/regelcheck.js';
 import { htmlNaarTekst, bedragenIn, bedragStaatIn, linksVan } from '../scripts/familie/tekst.js';
-import { regelStatus, waarde, bronnenVan, regelVoor } from '../src/familie/regels.js';
+import { regelStatus, waarde, bronnenVan, regelVoor, actueel } from '../src/familie/regels.js';
 import { lageBijdrage, hogeBijdrage, vermogensbijtelling, aftrekZvw } from '../src/familie/wlz.js';
 import { erfbelasting, wettelijkeErfdelen, overzicht } from '../src/familie/erfbelasting.js';
 import { drempel, aftrek } from '../src/familie/zorgkosten.js';
@@ -42,6 +42,14 @@ test('regels: veilig uitvallen als een regel te oud, onbevestigd of verlopen is'
   assert.ok(bronnenVan(wlz).includes('cak-wlz-laag'));
   assert.equal(regelVoor(regels, 'wlz-', VANDAAG).id, 'wlz-2026');
   assert.equal(regelVoor(regels, 'wlz-', new Date('2027-03-01')), null);
+});
+
+test('jaarwisseling: het bedrag van de Wmo schakelt vanzelf om, zorgkosten blijven bruikbaar voor de aangifte', () => {
+  assert.equal(actueel(regels, 'wmo', new Date('2026-12-31T12:00:00')).bedragen.abonnementstarief.waarde, 21.8);
+  assert.equal(actueel(regels, 'wmo', new Date('2027-01-02T12:00:00')).bedragen.abonnementstarief.waarde, 22.4);
+  assert.equal(regelStatus(actueel(regels, 'zorgkosten', new Date('2027-04-01')), new Date('2027-04-01')), 'bevestigd');
+  // Grenzen vooraf zijn nooit een rekenregel: ze tellen niet als 'wlz-2027'
+  assert.notEqual(actueel(regels, 'wlz', new Date('2027-01-02')).id, 'vooruit-wlz-2027');
 });
 
 test('tekst: HTML naar tekst, bedragen en links', () => {

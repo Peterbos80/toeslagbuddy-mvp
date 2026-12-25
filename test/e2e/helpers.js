@@ -5,6 +5,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium, webkit, firefox } from 'playwright';
+import { verschoven } from '../../scripts/klok.mjs';
 
 const DIST = join(import.meta.dirname, '../../dist');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.vtt': 'text/vtt' };
@@ -39,6 +40,8 @@ export async function start() {
     await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
       for (const r of document.querySelectorAll('input[name=jaar][value="2027"]')) r.checked = true;
     }));
+    // TB_KLOK: de browser denkt dat het een latere dag is (scripts/klok.mjs, jaarcheck.yml)
+    if (process.env.TB_KLOK) await ctx.addInitScript(`(() => { const v = ${verschoven}; window.Date = v(Date, ${JSON.stringify(process.env.TB_KLOK)}); })()`);
     await ctx.route(/^https?:\/\/(gc\.zgo\.at|[\w-]+\.goatcounter\.com)\//, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     // AdSense: in tests niets van Google laden (geen echte advertenties, geen netwerk)
     await ctx.route(/^https?:\/\/([\w-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google)\//, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));

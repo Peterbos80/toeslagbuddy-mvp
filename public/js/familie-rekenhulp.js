@@ -14,8 +14,18 @@ const R = data.regels;
 const stappenTabel = (stappen, titel = 'Zo hebben we gerekend') => h`<details class="f-rekenstappen"><summary>${titel}</summary><table><tbody>${stappen.map((s) => h`<tr class="${s.totaal ? 'som' : ''}"><td>${s.tekst}</td><td>${s.bedrag < 0 ? '− ' : ''}${euro(Math.abs(s.bedrag))}</td></tr>`)}</tbody></table></details>`;
 const band = (laag, hoog) => (laag < hoog ? `${euro(laag)} – ${euro(hoog)}` : euro(hoog));
 
+// Zijn alleen de grenzen voor het nieuwe jaar bekend (Wlz), dan tonen we die
+function grenzen(regel) {
+  const v = Object.values(R).find((r) => r.id.startsWith('vooruit-') && r.id.includes(`-${(regel?.id || '').split('-')[0]}-`));
+  if (!v || regelStatus(v) !== 'bevestigd') return '';
+  const b = (k) => euro(v.bedragen[k].waarde);
+  return h`<p>Dit is al wel bekend voor ${v.jaar}, per maand:</p><ul><li>Eerste 4 maanden in een instelling, of volledig pakket thuis: ${b('laagMin')} tot ${b('laagMax')}</li><li>Zorg thuis (modulair pakket of pgb): ${b('mptMin')} tot ${b('mptMax')}</li><li>Daarna in een instelling: hoogstens ${b('hoogMax')}</li></ul>`;
+}
+
 function controleer(regel) {
-  return h`<p class="f-kop">Even controleren</p><div class="f-controleer"><p style="margin:0"><strong>We kunnen deze bedragen op dit moment niet bevestigen.</strong> Daarom rekenen we er niet mee. Gebruik de rekenhulp van ${regel?.instantie || 'de instantie'} zelf.</p></div>${regel?.controleerBij ? h`<p><a class="knop" href="${regel.controleerBij}" rel="noopener">Naar ${regel.instantie}</a></p>` : ''}`;
+  const wie = { CAK: 'het CAK', Belastingdienst: 'de Belastingdienst' }[regel?.instantie] || regel?.instantie || 'de instantie';
+  const waarom = regelStatus(regel) === 'verlopen' ? `De bedragen van ${regel.jaar} gelden niet meer, en de rekenregels voor dit jaar zijn nog niet compleet.` : 'We kunnen deze bedragen op dit moment niet bevestigen.';
+  return h`<p class="f-kop">Even controleren</p><div class="f-controleer"><p style="margin:0"><strong>${waarom}</strong> Daarom rekenen we er niet mee. Gebruik de rekenhulp van ${wie} zelf.</p></div>${grenzen(regel)}${regel?.controleerBij ? h`<p><a class="knop" href="${regel.controleerBij}" rel="noopener">Naar ${wie}</a></p>` : ''}`;
 }
 
 const REKEN = {

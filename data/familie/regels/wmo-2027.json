@@ -1,0 +1,63 @@
+{
+ "id": "wmo-2027",
+ "titel": "Eigen bijdrage Wmo 2027",
+ "jaar": 2027,
+ "geldigVanaf": "2027-01-01",
+ "geldigTot": "2027-12-31",
+ "gecontroleerdOp": "2026-12-25",
+ "status": "bevestigd",
+ "instantie": "CAK",
+ "controleerBij": "https://www.hetcak.nl/wet-maatschappelijke-ondersteuning/krijg-hulp-ondersteuning/eigen-bijdrage-wmo/",
+ "bedragen": {
+  "abonnementstarief": {
+   "waarde": 22.4,
+   "bron": "cak-wmo-2027",
+   "omschrijving": "Eigen bijdrage Wmo per maand (maximum)"
+  }
+ },
+ "feiten": [
+  {
+   "tekst": "Per 1 januari 2027 betaalt u maximaal een eigen bijdrage van € 22,40 per maand",
+   "bron": "cak-wmo-2027"
+  },
+  {
+   "tekst": "minimaal één van u heeft de AOW-leeftijd",
+   "bron": "cak-wmo-bijdrage"
+  },
+  {
+   "tekst": "U betaalt in dat geval alléén voor beschermd wonen of de Wet langdurige zorg",
+   "bron": "cak-wmo-bijdrage"
+  }
+ ],
+ "plan": {
+  "status": "aangenomen-tk",
+  "tekst": "De Tweede Kamer stemde op 17 december 2026 in met een eigen bijdrage die afhangt van inkomen en vermogen. Die gaat naar verwachting in op 1 januari 2028.",
+  "ingang": "2028-01-01",
+  "bedragen": {
+   "minimum": {
+    "waarde": 24.6,
+    "bron": "ro-wmo-aangenomen"
+   },
+   "maximum": {
+    "waarde": 340,
+    "bron": "ro-wmo-aangenomen"
+   },
+   "grensAlleen": {
+    "waarde": 26250,
+    "bron": "ro-wmo-aangenomen"
+   },
+   "grensMeer": {
+    "waarde": 36400,
+    "bron": "ro-wmo-aangenomen"
+   },
+   "maxVanafAlleen": {
+    "waarde": 64600,
+    "bron": "ro-wmo-aangenomen"
+   },
+   "maxVanafMeer": {
+    "waarde": 74250,
+    "bron": "ro-wmo-aangenomen"
+   }
+  }
+ }
+}

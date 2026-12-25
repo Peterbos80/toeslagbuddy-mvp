@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-21T11:55:23.988Z",
+ "bijgewerkt": "2026-12-25T10:40:50.034Z",
  "bronnen": {
   "cak-wlz-2026": {
    "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/wlz-in-2026/",
@@ -793,18 +793,34 @@
    "opgehaald": "2026-12-21T11:55:23.988Z",
    "gewijzigd": false,
    "gewijzigdOp": "2026-12-14T21:00:24.346Z"
+  },
+  "cak-wlz-2027": {
+   "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/nieuws-wlz/wlz-beschermd-wonen-veranderingen-2027/",
+   "onderwerp": "wlz",
+   "gecontroleerd": "2026-12-25T10:40:50.034Z",
+   "status": "ok",
+   "titel": "Wlz en beschermd wonen: wat verandert er in 2027? | CAK",
+   "hash": "ce75980b1cc0ea51209be1f8538a002aa0b6282f4f12c18835abca13edc37b9b",
+   "tekens": 2308,
+   "opgehaald": "2026-12-25T10:40:50.034Z",
+   "gewijzigd": false,
+   "gewijzigdOp": null
+  },
+  "cak-wmo-2027": {
+   "url": "https://www.hetcak.nl/wet-maatschappelijke-ondersteuning/nieuws-wmo/eigen-bijdrage-2027-omhoog/",
+   "onderwerp": "wmo",
+   "gecontroleerd": "2026-12-25T10:40:50.034Z",
+   "status": "ok",
+   "titel": "Nieuws over Wmo | CAK",
+   "hash": "f4feed549145267958c9bc2ec98c0501c00de32b3763fae7243b0ae1e89ea5dc",
+   "tekens": 7453,
+   "opgehaald": "2026-12-25T10:40:50.034Z",
+   "gewijzigd": false,
+   "gewijzigdOp": null
   }
  },
  "sites": {
   "www.hetcak.nl": {
-   "status": "ok",
-   "reden": ""
-  },
-  "www.rijksoverheid.nl": {
-   "status": "ok",
-   "reden": ""
-  },
-  "www.belastingdienst.nl": {
    "status": "ok",
    "reden": ""
   }
