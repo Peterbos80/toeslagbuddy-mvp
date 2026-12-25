@@ -263,6 +263,8 @@ aside.zij li a:hover { text-decoration: underline; }
 .prijs.uitgelicht { border: 2px solid var(--merk); box-shadow: var(--schaduw-hoog); }
 .prijs .bedrag, .tegel strong { font-family: var(--font-kop); font-weight: 560; }
 .tegel { padding: 18px 20px; }
+.tegel strong, .tegel small { display: block; }
+.tegel small { color: var(--zacht); line-height: 1.4; }
 .tegel.groen strong { color: var(--goed); }
 .hulp { border: 1px solid var(--lijn); border-left: 1px solid var(--lijn); border-radius: var(--radius); background: var(--vlak-2); padding: 24px 28px; margin-top: 64px; box-shadow: none; }
 .hulp h2 { font-size: 1.25rem; }

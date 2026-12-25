@@ -350,7 +350,7 @@ const FUNCTIES = {
           betrokken: { weergaven: { nu: 900, voor: 300 }, perBezoek: 2.1, gelezen: { nu: 130, voor: 40 }, starten: { nu: 96, voor: 30 }, terug: { nu: 14, voor: 3 }, agenda: { nu: 5, voor: 0 }, snel: 0.94 },
           commercieel: { partner: { nu: 9, voor: 2 }, conversies: 1, commissie: { nu: 12.5, voor: 0 }, perPagina: [] },
           groepen: [{ id: 'zoeken', naam: 'Zoekmachines', nu: 310, voor: 90, rekent: 70, partner: 7 }, { id: 'ai', naam: 'AI-zoekmachines', nu: 11, voor: 2, rekent: 4, partner: 0 }],
-          groeit: [{ pagina: '/toeslagpartner/', nu: 80, voor: 12 }], daalt: [], vragen: [], zelf: [{ wat: 'Koppel Bing Webmaster Tools', waar: 'https://www.bing.com/webmasters/', hoe: 'Volg stap 2.', waarom: 'Bing levert ook antwoorden van Copilot.' }], gepubliceerd: [], bijgewerkt: [],
+          groeit: [{ pagina: '/toeslagpartner/', nu: 80, voor: 12 }], daalt: [], vragen: [], zelf: [{ wat: 'Koppel Bing Webmaster Tools', waar: 'https://www.bing.com/webmasters/', hoe: 'Volg stap 2.', waarom: 'Bing is ook de bron van Copilot.' }], gepubliceerd: [], bijgewerkt: [],
         },
         controles: [{ id: 'https', wat: 'http stuurt door naar https', ok: false, bewijs: 'status 200' }],
         zoekvragen: [{ bron: 'google', zoekvraag: 'zorgtoeslag 2027 <b>', pagina: '/zorgtoeslag-berekenen/', klikken: 12, vertoningen: 900, positie: 8.4, vertoningen_voor: 100 }],
