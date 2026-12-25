@@ -276,7 +276,7 @@ function renderAgents(d) {
   const top = (kop, r, naam) => scrollVak(kop, tabel([kop, '30 dagen'], r.map((x) => [naam(x.naam), String(x.n)]), kop));
   const bezoek = !b?.sinds ? el('p', { class: 'subtiel' }, 'De bezoekersteller heeft nog niets geteld.') : el('div', { 'data-beheer-bezoek': '' },
     el('div', { class: 'tegels' }, ...[['Bezoeken vandaag', b.vandaag], ['Gisteren', b.gisteren], ['7 dagen', b.week], ['30 dagen', b.maand], ['Partnerkliks (30 dagen)', b.partnerkliks]].map(([t, n]) => el('div', { class: 'tegel' }, el('span', {}, t), el('strong', {}, String(n))))),
-    el('p', { class: 'subtiel' }, `Eigen teller, sinds ${datumNl(b.sinds)}. Eén bezoek is één keer binnenkomen; robots tellen niet mee.`),
+    el('p', { class: 'subtiel' }, `Eigen teller, sinds ${datumNl(b.sinds)}. Eén bezoek is één keer binnenkomen; bekende robots tellen niet mee (vanaf 25 december 2026). Een robot die zich voordoet als mens zien we niet.`),
     el('details', {}, el('summary', {}, 'Meest bekeken en waar bezoekers vandaan komen'), top('Pagina', b.paginas, (n) => n), top('Herkomst', b.bronnen, (n) => n)));
   vak.replaceChildren(
     ...organisatie(d.stand),

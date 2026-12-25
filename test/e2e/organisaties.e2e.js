@@ -14,7 +14,12 @@ const axe = async (p, naam) => {
 // Doe alsof de database er is; vang alles op wat ernaartoe gaat
 async function metDatabase(ctx, antwoord = () => 'null') {
   const post = [];
-  await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+  // De teller slaat testbrowsers en robots over: doe je hier voor als een gewone bezoeker
+  await ctx.addInitScript(() => {
+    const ua = navigator.userAgent.replace('HeadlessChrome', 'Chrome');
+    Object.defineProperty(navigator, 'webdriver', { get: () => false });
+    Object.defineProperty(navigator, 'userAgent', { get: () => ua });
+  });
   await ctx.route((u) => u.origin === new URL(s.basis).origin && /\/$/.test(u.pathname) && !u.pathname.startsWith('/__db'), async (r) => {
     const res = await r.fetch();
     await r.fulfill({ response: res, body: (await res.text()).replace('"supabaseUrl":""', `"supabaseUrl":"${s.basis}/__db"`).replace('"supabaseAnonKey":""', '"supabaseAnonKey":"publiek"') });

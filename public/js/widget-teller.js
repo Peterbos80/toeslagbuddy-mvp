@@ -2,7 +2,7 @@
 // en hoe vaak hij wordt geopend en gebruikt. Niets over de bezoeker, geen cookies, niets op het
 // apparaat. Een organisatie zet het uit met ?tellen=nee in de code.
 import { CONFIG } from './config.js';
-import { schoonPad } from './teller.js';
+import { isRobot, schoonPad } from './teller.js';
 
 /** De website waar de rekenhulp op staat, of null als we die niet moeten tellen. */
 export function website({ verwijzer = '', voorouder = '', eigen = '' }) {
@@ -14,7 +14,7 @@ export function website({ verwijzer = '', voorouder = '', eigen = '' }) {
 
 export function startWidgetTeller({ url, sleutel }, w = window) {
   const p = schoonPad(w.location.pathname), b = website({ verwijzer: w.document.referrer, voorouder: w.location.ancestorOrigins?.[0], eigen: w.location.hostname });
-  if (!url || !sleutel || !p || !b || w.top === w || w.navigator.webdriver || new URLSearchParams(w.location.search).get('tellen') === 'nee') return;
+  if (!url || !sleutel || !p || !b || w.top === w || isRobot(w.navigator) || new URLSearchParams(w.location.search).get('tellen') === 'nee') return;
   const stuur = (d) => {
     try {
       w.fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/tel_bezoek`, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: sleutel, 'Content-Type': 'application/json' }, body: JSON.stringify({ d }) }).catch(() => {});

@@ -21,6 +21,9 @@ export function bronVan({ verwijzer = '', zoek = '', host = '', soort = 'navigat
   return BEKEND.find(([re]) => re.test(h))?.[1] || h.replace(/^www\./, '').replace(/[^a-z0-9.-]/g, '').slice(0, 60) || 'direct';
 }
 
+/** Een robot die zich bekendmaakt (zoekmachines, AI, voorvertoningen, snelheidstests) of een testbrowser. Cubot is een telefoonmerk. */
+export const isRobot = (n) => !!n.webdriver || /bot\b|bot[/;_-]|crawl|spider|slurp|headless|lighthouse|pagespeed|google-inspectiontool|googleother|mediapartners|externalhit|externalagent|bingpreview|prerender|phantomjs|puppeteer|playwright|pingdom|uptime|gptbot|chatgpt-user|claude-user|perplexity-user/i.test(String(n.userAgent || '').replace(/cubot/gi, ''));
+
 export const schoonPad = (pad) => (String(pad).toLowerCase().replace(/index\.html$/, '').match(/^\/[a-z0-9/-]{0,90}$/) || [null])[0];
 
 /** Luister mee met de bestaande tellingen, ook als de statistiekdienst (nog) niet geladen is. */
@@ -57,7 +60,7 @@ function extra(w, meld) {
 export function startTeller({ url, sleutel }, w = window) {
   const pagina = schoonPad(w.location.pathname);
   // Robots en testen niet meetellen; /beheer/ is geen bezoek
-  if (!url || !sleutel || !pagina || w.navigator.webdriver || pagina.startsWith('/beheer/')) return;
+  if (!url || !sleutel || !pagina || isRobot(w.navigator) || pagina.startsWith('/beheer/')) return;
   const stuur = (d) => {
     try {
       w.fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/tel_bezoek`, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: sleutel, 'Content-Type': 'application/json' }, body: JSON.stringify({ d }) }).catch(() => {});
