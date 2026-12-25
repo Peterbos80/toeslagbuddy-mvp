@@ -180,6 +180,8 @@ Beste kansen eerst. Vraag er één tegelijk, persoonlijk. Koop nooit links en do
 | Acceptatie-eis | Bewijs |
 |---|---|
 | De koppeling werkt | Live controle draaide op alle pagina's van de sitemap. Google en Bing: getest met nagebootste antwoorden, **nog niet met een echte sleutel** |
+| De agents doen het echt | Live run van 25 december 06:07 UTC: 78 van 78 pagina's bereikbaar en indexeerbaar, zes van zeven controles goed. Alleen `http` naar `https` niet (stap 1). Zoekcijfers: eerlijk ‘niet gekoppeld’ |
+| Nieuwe pagina's worden gemeld | IndexNow bij de publicatie van 25 december: 78 pagina's, status 200 |
 | Geen dubbele gegevens | Test: twee keer lezen geeft evenveel rijen |
 | Fouten worden herkend | Test: valt Bing uit, dan werkt Google door en meldt de agent het |
 | Geen geheimen of cijfers in logs | Foutmeldingen bevatten nooit het adres met de sleutel; het openbare bord krijgt de reden zonder getallen (getest) |
