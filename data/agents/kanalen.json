@@ -139,7 +139,7 @@
     20,
     500
    ],
-   "recht": "Eigen kanaal; uploaden doet de eigenaar",
+   "recht": "Eigen kanaal. Uploaden doet de eigenaar: via de API blijven video's privé tot Google het project heeft gekeurd",
    "prioriteit": "P2"
   },
   {
@@ -258,7 +258,7 @@
     0,
     0
    ],
-   "recht": "Automatisch plaatsen vraagt een goedgekeurde app of een betaald pakket: bewust later",
+   "recht": "TikTok vraagt een goedgekeurde app en X rekent sinds 2026 per bericht: bewust later",
    "prioriteit": "P3"
   },
   {

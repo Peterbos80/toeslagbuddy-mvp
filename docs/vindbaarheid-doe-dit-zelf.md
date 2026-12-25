@@ -1,0 +1,62 @@
+# Wat alleen jij kunt doen voor vindbaarheid
+
+Alles hieronder is gratis en eenmalig. Samen ongeveer een kwartier voor stap 1 tot en met 3. Doe ze in deze volgorde.
+Zet een sleutel nooit in de chat, in een mail of in de code: alleen in GitHub, op de plek die erbij staat.
+
+## Stap 1. Zet “Enforce HTTPS” aan (1 minuut, P0)
+
+1. Open <https://github.com/Peterbos80/toeslagbuddy-mvp/settings/pages>.
+2. Zet onder *Custom domain* een vinkje bij **Enforce HTTPS**.
+
+**Waarom:** nu bestaat elke pagina twee keer, met http en met https. Google kan de score verdelen.
+**Klaar als:** <http://www.toeslagbuddy.nl> vanzelf https wordt. De agent controleert het elke dag; in /beheer/ verdwijnt de melding.
+
+## Stap 2. Koppel Bing (3 minuten, P0)
+
+1. Open <https://www.bing.com/webmasters/> en log in.
+2. Klik rechtsboven op het **tandwiel**, dan op **API access** (API-toegang).
+3. Ga akkoord met de voorwaarden, klik op **API Key** en dan **Generate API Key**. Kopieer de sleutel.
+4. Open <https://github.com/Peterbos80/toeslagbuddy-mvp/settings/secrets/actions/new>.
+5. *Name*: `BING_API_KEY`. *Secret*: plak de sleutel. Klik **Add secret**.
+
+## Stap 3. Koppel Google Search Console (10 minuten, P0)
+
+**A. Maak een lezer in Google Cloud** (gratis; vul geen betaalgegevens in)
+
+1. Open <https://console.cloud.google.com/projectcreate>. Naam: `ToeslagBuddy`. Klik **Maken**. Heb je al een project, dan mag je dat gebruiken.
+2. Open <https://console.cloud.google.com/apis/library/searchconsole.googleapis.com> en klik **Inschakelen**.
+3. Open <https://console.cloud.google.com/iam-admin/serviceaccounts> en klik **Serviceaccount maken**. Naam: `zoekcijfers`. Klik **Maken en doorgaan**, sla de rollen over en klik **Klaar**.
+4. Klik op het nieuwe account, dan **Sleutels**, **Sleutel toevoegen**, **Nieuwe sleutel maken**, **JSON**, **Maken**. Er wordt een bestand gedownload.
+5. Kopieer het e-mailadres van het serviceaccount (het eindigt op `iam.gserviceaccount.com`).
+
+**B. Geef die lezer toegang**
+
+6. Open <https://search.google.com/search-console/users> en kies toeslagbuddy.nl.
+7. Klik **Gebruiker toevoegen**, plak het e-mailadres, kies **Volledig** en klik **Toevoegen**. Onze code vraagt alleen leesrecht.
+
+**C. Zet de sleutel in GitHub**
+
+8. Open het gedownloade bestand met Kladblok, kopieer **alles**.
+9. Open <https://github.com/Peterbos80/toeslagbuddy-mvp/settings/secrets/actions/new>. *Name*: `GSC_SERVICE_ACCOUNT`. *Secret*: plak alles. Klik **Add secret**.
+10. Verwijder het bestand van je computer.
+
+**Klaar als:** in /beheer/ bij *Groei* cijfers staan bij “Getoond in Google en Bing”. Dat duurt hoogstens een dag. Wil je het meteen zien: <https://github.com/Peterbos80/toeslagbuddy-mvp/actions/workflows/agents.yml>, **Run workflow**.
+
+## Stap 4. Kijk één keer of de sitemap goed staat (1 minuut, P0)
+
+Open <https://search.google.com/search-console/sitemaps>. Achter `sitemap.xml` hoort **Geslaagd** te staan. Zo niet: vul `sitemap.xml` in en klik **Indienen**. Daarna controleert de agent het zelf.
+
+## Stap 5. Instagram en Facebook aanzetten (30 minuten, P2, mag later)
+
+De berichten worden al gemaakt, maar er is **nog nooit iets geplaatst**: de sleutels van Meta ontbreken. De stappen staan in [instagram.md](instagram.md).
+Verwacht er niet te veel van: mensen zoeken toeslagen vooral in Google, niet op Instagram. Doe stap 1 tot en met 3 eerst.
+
+## Stap 6. Links van andere websites (P1, alleen als je wilt)
+
+Dit helpt het meest voor je plek in Google, en juist dit mag niet automatisch. Bel of spreek één organisatie per week uit de lijst in [vindbaarheid-audit.md](vindbaarheid-audit.md#links-van-andere-websites). De tekst staat klaar in [outreach.md](outreach.md).
+
+## Wat je niet hoeft te doen
+
+- Google Analytics of Tag Manager: de eigen teller meet al wat nodig is, zonder cookies en zonder toestemmingsbalk.
+- Een GoatCounter-token: zou alleen dubbel tellen.
+- Betaalde advertenties, linkpakketten of SEO-abonnementen.

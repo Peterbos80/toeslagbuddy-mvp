@@ -16,6 +16,7 @@ const bronnen = Object.values(params)
 const staat = existsSync(BESTAND) ? JSON.parse(readFileSync(BESTAND, 'utf8')) : {};
 const wijzigingen = [];
 const fouten = [];
+const leeg = [];
 
 for (const [titel, url] of bronnen) {
   try {
@@ -23,6 +24,13 @@ for (const [titel, url] of bronnen) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const regels = bedragenUit(await res.text());
     const hash = vingerafdruk(regels);
+    // Een pagina zonder één bedrag is een blinde vlek (vaak pas gevuld met JavaScript of een robotcontrole),
+    // geen 'ongewijzigd'. De laatste goede stand blijft staan, zodat we niets missen als hij weer gevuld is.
+    if (!regels.length) {
+      leeg.push(`[${titel}](${url})`);
+      console.warn(`– geen bedragen te lezen: ${titel}`);
+      continue;
+    }
     const vorig = staat[url];
     if (vorig && vorig.hash !== hash) {
       wijzigingen.push({ titel, url, ...verschil(vorig.regels, regels) });
@@ -50,6 +58,7 @@ if (wijzigingen.length && GITHUB_TOKEN && GITHUB_REPOSITORY) {
       w.weg.length ? `**Verdwenen:**\n${w.weg.slice(0, 20).map((r) => `- ${r}`).join('\n')}` : '',
       '',
     ]),
+    leeg.length ? `\n_Geen bedragen te lezen (blinde vlek, kijk zelf):_\n${leeg.map((f) => `- ${f}`).join('\n')}` : '',
     fouten.length ? `\n_Niet bereikbaar:_\n${fouten.map((f) => `- ${f}`).join('\n')}` : '',
   ].join('\n');
   const res = await fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/issues`, {
@@ -82,4 +91,4 @@ if (weg.length && GITHUB_TOKEN && GITHUB_REPOSITORY) {
     console.log(res.ok ? `✓ Issue aangemaakt: ${title}` : `✗ Issue maken mislukt: HTTP ${res.status}`);
   }
 }
-console.log(`Klaar: ${bronnen.length} bronnen, ${wijzigingen.length} gewijzigd, ${fouten.length} niet bereikbaar.`);
+console.log(`Klaar: ${bronnen.length} bronnen, ${wijzigingen.length} gewijzigd, ${leeg.length} zonder leesbare bedragen, ${fouten.length} niet bereikbaar.`);

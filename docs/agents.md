@@ -67,6 +67,19 @@ De eigen teller (`public/js/teller.js` → `agents.teller`) bewaart dagtotalen: 
 
 **Sturen op geld.** Elke week rekent `cijfers.economie` drie scenario's naar € 20.000 uit (`data/agents/economie.json`), kijkt `groei.kanalen` wat elk kanaal oplevert (`data/agents/kanalen.json`) en zet `markt.segmenten` per doelgroep hoe zeker het is dat iemand betaalt. Een aanname wordt pas vervangen als er genoeg geteld is. Een kanaal zonder resultaat na acht weken krijgt één verbetering en daarna geen tijd meer.
 
+### Gevonden worden
+
+Vier taken van bestaande agents, samen in `agents/taken/vindbaar.js` en `agents/taken/groei.js`:
+
+| Taak | Wat | Waar |
+|---|---|---|
+| `techniek.vindbaarheid` | Vraagt elke dag alle pagina's uit de sitemap live op; https, robots, vaste adressen, 404 | GitHub |
+| `cijfers.zoekdata` | Zoekvragen, plekken en indexstatus uit Google en Bing naar `agents.zoekvragen` (28 dagen, elke dag vervangen) | GitHub, met `GSC_SERVICE_ACCOUNT` en `BING_API_KEY` |
+| `cijfers.bereik` | Bereik, vindbaarheid, betrokkenheid en opbrengst tegen de vier weken ervoor | overal |
+| `groei.zoekkansen` | Weegt elke kans op zeven punten en kiest er hoogstens drie per week | GitHub |
+
+Cijfers blijven in de database. Het openbare bord krijgt alleen de reden, zonder getallen. Zie [vindbaarheid-audit.md](vindbaarheid-audit.md).
+
 ## De zelfverbeterende lus
 
 De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert alle functies in `data/agents/functies.json`. Hij werkt in een kring:

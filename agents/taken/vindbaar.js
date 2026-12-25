@@ -156,5 +156,5 @@ export async function bereik({ opslag, nu }) {
 // Wat alleen de eigenaar kan: een sleutel maken in zijn eigen account
 const ZELF_SLEUTELS = [
   { bron: 'google', wat: 'Koppel Google Search Console', waar: 'https://github.com/Peterbos80/toeslagbuddy-mvp/blob/claude/toeslagbuddy-mvp/docs/vindbaarheid-doe-dit-zelf.md', hoe: 'Volg stap 3 in de uitleg (±10 minuten).', waarom: 'Dan zien de agents op welke zoekvragen je getoond wordt en welke pagina\'s nog niet in Google staan.' },
-  { bron: 'bing', wat: 'Koppel Bing Webmaster Tools', waar: 'https://github.com/Peterbos80/toeslagbuddy-mvp/blob/claude/toeslagbuddy-mvp/docs/vindbaarheid-doe-dit-zelf.md', hoe: 'Volg stap 2 in de uitleg (±2 minuten).', waarom: 'Bing levert ook de antwoorden van Copilot en deels ChatGPT.' },
+  { bron: 'bing', wat: 'Koppel Bing Webmaster Tools', waar: 'https://github.com/Peterbos80/toeslagbuddy-mvp/blob/claude/toeslagbuddy-mvp/docs/vindbaarheid-doe-dit-zelf.md', hoe: 'Volg stap 2 in de uitleg (±2 minuten).', waarom: 'Bing is ook de bron van Copilot, en laat zien op welke zoekvragen je getoond wordt.' },
 ];

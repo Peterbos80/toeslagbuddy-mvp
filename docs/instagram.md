@@ -1,6 +1,8 @@
 # Doorlopend posten op Instagram en Facebook (sinds 28 november 2026)
 
-**Wat er vanzelf gebeurt**
+> **Stand 25 december 2026: er is nog nooit iets geplaatst.** De sleutels van Meta ontbreken, dus de workflow maakt alleen een proefversie en meldt toch ‘geslaagd’. Zodra je de stappen hieronder doet, begint het vanzelf.
+
+**Wat er vanzelf gebeurt (na de sleutels)**
 - **Elke week 4 posts om 19:00:** maandag en zaterdag een rekenvoorbeeld van een persona, woensdag een feit of (om de week, in het seizoen) een seizoenspost, vrijdag een uitlegvideo als Reel.
 - **De kalender stopt nooit:** hij loopt rond en past zich aan het seizoen aan (overstappen zorgverzekering, nieuwe bedragen in januari, aangifte in het voorjaar, 1 september).
 - **Elke maandag schrijft een AI-agent** 1–2 nieuwe posts voor de week erna in `social/extra.json` (actueel, met bedragen uit de rekenmotor) en controleert ze met de tests. Die gaan voor op hun datum.

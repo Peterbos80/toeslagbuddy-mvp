@@ -158,6 +158,9 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B37 | Gebruik van de rekenhulp op andere websites tellen (alleen de domeinnaam, uit te zetten met `?tellen=nee`), en de code direct op `/voor-organisaties/` | agentdocumenten eigenaar | ✅ |
 | B38 | **Sturen op geld, met twee losse cijfers** ([herbeoordeling](agents-herbeoordeling.md)): organisatie en commercie apart, drie scenario's naar € 20.000, betaalladder per doelgroep, twaalf kanalen met oordeel na acht weken, prijsvraag in het aanvraagformulier | opdracht eigenaar 24-12 | ✅ |
 | B39 | **WordPress-plugin** met de rekenhulp als blok ([bron](../wordpress/toeslagbuddy-rekenhulp)), getest in WordPress 6.5; aanmelden bij de WordPress-winkel vraagt één keer een account van de eigenaar | B38 | ✅ |
+| B40 | **Vindbaarheid en bereik** ([controle, plan en oplevering](vindbaarheid-audit.md)): foute aanvraagdatum en partnerregels hersteld, eerlijke wijzigingsdatum, interne links, dagelijkse controle van de live site, zoekcijfers van Google en Bing, groeioverzicht en negen vragen in het weekrapport | opdracht eigenaar 25-12 | ✅ gebouwd; cijfers wachten op twee sleutels |
+| B41 | Betaaldata met agenda-abonnement, samenwonen, uit elkaar en *payment dates* | zoekvraag | ✅ |
+| B42 | Https afdwingen, sleutel van Bing, serviceaccount voor Search Console ([stappen](vindbaarheid-doe-dit-zelf.md)) | opdracht eigenaar 25-12 | ⛔ alleen de eigenaar |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

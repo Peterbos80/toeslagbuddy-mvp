@@ -12,8 +12,8 @@ export function zonderAntwoord(rijen) {
 }
 
 export async function zoekkansen({ opslag, lees, nu }) {
-  const b = lees('data/behoefte.json');
-  if (!b) return { samenvatting: 'De behoeftescan is er nog niet.', nieuw: 0 };
+  // Zonder behoeftescan gaat de rest gewoon door: zoekcijfers en vragen aan Helder staan in de database
+  const scan = lees('data/behoefte.json'), b = scan || {};
   const o = [];
   for (const m of b.momenten || []) if (!m.bestaat) o.push([90, `moment:${m.pagina}`, `Maak ${m.pagina}: ${m.onderwerp}`, 'dit moment komt eraan en de pagina ontbreekt']);
   for (const h of zonderAntwoord(await opslag.sql(`select naam, sum(aantal)::int as n from agents.teller where soort = 'gebeurtenis' and naam like 'helder-%' and dag > current_date - 28 group by naam`))) o.push([80, `helder:${h.id || h.onderwerp}`, `Helder kon vragen over “${h.kop || h.onderwerp || h.id}” niet beantwoorden`, `${h.aantal || 'meerdere'} keer gevraagd`]);
@@ -33,7 +33,7 @@ export async function zoekkansen({ opslag, lees, nu }) {
   const rang = kansen.map((k) => ({ ...k, totaal: Math.round((k.dringend + k.score) / 2) })).sort((a, c) => c.totaal - a.totaal), kies = rang.slice(0, 3);
   await opslag.onthoud('zoekkansen', rang.slice(0, 12).map(({ titel, reden, score, dringend, totaal, criteria, aanname }) => ({ titel: veilig(titel, 200), reden: veilig(reden, 200), score, dringend, totaal, criteria, aanname: Boolean(aanname) })));
   return {
-    samenvatting: rang.length ? `${rang.length} kansen gevonden (${cijfers.length} uit zoekcijfers), ${kies.length} als opdracht klaargezet: ${kies.map((k) => k.titel).join('; ').slice(0, 500)}.` : 'Alle momenten en onderwerpen zijn gedekt.', nieuw: kies.length,
+    samenvatting: rang.length ? `${rang.length} kansen gevonden (${cijfers.length} uit zoekcijfers), ${kies.length} als opdracht klaargezet: ${kies.map((k) => k.titel).join('; ').slice(0, 500)}.` : scan ? 'Alle momenten en onderwerpen zijn gedekt.' : 'De behoeftescan is er nog niet.', nieuw: kies.length,
     vervolg: kies.map((k) => ({ sleutel: k.sleutel, soort: 'groei.zoekkansen', agent: 'groei', uitvoerder: 'claude', prioriteit: k.totaal / 10, invoer: { titel: k.titel, reden: k.openbaar } })),
   };
 }

@@ -15,12 +15,6 @@
     ],
     "gecontroleerd": "2026-12-24T11:53:30.475Z"
   },
-  "https://wetten.overheid.nl/BWBR0051841/2026-01-01": {
-    "titel": "Regeling huurtoeslaggrenzen 2026",
-    "hash": "e3b0c44298fc1c14",
-    "regels": [],
-    "gecontroleerd": "2026-12-24T11:53:31.566Z"
-  },
   "https://www.rijksoverheid.nl/actueel/nieuws/2025/11/25/indexering-inkomensgrenzen-woningcorporaties-maximale-huurprijsgrenzen-en-huurtoeslagparameters-2026": {
     "titel": "Rijksoverheid – Huurtoeslagparameters 2026",
     "hash": "450009e9a6d9f797",
@@ -170,12 +164,6 @@
     ],
     "gecontroleerd": "2026-12-24T11:53:33.293Z"
   },
-  "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/hoeveel-kindgebonden-budget": {
-    "titel": "Dienst Toeslagen – Hoeveel kindgebonden budget krijg ik?",
-    "hash": "e3b0c44298fc1c14",
-    "regels": [],
-    "gecontroleerd": "2026-12-24T11:53:33.661Z"
-  },
   "https://www.consumentenbond.nl/toeslagen/kindgebonden-budget": {
     "titel": "Consumentenbond – Kindgebonden budget 2026",
     "hash": "f3d3459d7d2f4cdd",
@@ -204,18 +192,6 @@
       "Voor 2026 was dit €146.011 (alleenstaande) en €184.633 (partners)."
     ],
     "gecontroleerd": "2026-12-24T11:53:34.744Z"
-  },
-  "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag-in-2026": {
-    "titel": "Dienst Toeslagen – Hoeveel zorgtoeslag krijg ik in 2026?",
-    "hash": "e3b0c44298fc1c14",
-    "regels": [],
-    "gecontroleerd": "2026-10-07T11:18:12.541Z"
-  },
-  "https://wetten.overheid.nl/BWBR0051838/2026-01-01": {
-    "titel": "Regeling vaststelling standaardpremie 2026",
-    "hash": "e3b0c44298fc1c14",
-    "regels": [],
-    "gecontroleerd": "2026-12-24T11:53:35.397Z"
   },
   "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/mkb-winstvrijstelling-2026": {
     "titel": "Belastingdienst – Mkb-winstvrijstelling 2026",
