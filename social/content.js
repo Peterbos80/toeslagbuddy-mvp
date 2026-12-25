@@ -81,7 +81,7 @@ const feiten = () => [
       { soort: 'tekst', titel: 'Zorgtoeslag ' + JAAR, lijst: [`Alleen: max. ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} p/m`, `Met partner: max. ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} p/m`, `Inkomensgrens: ${euro(Z.maxInkomenAlleen)} (alleen)`, `Samen: ${euro(Z.maxInkomenPartner)}`] },
       { soort: 'cta', titel: 'Heb jij het al aangevraagd?', sub: 'Reken het uit in 1 minuut', knop: 'toeslagbuddy.nl' },
     ],
-    caption: `Verdien je minder dan ${euro(Z.maxInkomenAlleen)} per jaar? Dan heb je waarschijnlijk recht op zorgtoeslag. 💚\n\nAlleen: maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand\nMet toeslagpartner: maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} per maand\n\nStudiefinanciering telt níet mee als inkomen. Over dit jaar kun je nog aanvragen tot 1 september ${JAAR + 1}.\n\n👉 Link in bio voor je eigen berekening.\n\n#zorgtoeslag #student #zorgverzekering #geldtips #toeslagbuddy`,
+    caption: `Verdien je minder dan ${euro(Z.maxInkomenAlleen)} per jaar? Dan heb je waarschijnlijk recht op zorgtoeslag. 💚\n\nAlleen: maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand\nMet toeslagpartner: maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} per maand\n\nStudiefinanciering telt níet mee als inkomen. Over dit jaar kun je nog aanvragen tot en met 31 december ${JAAR + 1}.\n\n👉 Link in bio voor je eigen berekening.\n\n#zorgtoeslag #student #zorgverzekering #geldtips #toeslagbuddy`,
   },
   {
     id: 'alo-kop',
@@ -155,14 +155,14 @@ const SEIZOEN_POSTS = {
     ],
     caption: `Aangifte inkomstenbelasting gedaan? Dan is dit hét moment om je toeslag te checken. 🧾\n\nKlopt het inkomen in Mijn toeslagen niet meer met je aangifte, pas het dan nu aan. Zo voorkom je dat je straks moet terugbetalen.\n\n👉 Link in bio.\n\n#aangifte #toeslagen #terugbetalen #belastingdienst #toeslagbuddy`,
   }),
-  '/#check': (j) => ({
-    id: `seizoen-1september-${j}`,
+  '/toeslagen-aanvragen/': (j) => ({
+    id: `seizoen-31december-${j}`,
     slides: [
-      { soort: 'haak', titel: `Nog tot 1 september: toeslag over ${j - 1} aanvragen`, sub: 'Ook met terugwerkende kracht →' },
+      { soort: 'haak', titel: `Nog tot en met 31 december: toeslag over ${j - 1} aanvragen`, sub: 'Ook met terugwerkende kracht →' },
       { soort: 'tekst', titel: 'Je krijgt dan alsnog', lijst: ['Zorgtoeslag over het hele jaar', 'Huurtoeslag over het hele jaar', 'Kindgebonden budget over het hele jaar'] },
       { soort: 'cta', titel: 'Check in 2 minuten', sub: 'Gratis, zonder DigiD', knop: 'toeslagbuddy.nl' },
     ],
-    caption: `Wist je dat je toeslag over vorig jaar nog kunt aanvragen, tot 1 september? 💸\n\nZorgtoeslag, huurtoeslag en kindgebonden budget krijg je dan met terugwerkende kracht over het hele jaar. Veel mensen laten dit geld liggen.\n\n👉 Check in 2 minuten via de link in bio.\n\n#toeslagen #terugwerkendekracht #zorgtoeslag #huurtoeslag #toeslagbuddy`,
+    caption: `Wist je dat je toeslag over vorig jaar nog kunt aanvragen, tot en met 31 december? 💸\n\nZorgtoeslag, huurtoeslag en kindgebonden budget krijg je dan met terugwerkende kracht over het hele jaar. Veel mensen laten dit geld liggen.\n\n👉 Check in 2 minuten via de link in bio.\n\n#toeslagen #terugwerkendekracht #zorgtoeslag #huurtoeslag #toeslagbuddy`,
   }),
 };
 export function seizoenPost(datum) {

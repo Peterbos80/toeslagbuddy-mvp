@@ -41,7 +41,7 @@ const KORT = {
   'voorschot-januari': 'nieuwe toeslagbedragen: klopt je voorschot nog?',
   aangifte: 'je belastingaangifte kan, uiterlijk 1 mei',
   definitief: 'de definitieve berekening van je toeslag komt eraan',
-  'aanvragen-vorig-jaar': 'toeslag over vorig jaar aanvragen kan nog tot 1 september',
+  'aanvragen-vorig-jaar': 'toeslag over vorig jaar aanvragen kan nog tot en met 31 december',
   zorgpremies: 'de nieuwe zorgpremies zijn bekend: vergelijk',
   'zorg-overstappen': 'de laatste dagen om over te stappen van zorgverzekering',
   'energie-januari': 'nieuwe energietarieven: vergelijk je contract',

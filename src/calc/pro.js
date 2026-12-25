@@ -3,6 +3,7 @@
 // wat de hulpverlener moet doen, en er komt een notitie voor het dossier uit.
 // Draait volledig in de browser: cliëntgegevens verlaten het apparaat niet.
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kinderbijslag, laagInkomen } from './toeslagen.js';
+import { aanvraagTot } from './jaarstrook.js';
 import { ZORGTOESLAG, HUURTOESLAG, KINDGEBONDEN_BUDGET } from './params.js';
 import { BASISJAAR, zorgtoeslagParams, huurtoeslagParams, kgbVermogen } from './params-officieel.js';
 
@@ -176,7 +177,7 @@ export function checkClient(rij, { jaar = BASISJAAR } = {}) {
   };
 
   const signalen = [];
-  const aanvragen = (naam) => `Vraag ${naam.toLowerCase()} aan in Mijn toeslagen. Over ${jaar} kan dat tot 1 september ${jaar + 1}.`;
+  const aanvragen = (naam) => `Vraag ${naam.toLowerCase()} aan in Mijn toeslagen. Over ${jaar} kan dat tot en met ${aanvraagTot(jaar)}.`;
   const NAAM = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebondenBudget: 'Kindgebonden budget' };
 
   for (const k of Object.keys(NAAM)) {
@@ -351,7 +352,7 @@ export function controlemomenten(nu = new Date()) {
   const vast = [
     ['01-12', 'nieuw-jaar', 'Januari', 'Vermogen en nieuw voorschot controleren', 'Noteer het vermogen op 1 januari en vergelijk het voorschot van dit jaar met waar je cliënt recht op heeft.'],
     ['06-15', 'definitief', 'Juni', 'Definitieve berekeningen controleren', 'Klopt de definitieve berekening over vorig jaar? Bezwaar maken kan binnen 6 weken na de datum op de brief.'],
-    ['08-01', 'aanvragen', 'Augustus', 'Laatste kans: toeslag over vorig jaar aanvragen', 'Zorgtoeslag, huurtoeslag en kindgebonden budget over vorig jaar aanvragen kan tot 1 september.'],
+    ['11-01', 'aanvragen', 'November', 'Laatste kans: toeslag over vorig jaar aanvragen', 'Zorgtoeslag, huurtoeslag en kindgebonden budget over vorig jaar aanvragen kan tot en met 31 december.'],
     ['12-01', 'volgend-jaar', 'December', 'Inkomen voor volgend jaar bijwerken', 'Controleer met welk inkomen en welke huur Dienst Toeslagen volgend jaar rekent.'],
   ];
   return vast

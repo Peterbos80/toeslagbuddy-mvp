@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as params from '../src/calc/params.js';
-import { bedragenUit, vingerafdruk, verschil } from './monitor-lib.js';
+import { bedragenUit, vingerafdruk, verschil, ontbrekendeZinnen } from './monitor-lib.js';
 
 const BESTAND = join(import.meta.dirname, '../data/monitor.json');
 const bronnen = Object.values(params)
@@ -58,5 +58,28 @@ if (wijzigingen.length && GITHUB_TOKEN && GITHUB_REPOSITORY) {
     body: JSON.stringify({ title: `Bedragen gewijzigd op ${wijzigingen.length} bronpagina('s) – ${new Date().toISOString().slice(0, 10)}`, body }),
   });
   console.log(res.ok ? '✓ Issue aangemaakt' : `✗ Issue maken mislukt: HTTP ${res.status}`);
+}
+
+// Regels en termijnen (data/regels.json): niet elke wijziging is een bedrag
+const { regels } = JSON.parse(readFileSync(join(import.meta.dirname, '../data/regels.json'), 'utf8'));
+const weg = [];
+for (const r of regels) {
+  try {
+    const res = await fetch(r.url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ToeslagBuddy-monitor/1.0; +https://www.toeslagbuddy.nl)' } });
+    const mist = res.ok ? ontbrekendeZinnen(await res.text(), r.zinnen) : null;
+    if (mist === null) { fouten.push(`${r.naam}: HTTP ${res.status} of lege pagina`); console.warn(`✗ regel niet te controleren: ${r.naam}`); continue; }
+    if (mist.length) weg.push({ ...r, mist });
+    console.log(mist.length ? `⚠ regel gewijzigd: ${r.naam} (${mist.join(' | ')})` : `✓ regel klopt nog: ${r.naam}`);
+  } catch (e) { fouten.push(`${r.naam}: ${e.message}`); console.warn(`✗ ${r.naam}: ${e.message}`); }
+}
+if (weg.length && GITHUB_TOKEN && GITHUB_REPOSITORY) {
+  const api = `https://api.github.com/repos/${GITHUB_REPOSITORY}/issues`, headers = { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };
+  const open = await fetch(`${api}?state=open&per_page=100`, { headers }).then((x) => (x.ok ? x.json() : [])).catch(() => []);
+  for (const r of weg) {
+    const title = `Regel gewijzigd: ${r.naam}`;
+    if (open.some((i) => i.title === title)) continue;
+    const res = await fetch(api, { method: 'POST', headers, body: JSON.stringify({ title, body: `Deze tekst staat niet meer op [de officiële pagina](${r.url}):\n${r.mist.map((z) => `- “${z}”`).join('\n')}\n\nKijk na en pas aan:\n${r.bij_ons.map((p) => `- ${p}`).join('\n')}\n\nWerk daarna \`data/regels.json\` bij.` }) });
+    console.log(res.ok ? `✓ Issue aangemaakt: ${title}` : `✗ Issue maken mislukt: HTTP ${res.status}`);
+  }
 }
 console.log(`Klaar: ${bronnen.length} bronnen, ${wijzigingen.length} gewijzigd, ${fouten.length} niet bereikbaar.`);

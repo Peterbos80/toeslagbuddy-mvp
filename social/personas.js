@@ -94,7 +94,7 @@ export const personas = [
 export const spelregels = [
   'Alle bedragen komen uit de rekenmotor van de site; nooit afronden naar boven of “tot wel” overdrijven.',
   'Persona’s zijn altijd zichtbaar een rekenvoorbeeld (“Rekenvoorbeeld · fictief”). Nooit nep-reviews, nep-klantverhalen of nep-accounts.',
-  'Urgentie alleen bij echte deadlines (1 januari, 31 december, 1 september).',
+  'Urgentie alleen bij echte deadlines (1 januari, 1 mei, 31 december).',
   'Partnerlinks altijd benoemen als partnerlink / #ad.',
   'Nooit angst aanjagen over terugvorderingen; wél uitleggen hoe je het voorkomt.',
   'Nooit om persoonlijke gegevens vragen in DM of reacties; verwijs naar de anonieme check.',

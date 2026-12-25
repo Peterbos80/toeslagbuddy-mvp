@@ -1384,3 +1384,15 @@ body.widget .snelcheck { margin: 0; }
 select { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 /* Safari telt de volle tekst van een lange keuze mee in de paginabreedte, ook als het vak zelf past */
 .opvang-rij { overflow: hidden; }
+
+/* Uitbetaaldata: de eerstvolgende betaling in één oogopslag */
+.bd-kop { margin: 0; font-size: .94rem; color: var(--zacht); }
+.bd-datum { margin: 2px 0 0; font-family: var(--kop-font, inherit); font-weight: 700; font-size: clamp(1.45rem, 1.1rem + 1.7vw, 2.1rem); line-height: 1.2; }
+.bd-datum::first-letter { text-transform: uppercase; }
+.bd-datum + p { margin: 4px 0 0; }
+tr.nu td { font-weight: 700; background: var(--merk-licht); }
+tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
+[data-samen] .mb-velden { align-items: start; }
+[data-samen] .mb-veld { align-content: start; }
+[data-samen] .mb-veld.breed { grid-column: 1 / -1; }
+@media (max-width: 480px) { [data-samen-uit] th, [data-samen-uit] td { padding-inline: 8px; } }

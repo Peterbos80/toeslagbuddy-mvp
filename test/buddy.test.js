@@ -8,8 +8,11 @@ const ids = (lijst) => lijst.map((x) => x.id);
 
 test('zonder profiel: de vaste momenten van alle drie de stappen, binnen 12 maanden en op datum', () => {
   const m = momenten(PROFIEL_LEEG, NU);
-  assert.deepEqual(ids(m), ['voorschot-januari', 'aangifte', 'definitief', 'aanvragen-vorig-jaar', 'zorgpremies', 'zorg-overstappen']);
-  assert.equal(m[0].datum, '2027-01-05');
+  // 27 december 2026: eenmalig seintje over de uiterste dag voor 2025
+  assert.deepEqual(ids(m), ['aanvragen-vorig-jaar', 'voorschot-januari', 'aangifte', 'definitief', 'zorgpremies', 'aanvragen-vorig-jaar', 'zorg-overstappen']);
+  assert.equal(m[0].datum, '2026-12-27');
+  assert.match(m[0].titel, /2025.*31 december/);
+  assert.equal(m[1].datum, '2027-01-05');
   assert.equal(m.at(-1).datum, '2027-12-20');
   assert.deepEqual([...new Set(m.map((x) => x.stap))].sort(), [1, 2, 3]);
   for (const x of m) {
@@ -67,7 +70,7 @@ test('agendabestand: geldig iCalendar met hele dagen, herinnering en gevouwen re
 });
 
 test('Google Agenda-link en het opschonen van een bewaard of geïmporteerd profiel', () => {
-  const x = momenten(PROFIEL_LEEG, NU)[0];
+  const x = momenten(PROFIEL_LEEG, NU)[1];
   const u = new URL(googleAgendaUrl(x));
   assert.equal(u.origin, 'https://calendar.google.com');
   assert.equal(u.searchParams.get('dates'), '20270105/20270106');

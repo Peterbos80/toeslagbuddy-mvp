@@ -15,6 +15,7 @@ import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage, euro as eu
 import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen } from './tabellen.js';
 import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams } from '../calc/params-officieel.js';
 import { formulier } from './layout.js';
+import { BETAALDATA, betaaldataBlok } from './moment-pages.js';
 import { privacyBodyEn } from './juridisch-en.js';
 
 const euro = (n, d = 0) => euroTaal(n, d, 'en');
@@ -77,7 +78,7 @@ export const pagesEn = [
 <p>Your allowance partner decides for a large part how much you get, because your incomes are added together. It is not always the same as your partner in daily life.</p>
 <ul>
 <li>You are always allowance partners if you are <strong>married</strong> or have a <strong>registered partnership</strong>.</li>
-<li>If you live together at the same address without being married, you are allowance partners if, for example, you have a child together, have a cohabitation agreement from a notary, own a home together, are registered as each other’s partner with a pension fund, or were already each other’s (tax) partner last year.</li>
+<li>If you live together at the same address without being married, you are allowance partners if, for example, you have a child together, have a cohabitation agreement from a notary, own a home together, or one of you is the partner in the other’s pension scheme. From 1 January 2027 you are <strong>no longer</strong> allowance partners just because a child under 18 lives at your address, or because you were partners the year before.</li>
 <li>A <strong>housemate</strong> is not an allowance partner but a <strong>co-resident</strong>. For rent allowance, the income and assets of co-residents do count. For the other allowances they do not.</li>
 </ul>
 <p>Does your partner still live abroad? The rules for partners abroad are complicated, so check in Mijn toeslagen or call the BelastingTelefoon before you apply. Getting the partner question wrong is one of the most common reasons for having to pay back. More detail (in Dutch): ${nl('/toeslagpartner/', 'Wie is je toeslagpartner?')}</p>
@@ -90,7 +91,7 @@ export const pagesEn = [
 <li>You receive a decision letter (beschikking) with your advance payment (voorschot). After that it is paid every month, usually around the 20th.</li>
 <li>After the year ends, Dienst Toeslagen calculates the final amount. If you received too little, you get the rest. If you received too much, you <a href="/en/repaying-allowances/">pay it back</a>.</li>
 </ol>
-<p><strong>Deadlines:</strong> healthcare allowance, rent allowance and child budget for ${JAAR} can be requested until 1 September ${VOLGEND}. Childcare allowance must be requested within 3 months after the month in which childcare starts.</p>
+<p><strong>Deadlines:</strong> healthcare allowance, rent allowance and child budget for ${JAAR} can be requested up to and including 31 December ${VOLGEND}. For ${JAAR - 1} the last day is 31 December ${JAAR}. Childcare allowance must be requested within 3 months after childcare starts.</p>
 <p><strong>No DigiD?</strong> You can authorise someone else, such as a family member or a support worker, or get free help at an Informatiepunt Digitale Overheid in a public library. Questions about your own file: call the BelastingTelefoon on <a href="tel:08000543">0800 0543</a> (free from a Dutch phone) or ${BUITENLAND} from abroad. Please check the current number and opening hours on <a href="https://www.belastingdienst.nl" rel="noopener">belastingdienst.nl</a>.</p>
 
 <h2 id="in-dutch">Pages only in Dutch: short summaries</h2>
@@ -336,7 +337,7 @@ ${tabel(['Joint income', 'First child', 'Second and next child'], [
 <li>You have a written agreement with the childcare provider and pay your own part by bank transfer.</li>
 <li>There is no asset limit for childcare allowance.</li>
 </ul>
-<p class="let-op"><strong>Apply on time:</strong> apply within 3 months after the month in which childcare starts. Otherwise you miss out on allowance.</p>
+<p class="let-op"><strong>Apply on time:</strong> apply within 3 months after childcare starts. If it starts on 1 May, apply by 31 July. Otherwise you miss out on allowance.</p>
 ${checkLink}`,
     faq: [
       [`How much childcare allowance do I get in ${HJ}?`, `Up to a joint income of ${euro(ON.inkomenMaximaalPercentage)} you get 96% of the maximum hourly rate. For day care that is ${e2(ON.maxUurprijs.dagopvang * 0.96)} per hour.`],
@@ -465,6 +466,39 @@ ${tabel(['Counts', 'Does not count'], [
   },
 
   // ───────────────────────────── PRIVACY / CONTACT ─────────────────────────────
+  {
+    slug: '/en/payment-dates/',
+    taal: 'en',
+    nl: '/uitbetaaldatum-toeslagen/',
+    kort: 'Payment dates',
+    title: `When are Dutch allowances paid? Dates for ${BETAALDATA.data.at(0).datum.slice(0, 4)}`,
+    description: 'All payment dates for healthcare allowance (zorgtoeslag), rent allowance (huurtoeslag), child budget and childcare allowance, and what to do if your money is late.',
+    h1: 'When will I receive my Dutch allowances?',
+    intro: 'Dienst Toeslagen pays around the 20th of each month, for the month after. If the 20th falls on a weekend, the money comes one or two days later.',
+    script: ['betaaldata-app.js'],
+    body: () => `
+${betaaldataBlok({ taal: 'en' })}
+<p>The dates are the same for all four allowances. Your money arrives by midnight at the latest. The exact time depends on your bank. If you get more than one allowance, they may not all arrive at the same moment.</p>
+<h2>Add the dates to your calendar</h2>
+<p>The calendar is in Dutch and updates itself. No account or email address needed.</p>
+<p><a class="knop" href="webcal://www.toeslagbuddy.nl/agenda/toeslagen.ics" data-agenda="abonneren">Subscribe to the calendar</a> <a class="knop-licht" href="/agenda/toeslagen.ics" download data-agenda="bestand">Download as a file</a></p>
+<h2>No money, or less than expected?</h2>
+<ol>
+<li><strong>Check the date</strong> above and wait until the end of that day.</li>
+<li><strong>Log in to Mijn toeslagen</strong> and look under ‘Uitbetaald’ (paid). A zero means something has changed. ‘Meldingen’ (messages) often shows what.</li>
+<li><strong>Did something change?</strong> Dienst Toeslagen then recalculates the whole year. What you already received is deducted, and the rest is spread over the months that are left. That is why the amount can suddenly be much lower.</li>
+<li><strong>Still not right?</strong> Call the BelastingTelefoon: <a href="tel:08000543">0800 0543</a> (free), or from abroad ${BUITENLAND}.</li>
+</ol>
+<p><a class="knop-licht" href="/en/#check">Work out how much you should get</a></p>
+<h2>And child benefit?</h2>
+<p>Child benefit (kinderbijslag) is paid by the SVB, after each quarter: in early January, April, July and October. The exact day is on <a href="https://www.svb.nl/en/child-benefit" rel="noopener">svb.nl</a>. <a href="/en/child-benefit/">Child benefit amounts</a>.</p>
+<p class="bron">Source: <a href="${BETAALDATA.bron}" rel="noopener">Dienst Toeslagen, payment dates</a> (checked automatically every 6 hours).</p>`,
+    faq: [
+      ['When is zorgtoeslag paid?', 'Around the 20th of each month, for the month after. All payment days are listed on this page.'],
+      ['Why did I get less allowance this month?', 'Usually because something changed, such as your income or who lives with you. Dienst Toeslagen recalculates the whole year and spreads what is left over the remaining months.'],
+      ['At what time will the money arrive?', 'By midnight on the payment day at the latest. The exact time depends on your bank.'],
+    ],
+  },
   {
     slug: '/en/privacy/',
     taal: 'en',

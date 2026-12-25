@@ -33,6 +33,9 @@ export const STAP_OP = {
   '/toeslagen-alleenstaande-ouder/': 1,
   '/toeslagen-aow/': 1,
   '/kansen/': 1,
+  '/uitbetaaldatum-toeslagen/': 1,
+  '/uit-elkaar-toeslagen/': 1,
+  '/samenwonen-toeslagen/': 2,
   '/regelingen-gemeente/': 1,
   '/hoger-inkomen-toeslag/': 2,
   '/toeslag-terugbetalen/': 2,
@@ -106,7 +109,7 @@ export function stappenHome() {
 <h2 id="visie-kop">Meer overhouden van je maand, in drie stappen</h2>
 <p class="visie-intro">Huishoudens laten elk jaar geld liggen: toeslagen die niet zijn aangevraagd, voorschotten die niet meer kloppen en vaste lasten die te duur zijn. ToeslagBuddy helpt je met alle drie. Gratis, onafhankelijk, en je gegevens blijven van jou.</p>
 <ol class="drie-stappen">
-${kaart(1, '#check', 'Krijg wat je toekomt', 'Zorgtoeslag, huurtoeslag, kindgebonden budget en regelingen van je gemeente. Aanvragen kan nog tot 1 september van het jaar erna.', 'Doe de check (2 minuten)')}
+${kaart(1, '#check', 'Krijg wat je toekomt', 'Zorgtoeslag, huurtoeslag, kindgebonden budget en regelingen van je gemeente. Aanvragen kan nog tot en met 31 december van het jaar erna.', 'Doe de check (2 minuten)')}
 ${kaart(2, '/toeslag-terugbetalen/', 'Betaal niets terug', 'Klopt je voorschot nog met je inkomen? Een kleine wijziging nu voorkomt dat je later honderden euro’s moet terugbetalen.', 'Controleer je voorschot')}
 ${kaart(3, '/besparen/', 'Verlaag je vaste lasten', 'Zorgverzekering, energie, internet en mobiel. Overstappen kost een kwartier en scheelt vaak tientallen euro’s per maand.', 'Zo verlaag je ze')}
 </ol>
@@ -346,7 +349,7 @@ ${eerlijk}`,
 <section class="vh-fase"><h3>Na de verhuizing: binnen 4 weken</h3>
 <div class="vh-stap"><input type="checkbox" id="vh-huur" data-stap="huur"><div><label for="vh-huur">Geef je nieuwe huur door in Mijn toeslagen</label><p>Heb je huurtoeslag? Dan moet je je nieuwe huur zelf doorgeven, binnen 4 weken. Je adres krijgt Dienst Toeslagen van de gemeente.</p></div></div>
 <div class="vh-stap"><input type="checkbox" id="vh-partner" data-stap="partner"><div><label for="vh-partner">Woon je nu samen of met anderen? Geef het door</label><p>Een toeslagpartner of medebewoner telt mee voor je toeslagen. <a href="/toeslagpartner/">Wie is je toeslagpartner?</a></p></div></div>
-<div class="vh-stap"><input type="checkbox" id="vh-aanvragen" data-stap="aanvragen"><div><label for="vh-aanvragen">Nog geen huurtoeslag? Vraag hem aan</label><p>Over dit jaar kan dat nog tot 1 september volgend jaar, in Mijn toeslagen.</p></div></div>
+<div class="vh-stap"><input type="checkbox" id="vh-aanvragen" data-stap="aanvragen"><div><label for="vh-aanvragen">Nog geen huurtoeslag? Vraag hem aan</label><p>Over dit jaar kan dat nog tot en met 31 december volgend jaar, in Mijn toeslagen.</p></div></div>
 <div class="vh-stap"><input type="checkbox" id="vh-adres" data-stap="adres"><div><label for="vh-adres">Geef je nieuwe adres door aan bank, werkgever, verzekeraars en abonnementen</label><p>Ook aan school, huisarts en tandarts. Overheidsinstanties zoals Dienst Toeslagen en de Belastingdienst krijgen je adres van de gemeente.</p></div></div>
 <div class="vh-stap"><input type="checkbox" id="vh-buddy" data-stap="buddy"><div><label for="vh-buddy">Zet de einddata van je nieuwe contracten in Mijn Buddy</label><p>Dan krijg je op tijd een seintje om te vergelijken. <a href="/mijn-buddy/">Naar Mijn Buddy</a>.</p></div></div>
 </section>
@@ -367,7 +370,7 @@ ${eerlijk}`,
       ['Moet ik mijn verhuizing doorgeven aan Dienst Toeslagen?', 'Je adres niet: dat krijgen ze van de gemeente. Je nieuwe huur, medebewoners of een nieuwe toeslagpartner geef je wel zelf door, binnen 4 weken, in Mijn toeslagen.'],
       ['Wanneer moet ik mijn verhuizing doorgeven aan de gemeente?', 'Vanaf 4 weken voor de verhuizing, en uiterlijk 5 dagen erna. Je geeft het door aan je nieuwe gemeente, meestal online met DigiD.'],
       ['Verandert mijn zorgtoeslag als ik verhuis?', 'Niet door de verhuizing zelf. Wel als je gaat samenwonen met een toeslagpartner of als je inkomen verandert.'],
-      ['Kan ik huurtoeslag krijgen in mijn nieuwe woning?', 'Dat hangt af van je huur, je inkomen, je vermogen en wie er bij je woont. Reken het uit met de rekenhulp voor huurtoeslag. Je kunt huurtoeslag over dit jaar nog aanvragen tot 1 september volgend jaar.'],
+      ['Kan ik huurtoeslag krijgen in mijn nieuwe woning?', 'Dat hangt af van je huur, je inkomen, je vermogen en wie er bij je woont. Reken het uit met de rekenhulp voor huurtoeslag. Je kunt huurtoeslag over dit jaar nog aanvragen tot en met 31 december volgend jaar.'],
     ],
   },
   {
@@ -429,7 +432,7 @@ ${eerlijk}`,
 <p class="subtiel" data-mb-laden>Mijn Buddy wordt geladen…</p>
 </div>
 <h2>Waarom Mijn Buddy?</h2>
-<p>Bij toeslagen en vaste lasten draait veel om data: aanvragen kan tot 1 september van het jaar erna, je aangifte moet vóór 1 mei, overstappen van zorgverzekering kan tot en met 31 december, en elk contract heeft een einddatum. Wie zo’n datum mist, laat geld liggen of moet terugbetalen. Mijn Buddy zet ze voor je op een rij en in je agenda.</p>
+<p>Bij toeslagen en vaste lasten draait veel om data: aanvragen kan tot en met 31 december van het jaar erna, je aangifte moet vóór 1 mei, overstappen van zorgverzekering kan tot en met 31 december, en elk contract heeft een einddatum. Wie zo’n datum mist, laat geld liggen of moet terugbetalen. Mijn Buddy zet ze voor je op een rij en in je agenda.</p>
 <h2>Hoe werkt het?</h2>
 <ol>
 <li>Vertel in een paar klikken wat bij je past. Overslaan mag altijd.</li>

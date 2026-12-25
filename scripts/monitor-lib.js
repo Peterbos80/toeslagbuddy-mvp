@@ -24,3 +24,12 @@ export function verschil(oud = [], nieuw = []) {
   const n = new Set(nieuw);
   return { erbij: nieuw.filter((r) => !o.has(r)), weg: oud.filter((r) => !n.has(r)) };
 }
+
+// Regelwacht: welke vaste zinnen staan niet meer op de officiële pagina?
+const kaal = (s) => String(s).replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&euro;/g, '€').replace(/&amp;/g, '&').replace(/[‘’]|&#39;|&rsquo;|&lsquo;/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+export function ontbrekendeZinnen(html, zinnen) {
+  const t = kaal(String(html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '));
+  // Een lege of kapotte pagina zegt niets over de regel zelf
+  if (t.length < 500) return null;
+  return zinnen.filter((z) => !t.includes(kaal(z)));
+}

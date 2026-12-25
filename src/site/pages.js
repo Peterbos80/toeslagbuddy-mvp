@@ -10,6 +10,8 @@ import {
   KINDERBIJSLAG as B,
 } from '../calc/params.js';
 import { euro } from '../calc/toeslagen.js';
+import { aanvraagTot, AANVRAGEN_BRON } from '../calc/jaarstrook.js';
+import { momentPaginas } from './moment-pages.js';
 import {
   zorgtoeslagTabel,
   huurtoeslagTabel,
@@ -140,7 +142,7 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
       ['Is deze berekening officieel?', 'Nee. ToeslagBuddy is een onafhankelijke rekenhulp. De berekening is gebaseerd op de officiële rekenregels, maar alleen Dienst Toeslagen stelt vast hoeveel je echt krijgt. Vraag je toeslag altijd aan via toeslagen.nl.'],
       ['Moet ik inloggen met DigiD?', 'Niet voor deze berekening. Voor het aanvragen van een toeslag bij Dienst Toeslagen heb je wel DigiD nodig.'],
       ['Wat gebeurt er met mijn gegevens?', 'Niets. De berekening draait volledig in je browser. Je antwoorden worden niet naar ons of iemand anders verstuurd.'],
-      [`Tot wanneer kan ik toeslag aanvragen over ${JAAR}?`, `Zorgtoeslag, huurtoeslag en kindgebonden budget over ${JAAR} kun je aanvragen tot 1 september ${VOLGEND}. Kinderopvangtoeslag moet je binnen 3 maanden na de eerste opvangdag aanvragen.`],
+      [`Tot wanneer kan ik toeslag aanvragen over ${JAAR}?`, `Zorgtoeslag, huurtoeslag en kindgebonden budget over ${JAAR} kun je aanvragen tot en met ${aanvraagTot(JAAR)}. Kinderopvangtoeslag moet je binnen 3 maanden na de eerste opvangdag aanvragen.`],
     ],
   },
 
@@ -193,7 +195,7 @@ ${alleCheckLink}`,
       [`Hoeveel zorgtoeslag krijg ik in ${JAAR}?`, `Maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand als alleenstaande en ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} met een toeslagpartner. Hoe hoger je inkomen boven ${euro(Z.drempelinkomen)}, hoe minder je krijgt.`],
       [`Wat is de inkomensgrens voor zorgtoeslag in ${JAAR + 1}?`, `Ongeveer ${euro(maxInkomenZorg(JAAR + 1, false))} per jaar voor alleenstaanden en ${euro(maxInkomenZorg(JAAR + 1, true))} voor jou en je toeslagpartner samen. In ${JAAR} was dat ${euro(Z.maxInkomenAlleen)} en ${euro(Z.maxInkomenPartner)}.`],
       ['Krijgen studenten zorgtoeslag?', 'Ja, vanaf 18 jaar. Studiefinanciering telt niet als inkomen, een bijbaan wel. Let op: verdien je in het jaar dat je afstudeert veel, dan moet je misschien terugbetalen. Geef een nieuw inkomen dus op tijd door.'],
-      ['Wanneer wordt zorgtoeslag uitbetaald?', 'Dienst Toeslagen betaalt elke maand een voorschot, meestal rond de 20e van de maand, voor de maand erna.'],
+      ['Wanneer wordt zorgtoeslag uitbetaald?', 'Dienst Toeslagen betaalt elke maand een voorschot, meestal rond de 20e, voor de maand erna. De precieze dagen staan op onze pagina met uitbetaaldata.'],
       ['Moet ik zorgtoeslag terugbetalen als mijn inkomen stijgt?', 'Ja, als je inkomen hoger uitvalt dan je hebt doorgegeven. Geef veranderingen daarom meteen door via Mijn toeslagen.'],
     ],
   },
@@ -339,7 +341,7 @@ ${tabel(['Gezamenlijk inkomen', 'Eerste kind', 'Tweede en volgende kind'], [
 <li>Je hebt een schriftelijke overeenkomst met de opvang en betaalt je eigen deel via de bank.</li>
 <li>Er is geen vermogensgrens voor kinderopvangtoeslag.</li>
 </ul>
-<p class="let-op"><strong>Op tijd aanvragen:</strong> vraag kinderopvangtoeslag aan binnen 3 maanden na de maand waarin de opvang begint. Anders loop je toeslag mis.</p>
+<p class="let-op"><strong>Op tijd aanvragen:</strong> vraag kinderopvangtoeslag aan binnen 3 maanden na de start. Begint de opvang op 1 mei, dan moet je aanvraag er uiterlijk 31 juli zijn. Anders loop je toeslag mis.</p>
 <h2>Na ${HJ}: kinderopvangtoeslag verdwijnt in 2029 (voorstel)</h2>
 <ul>
 <li><strong>2028:</strong> het kabinet verhoogt de toeslag voor meer inkomens. Het nieuwe stelsel wordt dat jaar op kleine schaal getest.</li>
@@ -613,32 +615,44 @@ ${alleCheckLink}`,
   {
     slug: '/toeslagpartner/',
     kort: 'Toeslagpartner',
-    title: 'Wie is mijn toeslagpartner? Uitleg en voorbeelden',
-    description: 'Wanneer is iemand je toeslagpartner? Uitleg over getrouwd, samenwonend, samenlevingscontract en een kind samen, en waarom het zo belangrijk is voor je toeslag.',
+    title: 'Wie is mijn toeslagpartner? De nieuwe regels van 2027',
+    description: 'Vanaf 1 januari 2027 ben je minder snel toeslagpartner. Lees wanneer iemand meetelt, wat er is veranderd en wat dat met je toeslag doet.',
     h1: 'Wie is je toeslagpartner?',
-    intro: 'Of je een toeslagpartner hebt, bepaalt voor een groot deel hoeveel toeslag je krijgt. Het is niet altijd hetzelfde als je partner in het dagelijks leven.',
+    intro: 'Van je toeslagpartner tellen het inkomen en vermogen mee. Dat bepaalt voor een groot deel hoeveel toeslag je krijgt. Vanaf 2027 zijn de regels eenvoudiger.',
     body: () => `
-<h2>Je bent in ieder geval toeslagpartners als je:</h2>
+<h2>Je bent altijd toeslagpartners als je:</h2>
 <ul>
 <li>getrouwd bent, of</li>
 <li>een geregistreerd partnerschap hebt.</li>
 </ul>
-<h2>Als je samenwoont</h2>
-<p>Woon je samen op hetzelfde adres en ben je niet getrouwd? Dan ben je toeslagpartners als een van deze dingen geldt:</p>
+<h2>Als je samenwoont zonder te trouwen</h2>
+<p>Staan jullie op hetzelfde adres en zijn jullie allebei 18 jaar of ouder? Dan ben je toeslagpartners als een van deze dingen klopt:</p>
 <ul>
-<li>Jullie hebben samen een kind (ook als je het kind hebt erkend).</li>
 <li>Jullie hebben een samenlevingscontract bij de notaris.</li>
-<li>Jullie hebben samen een eigen huis.</li>
-<li>Je bent als partner aangemeld bij een pensioenfonds.</li>
-<li>Jullie waren vorig jaar al toeslagpartners of fiscaal partners.</li>
-<li>Er staat een minderjarig kind van een van jullie op het adres ingeschreven.</li>
+<li>Jullie hebben samen een kind, of een van jullie heeft het kind van de ander erkend.</li>
+<li>Een van jullie is partner voor de pensioenregeling van de ander.</li>
+<li>Jullie hebben samen een koopwoning en wonen daar allebei.</li>
 </ul>
-<p class="let-op">Twijfel je? Kijk in Mijn toeslagen of bel de BelastingTelefoon Toeslagen. Een verkeerde partner opgeven is een van de meest voorkomende redenen om later te moeten terugbetalen.</p>
+<p>Klopt geen van deze dingen? Dan zijn jullie geen toeslagpartners, ook niet als je een relatie hebt. Je kunt maar één toeslagpartner hebben.</p>
+<p><a class="knop" href="/samenwonen-toeslagen/">Reken uit wat samenwonen met je toeslag doet</a></p>
+<h2 id="nieuw-2027">Wat is er veranderd in 2027?</h2>
+<p>Twee regels zijn vervallen. Tot en met 2026 was je ook toeslagpartners als:</p>
+<ul>
+<li>je met een andere volwassene samenwoonde en een van jullie een minderjarig kind had op dat adres;</li>
+<li>jullie het jaar ervoor al toeslagpartners waren.</li>
+</ul>
+<p>Was dat bij jou de enige reden? Dan telt vanaf 1 januari 2027 alleen nog je eigen inkomen en vermogen mee voor zorgtoeslag, kindgebonden budget en kinderopvangtoeslag. Veel mensen krijgen daardoor <strong>meer toeslag, of voor het eerst</strong>. Dienst Toeslagen stuurde eind november een brief als dit voor jou geldt. Woon je bijvoorbeeld als alleenstaande ouder bij een vriend, broer of nieuwe partner in? <a href="/#check">Doe de check dan opnieuw</a>, zonder toeslagpartner.</p>
+<h2>Vanaf wanneer tel je mee?</h2>
+<p>Vanaf de 1e van de maand nadat je situatie is veranderd. Trouw je op 14 mei 2027, dan ben je vanaf 1 juni 2027 toeslagpartners. Voor de huurtoeslag telt je partner pas mee als jullie op hetzelfde adres staan ingeschreven. Het vermogen van je partner telt pas mee vanaf 1 januari van het volgende jaar.</p>
 <h2>Huisgenoot of medebewoner</h2>
-<p>Woon je met iemand samen die geen toeslagpartner is, zoals een volwassen kind of een huisgenoot? Dan is die persoon een <strong>medebewoner</strong>. Voor de huurtoeslag telt het inkomen en vermogen van medebewoners wel mee. Voor de andere toeslagen niet.</p>`,
+<p>Woon je met iemand samen die geen toeslagpartner is, zoals een volwassen kind of een huisgenoot? Dan is die persoon een <strong>medebewoner</strong>. Voor de huurtoeslag tellen het inkomen en vermogen van medebewoners wel mee. Voor de andere toeslagen niet.</p>
+<p class="let-op">Twijfel je? Kijk in Mijn toeslagen of bel gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>. Een verkeerde partner is een van de meest voorkomende redenen om later te moeten terugbetalen.</p>
+<p class="bron">Bronnen: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/toeslagpartner" rel="noopener">Dienst Toeslagen, toeslagpartner</a> · <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/regels-toeslagpartners-eenvoudiger-vanaf-1-januari-2027" rel="noopener">Dienst Toeslagen, regels eenvoudiger vanaf 2027</a> · <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/vanaf-welk-moment-zijn-wij-toeslagpartners" rel="noopener">vanaf welk moment</a> (gecontroleerd op 25 december 2026).</p>`,
     faq: [
-      ['Is mijn vriend(in) mijn toeslagpartner?', 'Alleen als jullie getrouwd zijn, geregistreerd partner zijn, of samenwonen en aan een van de extra voorwaarden voldoen, zoals samen een kind of een samenlevingscontract.'],
-      ['Kan ik kiezen of iemand mijn toeslagpartner is?', 'Meestal niet: het volgt uit de regels. Alleen in sommige situaties, zoals ongehuwd samenwonen zonder de extra voorwaarden, ben je geen toeslagpartners.'],
+      ['Is mijn vriend of vriendin mijn toeslagpartner?', 'Alleen als jullie getrouwd of geregistreerd partner zijn, of samenwonen en een samenlevingscontract, een kind samen, een koopwoning samen of een partnerpensioen hebben. Alleen samenwonen is niet genoeg.'],
+      ['Wat verandert er in 2027 voor toeslagpartners?', 'Je bent geen toeslagpartners meer alleen omdat er een minderjarig kind op jullie adres staat, of omdat jullie dat vorig jaar al waren. Daardoor telt voor meer mensen alleen het eigen inkomen mee.'],
+      ['Kan ik kiezen of iemand mijn toeslagpartner is?', 'Nee, het volgt uit de regels. Zonder trouwen, samenlevingscontract, kind samen, koopwoning samen of partnerpensioen ben je geen toeslagpartners.'],
+      ['Is mijn huisgenoot, broer of zus mijn toeslagpartner?', 'Meestal niet. Alleen als een van de situaties op deze pagina klopt, bijvoorbeeld als jullie samen een koopwoning hebben. Voor de huurtoeslag telt een huisgenoot wel mee als medebewoner.'],
     ],
   },
   {
@@ -667,14 +681,19 @@ ${alleCheckLink}`,
 </ol>
 <h2>Wanneer krijg je het geld?</h2>
 <p>Dienst Toeslagen betaalt het voorschot elke maand, meestal rond de 20e van de maand. Na afloop van het jaar, als je inkomen definitief bekend is, wordt je toeslag definitief berekend. Heb je te weinig gekregen, dan krijg je bij. Te veel gekregen? Dan moet je terugbetalen.</p>
-<h2>Deadlines</h2>
+<p>Alle data staan op <a href="/uitbetaaldatum-toeslagen/">wanneer wordt je toeslag uitbetaald</a>.</p>
+<h2 id="terug">Tot wanneer kun je toeslag aanvragen?</h2>
+<p>Zorgtoeslag, huurtoeslag en kindgebonden budget kun je tot en met 31 december van het jaar erna aanvragen. Je krijgt dan alsnog het hele jaar, ook als je de toeslag nooit eerder had.</p>
+${tabel(['Toeslag over', 'Aanvragen kan tot en met'], [new Date().getFullYear() - 1, new Date().getFullYear()].map((j) => [String(j), aanvraagTot(j)]), 'Uiterste datum voor zorgtoeslag, huurtoeslag en kindgebonden budget')}
 <ul>
-<li>Zorgtoeslag, huurtoeslag en kindgebonden budget over ${JAAR}: aanvragen tot en met 31 augustus ${VOLGEND}.</li>
-<li>Kinderopvangtoeslag: binnen 3 maanden na de maand waarin de opvang begint.</li>
-</ul>`,
+<li><strong>Kinderopvangtoeslag:</strong> binnen 3 maanden na de start van de opvang. Begint de opvang op 1 mei, dan moet je aanvraag er uiterlijk 31 juli zijn.</li>
+<li><strong>Uitstel voor je belastingaangifte?</strong> Dan heb je langer de tijd: tot de datum waarop je uitstel afloopt.</li>
+</ul>
+<p>Over ${new Date().getFullYear() - 1} is je inkomen al bekend. De kans dat je later moet terugbetalen is dan klein. Maak voor dat jaar de <a href="https://www.belastingdienst.nl/rekenhulpen/toeslagen/" rel="noopener">proefberekening van Dienst Toeslagen</a>, en vraag de toeslag aan in <a href="https://www.toeslagen.nl" rel="noopener">Mijn toeslagen</a>.</p>
+<p class="bron">Bron: <a href="${AANVRAGEN_BRON}" rel="noopener">Dienst Toeslagen, tot wanneer kan ik een toeslag aanvragen?</a> (gecontroleerd op 25 december 2026).</p>`,
     faq: [
       ['Kan ik toeslagen aanvragen zonder DigiD?', 'Je kunt een machtiging geven aan iemand anders, bijvoorbeeld een familielid of hulpverlener, of hulp vragen bij een Informatiepunt Digitale Overheid in de bibliotheek.'],
-      ['Kan ik met terugwerkende kracht toeslag aanvragen?', `Ja. Zorgtoeslag, huurtoeslag en kindgebonden budget over ${JAAR} kun je nog aanvragen tot 1 september ${VOLGEND}.`],
+      ['Kan ik met terugwerkende kracht toeslag aanvragen?', `Ja. Zorgtoeslag, huurtoeslag en kindgebonden budget over ${new Date().getFullYear() - 1} kun je nog aanvragen tot en met ${aanvraagTot(new Date().getFullYear() - 1)}. Over ${new Date().getFullYear()} kan het tot en met ${aanvraagTot(new Date().getFullYear())}.`],
     ],
   },
   {
@@ -1123,6 +1142,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   ...hulpPaginas,
   ...organisatiePaginas,
   ...kansenPaginas,
+  ...momentPaginas,
 
   // ───────────────────────────── JURIDISCH (nieuw) ─────────────────────────────
   ...juridischePaginas,

@@ -2,6 +2,7 @@
 // Puur rekenwerk (geen DOM), zodat het in de browser én in tests draait.
 // Elk moment hoort bij een van de drie stappen van de site:
 //   1 = krijg wat je toekomt, 2 = betaal niets terug, 3 = vaste lasten omlaag.
+import { aanvraagTot } from './jaarstrook.js';
 
 export const PROFIEL_LEEG = Object.freeze({ huurt: null, toeslag: null, wisselend: null, kinderen: [], contracten: { energie: '', internet: '', mobiel: '' } });
 
@@ -49,9 +50,10 @@ function vanJaar(j, p) {
       `Vanaf 1 juli krijg je de definitieve berekening van je toeslag over ${j - 1}. Klopt er iets niet, maak dan bezwaar binnen 6 weken na de datum op de brief.`,
       '/brief-van-toeslagen/#definitief', 'Zo lees je de brief');
   }
-  voeg('aanvragen-vorig-jaar', ymd(j, 8, 1), 1, `Toeslag over ${j - 1} nog niet aangevraagd? Dat kan tot 1 september`,
-    `Had je in ${j - 1} recht op zorgtoeslag, huurtoeslag of kindgebonden budget, maar heb je het niet aangevraagd? Dat kan nog tot 1 september ${j}.`,
-    '/toeslagen-aanvragen/', 'Zo vraag je aan');
+  // In 2026 stond hier te lang de oude uiterste datum (1 september); daarom dat jaar eind december nog een seintje
+  voeg('aanvragen-vorig-jaar', j === 2026 ? ymd(j, 12, 27) : ymd(j, 12, 1), 1, `Toeslag over ${j - 1} nog niet aangevraagd? Dat kan tot en met 31 december`,
+    `Had je in ${j - 1} recht op zorgtoeslag, huurtoeslag of kindgebonden budget, maar heb je het niet aangevraagd? Dat kan nog tot en met ${aanvraagTot(j - 1)}.`,
+    '/toeslagen-aanvragen/#terug', 'Zo vraag je aan');
   voeg('zorgpremies', ymd(j, 11, 12), 3, 'Nieuwe zorgpremies bekend: vergelijk je zorgverzekering',
     'Zorgverzekeraars maken uiterlijk half november hun premies voor volgend jaar bekend. Vergelijk ze: voor dezelfde basisdekking scheelt het al snel € 50 per maand.',
     '/zorgverzekering-overstappen/', 'Vergelijk en stap over');
@@ -136,7 +138,7 @@ function vouw(regel) {
   uit.push(rest);
   return uit.join('\r\n');
 }
-export function ics(lijst, { basis = 'https://www.toeslagbuddy.nl', nu = new Date() } = {}) {
+export function ics(lijst, { basis = 'https://www.toeslagbuddy.nl', nu = new Date(), naam = 'Mijn Buddy (ToeslagBuddy)' } = {}) {
   const stempel = nu.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
   const ev = lijst.map((x) => {
     const start = x.datum.replace(/-/g, '');
@@ -159,7 +161,7 @@ export function ics(lijst, { basis = 'https://www.toeslagbuddy.nl', nu = new Dat
       'END:VEVENT',
     ].map(vouw).join('\r\n');
   });
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ToeslagBuddy//Mijn Buddy//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Mijn Buddy (ToeslagBuddy)', ...ev, 'END:VCALENDAR', ''].join('\r\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ToeslagBuddy//Mijn Buddy//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${icsTekst(naam)}`, 'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D', ...ev, 'END:VCALENDAR', ''].join('\r\n');
 }
 
 // Link om één moment in Google Agenda te zetten

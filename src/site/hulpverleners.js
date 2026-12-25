@@ -135,7 +135,7 @@ ${controle()}
 <h2>Vier vaste momenten per jaar</h2>
 <p>Met deze vier controles zie je de meeste problemen op tijd.</p>
 <ul class="hv-momenten">
-${['januari', 'juni', 'augustus', 'december'].map((m) => controlemomenten(new Date()).find((x) => x.maand.toLowerCase() === m)).map((x) => `<li><strong>${x.maand}</strong><span>${x.titel}</span></li>`).join('\n')}
+${['januari', 'juni', 'november', 'december'].map((m) => controlemomenten(new Date()).find((x) => x.maand.toLowerCase() === m)).map((x) => `<li><strong>${x.maand}</strong><span>${x.titel}</span></li>`).join('\n')}
 </ul>
 <p><button type="button" class="knop-licht" data-hv-agenda>${icoon('kalender', 'klein')} Zet ze in mijn agenda</button></p>
 

@@ -127,7 +127,7 @@ test('hulpverleners: eerst de uitkomst, één cliënt controleren, notitie voor 
   await p.click('#hv-een button[type=submit]');
   const uit = await tekst(p.locator('#hv-uitkomst'));
   assert.match(uit, /Deze cliënt mist waarschijnlijk geld/);
-  assert.match(uit, /Vraag huurtoeslag aan in Mijn toeslagen\. Over 2027 kan dat tot 1 september 2028/);
+  assert.match(uit, /Vraag huurtoeslag aan in Mijn toeslagen\. Over 2027 kan dat tot en met 31 december 2028/);
   assert.match(await p.locator('#hv-notitie').inputValue(), /Controle toeslagen 2027[\s\S]*Huurtoeslag: krijgt nu € 0, recht op ongeveer € \d{3}[\s\S]*\[ \] Vraag huurtoeslag aan/);
   // Een BSN als cliëntnummer mag niet
   await p.evaluate(() => { document.querySelector('.hv-meer').open = true; });
@@ -400,7 +400,7 @@ test('jaarstrook: bij de complete check en in het spiekbriefje', async () => {
   await strook.waitFor();
   assert.equal(await strook.locator('.jaarstrook li').count(), 12);
   assert.equal(await strook.locator('.jaarstrook li.js-nu').count(), new Date().getFullYear() === 2026 ? 1 : 0);
-  assert.match(await tekst(strook), /Aanvragen over 2026 kan tot 1 september 2027/);
+  assert.match(await tekst(strook), /Aanvragen over 2026 kan tot en met 31 december 2027/);
   // Buddy staat als coach direct onder de uitkomst
   await p.locator('.uitleg-blok .speler').waitFor();
   assert.ok(await p.evaluate(() => document.querySelector('.resultaat.totaal').nextElementSibling.classList.contains('uitleg-blok')));

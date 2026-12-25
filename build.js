@@ -26,6 +26,8 @@ import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stap
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { speeltNuHome, kansenHome, missieHome } from './src/site/kansen-pages.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
+import { ics as agendaIcs } from './src/calc/buddy.js';
+import { agendaMomenten } from './src/site/moment-pages.js';
 import { schrijfIndex } from './src/site/vraagbaak-index.js';
 import { NIEUWSTE_JAAR } from './src/calc/params-officieel.js';
 
@@ -223,6 +225,8 @@ const PARTNER_OP = {
   '/toeslagen-aow/': ['zorgverzekering', 'energie'],
   '/zorgverzekering-overstappen/': ['zorgverzekering', 'energie'],
   '/inkomensgrenzen-toeslagen/': ['energie'],
+  '/uitbetaaldatum-toeslagen/': ['energie'],
+  '/samenwonen-toeslagen/': ['energie', 'internet'],
   '/hoger-inkomen-toeslag/': ['energie'],
   '/alle-regelingen/': ['energie'],
   '/toeslagen-2027/': ['zorgverzekering'],
@@ -398,6 +402,10 @@ writeFileSync(
   join(DIST, 'inhoud.json'),
   JSON.stringify({ paginas: Object.fromEntries(sitemap.map((p) => [p.slug, vingerafdruk(readFileSync(join(DIST, p.slug, 'index.html'), 'utf8'))])) }),
 );
+
+// Agenda met de betaaldata: mensen abonneren zich, nieuwe data komen er vanzelf bij
+mkdirSync(join(DIST, 'agenda'), { recursive: true });
+writeFileSync(join(DIST, 'agenda/toeslagen.ics'), agendaIcs(agendaMomenten(), { naam: 'Betaaldagen toeslagen (ToeslagBuddy)' }));
 
 // Eigen RSS-feed met het nieuws
 {

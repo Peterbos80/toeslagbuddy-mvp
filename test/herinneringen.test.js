@@ -19,7 +19,7 @@ test('kalender: de vaste momenten van Mijn Buddy', () => {
   const op = (id) => k.find((m) => m.id === id)?.datum;
   assert.equal(op('voorschot-januari'), '2027-01-05');
   assert.equal(op('definitief'), '2027-07-01');
-  assert.equal(op('aanvragen-vorig-jaar'), '2027-08-01');
+  assert.equal(op('aanvragen-vorig-jaar'), '2027-12-01');
   assert.equal(op('zorgpremies'), '2027-11-12');
   assert.equal(op('zorg-overstappen'), '2027-12-20');
   assert.match(k.find((m) => m.id === 'aanvragen-vorig-jaar').titel, /2026/);

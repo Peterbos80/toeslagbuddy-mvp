@@ -10,7 +10,7 @@ test('jaarstrook: eind november nog het hele jaar met terugwerkende kracht', () 
   assert.equal(r.terugMaanden, 10);
   assert.equal(r.terugBedrag, 1030);
   assert.equal(r.resterend, 2);
-  assert.equal(r.deadline, '2027-09-01');
+  assert.equal(r.deadline, '2027-12-31');
 });
 
 test('jaarstrook: kinderopvangtoeslag maar 3 maanden terug', () => {
@@ -28,8 +28,10 @@ test('jaarstrook: met voorschot geen terugwerkende kracht, wel verschil per jaar
   assert.equal(r.verschilJaar, -600);
 });
 
-test('jaarstrook: na 1 september van het jaar erna is het verloren', () => {
-  const r = jaarstrook({ soort: 'zorgtoeslag', perMaand: 100, jaar: 2026, vandaag: new Date('2027-09-02T12:00:00') });
+test('jaarstrook: tot en met 31 december van het jaar erna kan het nog, daarna is het verloren', () => {
+  const nog = jaarstrook({ soort: 'zorgtoeslag', perMaand: 100, jaar: 2026, vandaag: new Date('2027-12-31T12:00:00') });
+  assert.equal(nog.verlorenMaanden, 0);
+  const r = jaarstrook({ soort: 'zorgtoeslag', perMaand: 100, jaar: 2026, vandaag: new Date('2028-01-01T12:00:00') });
   assert.equal(r.terugMaanden, 0);
   assert.equal(r.verlorenMaanden, 12);
 });

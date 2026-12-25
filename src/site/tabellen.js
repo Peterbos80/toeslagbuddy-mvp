@@ -6,8 +6,8 @@ import { HUURTOESLAG } from '../calc/params.js';
 import { huurtoeslagParams } from '../calc/params-officieel.js';
 import { teksten } from '../i18n/i18n.js';
 
-function tabel(kop, rijen) {
-  return `<div class="tabel-scroll"><table><thead><tr>${kop.map((k) => (k ? `<th scope="col">${k}</th>` : '<td></td>')).join('')}</tr></thead>
+function tabel(kop, rijen, bijschrift = '') {
+  return `<div class="tabel-scroll"><table>${bijschrift ? `<caption>${bijschrift}</caption>` : ''}<thead><tr>${kop.map((k) => (k ? `<th scope="col">${k}</th>` : '<td></td>')).join('')}</tr></thead>
 <tbody>${rijen.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 

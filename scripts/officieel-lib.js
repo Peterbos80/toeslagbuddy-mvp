@@ -193,3 +193,28 @@ export function alsModule(d) {
 export const OFFICIEEL = ${json};
 `;
 }
+
+const MAAND_NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const WEEKDAG_NL = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+/**
+ * Betaaldatums van Dienst Toeslagen: 'Woensdag 20 januari voor de maand februari 2027'.
+ * Alleen data die kloppen met de weekdag en met 'een maand vooruit' gaan door.
+ */
+export function betaaldata(html) {
+  const uit = [];
+  const re = new RegExp(`(${WEEKDAG_NL.join('|')})\\s+(\\d{1,2})\\s+(${MAAND_NL.join('|')})\\s+voor de maand\\s+(${MAAND_NL.join('|')})\\s+(\\d{4})`, 'gi');
+  for (const [, dag, d, m, vm, vj] of tekstVan(html).matchAll(re)) {
+    const maand = MAAND_NL.indexOf(m.toLowerCase()), voor = MAAND_NL.indexOf(vm.toLowerCase());
+    const jaar = Number(vj) - (voor === 0 ? 1 : 0);
+    const datum = new Date(Date.UTC(jaar, maand, Number(d)));
+    if ((maand + 1) % 12 !== voor || datum.getUTCDate() !== Number(d) || WEEKDAG_NL[datum.getUTCDay()] !== dag.toLowerCase()) throw new Error(`Betaaldatum klopt niet: ${dag} ${d} ${m} voor ${vm} ${vj}`);
+    uit.push({ datum: datum.toISOString().slice(0, 10), voor: `${vj}-${String(voor + 1).padStart(2, '0')}` });
+  }
+  if (!uit.length) throw new Error('Geen betaaldatums gevonden');
+  return uit.sort((a, b) => a.datum.localeCompare(b.datum));
+}
+/** Nieuwe data erbij; wat al bekend was blijft staan (de officiële pagina haalt oude maanden weg). */
+export function voegBetaaldataSamen(oud = [], nieuw = []) {
+  const per = new Map([...oud, ...nieuw].map((x) => [x.voor, x]));
+  return [...per.values()].sort((a, b) => a.datum.localeCompare(b.datum)).slice(-30);
+}

@@ -11,7 +11,7 @@
 //   - waarden die de controles niet halen;
 //   - een sprong van meer dan 15% bij een correctie van een bekend jaar.
 // Is een bron onbereikbaar, dan blijven de vorige bedragen staan.
-import { writeFileSync, appendFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as o from './officieel-lib.js';
@@ -25,6 +25,8 @@ const VAST = {
   vermogenHuurtoeslag: `${BD}/huurtoeslag/content/maximaal-vermogen-huurtoeslag`,
   huurtoeslag: 'https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters',
 };
+const BETAALDATA_URL = `${BD}/toeslagen/content/betaaldatums-toeslagen`;
+const BETAALDATA = join(import.meta.dirname, '../data/betaaldata.json');
 const kotUrl = (jaar) => `https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-${jaar}`;
 
 class NietGevonden extends Error {}
@@ -70,18 +72,35 @@ export function leesJaar(html, kotHtml, jaar, vandaag) {
 
 const zonderDatum = (d) => JSON.stringify(d && { ...d, gecontroleerd: undefined }, (k, v) => (v === Infinity ? 'oneindig' : v));
 
+/** Betaaldatums: apart van de bedragen, zodat een fout hier de bedragen nooit tegenhoudt (en andersom). */
+async function werkBetaaldataBij(vandaag) {
+  try {
+    const oud = existsSync(BETAALDATA) ? JSON.parse(readFileSync(BETAALDATA, 'utf8')) : { data: [] };
+    const data = o.voegBetaaldataSamen(oud.data, o.betaaldata(await haal(BETAALDATA_URL)));
+    if (JSON.stringify(data) === JSON.stringify(oud.data)) { console.log(`✓ Betaaldatums ongewijzigd (${data.length} bekend)`); return false; }
+    writeFileSync(BETAALDATA, `${JSON.stringify({ opgehaald: vandaag, bron: BETAALDATA_URL, data }, null, 1)}\n`);
+    console.log(`✓ Betaaldatums bijgewerkt: ${data.length} bekend, tot ${data.at(-1).datum}`);
+    return true;
+  } catch (e) {
+    console.warn(`✗ Betaaldatums niet bijgewerkt: ${e.message}`);
+    return false;
+  }
+}
+
 async function main() {
   const vandaag = new Date().toISOString().slice(0, 10);
   const nu = Number(vandaag.slice(0, 4));
   const vorig = existsSync(BESTAND) ? (await import(`${pathToFileURL(BESTAND)}?t=${Date.now()}`)).OFFICIEEL : {};
   const kandidaten = [...new Set([...Object.keys(vorig).map(Number).filter((j) => j >= nu), Math.max(2027, nu), nu + 1])].sort();
 
+  const betaald = await werkBetaaldataBij(vandaag);
+
   let html;
   try {
     html = Object.fromEntries(await Promise.all(Object.entries(VAST).map(async ([k, url]) => [k, await haal(url)])));
   } catch (e) {
     console.warn(`✗ Bron niet bereikbaar (${e.message}); de vorige bedragen blijven staan.`);
-    return uitvoer('gewijzigd', 'false');
+    return uitvoer('gewijzigd', String(betaald));
   }
 
   const nieuw = { ...vorig };
@@ -118,7 +137,7 @@ async function main() {
 
   const inhoudGewijzigd = Object.keys(nieuw).some((j) => zonderDatum(vorig[j]) !== zonderDatum(nieuw[j]));
   writeFileSync(BESTAND, o.alsModule(nieuw));
-  uitvoer('gewijzigd', String(inhoudGewijzigd));
+  uitvoer('gewijzigd', String(inhoudGewijzigd || betaald));
   console.log(inhoudGewijzigd ? '→ Bedragen bijgewerkt' : '→ Geen inhoudelijke wijziging');
 }
 
