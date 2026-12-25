@@ -203,6 +203,11 @@ test('commercieel: kanalen, kosten en opbrengst en betalingsbereidheid uit echte
   const tel = (o) => db.sql(`select public.tel_bezoek('${JSON.stringify(o)}'::jsonb)`);
   for (let i = 0; i < 4; i++) await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', a: 'm' });
   await tel({ p: '/zorgtoeslag-berekenen/', b: 'whatsapp', a: 'm' });
+  // Bezoekcijfers voor de eigenaar (agents/bezoek.js): bezoeken, weergaven en waar ze vandaan komen
+  const cijfers = (await db.sql((await import('../../agents/bezoek.js')).VRAAG))[0];
+  const inlog = (await db.sql(`select soort, sum(aantal)::int as n from agents.teller where soort in ('bron', 'pagina') group by soort`)).reduce((o, r) => ({ ...o, [r.soort]: r.n }), {});
+  assert.deepEqual([cijfers.bezoeken.vandaag, cijfers.weergaven.vandaag, cijfers.bezoeken.gisteren], [inlog.bron, inlog.pagina, 0]);
+  assert.ok(cijfers.bronnen.some(([n]) => n === 'google') && cijfers.paginas.some(([n]) => n === '/zorgtoeslag-berekenen/'));
   await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', e: 'start-zorgtoeslag' });
   await tel({ p: '/zorgtoeslag-berekenen/', b: 'google', e: 'partner-energie' });
   await tel({ p: '/zorgtoeslag-berekenen/', e: 'partner-energie' });

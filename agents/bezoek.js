@@ -1,0 +1,43 @@
+// Bezoekcijfers voor de eigenaar, zonder dat ze in het openbare logboek leesbaar zijn.
+//   LEES_SLEUTEL=<openbare RSA-sleutel, base64 (spki/der)> node agents/bezoek.js
+// De uitkomst wordt versleuteld met die sleutel; alleen wie de geheime helft heeft
+// (de werksessie die erom vroeg) kan hem openen. Zonder geldige sleutel: geen cijfers.
+// Leest alleen de eigen teller: geen leads, geen omzet, geen personen.
+import { constants, createCipheriv, createDecipheriv, createPublicKey, privateDecrypt, publicEncrypt, randomBytes } from 'node:crypto';
+import { maakApi } from '../scripts/supabase-installeren.js';
+import { maakOpslag } from './opslag.js';
+
+const DAG = `(now() at time zone 'Europe/Amsterdam')::date`;
+const som = (soort, waar) => `coalesce(sum(aantal) filter (where soort = '${soort}' and ${waar}), 0)::int`;
+const top = (soort) => `(select coalesce(jsonb_agg(jsonb_build_array(naam, n) order by n desc, naam), '[]') from (select naam, sum(aantal)::int as n from agents.teller where soort = '${soort}' and dag = ${DAG} group by naam order by n desc, naam limit 8) x)`;
+export const VRAAG = `select to_char(now() at time zone 'Europe/Amsterdam', 'YYYY-MM-DD HH24:MI') as op, min(dag)::text as sinds,
+  jsonb_build_object('vandaag', ${som('bron', `dag = ${DAG}`)}, 'gisteren', ${som('bron', `dag = ${DAG} - 1`)}, 'week', ${som('bron', `dag > ${DAG} - 7`)}) as bezoeken,
+  jsonb_build_object('vandaag', ${som('pagina', `dag = ${DAG}`)}, 'gisteren', ${som('pagina', `dag = ${DAG} - 1`)}, 'week', ${som('pagina', `dag > ${DAG} - 7`)}) as weergaven,
+  ${top('pagina')} as paginas, ${top('bron')} as bronnen from agents.teller`;
+
+const oaep = (key) => ({ key, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' });
+
+export function versleutel(gegevens, sleutel) {
+  const publiek = createPublicKey({ key: Buffer.from(String(sleutel || ''), 'base64'), format: 'der', type: 'spki' });
+  if (publiek.asymmetricKeyType !== 'rsa' || publiek.asymmetricKeyDetails.modulusLength < 2048) throw new Error('sleutel te zwak');
+  const k = randomBytes(32), iv = randomBytes(12), c = createCipheriv('aes-256-gcm', k, iv);
+  // Vaste lengte: anders verraadt de lengte van de tekst hoe groot de getallen zijn
+  const tekst = Buffer.concat([c.update(JSON.stringify(gegevens).padEnd(4096), 'utf8'), c.final()]);
+  return [publicEncrypt(oaep(publiek), k), iv, c.getAuthTag(), tekst].map((b) => b.toString('base64')).join('.');
+}
+
+export function ontsleutel(regel, geheim) {
+  const [k, iv, tag, tekst] = regel.split('.').map((x) => Buffer.from(x, 'base64'));
+  const d = createDecipheriv('aes-256-gcm', privateDecrypt(oaep(geheim), k), iv);
+  d.setAuthTag(tag);
+  return JSON.parse(Buffer.concat([d.update(tekst), d.final()]).toString('utf8'));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try {
+    versleutel({}, process.env.LEES_SLEUTEL); // eerst de sleutel, dan pas de cijfers
+  } catch { console.log('Geen geldige leessleutel: er worden geen cijfers getoond.'); process.exit(1); }
+  const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
+  const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
+  console.log(`VERSLEUTELD ${versleutel((await opslag.sql(VRAAG))[0], process.env.LEES_SLEUTEL)}`);
+}
