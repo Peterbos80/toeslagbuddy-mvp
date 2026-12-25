@@ -2,6 +2,10 @@
 // welke invalshoek werkt? De namen zijn fictief en worden in posts altijd
 // als "rekenvoorbeeld" getoond, nooit als echte persoon of klantverhaal.
 
+import { euro } from '../src/calc/toeslagen.js';
+import { KINDGEBONDEN_BUDGET } from '../src/calc/params.js';
+import { KGB_JAAR, kgbParams } from '../src/calc/params-officieel.js';
+
 export const personas = [
   {
     id: 'student',
@@ -31,7 +35,7 @@ export const personas = [
     toon: 'warm, respectvol, geen oordeel, concreet',
     situatie: { leeftijd: 34, inkomen: 26000, huurt: true, kaleHuur: 740, kinderen: [4, 9] },
     haakjes: [
-      'Alleenstaande ouder? Check of je deze € 3.320 extra krijgt',
+      `Alleenstaande ouder? Check of je deze ${euro((kgbParams(KGB_JAAR) || KINDGEBONDEN_BUDGET).alleenstaandeOuderkop)} extra krijgt`,
       'Zoveel toeslag hoort bij een parttimebaan met 2 kinderen',
       'Minder uren gaan werken? Zo verandert je toeslag',
     ],

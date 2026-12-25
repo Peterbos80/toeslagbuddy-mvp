@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import nl from '../src/i18n/nl.js';
 import en from '../src/i18n/en.js';
 import { teksten, paginaTaal } from '../src/i18n/i18n.js';
+import { KGB_JAAR, kgbParams } from '../src/calc/params-officieel.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kinderopvangtoeslag, kinderbijslag, allesCheck, euro } from '../src/calc/toeslagen.js';
 import { valideerVeld, valideer, GRENZEN } from '../src/calc/validatie.js';
 import { maakScript, voorSpraak, personas, PERSONAS } from '../src/calc/uitleg.js';
@@ -121,8 +122,9 @@ test('persona’s: elke persona heeft Engelse rol, intro en tip; Ilse noemt het 
     assert.doesNotMatch(`${x.intro} ${x.tip}`, NL_WOORDEN, x.id);
     assert.deepEqual(x.uiterlijk, PERSONAS[x.id].uiterlijk);
   }
-  assert.match(p.ilse.tip, /€3,320/);
-  assert.equal(PERSONAS.ilse.tip, `Mijn tip: als alleenstaande ouder krijg je tot ${euro(3320)} per jaar extra kindgebonden budget. En kinderalimentatie telt niet mee als inkomen.`);
+  const kop = kgbParams(KGB_JAAR).alleenstaandeOuderkop;
+  assert.ok(p.ilse.tip.includes(euro(kop, 0, 'en')), p.ilse.tip);
+  assert.equal(PERSONAS.ilse.tip, `Mijn tip: als alleenstaande ouder krijg je tot ${euro(kop)} per jaar extra kindgebonden budget. En kinderalimentatie telt niet mee als inkomen.`);
 });
 
 test('voorlezen in het Engels: bedragen, toeslagen.nl en het telefoonnummer', () => {

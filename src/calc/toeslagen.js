@@ -8,7 +8,7 @@ import {
   KINDEROPVANGTOESLAG,
   KINDERBIJSLAG,
 } from './params.js';
-import { BASISJAAR, REKENJAREN, isOfficieel, zorgtoeslagParams, huurtoeslagParams, kinderopvangParams, kgbVermogen } from './params-officieel.js';
+import { BASISJAAR, REKENJAREN, isOfficieel, zorgtoeslagParams, huurtoeslagParams, kinderopvangParams, kgbVermogen, kgbParams } from './params-officieel.js';
 import { teksten } from '../i18n/i18n.js';
 
 // Rekenjaar: een jaar met officieel gepubliceerde bedragen (officieel-data.js),
@@ -135,12 +135,13 @@ export function huurtoeslag(i) {
  *   kinderen = leeftijden van de kinderen
  */
 export function kindgebondenBudget(i) {
-  const p = KINDGEBONDEN_BUDGET;
+  const officieel = isNieuw(i) ? kgbParams(jaarVan(i)) : null;
+  const p = officieel || KINDGEBONDEN_BUDGET;
   const t = T(i);
   const kinderen = (i.kinderen || []).map(num).filter((l) => l < 18);
   if (!kinderen.length) return resultaat(0, t.kgbKinderen, {}, t);
   const vermogen = num(i.vermogen);
-  // Nieuw jaar: de vermogensgrens is officieel, de bedragen rekenen nog met 2026
+  // Nieuw jaar waarvan alleen de vermogensgrens bekend is: de bedragen rekenen dan nog met 2026
   const v = isNieuw(i) ? kgbVermogen(jaarVan(i)) : null;
   const grens = v ? (i.partner ? v.partner : v.alleen) : i.partner ? p.vermogensgrensPartner : p.vermogensgrensAlleen;
   if (vermogen > grens) return resultaat(0, t.vermogenGrens(euro(grens, 0, i.taal)), {}, t);
@@ -156,7 +157,7 @@ export function kindgebondenBudget(i) {
   const drempel = i.partner ? p.drempelinkomenPartner : p.drempelinkomenAlleen;
   const vermindering = p.afbouwpercentage * Math.max(0, num(i.inkomen) - drempel);
   const jaar = Math.max(0, maximum - vermindering);
-  return resultaat(jaar, null, { maximum, vermindering: Math.round(vermindering), jaar: jaarVan(i), bedragenVan: BASISJAAR }, t);
+  return resultaat(jaar, null, { maximum, vermindering: Math.round(vermindering), jaar: jaarVan(i), bedragenVan: officieel ? jaarVan(i) : BASISJAAR }, t);
 }
 
 // Vergoedingspercentage kinderopvangtoeslag. Nieuw jaar: de officiële tabel

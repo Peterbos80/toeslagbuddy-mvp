@@ -29,7 +29,7 @@ import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
 import { agendaMomenten } from './src/site/moment-pages.js';
 import { schrijfIndex } from './src/site/vraagbaak-index.js';
-import { NIEUWSTE_JAAR } from './src/calc/params-officieel.js';
+import { NIEUWSTE_JAAR, KGB_JAAR, LAATSTE_CONTROLE, zorgtoeslagParams, huurtoeslagParams, kinderopvangParams, kgbParams } from './src/calc/params-officieel.js';
 
 // Alle pagina's, Nederlands en Engels, met hreflang-paren en taalschakelaar
 const pages = koppel([...pagesNl, ...pagesEn]);
@@ -103,22 +103,26 @@ ${z.besparenKop ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z
 };
 
 function bronnenHtml() {
-  const groepen = [
+  const datum = (iso) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const lijst = (groepen) => groepen
+    .filter(([, p]) => p)
+    .map(([naam, p]) => `<h3>${naam}</h3><ul>${p.bronnen.map(([t, u]) => `<li><a href="${u}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`)
+    .join('');
+  const nieuw = NIEUWSTE_JAAR > params.JAAR
+    ? `<h2>Bedragen ${NIEUWSTE_JAAR}</h2><p>Een computerprogramma haalt deze bedragen elke 6 uur op bij de officiële bron en controleert ze. Laatst gecontroleerd: <strong>${datum(LAATSTE_CONTROLE)}</strong>.</p>${lijst([
+      ['Zorgtoeslag', zorgtoeslagParams(NIEUWSTE_JAAR)],
+      ['Huurtoeslag', huurtoeslagParams(NIEUWSTE_JAAR)],
+      ['Kindgebonden budget', kgbParams(NIEUWSTE_JAAR)],
+      ['Kinderopvangtoeslag', kinderopvangParams(NIEUWSTE_JAAR)],
+    ])}`
+    : '';
+  return `${nieuw}<h2>Bedragen ${params.JAAR}</h2><p>Laatst gecontroleerd: <strong>${datum(params.GECONTROLEERD_OP)}</strong>. Het kindgebonden budget is op 25 december 2026 opnieuw gecontroleerd en verbeterd: de bedragen voor kinderen vanaf 12 jaar en voor alleenstaande ouders waren te laag.</p>${lijst([
     ['Zorgtoeslag', params.ZORGTOESLAG],
     ['Huurtoeslag', params.HUURTOESLAG],
     ['Kindgebonden budget', params.KINDGEBONDEN_BUDGET],
     ['Kinderopvangtoeslag', params.KINDEROPVANGTOESLAG],
     ['Kinderbijslag', params.KINDERBIJSLAG],
-  ];
-  return (
-    `<p>Laatst gecontroleerd: <strong>${new Date(params.GECONTROLEERD_OP).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</strong>.</p>` +
-    groepen
-      .map(
-        ([naam, p]) =>
-          `<h2>${naam}</h2><ul>${p.bronnen.map(([t, u]) => `<li><a href="${u}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`,
-      )
-      .join('')
-  );
+  ])}`;
 }
 
 function faqHtml(faq, S) {
@@ -312,7 +316,7 @@ ${page.calc ? `<span class="bijgewerkt">${S.bijgewerkt(NIEUWSTE_JAAR)}</span>` :
 <p class="intro">${esc(page.intro)}</p>
 ${home ? `</div>\n<div class="hero-check">${snelcheckHtml(page.taal)}</div>\n<div class="hero-meer">` : ''}
 ${page.calc ? `<ul class="vertrouwen" aria-label="${S.vertrouwenLabel}">
-${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag'].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} ${page.taal === 'en' ? 'and' : 'en'} ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
+${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag', ...(KGB_JAAR === NIEUWSTE_JAAR ? ['kindgebondenBudget'] : [])].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} ${page.taal === 'en' ? 'and' : 'en'} ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
 </ul>${page.score ? scoreRegel(page.score, config.reviews.minimum) : ''}` : ''}
 ${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startCheck} ↓</a></p>
 <nav class="snel" aria-label="${S.snelLabel}"><span>${S.snelKies}</span> ${S.snel.map(([u, n]) => `<a href="${u}">${n}</a>`).join(' ')}</nav>` : ''}
@@ -438,7 +442,7 @@ writeFileSync(join(DIST, 'robots.txt'), robotsTxt(config));
   console.log(`✓ Helder: ${i.docs.length} antwoorden in de zoekindex`);
 }
 // llms.txt: wegwijzer voor AI-zoekmachines; IndexNow-sleutel; vingerafdruk per pagina
-writeFileSync(join(DIST, 'llms.txt'), llmsTxt(config, sitemap, { gecontroleerd: params.GECONTROLEERD_OP }));
+writeFileSync(join(DIST, 'llms.txt'), llmsTxt(config, sitemap, { gecontroleerd: LAATSTE_CONTROLE }));
 if (sleutelGeldig(config.vindbaar?.indexnowSleutel)) writeFileSync(join(DIST, `${config.vindbaar.indexnowSleutel}.txt`), config.vindbaar.indexnowSleutel);
 writeFileSync(
   join(DIST, 'inhoud.json'),

@@ -1,6 +1,7 @@
 // Tabellen die rechtstreeks uit de rekenmotor worden gegenereerd, zodat
 // uitleg en rekenhulp nooit uit elkaar lopen.
 // Elke tabel heeft een taal ('nl' of 'en'); de koppen staan in src/i18n (tabellen).
+import { KGB_JAAR } from '../calc/params-officieel.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, euro as euroNl } from '../calc/toeslagen.js';
 import { HUURTOESLAG } from '../calc/params.js';
 import { huurtoeslagParams } from '../calc/params-officieel.js';
@@ -64,29 +65,29 @@ export function huurtoeslagGrensTabel(taal = 'nl', jaar = undefined) {
   );
 }
 
-export function kgbTabel(taal = 'nl') {
+export function kgbTabel(taal = 'nl', jaar = KGB_JAAR) {
   const { euro, t, m } = opmaak(taal);
   const inkomens = [20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000];
   return tabel(
     [t.inkomenPerJaar, ...t.kgbKoppen],
     inkomens.map((i) => [
       euro(i),
-      m(kindgebondenBudget({ inkomen: i, partner: true, kinderen: [5] })),
-      m(kindgebondenBudget({ inkomen: i, partner: true, kinderen: [5, 8] })),
-      m(kindgebondenBudget({ inkomen: i, kinderen: [5] })),
-      m(kindgebondenBudget({ inkomen: i, kinderen: [5, 8] })),
+      m(kindgebondenBudget({ inkomen: i, partner: true, kinderen: [5], jaar })),
+      m(kindgebondenBudget({ inkomen: i, partner: true, kinderen: [5, 8], jaar })),
+      m(kindgebondenBudget({ inkomen: i, kinderen: [5], jaar })),
+      m(kindgebondenBudget({ inkomen: i, kinderen: [5, 8], jaar })),
     ]),
   );
 }
 
-export function kgbGrensTabel(taal = 'nl') {
+export function kgbGrensTabel(taal = 'nl', jaar = KGB_JAAR) {
   const { euro, t } = opmaak(taal);
   const rijen = [1, 2, 3, 4].map((n) => {
     const kinderen = Array(n).fill(5);
     return [
       t.kinderenJong(n),
-      euro(maxInkomen(kindgebondenBudget, { kinderen, partner: true })),
-      euro(maxInkomen(kindgebondenBudget, { kinderen })),
+      euro(maxInkomen(kindgebondenBudget, { kinderen, partner: true, jaar })),
+      euro(maxInkomen(kindgebondenBudget, { kinderen, jaar })),
     ];
   });
   return tabel([t.aantalKinderen, t.metPartner, t.alleenstaandeOuder], rijen);

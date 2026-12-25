@@ -48,7 +48,7 @@ De eerste post staat op maandag 5 oktober 2026 en de kalender loopt 6 weken. Je 
 | Persona | Doelgroep | Belangrijkste invalshoek |
 |---|---|---|
 | **Sanne, 20** – student in een studio | 18–25 jaar, bijbaan | Zorgtoeslag bijna maximaal; studiefinanciering telt niet mee |
-| **Ilse, 34** – alleenstaande moeder van 2 | Alleenstaande ouders, parttime | € 3.320 alleenstaande-ouderkop; kinderalimentatie telt niet mee |
+| **Ilse, 34** – alleenstaande moeder van 2 | Alleenstaande ouders, parttime | € 3.505 alleenstaande-ouderkop (2027); kinderalimentatie telt niet mee |
 | **Mo & Lisa, 31** – tweeverdieners met opvang | Jonge gezinnen | "Wij verdienen te veel" klopt vaak niet; opvang tot 96% vergoed |
 | **Henk, 71** – AOW'er in een huurwoning | Ouderen, én hun (klein)kinderen | "Check dit samen met je opa of oma" |
 | **Dani, 27** – flexwerker, huurt samen | Flex/zzp, vrije-sectorhuur | Huur boven € 932 geeft sinds 2026 tóch recht; terugbetalen voorkomen |

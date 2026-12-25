@@ -8,15 +8,17 @@ const regel = (id, jaar, extra = {}) => ({ id, jaar, titel: id, status: 'bevesti
 
 test('jaarcheck: per onderdeel klaar of niet, met tabel', () => {
   const regels = [regel('wlz-2026', 2026), regel('wlz-2027', 2027), regel('erfbelasting-2026', 2026), regel('zorgkosten-2027', 2027, { status: 'te-controleren' }), regel('wmo-2026', 2026), { id: 'salderen', titel: 'Salderen', geldigTot: '2029-12-31' }];
-  const r = check({ jaar: 2027, toeslagenJaar: 2026, regels });
+  const r = check({ jaar: 2027, regels });
   const klaar = Object.fromEntries(r.map((x) => [x.wat, x.klaar]));
-  assert.equal(klaar['Bedragen en grenzen toeslagen (src/calc/params.js)'], false);
+  assert.equal(klaar['Zorgtoeslag, huurtoeslag en kinderopvangtoeslag'], true);
+  assert.equal(klaar['Kindgebonden budget'], true);
+  assert.equal(klaar.Kinderbijslag, false, 'nog niet gepubliceerd');
   assert.equal(klaar['Eigen bijdrage verpleeghuis (CAK)'], true);
   assert.equal(klaar['Erfbelasting'], false);
   assert.equal(klaar['Aftrek zorgkosten'], false, 'nog niet bevestigd telt niet');
   assert.equal(klaar['Salderen'], true);
   assert.match(alsTabel(r, 2027), /\| Familie \| Erfbelasting \| 2026 \| \*\*nee\*\* \|/);
-  assert.ok(check({ jaar: 2027, toeslagenJaar: 2027, regels })[0].klaar);
+  assert.equal(check({ jaar: 2031, regels })[0].klaar, false);
 });
 
 test('actueel: op 1 januari vanzelf de nieuwe regel; zonder nieuwe de nieuwste', () => {

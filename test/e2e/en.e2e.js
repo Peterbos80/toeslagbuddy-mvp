@@ -45,7 +45,7 @@ test('/en/: complete check in het Engels, met euro-bedragen en een Engelse perso
   assert.match(uit, /Your allowances in 2027/);
   assert.match(uit, /Healthcare allowance €140 p\/m/);
   assert.match(uit, /Rent allowance €392 p\/m/);
-  assert.match(uit, /Child budget €765 p\/m/);
+  assert.match(uit, /Child budget €806 p\/m/);
   assert.match(uit, /Remission of municipal taxes/);
   assert.match(uit, /€[\d,]+ per month/);
   for (const nl of NL_UI) assert.ok(!uit.includes(nl), `Nederlandse tekst op de Engelse uitkomst: “${nl}”`);
@@ -58,7 +58,7 @@ test('/en/: complete check in het Engels, met euro-bedragen en een Engelse perso
   assert.match(await tekst(speler.locator('.speler-label')), /is a digital, fictional persona/);
   const script = (await speler.locator('.speler-tekstversie').textContent()).replace(/\s+/g, ' ');
   assert.match(script, /Good news: you can probably get €[\d,]+ per month/);
-  assert.match(script, /Child budget: about €765 per month/);
+  assert.match(script, /Child budget: about €806 per month/);
   assert.match(script, /toeslagen\.nl/);
   await ctx.close();
 });

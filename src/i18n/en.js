@@ -282,7 +282,7 @@ export default {
     gekopieerd: 'Link copied ✓',
     perMaand: 'per month',
     perJaarIndicatie: (bedrag, jaar) => `${bedrag} per year (estimate for ${jaar})`,
-    bedragenVan: (jaar, van) => `The amounts for ${jaar} have not been published yet; this uses the amounts of ${van}.`,
+    bedragenVan: (jaar, van, naam = '') => `The ${naam ? `${naam} ` : ''}amounts for ${jaar} have not been published yet; this uses the amounts of ${van}.`,
     moKop: 'Keep more of your month: your next steps',
     moLabelErbij: 'Step 1 · More money in',
     moLabelOmlaag: 'Step 3 · Lower fixed costs',

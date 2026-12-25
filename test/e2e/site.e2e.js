@@ -44,7 +44,7 @@ test('home: stappenplan van de complete check', async () => {
   const uit = await tekst(p.locator('[data-result]').first());
   assert.match(uit, /Zorgtoeslag € 129 p\/m/);
   assert.match(uit, /Huurtoeslag € 396 p\/m/);
-  assert.match(uit, /Kindgebonden budget € 765 p\/m/);
+  assert.match(uit, /Kindgebonden budget € 775 p\/m/);
   assert.match(uit, /Kwijtschelding/);
   await ctx.close();
 });
@@ -606,13 +606,16 @@ test('jaarkeuze: 2027 met de officiële tabellen, 2026 voor terugbetalen', async
   await kf.locator('[data-opvang-rij] [name=uurprijs]').first().fill('12');
   await kf.locator('button[type=submit]').click();
   assert.match(await tekst(k.locator('[data-result] .resultaat').first()), /€ 1\.113,60 per maand/);
-  // Kindgebonden budget 2027: bedragen nog niet bekend, dat staat erbij
+  // Kindgebonden budget 2027: de bedragen uit de Staatscourant (€ 2.716 per kind, met toeslagpartner)
   const g = await open(ctx, s.basis + '/kindgebonden-budget-berekenen/', fouten);
   const gf = g.locator('form[data-calc]');
   await gf.locator('[name=inkomen]').fill('25000');
   await gf.locator('[name=aantalKinderen]').fill('1');
   await gf.locator('button[type=submit]').click();
-  assert.match(await tekst(g.locator('[data-result]')), /bedragen voor 2027 zijn nog niet bekend/);
+  const kgb = await tekst(g.locator('[data-result]'));
+  assert.match(kgb, /€ 226 per maand/);
+  assert.match(kgb, /indicatie 2027/);
+  assert.doesNotMatch(kgb, /nog niet bekend/);
   await ctx.close();
 });
 

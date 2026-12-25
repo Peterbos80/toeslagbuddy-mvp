@@ -100,7 +100,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | Onderdeel uit het plan | Stand |
 |---|---|
 | Eén route naar de live site, oude code en workflows weg | ✅ B30; op 24-12 ook 25 ongebruikte scripts verwijderd (terug te halen uit git) |
-| Overal 2027 waar de bedragen officieel zijn, ook in het Engels | ✅ Kindgebonden budget en kinderbijslag blijven op 2026 tot de overheid ze publiceert; `jaarcheck.yml` waarschuwt |
+| Overal 2027 waar de bedragen officieel zijn, ook in het Engels | ✅ Kindgebonden budget 2027 staat er sinds 25-12 in, automatisch uit de Staatscourant. Alleen de kinderbijslag blijft op juli 2026 tot de overheid 2027 publiceert; `jaarcheck.yml` waarschuwt |
 | Snelheid met een grens in de tests | ✅ B17 |
 | Dependabot, CodeQL, geheimen alleen in GitHub en Supabase | ✅ B30 |
 | Storingsmelding buiten GitHub | ✅ `20261228_storingswacht.sql`: elke 10 minuten, mail na twee fouten |

@@ -32,6 +32,12 @@ test('index: alleen openbare pagina\'s, met bron en zonder dubbele adressen', ()
   for (const s of ['pagina', 'faq', 'sectie']) assert.ok(soorten.has(s), s);
   assert.ok(existsSync('dist/js/vraagbaak-index.json'), 'index wordt meegebouwd');
   assert.ok(readFileSync('dist/js/vraagbaak-index.json').length < 400_000, 'index blijft klein genoeg voor mobiel');
+  // De opgeslagen index bewaart elke bron één keer; de zoeker geeft gewoon de volledige bron terug
+  const opgeslagen = JSON.parse(readFileSync('dist/js/vraagbaak-index.json', 'utf8'));
+  assert.equal(new Set(opgeslagen.bronnen.map(String)).size, opgeslagen.bronnen.length);
+  assert.equal(opgeslagen.docs.length, index.docs.length);
+  const a = beantwoord('hoeveel kindgebonden budget krijg ik per kind', maakZoeker(opgeslagen));
+  assert.deepEqual(a, beantwoord('hoeveel kindgebonden budget krijg ik per kind', maakZoeker(index)));
 });
 
 test(`${VRAGEN.length} veelgestelde vragen: het beste antwoord komt van de juiste pagina`, () => {

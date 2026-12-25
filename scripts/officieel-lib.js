@@ -143,6 +143,55 @@ export function zorgtoeslagFormule({ alleen, partner }, { drempels = [28000, 340
 export const zorgtoeslagUitFormule = (f, inkomen, partner) =>
   Math.floor(Math.max(0, (partner ? f.maxJaarPartner : f.maxJaarAlleen) - f.afbouwpercentage * Math.max(0, inkomen - f.drempelinkomen)) / 12);
 
+// ── Kindgebonden budget: de jaarlijkse mededeling in de Staatscourant ──
+// De percentages staan voor drie jaar vast in de wet (Staatsblad 2024, 433).
+const KGB_AFBOUW = { 2026: 0.076, 2027: 0.0805, 2028: 0.085 };
+/**
+ * Bedragen uit 'Mededeling … van de per 1 januari <jaar> gewijzigde bedragen'.
+ * Het drempelinkomen is wettelijk 108% van twaalf keer het minimumloon per
+ * maand, naar boven afgerond (met toeslagpartner: plus het bedrag uit lid 8).
+ */
+export function kindgebondenBudgetBedragen(html, jaar) {
+  const t = tekstVan(html);
+  const wet = '(?:,? van de Wet op het kindgebonden budget,)';
+  const zoek = (naam, re) => {
+    const m = t.match(re);
+    if (!m) throw new Error(`kindgebonden budget ${jaar}: ${naam} niet gevonden`);
+    return m.slice(1).map(getal);
+  };
+  const EUR = '€ ?(\\d[\\d.]*(?:,\\d+)?)';
+  const [minimumloon] = zoek('minimumloon', new RegExp(`wettelijk minimumloon met ingang van 1 januari ${jaar} vastgesteld op ${EUR} bruto per maand`));
+  const [alleen, partner] = zoek('vermogen', new RegExp(`genoemd in artikel 1, vierde lid${wet} bedragen ${EUR},? respectievelijk ${EUR}`));
+  const [eerste, volgende] = zoek('bedrag per kind', new RegExp(`genoemd in artikel 2, tweede lid${wet} bedragen:(?: a\\.)? in onderdeel a: ${EUR}\\.?(?: en)?(?: b\\.)? in onderdeel b: ${EUR}`));
+  const lid = (n) => zoek(`artikel 2, ${n} lid`, new RegExp(`genoemd in artikel 2, ${n} lid${wet} bedra(?:agt|gen) ${EUR}`))[0];
+  if (eerste !== volgende) throw new Error(`kindgebonden budget ${jaar}: bedrag voor het eerste en volgende kind verschilt (${eerste} en ${volgende})`);
+  if (!KGB_AFBOUW[jaar]) throw new Error(`kindgebonden budget ${jaar}: afbouwpercentage nog niet bekend`);
+  const drempel = Math.ceil(Math.round(minimumloon * 12 * 108) / 100);
+  return {
+    bedragPerKind: eerste,
+    extra12tot15: lid('vierde'),
+    extra16tot17: lid('vijfde'),
+    alleenstaandeOuderkop: lid('zesde'),
+    drempelinkomenAlleen: drempel,
+    drempelinkomenPartner: drempel + lid('achtste'),
+    afbouwpercentage: KGB_AFBOUW[jaar],
+    vermogen: { alleen, partner },
+  };
+}
+
+/** Klopt de mededeling met zichzelf en met de vermogensgrens van Dienst Toeslagen? */
+export function controleerKgb(b, vermogen) {
+  const fout = [];
+  const eis = (ok, tekst) => ok || fout.push(`kindgebonden budget: ${tekst}`);
+  eis(b.bedragPerKind > 1500 && b.bedragPerKind < 5000, `bedrag per kind ${b.bedragPerKind} onwaarschijnlijk`);
+  eis(b.extra12tot15 > 300 && b.extra16tot17 > b.extra12tot15 && b.extra16tot17 < 2500, 'verhoging vanaf 12 of 16 jaar onwaarschijnlijk');
+  eis(b.alleenstaandeOuderkop > 2000 && b.alleenstaandeOuderkop < 7000, `alleenstaande-ouderkop ${b.alleenstaandeOuderkop} onwaarschijnlijk`);
+  eis(b.drempelinkomenAlleen > 25000 && b.drempelinkomenAlleen < 45000 && b.drempelinkomenPartner > b.drempelinkomenAlleen + 5000 && b.drempelinkomenPartner < b.drempelinkomenAlleen + 20000, 'drempelinkomen onwaarschijnlijk');
+  eis(b.afbouwpercentage > 0.05 && b.afbouwpercentage < 0.15, 'afbouwpercentage onwaarschijnlijk');
+  eis(b.vermogen.alleen === vermogen.alleen && b.vermogen.partner === vermogen.partner, `vermogensgrens in de Staatscourant (${b.vermogen.alleen} / ${b.vermogen.partner}) wijkt af van Dienst Toeslagen (${vermogen.alleen} / ${vermogen.partner})`);
+  return fout;
+}
+
 // ── Controles: alleen wat hier doorheen komt, gaat automatisch live ──
 const oplopend = (r, i) => i === 0 || r[0] > 0;
 export function controleer(d) {

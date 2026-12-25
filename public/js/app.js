@@ -160,7 +160,7 @@ ${kopie.innerHTML}
 }
 
 // Bedragen van het gekozen jaar nog niet gepubliceerd? Dan zeggen we dat.
-const bedragenNoot = (r) => (r && r.bedragenVan && r.jaar && r.jaar !== r.bedragenVan ? `<p class="subtiel">${T.bedragenVan(r.jaar, r.bedragenVan)}</p>` : '');
+const bedragenNoot = (r, naam = '') => (r && r.bedragenVan && r.jaar && r.jaar !== r.bedragenVan ? `<p class="subtiel">${T.bedragenVan(r.jaar, r.bedragenVan, naam)}</p>` : '');
 function kaart(naam, r, extra = '') {
   if (!r) return '';
   if (!r.recht) {
@@ -379,7 +379,7 @@ const reken = {
 <p class="subtiel">${T.ongeveerJaar(euro(r.totaalPerJaar))}</p>
 ${balken(r)}
 <table class="overzicht"><tbody>${rijen}</tbody></table>
-${bedragenNoot([r.kindgebondenBudget, r.kinderbijslag].find((x) => x && x.recht && x.bedragenVan && x.jaar !== x.bedragenVan))}
+${['kindgebondenBudget', 'kinderbijslag'].filter((k) => r[k] && r[k].recht).map((k) => bedragenNoot(r[k], NAMEN[k][0].toLowerCase())).join('')}
 ${r.totaalPerJaar > 0 ? aanvragen : ''}
 </div>
 ${strookBlokHtml(MET_VOORSCHOT.filter((k) => r[k] && r[k].recht).map((k) => [k, r[k].perMaand]), true)}

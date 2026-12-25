@@ -58,17 +58,18 @@ export const HUURTOESLAG = {
 
 export const KINDGEBONDEN_BUDGET = {
   bedragPerKind: 2580,
-  extra12tot15: 703, // 3.283 - 2.580
-  extra16tot17: 936, // 3.516 - 2.580
-  alleenstaandeOuderkop: 3320,
-  drempelinkomenAlleen: 29736,
-  drempelinkomenPartner: 39141,
+  extra12tot15: 724,
+  extra16tot17: 964,
+  alleenstaandeOuderkop: 3416,
+  drempelinkomenAlleen: 29736, // 108% van 12 x het minimumloon van € 2.294,40
+  drempelinkomenPartner: 39141, // + € 9.405
   afbouwpercentage: 0.076,
   vermogensgrensAlleen: 146011,
   vermogensgrensPartner: 184633,
   bronnen: [
     ['Dienst Toeslagen – Hoeveel kindgebonden budget krijg ik?', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/hoeveel-kindgebonden-budget'],
-    ['Consumentenbond – Kindgebonden budget 2026', 'https://www.consumentenbond.nl/toeslagen/kindgebonden-budget'],
+    ['Staatscourant 2025, 43553 – bedragen per 1 januari 2026', 'https://zoek.officielebekendmakingen.nl/stcrt-2025-43553.html'],
+    ['Staatsblad 2024, 433 – afbouwpercentages 2026 tot en met 2028', 'https://zoek.officielebekendmakingen.nl/stb-2024-433.html'],
   ],
 };
 

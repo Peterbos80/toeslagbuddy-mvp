@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as o from '../scripts/officieel-lib.js';
+import { KINDGEBONDEN_BUDGET } from '../src/calc/params.js';
 
 const fx = (f) => readFileSync(new URL(`./fixtures/officieel/${f}`, import.meta.url), 'utf8');
 
@@ -103,4 +104,40 @@ test('rekenjaren volgen de officiële jaren; een onbekend jaar rekent met 2026',
   assert.equal(isOfficieel(2026), false);
   assert.equal(zorgtoeslag({ inkomen: 20000, jaar: 2031 }).jaar, 2026);
   assert.equal(zorgtoeslag({ inkomen: 20000, jaar: 2027 }).perMaand, 140);
+});
+
+test('kindgebonden budget: alle bedragen uit de Staatscourant, voor 2027 en 2026', () => {
+  assert.deepEqual(o.kindgebondenBudgetBedragen(fx('kindgebonden-budget-2027.html'), 2027), {
+    bedragPerKind: 2716, extra12tot15: 743, extra16tot17: 990, alleenstaandeOuderkop: 3505,
+    drempelinkomenAlleen: 30910, drempelinkomenPartner: 40560, afbouwpercentage: 0.0805,
+    vermogen: { alleen: 119122, partner: 158748 },
+  });
+  // De vaste bedragen van 2026 in params.js komen uit dezelfde soort bekendmaking
+  const { vermogen, ...b26 } = o.kindgebondenBudgetBedragen(fx('kindgebonden-budget-2026.html'), 2026);
+  for (const [k, v] of Object.entries(b26)) assert.equal(KINDGEBONDEN_BUDGET[k], v, k);
+  assert.deepEqual(vermogen, { alleen: KINDGEBONDEN_BUDGET.vermogensgrensAlleen, partner: KINDGEBONDEN_BUDGET.vermogensgrensPartner });
+  // Het verkeerde jaar lezen kan niet
+  assert.throws(() => o.kindgebondenBudgetBedragen(fx('kindgebonden-budget-2026.html'), 2027), /minimumloon niet gevonden/);
+});
+
+test('kindgebonden budget: een probleem met de Staatscourant laat de vorige bedragen staan', async () => {
+  const { kgbBedragen } = await import('../scripts/officieel.js');
+  const vermogen = { alleen: 119122, partner: 158748 };
+  const html = fx('kindgebonden-budget-2027.html');
+  const goed = await kgbBedragen(2027, vermogen, undefined, { haalPagina: async () => html });
+  assert.equal(goed.melding, null);
+  assert.equal(goed.bedragen.bedragPerKind, 2716);
+  assert.equal('vermogen' in goed.bedragen, false);
+  const vorige = goed.bedragen;
+  // Niet bereikbaar: geen melding, vorige bedragen
+  assert.deepEqual(await kgbBedragen(2027, vermogen, vorige, { haalPagina: async () => { throw new Error('HTTP 503'); } }), { bedragen: vorige, melding: null });
+  // Andere opbouw, afwijkende vermogensgrens of een grote sprong: melding, vorige bedragen
+  for (const [h, v] of [['<p>leeg</p>', vermogen], [html, { alleen: 120000, partner: 158748 }], [html.replace(/€\s*990/, '€ 1.490'), vermogen]]) {
+    const r = await kgbBedragen(2027, v, vorige, { haalPagina: async () => h });
+    assert.deepEqual(r.bedragen, vorige);
+    assert.ok(r.melding && r.melding[1].length, 'melding');
+  }
+  // Nieuw jaar zonder gekoppelde bekendmaking: pas melden als hij er hoort te zijn
+  assert.equal((await kgbBedragen(2031, vermogen, undefined, { vandaag: '2030-11-20' })).melding, null);
+  assert.match((await kgbBedragen(2031, vermogen, undefined, { vandaag: '2030-12-12' })).melding[0], /2031.*koppelen/);
 });

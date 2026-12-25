@@ -5,6 +5,7 @@
 // het dossier hebben. Eerst de uitkomst laten zien, dan pas iets vragen; één
 // cliënt is de gewone route, een hele lijst uit Excel de tweede.
 // Onderbouwing: docs/validatie-bewindvoerders.md.
+import { KGB_JAAR } from '../calc/params-officieel.js';
 import { icoon, formulier, uitlegVideo } from './layout.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN, checkClient, oordeel, controlemomenten } from '../calc/pro.js';
@@ -172,7 +173,7 @@ ${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'nam
     ['Kost dit iets?', 'Nee. Je hebt geen account of abonnement nodig.'],
     ['Waarom staat dit op ToeslagBuddy?', 'Mensen die een toeslag missen of moeten terugbetalen, hebben vaak een hulpverlener. Met deze controle help je jouw cliënten met dezelfde rekenregels als de rest van de website.'],
     ['Welke toeslagen controleer je?', 'Zorgtoeslag, huurtoeslag en kindgebonden budget. Je krijgt ook een seintje over kinderbijslag, vermogen vlak onder de grens, kinderen die 18 worden en regelingen van de gemeente.'],
-    ['Hoe nauwkeurig is de controle?', `We rekenen met de officiële bedragen van ${NIEUW}. De bedragen van kindgebonden budget voor ${NIEUW} zijn nog niet bekend, daarom rekenen we daar met ${NIEUW - 1}. Het is een indicatie: Dienst Toeslagen beslist.`],
+    ['Hoe nauwkeurig is de controle?', `We rekenen met de officiële bedragen van ${NIEUW}.${KGB_JAAR < NIEUW ? ` De bedragen van kindgebonden budget voor ${NIEUW} zijn nog niet bekend, daarom rekenen we daar met ${KGB_JAAR}.` : ''} Het is een indicatie: Dienst Toeslagen beslist.`],
     ['Ben ik verantwoordelijk voor de gegevens die ik invul?', 'Ja, jij blijft verantwoordelijk voor de gegevens van je cliënten. Wij ontvangen niets en zijn daarom geen verwerker.'],
   ],
 };

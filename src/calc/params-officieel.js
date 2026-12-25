@@ -4,7 +4,7 @@
 // zodra Dienst Toeslagen, het Ministerie van VRO en de Rijksoverheid alle
 // bedragen voor dat jaar hebben gepubliceerd.
 import { OFFICIEEL } from './officieel-data.js';
-import { HUURTOESLAG, KINDEROPVANGTOESLAG } from './params.js';
+import { GECONTROLEERD_OP, HUURTOESLAG, KINDEROPVANGTOESLAG, KINDGEBONDEN_BUDGET } from './params.js';
 
 export const BASISJAAR = 2026;
 export const OFFICIELE_JAREN = Object.keys(OFFICIEEL).map(Number).filter((j) => j > BASISJAAR).sort((a, b) => b - a);
@@ -30,6 +30,8 @@ export const BRONNEN = {
 const data = (jaar) => OFFICIEEL[Number(jaar)] || null;
 export const isOfficieel = (jaar) => Number(jaar) > BASISJAAR && !!data(jaar);
 export const gecontroleerd = (jaar) => data(jaar)?.gecontroleerd || null;
+// Datum van de laatste controle van de bedragen die de site nu gebruikt
+export const LAATSTE_CONTROLE = gecontroleerd(NIEUWSTE_JAAR) || GECONTROLEERD_OP;
 
 export function zorgtoeslagParams(jaar) {
   const o = data(jaar);
@@ -59,3 +61,23 @@ export function kinderopvangParams(jaar) {
 export function kgbVermogen(jaar) {
   return data(jaar)?.kindgebondenBudget.vermogen || null;
 }
+
+/** Alle bedragen van het kindgebonden budget, of null zolang alleen de vermogensgrens bekend is. */
+export function kgbParams(jaar) {
+  const o = data(jaar)?.kindgebondenBudget;
+  if (!o || !o.bedragen) return null;
+  const { bron, ...bedragen } = o.bedragen;
+  return {
+    ...KINDGEBONDEN_BUDGET,
+    ...bedragen,
+    vermogensgrensAlleen: o.vermogen.alleen,
+    vermogensgrensPartner: o.vermogen.partner,
+    bronnen: [
+      [`Staatscourant – bedragen per 1 januari ${jaar}`, bron],
+      ['Staatsblad 2024, 433 – afbouwpercentages 2026 tot en met 2028', 'https://zoek.officielebekendmakingen.nl/stb-2024-433.html'],
+      [`Dienst Toeslagen – Maximaal vermogen kindgebonden budget ${jaar}`, `${BD}/kindgebonden-budget/content/maximaal-vermogen-kindgebonden-budget`],
+    ],
+  };
+}
+// Nieuwste jaar waarvan ook de bedragen van het kindgebonden budget bekend zijn
+export const KGB_JAAR = kgbParams(NIEUWSTE_JAAR) ? NIEUWSTE_JAAR : BASISJAAR;

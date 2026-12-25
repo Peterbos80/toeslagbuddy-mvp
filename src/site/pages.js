@@ -24,7 +24,7 @@ import {
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage } from '../calc/toeslagen.js';
 import { stappenPaginas } from './stappen.js';
 import { ZORGTOESLAG_2027_ALLEEN, ZORGTOESLAG_2027_PARTNER, HUURTOESLAG_2027, BRON_ZORGTOESLAG_2027, BRON_HUURTOESLAG_2027, zorgtoeslag2027 } from '../calc/officieel-2027.js';
-import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbVermogen } from '../calc/params-officieel.js';
+import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbVermogen, kgbParams, KGB_JAAR as KJ } from '../calc/params-officieel.js';
 // Huurtoeslag: rekenen met het nieuwste jaar waarvan alle bedragen officieel zijn
 const HJ = NIEUWSTE_JAAR;
 const HN = huurtoeslagParams(HJ) || H;
@@ -33,8 +33,10 @@ const ON = kinderopvangParams(HJ) || O;
 // Vermogensgrenzen van het nieuwste jaar
 const ZV = zorgtoeslagParams(HJ) || Z;
 const KV = kgbVermogen(HJ) ? { vermogensgrensAlleen: kgbVermogen(HJ).alleen, vermogensgrensPartner: kgbVermogen(HJ).partner } : K;
+// Kindgebonden budget: het nieuwste jaar waarvan alle bedragen in de Staatscourant staan
+const KN = kgbParams(KJ) || K;
 const KOT_LAAGST = ON.tabel ? [ON.tabel.at(-1)[1], ON.tabel.at(-1)[2]] : [O.tabelEersteKind.at(-1)[1], O.tabelVolgendKind.at(-1)[1]];
-import { ZORGTOESLAG_2027 as Z27, HUURTOESLAG_2027 as H27, KINDEROPVANGTOESLAG_2027 as K27, GECONTROLEERD_2027 } from '../calc/params-2027.js';
+import { ZORGTOESLAG_2027 as Z27, HUURTOESLAG_2027 as H27, KINDEROPVANGTOESLAG_2027 as K27, KINDGEBONDEN_BUDGET_2027 as KG27, GECONTROLEERD_2027 } from '../calc/params-2027.js';
 // Inkomen waarboven je geen zorgtoeslag meer krijgt, met de rekenmotor (die de officiële tabel volgt), afgerond op € 100
 const maxInkomenZorg = (jaar, partner) => {
   let laag = 0;
@@ -92,7 +94,7 @@ const pctKot = (p) => `${(p * 100).toLocaleString('nl-NL', { maximumFractionDigi
 const kaartenAlle = `<div class="kaarten">
 <a href="/zorgtoeslag-berekenen/"><strong>Zorgtoeslag</strong><span>Tot ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand voor je zorgverzekering</span></a>
 <a href="/huurtoeslag-berekenen/"><strong>Huurtoeslag</strong><span>Vanaf ${JAAR} ook bij een huur boven ${e2(H.maximaleHuurgrens)}</span></a>
-<a href="/kindgebonden-budget-berekenen/"><strong>Kindgebonden budget</strong><span>Tot ${euro(K.bedragPerKind)} per kind per jaar</span></a>
+<a href="/kindgebonden-budget-berekenen/"><strong>Kindgebonden budget</strong><span>Tot ${euro(KN.bedragPerKind)} per kind per jaar</span></a>
 <a href="/kinderopvangtoeslag-berekenen/"><strong>Kinderopvangtoeslag</strong><span>Tot 96% van de opvangkosten vergoed</span></a>
 <a href="/kinderbijslag-berekenen/"><strong>Kinderbijslag</strong><span>Voor elk kind, zonder inkomenstoets</span></a>
 <a href="/regelingen-laag-inkomen/"><strong>Gemeente, UWV en SVB</strong><span>Kwijtschelding, bijzondere bijstand en meer</span></a>
@@ -262,41 +264,53 @@ ${alleCheckLink}`,
   {
     slug: '/kindgebonden-budget-berekenen/',
     kort: 'Kindgebonden budget berekenen',
-    title: `Kindgebonden budget berekenen ${JAAR}: bedragen en grens`,
-    description: `Bereken je kindgebonden budget ${JAAR}. Tot ${euro(K.bedragPerKind)} per kind per jaar, extra voor kinderen vanaf 12 jaar en ${euro(K.alleenstaandeOuderkop)} extra voor alleenstaande ouders.`,
-    h1: `Kindgebonden budget berekenen ${JAAR}`,
+    title: `Kindgebonden budget berekenen ${KJ}: bedragen en grens`,
+    description: `Bereken je kindgebonden budget ${KJ}. Tot ${euro(KN.bedragPerKind)} per kind per jaar, extra voor kinderen vanaf 12 jaar en ${euro(KN.alleenstaandeOuderkop)} extra voor alleenstaande ouders.`,
+    h1: `Kindgebonden budget berekenen ${KJ}`,
     intro: 'Het kindgebonden budget is een bijdrage in de kosten van je kinderen onder de 18. Je krijgt het naast de kinderbijslag. Reken uit hoeveel jij krijgt.',
     calc: 'kindgebondenBudget',
     partner: 'belastinghulp',
     body: () => `
-<h2>Bedragen kindgebonden budget ${JAAR}</h2>
+<h2>Bedragen kindgebonden budget ${KJ}</h2>
 <div class="tabel-scroll"><table><thead><tr><th scope="col">Situatie</th><th scope="col">Maximaal per jaar</th></tr></thead><tbody>
-<tr><th scope="row">Per kind jonger dan 12</th><td>${euro(K.bedragPerKind)}</td></tr>
-<tr><th scope="row">Per kind van 12 tot en met 15</th><td>${euro(K.bedragPerKind + K.extra12tot15)}</td></tr>
-<tr><th scope="row">Per kind van 16 of 17</th><td>${euro(K.bedragPerKind + K.extra16tot17)}</td></tr>
-<tr><th scope="row">Extra voor alleenstaande ouders</th><td>${euro(K.alleenstaandeOuderkop)}</td></tr>
+<tr><th scope="row">Per kind jonger dan 12</th><td>${euro(KN.bedragPerKind)}</td></tr>
+<tr><th scope="row">Per kind van 12 tot en met 15</th><td>${euro(KN.bedragPerKind + KN.extra12tot15)}</td></tr>
+<tr><th scope="row">Per kind van 16 of 17</th><td>${euro(KN.bedragPerKind + KN.extra16tot17)}</td></tr>
+<tr><th scope="row">Extra voor alleenstaande ouders</th><td>${euro(KN.alleenstaandeOuderkop)}</td></tr>
 </tbody></table></div>
-<p>Je krijgt het maximale bedrag tot een inkomen van ${euro(K.drempelinkomenAlleen)} (alleenstaande ouder) of ${euro(K.drempelinkomenPartner)} (met toeslagpartner). Daarboven gaat er ${pct(K.afbouwpercentage)} van het meerdere inkomen af.</p>
-${HJ > JAAR ? `<p class="let-op"><strong>Wat verandert er in ${HJ}?</strong> Het kindgebonden budget gaat iets omhoog voor alleenstaande ouders met een inkomen tot € 30.910 en voor ouders met een toeslagpartner met een inkomen tot € 40.560. Met een hoger inkomen krijg je wat minder. De precieze bedragen voor ${HJ} zijn nog niet gepubliceerd; tot die tijd rekenen we met de bedragen van ${JAAR}. In <a href="https://mijn.toeslagen.nl" rel="noopener">Mijn toeslagen</a> zie je wat je in ${HJ} krijgt. Bron: <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027" rel="noopener">Rijksoverheid, 16 december 2026</a>.</p>` : ''}
+<p>Je krijgt het maximale bedrag tot een inkomen van ${euro(KN.drempelinkomenAlleen)} (alleenstaande ouder) of ${euro(KN.drempelinkomenPartner)} (met toeslagpartner). Daarboven gaat er ${pct(KN.afbouwpercentage)} van het meerdere inkomen af.</p>
+${KJ > JAAR ? `<h2>Wat verandert er in ${KJ}?</h2>
+<p>De bedragen gaan omhoog. Bij hetzelfde inkomen krijgen bijna alle ouders in ${KJ} iets meer dan in ${JAAR}. Let op als je meer gaat verdienen: boven de inkomensgrens gaat er ${pct(KN.afbouwpercentage)} af, in ${JAAR} was dat ${pct(K.afbouwpercentage)}. En de grens voor je vermogen gaat omlaag.</p>
+${tabel(['Maximaal per jaar', `${KJ}`, `${JAAR}`], [
+  ['Per kind jonger dan 12', euro(KN.bedragPerKind), euro(K.bedragPerKind)],
+  ['Per kind van 12 tot en met 15', euro(KN.bedragPerKind + KN.extra12tot15), euro(K.bedragPerKind + K.extra12tot15)],
+  ['Per kind van 16 of 17', euro(KN.bedragPerKind + KN.extra16tot17), euro(K.bedragPerKind + K.extra16tot17)],
+  ['Extra voor alleenstaande ouders', euro(KN.alleenstaandeOuderkop), euro(K.alleenstaandeOuderkop)],
+  ['Hoogste bedrag tot een inkomen van (alleenstaand)', euro(KN.drempelinkomenAlleen), euro(K.drempelinkomenAlleen)],
+  ['Hoogste bedrag tot een inkomen van (met toeslagpartner)', euro(KN.drempelinkomenPartner), euro(K.drempelinkomenPartner)],
+  ['Vermogen niet hoger dan (alleenstaand)', euro(KN.vermogensgrensAlleen), euro(K.vermogensgrensAlleen)],
+  ['Vermogen niet hoger dan (met toeslagpartner)', euro(KN.vermogensgrensPartner), euro(K.vermogensgrensPartner)],
+])}
+<p class="bron">Bron: <a href="${KN.bronnen[0][1]}" rel="noopener">Staatscourant, bedragen per 1 januari ${KJ}</a> en <a href="${KN.bronnen[1][1]}" rel="noopener">Staatsblad 2024, 433</a>. Wil je ${JAAR} narekenen? Kies dat jaar in de rekenhulp.</p>` : ''}
 
 <h2>Kindgebonden budget per maand bij jouw inkomen</h2>
 <p>Bedragen per maand voor kinderen jonger dan 12 jaar.</p>
-${kgbTabel()}
+${kgbTabel('nl', KJ)}
 
 <h2>Tot welk inkomen krijg je kindgebonden budget?</h2>
-${kgbGrensTabel()}
+${kgbGrensTabel('nl', KJ)}
 
 <h2>Voorwaarden</h2>
 <ul>
 <li>Je krijgt kinderbijslag voor je kind (of je kind is 16 of 17 en woont bij je).</li>
-<li>Je inkomen en vermogen zijn niet te hoog. Het vermogen mag in ${JAAR} niet hoger zijn dan ${euro(K.vermogensgrensAlleen)} (alleen) of ${euro(K.vermogensgrensPartner)} (samen).</li>
+<li>Je inkomen en vermogen zijn niet te hoog. Het vermogen mag in ${KJ} niet hoger zijn dan ${euro(KN.vermogensgrensAlleen)} (alleen) of ${euro(KN.vermogensgrensPartner)} (samen).</li>
 <li>Je hebt de Nederlandse nationaliteit of een geldige verblijfsvergunning.</li>
 </ul>
 <p>Heb je al kinderbijslag én zorgtoeslag? Dan krijg je het kindgebonden budget meestal automatisch. Anders vraag je het aan via Mijn toeslagen.</p>
 ${alleCheckLink}`,
     faq: [
-      [`Hoeveel kindgebonden budget krijg ik per kind in ${JAAR}?`, `Maximaal ${euro(K.bedragPerKind)} per jaar voor een kind jonger dan 12. Voor kinderen van 12 tot 16 is het maximaal ${euro(K.bedragPerKind + K.extra12tot15)} en voor 16- en 17-jarigen ${euro(K.bedragPerKind + K.extra16tot17)}.`],
-      ['Wat is de alleenstaande-ouderkop?', `Alleenstaande ouders krijgen maximaal ${euro(K.alleenstaandeOuderkop)} per jaar extra bovenop het kindgebonden budget.`],
+      [`Hoeveel kindgebonden budget krijg ik per kind in ${KJ}?`, `Maximaal ${euro(KN.bedragPerKind)} per jaar voor een kind jonger dan 12. Voor kinderen van 12 tot 16 is het maximaal ${euro(KN.bedragPerKind + KN.extra12tot15)} en voor 16- en 17-jarigen ${euro(KN.bedragPerKind + KN.extra16tot17)}.`],
+      ['Wat is de alleenstaande-ouderkop?', `Alleenstaande ouders krijgen maximaal ${euro(KN.alleenstaandeOuderkop)} per jaar extra bovenop het kindgebonden budget.`],
       ['Telt kinderalimentatie mee als inkomen?', 'Nee, kinderalimentatie telt niet mee voor je toetsingsinkomen. Partneralimentatie telt wel mee.'],
       ['Moet ik kindgebonden budget aanvragen?', 'Vaak niet: als je kinderbijslag en zorgtoeslag krijgt, krijg je het meestal automatisch. Krijg je geen zorgtoeslag? Vraag het dan zelf aan via Mijn toeslagen.'],
     ],
@@ -453,14 +467,14 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
     slug: '/toeslagen-alleenstaande-ouder/',
     kort: 'Toeslagen voor alleenstaande ouders',
     title: `Toeslagen voor alleenstaande ouders – alles op een rij`,
-    description: `Alleenstaande ouder? Bereken je kindgebonden budget met alleenstaande-ouderkop (${euro(K.alleenstaandeOuderkop)} extra), huurtoeslag, zorgtoeslag, kinderopvangtoeslag en kinderbijslag.`,
+    description: `Alleenstaande ouder? Bereken je kindgebonden budget met alleenstaande-ouderkop (${euro(KN.alleenstaandeOuderkop)} extra), huurtoeslag, zorgtoeslag, kinderopvangtoeslag en kinderbijslag.`,
     h1: 'Toeslagen voor alleenstaande ouders',
     intro: 'Als alleenstaande ouder heb je vaak recht op meerdere toeslagen tegelijk. Doe de check en zie in één keer wat je kunt krijgen.',
     calc: 'alles',
     body: () => `
 <h2>Waar heb je als alleenstaande ouder recht op?</h2>
 <ul>
-<li><strong>Kindgebonden budget</strong> met de alleenstaande-ouderkop: tot ${euro(K.alleenstaandeOuderkop)} per jaar extra. Het maximale bedrag krijg je tot een inkomen van ${euro(K.drempelinkomenAlleen)}.</li>
+<li><strong>Kindgebonden budget</strong> met de alleenstaande-ouderkop: tot ${euro(KN.alleenstaandeOuderkop)} per jaar extra. Het maximale bedrag krijg je tot een inkomen van ${euro(KN.drempelinkomenAlleen)}.</li>
 <li><strong>Kinderbijslag</strong> van de SVB, voor elk kind tot 18 jaar.</li>
 <li><strong>Huurtoeslag</strong> als je een zelfstandige woning huurt. Je kinderen tellen mee voor de grootte van je huishouden.</li>
 <li><strong>Zorgtoeslag</strong> voor je eigen zorgverzekering. Kinderen tot 18 zijn gratis verzekerd.</li>
@@ -470,10 +484,10 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
 <h2>Alimentatie en toeslagen</h2>
 <p>Kinderalimentatie die je ontvangt telt <strong>niet</strong> mee als inkomen. Partneralimentatie telt wel mee.</p>
 <h2>Kindgebonden budget voor alleenstaande ouders</h2>
-${kgbTabel()}
+${kgbTabel('nl', KJ)}
 <p>Ook bij je gemeente kun je vaak extra hulp krijgen, zoals een bijdrage voor schoolspullen of sport. <a href="/regelingen-laag-inkomen/">Bekijk alle regelingen</a>.</p>`,
     faq: [
-      ['Hoeveel is de alleenstaande-ouderkop?', `In ${JAAR} maximaal ${euro(K.alleenstaandeOuderkop)} per jaar, bovenop het gewone kindgebonden budget.`],
+      ['Hoeveel is de alleenstaande-ouderkop?', `In ${KJ} maximaal ${euro(KN.alleenstaandeOuderkop)} per jaar, bovenop het gewone kindgebonden budget.`],
       ['Word ik toeslagpartner als ik ga samenwonen?', 'Vaak wel, bijvoorbeeld als je samen een kind krijgt of een samenlevingscontract hebt. Dan vervalt de alleenstaande-ouderkop. Geef het meteen door.'],
     ],
   },
@@ -554,15 +568,15 @@ ${tabel(['', `Maximaal toetsingsinkomen ${HJ}`, `${HJ - 1}`], [['Alleenstaand', 
 <h2>Huurtoeslag ${HJ}</h2>
 <p>Voor huurtoeslag is er geen vaste grens meer: die hangt af van je huur.</p>
 ${huurtoeslagGrensTabel('nl', HJ)}
-<h2>Kindgebonden budget</h2>
-${HJ > JAAR ? `<p class="subtiel">De bedragen voor het kindgebonden budget ${HJ} zijn nog niet allemaal officieel gepubliceerd. Deze grenzen gelden voor ${JAAR}; zodra de bedragen voor ${HJ} bekend zijn, worden ze hier automatisch bijgewerkt.</p>` : ''}
-${kgbGrensTabel()}
+<h2>Kindgebonden budget ${KJ}</h2>
+${KJ < HJ ? `<p class="subtiel">De bedragen voor het kindgebonden budget ${HJ} zijn nog niet officieel gepubliceerd. Deze grenzen gelden voor ${KJ}.</p>` : ''}
+${kgbGrensTabel('nl', KJ)}
 <h2>Kinderopvangtoeslag en kinderbijslag</h2>
 <p>Voor kinderopvangtoeslag en kinderbijslag is er <strong>geen</strong> inkomensgrens. Bij kinderopvangtoeslag krijg je met een hoger inkomen wel een lager percentage vergoed.</p>
 ${alleCheckLink}`,
     faq: [
       [`Wat is de inkomensgrens voor zorgtoeslag in ${HJ}?`, `Ongeveer ${euro(maxInkomenZorg(HJ, false))} voor alleenstaanden en ${euro(maxInkomenZorg(HJ, true))} voor partners samen. In ${HJ - 1} was dat ${euro(Z.maxInkomenAlleen)} en ${euro(Z.maxInkomenPartner)}.`],
-      [`Tot welk inkomen krijg je kindgebonden budget met 2 kinderen?`, `Met toeslagpartner tot ongeveer ${euro(maxInkomen(kindgebondenBudget, { kinderen: [5, 5], partner: true }))}, als alleenstaande ouder tot ongeveer ${euro(maxInkomen(kindgebondenBudget, { kinderen: [5, 5] }))} (kinderen jonger dan 12).`],
+      [`Tot welk inkomen krijg je kindgebonden budget met 2 kinderen?`, `In ${KJ} met toeslagpartner tot ongeveer ${euro(maxInkomen(kindgebondenBudget, { kinderen: [5, 5], partner: true, jaar: KJ }))}, als alleenstaande ouder tot ongeveer ${euro(maxInkomen(kindgebondenBudget, { kinderen: [5, 5], jaar: KJ }))} (kinderen jonger dan 12).`],
     ],
   },
   {
@@ -735,7 +749,7 @@ ${briefBuddyBlok({ kop: 'Brief over terugbetalen gekregen?', tekst: 'BriefBuddy 
     title: `Toeslagen ${VOLGEND}: de nieuwe bedragen en wat er verandert`,
     description: `Toeslagen ${VOLGEND}: zorgtoeslag maximaal ${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} (alleen) of ${euro(ZORGTOESLAG_2027_PARTNER[0][1])} (samen) per maand, huurtoeslag tot een huur van ${eur2(H27.maximaleHuurgrens)}. Alle bedragen en wat er verandert.`,
     h1: `Toeslagen ${VOLGEND}: wat verandert er?`,
-    intro: `De officiële bedragen voor ${VOLGEND} zijn bekend. Dit verandert er per 1 januari ${VOLGEND} aan de zorgtoeslag en de huurtoeslag. Wat nog niet definitief is, staat er duidelijk bij.`,
+    intro: `De officiële bedragen voor ${VOLGEND} zijn bekend. Dit verandert er per 1 januari ${VOLGEND} aan de zorgtoeslag, de huurtoeslag, het kindgebonden budget en de kinderopvangtoeslag. Wat nog niet definitief is, staat er duidelijk bij.`,
     body: () => `
 <h2>Zorgtoeslag ${VOLGEND}</h2>
 <p>De zorgtoeslag gaat omhoog, omdat ook de zorgpremie stijgt. In ${VOLGEND} krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent (in ${JAAR}: ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))}) en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner (in ${JAAR}: ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))}). Zonder toeslagpartner krijg je zorgtoeslag tot een inkomen van ongeveer ${euro(ZORGTOESLAG_2027_ALLEEN.at(-1)[0])}, samen tot ongeveer ${euro(ZORGTOESLAG_2027_PARTNER.at(-1)[0])}.</p>
@@ -747,17 +761,19 @@ ${zorg2027Tabel()}
 <li>Een deel van de huur betaal je altijd zelf: ongeveer <strong>€ ${HUURTOESLAG_2027.eigenDeelOngeveer}</strong> per maand.</li>
 </ul>
 <p class="bron">Bron: <a href="${BRON_HUURTOESLAG_2027}" rel="noopener">Belastingdienst, hoeveel huurtoeslag</a> en <a href="${H27.bronnen[0][1]}" rel="noopener">Ministerie van VRO, huurtoeslagparameters</a>. Automatisch gecontroleerd op ${datumNL(GECONTROLEERD_2027)}.</p>
-<p class="let-op"><strong>Rekenen met ${VOLGEND}:</strong> onze rekenhulpen rekenen met de officiële bedragen van ${VOLGEND}. Voor kindgebonden budget en kinderbijslag zijn de bedragen voor ${VOLGEND} nog niet gepubliceerd; daar rekenen we met ${JAAR} en dat staat bij de uitkomst.</p>
+<p class="let-op"><strong>Rekenen met ${VOLGEND}:</strong> onze rekenhulpen rekenen met de officiële bedragen van ${VOLGEND}. ${KG27 ? `Alleen voor de kinderbijslag zijn de bedragen voor ${VOLGEND}` : `Voor kindgebonden budget en kinderbijslag zijn de bedragen voor ${VOLGEND}`} nog niet gepubliceerd; daar rekenen we met ${JAAR} en dat staat bij de uitkomst.</p>
 <h2>Lagere vermogensgrens voor zorgtoeslag en kindgebonden budget</h2>
 <p>De vermogensgrens voor zorgtoeslag en kindgebonden budget gaat omlaag. Op 1 januari ${VOLGEND} mag je vermogen niet hoger zijn dan ${euro(Z27.vermogensgrensAlleen)} als je alleen bent, en ${euro(Z27.vermogensgrensPartner)} samen met je toeslagpartner (in ${JAAR}: ${euro(Z.vermogensgrensAlleen)} en ${euro(Z.vermogensgrensPartner)}). Voor huurtoeslag wordt de grens ${euro(H27.vermogensgrensPerPersoon)} per persoon. Heb je meer, geef dat dan vóór 1 januari door in Mijn toeslagen, anders moet je later terugbetalen. <span class="bron">Bron: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-vermogen-zorgtoeslag" rel="noopener">Dienst Toeslagen</a></span></p>
 <h2>Kinderopvangtoeslag ${VOLGEND}</h2>
 <p>De maximale uurprijs die meetelt wordt ${eur2(K27.maxUurprijs.dagopvang)} voor dagopvang, ${eur2(K27.maxUurprijs.bso)} voor buitenschoolse opvang en ${eur2(K27.maxUurprijs.gastouder)} voor gastouderopvang. Tot een toetsingsinkomen van ${euro(K27.inkomenMaximaalPercentage)} krijg je ${Math.round(K27.maximaalPercentage * 100)}% vergoed. <a href="/kinderopvangtoeslag-berekenen/">Reken je kinderopvangtoeslag ${VOLGEND} uit</a>. <span class="bron">Bron: <a href="${K27.bronnen[0][1]}" rel="noopener">Rijksoverheid</a></span></p>
-<h2>Kindgebonden budget en kinderbijslag</h2>
-<p>Het kabinet wil het kindgebonden budget voor hogere inkomens sneller afbouwen. Daartegenover staat een voorgenomen verhoging van de kinderbijslag.</p>
+${KG27 ? `<h2>Kindgebonden budget ${VOLGEND}</h2>
+<p>Je krijgt maximaal <strong>${euro(KG27.bedragPerKind)} per kind per jaar</strong> (in ${JAAR}: ${euro(K.bedragPerKind)}). Is je kind 12 tot en met 15, dan is het ${euro(KG27.bedragPerKind + KG27.extra12tot15)}. Is je kind 16 of 17, dan is het ${euro(KG27.bedragPerKind + KG27.extra16tot17)}. Alleenstaande ouders krijgen er maximaal ${euro(KG27.alleenstaandeOuderkop)} bij (in ${JAAR}: ${euro(K.alleenstaandeOuderkop)}). Je krijgt het hoogste bedrag tot een inkomen van ${euro(KG27.drempelinkomenAlleen)}, of ${euro(KG27.drempelinkomenPartner)} met een toeslagpartner. Daarboven gaat er ${pct(KG27.afbouwpercentage)} van je extra inkomen af. <a href="/kindgebonden-budget-berekenen/">Reken je kindgebonden budget ${VOLGEND} uit</a>. <span class="bron">Bron: <a href="${KG27.bronnen[0][1]}" rel="noopener">Staatscourant</a></span></p>` : ''}
+<h2>Kinderbijslag</h2>
+<p>De kinderbijslag voor ${VOLGEND} is nog niet gepubliceerd. We rekenen met de bedragen die sinds 1 juli 2026 gelden. Er lag een plan om de kinderbijslag extra te verhogen en het kindgebonden budget te verlagen. Dat plan gaat voorlopig niet door: het kabinet werkt aan een nieuw voorstel. <span class="bron">Bron: <a href="https://zoek.officielebekendmakingen.nl/kst-36923-9.html" rel="noopener">brief van de minister aan de Tweede Kamer, 18 september 2026</a></span></p>
 <h2>Belangrijke data</h2>
 ${tabel(['Wanneer', 'Wat'], [
   ['12 november', 'Zorgverzekeraars maken premies bekend; overstappen kan tot 31 december'],
-  ['Eind november', `Definitieve bedragen huurtoeslag en toeslagen ${VOLGEND}`],
+  ['Eind november en begin december', `Officiële bedragen van de toeslagen voor ${VOLGEND} gepubliceerd`],
   ['Begin december', `Brief met je voorschot voor ${VOLGEND}. Snap je hem niet? <a href="/brief-uitleggen/">Laat BriefBuddy hem uitleggen</a>`],
   [`1 januari ${VOLGEND}`, 'Nieuwe bedragen gaan in; peildatum voor je vermogen'],
 ])}
@@ -766,7 +782,7 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
     faq: [
       [`Hoeveel zorgtoeslag krijg ik in ${VOLGEND}?`, `Maximaal € ${ZORGTOESLAG_2027_ALLEEN[0][1]} per maand als je alleen bent en € ${ZORGTOESLAG_2027_PARTNER[0][1]} met een toeslagpartner. Hoeveel jij krijgt, hangt af van je inkomen: zie de officiële tabel op deze pagina.`],
       [`Wat is de maximale huur voor huurtoeslag in ${VOLGEND}?`, 'Over het deel van je huur boven € 959,71 krijg je geen huurtoeslag. Is iedereen in je huis jonger dan 21, dan is die grens € 517,14.'],
-      [`Wanneer zijn de toeslagbedragen voor ${VOLGEND} bekend?`, 'De definitieve bedragen worden meestal eind november of begin december gepubliceerd. Rond die tijd krijg je ook een brief met je nieuwe voorschot.'],
+      [`Wanneer zijn de toeslagbedragen voor ${VOLGEND} bekend?`, `De bedragen voor zorgtoeslag, huurtoeslag${KG27 ? ', kindgebonden budget' : ''} en kinderopvangtoeslag in ${VOLGEND} zijn bekend. Je vindt ze op deze pagina. Alleen de kinderbijslag voor ${VOLGEND} is nog niet gepubliceerd. In december krijg je een brief met je nieuwe voorschot.`],
     ],
   },
   {
@@ -1033,7 +1049,7 @@ ${alleCheckLink}`,
     body: ({ bronnen }) => `
 ${bronnen}
 <h2>Hoe nauwkeurig is ToeslagBuddy?</h2>
-<p>Voor zorgtoeslag, huurtoeslag, kindgebonden budget en kinderbijslag volgen we de officiële formules. Kleine verschillen door afronding zijn mogelijk. Voor kinderopvangtoeslag benaderen we de officiële tabel met 69 inkomensklassen; de uitkomst kan daardoor tot ongeveer 1 procentpunt afwijken.</p>
+<p>Voor zorgtoeslag, huurtoeslag, kindgebonden budget en kinderbijslag volgen we de officiële formules. Kleine verschillen door afronding zijn mogelijk. Voor kinderopvangtoeslag in ${HJ} gebruiken we de volledige officiële tabel. Reken je met ${JAAR}, dan benaderen we die tabel; de uitkomst kan daardoor tot ongeveer 1 procentpunt afwijken.</p>
 <p>Zie je een fout? Mail ons via de <a href="/over/">contactgegevens</a>, dan passen we het zo snel mogelijk aan.</p>`,
   },
   {

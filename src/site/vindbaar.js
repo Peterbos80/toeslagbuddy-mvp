@@ -56,10 +56,13 @@ ${groep('Voor organisaties: gratis rekenhulpen op de eigen website', (p) => is('
 `.replace(/\n{3,}/g, '\n\n');
 }
 
+// Een nieuwe controledatum bij dezelfde bedragen is geen wijziging van de pagina
+const zonderControledatum = (s) => s.replace(/(gecontroleerd(?: op|:)|checked on)((?:\s|<[^>]+>)*)\d{1,2} [a-z]+ \d{4}/gi, '$1$2');
+
 // Vingerafdruk van de inhoud: zonder versienummers, zodat een pagina alleen
 // 'gewijzigd' is als de tekst of opmaak echt anders is.
 export function vingerafdruk(html) {
-  const schoon = String(html).replace(/\?v=[\w.-]+/g, '').replace(/<lastmod>[^<]*<\/lastmod>/g, '');
+  const schoon = zonderControledatum(String(html)).replace(/\?v=[\w.-]+/g, '').replace(/<lastmod>[^<]*<\/lastmod>/g, '');
   return createHash('sha256').update(schoon).digest('hex').slice(0, 16);
 }
 
@@ -70,7 +73,7 @@ export function inhoudAfdruk(html) {
   const kop = [/<title>([\s\S]*?)<\/title>/, /<meta name="description" content="([^"]*)"/].map((r) => (s.match(r) || [])[1] || '').join('|');
   const tekst = ((s.match(/<main[\s\S]*?<\/main>/) || [s])[0])
     .replace(/<(script|style|nav|aside)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  return createHash('sha256').update(`${kop}|${tekst}`).digest('hex').slice(0, 16);
+  return createHash('sha256').update(`${kop}|${zonderControledatum(tekst)}`).digest('hex').slice(0, 16);
 }
 
 /**

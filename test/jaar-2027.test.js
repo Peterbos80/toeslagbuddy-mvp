@@ -64,11 +64,26 @@ test('kinderopvangtoeslag 2027: officiële tabel en uurprijzen', () => {
   assert.equal(r.jaar, 2027);
 });
 
-test('kindgebonden budget 2027: nieuwe vermogensgrens, bedragen nog van 2026', () => {
+test('kindgebonden budget 2027: bedragen en vermogensgrens uit de Staatscourant (2026, 43045)', () => {
   const r = kindgebondenBudget({ inkomen: 25000, kinderen: [5], vermogen: 130000, jaar: 2027 });
   assert.equal(r.recht, false, '130.000 is boven de grens van 2027');
   const ok = kindgebondenBudget({ inkomen: 25000, kinderen: [5], jaar: 2027 });
-  assert.equal(ok.bedragenVan, 2026);
+  assert.equal(ok.bedragenVan, 2027);
+  assert.equal(ok.perJaar, 2716 + 3505);
+  const gezin = kindgebondenBudget({ inkomen: 50560, partner: true, kinderen: [3, 13, 16], jaar: 2027 });
+  assert.equal(gezin.maximum, 3 * 2716 + 743 + 990);
+  assert.equal(gezin.vermindering, 805, '8,05% van € 10.000 boven het drempelinkomen van € 40.560');
+  // 2026 blijft apart te berekenen
+  assert.equal(kindgebondenBudget({ inkomen: 25000, kinderen: [5], jaar: 2026 }).perJaar, 2580 + 3416);
+  // Wat de site schrijft: bij hetzelfde inkomen krijgen bijna alle ouders in 2027 iets meer
+  for (const partner of [true, false]) {
+    for (const kinderen of [[5], [5, 8], [5, 8, 13]]) {
+      for (let inkomen = 0; inkomen <= 100000; inkomen += 5000) {
+        const [n, o] = [2027, 2026].map((jaar) => kindgebondenBudget({ inkomen, partner, kinderen, jaar }).perJaar);
+        assert.ok(n >= o, `${inkomen} ${partner} ${kinderen}: ${n} < ${o}`);
+      }
+    }
+  }
 });
 
 test('complete check rekent alles met hetzelfde jaar', () => {

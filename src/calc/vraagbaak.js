@@ -115,7 +115,8 @@ function woorden(t, { synoniemen = false } = {}) {
 
 /** Zoekindex klaarmaken uit de documenten van de bouw (vraagbaak-index.json). */
 export function maakZoeker(index) {
-  const docs = index.docs.map((d) => {
+  const metBron = (d) => (d.b ? { ...d, b: d.b.map((b) => (typeof b === 'number' ? index.bronnen[b] : b)) } : d);
+  const docs = index.docs.map(metBron).map((d) => {
     // De vraag of titel telt zwaarder dan de tekst
     const kop = woorden(`${d.v || ''} ${d.t || ''}`);
     const lijf = woorden(`${d.a || ''} ${d.p || ''}`);

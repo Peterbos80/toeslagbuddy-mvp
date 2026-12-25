@@ -25,6 +25,11 @@ const VAST = {
   vermogenHuurtoeslag: `${BD}/huurtoeslag/content/maximaal-vermogen-huurtoeslag`,
   huurtoeslag: 'https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters',
 };
+// De bedragen van het kindgebonden budget staan elk jaar in december in de
+// Staatscourant. De zoekpagina daar vraagt robots om weg te blijven, dus zoeken
+// we niet automatisch: per jaar staat hier de gecontroleerde bekendmaking.
+// Ontbreekt een jaar vanaf 10 december, dan komt er één issue.
+export const KGB_MEDEDELING = { 2027: 'https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html' };
 const BETAALDATA_URL = `${BD}/toeslagen/content/betaaldatums-toeslagen`;
 const BETAALDATA = join(import.meta.dirname, '../data/betaaldata.json');
 const kotUrl = (jaar) => `https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-${jaar}`;
@@ -68,6 +73,34 @@ export function leesJaar(html, kotHtml, jaar, vandaag) {
     huurtoeslag: { ...o.huurtoeslagParameters(html.huurtoeslag, jaar), vermogensgrensPerPersoon: o.vermogensgrenzen(html.vermogenHuurtoeslag, jaar).alleen },
     kinderopvangtoeslag: o.kinderopvangtoeslag(kotHtml, jaar),
   };
+}
+
+/**
+ * Kindgebonden budget: apart, zodat een probleem met de Staatscourant de andere
+ * bedragen nooit tegenhoudt. Lukt het niet, dan blijven de vorige bedragen staan.
+ */
+export async function kgbBedragen(jaar, vermogen, vorige, { haalPagina = haal, vandaag = new Date().toISOString().slice(0, 10) } = {}) {
+  const url = KGB_MEDEDELING[jaar];
+  if (!url) {
+    const melding = vandaag >= `${jaar - 1}-12-10` ? [`Kindgebonden budget ${jaar}: bekendmaking in de Staatscourant koppelen`, ['Zoek de mededeling met de bedragen per 1 januari (Ministerie van SZW, december) en zet het adres in KGB_MEDEDELING in scripts/officieel.js.']] : null;
+    return { bedragen: vorige, melding };
+  }
+  let html;
+  try {
+    html = await haalPagina(url);
+  } catch (e) {
+    console.warn(`✗ Staatscourant niet bereikbaar (${e.message}); kindgebonden budget ${jaar} blijft zoals het was.`);
+    return { bedragen: vorige, melding: null };
+  }
+  try {
+    const b = o.kindgebondenBudgetBedragen(html, jaar);
+    const fouten = [...o.controleerKgb(b, vermogen), ...(vorige ? o.sprongen(vorige, b) : [])];
+    if (fouten.length) return { bedragen: vorige, melding: [`Kindgebonden budget ${jaar}: controles niet gehaald`, fouten] };
+    const { vermogen: _dubbel, ...bedragen } = b;
+    return { bedragen: { ...bedragen, bron: url }, melding: null };
+  } catch (e) {
+    return { bedragen: vorige, melding: [`Kindgebonden budget ${jaar}: bekendmaking niet uit te lezen`, [e.message, url]] };
+  }
 }
 
 const zonderDatum = (d) => JSON.stringify(d && { ...d, gecontroleerd: undefined }, (k, v) => (v === Infinity ? 'oneindig' : v));
@@ -115,6 +148,9 @@ async function main() {
       else console.log(`• ${jaar}: nog niet (volledig) gepubliceerd – ${e.message}`);
       continue;
     }
+    const kgb = await kgbBedragen(jaar, d.kindgebondenBudget.vermogen, vorig[jaar]?.kindgebondenBudget.bedragen, { vandaag });
+    if (kgb.bedragen) d.kindgebondenBudget.bedragen = kgb.bedragen;
+    if (kgb.melding) meldingen.push(kgb.melding);
     const fouten = o.controleer(d);
     if (fouten.length) {
       meldingen.push([`Officiële bedragen ${jaar}: controles niet gehaald`, fouten]);

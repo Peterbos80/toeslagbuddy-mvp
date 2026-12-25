@@ -379,7 +379,7 @@ export default {
     gekopieerd: 'Link gekopieerd ✓',
     perMaand: 'per maand',
     perJaarIndicatie: (bedrag, jaar) => `${bedrag} per jaar (indicatie ${jaar})`,
-    bedragenVan: (jaar, van) => `De bedragen voor ${jaar} zijn nog niet bekend; dit is gerekend met de bedragen van ${van}.`,
+    bedragenVan: (jaar, van, naam = '') => `De bedragen${naam ? ` van de ${naam}` : ''} voor ${jaar} zijn nog niet bekend; dit is gerekend met de bedragen van ${van}.`,
     moKop: 'Je weet het bedrag. Zo regel je de rest',
     moLabelBrief: 'Stap 2 · Niets terugbetalen',
     moBrief: 'Na je aanvraag krijg je een brief. Snap je hem niet, of klopt hij niet? BriefBuddy legt hem uit en maakt zo nodig je bezwaar.',

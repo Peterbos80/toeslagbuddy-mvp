@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as params from '../src/calc/params.js';
+import { isOfficieel, kgbParams, KGB_JAAR, NIEUWSTE_JAAR, BASISJAAR } from '../src/calc/params-officieel.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REGELMAP = join(ROOT, 'data/familie/regels');
@@ -19,10 +19,18 @@ export function familieRegels(map = REGELMAP) {
 // Soorten die elk jaar nieuwe bedragen krijgen (de rest loopt over jaren heen)
 export const JAARLIJKS = { wlz: 'Eigen bijdrage verpleeghuis (CAK)', erfbelasting: 'Erfbelasting', zorgkosten: 'Aftrek zorgkosten', wmo: 'Eigen bijdrage Wmo' };
 
-export function check({ jaar, toeslagenJaar = params.JAAR, regels = familieRegels() }) {
-  const uit = [
-    { onderdeel: 'Toeslagen, Pro en Zzp', wat: 'Bedragen en grenzen toeslagen (src/calc/params.js)', jaarNu: toeslagenJaar, klaar: toeslagenJaar >= jaar },
+// Zorgtoeslag, huurtoeslag en kinderopvangtoeslag komen samen binnen (scripts/officieel.js),
+// het kindgebonden budget uit de Staatscourant; de kinderbijslag volgt later (params.js)
+export function toeslagen(jaar) {
+  return [
+    { wat: 'Zorgtoeslag, huurtoeslag en kinderopvangtoeslag', jaarNu: NIEUWSTE_JAAR, klaar: isOfficieel(jaar) },
+    { wat: 'Kindgebonden budget', jaarNu: KGB_JAAR, klaar: !!kgbParams(jaar) },
+    { wat: 'Kinderbijslag', jaarNu: BASISJAAR, klaar: BASISJAAR >= jaar },
   ];
+}
+
+export function check({ jaar, toeslagenRijen = toeslagen(jaar), regels = familieRegels() }) {
+  const uit = toeslagenRijen.map((r) => ({ onderdeel: 'Toeslagen', ...r }));
   for (const [soort, naam] of Object.entries(JAARLIJKS)) {
     const jaren = regels.filter((r) => r.id.startsWith(`${soort}-`)).map((r) => r.jaar);
     const max = Math.max(...jaren);

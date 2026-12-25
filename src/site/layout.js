@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import config from '../../site.config.js';
 import { JAAR, GECONTROLEERD_OP } from '../calc/params.js';
+import { NIEUWSTE_JAAR, LAATSTE_CONTROLE } from '../calc/params-officieel.js';
 import { partnerKaart } from '../../public/js/partnerkaart.js';
 import { vergelijkerHtml } from './vergelijkers.js';
 import { teksten } from '../i18n/i18n.js';
@@ -423,7 +424,7 @@ ${S.hulp}
 ${config.instagram.account ? `<p>${S.instagram(`https://www.instagram.com/${esc(config.instagram.account)}/`, esc(config.instagram.account))}</p>` : ''}
 <p class="thema-regel"><button type="button" class="thema-knop" aria-pressed="false">${S.donker}</button></p>
 ${bedrijfsgegevens(taal)}
-<p class="disclaimer">${S.disclaimer(config.naam, JAAR, new Date(GECONTROLEERD_OP).toLocaleDateString(T.locale, { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
+<p class="disclaimer">${S.disclaimer(config.naam, NIEUWSTE_JAAR > JAAR ? `${JAAR} ${taal === 'en' ? 'and' : 'en'} ${NIEUWSTE_JAAR}` : JAAR, new Date(LAATSTE_CONTROLE).toLocaleDateString(T.locale, { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
 </div></footer>
 <script type="application/json" id="tb-config">${configJson(page)}</script>
 ${taal === 'en' ? `<script type="module" src="/js/en-laden.js?v=${page.versie}"></script>

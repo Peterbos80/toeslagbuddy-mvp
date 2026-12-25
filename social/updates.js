@@ -3,9 +3,13 @@
 // fictief en altijd als ToeslagBuddy-account. Humor over het systeem en de
 // rompslomp – nooit over mensen met weinig geld of de toeslagenaffaire.
 import { euro, zorgtoeslag } from '../src/calc/toeslagen.js';
-import { HUURTOESLAG, KINDGEBONDEN_BUDGET, JAAR } from '../src/calc/params.js';
+import { HUURTOESLAG as H26, KINDGEBONDEN_BUDGET as K26 } from '../src/calc/params.js';
+import { NIEUWSTE_JAAR as JAAR, KGB_JAAR, huurtoeslagParams, kgbParams } from '../src/calc/params-officieel.js';
 
-const zorgMax = Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12);
+const HUURTOESLAG = huurtoeslagParams(JAAR) || H26;
+const KINDGEBONDEN_BUDGET = kgbParams(KGB_JAAR) || K26;
+
+const zorgMax = Math.floor(zorgtoeslag({ inkomen: 0, jaar: JAAR }).perJaar / 12);
 const LINK = 'toeslagbuddy.nl';
 
 export const updates = [
@@ -24,7 +28,7 @@ export const updates = [
   // Dani (29) – zzp'er, sarcastisch over administratie
   { persona: 'dani', tekst: 'Zzp-leven: januari rustig, maart 3 klussen tegelijk, juli op het strand, november paniek. Mijn toeslag: "Ik ga uit van een stabiel jaarinkomen." Dani: 🙃 Doe elke maand de check, scheelt je een terugvordering.' },
   { persona: 'dani', tekst: 'Omzet ≠ winst ≠ toetsingsinkomen. Ik heb dit op een post-it op mijn laptop geplakt. Mijn accountant heeft er een lijstje omheen gemaakt. We groeien allebei.' },
-  { persona: 'dani', tekst: `Huur boven ${euro(HUURTOESLAG.maximaleHuurgrens)}? Sinds ${JAAR} kun je tóch huurtoeslag krijgen. Ik vertelde dit op een verjaardag en werd behandeld als een halve god. Word ook een halve god: ${LINK}` },
+  { persona: 'dani', tekst: `Huur boven ${euro(HUURTOESLAG.maximaleHuurgrens)}? Sinds 2026 kun je tóch huurtoeslag krijgen. Ik vertelde dit op een verjaardag en werd behandeld als een halve god. Word ook een halve god: ${LINK}` },
   // Mo (34) – vader, druk gezin
   { persona: 'mo', tekst: 'Lisa en ik dachten dat we "te veel verdienen voor toeslagen". Toen rekenden we de kinderopvangtoeslag uit. Nu denken we dat we te weinig slapen. Beide klopt. 😴' },
   { persona: 'mo', tekst: 'Onze peuter kan nog geen "kinderopvangtoeslag" zeggen, maar wel "Belastingdienst". Het was een druk jaar. Check je uurprijs tegen het maximum, alles daarboven betaal je zelf.' },

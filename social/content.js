@@ -1,9 +1,18 @@
 // Maakt Instagram-posts (carrousels) en een contentkalender. Alle bedragen
 // komen rechtstreeks uit de rekenmotor, dus ze kloppen altijd met de site.
 import { allesCheck, zorgtoeslag, euro } from '../src/calc/toeslagen.js';
-import { JAAR, HUURTOESLAG as H, ZORGTOESLAG as Z, KINDGEBONDEN_BUDGET as K, KINDEROPVANGTOESLAG as O } from '../src/calc/params.js';
+import { HUURTOESLAG, KINDGEBONDEN_BUDGET, KINDEROPVANGTOESLAG } from '../src/calc/params.js';
+import { NIEUWSTE_JAAR as JAAR, KGB_JAAR, huurtoeslagParams, kinderopvangParams, kgbParams } from '../src/calc/params-officieel.js';
+import { maxInkomen } from '../src/site/tabellen.js';
 import { personas } from './personas.js';
 import { seizoen } from '../src/site/seizoen.js';
+
+// Altijd de bedragen van het nieuwste officiële jaar, net als op de site
+const H = huurtoeslagParams(JAAR) || HUURTOESLAG;
+const O = kinderopvangParams(JAAR) || KINDEROPVANGTOESLAG;
+const K = kgbParams(KGB_JAAR) || KINDGEBONDEN_BUDGET;
+const zorgMax = (partner = false) => euro(Math.floor(zorgtoeslag({ inkomen: 0, partner, jaar: JAAR }).perJaar / 12));
+const zorgGrens = (partner = false) => euro(Math.round(maxInkomen(zorgtoeslag, { partner, jaar: JAAR }) / 100) * 100);
 
 const NAMEN = {
   zorgtoeslag: 'Zorgtoeslag',
@@ -23,10 +32,10 @@ function rekenvoorbeeld(persona, ronde = 0) {
   const factor = INKOMEN_VARIANT[ronde % INKOMEN_VARIANT.length];
   const p = { ...persona, situatie: { ...persona.situatie, inkomen: Math.round((persona.situatie.inkomen * factor) / 500) * 500 } };
   const haakIndex = ronde;
-  const r = allesCheck(p.situatie);
+  const r = allesCheck({ ...p.situatie, jaar: JAAR });
   const regels = Object.keys(NAMEN)
     .filter((k) => r[k] && r[k].recht)
-    .map((k) => [NAMEN[k], `${bedrag(r[k])} p/m`]);
+    .map((k) => [`${NAMEN[k]}${r[k].bedragenVan && r[k].bedragenVan !== r[k].jaar ? ` (bedrag ${r[k].bedragenVan})` : ''}`, `${bedrag(r[k])} p/m`]);
   const situatie = [
     p.situatie.partner ? 'met partner' : 'alleenstaand',
     `inkomen ${euro(p.situatie.inkomen)} per jaar`,
@@ -67,21 +76,21 @@ const feiten = () => [
     id: 'huur-geen-max',
     persona: 'flex',
     slides: [
-      { soort: 'haak', titel: `Huur boven ${euro(H.maximaleHuurgrens, 2)}?`, sub: `Sinds ${JAAR} kun je tóch huurtoeslag krijgen` },
+      { soort: 'haak', titel: `Huur boven ${euro(H.maximaleHuurgrens, 2)}?`, sub: `Sinds 2026 kun je tóch huurtoeslag krijgen` },
       { soort: 'tekst', titel: 'Wat is er veranderd?', lijst: ['Geen maximale huur meer als voorwaarde', `Er wordt gerekend tot ${euro(H.maximaleHuurgrens, 2)}`, 'Servicekosten tellen niet meer mee', 'Volledige toeslag vanaf 21 jaar (was 23)'] },
-      { soort: 'cta', titel: 'Check of jij nu wél recht hebt', sub: 'Met de nieuwe regels van ' + JAAR, knop: 'toeslagbuddy.nl' },
+      { soort: 'cta', titel: 'Check of jij nu wél recht hebt', sub: 'Met de bedragen van ' + JAAR, knop: 'toeslagbuddy.nl' },
     ],
-    caption: `Vroeger: huur te hoog = geen huurtoeslag. Sinds ${JAAR} niet meer! 🏠\n\nIs je kale huur hoger dan ${euro(H.maximaleHuurgrens, 2)}? Dan wordt er gerekend alsof je huur ${euro(H.maximaleHuurgrens, 2)} is, en kun je dus tóch huurtoeslag krijgen (als je inkomen en vermogen niet te hoog zijn).\n\nOok nieuw: servicekosten tellen niet meer mee en je krijgt de volledige huurtoeslag al vanaf 21 jaar.\n\n👉 Check je huurtoeslag via de link in bio.\n\n#huurtoeslag #huren #vrijesector #middenhuur #toeslagen #toeslagbuddy`,
+    caption: `Vroeger: huur te hoog = geen huurtoeslag. Sinds 2026 niet meer! 🏠\n\nIs je kale huur hoger dan ${euro(H.maximaleHuurgrens, 2)}? Dan wordt er gerekend alsof je huur ${euro(H.maximaleHuurgrens, 2)} is, en kun je dus tóch huurtoeslag krijgen (als je inkomen en vermogen niet te hoog zijn).\n\nOok nieuw: servicekosten tellen niet meer mee en je krijgt de volledige huurtoeslag al vanaf 21 jaar.\n\n👉 Check je huurtoeslag via de link in bio.\n\n#huurtoeslag #huren #vrijesector #middenhuur #toeslagen #toeslagbuddy`,
   },
   {
     id: 'zorgtoeslag-max',
     persona: 'student',
     slides: [
-      { soort: 'haak', titel: `Tot ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand`, sub: 'voor je zorgverzekering' },
-      { soort: 'tekst', titel: 'Zorgtoeslag ' + JAAR, lijst: [`Alleen: max. ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} p/m`, `Met partner: max. ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} p/m`, `Inkomensgrens: ${euro(Z.maxInkomenAlleen)} (alleen)`, `Samen: ${euro(Z.maxInkomenPartner)}`] },
+      { soort: 'haak', titel: `Tot ${zorgMax()} per maand`, sub: 'voor je zorgverzekering' },
+      { soort: 'tekst', titel: 'Zorgtoeslag ' + JAAR, lijst: [`Alleen: max. ${zorgMax()} p/m`, `Met partner: max. ${zorgMax(true)} p/m`, `Inkomensgrens: ${zorgGrens()} (alleen)`, `Samen: ${zorgGrens(true)}`] },
       { soort: 'cta', titel: 'Heb jij het al aangevraagd?', sub: 'Reken het uit in 1 minuut', knop: 'toeslagbuddy.nl' },
     ],
-    caption: `Verdien je minder dan ${euro(Z.maxInkomenAlleen)} per jaar? Dan heb je waarschijnlijk recht op zorgtoeslag. 💚\n\nAlleen: maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand\nMet toeslagpartner: maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} per maand\n\nStudiefinanciering telt níet mee als inkomen. Over dit jaar kun je nog aanvragen tot en met 31 december ${JAAR + 1}.\n\n👉 Link in bio voor je eigen berekening.\n\n#zorgtoeslag #student #zorgverzekering #geldtips #toeslagbuddy`,
+    caption: `Verdien je minder dan ${zorgGrens()} per jaar? Dan heb je waarschijnlijk recht op zorgtoeslag. 💚\n\nAlleen: maximaal ${zorgMax()} per maand\nMet toeslagpartner: maximaal ${zorgMax(true)} per maand\n\nStudiefinanciering telt níet mee als inkomen. Over ${JAAR} kun je aanvragen tot en met 31 december ${JAAR + 1}.\n\n👉 Link in bio voor je eigen berekening.\n\n#zorgtoeslag #student #zorgverzekering #geldtips #toeslagbuddy`,
   },
   {
     id: 'alo-kop',

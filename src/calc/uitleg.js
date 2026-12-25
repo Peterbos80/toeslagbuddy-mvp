@@ -3,6 +3,7 @@
 // Pure functies: dezelfde code draait in de browser en in de tests.
 import { euro } from './toeslagen.js';
 import { KINDGEBONDEN_BUDGET } from './params.js';
+import { KGB_JAAR, kgbParams } from './params-officieel.js';
 import { teksten } from '../i18n/i18n.js';
 
 // Vaste gegevens per persona; rol, intro en tip staan per taal in src/i18n.
@@ -19,7 +20,7 @@ const BASIS = {
 /** De persona's in een taal (rol, intro en tip vertaald). */
 export function personas(taal = 'nl') {
   const t = teksten(taal).uitleg.personas;
-  const kop = euro(KINDGEBONDEN_BUDGET.alleenstaandeOuderkop, 0, taal);
+  const kop = euro((kgbParams(KGB_JAAR) || KINDGEBONDEN_BUDGET).alleenstaandeOuderkop, 0, taal);
   return Object.fromEntries(
     Object.entries(BASIS).map(([id, b]) => [id, { id, naam: b.naam, leeftijd: b.leeftijd, rol: t[id].rol, intro: t[id].intro, tip: t[id].tip(kop), uiterlijk: b.uiterlijk }]),
   );

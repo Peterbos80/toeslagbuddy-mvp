@@ -74,9 +74,10 @@ test('huurtoeslag: vermogensgrens per volwassene en hoog inkomen', () => {
 
 test('kindgebonden budget: bedragen 2026', () => {
   const alleen = kindgebondenBudget({ inkomen: 20000, kinderen: [5] });
-  assert.equal(alleen.perJaar, 2580 + 3320);
+  // Staatscourant 2025, 43553
+  assert.equal(alleen.perJaar, 2580 + 3416);
   const gezin = kindgebondenBudget({ inkomen: 30000, partner: true, kinderen: [3, 13, 16] });
-  assert.equal(gezin.perJaar, 2580 + 3283 + 3516);
+  assert.equal(gezin.perJaar, 2580 + (2580 + 724) + (2580 + 964));
   // Afbouw 7,6% boven drempel
   const hoger = kindgebondenBudget({ inkomen: 49141, partner: true, kinderen: [3] });
   assert.equal(hoger.perJaar, 2580 - 760);

@@ -119,6 +119,18 @@ export function maakIndex(dist) {
 
 export function schrijfIndex(dist) {
   const index = maakIndex(dist);
-  writeFileSync(join(dist, 'js', 'vraagbaak-index.json'), JSON.stringify(index));
+  // Dezelfde bron hoort bij tientallen antwoorden: één keer opslaan en ernaar
+  // verwijzen met een nummer. maakZoeker (src/calc/vraagbaak.js) zet het terug.
+  const bronnen = [];
+  const nummer = new Map();
+  const docs = index.docs.map((d) => {
+    if (!d.b) return d;
+    return { ...d, b: d.b.map((b) => {
+      const sleutel = JSON.stringify(b);
+      if (!nummer.has(sleutel)) nummer.set(sleutel, bronnen.push(b) - 1);
+      return nummer.get(sleutel);
+    }) };
+  });
+  writeFileSync(join(dist, 'js', 'vraagbaak-index.json'), JSON.stringify({ ...index, bronnen, docs }));
   return index;
 }

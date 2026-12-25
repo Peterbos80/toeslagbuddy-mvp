@@ -2,7 +2,7 @@
 // Niet met de hand aanpassen: de dagelijkse controle overschrijft dit bestand.
 export const OFFICIEEL = {
   "2027": {
-    "gecontroleerd": "2026-12-23",
+    "gecontroleerd": "2026-12-25",
     "zorgtoeslag": {
       "alleen": [
         [30500, 140],
@@ -97,6 +97,16 @@ export const OFFICIEEL = {
       "vermogen": {
         "alleen": 119122,
         "partner": 158748
+      },
+      "bedragen": {
+        "bedragPerKind": 2716,
+        "extra12tot15": 743,
+        "extra16tot17": 990,
+        "alleenstaandeOuderkop": 3505,
+        "drempelinkomenAlleen": 30910,
+        "drempelinkomenPartner": 40560,
+        "afbouwpercentage": 0.0805,
+        "bron": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html"
       }
     },
     "huurtoeslag": {

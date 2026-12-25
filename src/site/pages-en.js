@@ -13,7 +13,7 @@ import {
 } from '../calc/params.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage, euro as euroTaal } from '../calc/toeslagen.js';
 import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen } from './tabellen.js';
-import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams } from '../calc/params-officieel.js';
+import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbParams, KGB_JAAR as KJ } from '../calc/params-officieel.js';
 import { formulier } from './layout.js';
 import { BETAALDATA, betaaldataBlok } from './moment-pages.js';
 import { privacyBodyEn } from './juridisch-en.js';
@@ -23,11 +23,12 @@ const e2 = (n) => euro(n, 2);
 const pct = (n) => `${(n * 100).toLocaleString('en-GB', { maximumFractionDigits: 3 })}%`;
 const pctKot = (p) => `${(p * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 })}%`;
 const VOLGEND = JAAR + 1;
-// Newest year with official amounts (same choice as the Dutch pages); child budget and child benefit follow later
+// Newest year with official amounts (same choice as the Dutch pages); child benefit follows later
 const HJ = NIEUWSTE_JAAR;
 const HN = huurtoeslagParams(HJ) || H;
 const ON = kinderopvangParams(HJ) || O;
 const ZV = zorgtoeslagParams(HJ) || Z;
+const KN = kgbParams(KJ) || K;
 const KOT_LAAGST = ON.tabel ? [ON.tabel.at(-1)[1], ON.tabel.at(-1)[2]] : [O.tabelEersteKind.at(-1)[1], O.tabelVolgendKind.at(-1)[1]];
 const zorgGrens = (partner) => Math.round(maxInkomen(zorgtoeslag, { partner, jaar: HJ }) / 100) * 100;
 const zorgMax = Math.floor(zorgtoeslag({ inkomen: 0, jaar: HJ }).perJaar / 12);
@@ -57,7 +58,7 @@ export const pagesEn = [
 <div class="kaarten">
 <a href="/en/healthcare-allowance/"><strong>Healthcare allowance</strong><span>Up to ${euro(zorgMax)} per month towards your health insurance</span></a>
 <a href="/en/rent-allowance/"><strong>Rent allowance</strong><span>For a self-contained rented home</span></a>
-<a href="/en/child-budget/"><strong>Child budget</strong><span>Up to ${euro(K.bedragPerKind)} per child per year</span></a>
+<a href="/en/child-budget/"><strong>Child budget</strong><span>Up to ${euro(KN.bedragPerKind)} per child per year</span></a>
 <a href="/en/childcare-allowance/"><strong>Childcare allowance</strong><span>Up to 96% of childcare costs back</span></a>
 <a href="/en/child-benefit/"><strong>Child benefit</strong><span>For every child, whatever your income</span></a>
 <a href="/en/repaying-allowances/"><strong>Avoid paying back</strong><span>What to report, and when</span></a>
@@ -100,7 +101,7 @@ export const pagesEn = [
 <h3>Situations</h3>
 <ul>
 <li>${nl('/toeslagen-student/', 'Toeslagen voor studenten')}: Dutch student finance (studiefinanciering) does not count as income, but a part-time job does. Rent allowance only for a self-contained studio. In the year you graduate, report your new income on time.</li>
-<li>${nl('/toeslagen-alleenstaande-ouder/', 'Toeslagen voor alleenstaande ouders')}: single parents get up to ${euro(K.alleenstaandeOuderkop)} a year extra child budget. Child maintenance you receive does not count as income; partner maintenance does.</li>
+<li>${nl('/toeslagen-alleenstaande-ouder/', 'Toeslagen voor alleenstaande ouders')}: single parents get up to ${euro(KN.alleenstaandeOuderkop)} a year extra child budget. Child maintenance you receive does not count as income; partner maintenance does.</li>
 <li>${nl('/toeslagen-aow/', 'Toeslagen voor AOW’ers')}: pensioners often get healthcare and rent allowance. If you lived abroad and have no full Dutch state pension (AOW), the SVB may top up your income (AIO).</li>
 <li>${nl('/zzp-toeslagen/', 'Toeslagbewaker voor zzp’ers')}: a tool for the self-employed to check each month whether the advance payment still matches your profit (in Dutch).</li>
 </ul>
@@ -260,39 +261,39 @@ ${checkLink}`,
     taal: 'en',
     nl: '/kindgebonden-budget-berekenen/',
     kort: 'Child budget',
-    title: `Child budget ${JAAR} (kindgebonden budget) calculator`,
-    description: `Dutch child budget (kindgebonden budget) ${JAAR}: up to ${euro(K.bedragPerKind)} per child per year, and ${euro(K.alleenstaandeOuderkop)} extra for single parents. Calculate yours.`,
-    h1: `Child budget calculator ${JAAR}`,
+    title: `Child budget ${KJ} (kindgebonden budget) calculator`,
+    description: `Dutch child budget (kindgebonden budget) ${KJ}: up to ${euro(KN.bedragPerKind)} per child per year, and ${euro(KN.alleenstaandeOuderkop)} extra for single parents. Calculate yours.`,
+    h1: `Child budget calculator ${KJ}`,
     intro: 'The child budget (kindgebonden budget) is a contribution towards the cost of children under 18. You get it on top of child benefit. Work out how much you get.',
     calc: 'kindgebondenBudget',
     body: () => `
-<h2>Child budget amounts ${JAAR}</h2>
+<h2>Child budget amounts ${KJ}</h2>
 ${tabel(['Situation', 'Maximum per year'], [
-  ['Per child under 12', euro(K.bedragPerKind)],
-  ['Per child aged 12 to 15', euro(K.bedragPerKind + K.extra12tot15)],
-  ['Per child aged 16 or 17', euro(K.bedragPerKind + K.extra16tot17)],
-  ['Extra for single parents', euro(K.alleenstaandeOuderkop)],
+  ['Per child under 12', euro(KN.bedragPerKind)],
+  ['Per child aged 12 to 15', euro(KN.bedragPerKind + KN.extra12tot15)],
+  ['Per child aged 16 or 17', euro(KN.bedragPerKind + KN.extra16tot17)],
+  ['Extra for single parents', euro(KN.alleenstaandeOuderkop)],
 ])}
-<p>You get the maximum amount up to an income of ${euro(K.drempelinkomenAlleen)} (single parent) or ${euro(K.drempelinkomenPartner)} (with an allowance partner). Above that, ${pct(K.afbouwpercentage)} of the extra income is deducted.</p>
+<p>You get the maximum amount up to an income of ${euro(KN.drempelinkomenAlleen)} (single parent) or ${euro(KN.drempelinkomenPartner)} (with an allowance partner). Above that, ${pct(KN.afbouwpercentage)} of the extra income is deducted.</p>
 
 <h2>Child budget per month at your income</h2>
 <p>Amounts per month for children under 12.</p>
-${kgbTabel('en')}
+${kgbTabel('en', KJ)}
 
 <h2>Up to which income do you get child budget?</h2>
-${kgbGrensTabel('en')}
+${kgbGrensTabel('en', KJ)}
 
 <h2>Who can get child budget?</h2>
 <ul>
 <li>You receive Dutch child benefit (kinderbijslag) for your child, or your child is 16 or 17 and lives with you.</li>
-<li>Your income and assets are not too high. In ${JAAR} your assets may not be above ${euro(K.vermogensgrensAlleen)} (single) or ${euro(K.vermogensgrensPartner)} (together).</li>
+<li>Your income and assets are not too high. In ${KJ} your assets may not be above ${euro(KN.vermogensgrensAlleen)} (single) or ${euro(KN.vermogensgrensPartner)} (together).</li>
 <li>You are Dutch, an EU, EEA or Swiss citizen, or you have a valid residence permit.</li>
 </ul>
 <p>Do you already get child benefit and healthcare allowance? Then you usually get the child budget automatically. Otherwise you apply in Mijn toeslagen. Does your child live outside the Netherlands? Then different amounts may apply; check <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a>.</p>
 ${checkLink}`,
     faq: [
-      [`How much child budget do I get per child in ${JAAR}?`, `Up to ${euro(K.bedragPerKind)} per year for a child under 12, up to ${euro(K.bedragPerKind + K.extra12tot15)} for children aged 12 to 15, and ${euro(K.bedragPerKind + K.extra16tot17)} for children aged 16 and 17.`],
-      ['What is the single-parent supplement?', `Single parents get up to ${euro(K.alleenstaandeOuderkop)} a year extra on top of the regular child budget (alleenstaande-ouderkop).`],
+      [`How much child budget do I get per child in ${KJ}?`, `Up to ${euro(KN.bedragPerKind)} per year for a child under 12, up to ${euro(KN.bedragPerKind + KN.extra12tot15)} for children aged 12 to 15, and ${euro(KN.bedragPerKind + KN.extra16tot17)} for children aged 16 and 17.`],
+      ['What is the single-parent supplement?', `Single parents get up to ${euro(KN.alleenstaandeOuderkop)} a year extra on top of the regular child budget (alleenstaande-ouderkop).`],
       ['Does child maintenance count as income?', 'No, child maintenance you receive does not count. Partner maintenance does.'],
       ['Do I have to apply for child budget?', 'Often not: if you receive child benefit and healthcare allowance, you usually get it automatically. If you do not receive healthcare allowance, apply yourself in Mijn toeslagen.'],
     ],
