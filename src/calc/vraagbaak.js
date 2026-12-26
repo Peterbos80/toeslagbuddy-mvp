@@ -23,7 +23,7 @@ const DELEN = ['kinderopvang', 'opvang', 'toeslag', 'zorg', 'huur', 'kind', 'bud
 // Woorden die mensen gebruiken → woorden die in de teksten staan
 const SYNONIEMEN = {
   snap: 'betekent', snapt: 'betekent', snappen: 'betekent', begrijp: 'betekent', begrijpen: 'betekent', bezwaarbrief: 'bezwaar brief maken', voorbeeldbrief: 'brief maken', herziening: 'herzien', ingebrekestelling: 'ingebrekestelling gebreke',
-  bezwaarschrift: 'bezwaar', studeer: 'student studiefinanciering', studeren: 'student', kamers: 'huur huurtoeslag kamer',
+  bezwaarschrift: 'bezwaar', toeslagenschandaal: 'toeslagenaffaire', kinderopvangtoeslagaffaire: 'toeslagenaffaire', slachtoffer: 'gedupeerd', studeer: 'student studiefinanciering', studeren: 'student', kamers: 'huur huurtoeslag kamer',
   bijstand: 'bijstand uitkering laag inkomen', bijstandsuitkering: 'bijstand uitkering laag inkomen', uitkering: 'uitkering laag inkomen',
   huren: 'huur', huurwoning: 'huur huurtoeslag', kamer: 'huur huurtoeslag kamer', woning: 'huur', appartement: 'huur', huisbaas: 'huur',
   zorgverzekering: 'zorgverzekering zorg', premie: 'premie zorgverzekering', verzekering: 'zorgverzekering',

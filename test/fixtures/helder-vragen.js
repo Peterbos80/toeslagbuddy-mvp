@@ -65,6 +65,10 @@ export const VRAGEN = [
   ['bso toeslag', ['/kinderopvangtoeslag-berekenen/']],
   ['creche toeslag hoeveel', ['/kinderopvangtoeslag-berekenen/']],
   // Terugbetalen
+  ['Ik ben gedupeerd door de toeslagenaffaire, waar kan ik terecht?', ['/toeslag-terugbetalen/']],
+  ['slachtoffer toeslagenschandaal', ['/toeslag-terugbetalen/']],
+  ['toeslagenaffaire compensatie', ['/toeslag-terugbetalen/']],
+  ['Kan ik mij nog aanmelden als gedupeerde ouder?', ['/toeslag-terugbetalen/']],
   ['Moet ik mijn toeslag terugbetalen?', ['/toeslag-terugbetalen/', '/brief-van-toeslagen/']],
   ['Hoe voorkom ik dat ik moet terugbetalen?', ['/toeslag-terugbetalen/']],
   ['Ik kan mijn toeslag niet terugbetalen', ['/toeslag-terugbetalen/', '/brief-van-toeslagen/']],

@@ -126,7 +126,8 @@ export const THEMAS = [
     check: ['/vermogensgrens-toeslagen/', 'Zit ik onder de grens?'], bron: ['Belastingdienst: toeslagen', 'https://www.belastingdienst.nl/toeslagen'],
   },
   // Toeslagenaffaire: eigen, officiële route. Nooit als "actie" bovenaan.
-  { id: 'herstel', stil: true, bereik: 1, geld: 3, woorden: /toeslagenaffaire|toeslagenschandaal|gedupeerd|hersteloperatie|toeslagenouder/i, kop: 'Toeslagenaffaire' },
+  { id: 'herstel', stil: true, bereik: 1, geld: 3, woorden: /toeslag(en)?-?affaire|toeslagenschandaal|toeslagen-?compensatie|gedupeerde ouder|gedupeerd.*toeslag|toeslag.*gedupeerd|hersteloperatie|toeslagenouder/i, kop: 'Toeslagenaffaire',
+    check: ['/toeslag-terugbetalen/#affaire', 'Hulp voor gedupeerde ouders'] },
   {
     id: 'bedragen', bereik: 3, geld: 2, van: '2026-11-01', tot: '2027-02-28',
     woorden: /toeslag|kindgebonden|kinderbijslag/i,

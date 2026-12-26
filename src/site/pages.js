@@ -739,9 +739,19 @@ ${tabel(['Toeslag over', 'Aanvragen kan tot en met'], [new Date().getFullYear() 
 </ol>
 <h2>Moet je toch terugbetalen?</h2>
 <p>Je mag in één keer betalen, of in delen in maximaal 24 maanden. Daarvoor hoef je niet te bellen: betaal het eerste maandbedrag vóór de datum in de brief. Over wat nog openstaat, betaal je sinds 1 januari 2026 rente (4,3% per jaar). Lukt 24 maanden niet, omdat je dan te weinig overhoudt om van te leven? Vraag dan een persoonlijke betalingsregeling aan. Klopt de definitieve berekening niet? Maak bezwaar binnen 6 weken na de datum op de brief.</p>
-${briefBuddyBlok({ kop: 'Brief over terugbetalen gekregen?', tekst: 'BriefBuddy legt je brief uit en maakt je bezwaar als het bedrag niet klopt. Betalen in delen? <a href="/brief-van-toeslagen/#regeling">Reken je betalingsregeling uit</a>.', wat: 'klopt', maak: 'Maak je bezwaarbrief' })}`,
+${briefBuddyBlok({ kop: 'Brief over terugbetalen gekregen?', tekst: 'BriefBuddy legt je brief uit en maakt je bezwaar als het bedrag niet klopt. Betalen in delen? <a href="/brief-van-toeslagen/#regeling">Reken je betalingsregeling uit</a>.', wat: 'klopt', maak: 'Maak je bezwaarbrief' })}
+<h2 id="affaire">Gedupeerd door de toeslagenaffaire?</h2>
+<p>Voor ouders die gedupeerd zijn door de toeslagenaffaire (kinderopvangtoeslagaffaire) is er een eigen, officiële route. Die loopt via de Uitvoeringsorganisatie Herstel Toeslagen (UHT), niet via ToeslagBuddy.</p>
+<ul>
+<li><strong>Aanmelden als ouder kan niet meer.</strong> Dat kon tot en met 31 december 2023.</li>
+<li><strong>Heb je je op tijd aangemeld?</strong> Stel je vraag aan de UHT, via <a href="https://herstel.toeslagen.nl/" rel="noopener">herstel.toeslagen.nl</a>.</li>
+<li><strong>Erkend als gedupeerde ouder?</strong> Dan heb je recht op herstel, zoals een compensatie van € 30.000 en kwijtschelding van schulden aan de overheid. Je gemeente kan ook helpen, bijvoorbeeld bij schulden, wonen of zorg.</li>
+<li><strong>Praten met andere ouders?</strong> Bel Lotgenotencontact: <a href="tel:0304420000">030 44 20 000</a> (kies optie 1).</li>
+</ul>
+<p class="bron">Bron: <a href="https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/kinderopvangtoeslag/ik-ben-ook-gedupeerd-door-kinderopvangtoeslag.-met-wie-kan-ik-contact-opnemen" rel="noopener">Rijksoverheid, met wie kan ik contact opnemen als gedupeerde ouder?</a> en <a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/jeugdbescherming/hulp-ouders-toeslagenaffaire-uithuisgeplaatst-kind" rel="noopener">hulp voor gedupeerde ouders</a> (gecontroleerd op 26 december 2026).</p>`,
     faq: [
       ['Hoe lang heb ik om een toeslag terug te betalen?', 'Je mag in delen terugbetalen, in maximaal 24 maanden. Houd je dan te weinig over om van te leven, vraag dan een persoonlijke betalingsregeling aan.'],
+      ['Kan ik mij nog aanmelden als gedupeerde ouder van de toeslagenaffaire?', 'Nee, aanmelden kon tot en met 31 december 2023. Heb je je toen aangemeld of heb je vragen? Neem contact op met de Uitvoeringsorganisatie Herstel Toeslagen (UHT), via herstel.toeslagen.nl.'],
       ['Moet ik rente betalen over een terugvordering?', 'Ja, als je in delen terugbetaalt. Sinds 1 januari 2026 is de invorderingsrente 4,3% per jaar over het bedrag dat nog openstaat. Betaal je in één keer en op tijd, dan betaal je geen rente.'],
     ],
   },

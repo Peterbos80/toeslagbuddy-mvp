@@ -95,6 +95,8 @@ test('nieuws → thema met een check op de site', () => {
   const van = (titel) => themaVan({ titel })?.id;
   assert.equal(van('Bijna 360.000 50-plussers lopen zorgtoeslag mis: kabinet onderzoekt automatische uitbetaling'), 'mislopen');
   assert.equal(van('Duizenden huurders laten huurtoeslag liggen'), 'mislopen');
+  assert.equal(van('Raad van State: weeg verhaal ouder mee in toeslagencompensatie'), 'herstel');
+  assert.notEqual(van('Klanten gedupeerd door failliete energieleverancier'), 'herstel');
   assert.notEqual(van('Pensioen omhoog: let op je toeslag'), 'mislopen');
   assert.notEqual(van('Huishoudens lopen energiesubsidie mis'), 'mislopen');
   assert.equal(van('Dienst Toeslagen waarschuwt 720.000 gepensioneerden voor gevolgen van hoger pensioen'), 'pensioen-omhoog');
