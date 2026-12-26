@@ -58,7 +58,8 @@ test('Helder verwijst door met de termijn erbij', async () => {
   const p = await open(ctx, `${s.basis}/vraag/`, fouten);
   await p.locator('#helder-vraag textarea').fill('Ik wil bezwaar maken, de brief over terugbetalen is van 1 december');
   await p.locator('#helder-vraag textarea').press('Enter');
-  const kaart = p.locator('#helder-vraag .hb-helder').last();
+  // De begroeting is ook een bericht van Helder: wacht op het antwoord zelf
+  const kaart = p.locator('#helder-vraag .hb-helder', { hasText: 'Bezwaar maken' }).last();
   await kaart.waitFor();
   assert.match(await kaart.innerText(), /Bezwaar maken kan tot en met/);
   await kaart.getByRole('link', { name: /Maak je brief/ }).click();
