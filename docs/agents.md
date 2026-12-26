@@ -107,7 +107,7 @@ De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert a
 - **Uitval:** werkt de database of GitHub te lang niet, dan krijg je één mail (en één als het weer werkt).
 - **Reservekopie:** elke nacht om 02:47 UTC, 14 dagen bewaard, terugzetten met `agents.kopie_terugzetten(dag)`.
 - **Geheugen:** van elke waarde blijven eerdere versies bewaard, met welke agent hem schreef.
-- **Bezoekcijfers opvragen:** vraagt de eigenaar ernaar in een werksessie, dan maakt die een tijdelijk sleutelpaar en start `agents.yml` met `leessleutel` (de openbare helft). `agents/bezoek.js` zet de cijfers alleen versleuteld in het openbare log; `ontsleutel()` opent ze in de sessie. Dit leest alleen de teller, geen leads of omzet.
+- **Bezoekcijfers opvragen:** vraagt de eigenaar ernaar in een werksessie, dan maakt die een tijdelijk sleutelpaar en start `agents.yml` met `leessleutel` (de openbare helft). `agents/bezoek.js` zet de cijfers alleen versleuteld in het openbare log; `ontsleutel()` opent ze in de sessie. `node scripts/bezoek-ophalen.js` doet dit in één keer; de werksessie gebruikt dat elke dag voor het dagverslag. Dit leest alleen de teller, geen leads of omzet.
 - **Wissen:** vraagt een organisatie om verwijdering, dan haalt 'Gegevens wissen' in /beheer/ alles weg, ook uit de kopieën.
 - **Herstelstappen:** zie de tabel in [werksessie.md](werksessie.md).
 
