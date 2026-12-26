@@ -697,16 +697,18 @@ ${alleCheckLink}`,
 <p>Dienst Toeslagen betaalt het voorschot elke maand, meestal rond de 20e van de maand. Na afloop van het jaar, als je inkomen definitief bekend is, wordt je toeslag definitief berekend. Heb je te weinig gekregen, dan krijg je bij. Te veel gekregen? Dan moet je terugbetalen.</p>
 <p>Alle data staan op <a href="/uitbetaaldatum-toeslagen/">wanneer wordt je toeslag uitbetaald</a>.</p>
 <h2 id="terug">Tot wanneer kun je toeslag aanvragen?</h2>
-<p>Zorgtoeslag, huurtoeslag en kindgebonden budget kun je tot en met 31 december van het jaar erna aanvragen. Je krijgt dan alsnog het hele jaar, ook als je de toeslag nooit eerder had.</p>
+<p>Zorgtoeslag, huurtoeslag en kindgebonden budget kun je tot en met 31 december van het jaar erna aanvragen. Je krijgt dan alsnog het hele jaar, ook als je de toeslag nooit eerder had. Zorgtoeslag en huurtoeslag krijg je niet automatisch: je vraagt ze zelf aan.</p>
 ${tabel(['Toeslag over', 'Aanvragen kan tot en met'], [new Date().getFullYear() - 1, new Date().getFullYear()].map((j) => [String(j), aanvraagTot(j)]), 'Uiterste datum voor zorgtoeslag, huurtoeslag en kindgebonden budget')}
 <ul>
 <li><strong>Kinderopvangtoeslag:</strong> binnen 3 maanden na de start van de opvang. Begint de opvang op 1 mei, dan moet je aanvraag er uiterlijk 31 juli zijn.</li>
 <li><strong>Uitstel voor je belastingaangifte?</strong> Dan heb je langer de tijd: tot de datum waarop je uitstel afloopt.</li>
 </ul>
 <p>Over ${new Date().getFullYear() - 1} is je inkomen al bekend. De kans dat je later moet terugbetalen is dan klein. Maak voor dat jaar de <a href="https://www.belastingdienst.nl/rekenhulpen/toeslagen/" rel="noopener">proefberekening van Dienst Toeslagen</a>, en vraag de toeslag aan in <a href="https://www.toeslagen.nl" rel="noopener">Mijn toeslagen</a>.</p>
-<p class="bron">Bron: <a href="${AANVRAGEN_BRON}" rel="noopener">Dienst Toeslagen, tot wanneer kan ik een toeslag aanvragen?</a> (gecontroleerd op 25 december 2026).</p>`,
+<p class="bron">Bron: <a href="${AANVRAGEN_BRON}" rel="noopener">Dienst Toeslagen, tot wanneer kan ik een toeslag aanvragen?</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoe-moet-ik-zorgtoeslag-aanvragen" rel="noopener">hoe moet ik zorgtoeslag aanvragen?</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoe-moet-ik-huurtoeslag-aanvragen" rel="noopener">hoe moet ik huurtoeslag aanvragen?</a> (gecontroleerd op 26 december 2026).</p>`,
     faq: [
       ['Kan ik toeslagen aanvragen zonder DigiD?', 'Je kunt een machtiging geven aan iemand anders, bijvoorbeeld een familielid of hulpverlener, of hulp vragen bij een Informatiepunt Digitale Overheid in de bibliotheek.'],
+      ['Wordt zorgtoeslag of huurtoeslag automatisch uitbetaald?', 'Nee. Zorgtoeslag en huurtoeslag vraag je zelf aan in Mijn toeslagen. Vraag je niets aan, dan krijg je ook niets, zelfs als je er recht op hebt.'],
+      ['Loop ik zorgtoeslag of huurtoeslag mis?', `Doe de toeslagen-check op ToeslagBuddy. Je ziet dan op welke toeslagen je recht hebt. Krijg je er een nog niet? Vraag hem aan in Mijn toeslagen. Over ${new Date().getFullYear() - 1} kan dat nog tot en met ${aanvraagTot(new Date().getFullYear() - 1)}.`],
       ['Kan ik met terugwerkende kracht toeslag aanvragen?', `Ja. Zorgtoeslag, huurtoeslag en kindgebonden budget over ${new Date().getFullYear() - 1} kun je nog aanvragen tot en met ${aanvraagTot(new Date().getFullYear() - 1)}. Over ${new Date().getFullYear()} kan het tot en met ${aanvraagTot(new Date().getFullYear())}.`],
     ],
   },

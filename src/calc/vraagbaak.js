@@ -138,6 +138,7 @@ export function maakZoeker(index) {
       // Zelfde soort vraag ("hoe…", "wanneer…", "kan ik…"): die veelgestelde vraag past meestal beter
       const vraagwoord = normaliseer(vraag).match(/^(hoe lang|hoe|wanneer|waarom|waar|wat|welke|kan ik|kun ik|moet ik|mag ik|krijg ik)\b/)?.[1];
       if (!q.length) return [];
+      const letterlijk = normaliseer(vraag);
       const k1 = 1.2;
       const b = 0.75;
       const scores = docs.map((d) => {
@@ -155,6 +156,8 @@ export function maakZoeker(index) {
         // Een veelgestelde vraag is een kant-en-klaar antwoord: iets voorrang
         if (d.s === 'faq') s *= 1.15;
         if (vraagwoord && d.s === 'faq' && normaliseer(d.v).startsWith(vraagwoord)) s *= 1.12;
+        // Precies deze vraag staat op de site: dan is dat het antwoord
+        if (d.v && normaliseer(d.v) === letterlijk) s *= 3;
         if (watIs && d.s === 'pagina') s *= 1.6;
         // Korte beschrijvingen in het overzicht van alle regelingen: iets minder
         if (d.u.startsWith('/alle-regelingen/') && d.s === 'sectie') s *= 0.7;

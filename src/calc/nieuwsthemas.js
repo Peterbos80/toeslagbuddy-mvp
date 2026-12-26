@@ -13,6 +13,15 @@
 
 export const THEMAS = [
   {
+    // Staat vooraan: "zorgtoeslag mislopen" gaat over aanvragen, niet over pensioen of huur
+    id: 'mislopen', bereik: 2, geld: 3, van: '2026-12-01', tot: '2026-12-31', datum: ['2026-12-31'],
+    woorden: /(?=.*toeslag)(?=.*(misl(oop|open)|misgelopen|\bloo?p(t|en)?\b.*\bmis\b|laa?t(en)?\b.*\bliggen|niet[- ]gebruik|automatisch\w*\s+(uitbeta|uitgekeer|toegeken|toeken)))/i,
+    kop: 'Toeslag over 2025 kun je nog aanvragen tot en met 31 december', wie: 'Je had in 2025 recht op toeslag, maar kreeg hem niet',
+    wat: 'Zorgtoeslag en huurtoeslag krijg je niet automatisch, die vraag je zelf aan. Had je er in 2025 recht op, dan krijg je na je aanvraag alsnog het geld van dat jaar.',
+    doen: ['Maak de proefberekening van Dienst Toeslagen voor 2025.', 'Recht op toeslag? Vraag hem uiterlijk 31 december aan in Mijn toeslagen.', 'Doe ook de check voor 2027.'],
+    check: ['/toeslagen-aanvragen/#terug', 'Zo vraag je het aan'], bron: ['Dienst Toeslagen: tot wanneer kan ik een toeslag aanvragen?', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen'],
+  },
+  {
     id: 'pensioen-omhoog', mensen: 720, bereik: 2, geld: 3, van: '2026-12-01', tot: '2027-02-28', datum: ['2027-01-01'],
     woorden: /pensioen|gepensioneerd|\baow\b/i,
     kop: 'Je pensioen of AOW gaat omhoog', wie: 'Je krijgt pensioen én een toeslag',

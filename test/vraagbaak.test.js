@@ -40,6 +40,13 @@ test('index: alleen openbare pagina\'s, met bron en zonder dubbele adressen', ()
   assert.deepEqual(a, beantwoord('hoeveel kindgebonden budget krijg ik per kind', maakZoeker(index)));
 });
 
+test('een vraag die letterlijk op de site staat, krijgt precies dat antwoord', () => {
+  const faq = index.docs.filter((d) => d.s === 'faq'), keer = {};
+  for (const d of faq) keer[normaliseer(d.v)] = (keer[normaliseer(d.v)] || 0) + 1;
+  const fout = faq.filter((d) => keer[normaliseer(d.v)] === 1 && zoeker.zoek(d.v, 1)[0]?.d.v !== d.v).map((d) => `${d.v} (${d.u})`);
+  assert.deepEqual(fout, []);
+});
+
 test(`${VRAGEN.length} veelgestelde vragen: het beste antwoord komt van de juiste pagina`, () => {
   const { goed, fout } = score(VRAGEN);
   assert.ok(goed / VRAGEN.length >= 0.97, `${goed}/${VRAGEN.length}\n${fout.join('\n')}`);

@@ -14,6 +14,7 @@ const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content'
 const maandNaam = (ym, taal = 'nl') => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString(taal === 'en' ? 'en-GB' : 'nl-NL', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const dagNaam = (iso, taal = 'nl') => new Date(`${iso}T12:00:00Z`).toLocaleDateString(taal === 'en' ? 'en-GB' : 'nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const jaarVan = (nu = new Date()) => BETAALDATA.data.filter((x) => x.datum >= nu.toISOString().slice(0, 10)).at(0)?.datum.slice(0, 4) || String(nu.getFullYear());
+const eerstvolgende = (nu = new Date()) => { const x = BETAALDATA.data.find((d) => d.datum >= nu.toISOString().slice(0, 10)); return x ? `De eerstvolgende betaaldag is ${dagNaam(x.datum)}, voor ${maandNaam(x.voor)}.` : ''; };
 
 /** Overzicht met de eerstvolgende betaling bovenaan; het script markeert de juiste rij op de dag zelf. */
 export function betaaldataBlok({ taal = 'nl', nu = new Date() } = {}) {
@@ -99,6 +100,7 @@ ${betaaldataBlok()}
 ${bron([['Dienst Toeslagen, betaaldatums', BETAALDATA.bron], ['Dienst Toeslagen, te weinig of geen toeslag', `${BD}/waarom-heb-ik-te-weinig-of-geen-toeslag-deze-maand`]])}`,
     faq: [
       ['Wanneer wordt zorgtoeslag uitbetaald?', `Rond de 20e van elke maand, voor de maand erna. ${BETAALDATA.data.slice(0, 3).map((x) => `${dagNaam(x.datum)} voor ${maandNaam(x.voor)}`).join(', ')}.`.replace(/, ([^,]*)$/, ' en $1')],
+      ['Wanneer wordt de toeslag van januari betaald?', `In december. Je krijgt toeslag altijd vooraf: rond de 20e van de maand, voor de maand erna. ${eerstvolgende()}`],
       ['Hoe laat staat mijn toeslag op mijn rekening?', 'Uiterlijk om 24.00 uur op de betaaldag. Het precieze tijdstip hangt af van je bank.'],
       ['Waarom heb ik deze maand minder toeslag gekregen?', 'Meestal omdat er iets is veranderd, zoals je inkomen of wie er bij je woont. Dienst Toeslagen rekent dan het hele jaar opnieuw uit en verdeelt wat er overblijft over de resterende maanden. In Mijn toeslagen zie je bij Meldingen wat er is veranderd.'],
       ['Worden huurtoeslag en zorgtoeslag op dezelfde dag betaald?', 'Ja, alle toeslagen hebben dezelfde betaaldag. Ze kunnen wel op verschillende momenten van die dag binnenkomen.'],
