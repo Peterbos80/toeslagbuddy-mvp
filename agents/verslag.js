@@ -1,5 +1,6 @@
 // Verslag voor de eigenaar per mail: bezoekcijfers en verwacht naast werkelijk.
-//   node agents/verslag.js        (agents.yml, invoer 'verslag')
+//   node agents/verslag.js             (agents.yml, invoer 'verslag')
+//   node agents/verslag.js --opnieuw   vandaag nog een keer (invoer 'opnieuw'), als hij niet aankwam
 // Gaat alleen naar het eigen adres van de site, hoogstens één keer per dag. De cijfers staan
 // alleen in de mail: het log is openbaar en noemt alleen of het gelukt is.
 import { readFileSync } from 'node:fs';
@@ -11,6 +12,8 @@ import { maakOpslag } from './opslag.js';
 import { economie } from './taken/economie.js';
 
 export const ADRES = 'info@toeslagbuddy.nl';
+// Dezelfde afzender als de berichten van het contactformulier, want die komen aantoonbaar aan
+const VAN = 'ToeslagBuddy website';
 const veilig = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/€ /g, '€&nbsp;');
 const n = (x) => (x === null || x === undefined ? '–' : Number(x).toLocaleString('nl-NL'));
 const euro = (x, cent = 0) => (x === null || x === undefined ? '–' : `€ ${Number(x).toLocaleString('nl-NL', { minimumFractionDigits: cent, maximumFractionDigits: cent })}`);
@@ -37,17 +40,17 @@ export function maakVerslag({ bezoek, maanden, maanddoel, per1000, zelf = [] }) 
   const tabel = (kop, r) => `<table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr>${kop.map((k) => `<th scope="col" style="${cel};background:#eff7fe">${veilig(k)}</th>`).join('')}</tr></thead><tbody>${r.map((x) => `<tr>${x.map((c) => `<td style="${cel}">${veilig(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const h2 = (t) => `<h2 style="font-size:18px;margin:28px 0 10px">${veilig(t)}</h2>`;
   const html = `<!doctype html><html lang="nl"><body style="margin:0;padding:20px;font-family:Arial,sans-serif;color:#10283b;line-height:1.5"><div style="max-width:680px;margin:0 auto"><h1 style="font-size:22px;margin:0 0 10px">Verslag van ${veilig(dag)}</h1><p>${veilig(kern)}</p>${h2('Bezoekers')}${tabel(['Periode', 'Views', 'Bezoeken'], bezoeken.map(([w, v, b]) => [w, n(v), n(b)]))}${h2(`Verwacht en werkelijk, op weg naar ${euro(maanddoel)} per maand`)}${tabel(['Maand', 'Omzet verwacht', 'Omzet echt', 'Bezoek nodig', 'Bezoek echt'], rijen.map(([, ...r], i) => [`${datum(`${maanden[i].maand}-15`, { month: 'short', year: 'numeric' })}${maanden[i].loopt ? ' (loopt)' : ''}`, ...r.slice(0, 4)]))}<ul style="padding-left:20px">${uitleg.map((u) => `<li>${veilig(u)}</li>`).join('')}</ul>${zelf.length ? `${h2('Dit kun alleen jij doen')}<ul style="padding-left:20px">${zelf.map((z) => `<li>${/^https:\/\//.test(z.waar) ? `<a href="${veilig(z.waar)}">${veilig(z.wat)}</a>` : veilig(z.wat)}. ${veilig(z.hoe)}</li>`).join('')}</ul>` : ''}<p>Alles staat ook in <a href="https://www.toeslagbuddy.nl/beheer/">je beheerscherm</a>.</p></div></body></html>`;
-  return { onderwerp: `Verslag ToeslagBuddy ${dag}`, tekst, html };
+  return { onderwerp: `[ToeslagBuddy] Verslag van ${dag}`, tekst, html };
 }
 
 /** Eén keer per dag; bij twijfel of de mail wegging sturen we niet nog eens. */
-export async function stuurVerslag({ opslag, lees, verstuur, nu }) {
+export async function stuurVerslag({ opslag, lees, verstuur, nu, opnieuw = false }) {
   if (!verstuur) return 'geen mailsleutel';
-  if ((await opslag.geheugen('verslag', {})).dag === iso(nu)) return 'vandaag al gestuurd';
+  if (!opnieuw && (await opslag.geheugen('verslag', {})).dag === iso(nu)) return 'vandaag al gestuurd';
   await economie({ opslag, lees, nu });
   const e = await opslag.geheugen('economie'), bezoek = (await opslag.sql(VRAAG))[0];
   const verslag = maakVerslag({ bezoek, maanden: e.maanden, maanddoel: e.maanddoel, per1000: e.scenarios[1].per1000, zelf: (await opslag.geheugen('bereik', {})).zelf });
-  const uit = await verstuur({ adres: ADRES, ...verslag, tags: ['verslag'] });
+  const uit = await verstuur({ adres: ADRES, ...verslag, van: VAN, tags: ['verslag'] });
   if (uit !== 'geweigerd') await opslag.onthoud('verslag', { dag: iso(nu) });
   return uit === 'ok' ? 'verstuurd' : uit;
 }
@@ -75,7 +78,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
     const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
-    const uit = await stuurVerslag({ opslag, lees: (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')), verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu: new Date() });
+    const uit = await stuurVerslag({ opslag, lees: (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')), verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu: new Date(), opnieuw: process.argv.includes('--opnieuw') });
     console.log(`Verslag aan de eigenaar: ${uit}`);
     if (process.env.BREVO_API_KEY) console.log(`Bezorging: ${await bezorging(process.env.BREVO_API_KEY)}`);
     if (!['verstuurd', 'vandaag al gestuurd'].includes(uit)) process.exit(1);

@@ -228,6 +228,8 @@ test('commercieel: kanalen, kosten en opbrengst en betalingsbereidheid uit echte
   const mailen = () => stuurVerslag({ opslag, lees: nieuw.lees, verstuur: async (m) => { post.push(m); return 'ok'; }, nu });
   assert.deepEqual([await mailen(), await mailen(), post.length, post[0]?.adres], ['verstuurd', 'vandaag al gestuurd', 1, 'info@toeslagbuddy.nl']);
   assert.match(post[0].tekst, /VERWACHT EN WERKELIJK/);
+  assert.equal(post[0].van, 'ToeslagBuddy website');
+  assert.equal(await stuurVerslag({ opslag, lees: nieuw.lees, verstuur: async (m) => { post.push(m); return 'ok'; }, nu, opnieuw: true }), 'verstuurd');
   assert.equal(e.werkelijk.klanten, 0);
   const z = k.find((x) => x.id === 'zoeken');
   assert.deepEqual([z.bezoek, z.gebruikt, z.partner, z.oordeel], [4, 1, 1, 'te vroeg']);

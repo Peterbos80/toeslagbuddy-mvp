@@ -15,7 +15,7 @@ const zelf = [{ wat: 'Koppel <Bing>', hoe: 'Zie stap 2.', waar: 'https://example
 
 test('verslag: views, verwacht naast werkelijk en eerlijk over wat niet gemeten is', () => {
   const v = maakVerslag({ bezoek, maanden, maanddoel: 3000, per1000: 15, zelf });
-  assert.equal(v.onderwerp, 'Verslag ToeslagBuddy 20 januari 2027');
+  assert.equal(v.onderwerp, '[ToeslagBuddy] Verslag van 20 januari 2027');
   assert.match(v.tekst, /Vandaag \(tot 15:42\): 24 views van 4 bezoeken\. Voor januari 2027 zijn 667 bezoeken nodig\./);
   assert.match(v.tekst, /december 2026: verwacht –, werkelijk niet gemeten/);
   assert.match(v.tekst, /januari 2027: verwacht € 10, werkelijk € 2,50, bezoeken nodig 667, bezoeken 90, achter \(loopt\)/);
@@ -31,7 +31,8 @@ test('verslag: alleen naar het eigen adres, zonder afmeldkop, en het log noemt g
   let body;
   const stuur = maakVerstuurder('sleutel', async (_, o) => { body = JSON.parse(o.body); return { ok: true }; });
   assert.equal(ADRES, 'info@toeslagbuddy.nl');
-  await stuur({ adres: ADRES, onderwerp: 'x', tekst: 't', html: '<p>t</p>', tags: ['verslag'] });
+  await stuur({ adres: ADRES, onderwerp: 'x', tekst: 't', html: '<p>t</p>', van: 'ToeslagBuddy website', tags: ['verslag'] });
+  assert.deepEqual(body.sender, { name: 'ToeslagBuddy website', email: ADRES });
   assert.deepEqual([body.to, body.htmlContent, body.headers, body.tags], [[{ email: ADRES }], '<p>t</p>', undefined, ['verslag']]);
   const code = readFileSync(new URL('../agents/verslag.js', import.meta.url), 'utf8');
   assert.deepEqual([...code.matchAll(/console\.\w+\((.*?)\);/g)].map((m) => m[1]), ['`Verslag aan de eigenaar: ${uit}`', '`Bezorging: ${await bezorging(process.env.BREVO_API_KEY)}`', "'Verslag aan de eigenaar: mislukt'"]);
