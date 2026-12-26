@@ -55,5 +55,10 @@ test('bezorging: noemt wat er gebeurde, zonder adres in het openbare log', async
   ]) });
   assert.equal(uit, 'aangenomen 15:56, tijdelijk geweigerd 16:57 – 550 5.1.1 [adres] bestaat niet');
   assert.equal(await bezorging('s', { wacht, haalFn: antwoord([]) }), 'nog niets bekend');
+  // Tweede mail van de dag: niet tevreden zijn met de uitkomst van de eerste
+  const eerst = [{ event: 'delivered', date: '2026-12-26T15:56:00.000+01:00' }, { event: 'requests', date: '2026-12-26T15:56:00.000+01:00' }];
+  let n = 0;
+  const twee = await bezorging('s', { wacht, haalFn: async () => ({ ok: true, json: async () => ({ events: n++ ? [{ event: 'delivered', date: '2026-12-26T16:20:00.000+01:00' }, { event: 'requests', date: '2026-12-26T16:20:00.000+01:00' }, ...eerst] : [{ event: 'requests', date: '2026-12-26T16:20:00.000+01:00' }, ...eerst] }) }) });
+  assert.equal(twee, 'aangenomen 15:56, bezorgd 15:56, aangenomen 16:20, bezorgd 16:20');
   assert.equal(await bezorging('s', { wacht, haalFn: async () => ({ ok: false, status: 401 }) }), 'niet op te vragen (HTTP 401)');
 });

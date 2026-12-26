@@ -66,7 +66,9 @@ export async function bezorging(sleutel, { haalFn = fetch, wacht = (ms) => new P
       if (!r.ok) return `niet op te vragen (HTTP ${r.status})`;
       rij = (await r.json()).events || [];
     } catch { continue; }
-    if (rij.some((e) => !['requests', 'deferred'].includes(e.event))) break;
+    // Klaar zodra elke verstuurde mail een uitkomst heeft, ook als er vandaag al eerder een ging
+    const aantal = (s) => rij.filter((e) => s.includes(e.event)).length;
+    if (rij.length && aantal(['delivered', 'hardBounces', 'softBounces', 'blocked', 'invalid', 'error']) >= aantal(['requests'])) break;
   }
   if (!rij.length) return 'nog niets bekend';
   const tijd = (d) => new Date(d).toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' });
