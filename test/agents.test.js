@@ -6,7 +6,7 @@ import { AGENTS, TAKEN } from '../agents/register.js';
 import { prioriteit, nieuwRitme, aanDeBeurt, wachttijd, geleerd, leadscore, magZelf, MAG, persoonsgegevens, keurLead, keurUitkomst, week } from '../agents/kern.js';
 import { uitvoerderVan, bordMarkdown } from '../agents/orkestrator.js';
 import { overheid, kinderopvang, csv, netjes } from '../agents/recepten.js';
-import { magLezen, productfit, contactpagina } from '../agents/taken/leads.js';
+import { magLezen, productfit, contactpagina, zoeken } from '../agents/taken/leads.js';
 import { voorspel } from '../agents/taken/cijfers.js';
 import { uitslag } from '../agents/taken/groei.js';
 import { voorstel, mail } from '../agents/taken/verkoop.js';
@@ -190,4 +190,17 @@ test('gegevensbestanden: elk segment heeft behoefte, route en een gelabelde waar
   }
   const t = lees('aanbestedingen');
   new RegExp(t.wel); new RegExp(t.niet);
+});
+
+test('leads: een register dat niet te lezen is, houdt de andere doelgroepen niet tegen', async () => {
+  const geheugen = { registers: { kinderopvang: '2026-12-24T13:51:00Z' } };
+  const opslag = { geheugen: async (k, d) => geheugen[k] ?? d, onthoud: async (k, v) => { geheugen[k] = v; } };
+  const ctx = { opslag, nu: new Date('2026-12-26T10:00:00Z'), lees: (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), haal: async () => ({ status: 500, tekst: '' }) };
+  const u = await zoeken(ctx, { register: 'gemeenten' });
+  assert.equal(u.nieuw, 0);
+  assert.deepEqual(u.vervolg.map((v) => [v.sleutel, v.uitvoerder || 'automaat']), [['leads.zoeken:sociale-diensten', 'automaat'], ['register:gemeenten', 'claude']]);
+  // Tot alles een keer is geprobeerd: dan stopt de keten vanzelf
+  await zoeken(ctx, { register: 'sociale-diensten' });
+  const laatste = await zoeken(ctx, { register: 'onderwijs' });
+  assert.deepEqual(laatste.vervolg.map((v) => v.sleutel), ['register:onderwijs']);
 });

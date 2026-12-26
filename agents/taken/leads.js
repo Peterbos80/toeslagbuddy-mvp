@@ -13,20 +13,22 @@ export async function zoeken({ opslag, lees, haal, nu }, invoer = {}) {
   if (!id) return { samenvatting: 'Alle registers zijn de afgelopen 60 dagen gelezen.', nieuw: 0 };
   const s = profiel(lees, id);
   beurt[id] = nu.toISOString();
+  // Nog een ongelezen register? Dan meteen door, zodat er snel meer dan één doelgroep is. Ook als
+  // dit register niet te lezen is: anders houdt één kapotte bron alle andere doelgroepen tegen.
+  const volgende = kandidaten.find((x) => !beurt[x.register])?.register;
+  const door = volgende ? [{ sleutel: `leads.zoeken:${volgende}`, soort: 'leads.zoeken', agent: 'leads', prioriteit: 6, invoer: { register: volgende } }] : [];
   let r;
   try { r = await leesRegister(id, { haal, nu }); } catch (e) {
     await opslag.onthoud('registers', beurt);
-    return { samenvatting: `Register voor ${s.naam.toLowerCase()} kon niet worden gelezen.`, let_op: e.message, nieuw: 0, vervolg: [{ sleutel: `register:${id}`, soort: 'leads.zoeken', agent: 'leads', uitvoerder: 'claude', invoer: { titel: `Vind een openbaar register voor de doelgroep ${s.naam.toLowerCase()}`, reden: 'het bekende adres werkt niet' } }] };
+    return { samenvatting: `Register voor ${s.naam.toLowerCase()} kon niet worden gelezen.`, let_op: e.message, nieuw: 0, vervolg: [...door, { sleutel: `register:${id}`, soort: 'leads.zoeken', agent: 'leads', uitvoerder: 'claude', invoer: { titel: `Vind een openbaar register voor de doelgroep ${s.naam.toLowerCase()}`, reden: 'het bekende adres werkt niet' } }] };
   }
   const leads = [...new Map(r.lijst.map((o) => [domein(o.website), o])).entries()].filter(([d]) => d).map(([d, o]) => ({
     sleutel: d, organisatie: o.organisatie.slice(0, 200), website: o.website, segment: s.id, omvang: o.omvang, behoefte: s.behoefte.slice(0, 500), waarde_per_jaar: s.waarde.bedrag, waarde_soort: s.waarde.soort,
     bron: r.bron, vervolgactie: 'Website onderzoeken', kanaal: 'onderzoek', kenmerken: { gevonden: nu.toISOString().slice(0, 10) },
   }));
   await opslag.onthoud('registers', beurt);
-  // Nog een ongelezen register? Dan meteen door, zodat er snel meer dan één doelgroep is
-  const volgende = kandidaten.find((x) => !beurt[x.register])?.register;
   return { samenvatting: `${leads.length} organisaties uit het register voor ${s.naam.toLowerCase()}.`, leads, nieuw: null, bronnen: [r.bron],
-    vervolg: volgende ? [{ sleutel: `leads.zoeken:${volgende}`, soort: 'leads.zoeken', agent: 'leads', prioriteit: 6, invoer: { register: volgende } }] : [] };
+    vervolg: door };
 }
 
 /** Leest robots.txt: mag deze pagina voor alle robots? */
