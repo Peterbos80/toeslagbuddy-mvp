@@ -37,6 +37,13 @@ export function haakIn(w, stuur) {
   Object.defineProperty(gc, 'count', { configurable: true, enumerable: true, get: () => count, set: (f) => { echt = f; } });
 }
 
+/** Een echte fout in onze eigen code, met de naam van het bestand. Een browsermelding zonder fout (zoals 'ResizeObserver loop', door een advertentie die van formaat verandert) draagt ook ons adres, maar telt niet. */
+export function foutNaam(e, eigen) {
+  const f = String(e.filename || '');
+  if (!e.error || !(f === eigen || f.startsWith(`${eigen}/`))) return null;
+  return `fout-in-${(f.slice(eigen.length).match(/^\/js\/([a-z0-9-]{1,40})\.js/) || [])[1] || 'pagina'}`;
+}
+
 // Vier signalen om de site te verbeteren, elk hoogstens één keer per pagina: een rekenhulp
 // begonnen, echt gelezen, laadsnelheid (LCP) en een fout in onze eigen code.
 function extra(w, meld) {
@@ -44,7 +51,7 @@ function extra(w, meld) {
   const een = (naam) => { if (!gemeld.has(naam)) { gemeld.add(naam); meld(naam); } };
   if (d.querySelector('[data-niet-gevonden]')) return een('niet-gevonden');
   d.addEventListener('input', (e) => { const c = e.target.closest?.('form[data-calc]')?.dataset.calc; if (c) een(`start-${c.toLowerCase()}`); });
-  w.addEventListener('error', (e) => { if (String(e.filename || '').startsWith(w.location.origin)) een('fout-script'); });
+  w.addEventListener('error', (e) => { const f = foutNaam(e, w.location.origin); if (f) { een('fout-script'); een(f); } });
   // Gelezen = een halve minuut in beeld én voorbij de helft van de pagina
   let tijd = 0, diep = false;
   w.addEventListener('scroll', () => { diep ||= w.scrollY + w.innerHeight > d.documentElement.scrollHeight / 2; }, { passive: true });
