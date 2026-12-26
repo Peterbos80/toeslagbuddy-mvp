@@ -219,6 +219,10 @@ test('commercieel: kanalen, kosten en opbrengst en betalingsbereidheid uit echte
   assert.deepEqual(e.scenarios.map((s) => s.naam), ['conservatief', 'realistisch', 'ambitieus']);
   assert.ok(e.aannames > 5 && e.werk.klaar > 0 && e.werk.succes > 0.5, JSON.stringify(e.werk));
   assert.equal(e.nu, null, 'zonder zeven dagen tellingen geen schatting');
+  // Verwacht naast werkelijk: bezoek uit de teller, omzet alleen uit goedgekeurde commissie
+  const dezeMaand = e.maanden.find((m) => m.loopt), teller = (await db.sql(`select sum(aantal)::int as n from agents.teller where soort = 'bron' and to_char(dag, 'YYYY-MM') = '${dezeMaand.maand}'`))[0].n;
+  assert.equal(dezeMaand.bezoek, teller);
+  assert.equal(e.maanden.at(-1).verwacht, 3000);
   assert.equal(e.werkelijk.klanten, 0);
   const z = k.find((x) => x.id === 'zoeken');
   assert.deepEqual([z.bezoek, z.gebruikt, z.partner, z.oordeel], [4, 1, 1, 'te vroeg']);

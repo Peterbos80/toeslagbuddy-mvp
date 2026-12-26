@@ -3,6 +3,9 @@
 import { AGENTS, TAKEN } from './register.js';
 
 export const DAG = 86400000;
+/** Omzetdoel van de eigenaar (26-12-2026); data/agents/economie.json rekent met hetzelfde bedrag. */
+export const MAANDDOEL = 3000;
+export const JAARDOEL = MAANDDOEL * 12;
 export const iso = (d) => new Date(d).toISOString().slice(0, 10);
 
 // ── Bevoegdheden ──────────────────────────────────────────────────────────

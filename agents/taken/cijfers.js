@@ -1,7 +1,6 @@
 // Revenue & Analytics: meten, een eerlijke prognose en leren wat werkt.
-import { iso, DAG, geleerd } from '../kern.js';
+import { iso, DAG, geleerd, JAARDOEL } from '../kern.js';
 
-export const JAARDOEL = 20000;
 const meting = (dag, maat, waarde, bron, kanaal = 'totaal') => ({ dag, maat, kanaal, waarde, bron, soort: 'meting' });
 
 export async function meten({ opslag, tradetracker, nu }) {

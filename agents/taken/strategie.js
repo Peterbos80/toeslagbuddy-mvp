@@ -1,6 +1,6 @@
 // Revenue & Analytics, deel 3: de verkooptrechter in negen fasen en de koers van de organisatie.
 // De trechter wijst de zwakste stap aan; de koers geeft de agents die daaraan werken voorrang.
-import { iso, MIN_METING } from '../kern.js';
+import { iso, JAARDOEL, MIN_METING } from '../kern.js';
 
 // norm = wat we redelijk vinden (aanname, bij te stellen zodra er genoeg metingen zijn)
 export const FASEN = [
@@ -69,7 +69,7 @@ export async function strategie(ctx) {
   const zelfde = vorige.fase === fase;
   const nieuw = {
     op: iso(nu), fase, koers, waarom: `De zwakste stap is “${f.naam.toLowerCase()}”: ${t.lek?.reden || 'nog geen gegevens'}.`, gewichten, sinds: zelfde ? vorige.sinds : iso(nu),
-    doel: { jaar: 20000, gerealiseerd: omzet.gerealiseerd?.jaar ?? null }, uitkomst: vorige.fase ? { fase: vorige.fase, was: vorige.stand ?? null, nu: t.fasen?.find((x) => x.id === vorige.fase)?.aantal ?? null } : null, stand: t.fasen?.find((x) => x.id === fase)?.aantal ?? null,
+    doel: { jaar: JAARDOEL, gerealiseerd: omzet.gerealiseerd?.jaar ?? null }, uitkomst: vorige.fase ? { fase: vorige.fase, was: vorige.stand ?? null, nu: t.fasen?.find((x) => x.id === vorige.fase)?.aantal ?? null } : null, stand: t.fasen?.find((x) => x.id === fase)?.aantal ?? null,
   };
   await opslag.onthoud('strategie', nieuw);
   return {

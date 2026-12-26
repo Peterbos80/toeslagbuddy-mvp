@@ -1,7 +1,8 @@
-// Revenue & Analytics, deel 4: wat levert het op, wat kost het, en wat is er nodig voor € 20.000?
+// Revenue & Analytics, deel 4: wat levert het op, wat kost het, en wat is er nodig voor
+// € 3.000 per maand, en loopt het echt zoals verwacht?
 // Drie scenario's uit data/agents/economie.json. Een aanname blijft aanname tot er genoeg geteld is;
 // daarna rekent het realistische scenario met de meting.
-import { iso, MIN_METING } from '../kern.js';
+import { iso, MAANDDOEL, MIN_METING } from '../kern.js';
 
 export const SCENARIOS = ['conservatief', 'realistisch', 'ambitieus'];
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -40,6 +41,26 @@ export function metingen({ bezoek = 0, kliks = 0, conversies = 0, commissie = 0,
   return m;
 }
 
+const dagenIn = (maand) => new Date(Date.UTC(Number(maand.slice(0, 4)), Number(maand.slice(5)), 0)).getUTCDate();
+/** Verwacht naast werkelijk, per maand. Verwacht is het pad van de eigenaar (een plan), werkelijk alleen wat is goedgekeurd.
+ *  gemeten: [{ maand, bezoek, goed, wacht, bronnen }]. Zonder inkomstenbron is de omzet niet gemeten (null), nooit nul. */
+export function verwachtWerkelijk({ per_maand, pad }, gemeten, { per1000, nu }) {
+  const nuMaand = iso(nu).slice(0, 7), per = Object.fromEntries(gemeten.map((g) => [g.maand, g])), laatste = Object.keys(pad).sort().pop();
+  const maanden = [...new Set([...Object.keys(pad), ...Object.keys(per), nuMaand])].sort();
+  return maanden.map((maand) => {
+    const g = per[maand], verwacht = pad[maand] ?? (maand > laatste ? per_maand : null), toekomst = maand > nuMaand;
+    const omzet = !toekomst && g?.bronnen > 0 ? r2(g.goed) : null, bezoek = toekomst ? null : g?.bezoek ?? null;
+    // De lopende maand vergelijken we met het deel van de maand dat voorbij is
+    const deel = maand === nuMaand ? Number(iso(nu).slice(8)) / dagenIn(maand) : 1;
+    const verschil = omzet === null || verwacht === null ? null : r2(omzet - verwacht * deel);
+    return {
+      maand, verwacht, omzet, wacht: omzet === null ? null : r2(Math.max(0, g.wacht)), verschil, bezoek,
+      bezoekVerwacht: verwacht === null || !(per1000 > 0) ? null : Math.round((verwacht / per1000) * 1000),
+      stand: toekomst ? 'komt' : verwacht === null ? 'aanloop' : verschil === null ? 'niet-gemeten' : verschil >= 0 ? 'op-koers' : 'achter', loopt: maand === nuMaand,
+    };
+  });
+}
+
 // Wat draagt elke agent bij aan omzet? Eén getal uit de administratie, geen oordeel over zichzelf.
 const BIJDRAGE = {
   markt: ['nieuwe marktkansen', `select count(*)::int from agents.kansen where gevonden > now() - interval '28 days'`],
@@ -68,6 +89,13 @@ export async function economie({ opslag, lees, nu }) {
   const kl = await een(`select count(*) filter (where status = 'klant')::int as klanten, (select count(distinct lead)::int from agents.lead_log where naar = 'klant' and op > now() - interval '365 days') as nieuw from agents.leads where soort = 'klant'`);
   const jaar = omzet.gerealiseerd?.jaar ?? 0;
 
+  // Verwacht naast werkelijk, per maand; een maand telt als gemeten zodra een partnernetwerk is ingelezen
+  const perMaand = await opslag.sql(`select maand, sum(bezoek)::int as bezoek, sum(goed)::float as goed, sum(alles - goed)::float as wacht, sum(bronnen)::int as bronnen from (
+      select to_char(dag, 'YYYY-MM') as maand, sum(aantal) as bezoek, 0 as goed, 0 as alles, 0 as bronnen from agents.teller where soort = 'bron' group by 1
+      union all select to_char(dag, 'YYYY-MM'), 0, coalesce(sum(waarde) filter (where maat = 'commissie_goed'), 0), coalesce(sum(waarde) filter (where maat = 'commissie'), 0), count(*) filter (where maat = 'omzetbron') from agents.metingen where maat in ('commissie', 'commissie_goed', 'omzetbron') group by 1
+    ) x where maand > to_char(current_date - interval '13 months', 'YYYY-MM') group by maand order by maand`);
+  const maanden = verwachtWerkelijk(cfg.prognose, perMaand, { per1000: scenarios[1].per1000, nu });
+
   // Operationeel: hoe goed loopt de organisatie zelf?
   const o = await een(`select count(*) filter (where status = 'klaar')::int as klaar, count(*) filter (where status = 'mislukt')::int as mislukt, round((avg(extract(epoch from afgerond - gestart)) filter (where status = 'klaar'))::numeric, 1)::float as seconden,
     (select count(*)::int from agents.besluiten where beantwoord > now() - interval '28 days') as antwoorden, (select count(*)::int from agents.besluiten where antwoord is null) as vragen from agents.taken where uitvoerder = 'automaat' and afgerond > now() - interval '28 days'`);
@@ -81,7 +109,7 @@ export async function economie({ opslag, lees, nu }) {
     agents.push({ ...p, bijdrage: n, wat });
   }
   const uit = {
-    op: iso(nu), doel: cfg.doel, scenarios, gemeten, aannames: Object.keys({ ...cfg.bezoek, ...cfg.organisaties }).filter((k) => !gemeten[k] && k !== 'inhouding').length, nu: nuBedrag,
+    op: iso(nu), doel: cfg.doel, maanddoel: MAANDDOEL, maanden, scenarios, gemeten, aannames: Object.keys({ ...cfg.bezoek, ...cfg.organisaties }).filter((k) => !gemeten[k] && k !== 'inhouding').length, nu: nuBedrag,
     werkelijk: { omzet: jaar, kosten: cfg.kosten.vast_per_jaar, netto: r2(jaar - cfg.kosten.vast_per_jaar), klanten: kl.klanten, nieuw: kl.nieuw, cac: kl.nieuw ? { euro: 0, uren: r2(52 / kl.nieuw) } : null, churn: gemeten.behoud ? r2(1 - gemeten.behoud.waarde) : null, perUur: r2(jaar / 52) },
     werk: { klaar: o.klaar, mislukt: o.mislukt, succes: o.klaar + o.mislukt ? r2(o.klaar / (o.klaar + o.mislukt)) : null, seconden: o.seconden, antwoorden: o.antwoorden, vragen: o.vragen, beschikbaar: klok.n ? r2(klok.goed / klok.n) : null, agents },
   };

@@ -290,6 +290,19 @@ function renderAgents(d) {
   );
 }
 
+// Verwacht en werkelijk per maand: het pad van de eigenaar naast wat er echt is goedgekeurd
+const STAND = { 'op-koers': 'Op koers', achter: 'Achter', aanloop: 'Aanloop', komt: 'Komt nog', 'niet-gemeten': 'Niet gemeten' };
+function prognose(e) {
+  if (!e?.maanden?.length) return null;
+  const n = (x) => (x === null || x === undefined ? '–' : x.toLocaleString('nl-NL'));
+  const maand = (m) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString('nl-NL', { month: 'short', year: 'numeric' });
+  const nu = e.maanden.find((m) => m.loopt);
+  return el('details', { 'data-prognose': '', open: '' }, el('summary', {}, `Verwacht en werkelijk: op weg naar ${euroNl(e.maanddoel)} per maand`),
+    nu ? el('p', {}, el('strong', {}, 'Deze maand: '), `werkelijk ${nu.omzet === null ? 'nog niet gemeten' : centen(nu.omzet)}, verwacht ${nu.verwacht === null ? 'nog niets (aanloop)' : euroNl(nu.verwacht)}. Bezoeken: ${n(nu.bezoek)}${nu.bezoekVerwacht === null ? '' : ` van ${n(nu.bezoekVerwacht)} nodig`}.`) : null,
+    scrollVak('Verwacht en werkelijk', tabel(['Maand', 'Verwacht', 'Werkelijk', 'Wacht op goedkeuring', 'Verschil', 'Bezoeken nodig', 'Bezoeken', 'Stand'], e.maanden.map((m) => [maand(m.maand), m.verwacht === null ? '–' : euroNl(m.verwacht), m.omzet === null ? '–' : centen(m.omzet), m.wacht === null ? '–' : centen(m.wacht), m.verschil === null ? '–' : centen(m.verschil), n(m.bezoekVerwacht), n(m.bezoek), `${STAND[m.stand] || m.stand}${m.loopt ? ' (loopt)' : ''}`]), 'Verwacht en werkelijk per maand')),
+    el('p', { class: 'subtiel' }, 'Verwacht is een plan, geen voorspelling. Werkelijk is alleen wat een partnernetwerk heeft goedgekeurd. Advertenties van Google zitten er nog niet in. Bezoeken nodig is gerekend met het realistische scenario hieronder.'));
+}
+
 // Eén overzicht van de agentorganisatie: loopt alles, wat levert het op, waar zit het lek
 // Kosten en opbrengst: drie scenario's naar het jaardoel, wat echt gemeten is en hoe het werk loopt
 const TREDE = { verondersteld: 'Vermoeden', onderbouwd: 'Behoefte onderbouwd', interesse: 'Interesse getoond', betalingsbereid: 'Heeft betaald', omzet: 'Blijft betalen' };
@@ -341,11 +354,12 @@ function organisatie(s) {
   return [el('div', { 'data-beheer-organisatie': '' },
     el('p', {}, el('span', { class: `badge ${s.storing ? 'badge-geel' : goed ? 'badge-groen' : 'badge-grijs'}`, 'data-agents-stand': s.storing ? 'storing' : goed ? 'goed' : 'wacht' }, s.storing ? 'Agents staan stil' : goed ? 'Agents werken' : 'Agents starten nog'),
       ` ${s.storing ? s.storing.waarom : `Klantwerk ${slag(s.hartslag?.database)}, zwaar werk ${slag(s.hartslag?.github)}, reservekopie ${slag(s.kopie)}.`}`),
-    o ? el('div', { class: 'tegels' }, tegel('Gerealiseerd (12 maanden)', centen(o.gerealiseerd?.jaar), 'goedgekeurd, van € 20.000'), tegel('In afwachting', centen(o.wacht?.bedrag), 'een deel valt nog af'),
+    o ? el('div', { class: 'tegels' }, tegel('Gerealiseerd (12 maanden)', centen(o.gerealiseerd?.jaar), `goedgekeurd${s.economie?.doel ? `, van ${euroNl(s.economie.doel)}` : ''}`), tegel('In afwachting', centen(o.wacht?.bedrag), 'een deel valt nog af'),
       tegel('Verwacht per jaar', o.verwacht?.soort === 'hypothese' ? `${euroNl(o.verwacht.laag)} – ${euroNl(o.verwacht.hoog)}` : 'te vroeg', o.verwacht?.soort === 'hypothese' ? 'hypothese' : 'te weinig gegevens'), k ? tegel('Organisatie', `${komma(k.organisatie)} van 10`, 'techniek en veiligheid') : null, k ? tegel('Commercieel', `${komma(k.commercieel)} van 10`, 'klanten en omzet') : null) : null,
     s.strategie ? el('p', { 'data-koers': '' }, el('strong', {}, `Koers: ${s.strategie.koers}. `), s.strategie.waarom) : null,
     t?.fasen ? el('details', {}, el('summary', {}, 'Van kans tot klant'), tabel(['Fase', 'Aantal', 'Gaat door', 'Streven', 'Zekerheid'], t.fasen.map((f) => [f.naam, String(f.aantal), pct(f.conversie), pct(f.norm), f.soort || '–']), 'Van kans tot klant')) : null,
     groei(s, tegel, pct),
+    prognose(s.economie),
     economie(s.economie, tegel, pct),
     s.betalen?.length ? el('details', { 'data-betalen': '' }, el('summary', {}, 'Betaalt iemand hiervoor?'), tabel(['Doelgroep', 'Zekerheid', 'Waarom'], s.betalen.map((b) => [b.naam, TREDE[b.trede] || b.trede, b.waarom]), 'Betalingsbereidheid per doelgroep')) : null,
     s.kanalen?.length ? el('details', { 'data-kanalen': '' }, el('summary', {}, `Kanalen (${s.kanalen.filter((x) => x.stand === 'aan').length} aan)`), scrollVak('Kanalen', tabel(['Kanaal', 'Bezoek (28 dagen)', 'Rekent', 'Partnerklik', 'Verwacht per maand', 'Jouw tijd', 'Mag dit?', 'Oordeel'], s.kanalen.map((x) => [x.naam, String(x.bezoek), String(x.gebruikt), String(x.partner), x.stand === 'nee' ? '–' : `${centen(x.perMaand)} (aanname)`, x.uren ? `${x.uren} uur per maand` : 'geen', x.recht, x.oordeel]), 'Bezoek en waarde per kanaal'))) : null,

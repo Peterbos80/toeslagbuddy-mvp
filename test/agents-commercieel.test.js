@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { scenario, waarden, metingen } from '../agents/taken/economie.js';
+import { scenario, waarden, metingen, verwachtWerkelijk } from '../agents/taken/economie.js';
+import { JAARDOEL, MAANDDOEL } from '../agents/kern.js';
 import { waardeer, oordeel } from '../agents/taken/kanalen.js';
 import { trede, prijspagina } from '../agents/taken/markt.js';
 import { bronVan } from '../public/js/teller.js';
@@ -22,8 +23,30 @@ test('scenario\'s: voorzichtig vraagt meer dan ambitieus, en inhouding en afkeur
   assert.ok(laag.alleenBezoek > midden.alleenBezoek && midden.alleenBezoek > hoog.alleenBezoek);
   // 1000 × 3% ziet een partnerkaart die 2%... : realistisch met de hand nagerekend
   assert.equal(midden.per1000, 15);
-  assert.ok(midden.alleenOrganisaties * 300 >= 20000 && (midden.alleenOrganisaties - 1) * 300 < 20000);
-  assert.ok(midden.mix.organisaties * 300 + (midden.mix.bezoek * 12 * midden.per1000) / 1000 >= 19900);
+  assert.ok(midden.alleenOrganisaties * 300 >= cfg.doel && (midden.alleenOrganisaties - 1) * 300 < cfg.doel);
+  assert.ok(midden.mix.organisaties * 300 + (midden.mix.bezoek * 12 * midden.per1000) / 1000 >= cfg.doel - 100);
+  assert.equal(midden.alleenBezoek, 200000, '€ 3.000 per maand bij € 15 per 1.000 bezoeken');
+});
+
+test('verwacht en werkelijk: één doel, een oplopend pad en niet gemeten is geen nul', () => {
+  assert.deepEqual([cfg.doel, cfg.prognose.per_maand], [JAARDOEL, MAANDDOEL]);
+  const pad = Object.entries(cfg.prognose.pad);
+  assert.equal(pad.at(-1)[1], MAANDDOEL);
+  assert.ok(pad.every(([m, v], i) => /^20\d\d-(0[1-9]|1[0-2])$/.test(m) && (!i || (m > pad[i - 1][0] && v > pad[i - 1][1]))));
+  const r = verwachtWerkelijk(cfg.prognose, [
+    { maand: '2026-12', bezoek: 300, goed: 0, wacht: 0, bronnen: 0 }, { maand: '2027-01', bezoek: 900, goed: 12.5, wacht: 27.5, bronnen: 31 },
+    { maand: '2027-02', bezoek: 800, goed: 5, wacht: 0, bronnen: 28 }, { maand: '2027-03', bezoek: 500, goed: 25, wacht: 0, bronnen: 15 },
+  ], { per1000: 15, nu: new Date('2027-03-15T12:00:00Z') });
+  const van = (m) => r.find((x) => x.maand === m);
+  assert.deepEqual([van('2026-12').stand, van('2026-12').omzet, van('2026-12').verwacht], ['aanloop', null, null]);
+  assert.deepEqual([van('2027-01').stand, van('2027-01').verschil, van('2027-01').wacht, van('2027-01').bezoekVerwacht], ['op-koers', 2.5, 27.5, 667]);
+  assert.deepEqual([van('2027-02').stand, van('2027-02').verschil], ['achter', -15]);
+  // Halverwege maart telt de helft van € 40: € 25 is dan op koers
+  assert.deepEqual([van('2027-03').stand, van('2027-03').loopt, van('2027-03').verschil], ['op-koers', true, 5.65]);
+  assert.deepEqual([van('2027-12').stand, van('2027-12').omzet, van('2027-12').bezoekVerwacht], ['komt', null, 200000]);
+  // Na het pad blijft het maanddoel staan; een maand zonder ingelezen netwerk is niet gemeten
+  const later = verwachtWerkelijk(cfg.prognose, [], { per1000: 15, nu: new Date('2028-02-10T12:00:00Z') }).at(-1);
+  assert.deepEqual([later.maand, later.verwacht, later.stand, later.omzet], ['2028-02', 3000, 'niet-gemeten', null]);
 });
 
 test('een aanname wordt pas vervangen als er genoeg geteld is', () => {

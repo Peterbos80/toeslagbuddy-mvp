@@ -59,9 +59,13 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.equal(await org.locator('[data-agents-stand]').getAttribute('data-agents-stand'), 'goed');
   assert.match(await tekst(org), /Klantwerk net, zwaar werk 5 uur geleden.*Gerealiseerd.*€ 12,50.*In afwachting.*€ 27,50.*te vroeg.*8,1 van 10.*5,2 van 10.*Koers: Gevonden worden/);
   const geld = await p.locator('[data-economie]').innerText();
-  assert.match(geld, /Wat is er nodig voor € 20\.000 per jaar/);
-  assert.match(geld.replace(/\s+/g, ' '), /realistisch.*€ 15,00.*111\.112.*20 organisaties en 77\.778 bezoeken/i);
+  assert.match(geld, /Wat is er nodig voor € 36\.000 per jaar/);
+  assert.match(geld.replace(/\s+/g, ' '), /realistisch.*€ 15,00.*200\.000.*20 organisaties en 166\.667 bezoeken/i);
   assert.match(await p.locator('[data-kanalen]').textContent(), /Verboden zonder toestemming/);
+  // Verwacht naast werkelijk: een maand die nog komt heeft geen omzet, ook geen nul
+  const pad = p.locator('[data-prognose]');
+  assert.match(await tekst(pad), /op weg naar € 3\.000 per maand.*Deze maand: ?werkelijk € 4,00, verwacht € 20\. Bezoeken: 380 van 1\.333 nodig.*Verwacht is een plan, geen voorspelling/);
+  assert.match(await tekst(pad.locator('tbody tr').last()), /dec 2027 ?€ 3\.000 ?– ?– ?– ?200\.000 ?– ?Komt nog/);
   // Groei: vier blokken, wat alleen de eigenaar kan, en zoekvragen als tekst
   const groei = await tekst(p.locator('[data-groei]'));
   assert.match(groei, /Dit kun alleen jij.*Koppel Bing Webmaster Tools.*Bereik.*420.*was 150.*Vindbaarheid.*14,2.*38 zoekvragen in de top 10.*61 van 74.*AI-zoekmachines.*6 van 7.*Betrokkenheid.*94%.*Opbrengst.*€ 12,50/);

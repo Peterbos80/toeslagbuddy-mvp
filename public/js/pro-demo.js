@@ -356,8 +356,14 @@ const FUNCTIES = {
         zoekvragen: [{ bron: 'google', zoekvraag: 'zorgtoeslag 2027 <b>', pagina: '/zorgtoeslag-berekenen/', klikken: 12, vertoningen: 900, positie: 8.4, vertoningen_voor: 100 }],
         zoekkansen: [{ titel: 'Beantwoord “toeslagpartner samenwonen” duidelijker', reden: 'plek 11, 240 keer getoond', score: 78, dringend: 80, totaal: 79, criteria: {}, aanname: false }],
         economie: {
-          doel: 20000, aannames: 9, gemeten: {}, nu: null,
-          scenarios: [['conservatief', 1.44, null, 112, 5, 1328704, 450, 10.4, 298], ['realistisch', 15, 111112, 67, 20, 77778, 1200, 1.95, 253], ['ambitieus', 73.28, 22744, 34, 35, 0, 3000, 0.74, 328]].map(([naam, per1000, alleenBezoek, alleenOrganisaties, organisaties, bezoek, ltv, uren, perUur]) => ({ naam, per1000, alleenBezoek, alleenOrganisaties, mix: { organisaties, bezoek }, ltv, cac: { euro: 0, uren }, perUur })),
+          doel: 36000, maanddoel: 3000, aannames: 9,
+          maanden: [
+            { maand: '2026-12', verwacht: null, omzet: null, wacht: null, verschil: null, bezoek: 210, bezoekVerwacht: null, stand: 'aanloop', loopt: false },
+            { maand: '2027-01', verwacht: 10, omzet: 12.5, wacht: 27.5, verschil: 2.5, bezoek: 640, bezoekVerwacht: 667, stand: 'op-koers', loopt: false },
+            { maand: '2027-02', verwacht: 20, omzet: 4, wacht: 0, verschil: -6, bezoek: 380, bezoekVerwacht: 1333, stand: 'achter', loopt: true },
+            { maand: '2027-12', verwacht: 3000, omzet: null, wacht: null, verschil: null, bezoek: null, bezoekVerwacht: 200000, stand: 'komt', loopt: false },
+          ], gemeten: {}, nu: null,
+          scenarios: [['conservatief', 1.44, null, 200, 5, 2031250, 450, 10.4, 537], ['realistisch', 15, 200000, 120, 20, 166667, 1200, 1.95, 456], ['ambitieus', 73.28, 40939, 60, 35, 17058, 3000, 0.74, 590]].map(([naam, per1000, alleenBezoek, alleenOrganisaties, organisaties, bezoek, ltv, uren, perUur]) => ({ naam, per1000, alleenBezoek, alleenOrganisaties, mix: { organisaties, bezoek }, ltv, cac: { euro: 0, uren }, perUur })),
           werkelijk: { omzet: 12.5, kosten: 15, netto: -2.5, klanten: 0, churn: null }, werk: { klaar: 120, mislukt: 2, succes: 0.98, beschikbaar: 1, antwoorden: 1, vragen: 1, agents: [{ agent: 'leads', klaar: 30, mislukt: 1, minuten: 14.5, bijdrage: 24, wat: 'organisaties gekwalificeerd' }] },
         },
         betalen: [{ id: 'bezoekers', naam: 'Bezoekers (via partners)', trede: 'interesse', waarom: 'er wordt op partnerlinks geklikt' }, { id: 'corporaties', naam: 'Woningcorporaties', trede: 'onderbouwd', waarom: '1 bronnen' }],

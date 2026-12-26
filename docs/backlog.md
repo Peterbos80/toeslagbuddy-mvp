@@ -25,6 +25,8 @@ Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek i
 
 **Doel:** eerst bewijzen dat de basis **€ 1.000–1.500 per maand** oplevert. Bovengrens voorlopig
 **€ 18.000–19.000 omzet per jaar** (onder de KOR-grens van € 20.000).
+**Bijgesteld door de eigenaar (26 december 2026):** het doel is **€ 3.000 per maand**. Het pad in
+`data/agents/economie.json` komt in heel 2027 uit op ongeveer € 8.600; pas daarna komt de KOR-grens in zicht.
 **Besluit van de eigenaar (23 december 2026): het hele businessplan wordt uitgevoerd, ook met een chatfunctie.**
 De dagelijkse werksessie werkt de volgorde B8–B14 hieronder af, naast het 30-dagenplan. Wat geld kost of
 een KvK nodig heeft (betaalde abonnementen, facturen) blijft ⛔.
@@ -161,6 +163,8 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B40 | **Vindbaarheid en bereik** ([controle, plan en oplevering](vindbaarheid-audit.md)): foute aanvraagdatum en partnerregels hersteld, eerlijke wijzigingsdatum, interne links, dagelijkse controle van de live site, zoekcijfers van Google en Bing, groeioverzicht en negen vragen in het weekrapport | opdracht eigenaar 25-12 | ✅ gebouwd; cijfers wachten op twee sleutels |
 | B41 | Betaaldata met agenda-abonnement, samenwonen, uit elkaar en *payment dates* | zoekvraag | ✅ |
 | B42 | Https afdwingen, sleutel van Bing, serviceaccount voor Search Console ([stappen](vindbaarheid-doe-dit-zelf.md)) | opdracht eigenaar 25-12 | ⛔ alleen de eigenaar |
+| B43 | **Verwacht en werkelijk per maand**, op weg naar € 3.000 per maand: omzet en bezoeken naast het pad, in /beheer/ en het weekrapport | opdracht eigenaar 26-12 | ✅ |
+| B44 | Inkomsten van AdSense in de vergelijking zodra Google de site goedkeurt (tot dan is dit € 0) | volgt uit B43 | wacht op Google |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

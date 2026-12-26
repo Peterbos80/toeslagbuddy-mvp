@@ -1,6 +1,6 @@
 # De AI-agentorganisatie van ToeslagBuddy
 
-Doel: € 20.000 omzet per jaar, met hoogstens 30 tot 60 minuten werk per week voor de eigenaar en € 0 aan vaste kosten.
+Doel: € 3.000 omzet per maand (besluit van de eigenaar, 26-12-2026), met € 20.000 per jaar als eerste mijlpaal, met hoogstens 30 tot 60 minuten werk per week voor de eigenaar en € 0 aan vaste kosten.
 
 ## In het kort
 
@@ -65,7 +65,7 @@ De eigen teller (`public/js/teller.js` → `agents.teller`) bewaart dagtotalen: 
 
 `cijfers.inzichten` kijkt elke week waar bezoekers afhaken, welke pagina's fouten geven of traag zijn en welke adressen niet bestaan. Wat daarmee gebeurt, regelt de verbeterlus.
 
-**Sturen op geld.** Elke week rekent `cijfers.economie` drie scenario's naar € 20.000 uit (`data/agents/economie.json`), kijkt `groei.kanalen` wat elk kanaal oplevert (`data/agents/kanalen.json`) en zet `markt.segmenten` per doelgroep hoe zeker het is dat iemand betaalt. Een aanname wordt pas vervangen als er genoeg geteld is. Een kanaal zonder resultaat na acht weken krijgt één verbetering en daarna geen tijd meer.
+**Sturen op geld.** Elke dag rekent `cijfers.economie` drie scenario's naar € 3.000 per maand uit (`data/agents/economie.json`) en zet per maand verwacht naast werkelijk: omzet en bezoeken. Het pad naar € 3.000 is een plan en geen voorspelling. Werkelijk is alleen goedgekeurde commissie; een maand zonder ingelezen partnernetwerk heet niet gemeten. AdSense zit er nog niet in. De tabel staat in /beheer/ en het weekrapport, nooit in de repository of een log. Verder kijkt `groei.kanalen` wat elk kanaal oplevert (`data/agents/kanalen.json`) en zet `markt.segmenten` per doelgroep hoe zeker het is dat iemand betaalt. Een aanname wordt pas vervangen als er genoeg geteld is. Een kanaal zonder resultaat na acht weken krijgt één verbetering en daarna geen tijd meer.
 
 ### Gevonden worden
 

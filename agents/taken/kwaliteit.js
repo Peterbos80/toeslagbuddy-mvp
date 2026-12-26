@@ -2,7 +2,7 @@
 // Elke controle leest echte gegevens (✓ goed, ✗ fout, – nog geen bewijs). Een thema krijgt alleen
 // een 10 als alles goed is én de organisatie 14 dagen in de praktijk draait. Techniek en commercie
 // krijgen elk een eigen cijfer, zodat goede techniek nooit zwakke verkoop verbergt. Zie docs/agents-audit.md.
-import { iso, persoonsgegevens } from '../kern.js';
+import { iso, JAARDOEL, MAANDDOEL, persoonsgegevens } from '../kern.js';
 
 export const THEMAS = ['Architectuur', 'Zelfstandigheid', 'Markt', 'Leads', 'Marketing en SEO', 'Verkoop', 'Partners', 'Past het product bij de markt?', 'Verdienmodel', 'Klantadministratie', 'Geheugen', 'AI-kwaliteit', 'Experimenten', 'Beveiliging', 'Privacy en wet', 'Foutbestendigheid', 'Toezicht', 'Efficiëntie', 'Weinig werk voor de eigenaar', 'Strategie', 'Acquisitiekanalen', 'Kosten en opbrengst'];
 
@@ -76,7 +76,7 @@ export async function kwaliteit({ opslag, nu }) {
     [17, 'Weekrapport verstuurd', r.rapport > 0 ? true : null, `${r.rapport} in acht dagen`], [17, 'Controle op uitval loopt elk uur', wacht, wacht === null ? 'geen klok gevonden' : 'laatste drie uur gelezen'],
     [18, 'Ruim binnen de gratis limieten', !(g.pauze?.verzamelen) && (g.pauze?.mb || 0) < 400, `database ${g.pauze?.mb ?? '?'} van 500 MB`],
     [19, 'Besluiten worden uitgevoerd', r.blijftliggen === 0, `${r.blijftliggen} blijven liggen`], [19, 'Hoogstens drie vragen aan de eigenaar', r.besluiten <= 3, `${r.besluiten} open`], [19, 'Opdrachten op tijd', t.telaat === 0, `${t.telaat} te laat`],
-    [20, 'Koers van de laatste vijf weken', g.strategie?.op ? (nu - new Date(g.strategie.op)) / 86400000 <= 35 : null, g.strategie?.koers || 'nog geen koers'], [20, 'Doel in zicht', (g.omzet?.gerealiseerd?.jaar || 0) >= 20000 ? true : null, 'jaardoel € 20.000'],
+    [20, 'Koers van de laatste vijf weken', g.strategie?.op ? (nu - new Date(g.strategie.op)) / 86400000 <= 35 : null, g.strategie?.koers || 'nog geen koers'], [20, 'Doel in zicht', (g.omzet?.gerealiseerd?.jaar || 0) >= JAARDOEL ? true : null, `doel € ${MAANDDOEL.toLocaleString('nl-NL')} per maand`],
     [21, 'Minstens vijf kanalen staan aan', kan.length >= 5, `${kan.length} kanalen`], [21, 'Bezoek uit meer dan één kanaal', kan.filter((x) => x.bezoek > 0).length >= 2 ? true : null, `${kan.filter((x) => x.bezoek > 0).length} kanalen met bezoek`], [21, 'Een kanaal werkt aantoonbaar', kan.some((x) => x.oordeel === 'werkt') ? true : null, kan.length ? kan.map((x) => x.oordeel).filter((x, i, l) => l.indexOf(x) === i).join(', ') : 'nog niet gemeten'],
     [22, 'Rekensom naar het jaardoel', Boolean(ec?.scenarios?.length), ec ? `${ec.aannames} aannames` : 'nog niet gemaakt'], [22, 'Aannames vervangen door metingen', ec && Object.keys(ec.gemeten || {}).length >= 3 ? true : null, `${Object.keys(ec?.gemeten || {}).length} gemeten`], [22, 'Iemand heeft betaald', tr.length ? true : null, tr.length ? tr.map((x) => x.naam).join(', ') : 'nog niemand'],
   ];

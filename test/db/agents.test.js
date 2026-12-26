@@ -58,7 +58,7 @@ test('eerste run: alle agents werken samen, van doelgroep tot voorstel en weekra
   assert.match(stand.rapport.tekst, /WAT JIJ DEZE WEEK KUNT DOEN[\s\S]*1 aanvraag/);
   for (let i = 1; i <= 16; i++) assert.match(stand.rapport.tekst, new RegExp(`\\n${i}\\. `), `onderdeel ${i}`);
   // Gerealiseerd en verwacht staan apart, en zonder gegevens staat dat er
-  assert.match(stand.rapport.tekst, /9\. Gerealiseerde omzet: .*Doel: € 20\.000 per jaar\n10\. Verwachte omzet: te weinig gegevens voor een verwachting/);
+  assert.match(stand.rapport.tekst, /9\. Gerealiseerde omzet: .*Doel: € 3\.000 per maand\n(?:Verwacht en werkelijk[^\n]*\n(?:- [^\n]*\n)+)?10\. Verwachte omzet: te weinig gegevens voor een verwachting/);
   if (process.env.TOON) console.log(stand.rapport.tekst);
   assert.match(stand.rapport.tekst, /teller telde de laatste drie dagen niets/);
   assert.equal((await db.sql(`select count(*)::int as n from public.berichten where soort = 'weekrapport'`))[0].n, 1);

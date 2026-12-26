@@ -3,6 +3,7 @@
 // Omzet staat nooit bij elkaar opgeteld: gerealiseerd is een meting, de rest heet zoals het is.
 import { AGENTS } from './register.js';
 import { q, j } from './opslag.js';
+import { MAANDDOEL } from './kern.js';
 
 const euro = (n) => `€ ${Math.round(n).toLocaleString('nl-NL')}`;
 const cent = (n) => `€ ${Number(n || 0).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -67,6 +68,12 @@ export async function maakRapport({ opslag, nu }, { week, mail = true }) {
   const pct = (x) => `${Math.round(x * 100)}%`;
   const inhoud = { week, nieuw, aanvragen, fase, partner, bezoek, per, trechter: t, omzet: o, strategie: g.strategie, kwaliteit: g.kwaliteit ? { organisatie: g.kwaliteit.organisatie, commercieel: g.kwaliteit.commercieel } : null, economie: g.economie, bereik: g.bereik, kanalen: g.kanalen, betalen: g.betalen, besluiten };
   // Wat is er nodig, welk kanaal levert iets op en betaalt er al iemand?
+  // Verwacht naast werkelijk: de lopende maand en de laatste drie maanden daarvoor
+  const loop = (g.economie?.maanden || []).filter((m) => m.stand !== 'komt').slice(-4).map((m) => {
+    const naam = new Date(`${m.maand}-15T12:00:00Z`).toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' });
+    const af = m.verschil === null ? '' : `, ${m.verschil >= 0 ? 'op koers' : `${cent(-m.verschil)} achter`}`;
+    return `${naam}${m.loopt ? ' (loopt)' : ''}: verwacht ${m.verwacht === null ? '–' : euro(m.verwacht)}, werkelijk ${m.omzet === null ? 'niet gemeten' : cent(m.omzet)}${m.wacht ? ` (wacht: ${cent(m.wacht)})` : ''}${af}; bezoeken ${m.bezoek === null ? 'niet gemeten' : m.bezoek.toLocaleString('nl-NL')}${m.bezoekVerwacht === null ? '' : ` van ${m.bezoekVerwacht.toLocaleString('nl-NL')} nodig`}`;
+  });
   const real = g.economie?.scenarios?.[1], werk = g.economie?.werk, kan = (g.kanalen || []).filter((k) => k.stand === 'aan'), nl = (n) => (n === null || n === undefined ? '?' : n.toLocaleString('nl-NL'));
   const druk = [...kan].sort((a, b) => b.bezoek - a.bezoek).filter((k) => k.bezoek).slice(0, 3);
   const verst = ['omzet', 'betalingsbereid', 'interesse', 'onderbouwd'].map((t) => (g.betalen || []).filter((b) => b.trede === t)).find((l) => l.length) || [];
@@ -92,7 +99,7 @@ ${lijst(top.map((x) => `${kort(x.organisatie, 60)} (${x.segment}, score ${x.scor
 ${lijst([...exp.filter((e) => e.conclusie).slice(0, 2).map((e) => `${e.vraag} ${e.conclusie}: ${e.resultaat}`), ...(exp.some((e) => !e.conclusie) ? [`${exp.filter((e) => !e.conclusie).length} experimenten lopen nog`] : []), ...(g.effecten?.length ? [`Verbeteringen aan de site: ${['beter', 'geen-verschil', 'slechter'].map((k) => `${g.effecten.filter((e) => e.uitkomst === k).length} ${k.replace('-', ' ')}`).join(', ')}`] : []), ...(bronnen.length ? [`Bezoekers komen van ${bronnen.map((b) => `${b.kanaal} (${b.n})`).join(', ')}; ${bezoek.n} bezoeken in ${bezoek.dagen} dagen`] : [`Bezoeken: ${bezoek.dagen ? `${bezoek.n} in ${bezoek.dagen} dagen` : 'niet gemeten'}`])])}
 Kanalen (28 dagen): ${druk.map((k) => `${k.naam} ${nl(k.bezoek)}`).join(', ') || 'nog geen bezoek gemeten'}${kan.some((k) => k.oordeel === 'levert niets op') ? `. Levert niets op: ${kan.filter((k) => k.oordeel === 'levert niets op').map((k) => k.naam).join(', ')}` : ''}
 Betaalt iemand al? ${verst.length ? `Verst: ${kort(verst.map((b) => `${b.naam} (${b.trede}: ${b.waarom})`).join('; '), 220)}` : 'nog niet onderzocht'}
-9. Gerealiseerde omzet: ${gelezen.length && o.gerealiseerd ? `${cent(o.gerealiseerd.maand)} in 30 dagen, ${cent(o.gerealiseerd.jaar)} in een jaar (gemeten bij ${gelezen.join(' en ')}). Wacht op goedkeuring: ${cent(o.wacht.bedrag)}` : 'niet gemeten'}. Doel: € 20.000 per jaar
+9. Gerealiseerde omzet: ${gelezen.length && o.gerealiseerd ? `${cent(o.gerealiseerd.maand)} in 30 dagen, ${cent(o.gerealiseerd.jaar)} in een jaar (gemeten bij ${gelezen.join(' en ')}). Wacht op goedkeuring: ${cent(o.wacht.bedrag)}` : 'niet gemeten'}. Doel: ${euro(MAANDDOEL)} per maand${loop.length ? `\nVerwacht en werkelijk (het pad is een plan, geen voorspelling)\n${lijst(loop)}` : ''}
 10. Verwachte omzet: ${o.verwacht?.soort === 'hypothese' ? `${euro(o.verwacht.laag)} tot ${euro(o.verwacht.hoog)} per jaar (hypothese)` : 'te weinig gegevens voor een verwachting'}. Mogelijk uit gesprekken: ${euro(o.mogelijk?.bedrag || 0)} (aanname, pas met een KvK-nummer)${real ? `\nNodig voor ${euro(g.economie.doel)}: ${nl(real.alleenBezoek)} bezoeken per maand, of ${nl(real.alleenOrganisaties)} betalende organisaties, of ${nl(real.mix.organisaties)} organisaties en ${nl(real.mix.bezoek)} bezoeken (realistisch, ${g.economie.aannames} aannames)${g.economie.nu ? `. Met het bezoek van nu: ${cent(g.economie.nu.laag)} tot ${cent(g.economie.nu.hoog)} per maand (hypothese)` : ''}` : ''}
 11. Agents${g.kwaliteit ? `. Organisatie ${komma(g.kwaliteit.organisatie)}, commercieel ${komma(g.kwaliteit.commercieel)} (van 10)` : ''}
 ${lijst(per.map((p) => `${AGENTS[p.agent]?.naam || p.agent}: ${p.klaar} klaar, ${p.raak} met resultaat${p.mis ? `, ${p.mis} mislukt` : ''}`))}

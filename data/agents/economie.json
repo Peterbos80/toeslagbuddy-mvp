@@ -1,7 +1,13 @@
 {
-  "bijgewerkt": "2026-12-24",
-  "uitleg": "Aannames voor de rekensom naar € 20.000 per jaar. Per waarde drie scenario's: [conservatief, realistisch, ambitieus]. Zodra er genoeg tellingen zijn, vervangt agents/taken/economie.js een aanname door de meting; soort en bron staan er altijd bij.",
-  "doel": 20000,
+  "bijgewerkt": "2026-12-26",
+  "uitleg": "Aannames voor de rekensom naar € 3.000 per maand. Per waarde drie scenario's: [conservatief, realistisch, ambitieus]. Zodra er genoeg tellingen zijn, vervangt agents/taken/economie.js een aanname door de meting; soort en bron staan er altijd bij.",
+  "doel": 36000,
+  "prognose": {
+    "per_maand": 3000,
+    "soort": "aanname",
+    "bron": "doel van de eigenaar (26-12-2026). Het pad is een plan en geen voorspelling: elke maand ruim anderhalf keer zoveel als de maand ervoor, tot € 3.000 in december 2027",
+    "pad": { "2027-01": 10, "2027-02": 20, "2027-03": 40, "2027-04": 75, "2027-05": 130, "2027-06": 220, "2027-07": 350, "2027-08": 550, "2027-09": 850, "2027-10": 1300, "2027-11": 2100, "2027-12": 3000 }
+  },
   "bezoek": {
     "advertentie": { "waarden": [0, 3, 8], "soort": "aanname", "bron": "euro per 1.000 bezoeken; Google heeft de site nog niet goedgekeurd, dus nu is dit € 0" },
     "klik": { "waarden": [0.01, 0.02, 0.04], "soort": "aanname", "bron": "deel van de bezoeken dat op een partnerlink klikt" },
