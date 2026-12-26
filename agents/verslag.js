@@ -52,12 +52,32 @@ export async function stuurVerslag({ opslag, lees, verstuur, nu }) {
   return uit === 'ok' ? 'verstuurd' : uit;
 }
 
+const STAP = { requests: 'aangenomen', delivered: 'bezorgd', opened: 'geopend', loadedByProxy: 'geopend', deferred: 'uitgesteld', softBounces: 'tijdelijk geweigerd', hardBounces: 'geweigerd', blocked: 'geblokkeerd', invalid: 'ongeldig adres', spam: 'als spam gemeld', error: 'fout' };
+/** Wat gebeurde er na het versturen? Alleen soorten en een reden zonder adressen: het log is openbaar. */
+export async function bezorging(sleutel, { haalFn = fetch, wacht = (ms) => new Promise((r) => setTimeout(r, ms)), pogingen = 6 } = {}) {
+  let rij = [];
+  for (let i = 0; i < pogingen; i++) {
+    if (i) await wacht(10000);
+    try {
+      const r = await haalFn('https://api.brevo.com/v3/smtp/statistics/events?limit=50&days=1&tags=verslag', { headers: { 'api-key': sleutel, accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) return `niet op te vragen (HTTP ${r.status})`;
+      rij = (await r.json()).events || [];
+    } catch { continue; }
+    if (rij.some((e) => !['requests', 'deferred'].includes(e.event))) break;
+  }
+  if (!rij.length) return 'nog niets bekend';
+  const tijd = (d) => new Date(d).toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' });
+  const reden = (t) => (t ? ` – ${String(t).replace(/\S*@\S*/g, '[adres]').replace(/\s+/g, ' ').slice(0, 160)}` : '');
+  return rij.slice().reverse().map((e) => `${STAP[e.event] || 'onbekend'} ${tijd(e.date)}${reden(e.reason)}`).join(', ');
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
     const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
     const uit = await stuurVerslag({ opslag, lees: (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')), verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu: new Date() });
     console.log(`Verslag aan de eigenaar: ${uit}`);
+    if (process.env.BREVO_API_KEY) console.log(`Bezorging: ${await bezorging(process.env.BREVO_API_KEY)}`);
     if (!['verstuurd', 'vandaag al gestuurd'].includes(uit)) process.exit(1);
   } catch { console.log('Verslag aan de eigenaar: mislukt'); process.exit(1); } // geen foutmelding: die kan cijfers bevatten
 }

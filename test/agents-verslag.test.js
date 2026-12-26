@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ADRES, maakVerslag, stuurVerslag } from '../agents/verslag.js';
+import { ADRES, bezorging, maakVerslag, stuurVerslag } from '../agents/verslag.js';
 import { maakVerstuurder } from '../agents/net.js';
 
 const bezoek = { op: '2027-01-20 15:42', sinds: '2026-12-24', bezoeken: { vandaag: 4, gisteren: 7, week: 41 }, weergaven: { vandaag: 24, gisteren: 30, week: 1174 } };
@@ -34,7 +34,7 @@ test('verslag: alleen naar het eigen adres, zonder afmeldkop, en het log noemt g
   await stuur({ adres: ADRES, onderwerp: 'x', tekst: 't', html: '<p>t</p>', tags: ['verslag'] });
   assert.deepEqual([body.to, body.htmlContent, body.headers, body.tags], [[{ email: ADRES }], '<p>t</p>', undefined, ['verslag']]);
   const code = readFileSync(new URL('../agents/verslag.js', import.meta.url), 'utf8');
-  assert.deepEqual([...code.matchAll(/console\.\w+\((.*?)\);/g)].map((m) => m[1]), ['`Verslag aan de eigenaar: ${uit}`', "'Verslag aan de eigenaar: mislukt'"]);
+  assert.deepEqual([...code.matchAll(/console\.\w+\((.*?)\);/g)].map((m) => m[1]), ['`Verslag aan de eigenaar: ${uit}`', '`Bezorging: ${await bezorging(process.env.BREVO_API_KEY)}`', "'Verslag aan de eigenaar: mislukt'"]);
 });
 
 test('verslag: hoogstens één keer per dag', async () => {
@@ -43,4 +43,16 @@ test('verslag: hoogstens één keer per dag', async () => {
   assert.equal(await stuurVerslag({ opslag, verstuur: async () => { n++; return 'ok'; }, nu: new Date('2027-01-20T09:00:00Z') }), 'vandaag al gestuurd');
   assert.equal(await stuurVerslag({ opslag, verstuur: null, nu: new Date() }), 'geen mailsleutel');
   assert.equal(n, 0);
+});
+
+test('bezorging: noemt wat er gebeurde, zonder adres in het openbare log', async () => {
+  const antwoord = (events) => async () => ({ ok: true, json: async () => ({ events }) });
+  const wacht = async () => {};
+  const uit = await bezorging('s', { wacht, haalFn: antwoord([
+    { event: 'softBounces', date: '2026-12-26T16:57:00.000+01:00', email: 'iemand@example.nl', reason: '550 5.1.1 <iemand@example.nl> bestaat niet' },
+    { event: 'requests', date: '2026-12-26T15:56:00.000+01:00', email: 'iemand@example.nl' },
+  ]) });
+  assert.equal(uit, 'aangenomen 15:56, tijdelijk geweigerd 16:57 – 550 5.1.1 [adres] bestaat niet');
+  assert.equal(await bezorging('s', { wacht, haalFn: antwoord([]) }), 'nog niets bekend');
+  assert.equal(await bezorging('s', { wacht, haalFn: async () => ({ ok: false, status: 401 }) }), 'niet op te vragen (HTTP 401)');
 });
