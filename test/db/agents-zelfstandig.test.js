@@ -223,6 +223,11 @@ test('commercieel: kanalen, kosten en opbrengst en betalingsbereidheid uit echte
   const dezeMaand = e.maanden.find((m) => m.loopt), teller = (await db.sql(`select sum(aantal)::int as n from agents.teller where soort = 'bron' and to_char(dag, 'YYYY-MM') = '${dezeMaand.maand}'`))[0].n;
   assert.equal(dezeMaand.bezoek, teller);
   assert.equal(e.maanden.at(-1).verwacht, 3000);
+  // Het verslag per mail rekent met dezelfde administratie en gaat één keer per dag weg
+  const { stuurVerslag } = await import('../../agents/verslag.js'), post = [];
+  const mailen = () => stuurVerslag({ opslag, lees: nieuw.lees, verstuur: async (m) => { post.push(m); return 'ok'; }, nu });
+  assert.deepEqual([await mailen(), await mailen(), post.length, post[0]?.adres], ['verstuurd', 'vandaag al gestuurd', 1, 'info@toeslagbuddy.nl']);
+  assert.match(post[0].tekst, /VERWACHT EN WERKELIJK/);
   assert.equal(e.werkelijk.klanten, 0);
   const z = k.find((x) => x.id === 'zoeken');
   assert.deepEqual([z.bezoek, z.gebruikt, z.partner, z.oordeel], [4, 1, 1, 'te vroeg']);

@@ -1,0 +1,46 @@
+// Het verslag voor de eigenaar: juiste cijfers, vast adres, één keer per dag en niets in het log.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { ADRES, maakVerslag, stuurVerslag } from '../agents/verslag.js';
+import { maakVerstuurder } from '../agents/net.js';
+
+const bezoek = { op: '2027-01-20 15:42', sinds: '2026-12-24', bezoeken: { vandaag: 4, gisteren: 7, week: 41 }, weergaven: { vandaag: 24, gisteren: 30, week: 1174 } };
+const maanden = [
+  { maand: '2026-12', verwacht: null, omzet: null, wacht: null, verschil: null, bezoek: 109, bezoekVerwacht: null, stand: 'aanloop', loopt: false },
+  { maand: '2027-01', verwacht: 10, omzet: 2.5, wacht: 0, verschil: -4, bezoek: 90, bezoekVerwacht: 667, stand: 'achter', loopt: true },
+  { maand: '2027-12', verwacht: 3000, omzet: null, wacht: null, verschil: null, bezoek: null, bezoekVerwacht: 200000, stand: 'komt', loopt: false },
+];
+const zelf = [{ wat: 'Koppel <Bing>', hoe: 'Zie stap 2.', waar: 'https://example.nl/x' }];
+
+test('verslag: views, verwacht naast werkelijk en eerlijk over wat niet gemeten is', () => {
+  const v = maakVerslag({ bezoek, maanden, maanddoel: 3000, per1000: 15, zelf });
+  assert.equal(v.onderwerp, 'Verslag ToeslagBuddy 20 januari 2027');
+  assert.match(v.tekst, /Vandaag \(tot 15:42\): 24 views van 4 bezoeken\. Voor januari 2027 zijn 667 bezoeken nodig\./);
+  assert.match(v.tekst, /december 2026: verwacht –, werkelijk niet gemeten/);
+  assert.match(v.tekst, /januari 2027: verwacht € 10, werkelijk € 2,50, bezoeken nodig 667, bezoeken 90, achter \(loopt\)/);
+  assert.match(v.tekst, /december 2027: verwacht € 3\.000, werkelijk –, bezoeken nodig 200\.000, bezoeken –, komt nog/);
+  assert.match(v.tekst, /geen voorspelling/);
+  assert.match(v.html, /1\.174/);
+  assert.match(v.html, /Koppel &lt;Bing&gt;/);
+  assert.doesNotMatch(v.html, /<Bing>|undefined|NaN|null/);
+  assert.doesNotMatch(v.tekst, /undefined|NaN|null/);
+});
+
+test('verslag: alleen naar het eigen adres, zonder afmeldkop, en het log noemt geen cijfers', async () => {
+  let body;
+  const stuur = maakVerstuurder('sleutel', async (_, o) => { body = JSON.parse(o.body); return { ok: true }; });
+  assert.equal(ADRES, 'info@toeslagbuddy.nl');
+  await stuur({ adres: ADRES, onderwerp: 'x', tekst: 't', html: '<p>t</p>', tags: ['verslag'] });
+  assert.deepEqual([body.to, body.htmlContent, body.headers, body.tags], [[{ email: ADRES }], '<p>t</p>', undefined, ['verslag']]);
+  const code = readFileSync(new URL('../agents/verslag.js', import.meta.url), 'utf8');
+  assert.deepEqual([...code.matchAll(/console\.\w+\((.*?)\);/g)].map((m) => m[1]), ['`Verslag aan de eigenaar: ${uit}`', "'Verslag aan de eigenaar: mislukt'"]);
+});
+
+test('verslag: hoogstens één keer per dag', async () => {
+  let n = 0;
+  const opslag = { geheugen: async (k, a) => (k === 'verslag' ? { dag: '2027-01-20' } : a) };
+  assert.equal(await stuurVerslag({ opslag, verstuur: async () => { n++; return 'ok'; }, nu: new Date('2027-01-20T09:00:00Z') }), 'vandaag al gestuurd');
+  assert.equal(await stuurVerslag({ opslag, verstuur: null, nu: new Date() }), 'geen mailsleutel');
+  assert.equal(n, 0);
+});

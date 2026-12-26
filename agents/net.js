@@ -15,11 +15,11 @@ export async function haal(url, { ms = 20000, max = 3e6 } = {}) {
 /** Mail via Brevo: platte tekst, namens de eigenaar, met een afmeldkop voor mailprogramma's. */
 export function maakVerstuurder(sleutel, haalFn = fetch) {
   if (!sleutel) return null;
-  return async ({ adres, onderwerp, tekst, afmelden }) => {
+  return async ({ adres, onderwerp, tekst, html, afmelden, tags = ['organisaties'] }) => {
     try {
       const r = await haalFn('https://api.brevo.com/v3/smtp/email', {
         method: 'POST', headers: { 'api-key': sleutel, 'content-type': 'application/json', accept: 'application/json' }, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({ sender: { name: 'Peter Bos (ToeslagBuddy)', email: 'info@toeslagbuddy.nl' }, replyTo: { email: 'info@toeslagbuddy.nl' }, to: [{ email: adres }], subject: onderwerp, textContent: tekst, headers: { 'List-Unsubscribe': `<${afmelden}>` }, tags: ['organisaties'] }),
+        body: JSON.stringify({ sender: { name: 'Peter Bos (ToeslagBuddy)', email: 'info@toeslagbuddy.nl' }, replyTo: { email: 'info@toeslagbuddy.nl' }, to: [{ email: adres }], subject: onderwerp, textContent: tekst, ...(html ? { htmlContent: html } : {}), ...(afmelden ? { headers: { 'List-Unsubscribe': `<${afmelden}>` } } : {}), tags }),
       });
       return r.ok ? 'ok' : 'geweigerd';
     } catch { return 'onzeker'; }
