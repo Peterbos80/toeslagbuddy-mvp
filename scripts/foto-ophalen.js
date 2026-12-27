@@ -1,5 +1,5 @@
 // Maakt van de gekozen foto's de bestanden voor de site (public/foto/):
-//   git fetch origin foto-gemaakt && git archive FETCH_HEAD | tar -x -C <map>
+//   git fetch origin foto-gemaakt-<nummer van de run> && git archive FETCH_HEAD | tar -x -C <map>
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map>     alle opdrachten met "gekozen"
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map> --vel vel.jpg   overzicht om te beoordelen
 // Per foto: 960 en 480 breed (3:2) voor de pagina, 1200×675 en 1080×1350 (jpg) om te delen.
