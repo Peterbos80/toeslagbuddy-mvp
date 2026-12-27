@@ -81,7 +81,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 16
       matrix:
         taak: ${{ fromJSON(needs.lijst.outputs.taken) }}
     steps:
@@ -124,7 +124,7 @@ jobs:
           path: uit
   bewaren:
     needs: maken
-    if: always() && needs.maken.result != 'cancelled'
+    if: always() && contains(fromJSON('["success","failure"]'), needs.maken.result)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v8
