@@ -1521,10 +1521,10 @@ main .rd-rij, main .rd-eerst { max-width: none; }
 .hero-thuis { --lucht-blok: clamp(64px, 8.5vw, 112px); padding: 36px 0 0; }
 .hero-thuis h1 { margin: 0 0 12px; font-size: clamp(2rem, 4.75vw, 3.35rem); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 .hero-thuis .intro { margin: 0; max-width: none; text-wrap: pretty; }
-.tafel { display: block; margin: 22px 0 0; }
-.tafel img { display: block; width: 100%; height: clamp(300px, 29vw, 430px); object-fit: cover; object-position: center 25%; border-radius: var(--radius-l); background: var(--lucht); }
+.tafel { display: block; margin: 20px 0 0; }
+.tafel img { display: block; width: 100%; height: clamp(300px, 29vw, 400px); object-fit: cover; object-position: center 58%; border-radius: var(--radius-l); background: var(--lucht); }
 .hero-check { position: relative; width: min(1040px, calc(100% - 48px)); margin: 0 auto; }
-.tafel + .hero-check { margin-top: -148px; }
+.tafel + .hero-check { margin-top: -128px; }
 .hero:not(:has(.tafel)) .hero-check { margin-top: 26px; }
 .hero-check .snelcheck { display: block; margin: 0; }
 .hero-check .sc-vragen { padding: 20px 30px 24px; }
@@ -1661,7 +1661,8 @@ main .rd-rij, main .rd-eerst { max-width: none; }
 @media (min-width: 800px) { .klopt-lijst { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Lage laptopschermen: de vragen horen meteen in beeld te staan */
-@media (min-width: 900px) and (max-height: 740px) { .hero-thuis { padding-top: 24px; } .tafel { margin-top: 16px; } .tafel img { height: 270px; } }
+@media (min-width: 900px) and (max-height: 740px) { .hero-thuis { padding-top: 24px; } .tafel { margin-top: 16px; } .tafel img { height: 270px; object-position: center 34%; } }
+@media (min-width: 701px) and (max-width: 899px) { .tafel + .hero-check { margin-top: -84px; } }
 @media (max-width: 899px) {
   .hero-check, .hero-meer { width: 100%; }
   .hero-check .sc-vragen { padding: 20px; }
