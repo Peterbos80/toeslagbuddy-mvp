@@ -4,7 +4,7 @@
 // toetsen door een jurist (docs/compliance-checklist.md).
 import { metAi, metFotoLezer } from './briefbuddy-blok.js';
 import { JAAR } from '../calc/params.js';
-import { videoMakers } from './layout.js';
+import { videoMakers, stemModellen } from './layout.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const VERSIE_JURIDISCH = '24 december 2026';
@@ -230,7 +230,7 @@ ${gegevensLijst(config)}
 <ul>
 <li>De persona’s die je uitkomst uitleggen, zijn <strong>fictief</strong>. De getekende persona wordt op je eigen apparaat gemaakt.</li>
 <li>Realistische video’s zijn gemaakt met AI (HeyGen). Ze hebben altijd een zichtbaar label ‘AI-gegenereerde video · fictief persoon’.</li>
-<li>De stem in de uitlegvideo’s is een <strong>computerstem</strong>, geen echt persoon. We maken hem met het open Nederlandse spraakmodel <a href="https://github.com/pevers/parkiet" rel="noopener nofollow">Parkiet</a> van Peter Evers (licentie RAIL-M). De teksten schrijven en controleren we zelf.</li>
+<li>De stem in de uitlegvideo’s is een <strong>computerstem</strong>, geen echt persoon. We maken hem met het open spraakmodel ${stemModellen()}. De teksten schrijven en controleren we zelf.</li>
 ${metFotoLezer() ? '<li>BriefBuddy leest een foto van je brief met het open programma <a href="https://github.com/naptha/tesseract.js" rel="noopener nofollow">Tesseract</a> (licentie Apache 2.0). Dat draait op je eigen apparaat.</li>\n' : ''}<li>De foto’s van mensen zijn gemaakt met een open AI-model. Deze mensen bestaan niet.</li>
 <li>Bij het schrijven van teksten en code gebruiken we AI-hulpmiddelen. Rekenregels en bedragen controleren we zelf, met tests.</li>
 ${metAi() ? '<li>BriefBuddy kan je eigen verhaal netjes laten opschrijven door een AI-model (een open model van Google of Mistral, bij Cloudflare). Alleen als je daarvoor kiest. We controleren of het model niets verzint, en jij leest het na. De regels en termijnen in de brief komen niet van AI.</li>\n' : ''}<li>Helder, onze vraagbaak, is geen AI-model. Hij zoekt het antwoord op in onze eigen gecontroleerde teksten en rekent met onze rekenhulpen.</li>

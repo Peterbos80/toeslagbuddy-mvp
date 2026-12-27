@@ -71,3 +71,13 @@ test('bij het maken van een video is er geen terugval op een robotstem', () => {
   const maken = readFileSync(new URL('../.github/workflows/uitlegvideos.yml', import.meta.url), 'utf8');
   assert.doesNotMatch(maken, /piper|chatterbox/i);
 });
+
+test('de colofon noemt het spraakmodel dat echt in de video’s zit', () => {
+  const m = JSON.parse(readFileSync(new URL('../public/video/uitleg/manifest.json', import.meta.url), 'utf8'));
+  const html = readFileSync(new URL('../dist/colofon/index.html', import.meta.url), 'utf8');
+  const naam = { voxcpm2: 'VoxCPM2', parkiet: 'Parkiet' };
+  for (const [k, titel] of Object.entries(naam)) {
+    const gebruikt = Object.values(m).some((v) => String(v.stem || '').startsWith(`${k}-`));
+    assert.equal(html.includes(`>${titel}</a>`), gebruikt, titel);
+  }
+});

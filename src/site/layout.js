@@ -218,6 +218,17 @@ export function uitlegVideo(id, { kop = '' } = {}) {
 }
 
 // De makers van de stockbeelden in de video's, één keer, voor het colofon
+// Welk spraakmodel spreekt de video's in? Uit het manifest, dus altijd wat er echt in zit
+const MODELLEN = {
+  voxcpm2: '<a href="https://github.com/OpenBMB/VoxCPM" rel="noopener nofollow">VoxCPM2</a> van OpenBMB (licentie Apache 2.0)',
+  parkiet: '<a href="https://github.com/pevers/parkiet" rel="noopener nofollow">Parkiet</a> van Peter Evers (licentie RAIL-M)',
+};
+export function stemModellen() {
+  uitlegVideo('');
+  const namen = [...new Set(Object.values(uitlegManifest || {}).map((v) => String(v.stem || '').split('-')[0]).filter((n) => MODELLEN[n]))];
+  return namen.map((n) => MODELLEN[n]).join(' en ');
+}
+
 export function videoMakers() {
   uitlegVideo('');
   const uit = new Map();
