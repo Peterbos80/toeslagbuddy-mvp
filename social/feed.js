@@ -2,11 +2,19 @@
 // item als foto met tekst op de pagina. Zo is geen eigen, door Meta gecontroleerde app nodig.
 // De hele tekst staat in <title>: dat is platte tekst en wordt letterlijk overgenomen.
 import { voorFacebook } from './meta.js';
+import { paginaVoorPost } from './pagina-bij.js';
 
 const x = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-export const fbTekst = (post) => voorFacebook(post.caption)
+const SITE = 'https://www.toeslagbuddy.nl';
+// Facebook klapt lange teksten in na een paar regels. De link staat daarom direct onder de eerste
+// regel, met https erbij zodat hij altijd aanklikbaar is, en gaat naar de pagina over dit onderwerp.
+const metLink = (tekst, post) => { const { pad, knop } = paginaVoorPost(post), i = tekst.indexOf('\n'); const kop = i < 0 ? tekst : tekst.slice(0, i); return `${kop}\n\n👉 ${knop}: ${SITE}${pad}${tekst.slice(kop.length).replace(/👉 /g, '')}`; };
+export const fbTekst = (post) => metLink(voorFacebook(post.caption), post)
   .replace(/Uitleg in gewone taal, met ondertitels\. Meer weten of het zelf uitrekenen\? www\.toeslagbuddy\.nl\./, 'Bekijk de korte uitlegvideo op www.toeslagbuddy.nl, of reken het meteen uit.');
+
+/** Adres achter het bericht: bij een linkbericht is de hele kaart aanklikbaar. ref=facebook telt mee in de eigen teller. */
+export const fbLink = (post, url, id) => `${url}${paginaVoorPost(post).pad}?ref=facebook&bericht=${id}`;
 
 export const fbBeeld = (post, url) => `${url}/social/${post.id}/facebook.jpg`;
 
@@ -20,7 +28,7 @@ export const inFeed = (post) => post.type !== 'video' || Math.floor(Date.parse(`
 const START = '2026-12-28';
 // Naar voren gehaald op 27 december 2026: de proef van de hele keten, en de deadline van
 // 31 december zodat mensen nog een paar dagen hebben. Zelfde guid, dus nooit dubbel.
-const EERDER = { 'mening-vanzelf-2027-01-02': '2026-12-30T05:00:00Z', 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T18:00:00Z' };
+const EERDER = { 'seizoen-overstappen-2026-2026-12-29': '2026-12-28T05:00:00Z', 'mening-vanzelf-2027-01-02': '2026-12-30T05:00:00Z', 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T18:00:00Z' };
 // Verbeterde versie van een bericht dat verkeerd op de pagina kwam (tekst op de foto afgesneden):
 // een nieuwe guid, zodat de koppeldienst hem nog één keer plaatst.
 const VERSIE = { 'seizoen-31december-2026-2026-12-30': '-b' };
@@ -76,7 +84,7 @@ export function facebookFeed(posts, { url, nu = Date.now() }) {
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>ToeslagBuddy op Facebook</title><link>${url}/</link><description>Berichten voor de Facebook-pagina</description><language>nl</language>
 ${items.map((p) => {
     const beeld = fbBeeld(p, url), id = sleutel(p) + (VERSIE[sleutel(p)] || '');
-    return `<item><title>${x(fbTekst(p))}</title><link>${url}/?bericht=${x(id)}</link><guid isPermaLink="false">${x(id)}</guid><pubDate>${new Date(moment(p)).toUTCString()}</pubDate><description>${x(`<img src="${beeld}">`)}</description><enclosure url="${beeld}" type="image/jpeg" length="0"/><media:content url="${beeld}" medium="image"/></item>`;
+    return `<item><title>${x(fbTekst(p))}</title><link>${x(fbLink(p, url, id))}</link><guid isPermaLink="false">${x(id)}</guid><pubDate>${new Date(moment(p)).toUTCString()}</pubDate><description>${x(`<img src="${beeld}">`)}</description><enclosure url="${beeld}" type="image/jpeg" length="0"/><media:content url="${beeld}" medium="image"/></item>`;
   }).join('\n')}
 </channel></rss>
 `;

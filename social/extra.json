@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "datum": "2026-12-29",
+  "id": "seizoen-overstappen-2026",
+  "slides": [
+   {
+    "soort": "haak",
+    "titel": "Nog tot en met 31 december: overstappen van zorgverzekering",
+    "sub": "In 3 stappen geregeld"
+   },
+   {
+    "soort": "tekst",
+    "titel": "Zo pak je het aan",
+    "lijst": [
+     "Kijk welke aanvullende zorg je echt gebruikt",
+     "Vergelijk de premie voor 2027",
+     "Sluit de nieuwe verzekering uiterlijk 31 december af"
+    ]
+   },
+   {
+    "soort": "tekst",
+    "titel": "En je zorgtoeslag?",
+    "lijst": [
+     "Die verandert niet door een overstap",
+     "Hij hangt af van je inkomen",
+     "Kijk meteen of je er recht op hebt"
+    ]
+   },
+   {
+    "soort": "cta",
+    "titel": "Stappenplan in gewone taal",
+    "sub": "Gratis, zonder account",
+    "knop": "toeslagbuddy.nl"
+   }
+  ],
+  "caption": "Overstappen van zorgverzekering? Dat kan nog tot en met 31 december. 🩺\n\nWat verzekerd is in de basisverzekering, is overal hetzelfde. De premie verschilt wel. Je zorgtoeslag verandert niet door een overstap: die hangt af van je inkomen.\n\n1️⃣ Kijk welke aanvullende zorg je echt gebruikt\n2️⃣ Vergelijk de premie voor 2027\n3️⃣ Sluit de nieuwe verzekering uiterlijk 31 december af\n\nKen jij iemand die dit nog wil regelen? Stuur het door. 👇\n\n👉 Stappenplan en zorgtoeslag-check via de link in bio.\n\n#zorgverzekering #overstappen #zorgtoeslag #toeslagbuddy"
+ }
+]

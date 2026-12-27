@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { kalender } from '../social/content.js';
 import { fotoVoorPost } from '../social/foto-bij.js';
 import { MENINGEN } from '../social/meningen.js';
+import { ALLE_PAGINAS, paginaVoorPost } from '../social/pagina-bij.js';
+import { bronVan } from '../public/js/teller.js';
 import { feedFouten, facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, nietGeplaatst, PER_MAAND } from '../social/feed.js';
 
 const url = 'https://www.toeslagbuddy.nl';
@@ -21,7 +23,7 @@ test('Facebook-feed: alleen berichten sinds de start en tot en met vandaag, nieu
   const nu = Date.parse('2027-02-01T05:15:00Z');
   const xml = facebookFeed(posts, { url, nu });
   for (const [, t] of xml.matchAll(/<pubDate>([^<]+)</g)) assert.ok(Date.parse(t) <= nu, t);
-  const links = [...xml.matchAll(/<link>([^<]+\?bericht=[^<]+)</g)].map((m) => m[1]);
+  const links = [...xml.matchAll(/<link>([^<]+\?ref=facebook&amp;bericht=[^<]+)</g)].map((m) => m[1]);
   assert.equal(new Set(links).size, 10, 'elk bericht heeft een eigen adres');
   assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;)/);
 });
@@ -99,4 +101,25 @@ test('feed: zonder sleutel van Meta controleren of IFTTT elk bericht en elke fot
 test('toon: ook de berichten van de wekelijkse agent zijn zakelijk en wijzen geen schuldige aan', () => {
   const extra = JSON.parse(readFileSync(new URL('../social/extra.json', import.meta.url), 'utf8'));
   for (const p of extra) assert.doesNotMatch(JSON.stringify(p), /\b(VVD|PVV|CDA|D66|GroenLinks|PvdA|BBB|NSC|FvD|JA21|ChristenUnie|SGP)\b|Den Haag|kapot|belachelijk|schande/i, p.id);
+});
+
+test('doorklikken: elk bericht linkt bovenaan naar de pagina over dat onderwerp, en die pagina bestaat', () => {
+  const alle = [...posts, ...MENINGEN, { id: 'nieuw-van-de-agent', type: 'extra', caption: 'Kop\n\nTekst. Link in bio.', slides: [{ titel: 'Kop' }] }];
+  for (const p of alle) {
+    const { pad, knop } = paginaVoorPost(p), regels = fbTekst(p).split('\n').filter(Boolean);
+    assert.equal(regels[1], `👉 ${knop}: https://www.toeslagbuddy.nl${pad}`, p.id);
+    assert.equal(fbTekst(p).split('👉').length, 2, `${p.id}: één pijl, dus één duidelijke volgende stap`);
+  }
+  for (const p of posts) assert.ok(p.type === 'extra' || paginaVoorPost(p).pad !== '/', p.id);
+  if (existsSync(new URL('../dist/index.html', import.meta.url))) for (const pad of ALLE_PAGINAS) {
+    const html = readFileSync(new URL(`../dist${pad}index.html`, import.meta.url), 'utf8');
+    assert.match(html, /property="og:image" content="https:\/\/www\.toeslagbuddy\.nl\/[^"]+\.(jpg|png)"/, `${pad} heeft een beeld voor de linkkaart`);
+    assert.doesNotMatch(html, /http-equiv="refresh"/, `${pad} is geen doorverwijzing`);
+  }
+  assert.equal(bronVan({ verwijzer: '', zoek: '?ref=facebook&bericht=x', host: 'www.toeslagbuddy.nl' }), 'facebook');
+});
+
+test('kalender: een extra bericht op een vrije dag komt erbij, op volgorde', () => {
+  const k = kalender('2026-10-05', { van: '2026-12-28', tot: '2027-01-02', url, extra: [{ datum: '2026-12-29', id: 'los', slides: [], caption: 'x' }, { datum: '2027-02-02', id: 'later', slides: [], caption: 'x' }] });
+  assert.deepEqual(k.map((p) => p.datum), ['2026-12-28', '2026-12-29', '2026-12-30', '2027-01-01', '2027-01-02']);
 });

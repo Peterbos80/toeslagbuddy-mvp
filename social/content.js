@@ -243,12 +243,16 @@ export function kalender(startDatum, opties = {}) {
   const f = feiten();
   const maxRekenvoorbeelden = personas.length * INKOMEN_VARIANT.length;
   const extraOp = new Map(extra.map((e) => [e.datum, e]));
+  // Een extra bericht op een dag zonder vast bericht komt er gewoon bij
+  const los = extra.filter((e) => ![1, 3, 5, 6].includes(new Date(`${e.datum}T12:00:00Z`).getUTCDay()) && e.datum >= van.toISOString().slice(0, 10) && e.datum <= tot.toISOString().slice(0, 10))
+    .map((e) => ({ type: 'extra', ...e, tijd: '19:00' }));
   const posts = [];
+  const klaar = () => [...posts, ...los].sort((a, b) => a.datum.localeCompare(b.datum));
   const eersteWeek = Math.max(0, Math.floor((van - start) / (7 * dagMs)));
   for (let w = eersteWeek; ; w++) {
     for (const [dag, soort, n] of [[0, 'persona', 0], [2, 'feit', 0], [4, 'video', 0], [5, 'persona', 1]]) {
       const datum = new Date(start.getTime() + (w * 7 + dag) * dagMs);
-      if (datum > tot) return posts;
+      if (datum > tot) return klaar();
       if (datum < van) continue;
       const iso = datum.toISOString().slice(0, 10);
       let post;
