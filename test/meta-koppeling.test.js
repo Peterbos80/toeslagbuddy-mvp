@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { koppeling, verslag } from '../social/meta.js';
+
+const nep = (antwoorden) => async (url, o) => {
+  assert.ok(!url.includes('geheim'), 'het token staat nooit in een adres');
+  assert.match(o.headers.Authorization, /^Bearer /);
+  const [status, d] = antwoorden[url.includes('/me/accounts') ? 'accounts' : 'me'];
+  return new Response(JSON.stringify(d), { status });
+};
+const insta = { id: '178', username: 'toeslagbuddy' };
+
+test('één sleutel van de pagina is genoeg voor Facebook en Instagram', async () => {
+  const k = await koppeling({ FB_PAGE_TOKEN: ' geheim ' }, nep({ me: [200, { id: '61', name: 'Toeslagbuddy', instagram_business_account: insta }] }));
+  assert.deepEqual([k.pagina, k.instagram], [{ id: '61', naam: 'Toeslagbuddy', token: 'geheim' }, { id: '178', naam: 'toeslagbuddy', token: 'geheim' }]);
+  assert.ok(!verslag(k).join().includes('geheim'));
+  const zonder = await koppeling({ FB_PAGE_TOKEN: 'geheim' }, nep({ me: [200, { id: '61', name: 'Toeslagbuddy' }] }));
+  assert.equal(zonder.instagram, null);
+  assert.match(verslag(zonder).join('\n'), /✓ Facebook[\s\S]*– Instagram/);
+});
+
+test('token van een persoon: de pagina wordt gevonden, met waarschuwing', async () => {
+  const persoon = [400, { error: { code: 100, message: 'nonexisting field' } }];
+  const k = await koppeling({ FB_PAGE_TOKEN: 'geheim' }, nep({ me: persoon, accounts: [200, { data: [{ id: '1', name: 'Anders', access_token: 'a' }, { id: '61', name: 'Toeslagbuddy', access_token: 'p' }] }] }));
+  assert.equal(k.pagina.token, 'p');
+  assert.match(verslag(k).join('\n'), /60 dagen/);
+  assert.match((await koppeling({ FB_PAGE_TOKEN: 'geheim' }, nep({ me: persoon, accounts: [200, { data: [] }] }))).fout, /geen toegang/);
+});
+
+test('verlopen sleutel, geen sleutel en losse nummers van vroeger', async () => {
+  assert.match((await koppeling({ FB_PAGE_TOKEN: 'geheim' }, nep({ me: [400, { error: { code: 190, message: 'expired' } }] }))).fout, /verlopen/);
+  assert.match(verslag(await koppeling({}, null)).join('\n'), /ontbreekt/);
+  const oud = await koppeling({ FB_PAGE_ID: '61', FB_PAGE_TOKEN: 'geheim', IG_USER_ID: '178', IG_ACCESS_TOKEN: 'i' }, null);
+  assert.deepEqual([oud.pagina.id, oud.instagram.token], ['61', 'i']);
+});

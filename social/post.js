@@ -1,24 +1,29 @@
 // Plaatst de post(s) van vandaag uit dist/social/kalender.json op Instagram en
 // Facebook via de officiële Graph API van Meta (Content Publishing).
 //
-// Nodig (als GitHub-secrets of omgevingsvariabelen), zie docs/instagram.md:
-//   IG_USER_ID, IG_ACCESS_TOKEN   – Instagram-zakelijk account + token (instagram_content_publish)
-//   FB_PAGE_ID, FB_PAGE_TOKEN     – Facebook-pagina + paginatoken (pages_manage_posts)
+// Nodig: één GitHub-secret, FB_PAGE_TOKEN (het token van de Facebook-pagina), zie docs/instagram.md.
+// De nummers van de pagina en het gekoppelde Instagram-account zoekt social/meta.js op.
 // Ontbreekt een kanaal, dan wordt dat kanaal overgeslagen (proef: alleen tonen).
 // Video-posts (type 'video') gaan als Reel; de rest als carrousel/fotobericht.
 //
 //   node social/post.js                → post van vandaag (Europe/Amsterdam)
 //   node social/post.js --datum 2026-10-05
+//   node social/post.js --controle     → alleen kijken of de koppeling werkt, niets plaatsen
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { API as adres, koppeling, verslag } from './meta.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const API = `https://graph.facebook.com/${process.env.GRAPH_VERSION || 'v21.0'}`;
-const { IG_USER_ID, IG_ACCESS_TOKEN, FB_PAGE_ID, FB_PAGE_TOKEN } = process.env;
+const API = adres();
 const alleenProef = process.argv.includes('--proef');
-const metInstagram = !!(IG_USER_ID && IG_ACCESS_TOKEN) && !alleenProef;
-const metFacebook = !!(FB_PAGE_ID && FB_PAGE_TOKEN) && !alleenProef;
+const meta = await koppeling();
+for (const regel of verslag(meta)) console.log(regel);
+if (process.argv.includes('--controle')) process.exit(meta.fout ? 1 : 0);
+const metInstagram = !!meta.instagram && !alleenProef;
+const metFacebook = !!meta.pagina && !alleenProef;
+const { id: IG_USER_ID, token: IG_ACCESS_TOKEN } = meta.instagram || {};
+const { id: FB_PAGE_ID, token: FB_PAGE_TOKEN } = meta.pagina || {};
 const proef = !metInstagram && !metFacebook;
 
 const argDatum = process.argv.indexOf('--datum');
@@ -46,7 +51,7 @@ async function api(pad, params, token = IG_ACCESS_TOKEN) {
 
 async function wachtTotKlaar(id) {
   for (let i = 0; i < 60; i++) { // video's (Reels) hebben soms een paar minuten nodig
-    const res = await fetch(`${API}/${id}?fields=status_code&access_token=${IG_ACCESS_TOKEN}`);
+    const res = await fetch(`${API}/${id}?fields=status_code`, { headers: { Authorization: `Bearer ${IG_ACCESS_TOKEN}` } });
     const { status_code } = await res.json();
     if (status_code === 'FINISHED') return;
     if (status_code === 'ERROR') throw new Error(`Container ${id} gaf een fout`);
