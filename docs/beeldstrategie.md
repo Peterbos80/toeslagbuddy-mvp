@@ -27,9 +27,10 @@ Woorden in dit stuk: **aanname** (nog niet gemeten), **verwacht** (berekend uit 
 | Open beeldmodel Z-Image-Turbo (Apache 2.0, nagekeken in de log van `foto-maken.yml`) | Werkt op de gratis computers van GitHub, ongeveer een uur tot vijf kwartier per foto, 16 tegelijk | Ja |
 | Pixabay | Sleutel aanwezig, 235 foto's bekeken, niets gekozen (zie 5) | Ja |
 | Pexels | Geen sleutel | Ja, account nodig. Niet nodig zolang eigen foto's voldoen |
-| Instagram en Facebook | Ontbreekt: sleutels van Meta | Ja, eigenaar moet de app aanmaken |
+| Facebook | Werkt sinds 27 december: IFTTT plaatst elk bericht uit `/social/facebook.xml` met foto | Ja, tot ongeveer 16 berichten per maand |
+| Instagram | Ontbreekt nog: account en koppeling | Ja |
 | Pinterest | Ontbreekt, niet nodig: eerst zien of plaatjes gedeeld worden | Ja |
-| Google Search Console-cijfers | Ontbreekt: eigenaar moet koppelen | Ja. Pas dan zien we vertoningen in Google Afbeeldingen en Discover |
+| Google Search Console-cijfers | Gekoppeld op 27 december, nog geen cijfers | Ja. Daarmee zien we straks vertoningen in Google Afbeeldingen en Discover |
 
 ## 3. Doelgroepen, in volgorde van kans
 
