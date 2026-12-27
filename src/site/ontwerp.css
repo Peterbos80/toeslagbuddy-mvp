@@ -1488,6 +1488,9 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 .rd-uitslag > h3 { margin-top: 20px; font: 600 1.4rem/1.25 var(--font-kop); }
 .rd-welkom { padding: 16px 20px; border-radius: 16px; background: var(--goud-licht); }
 .rd-welkom p { margin: 0; }
+.rd-welkom p + p { margin-top: 10px; }
+.rd-anders { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.rd-anders .knop-licht { width: 100%; padding-inline: 10px; text-align: center; justify-content: center; }
 .rd-kop { display: grid; gap: 20px; align-items: center; padding: 26px 22px; border-radius: var(--radius-l); background: var(--lucht); }
 .rd-kop > div:last-child { display: none; }
 @media (min-width: 760px) { .rd-kop { grid-template-columns: minmax(0, 1fr) 230px; padding: 34px 38px; } .rd-kop > div:last-child { display: block; } }

@@ -118,9 +118,13 @@ const GROEP = [['ai', 'AI-zoekmachines', /^(chatgpt|perplexity|gemini|copilot|cl
 export const groepVan = (naam) => GROEP.find(([, , re]) => re.test(naam))?.[0] || 'overig';
 
 /** De ToeslagenRadar van begin tot eind, per vraag: waar stoppen mensen, en ontdekt iemand iets nieuws? */
-export function radarTrechter(paginas, daden) {
+export function radarTrechter(paginas, daden, kanaal = []) {
   const som = (l, f) => l.filter((r) => r.p === 'nu' && f(r)).reduce((a, r) => a + Number(r.n), 0);
   const d = (re) => som(daden, (r) => re.test(r.naam));
+  // Per kanaal alleen wie op de Radar zelf binnenkwam: onderweg onthouden we niets
+  const via = (soort) => GROEP.map(([id, naam]) => ({ id, naam, n: kanaal.filter((r) => r.pagina === soort && groepVan(r.naam) === id).reduce((a, r) => a + Number(r.n), 0) }));
+  const kansen = Object.fromEntries(via('/radar-kans/').map((g) => [g.id, g.n]));
+  const vanaf = {}; for (const r of daden) if (r.p === 'nu' && r.naam === 'funnel-naar-radar' && r.pagina !== '/toeslagenradar/') vanaf[r.pagina] = (vanaf[r.pagina] || 0) + Number(r.n);
   const begonnen = d(/^start-radar$/), klaar = d(/^radar-klaar$/);
   const stappen = [1, 2, 3, 4, 5, 6].map((n) => ({ vraag: n, door: d(new RegExp(`^radar-stap-${n}$`)) }));
   // Uitval per vraag, pas bij genoeg mensen: van wie er was, ging dit deel niet verder
@@ -128,8 +132,9 @@ export function radarTrechter(paginas, daden) {
   const grootste = uitval.filter((u) => u.weg !== null).sort((a, b) => b.weg - a.weg)[0] || null;
   return {
     bekeken: som(paginas, (r) => r.naam === '/toeslagenradar/'), begonnen, stappen, klaar, kans: d(/^radar-kans$/),
-    verder: d(/^radar-(verder|aanvraag)-/), terug: d(/^radar-terug$/), bewaard: d(/^radar-(bewaard|agenda)$/), gedeeld: d(/^radar-(gedeeld|gekopieerd)$/),
-    besparen: d(/^radar-verder-besparen$/), grootste, // de Radar zelf heeft geen partnerlinks; die staan op /besparen/
+    verder: d(/^radar-(verder|aanvraag)-/), terug: d(/^radar-terug$/), hercheck: d(/^radar-hercheck$/), bewaard: d(/^radar-(bewaard|agenda)$/), gedeeld: d(/^radar-(gedeeld|gekopieerd)$/),
+    besparen: d(/^radar-verder-besparen$/), kanalen: via('/radar-klaar/').filter((g) => g.n).map((g) => ({ naam: g.naam, klaar: g.n, kans: kansen[g.id] || 0 })),
+    vanaf: Object.entries(vanaf).map(([pagina, n]) => ({ pagina, n })).sort((a, b) => b.n - a.n).slice(0, 8), grootste, // de Radar zelf heeft geen partnerlinks; die staan op /besparen/
   };
 }
 
@@ -138,7 +143,7 @@ export async function bereik({ opslag, nu }) {
   const [paginas, bronnen, daden, kanaal, omzet] = [
     await s(`select naam, ${P} as p, sum(aantal)::int as n ${T} and soort = 'pagina' group by 1, 2`),
     await s(`select naam, ${P} as p, sum(aantal)::int as n ${T} and soort = 'bron' group by 1, 2`),
-    await s(`select naam, pagina, ${P} as p, sum(aantal)::int as n ${T} and soort = 'gebeurtenis' and (naam ~ '^(start-|partner-|agenda-|herinner|gelezen$|snelheid-|radar-)') group by 1, 2, 3`),
+    await s(`select naam, pagina, ${P} as p, sum(aantal)::int as n ${T} and soort = 'gebeurtenis' and (naam ~ '^(start-|partner-|agenda-|herinner|gelezen$|snelheid-|radar-|funnel-naar-radar$)') group by 1, 2, 3`),
     await s(`select naam, pagina, sum(aantal)::int as n from agents.teller where dag > current_date - 28 and soort = 'kanaal' group by 1, 2`),
     (await s(`select coalesce(sum(waarde) filter (where maat = 'commissie' and dag > current_date - 28), 0)::float as nu, coalesce(sum(waarde) filter (where maat = 'commissie' and dag <= current_date - 28), 0)::float as voor, coalesce(sum(waarde) filter (where maat = 'conversies' and dag > current_date - 28), 0)::int as conversies from agents.metingen where dag > current_date - 56`))[0],
   ];
@@ -162,7 +167,7 @@ export async function bereik({ opslag, nu }) {
     bereik: { vertoningen: zoekt('vertoningen'), bezoek, sites: sites.length, nieuweSites, social: paar(bronnen, (r) => groepVan(r.naam) === 'social') },
     vindbaar: { klikken: zoekt('klikken'), positie: z.google?.positie ?? null, top10: z.google || z.bing ? top10 : null, index: z.index ? { goed: z.index.goed, totaal: z.index.totaal, niet: z.index.niet.slice(0, 10) } : null, bingIndex: z.bing?.index?.aantal ?? null, ai: paar(bronnen, (r) => groepVan(r.naam) === 'ai'), aiGoogle: z.google?.ai ? { vertoningen: z.google.ai.vertoningen, klikken: z.google.ai.klikken } : null, controles: v.controles ? { goed: v.controles.filter((x) => x.ok).length, totaal: v.controles.length } : null },
     betrokken: { weergaven, perBezoek: bezoek.nu ? Math.round((weergaven.nu / bezoek.nu) * 10) / 10 : null, gelezen: paar(daden, (r) => r.naam === 'gelezen'), starten, terug: paar(bronnen, (r) => groepVan(r.naam) === 'terug'), agenda: paar(daden, (r) => r.naam.startsWith('agenda-')), snel: snelN >= 20 ? Math.round((snel.filter((r) => r.naam === 'snelheid-goed').reduce((a, r) => a + Number(r.n), 0) / snelN) * 100) / 100 : null },
-    radar: radarTrechter(paginas, daden),
+    radar: radarTrechter(paginas, daden, kanaal),
     commercieel: { partner, conversies: omzet.conversies, commissie: { nu: Math.round(omzet.nu * 100) / 100, voor: Math.round(omzet.voor * 100) / 100 }, perPagina },
     groepen, groeit, daalt, vragen, sites: [...new Set([...gezien, ...sites])].slice(-500), gepubliceerd: (v.gepubliceerd || []).filter((x) => x.dag > iso(nu - 7 * DAG)).map((x) => x.pagina), bijgewerkt: v.bijgewerkt || [], zelf: [...(v.zelf || []), ...ZELF_SLEUTELS.filter((x) => !z[x.bron]).map(({ bron, ...x }) => x)],
   };

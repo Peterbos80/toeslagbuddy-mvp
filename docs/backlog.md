@@ -172,6 +172,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B49 | **Bezoekers werven** ([kanalen, experimenten en checklist](bezoekerswerving.md)): Radar per vraag gemeten in /beheer/ en het weekrapport | opdracht eigenaar 27-12 | ✅ |
 | B50 | Kwijtschelding en bijzondere bijstand per gemeente op dezelfde manier | volgt uit B47 | wacht op de cijfers van B47 |
 | B51 | Radar in de huisstijl van een organisatie | volgt uit B45 | wacht op drie serieuze aanvragen |
+| B52 | Radar als kern, deel 2: blok met ingevulde situatie op 24 pagina's, hercontrole van alleen wat verandert, eerste knop na de snelle check, meten per kanaal en per pagina | opdracht eigenaar 27-12 | ✅ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

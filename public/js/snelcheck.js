@@ -43,8 +43,8 @@ if (blok) {
     window.tbMeet?.('snelcheck-klaar');
     uit.innerHTML = `<h3>${T.uitkomstKop}</h3>
 <ul class="sc-lijst">${lijst.map((r) => `<li class="sc-${r.kans}"><a href="${naar(T.urls[r.id])}"${doel}><span class="sc-naam">${T.namen[r.id]}</span><span class="sc-kans">${T.kans[r.kans]}</span>${nieuw}</a></li>`).join('')}</ul>
-<p><a class="knop" href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>${T.verder} →${nieuw}</a></p>
-${paginaTaal() === 'nl' ? `<p class="sc-radar"><a href="${naar('/toeslagenradar/')}"${doel} data-sc-radar>Of zoek alles op in de ToeslagenRadar${nieuw}</a></p>` : ''}
+${paginaTaal() === 'nl' ? `<p><a class="knop" href="${naar('/toeslagenradar/')}"${doel} data-sc-radar>Zoek alles op waar je recht op hebt →${nieuw}</a></p>
+<p class="sc-radar"><a href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>Of reken alleen je toeslagen uit${nieuw}</a></p>` : `<p><a class="knop" href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>${T.verder} →${nieuw}</a></p>`}
 <p class="sc-voet">${T.voet}</p>`;
   };
 

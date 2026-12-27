@@ -4,7 +4,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { radar, verschil, alsTekst, schoonAntwoorden, noodfondsVanaf, spaarKeuzes, ZEKERHEID, SPEELT, KRIJGT } from '../src/calc/radar.js';
 import { allesCheck } from '../src/calc/toeslagen.js';
+import { readFileSync } from 'node:fs';
 import { KANSEN } from '../src/calc/kansen.js';
+import { naarRadar, RADAR_PAGINAS } from '../src/site/radar-pages.js';
 
 const NU = new Date('2026-12-27T12:00:00Z');
 const GEZIN = { partner: false, leeftijd: 34, wonen: 'huur', kaleHuur: 680, kinderen: [4, 9], inkomen: 26000, spaargeld: 'laag', speelt: ['lang', 'energie'], krijgt: ['zorgtoeslag'] };
@@ -91,6 +93,18 @@ test('drempel voor het Noodfonds: hoger inkomen, hogere rekening nodig', () => {
   const laag = noodfondsVanaf({ volwassenen: 1, inkomenPerJaar: 20000 });
   const hoger = noodfondsVanaf({ volwassenen: 1, inkomenPerJaar: 28000 });
   assert.ok(laag > 0 && hoger >= laag);
+});
+
+test('elke pagina over geld leidt naar de Radar, precies één keer als blok', () => {
+  for (const pad of RADAR_PAGINAS) {
+    const h = readFileSync(new URL(`../dist${pad}index.html`, import.meta.url), 'utf8');
+    assert.equal(h.split('id="naar-radar"').length - 1, 1, pad);
+    const hash = new URLSearchParams((h.match(/href="\/toeslagenradar\/#([^"]+)"/)?.[1] || '').replace(/&amp;/g, '&'));
+    for (const x of (hash.get('speelt') || '').split(',').filter(Boolean)) assert.ok(SPEELT[x], `${pad}: ${x} bestaat niet in de Radar`);
+  }
+  assert.equal(naarRadar('/toeslagen-aow/', '<a class="knop" href="/toeslagenradar/">'), '', 'geen tweede knop');
+  assert.equal(naarRadar('/privacy/'), '');
+  assert.match(readFileSync(new URL('../dist/llms.txt', import.meta.url), 'utf8'), /## Begin hier: ToeslagenRadar[^\n]*\n+- \[[^\]]*\]\(https:\/\/www\.toeslagbuddy\.nl\/toeslagenradar\/\)/);
 });
 
 test('de spaargrenzen volgen het rekenjaar', () => {

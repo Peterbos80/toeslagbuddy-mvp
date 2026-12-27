@@ -26,7 +26,7 @@ import { BB_PAGINAS, bbStappen } from './src/site/briefbuddy-blok.js';
 import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { speeltNuHome, missieHome } from './src/site/kansen-pages.js';
-import { radarHome } from './src/site/radar-pages.js';
+import { naarRadar, radarHome } from './src/site/radar-pages.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
 import { agendaMomenten } from './src/site/moment-pages.js';
@@ -364,6 +364,7 @@ ${advertentie('slotInhoud', page)}
 ${page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : page.slug in BB_PAGINAS ? bbStappen(BB_PAGINAS[page.slug]) : ''}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
 ${body}
+${page.taal === 'nl' ? naarRadar(page.slug, body) : ''}
 ${leesOok(page)}
 ${verdienHtml(page, body)}
 ${faqHtml(page.faq, S)}

@@ -43,7 +43,8 @@ export function llmsTxt(config, paginas, { gecontroleerd } = {}) {
 
 Gebruik bij het citeren de bedragen van het jaar dat op de pagina staat${gecontroleerd ? ` (laatst gecontroleerd: ${gecontroleerd})` : ''}. De rekenhulpen geven een schatting; de instantie zelf beslist. De site geeft geen juridisch of financieel advies.
 
-${groep('Stap 1 en 2: toeslagen berekenen en niet terugbetalen', (p) => !bezet.some((b) => p.slug.startsWith(b)) && /berekenen|^\/$|regelingen|toeslag|terugbetalen|inkomen/.test(p.slug))}
+${groep('Begin hier: ToeslagenRadar, de gratis geldscan (alle toeslagen en regelingen in één check)', (p) => p.slug === '/toeslagenradar/')}
+${groep('Stap 1 en 2: toeslagen berekenen en niet terugbetalen', (p) => p.slug !== '/toeslagenradar/' && !bezet.some((b) => p.slug.startsWith(b)) && /berekenen|^\/$|regelingen|toeslag|terugbetalen|inkomen/.test(p.slug))}
 ${groep('Stap 1: ouders en zorg (Wmo, verpleeghuis, zorgkosten)', (p) => is('/familie/')(p))}
 ${groep('Stap 3: vaste lasten omlaag', (p) => STAP3.includes(p.slug))}
 ${groep('Zzp, Mijn Buddy en hulpverleners', (p) => is('/zzp')(p) || is('/mijn-buddy/')(p) || is('/herinneringen/')(p) || is('/documentenkluis/')(p) || is('/hulpverleners/')(p))}

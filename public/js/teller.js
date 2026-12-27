@@ -75,7 +75,7 @@ export function startTeller({ url, sleutel }, w = window) {
   };
   // Alleen op de pagina waar iemand binnenkomt weten we het kanaal; er wordt niets onthouden
   const kanaal = bronVan({ verwijzer: w.document.referrer, zoek: w.location.search, host: w.location.hostname, soort: w.performance.getEntriesByType?.('navigation')[0]?.type });
-  const daad = (e) => stuur({ p: pagina, e, ...(kanaal && /^(partner-|start-|code-gekopieerd$)/.test(e) ? { b: kanaal } : {}) });
+  const daad = (e) => stuur({ p: pagina, e, ...(kanaal && /^(partner-|start-|radar-klaar$|radar-kans$|code-gekopieerd$)/.test(e) ? { b: kanaal } : {}) });
   haakIn(w, (naam) => daad(naam.toLowerCase().replace(/[^a-z0-9/-]/g, '-').slice(0, 98)));
   const bekeken = () => {
     stuur({ p: pagina, ...(kanaal ? { b: kanaal, a: w.matchMedia('(max-width: 760px)').matches ? 'm' : 'c' } : {}) });

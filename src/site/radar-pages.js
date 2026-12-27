@@ -51,6 +51,43 @@ export const radarHome = `<section class="rd-band" aria-labelledby="rd-band-kop"
 <p class="rd-klein">Gratis, zonder account. Je antwoorden blijven op je apparaat.</p></div>
 </section>`;
 
+// Op elke pagina over geld of een regeling: de weg naar de Radar, met de situatie van die pagina
+// alvast ingevuld. Wat achter # staat, blijft in de browser en gaat niet mee naar een server.
+const RADAR_OP = {
+  '/toeslagen-aanvragen/': ['Weet je al wat je kunt aanvragen?', 'Je ziet per toeslag het bedrag, de papieren en waar je hem aanvraagt.'],
+  '/samenwonen-toeslagen/': ['Wat krijgen jullie samen?', 'Samenwonen verandert je toeslagen. Zie in één keer wat er overblijft en wat erbij komt.', 'partner=ja'],
+  '/uit-elkaar-toeslagen/': ['Waar heb je nu alleen recht op?', 'Na een scheiding krijg je vaak meer toeslag. Zie alles wat bij je nieuwe situatie past.', 'partner=nee'],
+  '/toeslagpartner/': ['Reken alles door, met of zonder toeslagpartner', 'Je ziet meteen al je toeslagen, niet maar één.'],
+  '/toeslagen-alleenstaande-ouder/': ['Krijg je alles voor jou en je kinderen?', 'De Radar telt je toeslagen op en zoekt ook geld van je gemeente.', 'partner=nee&kinderen=1'],
+  '/toeslagen-aow/': ['Kijk ook naar de rest', 'Naast toeslagen zijn er de AIO-aanvulling, kwijtschelding en hulp van je gemeente.'],
+  '/toeslagen-student/': ['Waar heb jij als student recht op?', 'Zie je toeslagen in euro’s en wat je gemeente nog doet.', 'speelt=student'],
+  '/hoger-inkomen-toeslag/': ['Wat blijft er over als je meer verdient?', 'Vul je nieuwe inkomen in en zie al je toeslagen opnieuw.', 'speelt=inkomen'],
+  '/toetsingsinkomen/': ['Weet je je inkomen? Kijk wat je krijgt', 'Met dat ene bedrag zoekt de Radar al je toeslagen en regelingen op.'],
+  '/toeslag-terugbetalen/': ['Misschien laat je ergens anders geld liggen', 'Moet je terugbetalen? Kijk dan ook wat je nog níet krijgt.'],
+  '/uitbetaaldatum-toeslagen/': ['Krijg je alles waar je recht op hebt?', 'Kijk of er een toeslag of regeling bij hoort die je nu nog mist.'],
+  '/verhuizen-checklist/': ['Nieuw huis, andere toeslag', 'Een andere huur of gemeente verandert wat je krijgt. Reken het opnieuw uit.'],
+  '/noodfonds-energie/': ['Er is meer dan het Noodfonds', 'Kijk ook naar je toeslagen, kwijtschelding en hulp van je gemeente.', 'speelt=energie'],
+  '/warmterekening-niet-betalen/': ['Meer inkomen helpt ook', 'Kijk of je een toeslag of hulp van je gemeente mist.', 'speelt=energie,warmtenet'],
+  '/energie-besparen/': ['Hulp bij je energierekening', 'Zie of je toeslagen mist en welke hulp er voor je energiekosten is.', 'speelt=energie'],
+  '/energiesubsidie/': ['Zoek ook je andere regelingen op', 'De Radar zet subsidies, toeslagen en hulp van je gemeente in één lijst.', 'speelt=verbouwen&wonen=koop'],
+  '/laadpaal-vergoeding/': ['Zoek ook je andere regelingen op', 'De Radar zet vergoedingen, subsidies en toeslagen in één lijst.', 'speelt=laadpaal'],
+  '/einde-salderen-thuisbatterij/': ['Zoek ook je andere regelingen op', 'De Radar zet subsidies, toeslagen en hulp van je gemeente in één lijst.', 'speelt=zon'],
+  '/regelingen-gemeente/': ['Krijg je ook alles van het Rijk?', 'De Radar zet je gemeente en je toeslagen in één lijst, met bedragen.'],
+  '/individuele-inkomenstoeslag/': ['Al jaren weinig geld? Er is vaak meer', 'Kijk ook naar je toeslagen, kwijtschelding en bijzondere bijstand.', 'speelt=lang'],
+  '/eigen-risico-berekenen/': ['Betaal je veel aan zorg?', 'Kijk of je zorgtoeslag, belasting of hulp van je gemeente mist.', 'speelt=zorgkosten'],
+  '/brief-uitleggen/': ['Is je brief duidelijk? Kijk dan of je alles krijgt', 'Wie één regeling mist, mist er vaak meer.'],
+  '/brief-van-toeslagen/': ['Is je brief duidelijk? Kijk dan of je alles krijgt', 'Wie één regeling mist, mist er vaak meer.'],
+  '/besparen/': ['Minder betalen is de helft. Krijg je ook alles?', 'Kijk welke toeslagen en regelingen bij je passen.'],
+};
+export const RADAR_PAGINAS = Object.keys(RADAR_OP);
+export function naarRadar(slug, body = '') {
+  const r = RADAR_OP[slug];
+  // Heeft de pagina zelf al een knop naar de Radar, dan geen tweede
+  if (!r || /class="knop"[^>]*href="\/toeslagenradar\//.test(body)) return '';
+  return `<section class="naar-radar" aria-labelledby="naar-radar"><h2 id="naar-radar">${r[0]}</h2><p>${r[1]} Zes vragen, gratis en zonder account.</p>
+<p><a class="knop" href="/toeslagenradar/${r[2] ? `#${r[2].replace(/&/g, '&amp;')}` : ''}">Start de ToeslagenRadar</a></p></section>`;
+}
+
 export const radarPaginas = [
   {
     slug: '/toeslagenradar/',

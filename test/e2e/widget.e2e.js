@@ -16,7 +16,7 @@ test('widget: snelcheck werkt los, links naar ToeslagBuddy in nieuw tabblad, toe
     await p.locator('input[name=klasse][value="0"]').check({ force: true });
     await p.locator('input[name=huurt]').check({ force: true });
     await p.locator('.sc-lijst a').first().waitFor();
-    const links = await p.locator('.sc-lijst a, [data-sc-verder]').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.target]));
+    const links = await p.locator('.sc-lijst a, [data-sc-verder], [data-sc-radar]').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.target]));
     assert.ok(links.length >= 3);
     for (const [href, target] of links) {
       assert.match(href, /^https:\/\/www\.toeslagbuddy\.nl\/[^ ]*\?ref=widget/, href);

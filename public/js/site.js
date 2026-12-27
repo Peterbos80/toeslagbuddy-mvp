@@ -286,6 +286,7 @@ const STAPPEN = [
   ['[data-bu-ics], [data-bh-ics], [data-bm-ics], a[href*="calendar.google.com"]', 'agenda'],
   ['[data-sc-verder], a[href="#check"]', 'check-verder'],
   ['a[href^="/brief-uitleggen/"]', 'naar-briefbuddy'],
+  ['a[href^="/toeslagenradar/"]', 'naar-radar'],
 ];
 document.addEventListener('click', (e) => {
   for (const [sel, stap] of STAPPEN) if (e.target.closest(sel)) meet(stap);

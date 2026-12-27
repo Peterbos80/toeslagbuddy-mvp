@@ -14,6 +14,9 @@ const alle = (s, el = app) => [...el.querySelectorAll(s)];
 const geteld = new Set();
 const een = (naam, titel = 'ToeslagenRadar') => { if (!geteld.has(naam)) { geteld.add(naam); tel(naam, titel); } };
 
+// Wat er kan veranderen, en welke vragen daarbij horen. Bij een ander huishouden telt ook het inkomen anders.
+const ANDERS = { inkomen: ['Inkomen', [4]], huishouden: ['Huishouden', [1, 4]], woning: ['Huur of woning', [2]], kinderen: ['Kinderen', [3]] };
+
 function lees() {
   try {
     const d = JSON.parse(localStorage.getItem(SLEUTEL) || 'null');
@@ -36,6 +39,7 @@ if (app) {
   let gedaan = [];
   let bewaard = false;
   let uitslag = null;
+  let kort = null; // na 'Is er iets veranderd?': alleen deze vragen nog, dan meteen de uitslag
 
   const radio = (naam) => form.querySelector(`[name=${naam}]:checked`)?.value ?? null;
   const vinkjes = (naam) => alle(`[name=${naam}]:checked`, form).map((x) => x.value);
@@ -117,11 +121,11 @@ if (app) {
   function naar(n, focus = true) {
     stap = Math.min(N, Math.max(1, n));
     stappen.forEach((s, i) => { s.hidden = i + 1 !== stap; });
-    $('[data-voortgang]').hidden = false;
+    $('[data-voortgang]').hidden = !!kort;
     $('[data-nu]').textContent = stap;
     $('.rd-balk i').style.width = `${Math.round((stap / N) * 100)}%`;
-    $('[data-terug]').hidden = stap === 1;
-    $('[data-verder]').textContent = stap === N ? 'Bekijk mijn uitslag' : 'Volgende';
+    $('[data-terug]').hidden = stap === 1 || !!kort;
+    $('[data-verder]').textContent = stap === N || kort?.length === 0 ? 'Bekijk mijn uitslag' : 'Volgende';
     fout('');
     live();
     if (focus) { stappen[stap - 1].querySelector('h3').focus({ preventScroll: true }); const y = vragen.getBoundingClientRect().top; if (y < 0 || y > innerHeight * 0.6) vragen.scrollIntoView({ block: 'start' }); }
@@ -181,7 +185,8 @@ ${knoppen(x)}</div></details>${x.soort === 'let-op' ? '' : vink(x)}</li>`;
     const onder = u.gemist.perMaand ? `Dat is het deel dat je nu niet krijgt. Samen kun je ongeveer ${eur(u.totaal.perMaand)} per maand aan toeslagen en kinderbijslag krijgen.` : u.totaal.perMaand ? (open ? 'Dat zijn je toeslagen en kinderbijslag samen. Van de uitgerekende toeslagen mis je er geen.' : 'Dat zijn je toeslagen en kinderbijslag samen, uitgerekend met de officiële bedragen.') : 'Verandert je inkomen, je huur of je gezin? Doe de check dan opnieuw.';
     vragen.hidden = true;
     uit.innerHTML = `<div class="rd-uitslag">
-${welkom ? `<div class="rd-welkom"><p><strong>Welkom terug.</strong> Je vorige check was op ${datumNl(welkom.datum)}.${welkom.v?.jaar ? ` We rekenen nu met de bedragen van ${welkom.v.jaar}.` : ''}${welkom.v && Math.abs(welkom.v.perMaand) >= 1 ? ` Het totaal is ${eur(Math.abs(welkom.v.perMaand))} per maand ${welkom.v.perMaand > 0 ? 'hoger' : 'lager'} dan toen.` : ''}${welkom.v?.nieuw.length ? ` Nieuw in je lijst: ${welkom.v.nieuw.map(esc).join(', ')}.` : ''}</p><p>Klopt je situatie nog? <button type="button" class="rd-link" data-wijzig>Pas je antwoorden aan</button></p></div>` : ''}
+${welkom ? `<div class="rd-welkom"><p>${welkom.nu ? '<strong>Je uitslag is bijgewerkt.</strong>' : `<strong>Welkom terug.</strong> Je vorige check was op ${datumNl(welkom.datum)}.`}${welkom.v?.jaar ? ` We rekenen nu met de bedragen van ${welkom.v.jaar}.` : ''}${welkom.v && Math.abs(welkom.v.perMaand) >= 1 ? ` Het totaal is ${eur(Math.abs(welkom.v.perMaand))} per maand ${welkom.v.perMaand > 0 ? 'hoger' : 'lager'} dan ${welkom.nu ? 'eerst' : 'toen'}.` : welkom.nu ? ' Het bedrag blijft gelijk.' : ''}${welkom.v?.nieuw.length ? ` Nieuw in je lijst: ${welkom.v.nieuw.slice(0, 3).map(esc).join(', ')}${welkom.v.nieuw.length > 3 ? ` en nog ${welkom.v.nieuw.length - 3}` : ''}.` : ''}</p>${welkom.nu ? '<p>Krijg je al toeslag? Geef de verandering dan binnen 4 weken door in <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen<span class="skip"> (opent in nieuw tabblad)</span></a>. Zo hoef je later niets terug te betalen.</p>' : ''}
+<p id="rd-anders">${welkom.nu ? 'Is er nog iets veranderd?' : 'Is er iets veranderd?'} Pas alleen dat aan:</p><p class="rd-anders" role="group" aria-labelledby="rd-anders">${Object.entries(ANDERS).map(([k, [t]]) => `<button type="button" class="knop-licht" data-anders="${k}">${t}</button>`).join(' ')}</p></div>` : ''}
 <div class="rd-kop"><div><h3 class="rd-som" tabindex="-1" data-kop>${kop}</h3><p>${onder}</p>
 ${u.opvang ? `<p>Daarnaast ongeveer ${eur(u.opvang.perMaand)} per maand kinderopvangtoeslag. Dat geld is voor je opvangkosten.</p>` : ''}
 <p class="rd-tel">${Object.keys(ZEKERHEID).map((z) => [z, erbij.filter((x) => x.zeker === z).length]).filter(([, c]) => c).map(([z, c]) => `<span>${merk(z)} ${c}</span>`).join('')}</p>
@@ -237,6 +242,15 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
     e.preventDefault();
     if (!klopt()) return;
     een('start-radar');
+    if (kort) {
+      if (kort.length) { naar(kort.shift()); return; }
+      const v = uitslag && { ids: uitslag.items.map((x) => x.id), perMaand: uitslag.totaal.perMaand, jaar: uitslag.jaar };
+      kort = null;
+      een('radar-hercheck');
+      toonUitslag({ welkom: { nu: true, v: verschil(v, radar(antwoorden(), { lokaal: lok, feiten: bedragen })) } });
+      if (bewaard) slaOp();
+      return;
+    }
     if (stap < N) { een(`radar-stap-${stap}`); naar(stap + 1); return; }
     if (!(await zoekGemeente())) return;
     een(`radar-stap-${stap}`);
@@ -258,7 +272,7 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
     if (l) { een(l.dataset.verderId ? `radar-verder-${l.dataset.verderId}` : `radar-aanvraag-${l.dataset.aanvraagId}`); return; }
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.matches('[data-wijzig]')) { uit.innerHTML = ''; vragen.hidden = false; naar(1); } else if (b.matches('[data-bewaar]')) {
+    if (b.matches('[data-anders]')) { kort = [...ANDERS[b.dataset.anders][1]]; uit.innerHTML = ''; vragen.hidden = false; naar(kort.shift()); } else if (b.matches('[data-wijzig]')) { kort = null; uit.innerHTML = ''; vragen.hidden = false; naar(1); } else if (b.matches('[data-bewaar]')) {
       bewaard = slaOp();
       if (bewaard) een('radar-bewaard');
       bewaarVak(bewaard ? 'Bewaard. Je lijst staat nu op dit apparaat.' : 'Bewaren lukt niet. Misschien gebruik je een privévenster.');
@@ -316,11 +330,14 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
       toonUitslag({ welkom: { datum: vorige.datum || new Date().toISOString().slice(0, 10), v: verschil(vorige, radar(antwoorden(), { lokaal: lok, feiten: bedragen })) } });
     })();
   } else {
-    // Vanaf een gemeentepagina of uitlegpagina: /toeslagenradar/#gemeente=Zwolle&speelt=energie
+    // Vanaf een gemeentepagina of uitlegpagina: /toeslagenradar/#gemeente=Zwolle&speelt=energie&partner=nee&kinderen=1
     if (hash.get('gemeente')) form.elements.plaats.value = hash.get('gemeente').slice(0, 40);
     for (const x of (hash.get('speelt') || '').split(',')) { const el = form.querySelector(`[name=speelt][value="${x.replace(/[^a-z]/g, '')}"]`); if (el) el.checked = true; }
-    const w = form.querySelector(`[name=wonen][value="${(hash.get('wonen') || '').replace(/[^a-z]/g, '')}"]`);
-    if (w) w.checked = true;
+    for (const [vraag, naam] of [['wonen', 'wonen'], ['partner', 'partner'], ['kinderen', 'aantal']]) {
+      const x = form.querySelector(`[name=${naam}][value="${(hash.get(vraag) || '').replace(/[^a-z0-9]/g, '')}"]`);
+      if (x) x.checked = true;
+    }
+    toonVervolg();
     live();
   }
 }

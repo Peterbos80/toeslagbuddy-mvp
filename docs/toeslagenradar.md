@@ -42,8 +42,11 @@ De Radar belooft nooit dat je recht hebt. In de Radar staan geen partnerlinks; p
 | 3 | Uitslag met bedrag, zekerheid, volgende stap en officiële link | elke regel heeft een volgende stap | ✅ live |
 | 3b | Bedrag en inkomensgrens van je gemeente | uit de officiële regel gelezen, twijfel wordt weggelaten | ✅ gebouwd |
 | 4 | Pagina's per zoekvraag die naar de Radar leiden | zie hieronder | ✅ gebouwd |
+| 4b | Een passend blok naar de Radar op 24 pagina's over geld, met de situatie alvast ingevuld | elke pagina uit de lijst heeft er precies één (`test/radar.test.js`) | ✅ gebouwd |
+| 4c | De Radar als eerste knop na de snelle check, ook in de rekenhulp op andere sites; alleen rekenen blijft ernaast | antwoorden gaan mee | ✅ gebouwd |
 | 5 | Terugkomen: bewaren, agenda, melding als er iets nieuws is | alleen na eigen keuze | ✅ live |
 | 5b | Jaarlijkse Geldcheck: elk jaar op 5 januari een herinnering in de agenda en per mail, met de Radar als knop | dubbele aanmelding, afmeldlink | ✅ eerste keer 5 januari 2027 |
+| 5c | Is er iets veranderd? Alleen inkomen, huishouden, woning of kinderen opnieuw, met het verschil per maand en de tip om het binnen 4 weken door te geven | bewaarde lijst gaat mee | ✅ gebouwd |
 | 6 | Na de uitslag door naar `/besparen/`, waar de partners staan | geen partnerlinks in de Radar zelf, doorklik apart geteld | ✅ energie, internet en mobiel; voor zorgverzekeringen heeft geen van de twee netwerken een campagne |
 | 6b | Radar voor organisaties in hun huisstijl | pas na minstens drie serieuze aanvragen | wacht op vraag |
 
@@ -66,7 +69,29 @@ Elke dag geteld, zonder iemand te herkennen: bekeken, begonnen, door per vraag, 
 Dit staat in `/beheer/` onder *Groei* en elke maandag in het weekrapport. De agent noemt de vraag met de meeste uitval vanaf 30 mensen.
 Twee experimenten lopen vanaf 28 december: 60% maakt de Radar af, en 70% ontdekt een nieuwe kans (`data/agents/experimenten.json`).
 
-## 5. Grenzen
+Per kanaal tellen we wie op de Radar zelf binnenkwam, de uitslag zag en een nieuwe kans vond. Ook tellen we vanaf welke pagina mensen doorklikken naar de Radar.
+
+**Wat we bewust niet meten:** omzet per persoon of per Radar-gebruiker. Daarvoor zou je iemand moeten volgen tot bij de partner.
+Wel zichtbaar: hoeveel mensen vanuit de Radar doorgaan naar vaste lasten, en hoeveel er daar op een partner klikken.
+
+## 5. Omzet: wat is er nodig voor € 20.000 per jaar?
+
+De Radar is gratis en er staan geen partners in. Hij verdient indirect: meer bezoek, en een deel gaat door naar vaste lasten.
+**Alle getallen zijn aannames** uit `data/agents/economie.json`. De agent vervangt ze door metingen zodra er genoeg geteld is.
+
+| | Voorzichtig | Realistisch | Gunstig |
+|---|---|---|---|
+| Klikt op een partner | 1% | 2% | 4% |
+| Sluit daarna iets af | 2% | 4% | 6% |
+| Commissie per contract | € 15 | € 25 | € 40 |
+| Opbrengst per 1.000 bezoeken | € 1,44 | € 15 | € 73 |
+| **Bezoeken per maand, alleen met partners en advertenties** | 1,2 miljoen | 111.000 | 23.000 |
+| **Met betalende organisaties erbij** | – | 20 organisaties en 78.000 bezoeken | 35 organisaties, geen extra bezoek nodig |
+
+**Conclusie:** alleen partnerlinks vraagt heel veel bezoek. De kortste weg is bezoek via de Radar én organisaties die hem voor hun cliënten of klanten willen (fase 6b).
+Nog niemand heeft daarvoor betaald; dat blijft een aanname tot de eerste klant.
+
+## 6. Grenzen
 
 - Kinderbijslag 2027 is nog niet gepubliceerd; tot die tijd staat erbij dat het bedrag van 2026 is.
 - Niet elke gemeente schrijft het bedrag duidelijk op. Dan zegt de Radar dat, en verwijst naar de regel.

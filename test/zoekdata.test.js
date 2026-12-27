@@ -139,6 +139,11 @@ test('ToeslagenRadar: per vraag zichtbaar waar mensen stoppen, en pas een oordee
   const r = radarTrechter([d('/toeslagenradar/', 160), d('/', 500)], daden);
   assert.deepEqual([r.bekeken, r.begonnen, r.klaar, r.kans, r.verder, r.terug, r.besparen], [160, 100, 45, 40, 17, 3, 2]);
   assert.deepEqual(r.grootste, { vraag: 4, weg: 0.432 });
+  assert.deepEqual([r.kanalen, r.vanaf], [[], []], 'zonder tellingen geen verzonnen kanaal');
+  const k = radarTrechter([], [d('funnel-naar-radar', 6, { pagina: '/toeslagen-aow/' }), d('funnel-naar-radar', 14, { pagina: '/toeslagen-aanvragen/' }), d('funnel-naar-radar', 3), d('radar-hercheck', 2)],
+    [{ naam: 'google', pagina: '/radar-klaar/', n: 5 }, { naam: 'bing', pagina: '/radar-klaar/', n: 2 }, { naam: 'google', pagina: '/radar-kans/', n: 4 }, { naam: 'google', pagina: '/rekenhulp/', n: 50 }]);
+  assert.deepEqual(k.kanalen, [{ naam: 'Zoekmachines', klaar: 7, kans: 4 }]);
+  assert.deepEqual([k.vanaf, k.hercheck], [[{ pagina: '/toeslagen-aanvragen/', n: 14 }, { pagina: '/toeslagen-aow/', n: 6 }], 2]);
   assert.equal(radarTrechter([], [d('start-radar', 12), d('radar-stap-1', 3)]).grootste, null, 'twaalf mensen zegt nog niets');
   const b = { dagen: 60, vergelijken: true, bereik: { vertoningen: null, bezoek: { nu: 600, voor: 300 } }, vindbaar: { klikken: null, index: null, ai: { nu: 0, voor: 0 } }, commercieel: { partner: { nu: 0, voor: 0 }, conversies: 0, commissie: { nu: 0 } }, groepen: [], groeit: [], daalt: [], vragen: [], radar: r };
   assert.match(groei(b, []), /ToeslagenRadar: 100 begonnen, 45 klaar, 40 zagen een nieuwe kans, 17 gingen door .*vraag 4 \(43%\)/);
