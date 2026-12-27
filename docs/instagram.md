@@ -10,6 +10,8 @@
 
 **Facebook loopt via een feed (sinds 27 december 2026).** Meta laat de eigen app pas openbaar gaan na een verificatie als bedrijf of persoon. Daarom zet `social/render.js` elke dag het bericht van die dag in `https://www.toeslagbuddy.nl/social/facebook.xml` (`social/feed.js`), en plaatst de gratis dienst IFTTT het op de pagina: *RSS Feed → New feed item* en dan *Facebook Pages → Upload a photo from URL*, met `EntryImageUrl` als foto en `EntryTitle` als tekst. Een bericht kost 60 van de 1.000 gratis punten per maand; daarom staan er hoogstens 16 per maand in de feed (de uitlegvideo om de week). Wordt de app later wel openbaar, zet dan de GitHub-variabele `FACEBOOK_DIRECT` op `ja` en schakel IFTTT uit, anders komt alles dubbel.
 
+**Zo weten we dat een bericht echt is opgepikt.** Een item komt pas in de feed als zijn tijdstip voorbij is (05:00 UTC, vlak voor de dagelijkse publicatie); een datum in de toekomst komt nooit voor. Elk bericht heeft een vaste guid en een eigen adres, dus IFTTT plaatst het hoogstens één keer. Elke avond leest `instagram.yml` de laatste berichten op de pagina en vergelijkt die met de feed. Staat een bericht er na zes uur nog niet, dan wordt de run rood; de agents en de dagelijkse sessie zien dat. Eerst kijken op https://ifttt.com/activity. Blijft het stil: dezelfde feed werkt ook in Make.com (gratis).
+
 **Eenmalig door jou (gratis). Eén sleutel is genoeg: `FB_PAGE_TOKEN`**
 1. Maak een **Facebook-pagina** "ToeslagBuddy" (✅ 27 december 2026).
 2. Meld je aan als ontwikkelaar op <https://developers.facebook.com/async/registration/>.

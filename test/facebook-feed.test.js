@@ -2,18 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { kalender } from '../social/content.js';
-import { facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, PER_MAAND } from '../social/feed.js';
+import { facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, nietGeplaatst, PER_MAAND } from '../social/feed.js';
 
 const url = 'https://www.toeslagbuddy.nl';
 const posts = kalender('2026-10-05', { van: '2026-12-21', tot: '2027-06-30', url });
 
 test('Facebook-feed: alleen berichten sinds de start en tot en met vandaag, nieuwste eerst, elk maar één keer', () => {
-  const ids = (vandaag) => [...facebookFeed(posts, { url, vandaag }).matchAll(/<guid[^>]*>([^<]+)</g)].map((m) => m[1]);
-  assert.deepEqual(ids('2026-12-26'), []);
-  assert.deepEqual(ids('2026-12-27'), ['flex-2-2026-12-28'], 'de proef: het bericht van maandag staat er een dag eerder in');
-  assert.deepEqual(ids('2026-12-28'), ['flex-2-2026-12-28'], 'en komt maandag niet nog een keer');
-  assert.deepEqual(ids('2026-12-30'), ['seizoen-31december-2026-2026-12-30', 'flex-2-2026-12-28']);
-  const xml = facebookFeed(posts, { url, vandaag: '2027-02-01' });
+  const ids = (nu) => [...facebookFeed(posts, { url, nu: Date.parse(nu) }).matchAll(/<guid[^>]*>([^<]+)</g)].map((m) => m[1]);
+  const proef = 'flex-2-2026-12-28', deadline = 'seizoen-31december-2026-2026-12-30';
+  assert.deepEqual(ids('2026-12-26T12:00:00Z'), []);
+  assert.deepEqual(ids('2026-12-27T16:50:00Z'), [proef], 'de proef: het bericht van maandag staat er een dag eerder in');
+  assert.deepEqual(ids('2026-12-27T17:00:00Z'), [deadline, proef], 'de deadline van 31 december ook');
+  assert.deepEqual(ids('2026-12-30T12:00:00Z'), [deadline, proef], 'en ze komen niet nog een keer');
+  assert.deepEqual(ids('2027-01-01T04:59:00Z'), [deadline, proef], 'nog niet: het tijdstip ligt in de toekomst');
+  assert.equal(ids('2027-01-01T05:15:00Z')[0], 'video-toeslagen-2027-01-01', 'wel bij de dagelijkse publicatie');
+  const nu = Date.parse('2027-02-01T05:15:00Z');
+  const xml = facebookFeed(posts, { url, nu });
+  for (const [, t] of xml.matchAll(/<pubDate>([^<]+)</g)) assert.ok(Date.parse(t) <= nu, t);
   const links = [...xml.matchAll(/<link>([^<]+\?bericht=[^<]+)</g)].map((m) => m[1]);
   assert.equal(new Set(links).size, 10, 'elk bericht heeft een eigen adres');
   assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;)/);
@@ -34,4 +39,16 @@ test('Facebook-feed: elk bericht heeft een adres en een beeld, zonder Swipe of b
       assert.doesNotMatch(fbTekst(p), /met ondertitels/);
     } else assert.doesNotMatch(fbDia(p).sub || '', /swipe|→/i, p.id);
   }
+});
+
+test('Facebook: een bericht dat na zes uur niet op de pagina staat, valt op', () => {
+  const nu = (t) => Date.parse(t);
+  const ids = (l) => l.map((p) => p.id);
+  assert.deepEqual(ids(nietGeplaatst(posts, [], nu('2027-01-01T08:00:00Z'))).includes('video-toeslagen'), false, 'binnen de marge nog geen alarm');
+  assert.deepEqual(ids(nietGeplaatst(posts, [], nu('2027-01-01T17:00:00Z'))), ['video-toeslagen']);
+  const p = posts.find((x) => x.id === 'video-toeslagen' && x.datum === '2027-01-01');
+  assert.deepEqual(nietGeplaatst(posts, [{ tekst: fbTekst(p).split('\n')[0].slice(0, 90) }], nu('2027-01-01T17:00:00Z')), []);
+  assert.deepEqual(nietGeplaatst(posts, [{ tekst: fbTekst(p).replace(/\n+/g, ' ') }], nu('2027-01-01T17:00:00Z')), [], 'ook als de regels aan elkaar zijn geplakt');
+  assert.equal(nietGeplaatst(posts, [{ tekst: fbTekst(p), tijd: '2026-11-01T09:00:00+0000' }], nu('2027-01-01T17:00:00Z')).length, 1, 'een oud bericht met dezelfde tekst telt niet');
+  assert.equal(nietGeplaatst(posts, [{ tekst: '' }], nu('2027-01-01T17:00:00Z')).length, 1, 'een bericht zonder tekst (profielfoto) telt niet');
 });

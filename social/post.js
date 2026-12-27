@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nietGeplaatst } from './feed.js';
 import { API as adres, koppeling, laatsteBerichten, verslag, voorFacebook } from './meta.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,14 +20,21 @@ const API = adres();
 const alleenProef = process.argv.includes('--proef');
 const meta = await koppeling();
 for (const regel of verslag(meta)) console.log(regel);
-if (process.argv.includes('--controle')) {
-  if (meta.pagina) {
-    const b = await laatsteBerichten(meta.pagina).catch((e) => (console.log(`! Berichten lezen lukt niet: ${e.message}`), []));
-    console.log(`– ${b.length} bericht(en) op de pagina`);
-    for (const x of b) console.log(`– ${x.tijd} | foto: ${x.foto ? 'ja' : 'nee'} | ${x.regels} alinea's | openbaar: ${x.openbaar ? 'ja' : 'nee'} | ${x.tekst}`);
-  }
-  process.exit(meta.fout ? 1 : 0);
+// Staat alles uit de feed ook echt op de pagina? Zo niet, dan wordt deze run rood. De agents en
+// de dagelijkse sessie zien dat, zodat een stille storing bij de koppeldienst niet blijft liggen.
+const kalender = JSON.parse(readFileSync(join(ROOT, 'dist/social/kalender.json'), 'utf8'));
+async function controleerFacebook() {
+  if (!meta.pagina || process.env.FACEBOOK_DIRECT === 'ja') return;
+  const b = await laatsteBerichten(meta.pagina).catch((e) => (console.log(`! Berichten lezen lukt niet: ${e.message}`), null));
+  if (!b) { process.exitCode = 1; return; }
+  console.log(`– ${b.length} bericht(en) op de pagina`);
+  for (const x of b) console.log(`– ${x.tijd} | foto: ${x.foto ? 'ja' : 'nee'} | ${x.regels} alinea's | openbaar: ${x.openbaar ? 'ja' : 'nee'} | ${x.tekst}`);
+  const mist = nietGeplaatst(kalender, b);
+  for (const p of mist) console.log(`✗ Facebook: "${p.id}" van ${p.datum} staat in de feed maar niet op de pagina. Kijk op https://ifttt.com/activity`);
+  if (mist.length) process.exitCode = 1;
 }
+await controleerFacebook();
+if (process.argv.includes('--controle')) process.exit(meta.fout ? 1 : process.exitCode || 0);
 const metInstagram = !!meta.instagram && !alleenProef;
 // Zolang de app bij Meta niet openbaar is, ziet alleen de eigenaar wat we zo plaatsen. Daarom
 // loopt Facebook via de feed (social/feed.js) en pas met FACEBOOK_DIRECT=ja rechtstreeks.
@@ -41,10 +49,10 @@ const vandaag =
     ? process.argv[argDatum + 1]
     : new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date());
 
-const posts = JSON.parse(readFileSync(join(ROOT, 'dist/social/kalender.json'), 'utf8')).filter((p) => p.datum === vandaag);
+const posts = kalender.filter((p) => p.datum === vandaag);
 if (!posts.length) {
   console.log(`Geen post gepland voor ${vandaag}.`);
-  process.exit(0);
+  process.exit(process.exitCode || 0);
 }
 
 async function api(pad, params, token = IG_ACCESS_TOKEN) {

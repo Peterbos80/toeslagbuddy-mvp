@@ -35,7 +35,7 @@ const uniek = [...new Map(posts.filter((p) => p.slides.length).map((p) => [p.id,
 
 mkdirSync(UIT, { recursive: true });
 writeFileSync(join(UIT, 'kalender.json'), JSON.stringify(posts, null, 2));
-writeFileSync(join(UIT, 'facebook.xml'), facebookFeed(posts, { url: config.url, vandaag: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date()) }));
+writeFileSync(join(UIT, 'facebook.xml'), facebookFeed(posts, { url: config.url }));
 writeFileSync(join(UIT, 'updates.json'), JSON.stringify({ updates, tiktokScripts }, null, 2));
 
 // Overzicht om te lezen en te controleren (niet geïndexeerd)
