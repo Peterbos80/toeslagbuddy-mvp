@@ -225,23 +225,30 @@ export function herkenAfzender(tekst) {
   return best;
 }
 
+// Woorden vlak vóór een datum. Alleen een kale 'datum' of 'dagtekening' is de datum van de brief;
+// 'vervaldatum', 'geboortedatum' of 'ingangsdatum' is iets anders. Dit telt zwaar: de bezwaartermijn
+// loopt vanaf de datum van de brief. Bij twijfel dus geen datum, dan vragen we de lezer om te kijken.
+const vlakVoor = (t, d, n = 45) => t.slice(Math.max(0, d.pos - n), d.pos);
+const BRIEFDATUM = /(^|[^a-z])((brief|factuur|nota)?datum|dagtekening|verzonden op|(datum|dagtekening) (van )?(deze |de |het |dit )?(brief|besluit|beschikking|aanslag|verzending))\s*:?\s*$/;
+const ANDERE_DATUM = /([a-z]+datum|(geboorte|uiterste|verval|ingangs|betaal)[ -]?datum|geboren( op)?|vóór|voor|uiterlijk|vervalt|vanaf|sinds|per|periode|van|tot|met|t\/m|binnen|ingang|op)\s*(de datum van|de|het|op|van)?\s*:?\s*$/;
+const isBriefdatum = (t, d) => BRIEFDATUM.test(vlakVoor(t, d)) && !/(geboorte|uiterste|verval|ingangs|betaal)[ -]?datum\s*:?\s*$/.test(vlakVoor(t, d));
+
 // De uiterste datum: een datum vlak na 'vóór', 'uiterlijk', 'vervaldatum' enz.
 function betaaldatum(tekst, datums) {
   const t = normaal(tekst);
   for (const d of datums) {
-    const ervoor = t.slice(Math.max(0, d.pos - 45), d.pos);
-    if (/(vóór|voor|uiterlijk|uiterste|vervaldatum|vervalt op|betalen op|betaaldatum|binnen op)\s*(de datum van|de|het)?\s*:?\s*$|(vóór|voor|uiterlijk|vervaldatum)\b.{0,25}$/.test(ervoor)) return d.iso;
+    const ervoor = vlakVoor(t, d);
+    if (isBriefdatum(t, d)) continue;
+    if (/(vóór|voor|uiterlijk|uiterste|vervaldatum|vervalt op|betalen op|betaaldatum|binnen op)\s*(de datum van|de|het)?\s*:?\s*$/.test(ervoor)
+      || (/(vóór|voor|uiterlijk|vervaldatum)\b.{0,25}$/.test(ervoor) && !/(vanaf|sinds|per|periode|geboren|geboortedatum|ingangsdatum)\s*:?\s*$/.test(ervoor))) return d;
   }
   return null;
 }
 
-// De datum van de brief: na 'datum'/'dagtekening', anders de eerste datum
+// De datum van de brief: na 'datum'/'dagtekening', anders de eerste datum die nergens anders bij hoort
 function dagtekening(tekst, datums) {
   const t = normaal(tekst);
-  for (const d of datums) {
-    if (/(datum|dagtekening|verzonden op|datum brief|datum van deze brief)\s*:?\s*$/.test(t.slice(Math.max(0, d.pos - 30), d.pos))) return d.iso;
-  }
-  return datums[0]?.iso || null;
+  return (datums.find((d) => isBriefdatum(t, d)) || datums.find((d) => !ANDERE_DATUM.test(vlakVoor(t, d))))?.iso || null;
 }
 
 const toeslagSoort = (b) => ({
@@ -268,9 +275,12 @@ export function leesBrief(tekst, nu = new Date()) {
   const t = normaal(tekst);
   if (t.replace(/[^a-z]/g, '').length < 20) return { leeg: true };
   const afzender = herkenAfzender(t);
-  const datums = datumsIn(tekst);
+  const datums = datumsIn(t); // in dezelfde tekst zoeken als waarin we de woorden ervoor lezen
   const dag = dagtekening(tekst, datums);
-  const uiterst = betaaldatum(tekst, datums);
+  const laatst = betaaldatum(tekst, datums);
+  const uiterst = laatst?.iso || null;
+  // Staat er bij de uiterste datum iets over betalen, dan hoort die er ook bij een besluit bij
+  const betalen = !!laatst && /betal|overmak|overgemaakt|onze rekening/.test(t.slice(Math.max(0, laatst.pos - 120), laatst.pos + 80));
   const bedragen = bedragenIn(tekst);
   const kenmerken = kenmerkenIn(tekst);
 
@@ -289,15 +299,15 @@ export function leesBrief(tekst, nu = new Date()) {
     soort = beste ? beste.s : null;
   }
 
-  return bouwUitleg({ afzender, soort, dag, uiterst, bedragen, kenmerken }, nu);
+  return bouwUitleg({ afzender, soort, dag, uiterst, betalen, bedragen, kenmerken }, nu);
 }
 
-function bouwUitleg({ afzender, soort, dag, uiterst, bedragen = [], kenmerken = [] }, nu) {
+function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen = [], kenmerken = [] }, nu) {
   // Termijnen
   const termijnen = [];
   const voeg = (label, iso) => { if (iso) termijnen.push({ label, datum: iso, dagenOver: dagenTot(iso, nu) }); };
   if (soort?.termijn === 'bezwaar' && dag) voeg(soort.termijnLabel || 'Bezwaar maken uiterlijk', plusDagen(dag, BEZWAAR_DAGEN));
-  if ((soort?.termijn === 'betalen' || soort?.betaaltermijn) && uiterst) voeg(soort.termijn === 'betalen' && soort.termijnLabel ? soort.termijnLabel : 'Betalen of reageren vóór', uiterst);
+  if ((soort?.termijn === 'betalen' || soort?.betaaltermijn || (soort && betalen)) && uiterst) voeg(soort.termijn === 'betalen' && soort.termijnLabel ? soort.termijnLabel : 'Betalen of reageren vóór', uiterst);
   if (!soort && uiterst) voeg('Datum in de brief', uiterst);
   termijnen.sort((a, b) => a.datum.localeCompare(b.datum));
 
@@ -318,6 +328,8 @@ function bouwUitleg({ afzender, soort, dag, uiterst, bedragen = [], kenmerken = 
     zekerheid,
     dagtekening: dag,
     uiterst,
+    // Bezwaar kan, maar de datum van de brief staat niet in de tekst: dan rekenen we niets uit
+    zoekBriefdatum: soort?.termijn === 'bezwaar' && !dag,
     bedragen: bedragen.slice(0, 4),
     kenmerken,
     termijnen,

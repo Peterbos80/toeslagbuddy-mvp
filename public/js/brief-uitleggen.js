@@ -66,7 +66,8 @@ ${feiten.length ? `<dl class="bu-feiten">${feiten.map(([a, b]) => `<div><dt>${es
 <h3>Wat moet je doen?</h3>
 <ol>${(r.soort ? r.soort.doen : r.algemeen).map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
 <h3>Vóór welke datum?</h3>
-${termijnen || `<p>${esc(r.soort?.termijnTekst || 'We vonden geen datum in de tekst. Kijk op de brief of er staat "vóór" of "uiterlijk", en zet die datum in je agenda.')}</p>`}
+${r.zoekBriefdatum ? '<p class="let-op" data-zoek-datum><strong>Bezwaar maken kan tot 6 weken na de datum van de brief.</strong> Die datum vonden we niet in je tekst. Kijk bovenaan je brief en plak dat stuk erbij, dan rekenen we de laatste dag uit.</p>' : ''}
+${termijnen || (r.zoekBriefdatum ? '' : `<p>${esc(r.soort?.termijnTekst || 'We vonden geen datum in de tekst. Kijk op de brief of er staat "vóór" of "uiterlijk", en zet die datum in je agenda.')}</p>`)}
 ${r.acties.length || r.soort?.links.length ? `<p class="mb-knoppen">${[...r.acties, ...(r.soort?.links || [])].map(([u, t], i) => `<a class="${i === 0 && r.acties.length ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)} →</a>`).join(' ')}</p>` : ''}
 <p class="subtiel">Dit is een automatische uitleg met vaste teksten, geen persoonlijk advies. Twijfel je? Bel de afzender; het nummer staat op de brief.</p>
 </div>`;

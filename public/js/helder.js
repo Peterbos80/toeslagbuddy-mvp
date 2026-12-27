@@ -125,7 +125,8 @@ function briefUitlegHtml(r, { geplakt, bsn }) {
     const agenda = t.dagenOver >= 0 ? ` <a href="${esc(googleAgendaUrl({ datum: t.datum, titel: `${t.label}: ${r.soort?.naam || 'brief'}`, tekst: 'Uitleg: toeslagbuddy.nl/brief-uitleggen/', url: '/brief-uitleggen/' }, location.origin))}" target="_blank" rel="noopener">Zet in Google Agenda<span class="skip"> (opent nieuw venster)</span></a>` : '';
     delen.push(`<div class="hb-reken"><p>${esc(t.label)} <strong>${datumTekst(t.datum)}</strong> (${wanneer(t.dagenOver)}).${agenda}</p></div>`);
   }
-  if (!r.termijnen.length && r.soort?.termijnTekst) delen.push(`<p>${esc(r.soort.termijnTekst)}</p>`);
+  if (r.zoekBriefdatum) delen.push('<p>Bezwaar maken kan tot 6 weken na de datum van de brief. Die datum vond ik niet in je tekst. Plak ook het bovenste stuk van je brief, dan reken ik de laatste dag uit.</p>');
+  else if (!r.termijnen.length && r.soort?.termijnTekst) delen.push(`<p>${esc(r.soort.termijnTekst)}</p>`);
   const doen = (r.soort ? r.soort.doen : r.algemeen) || [];
   if (doen.length) delen.push(`<p class="hb-reken-kop">Wat moet je doen?</p><ol>${doen.slice(0, 4).map((d) => `<li>${esc(d)}</li>`).join('')}</ol>`);
   const links = [...r.acties, ...(r.soort?.links || [])].slice(0, 3);

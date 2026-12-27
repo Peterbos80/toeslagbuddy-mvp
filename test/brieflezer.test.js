@@ -82,3 +82,23 @@ test('alle soorten hebben een afzender, bronlinks zonder http en zonder losse an
     for (const [u] of s.links) assert.ok(u.startsWith('https://') || u.startsWith('/'), `${s.id}: ${u}`);
   }
 });
+
+test('de datum van de brief is nooit een betaaldatum, geboortedatum, ingangsdatum of periode', () => {
+  const lees = (t) => { const r = leesBrief(t, NU); return [r.dagtekening, r.uiterst, r.zoekBriefdatum]; };
+  const basis = 'Dienst Toeslagen. Definitieve berekening zorgtoeslag 2025. ';
+  assert.deepEqual(lees(`${basis}U moet € 312 terugbetalen vóór 15 februari 2027.`), [null, '2027-02-15', true]);
+  assert.deepEqual(lees(`${basis}Vervaldatum: 15 februari 2027. U moet terugbetalen.`), [null, '2027-02-15', true]);
+  assert.deepEqual(lees(`${basis}Geboortedatum: 3 mei 1980. Datum: 18 december 2026.`), ['2026-12-18', null, false]);
+  assert.deepEqual(lees(`${basis}Over de periode 1 januari 2025 tot en met 31 december 2025.`), [null, null, true]);
+  assert.deepEqual(lees('UWV. Beslissing over uw WW-uitkering. Ingangsdatum: 1 januari 2027. U kunt bezwaar maken.'), [null, null, true]);
+  assert.deepEqual(lees(`Dienst Toeslagen, Utrecht, 18 december 2026. ${basis}`), ['2026-12-18', null, false]);
+  assert.deepEqual(lees('Dienst Toeslagen. Voorschotbeschikking zorgtoeslag voor u. Datum: 20 december 2026.').slice(0, 2), ['2026-12-20', null]);
+  // Zonder datum rekenen we geen bezwaartermijn uit, maar de betaaldatum tonen we wel
+  assert.deepEqual(leesBrief(`${basis}U moet € 312 terugbetalen vóór 15 februari 2027.`, NU).termijnen.map((t) => t.datum), ['2027-02-15']);
+});
+
+test('een geplakte brief met veel witregels geeft dezelfde datums', () => {
+  const r = leesBrief('Dienst Toeslagen\n\n\n\nPostbus 4510\n\n\n   6401 JA   Heerlen\n\n\n\nDatum\n\n\n18 december 2026\n\n\n\nBetreft: Definitieve berekening zorgtoeslag 2025\n\n\nU moet € 312 terugbetalen.\n\n\nBetaal   uiterlijk    15 februari 2027.', NU);
+  assert.deepEqual([r.dagtekening, r.uiterst], ['2026-12-18', '2027-02-15']);
+  assert.deepEqual(r.termijnen.map((t) => t.datum), ['2027-01-29', '2027-02-15']);
+});
