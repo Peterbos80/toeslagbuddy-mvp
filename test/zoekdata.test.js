@@ -169,6 +169,8 @@ test('verkeerd geplakte Google-sleutel: redden wat kan, anders zeggen wat er mis
   assert.equal(leesSleutel(heel).client_email, mail);
   assert.equal(leesSleutel(heel.slice(1, -1)).private_key, '-----BEGIN PRIVATE KEY-----\nQUJD\n-----END PRIVATE KEY-----\n', 'zonder accolades geplakt');
   assert.equal(sleutelFout(heel), '');
+  for (const vorm of [heel, JSON.stringify(JSON.parse(heel)), heel.replace('{ ', '{\n  ')]) assert.equal(leesSleutel(Buffer.from(vorm.padEnd(300)).toString('base64')).client_email, mail, 'als één regel');
+  assert.match(sleutelFout('"private_key_id": "6d87",'), /nummer van de sleutel/);
   assert.equal(sleutelFout(''), '');
   for (const [fout, zoek] of [[mail, /e-mailadres in plaats/], [pem, /e-mailadres van het serviceaccount ontbreekt/], [pem.slice(0, 32), /halverwege/], ['a'.repeat(40), /key ID/], ['AIzaGEHEIM', /API-sleutel/], ['toeslagbuddy-1.json', /bestandsnaam/], ['{ "type": "service_account"', /zonder de sleutel/], ['{"installed": {}}', /OAuth/], ['GEHEIM', /kort stukje tekst/], ['https://x.nl/GEHEIM', /een link/], ['plak-in-github.txt', /bestandsnaam/], ['GEHEIM'.repeat(20), /midden van de sleutel/], ['GEHEIM, '.repeat(20), /lange tekst/]]) {
     assert.match(sleutelFout(fout), zoek);

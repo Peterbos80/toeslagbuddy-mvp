@@ -18,6 +18,9 @@ export const schoneVraag = (q) => { const t = String(q || '').toLowerCase().repl
 const pad = (u) => { try { const x = new URL(u); return x.hostname.endsWith('toeslagbuddy.nl') ? x.pathname.toLowerCase() : null; } catch { return null; } };
 
 export function leesSleutel(tekst) {
+  // Ook goed: het hele bestand als één doorlopende regel (base64), dan valt er niets half te kopiëren
+  const regel = String(tekst || '').replace(/\s+/g, '');
+  if (/^e[wy][A-Za-z0-9+/=]{200,}$/.test(regel)) tekst = Buffer.from(regel, 'base64').toString('utf8');
   try { const s = JSON.parse(tekst); if (s.client_email && /BEGIN PRIVATE KEY/.test(s.private_key || '')) return s; } catch { /* half geplakt: hieronder redden wat kan */ }
   const mail = String(tekst).match(/[a-z0-9-]+@[a-z0-9.-]+\.iam\.gserviceaccount\.com/i), sleutel = String(tekst).match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/);
   return mail && sleutel ? { client_email: mail[0], private_key: `${sleutel[0].replace(/\\n/g, '\n')}\n` } : null;
@@ -31,7 +34,7 @@ export function sleutelFout(tekst) {
   if (/BEGIN PRIVATE KEY/.test(t)) return /END PRIVATE KEY/.test(t) ? 'het e-mailadres van het serviceaccount ontbreekt; plak het hele bestand' : 'de sleutel is halverwege afgebroken; plak het hele bestand';
   if (/^[^\s@]+@[^\s@]+$/.test(t)) return 'er staat een e-mailadres in plaats van de inhoud van het bestand';
   if (/^AIza/.test(t)) return 'er staat een gewone API-sleutel in plaats van de inhoud van het bestand';
-  if (/^[0-9a-f]{40}$/i.test(t)) return 'er staat alleen het nummer van de sleutel (key ID) in plaats van de inhoud van het bestand';
+  if (/^[0-9a-f]{40}$/i.test(t) || /^"?private_key_id/.test(t)) return 'er staat alleen het nummer van de sleutel (key ID) in plaats van de inhoud van het bestand';
   if (/^https?:/i.test(t)) return 'er staat een link in plaats van de inhoud van het bestand';
   if (/\.(json|txt)$/i.test(t)) return 'er staat een bestandsnaam in plaats van de inhoud van het bestand';
   return t.startsWith('{') ? 'het begin van een bestand, maar zonder de sleutel erin; plak het hele bestand'
