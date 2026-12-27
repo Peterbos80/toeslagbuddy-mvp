@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, createVerify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { controleer, leesBing, leesGoogle, leesSleutel, maakZoekbron, nieuweBronnen, schoneVraag, voegPeriodesSamen } from '../scripts/zoekdata.js';
+import { controleer, leesBing, leesGoogle, leesSleutel, maakZoekbron, nieuweBronnen, schoneVraag, sleutelFout, voegPeriodesSamen } from '../scripts/zoekdata.js';
 import { groepVan, radarTrechter, vindbaarheid, weeg, zoekKansen } from '../agents/taken/vindbaar.js';
 import { groei } from '../agents/rapport.js';
 
@@ -157,8 +157,21 @@ test('een nieuwe sleutel telt meteen mee; een werkende bron wacht op zijn dag', 
 });
 
 test('controle van de sleutels: alleen werkt of werkt niet, nooit een cijfer of de sleutel', async () => {
-  const r = await controleer({ google: async () => null, bing: async () => ({ dagen: [{ klikken: 4321 }], vragen: [] }) });
+  const r = await controleer({ google: async () => null, bing: async () => ({ dagen: [{ klikken: 4321 }], vragen: [] }) }, {});
   assert.deepEqual(r, ['– Google Search Console: nog geen sleutel', '✓ Bing Webmaster Tools: de sleutel werkt']);
-  const f = await controleer({ google: async () => { throw new Error('fout bij https://x.y/?apikey=GEHEIM'); }, bing: async () => ({ dagen: [], vragen: [] }) });
+  const f = await controleer({ google: async () => { throw new Error('fout bij https://x.y/?apikey=GEHEIM'); }, bing: async () => ({ dagen: [], vragen: [] }) }, {});
   assert.ok(!f.join().includes('GEHEIM') && /nog geen zoekcijfers/.test(f[1]));
+});
+
+test('verkeerd geplakte Google-sleutel: redden wat kan, anders zeggen wat er mis is zonder iets te tonen', () => {
+  const mail = 'lezer@project.iam.gserviceaccount.com', pem = '-----BEGIN PRIVATE KEY-----\\nQUJD\\n-----END PRIVATE KEY-----\\n';
+  const heel = `{ "client_email": "${mail}", "private_key": "${pem}" }`;
+  assert.equal(leesSleutel(heel).client_email, mail);
+  assert.equal(leesSleutel(heel.slice(1, -1)).private_key, '-----BEGIN PRIVATE KEY-----\nQUJD\n-----END PRIVATE KEY-----\n', 'zonder accolades geplakt');
+  assert.equal(sleutelFout(heel), '');
+  assert.equal(sleutelFout(''), '');
+  for (const [fout, zoek] of [[mail, /e-mailadres in plaats/], [pem, /e-mailadres van het serviceaccount ontbreekt/], [pem.slice(0, 32), /halverwege/], ['a'.repeat(40), /key ID/], ['AIzaGEHEIM', /API-sleutel/], ['toeslagbuddy-1.json', /bestandsnaam/], ['{ "type": "service_account"', /zonder de sleutel/], ['{"installed": {}}', /OAuth/], ['GEHEIM', /niet de inhoud/]]) {
+    assert.match(sleutelFout(fout), zoek);
+    assert.ok(!sleutelFout(fout).includes('GEHEIM') && !sleutelFout(fout).includes(mail));
+  }
 });

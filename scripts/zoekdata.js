@@ -18,7 +18,22 @@ export const schoneVraag = (q) => { const t = String(q || '').toLowerCase().repl
 const pad = (u) => { try { const x = new URL(u); return x.hostname.endsWith('toeslagbuddy.nl') ? x.pathname.toLowerCase() : null; } catch { return null; } };
 
 export function leesSleutel(tekst) {
-  try { const s = JSON.parse(tekst); return s.client_email && /BEGIN PRIVATE KEY/.test(s.private_key || '') ? s : null; } catch { return null; }
+  try { const s = JSON.parse(tekst); if (s.client_email && /BEGIN PRIVATE KEY/.test(s.private_key || '')) return s; } catch { /* half geplakt: hieronder redden wat kan */ }
+  const mail = String(tekst).match(/[a-z0-9-]+@[a-z0-9.-]+\.iam\.gserviceaccount\.com/i), sleutel = String(tekst).match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/);
+  return mail && sleutel ? { client_email: mail[0], private_key: `${sleutel[0].replace(/\\n/g, '\n')}\n` } : null;
+}
+
+/** Waarom werkt de geplakte sleutel niet? Alleen de soort fout; nooit iets uit de sleutel zelf. */
+export function sleutelFout(tekst) {
+  const t = String(tekst || '').trim();
+  if (!t || leesSleutel(t)) return '';
+  if (/"(installed|web)"\s*:/.test(t)) return 'dit is een OAuth-bestand, niet het bestand van het serviceaccount';
+  if (/BEGIN PRIVATE KEY/.test(t)) return /END PRIVATE KEY/.test(t) ? 'het e-mailadres van het serviceaccount ontbreekt; plak het hele bestand' : 'de sleutel is halverwege afgebroken; plak het hele bestand';
+  if (/^[^\s@]+@[^\s@]+$/.test(t)) return 'er staat een e-mailadres in plaats van de inhoud van het bestand';
+  if (/^AIza/.test(t)) return 'er staat een gewone API-sleutel in plaats van de inhoud van het bestand';
+  if (/^[0-9a-f]{40}$/i.test(t)) return 'er staat alleen het nummer van de sleutel (key ID) in plaats van de inhoud van het bestand';
+  if (/\.json$/i.test(t)) return 'er staat een bestandsnaam in plaats van de inhoud van het bestand';
+  return t.startsWith('{') ? 'het begin van een bestand, maar zonder de sleutel erin; plak het hele bestand' : 'dit is niet de inhoud van het JSON-bestand';
 }
 
 export async function googleToken(sa, { haalOp = fetch, nu = Date.now() } = {}) {
@@ -116,9 +131,11 @@ export const nieuweBronnen = (vorige = {}, env = process.env) => [['google', 'GS
   .filter(([bron, naam]) => (env[naam] || '').trim() && (!vorige[bron] || vorige[bron].fout)).map(([bron]) => bron);
 
 // node scripts/zoekdata.js: werkt de sleutel? Noemt nooit een cijfer, want het logboek is openbaar.
-export async function controleer(bron = maakZoekbron()) {
+export async function controleer(bron = maakZoekbron(), env = process.env) {
   return Promise.all([['Google Search Console', 'google'], ['Bing Webmaster Tools', 'bing']].map(async ([naam, id]) => {
     try {
+      const fout = id === 'google' && sleutelFout(env.GSC_SERVICE_ACCOUNT);
+      if (fout) return `✗ ${naam}: ${fout}`;
       const b = await bron[id]({ nu: new Date(), paginas: [], metIndex: false });
       return b ? `✓ ${naam}: de sleutel werkt${b.dagen.length || b.vragen.length ? '' : ', er zijn nog geen zoekcijfers'}` : `– ${naam}: nog geen sleutel`;
     } catch (e) { return `✗ ${naam}: ${String(e.message).replace(/https?:\S+/g, '…').slice(0, 100)}`; }
