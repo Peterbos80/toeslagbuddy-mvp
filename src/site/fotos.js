@@ -20,12 +20,12 @@ export function fotoKop(slug) {
   const f = fotoVoorPagina(slug);
   if (!f) return '';
   const knop = f.knoppen?.[slug] || f.knop;
-  // Staat de rekenhulp of het invulveld op deze pagina zelf, dan is de foto er alleen op een breed scherm:
-  // op de telefoon gaat het invullen voor
+  // Staat de rekenhulp of het invulveld op deze pagina zelf, dan is het op de telefoon een smalle kaart
+  // zonder knop: het invullen gaat voor
   const rekenhulp = knop[1].startsWith('#');
   return `<figure class="foto${rekenhulp ? ' foto-breed' : ''}" data-beeld="foto-${f.id}">
-<div class="foto-beeld">${img(f, '(max-width: 900px) 92vw, 480px', rekenhulp)}<span class="foto-ai">${AI_LABEL}</span></div>
-<figcaption><p>${f.vraag}</p><a class="knop" href="${esc(knop[1])}" data-beeld-knop>${knop[0]}</a></figcaption>
+<div class="foto-beeld">${img(f, rekenhulp ? '(max-width: 899px) 38vw, 480px' : '(max-width: 899px) 92vw, 480px', false)}<span class="foto-ai">${AI_LABEL}</span></div>
+<figcaption><p>${f.vraag}</p>${rekenhulp ? `<span class="foto-klein-ai">${AI_LABEL}</span>` : ''}<a class="knop" href="${esc(knop[1])}" data-beeld-knop>${knop[0]}</a></figcaption>
 </figure>`;
 }
 

@@ -54,6 +54,9 @@
     61,
     62
    ],
+   "gekozen": 62,
+   "vak": [60, 30, 1156, 771],
+   "midden": [0.52, 0.5],
    "bestand": "vader-brengt-kind-naar-opvang"
   },
   {
@@ -101,12 +104,9 @@
    "paginas": [
     "/uit-elkaar-toeslagen/"
    ],
-   "alt": "Een vader zit met zijn dochter aan een kleine tafel. Hij schrijft iets op, zij maakt haar huiswerk.",
-   "prompt": "A father of about forty with greying dark hair in a plain sweater sits at a small round table in a simple, recently furnished Dutch flat and writes something on a sheet of paper that lies flat in front of him. Next to him his ten year old daughter does her homework in an exercise book. A lamp is on, a few unpacked boxes stand against the wall, evening light through the window. Both are quietly busy, close to each other.",
-   "zaden": [
-    71,
-    72
-   ],
+   "alt": "Een vader bakt pannenkoeken met zijn dochter in de keuken van zijn nieuwe woning. Achter hen staan verhuisdozen.",
+   "prompt": "A father of about forty-two with short dark hair and a warm brown sweater and his nine year old daughter with a ponytail and a red jumper bake pancakes together in the small kitchen of his new Dutch apartment. She stirs a bowl of batter, he holds the pan and looks at her with a small smile. Two closed moving boxes stand against the wall in the background, a plant that still has to find its place, warm lamp light and late-afternoon sun through the window. Cosy and hopeful. No paper, no writing and no screens in the picture.",
+   "zaden": [73, 74],
    "bestand": "vader-en-dochter-na-uit-elkaar-gaan"
   },
   {
@@ -154,12 +154,15 @@
    "paginas": [
     "/toeslagen-student/"
    ],
-   "alt": "Een studente zit op haar kamer aan een bureau en kijkt op haar telefoon. Naast haar liggen boeken en een schrift.",
+   "alt": "Een studente zit op haar kamer aan een bureau met een laptop en kijkt op haar telefoon.",
    "prompt": "A nineteen year old female student with curly hair and a green sweatshirt sits at a small desk in a modest student room in a Dutch city and looks at her smartphone, seen from the side so the screen is not visible. A closed laptop, a few textbooks with blank spines, a plate with a sandwich, a bed with a striped cover and a bicycle helmet on a shelf. Overcast daylight from a tall window. She looks curious.",
    "zaden": [
     81,
     82
    ],
+   "gekozen": 81,
+   "vak": [218, 0, 998, 665],
+   "midden": [0.44, 0.5],
    "bestand": "student-regelt-zorgtoeslag"
   },
   {
@@ -188,6 +191,8 @@
     41,
     42
    ],
+   "gekozen": 41,
+   "midden": [0.56, 0.5],
    "bestand": "man-leest-brief-van-toeslagen"
   },
   {
@@ -205,12 +210,9 @@
    "paginas": [
     "/huurtoeslag-berekenen/"
    ],
-   "alt": "Een vrouw zit met een laptop op schoot op de bank in haar huurwoning.",
-   "prompt": "A woman of about thirty-five with a headscarf and a mustard cardigan sits on a second-hand sofa in a small Dutch rental apartment with a laptop on her knees, seen from slightly behind the screen. A notebook and a cup of tea on a low table, plants, a bicycle leaning in the hallway, a balcony door with a view of other brick apartment buildings. Soft grey daylight. She reads with calm attention.",
-   "zaden": [
-    91,
-    92
-   ],
+   "alt": "Een vrouw zit thuis op de bank en typt op haar laptop.",
+   "prompt": "A woman of about thirty-five who wears a plain dark green headscarf without any pattern and a plain mustard cardigan sits on a sofa in a rented Dutch apartment and types on a laptop on her knees. The laptop is seen from behind, only its plain grey lid is visible. A glass of tea on a low wooden table, two green houseplants, a balcony door with a view of brick apartment blocks, soft daylight. She looks calm and concentrated.",
+   "zaden": [93, 94],
    "bestand": "huurder-zoekt-huurtoeslag-op"
   },
   {

@@ -146,3 +146,73 @@ Samen verwacht: 3% tot 8% extra omzet, dus € 600 tot € 1.600 per jaar **als*
 - [Google over afbeeldingen](https://developers.google.com/search/docs/appearance/google-images), [Discover](https://developers.google.com/search/docs/appearance/google-discover) en [grote voorbeelden](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
 - [Pixabay over herkenbare mensen](https://pixabay.com/en/service/faq/), [Pexels](https://help.pexels.com/hc/en-us/articles/360042332714-What-are-the-rules-for-using-Pexels-photos-or-videos)
 - [AI-verordening, artikel 50](https://artificialintelligenceact.eu/transparency-rules-article-50/)
+
+## Waar wel en waar geen foto van een mens (27 december 2026)
+
+Vraag van de eigenaar: veel meer foto's van mensen, omdat dat vertrouwen geeft, maar kritisch en consistent. Alle pagina's zijn langsgelopen met drie vragen:
+
+1. **Herkent iemand zich in een situatie?** Een pagina over een gebeurtenis of een groep wel, een pagina met alleen regels of een tabel niet.
+2. **Leidt de foto naar de volgende stap?** Elke foto heeft één vraag en één knop, naar de rekenhulp op de pagina of naar de pagina die erop volgt.
+3. **Zit hij niet in de weg?** Waar je meteen iets invult, is de foto op de telefoon een smalle kaart zonder knop.
+
+Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezien en hoe vaak de knop is gebruikt.
+
+**Vaste vorm, overal gelijk:** één foto per pagina, naast de titel, dezelfde fotostijl, dezelfde kaart, "Beeld gemaakt met AI" in beeld, en nergens twee keer dezelfde persoon.
+
+### Wel een foto (40 pagina's, plus de rij op de startpagina)
+
+| Pagina | Situatie | Vraag bij de foto | Stand op 27 december |
+|---|---|---|---|
+| /toeslagen-met-kinderen/ | Samen de rekeningen en brieven doornemen aan de keukentafel | Krijgen jullie alles waar je met kinderen recht op hebt? | gekozen |
+| /kinderopvangtoeslag-berekenen/ | De jas aan, op weg naar de opvang | Wat kost de opvang jullie echt? | gekozen |
+| /toeslagen-alleenstaande-ouder/ | Op de telefoon opzoeken wat je krijgt, met je kind naast je | Wat krijg je als je er alleen voor staat? | gekozen |
+| /uit-elkaar-toeslagen/ | De administratie opnieuw regelen in een nieuwe woning | Uit elkaar? Dan kan je toeslag veranderen. | wordt gemaakt |
+| /samenwonen-toeslagen/ | Net verhuisd, samen uitzoeken wat er verandert | Gaan jullie samenwonen? Dan kan je toeslag veranderen. | gekozen |
+| /toeslagen-student/ | Op je kamer voor het eerst je geldzaken regelen | Net 18, of op kamers? Er is vaak zorgtoeslag voor je. | gekozen |
+| /brief-uitleggen/ | Een brief over je toeslag lezen | Brief gekregen? Je hoeft hem niet alleen uit te zoeken. | gekozen |
+| /huurtoeslag-berekenen/ | Thuis op de bank opzoeken of je huurtoeslag krijgt | Hoeveel van je huur krijg je terug? | wordt gemaakt |
+| /noodfonds-energie/ | De verwarming en de rekening nakijken | Is je energierekening te hoog? Er is hulp. | wordt gemaakt |
+| /hoger-inkomen-toeslag/ | De loonstrook bekijken na een verandering in je uren | Ga je meer of juist minder verdienen? Dan kan je toeslag veranderen. | wordt gemaakt |
+| /toetsingsinkomen/ | In de pauze je inkomen narekenen | Wisselen je uren? Kijk of je bedrag nog klopt. | wordt gemaakt |
+| /zzp-toeslagen/ | De administratie doen tussen het werk door | Weet je niet wat je dit jaar verdient? Zo schat je het. | wordt gemaakt |
+| /toeslagen-aow/ | Samen uitzoeken of je nog iets mist | Ook met AOW en een klein pensioen is er vaak toeslag. | wordt gemaakt |
+| /toeslagen-mislopen/ | Thuiskomen van het werk en de post doorkijken | Al jaren niets aangevraagd? Kijk of het nu wel kan. | wordt gemaakt |
+| /besparen/ | Samen contracten vergelijken op de laptop | Betaal je meer dan nodig is? | wordt gemaakt |
+| /zorgtoeslag-berekenen/ | Voor het werk nog even iets nakijken op de telefoon | Betaal jij je zorgverzekering zelf? Kijk of je iets terugkrijgt. | wordt gemaakt |
+| /kindgebonden-budget-berekenen/ | Tussen de bedrijven door iets regelen | Heb je kinderen onder de 18? Kijk wat er bij kan komen. | wordt gemaakt |
+| /kinderbijslag-berekenen/ | Samen op de bank met de baby | Net een kind gekregen? Dit krijg je elk kwartaal. | wordt gemaakt |
+| /toeslag-terugbetalen/ | Rustig bellen en aantekeningen maken | Klopt je inkomen nog? Dan voorkom je een verrassing. | wordt gemaakt |
+| /brief-van-toeslagen/ | Samen een brief van Dienst Toeslagen lezen | Brief van Dienst Toeslagen? Zoek hem hier op. | wordt gemaakt |
+| /warmterekening-niet-betalen/ | Samen kijken wat een normaal bedrag is | Is je warmterekening ineens hoger? Kijk eerst of hij klopt. | wordt gemaakt |
+| /energie-besparen/ | Zelf iets kleins doen aan de tocht | Wanneer keek je voor het laatst naar je energiecontract? | wordt gemaakt |
+| /zorgverzekering-overstappen/ | Op een rustige avond vergelijken | Overstappen of blijven? Bepaal eerst je eigen risico. | wordt gemaakt |
+| /internet-en-mobiel-besparen/ | Iedereen online op de bank | Betaal je nog voor snelheid die je niet gebruikt? | wordt gemaakt |
+| /einde-salderen-thuisbatterij/ | Kijken wat de panelen straks opleveren | Heb je zonnepanelen? Reken uit wat er voor jou verandert. | wordt gemaakt |
+| /laadpaal-vergoeding/ | Thuiskomen en de auto aansluiten | Laad je thuis je auto? Er kan geld terugkomen. | wordt gemaakt |
+| /energiesubsidie/ | Met een vakman bekijken wat er kan | Wil je isoleren? Kijk eerst welke subsidie er is. | wordt gemaakt |
+| /verhuizen-checklist/ | Met hulp van een vriend de dozen naar boven dragen | Ga je verhuizen? Zie wat je wanneer regelt. | wordt gemaakt |
+| /hulpverleners/ | Samen met een cliënt de inkomsten doornemen | Mist je cliënt geld? Controleer het tijdens het gesprek. | wordt gemaakt |
+| /voor-organisaties/ | Een bezoeker op weg helpen | Krijgen jullie vaak vragen over toeslagen? | wordt gemaakt |
+| /regelingen-gemeente/ | Een kind dat mee kan doen met sport | Sport, cultuur of school: veel gemeenten betalen mee. | wordt gemaakt |
+| /belasting-terugvragen/ | Oude papieren erbij pakken | Vijf jaar geleden een bijbaan? Misschien krijg je nog belasting terug. | wordt gemaakt |
+| /combinatiekorting-berekenen/ | Op de fiets van de opvang naar het werk | Werk je en heb je een kind onder de 12? Dan betaal je vaak minder belasting. | wordt gemaakt |
+| /toeslagpartner/ | Samen koken in een gedeeld huis | Woon je samen met iemand? Dat maakt je niet altijd toeslagpartner. | wordt gemaakt |
+| /toeslagen-aanvragen/ | Samen met een kleinkind iets aanvragen op de laptop | Wil je iets aanvragen? Kijk eerst wat bij je past. | wordt gemaakt |
+| /familie/ | Samen aan tafel uitzoeken wat er geregeld moet worden | Help je je vader of moeder? Hier begin je. | wordt gemaakt |
+| /familie/gids/administratie-ouders-regelen/ | De papieren op stapels leggen | Neem je de papieren van je ouders over? Doe het stap voor stap. | wordt gemaakt |
+| /familie/gids/wat-kost-een-verpleeghuis/ | Op bezoek in de nieuwe kamer | Gaat je vader of moeder naar een verpleeghuis? Zie wat het kost. | wordt gemaakt |
+| /familie/rekenhulp/wmo/ | Hulp in huis van de gemeente | Krijg je hulp thuis? Zie wat je zelf betaalt. | wordt gemaakt |
+| /familie/gids/toeslagen-na-overlijden-partner/ | Met hulp van een kind de eerste dingen op een rij zetten | Je partner is overleden. Dit verandert er aan je toeslagen. | wordt gemaakt |
+
+### Bewust geen foto
+
+| Pagina's | Waarom niet |
+|---|---|
+| Over ToeslagBuddy, colofon, contact, disclaimer, privacy, toegankelijkheid, bronnen | Een door AI gemaakt mens lijkt hier een medewerker of de eigenaar. Dat is misleidend |
+| ToeslagenRadar, Kansen, Vraag het Helder, Mijn Buddy, documentenkluis, herinneringen, brief maken, eigen risico, abonnementen | Hulpmiddelen waar je meteen begint. Een foto schuift de eerste vraag naar beneden |
+| Betaaldagen en toeslagen per inkomen | Hebben al een eigen plaatje met datums en bedragen. Dat beantwoordt de vraag, een foto niet |
+| Inkomensgrenzen, vermogensgrens, toeslagen 2027, alle regelingen, regelingen bij een laag inkomen, individuele inkomenstoeslag | Opzoekpagina's: mensen komen voor een getal of een lijst |
+| De pagina's per gemeente | Dezelfde foto op tientallen pagina's voegt niets toe, en een foto die op die plaats lijkt maar het niet is, misleidt |
+| Nieuws, beoordelingen, widget | Een verzonnen mens naast een nieuwsbericht of een beoordeling wekt de indruk dat die persoon echt is |
+| Engelse pagina's | Eerst meten of de foto's op de Nederlandse pagina's iets opleveren |
+| Checklist en zorgkosten aftrekken bij Ouders en zorg | De overzichtspagina en de gidsen ervoor laten de situatie al zien |

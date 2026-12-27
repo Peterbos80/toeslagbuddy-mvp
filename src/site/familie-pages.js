@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 
 import { fileURLToPath } from 'node:url';
 import config from '../../site.config.js';
 import { esc, icoon, uitlegVideo, interesseBlok } from './layout.js';
+import { fotoKop } from './fotos.js';
 import { FASES } from '../familie/checklist.js';
 import { RELATIES } from '../familie/erfbelasting.js';
 import { euro, actueel, bruikbaar } from '../familie/regels.js';
@@ -89,6 +90,7 @@ function landing() {
 <div class="f-knoppen"><a class="knop groot" href="#rekenhulpen">Naar de rekenhulpen</a><a class="knop-licht" href="/toeslagen-aow/">Toeslagen voor AOW'ers</a></div>
 <ul class="vertrouwen" aria-label="Waarom je dit kunt vertrouwen"><li>Gratis, zonder account</li><li>Je gegevens blijven op je eigen apparaat</li><li>Elke regel met officiële bron</li></ul>
 </div>
+${fotoKop('/familie/')}
 </section>
 
 <section class="f-sectie" aria-labelledby="waarom">
@@ -154,10 +156,16 @@ const veldEuro = (naam, label, hint = '', extra = '') => `<div class="f-veld"><l
 const veldGetal = (naam, label, hint = '', eenheid = '') => `<div class="f-veld"><label for="r-${naam}">${label}</label>${hint ? `<p class="hint" id="h-${naam}">${hint}</p>` : ''}<input id="r-${naam}" name="${naam}" type="text" inputmode="decimal" autocomplete="off" style="max-width:220px"${hint ? ` aria-describedby="h-${naam}"` : ''}>${eenheid ? ` <span class="f-klein">${eenheid}</span>` : ''}</div>`;
 const veldKeuze = (naam, legend, opties, { hint = '', gekozen = null, kaarten = false } = {}) => `<fieldset class="f-veld"><legend>${legend}</legend>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="f-keuze${kaarten ? ' kaarten' : ''}">${opties.map(([w, t]) => `<input type="radio" name="${naam}" id="r-${naam}-${w}" value="${w}"${w === gekozen ? ' checked' : ''}><label for="r-${naam}-${w}">${t}</label>`).join('')}</div></fieldset>`;
 
+/** Kop van een rekenhulp of gids; hoort er een foto bij deze pagina (data/foto-opdrachten.json), dan staat die ernaast. */
+function kop(etiket, tekst, slug, extra = '') {
+  const foto = fotoKop(slug), t = `<p class="f-etiket">${etiket}</p>${tekst}`;
+  return `<div class="hero"${extra}>${foto ? `<div class="hero-foto"><div>${t}</div>\n${foto}</div>` : t}</div>`;
+}
+
 function rekenhulp({ slug, soort, title, description, h1, intro, regelIds, formulier, uitleg, faq }) {
   const regel = REGELS[regelIds[0]];
   const html = `
-<div class="hero"><p class="f-etiket">Gratis rekenhulp</p><h1>${esc(h1)}</h1><p class="intro">${intro}</p></div>
+${kop('Gratis rekenhulp', `<h1>${esc(h1)}</h1><p class="intro">${intro}</p>`, slug)}
 <div class="f-reken" data-rekenhulp="${soort}">
 <form class="f-form" novalidate><h2>Jouw situatie</h2>
 <noscript><p class="geen-js">Deze rekenhulp werkt alleen met JavaScript. De uitleg hieronder kun je wel lezen.</p></noscript>
@@ -335,7 +343,7 @@ function gidsen() {
       h1: g.titel,
       kort: g.kort,
       kruimel: KRUIMEL(slug, g.kort, [[hub, 'Gidsen']]),
-      html: `<article class="f-artikel"><div class="hero" style="padding-bottom:0"><p class="f-etiket">Gids</p><h1>${esc(g.titel)}</h1></div>
+      html: `<article class="f-artikel">${kop('Gids', `<h1>${esc(g.titel)}</h1>`, slug, ' style="padding-bottom:0"')}
 <p class="f-meta"><span>Bijgewerkt op ${datumLang(bijgewerkt)}</span><span>Leestijd ± 3 minuten</span></p>
 <div class="f-kern"><h2>In het kort</h2><ul>${g.kern.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>
 ${g.html}

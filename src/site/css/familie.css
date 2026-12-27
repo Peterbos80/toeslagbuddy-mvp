@@ -344,3 +344,5 @@ a.fa-tegel:hover { border-color: var(--lijn-sterk); transform: translateY(-2px);
   .f-regel > .f-pil { grid-column: 2; justify-self: start; }
 }
 .f-kaart h2.f-kaart-kop { font-size: 1.2rem; margin: 10px 0 6px; }
+/* Foto naast de titel van een gids: de tekst blijft smal, de kop mag breder */
+@media (min-width: 980px) { .f-artikel .hero-foto { width: min(1120px, calc(100vw - 160px)); } }
