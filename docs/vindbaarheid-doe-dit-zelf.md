@@ -25,7 +25,7 @@ Zet een sleutel nooit in de chat, in een mail of in de code: alleen in GitHub, o
 
 1. Open <https://console.cloud.google.com/projectcreate>. Naam: `ToeslagBuddy`. Klik **Maken**. Heb je al een project, dan mag je dat gebruiken.
 2. Open <https://console.cloud.google.com/apis/library/searchconsole.googleapis.com> en klik **Inschakelen**.
-3. Open <https://console.cloud.google.com/iam-admin/serviceaccounts> en klik **Serviceaccount maken**. Naam: `zoekcijfers`. Klik **Maken en doorgaan**, sla de rollen over en klik **Klaar**.
+3. Open <https://console.cloud.google.com/projectselector2/iam-admin/serviceaccounts>. Je ziet eerst een lijst met projecten: klik op **ToeslagBuddy**. Klik daarna bovenaan op **Serviceaccount maken**. Naam: `zoekcijfers`. Klik **Maken en doorgaan**, sla de rollen over en klik **Klaar**.
 4. Klik op het nieuwe account, dan **Sleutels**, **Sleutel toevoegen**, **Nieuwe sleutel maken**, **JSON**, **Maken**. Er wordt een bestand gedownload.
 5. Kopieer het e-mailadres van het serviceaccount (het eindigt op `iam.gserviceaccount.com`).
 
