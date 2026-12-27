@@ -81,3 +81,15 @@ test('de colofon noemt het spraakmodel dat echt in de video’s zit', () => {
     assert.equal(html.includes(`>${titel}</a>`), gebruikt, titel);
   }
 });
+
+test('BriefBuddy voorlezen: elke soort brief heeft vaste zinnen, zonder gegevens uit de brief', async () => {
+  const { SOORTEN, voorleesZinnen, leesBrief } = await import('../src/calc/brieflezer.js');
+  const { briefZinnen } = await import('../scripts/video/zinnen.js');
+  const klaar = new Set(Object.values(briefZinnen()));
+  for (const s of SOORTEN) for (const z of voorleesZinnen(s)) {
+    assert.ok(klaar.has(z), z);
+    assert.ok(z.length < 300, `${z.length} tekens is te lang om goed in te spreken: ${z}`);
+  }
+  const r = leesBrief('CJIB\nEerste aanmaning\nVerhoging van 50%. Te betalen: € 165,00. CJIB-nummer 1234 5678 9012 3456');
+  assert.doesNotMatch(voorleesZinnen(r.soort).join(' '), /165|1234/);
+});

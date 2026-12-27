@@ -2,7 +2,8 @@
 // betekent, vóór welke datum je iets moet doen en wat. Alles op het apparaat:
 // de tekst gaat nergens heen. We tellen alleen welke soort brief het was
 // (uit een vaste lijst), nooit de tekst zelf.
-import { leesBrief } from './brieflezer.js';
+import { leesBrief, voorleesZinnen } from './brieflezer.js';
+import { opnamesVoor, speelKnop } from './stem.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 import { euro } from './toeslagen.js';
 import { beoordeelBlok } from './beoordelen.js';
@@ -79,7 +80,7 @@ ${t.dagenOver >= 0 ? `<p class="mb-knoppen"><a class="knop-licht" href="${esc(go
 ${kop}
 ${twijfel}
 ${r.soort?.spoed ? '<p class="bh-spoed"><strong>Snel handelen.</strong> Wacht niet: hoe eerder je reageert, hoe minder extra kosten.</p>' : ''}
-${r.soort ? `<p>${esc(r.soort.betekenis)}</p>` : ''}
+${r.soort ? `<p>${esc(r.soort.betekenis)}</p>\n<p class="bu-luister"><button type="button" class="knop-licht" data-bu-luister hidden>Luister naar de uitleg</button></p>` : ''}
 ${vanFoto ? '<p class="let-op" data-van-foto><strong>Gelezen van je foto.</strong> Vergelijk de datum en de bedragen met je brief. Klopt er iets niet? Pas de tekst hierboven aan.</p>' : ''}
 ${feiten.length ? `<dl class="bu-feiten">${feiten.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
 ${stapHtml()}
@@ -98,10 +99,19 @@ if (app) {
   const form = app.querySelector('form');
   const vak = app.querySelector('textarea');
   const uit = app.querySelector('[data-bu-uitkomst]');
+  // Voorlezen met de ingesproken stem: alleen onze vaste uitleg, nooit tekst uit de brief
+  let stil = () => {};
+  const toon = () => {
+    stil();
+    stil = () => {};
+    uit.innerHTML = uitkomst(laatste);
+    const knop = uit.querySelector('[data-bu-luister]');
+    if (knop) opnamesVoor(voorleesZinnen(laatste.soort)).then((urls) => { if (urls && knop.isConnected) stil = speelKnop(knop, urls, () => tel('briefbuddy-stap-beluisterd')); });
+  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     laatste = leesBrief(vak.value);
-    uit.innerHTML = uitkomst(laatste);
+    toon();
     uit.querySelector('[data-bu-kop]')?.focus();
     const beoordeel = !laatste.leeg && beoordeelBlok('brief-uitleggen');
     if (beoordeel) uit.after(beoordeel);
@@ -119,7 +129,7 @@ if (app) {
     if (e.target.name !== 'doel') return;
     tel(`briefbuddy-doel-${doel()}`);
     zetDoel();
-    if (laatste && !laatste.leeg) uit.innerHTML = uitkomst(laatste);
+    if (laatste && !laatste.leeg) toon();
   });
   // Foto van de brief: lezen op dit apparaat, tekst in het vak zetten en meteen uitleggen
   const fotoVak = app.querySelector('[data-bu-foto]');
@@ -153,6 +163,7 @@ if (app) {
   vak.addEventListener('input', () => { vanFoto = false; });
   app.querySelector('[data-bu-wis]')?.addEventListener('click', () => {
     vak.value = '';
+    stil();
     uit.innerHTML = '';
     laatste = null;
     vak.focus();

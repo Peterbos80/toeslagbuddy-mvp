@@ -53,6 +53,28 @@ export function voorleesKnop(knop, tekst, lang = 'nl-NL') {
   });
 }
 
+/** Speelt ingesproken zinnen na elkaar af. Nog een keer drukken stopt. */
+export function speelKnop(knop, urls, bijStart = () => {}) {
+  const tekst = knop.textContent;
+  let geluid = null;
+  const stop = () => { if (geluid) geluid.pause(); geluid = null; knop.textContent = tekst; };
+  const speel = (i) => {
+    if (i >= urls.length || !knop.isConnected) return stop();
+    geluid = new Audio(urls[i]);
+    geluid.addEventListener('ended', () => speel(i + 1));
+    geluid.addEventListener('error', stop);
+    geluid.play().catch(stop);
+  };
+  knop.addEventListener('click', () => {
+    if (geluid) return stop();
+    knop.textContent = 'Stop met voorlezen';
+    bijStart();
+    speel(0);
+  });
+  knop.hidden = false;
+  return stop;
+}
+
 // Zinnen die vooraf zijn ingesproken (public/stem/opnames.json, gemaakt met scripts/video/stem_vox.py)
 let opnames = null;
 /** Geluidsbestanden bij deze zinnen, op volgorde; null als er een zin ontbreekt. */

@@ -364,3 +364,6 @@ export function algemeneTips(afzender) {
   tips.push(NIET_BETALEN, 'Snap je de brief niet? Bel de afzender; het telefoonnummer staat op de brief. Of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek.');
   return tips;
 }
+
+/** De vaste uitleg van een soort brief, zin voor zin om voor te lezen. Nooit iets uit de brief zelf. */
+export const voorleesZinnen = (soort) => [`${soort.naam}.`, soort.betekenis, 'Dit moet je doen.', ...soort.doen];

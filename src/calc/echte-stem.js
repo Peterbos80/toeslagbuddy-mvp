@@ -3,7 +3,7 @@
 // Wie een nieuwe stem toevoegt, zet hem hier pas bij na een luisterproef (docs/ontwerp.md, regel 13).
 
 /** Stemmen waarmee we zelf inspreken. Piper en Chatterbox staan hier met opzet niet bij. */
-const INGESPROKEN = /^(voxcpm2|parkiet)-/;
+const INGESPROKEN = /^voxcpm2-/;
 export const isEchteStem = (naam) => INGESPROKEN.test(String(naam || ''));
 
 // Stemmen op het apparaat die als een robot klinken: eSpeak, de compacte stemmen van Apple

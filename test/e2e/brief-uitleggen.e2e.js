@@ -150,3 +150,25 @@ test('uitleg afdrukken: één A4 met vakjes, daarna is de pagina weer gewoon', a
   assert.equal(await p.evaluate(() => document.getElementById('blad').innerHTML), '');
   await p.context().close();
 });
+
+test('luisteren naar de uitleg: alleen als alle zinnen zijn ingesproken; nog een keer drukken stopt', async () => {
+  const { SOORTEN, voorleesZinnen } = await import('../../src/calc/brieflezer.js');
+  const zinnen = voorleesZinnen(SOORTEN.find((x) => x.id === 'cjib-aanmaning'));
+  for (const compleet of [true, false]) {
+    const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.addInitScript(() => { window.gespeeld = []; window.Audio = class extends EventTarget { constructor(u) { super(); this.u = u; } play() { window.gespeeld.push(this.u); return Promise.resolve(); } pause() { window.gespeeld.push('stop'); } }; });
+    await ctx.route('**/stem/opnames.json', (r) => r.fulfill({ json: { stem: 'voxcpm2-man-vlot', zinnen: Object.fromEntries(zinnen.slice(compleet ? 0 : 1).map((z, i) => [z, `/stem/z${i}.mp3`])) } }));
+    const p = await open(ctx, `${s.basis}/brief-uitleggen/`, fouten);
+    await p.fill('#bu-tekst', `CJIB Centraal Justitieel Incassobureau\nDatum ${nl(-5)}\nEerste aanmaning\nEr is een verhoging van 50% bijgekomen. Te betalen: € 165,00. Betaal vóór ${nl(9)}.`);
+    await p.getByRole('button', { name: 'Leg mijn brief uit' }).click();
+    const knop = p.locator('[data-bu-luister]');
+    if (!compleet) { await p.waitForTimeout(300); assert.equal(await knop.isVisible(), false); await ctx.close(); continue; }
+    await knop.waitFor();
+    await knop.click();
+    assert.match(await knop.innerText(), /Stop/);
+    await knop.click();
+    assert.match(await knop.innerText(), /Luister naar de uitleg/);
+    assert.deepEqual(await p.evaluate(() => window.gespeeld), ['/stem/z0.mp3', 'stop']);
+    await ctx.close();
+  }
+});

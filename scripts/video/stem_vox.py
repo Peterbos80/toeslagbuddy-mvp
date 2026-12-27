@@ -30,6 +30,7 @@ from stem_meten import Meter, score  # noqa: E402  (laadt de modellen pas bij ge
 
 MODEL = 'openbmb/VoxCPM2'
 MAX_WER = 0.05
+MP3 = ['-ac', '1', '-ar', '44100', '-b:a', '64k']
 MIN_MOS = 3.4  # hoger dan het beste gemiddelde van de vorige stem (3,2)
 REFERENTIE = ('Hoi! Ik leg je rustig uit hoe het werkt. Je hoeft niks voor te bereiden. '
               'We kijken samen waar je recht op hebt, en wat je daarna het beste kunt doen.')
@@ -48,9 +49,11 @@ STEMMEN = {
 
 def spreektekst(tekst):
     """Cijfers en afkortingen als woorden; hoofdletters en leestekens blijven, die sturen de melodie."""
-    t = re.sub(r'\bCAK\b', 'C.A.K.', uitspraak(tekst).replace('’', "'"))
+    t = re.sub(r'\s*\(GJ\)', '', uitspraak(tekst).replace('’', "'")).replace('%', ' procent')
+    for kort in ('CAK', 'CJIB', 'OZB', 'ACM', 'Wmo', 'Wlz'):  # letter voor letter; WOZ spreek je uit als woord
+        t = re.sub(rf'\b{kort}\b', '.'.join(kort.upper()) + '.', t)
     t = re.sub(r'\bpunt n l\b', 'punt en el', t, flags=re.I)
-    return re.sub(r'\s+', ' ', t).strip()
+    return re.sub(r'\.\.$', '.', re.sub(r'\s+', ' ', t).strip())
 
 
 class Vox:
@@ -175,7 +178,8 @@ def spreek(a):
                 break
         # Niet goed genoeg? Dan bewaren we niets: de vorige video of de tekst zonder geluid blijft staan
         if beste and goed(beste[1]):
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', beste[0], pad + '.flac'], check=True)
+            als = MP3 if eind(naam) == '.mp3' else []
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', beste[0], *als, pad + eind(naam)], check=True)
             json.dump({'hash': hash_van(tekst, ref['stem']), **{k: beste[1][k] for k in ('mos', 'wer', 'duur', 'tempo')}}, open(pad + '.json', 'w'))
         else:
             print(f'{naam}: niet goed genoeg, niet bewaard', flush=True)
@@ -188,8 +192,13 @@ def goed(m):
     return m['wer'] <= MAX_WER and (m['mos'] or 0) >= MIN_MOS
 
 
+def eind(naam):
+    """Zinnen die alleen op de site staan, bewaren we meteen als mp3: tien keer zo klein."""
+    return '.mp3' if naam.startswith('brief-') else '.flac'
+
+
 def fragment(map_, naam, tekst, stem):
-    info, geluid = (os.path.join(map_, naam + e) for e in ('.json', '.flac'))
+    info, geluid = os.path.join(map_, naam + '.json'), os.path.join(map_, naam + eind(naam))
     klopt = os.path.exists(geluid) and os.path.exists(info) and json.load(open(info))['hash'] == hash_van(tekst, stem)
     return geluid if klopt else None
 
@@ -229,7 +238,10 @@ def site(a):
             continue
         bestand = f'{hash_van(tekst, stem)}.mp3'
         if not os.path.exists(os.path.join(a.uit, bestand)):
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', geluid, '-ac', '1', '-ar', '44100', '-b:a', '64k', os.path.join(a.uit, bestand)], check=True)
+            if geluid.endswith('.mp3'):
+                shutil.copy(geluid, os.path.join(a.uit, bestand))
+            else:
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', geluid, *MP3, os.path.join(a.uit, bestand)], check=True)
         zinnen[tekst] = f'/stem/{bestand}'
     houden = {os.path.basename(p) for p in zinnen.values()}
     for p in glob.glob(os.path.join(a.uit, '*.mp3')):

@@ -1806,3 +1806,4 @@ table.overzicht tr.nee .ico { color: var(--zacht); }
 .grenzen .hint { margin: 0; }
 @media (min-width: 760px) { .grenzen { grid-template-columns: 1fr 1fr; } .grenzen .hint { grid-column: 1 / -1; } }
 .grenzen.een { grid-template-columns: 1fr; margin-bottom: 28px; } .grenzen.een ul { margin: 0; } .gr-naam { font-weight: 600; }
+.bu-luister:has([hidden]) { display: none; }
