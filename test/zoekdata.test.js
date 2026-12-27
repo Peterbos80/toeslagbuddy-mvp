@@ -177,3 +177,13 @@ test('verkeerd geplakte Google-sleutel: redden wat kan, anders zeggen wat er mis
     assert.ok(!sleutelFout(fout).includes('GEHEIM') && !sleutelFout(fout).includes(mail));
   }
 });
+
+test('controle: zegt of de site is aangemeld en gelezen, zonder cijfers', async () => {
+  const r = await controleer({
+    google: async () => ({ bron: 'google', dagen: [], vragen: [], sitemaps: [{ pad: 'https://www.toeslagbuddy.nl/sitemap.xml', gelezen: '2026-12-26', fouten: 0 }], index: [{ pagina: '/', ok: false, status: 'Gecrawld, momenteel niet geïndexeerd' }] }),
+    bing: async () => ({ bron: 'bing', dagen: [], vragen: [], sitemaps: [{ pad: 'https://www.toeslagbuddy.nl/sitemap.xml', gelezen: null }] }),
+  }, {});
+  assert.match(r[0], /sitemap gelezen op 2026-12-26; startpagina nog niet in Google \(Gecrawld/);
+  assert.match(r[1], /sitemap aangemeld, nog niet gelezen$/);
+  assert.match((await controleer({ google: async () => null, bing: async () => ({ bron: 'bing', dagen: [], vragen: [], sitemaps: [] }) }, {}))[1], /sitemap niet aangemeld/);
+});

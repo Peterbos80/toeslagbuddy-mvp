@@ -114,7 +114,7 @@ export async function leesBing({ sleutel, nu = new Date(), haalOp = fetch }) {
     if (!r.ok) throw new Error(`Bing: HTTP ${r.status}`); // nooit het adres tonen: daar staat de sleutel in
     return (await r.json()).d || [];
   };
-  const [verkeer, vragen, paginas, crawl] = await Promise.all(['GetRankAndTrafficStats', 'GetQueryStats', 'GetPageStats', 'GetCrawlStats'].map((m) => vraag(m)));
+  const [verkeer, vragen, paginas, crawl, feeds] = await Promise.all([...['GetRankAndTrafficStats', 'GetQueryStats', 'GetPageStats', 'GetCrawlStats'].map((m) => vraag(m)), vraag('GetFeeds').catch(() => [])]);
   const grens = iso(+nu - 28 * DAG), oud = iso(+nu - 56 * DAG);
   const vorm = (l, veld) => l.map((r) => ({ dag: bingDag(r.Date), zoekvraag: veld === 'query' ? r.Query : '', pagina: veld === 'page' ? pad(r.Query) : '', klikken: r.Clicks || 0, vertoningen: r.Impressions || 0, positie: r.AvgImpressionPosition || 0 })).filter((r) => r.dag && r.pagina !== null);
   const periode = (l) => voegPeriodesSamen(l.filter((r) => r.dag >= grens), l.filter((r) => r.dag < grens && r.dag >= oud));
@@ -123,6 +123,7 @@ export async function leesBing({ sleutel, nu = new Date(), haalOp = fetch }) {
     bron: 'bing', dagen: verkeer.map((r) => ({ dag: bingDag(r.Date), klikken: r.Clicks || 0, vertoningen: r.Impressions || 0, positie: null })).filter((r) => r.dag && r.dag >= grens),
     vragen: periode(vorm(vragen, 'query')), paginas: periode(vorm(paginas, 'page')),
     index: laatst ? { aantal: laatst.InIndex ?? null, fouten: (laatst.Code4xx || 0) + (laatst.Code5xx || 0), op: bingDag(laatst.Date) } : null,
+    sitemaps: (Array.isArray(feeds) ? feeds : []).map((s) => ({ pad: s.Url, gelezen: bingDag(s.LastCrawled), status: String(s.Status || '').slice(0, 40) })),
   };
 }
 
@@ -136,14 +137,24 @@ export function maakZoekbron({ env = process.env, haalOp = fetch } = {}) {
 export const nieuweBronnen = (vorige = {}, env = process.env) => [['google', 'GSC_SERVICE_ACCOUNT'], ['bing', 'BING_API_KEY']]
   .filter(([bron, naam]) => (env[naam] || '').trim() && (!vorige[bron] || vorige[bron].fout)).map(([bron]) => bron);
 
+const NOOIT = '2000-01-01'; // Bing geeft een datum uit het jaar 1 als de sitemap nog niet is gelezen
+/** Is de site aangemeld en gelezen? Alleen ja, nee of een datum: het logboek is openbaar. */
+export function aangemeld(b) {
+  const s = (b.sitemaps || []).find((x) => /\/sitemap\.xml$/.test(x.pad || ''));
+  const uit = [!s ? 'sitemap niet aangemeld' : s.gelezen > NOOIT ? `sitemap gelezen op ${s.gelezen}${s.fouten ? ', met fouten' : ''}` : 'sitemap aangemeld, nog niet gelezen'];
+  const start = b.bron === 'google' && (b.index || []).find((x) => x.pagina === '/');
+  if (start && start.ok !== null) uit.push(start.ok ? 'startpagina staat in Google' : `startpagina nog niet in Google (${start.status})`);
+  return uit.join('; ');
+}
+
 // node scripts/zoekdata.js: werkt de sleutel? Noemt nooit een cijfer, want het logboek is openbaar.
 export async function controleer(bron = maakZoekbron(), env = process.env) {
   return Promise.all([['Google Search Console', 'google'], ['Bing Webmaster Tools', 'bing']].map(async ([naam, id]) => {
     try {
       const fout = id === 'google' && sleutelFout(env.GSC_SERVICE_ACCOUNT);
       if (fout) return `✗ ${naam}: ${fout}`;
-      const b = await bron[id]({ nu: new Date(), paginas: [], metIndex: false });
-      return b ? `✓ ${naam}: de sleutel werkt${b.dagen.length || b.vragen.length ? '' : ', er zijn nog geen zoekcijfers'}` : `– ${naam}: nog geen sleutel`;
+      const b = await bron[id]({ nu: new Date(), paginas: ['/'], metIndex: true });
+      return b ? `✓ ${naam}: de sleutel werkt${b.dagen.length || b.vragen.length ? '' : ', er zijn nog geen zoekcijfers'}${b.sitemaps ? `; ${aangemeld(b)}` : ''}` : `– ${naam}: nog geen sleutel`;
     } catch (e) { return `✗ ${naam}: ${String(e.message).replace(/https?:\S+/g, '…').slice(0, 100)}`; }
   }));
 }
