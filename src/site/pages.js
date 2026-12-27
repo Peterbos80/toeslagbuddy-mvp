@@ -54,6 +54,7 @@ import { hulpPaginas } from './hulpmiddelen.js';
 import { organisatiePaginas } from './organisaties.js';
 import { kansenPaginas, themaKaart } from './kansen-pages.js';
 import { radarPaginas } from './radar-pages.js';
+import { belastingPaginas } from './belasting-pages.js';
 import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
@@ -480,7 +481,7 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
 <li><strong>Huurtoeslag</strong> als je een zelfstandige woning huurt. Je kinderen tellen mee voor de grootte van je huishouden.</li>
 <li><strong>Zorgtoeslag</strong> voor je eigen zorgverzekering. Kinderen tot 18 zijn gratis verzekerd.</li>
 <li><strong>Kinderopvangtoeslag</strong> als je werkt en je kind naar een geregistreerde opvang gaat.</li>
-<li>De <strong>inkomensafhankelijke combinatiekorting</strong> in je belastingaangifte als je werkt en een kind jonger dan 12 hebt.</li>
+<li>De <strong><a href="/combinatiekorting-berekenen/">inkomensafhankelijke combinatiekorting</a></strong> in je belastingaangifte als je werkt en een kind jonger dan 12 hebt.</li>
 </ul>
 <h2>Alimentatie en toeslagen</h2>
 <p>Kinderalimentatie die je ontvangt telt <strong>niet</strong> mee als inkomen. Partneralimentatie telt wel mee.</p>
@@ -1171,6 +1172,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   ...hulpPaginas,
   ...organisatiePaginas,
   ...radarPaginas,
+  ...belastingPaginas,
   ...kansenPaginas,
   ...momentPaginas,
 

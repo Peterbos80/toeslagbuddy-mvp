@@ -6,7 +6,7 @@ export function seizoen(datum = new Date()) {
   const md = (datum.getMonth() + 1) * 100 + datum.getDate();
   // Laatste twee weken van het jaar: twee uiterste datums die geld schelen
   if (md >= 1218 && md <= 1231)
-    return { url: '/toeslagen-aanvragen/', anker: '#terug', tekst: `<strong>Nog tot en met 31 december:</strong> toeslag over ${j - 1} aanvragen, ook als je hem nooit kreeg. En overstappen van zorgverzekering.`, knop: 'Zo krijg je het alsnog' };
+    return { url: '/toeslagen-aanvragen/', anker: '#terug', tekst: `<strong>Nog tot en met 31 december:</strong> toeslag over ${j - 1} aanvragen, <a href="/belasting-terugvragen/">belasting over ${j - 5} terugvragen</a> en overstappen van zorgverzekering.`, knop: 'Zo krijg je het alsnog' };
   if (md >= 1112 && md <= 1217)
     return { url: '/zorgverzekering-overstappen/', tekst: `<strong>Zorgverzekering ${j + 1}:</strong> overstappen kan nog tot en met 31 december. De premies stijgen: vergelijken loont.`, knop: 'Zo bespaar je' };
   if (md >= 101 && md <= 131)

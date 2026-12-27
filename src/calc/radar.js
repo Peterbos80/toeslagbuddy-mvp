@@ -72,6 +72,8 @@ const REGELEN = {
   piek: { zeker: 'nodig', nodig: 'Dit kan nu in Flevoland, Gelderland en Utrecht, via je energieleverancier.', papieren: lijst('Je energiecontract'), stappen: lijst('Vraag je leverancier of hij meedoet.'), aanvraag: null },
   isde: { zeker: 'nodig', nodig: 'Het bedrag hangt af van wat je laat doen en hoeveel vierkante meter het is.', papieren: lijst('De factuur en het betaalbewijs', 'Een foto van het werk op jouw adres'), stappen: lijst('Kijk welke maatregel meetelt en hoeveel je krijgt.', 'Laat het werk doen door een bedrijf. Doe je het zelf, dan krijg je niets.', 'Vraag de subsidie daarna aan bij de RVO, binnen 24 maanden.'), aanvraag: ['Naar de RVO', 'https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren'] },
   'gemeente-woning': { zeker: 'nodig', nodig: 'De voorwaarden en de pot verschillen per gemeente.', thema: 'woning', papieren: lijst('Een offerte', 'De WOZ-waarde van je huis'), stappen: lijst('Vraag de subsidie aan vóórdat de klus begint.'), aanvraag: null },
+  iack: { zeker: 'nodig', nodig: 'Je werkt, je kind is jonger dan 12, en je bent alleen of verdient minder dan je partner.', papieren: lijst('Je jaaropgaaf', 'Je DigiD'), stappen: lijst('Bereken wat je er echt van overhoudt.', 'Doe aangifte, of vraag een voorlopige aanslag aan. Dan krijg je het elke maand.'), aanvraag: null },
+  belasting: { zeker: 'nodig', nodig: 'Je hebt gewerkt, en over dat jaar nog geen aangifte gedaan.', papieren: lijst('Je jaaropgaven', 'Je DigiD', 'Je rekeningnummer'), stappen: lijst('Begin met het oudste jaar. Dat vervalt op 31 december.', 'Vul de aangifte in en kijk naar het bedrag.', 'Krijg je geld terug? Verstuur hem dan.'), aanvraag: ['Naar Mijn Belastingdienst', 'https://mijn.belastingdienst.nl'] },
   zorgkosten: { zeker: 'nodig', nodig: 'Alleen kosten die niet vergoed zijn en boven een drempel uitkomen, tellen mee.', papieren: lijst('Rekeningen van zorgkosten die je zelf betaalde', 'Je aangifte'), stappen: lijst('Tel op wat je zelf hebt betaald. Je eigen risico telt niet mee.', 'Reken uit of je boven de drempel komt.', 'Vul de kosten in bij je belastingaangifte.'), aanvraag: null },
   kwijtschelding: { zeker: 'kans', thema: 'kwijtschelding', papieren: lijst(...GEMEENTE_PAPIEREN, 'Je aanslag van de gemeente'), stappen: lijst('Kijk op de aanslag van je gemeente wie de afzender is.', 'Vraag daar kwijtschelding aan, het liefst meteen na de aanslag.', 'Vraag ook het waterschap om kwijtschelding.'), aanvraag: null },
   schulden: { zeker: 'beslist', thema: 'schulden', papieren: lijst('Een lijst met je schulden, zo goed als het gaat'), stappen: lijst('Bel je gemeente en vraag naar schuldhulp.', 'Liever eerst anoniem? Bel Geldfit: 0800 8115.'), aanvraag: ['Naar Geldfit', 'https://www.geldfit.nl'], brief: true },
@@ -161,7 +163,7 @@ export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaa
 
   const af = [];
   const items = [];
-  const gekozen = kansenVoor([...s], nu).filter((k) => !NIET_IN_RADAR.has(k.id));
+  const gekozen = kansenVoor([...s], nu).filter((k) => !NIET_IN_RADAR.has(k.id) && !(k.id === 'iack' && !(a.kinderen.some((l) => l < 12) && !aow && a.inkomen !== 0)));
   // Het Noodfonds is er ook voor middeninkomens: dan niet wachten tot iemand 'energie' aanvinkt
   const fonds = weetInkomen ? noodfondsVanaf({ volwassenen: 1 + (a.partner ? 1 : 0) + a.medebewoners, inkomenPerJaar: a.inkomen + (a.inkomenMedebewoners || 0) }) : null;
   const status = noodfondsStatus(nu);

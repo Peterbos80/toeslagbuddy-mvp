@@ -33,6 +33,8 @@ export const STAP_OP = {
   '/toeslagen-alleenstaande-ouder/': 1,
   '/toeslagen-aow/': 1,
   '/kansen/': 1,
+  '/combinatiekorting-berekenen/': 1,
+  '/belasting-terugvragen/': 1,
   '/uitbetaaldatum-toeslagen/': 1,
   '/uit-elkaar-toeslagen/': 1,
   '/samenwonen-toeslagen/': 2,
