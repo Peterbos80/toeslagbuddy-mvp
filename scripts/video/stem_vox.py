@@ -48,6 +48,7 @@ class Vox:
         import torch
         from voxcpm import VoxCPM
         torch.set_num_threads(os.cpu_count() or 4)
+        self.torch = torch
         self.model = VoxCPM.from_pretrained(MODEL, load_denoiser=False, optimize=False, device='cpu')
         self.sr = self.model.tts_model.sample_rate
 
@@ -58,7 +59,8 @@ class Vox:
         if voorbeeld:
             extra = {'prompt_text': voorbeeld[0], 'prompt_wav_path': voorbeeld[1], 'reference_wav_path': voorbeeld[1]}
         zin = f'({omschrijving}){spreektekst(tekst)}' if omschrijving else spreektekst(tekst)
-        wav = self.model.generate(text=zin, cfg_value=2.0, inference_timesteps=stappen, seed=zaad, **extra)
+        self.torch.manual_seed(zaad)  # versie 2.0.3 kent geen eigen instelling voor het zaad
+        wav = self.model.generate(text=zin, cfg_value=2.0, inference_timesteps=stappen, **extra)
         ruw = uit + '.ruw.wav'
         sf.write(ruw, wav, self.sr)
         # Stilte aan begin en eind weg en vast volume; verder niets, zodat de stem natuurlijk blijft
