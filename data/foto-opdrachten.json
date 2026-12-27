@@ -438,9 +438,10 @@
    "paginas": [
     "/kindgebonden-budget-berekenen/"
    ],
-   "alt": "Een moeder met een baby in een draagdoek staat in de keuken bij een laptop. Haar peuter speelt op de vloer.",
+   "alt": "Een moeder met een slapende baby in een draagdoek werkt in de keuken op een laptop. Haar peuter speelt naast haar met blokken.",
    "prompt": "A mother of about thirty-three with dark skin and short natural black hair stands at the kitchen counter of a Dutch terraced house with a baby of six months asleep in a plain grey baby sling tied on her chest, and types on an open laptop seen from behind. A toddler plays with wooden blocks on the floor beside her. A drying rack with bottles, a bunch of bananas, a tea towel. Daylight from a window to a small back garden. She looks concentrated, with a hint of a smile.",
    "zaden": [172, 173],
+   "gekozen": 173,
    "bestand": "moeder-berekent-kindgebonden-budget"
   },
   {
@@ -508,9 +509,11 @@
    "paginas": [
     "/brief-van-toeslagen/"
    ],
-   "alt": "Een volwassen zoon leest samen met zijn moeder een brief aan de keukentafel.",
+   "alt": "Een volwassen zoon en zijn moeder lezen samen een brief aan de keukentafel, met thee en koekjes erbij.",
    "prompt": "A son of about twenty-eight with a trimmed black beard and a grey hoodie sits next to his mother, only the two of them in the room. The mother is a woman of about sixty with dark grey hair tied in a bun and a burgundy cardigan at a kitchen table in a Dutch apartment. She holds a letter, seen from behind so that only its blank back is visible, and he leans in and points at it while he explains something. A teapot, two small glasses of tea, a plate with biscuits. Window with a balcony and brick flats. Warm, relaxed, both focused on the letter.",
    "zaden": [202, 203],
+   "gekozen": 203,
+   "licht": 1.3,
    "bestand": "zoon-helpt-moeder-met-brief-toeslagen"
   },
   {
@@ -807,9 +810,10 @@
    "paginas": [
     "/combinatiekorting-berekenen/"
    ],
-   "alt": "Een moeder zet haar zoontje in het kinderzitje op haar fiets.",
+   "alt": "Een moeder fietst door een straat met oude huizen, met haar zoontje in het kinderzitje achterop.",
    "prompt": "On a quiet Dutch street with brick houses a woman of about thirty-five with straight brown hair and a long navy coat cycles past on a sturdy city bike. Her three year old son sits in the child seat behind her and holds on to her coat with both hands. He wears a red knitted hat and a yellow raincoat. Fallen leaves on the pavement, a few parked bicycles, soft morning light. She smiles, a little in a hurry. No bags and no devices.",
    "zaden": [334, 335],
+   "gekozen": 335,
    "bestand": "werkende-moeder-fiets-combinatiekorting"
   },
   {
@@ -973,6 +977,8 @@
    "alt": "Een oudere vrouw en haar dochter zitten samen aan tafel met thee.",
    "prompt": "A woman of about seventy with a silver bob and a dark blue cardigan sits at a round table by the window with her adult daughter of about forty-five with brown hair in a low ponytail. The daughter holds her mother's hand on the table and listens to her while her mother talks. Two white teacups stand untouched on the table next to a small vase with white flowers and a closed notebook. Quiet grey morning light, a Dutch living room, trees outside. Dignified, calm and close, not dramatic.",
    "zaden": [402, 403],
+   "gekozen": 402,
+   "licht": 1.3,
    "bestand": "moeder-en-dochter-na-overlijden-partner"
   },
   {

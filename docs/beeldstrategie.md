@@ -180,10 +180,10 @@ Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezie
 | /toeslagen-mislopen/ | Thuiskomen van het werk en de post doorkijken | Al jaren niets aangevraagd? Kijk of het nu wel kan. | gekozen |
 | /besparen/ | Samen contracten vergelijken op de laptop | Betaal je meer dan nodig is? | gekozen |
 | /zorgtoeslag-berekenen/ | Voor het werk nog even iets nakijken op de telefoon | Betaal jij je zorgverzekering zelf? Kijk of je iets terugkrijgt. | gekozen |
-| /kindgebonden-budget-berekenen/ | Tussen de bedrijven door iets regelen | Heb je kinderen onder de 18? Kijk wat er bij kan komen. | wordt gemaakt |
+| /kindgebonden-budget-berekenen/ | Tussen de bedrijven door iets regelen | Heb je kinderen onder de 18? Kijk wat er bij kan komen. | ✅ live |
 | /kinderbijslag-berekenen/ | Samen op de bank met de baby | Net een kind gekregen? Dit krijg je elk kwartaal. | gekozen |
 | /toeslag-terugbetalen/ | Rustig bellen en aantekeningen maken | Klopt je inkomen nog? Dan voorkom je een verrassing. | gekozen |
-| /brief-van-toeslagen/ | Samen een brief van Dienst Toeslagen lezen | Brief van Dienst Toeslagen? Zoek hem hier op. | wordt gemaakt |
+| /brief-van-toeslagen/ | Samen een brief van Dienst Toeslagen lezen | Brief van Dienst Toeslagen? Zoek hem hier op. | ✅ live |
 | /warmterekening-niet-betalen/ | Samen kijken wat een normaal bedrag is | Is je warmterekening ineens hoger? Kijk eerst of hij klopt. | gekozen |
 | /energie-besparen/ | Zelf iets kleins doen aan de tocht | Wanneer keek je voor het laatst naar je energiecontract? | gekozen |
 | /zorgverzekering-overstappen/ | Op een rustige avond vergelijken | Overstappen of blijven? Bepaal eerst je eigen risico. | gekozen |
@@ -196,14 +196,14 @@ Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezie
 | /voor-organisaties/ | Een bezoeker op weg helpen | Krijgen jullie vaak vragen over toeslagen? | gekozen |
 | /regelingen-gemeente/ | Een kind dat mee kan doen met sport | Sport, cultuur of school: veel gemeenten betalen mee. | gekozen |
 | /belasting-terugvragen/ | Oude papieren erbij pakken | Vijf jaar geleden een bijbaan? Misschien krijg je nog belasting terug. | gekozen |
-| /combinatiekorting-berekenen/ | Op de fiets van de opvang naar het werk | Werk je en heb je een kind onder de 12? Dan betaal je vaak minder belasting. | wordt gemaakt |
+| /combinatiekorting-berekenen/ | Op de fiets van de opvang naar het werk | Werk je en heb je een kind onder de 12? Dan betaal je vaak minder belasting. | ✅ live |
 | /toeslagpartner/ | Samen koken in een gedeeld huis | Woon je samen met iemand? Dat maakt je niet altijd toeslagpartner. | gekozen |
 | /toeslagen-aanvragen/ | Samen met een kleinkind iets aanvragen op de laptop | Wil je iets aanvragen? Kijk eerst wat bij je past. | gekozen |
 | /familie/ | Samen aan tafel uitzoeken wat er geregeld moet worden | Help je je vader of moeder? Hier begin je. | gekozen |
 | /familie/gids/administratie-ouders-regelen/ | De papieren op stapels leggen | Neem je de papieren van je ouders over? Doe het stap voor stap. | gekozen |
 | /familie/gids/wat-kost-een-verpleeghuis/ | Op bezoek in de nieuwe kamer | Gaat je vader of moeder naar een verpleeghuis? Zie wat het kost. | gekozen |
 | /familie/rekenhulp/wmo/ | Hulp in huis van de gemeente | Krijg je hulp thuis? Zie wat je zelf betaalt. | gekozen |
-| /familie/gids/toeslagen-na-overlijden-partner/ | Met hulp van een kind de eerste dingen op een rij zetten | Je partner is overleden. Dit verandert er aan je toeslagen. | wordt gemaakt |
+| /familie/gids/toeslagen-na-overlijden-partner/ | Met hulp van een kind de eerste dingen op een rij zetten | Je partner is overleden. Dit verandert er aan je toeslagen. | ✅ live |
 | /toeslagenradar/ | Op de telefoon ontdekken dat er meer mogelijk is | Zes korte vragen. Dan weet je waar je misschien recht op hebt. | wordt gemaakt (op verzoek van de eigenaar) |
 
 ### Bewust geen foto
