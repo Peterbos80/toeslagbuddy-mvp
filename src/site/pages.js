@@ -51,6 +51,7 @@ const maxInkomenZorg = (jaar, partner) => {
 const datumNL = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' });
 const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
+import { briefSoorten } from './brief-soorten.js';
 import { organisatiePaginas } from './organisaties.js';
 import { kansenPaginas, speeltNuHome, themaKaart } from './kansen-pages.js';
 import { voorAnderen, missieHome } from './thuis.js';
@@ -1194,6 +1195,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   // ───────────────────────────── STAP 3, MIJN BUDDY, HULPVERLENERS ─────────────────────────────
   ...stappenPaginas,
   ...hulpPaginas,
+  ...briefSoorten,
   ...organisatiePaginas,
   ...radarPaginas,
   ...belastingPaginas,

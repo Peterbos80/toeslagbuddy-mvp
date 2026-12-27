@@ -22,7 +22,7 @@ ${datums ? `<ul>${datums}</ul>` : `<p>${esc(r.soort?.termijnTekst || 'Kijk op de
 <h2>Wat moet je doen?</h2>
 <ul class="blad-vinken">${doen.map((d) => `<li>${esc(d)}</li>`).join('')}${stap?.url ? `<li>${esc(stap.tekst)}: www.toeslagbuddy.nl${esc(stap.url.split('?')[0])}</li>` : ''}</ul>
 <h2>Gratis hulp</h2>
-<p>Vraag het bij de bibliotheek of het sociaal raadsliedenwerk in je gemeente. Zorgen over geld? Bel Geldfit: 0800 8115 (gratis).</p>
+<p>Lastige brief? In veel bibliotheken helpt het Informatiepunt Digitale Overheid je. Zorgen over geld? Bel Geldfit: 0800 8115 (gratis).</p>
 <h2>Aantekeningen</h2>
 <p class="blad-lijnen"></p>
 <p class="blad-voet">Gemaakt op ${datumTekst(vandaag)} met www.toeslagbuddy.nl/brief-uitleggen. Dit is een automatische uitleg met vaste teksten, geen persoonlijk advies. Vergelijk datum en bedragen altijd met je brief.</p>`;
