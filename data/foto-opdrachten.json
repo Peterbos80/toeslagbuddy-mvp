@@ -255,12 +255,14 @@
    "paginas": [
     "/hoger-inkomen-toeslag/"
    ],
-   "alt": "Een werkende vader bekijkt na zijn dienst aan het aanrecht een vel papier. Zijn werkjas hangt over de stoel.",
+   "alt": "Een werkende vader bekijkt na zijn dienst aan het aanrecht een vel papier. Zijn werkjas ligt naast hem.",
    "prompt": "A man of about forty of Surinamese descent in a dark work polo stands at the kitchen counter of a Dutch home just after his shift and reads a sheet of paper that he holds in one hand, seen from the side so the text is not visible. His high-visibility work jacket hangs over a chair, a lunch box and keys lie on the counter. In the soft background a child sits at the table with a glass of milk. Late afternoon light. He looks attentive.",
    "zaden": [
     111,
     112
    ],
+   "gekozen": 112,
+   "midden": [0.68, 0.5],
    "bestand": "werkende-ouder-bekijkt-loonstrook"
   },
   {
@@ -335,6 +337,8 @@
     131,
     132
    ],
+   "gekozen": 132,
+   "midden": [0.6, 0.5],
    "bestand": "aow-stel-checkt-toeslagen"
   },
   {
@@ -957,6 +961,8 @@
     411,
     412
    ],
+   "gekozen": 412,
+   "midden": [0.6, 0.5],
    "bestand": "vrouw-ontdekt-toeslagen-op-telefoon"
   }
  ]
