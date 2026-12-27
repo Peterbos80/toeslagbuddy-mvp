@@ -40,6 +40,7 @@ const config = {
     // Overige verificatie-meta-tags (bijv. van een partnernetwerk), op de startpagina
     extra: [
       { name: '7a487fee3dd8d74', content: '1379a1855ad3155a2c71bd281ccd3445' }, // partnernetwerk, 22-12-2026
+      { name: 'google-site-verification', content: 'wnQW9dIfIJ6QlgSWD9Q_LmJw2z82I7SOYXp4z-LVNAU' }, // serviceaccount dat de zoekcijfers leest, 27-12-2026: laten staan
     ],
   },
 

@@ -34,6 +34,8 @@ Zet een sleutel nooit in de chat, in een mail of in de code: alleen in GitHub, o
 6. Open <https://search.google.com/search-console/users> en kies toeslagbuddy.nl.
 7. Klik **Gebruiker toevoegen**, plak het e-mailadres, kies **Volledig** en klik **Toevoegen**. Onze code vraagt alleen leesrecht.
 
+   > Zegt Google “e-mailadres niet gevonden”? Dat is een bekende fout bij nieuwe serviceaccounts (sinds mei 2026). Dan bewijst het account zelf dat de site van jou is: zet de [Site Verification API](https://console.cloud.google.com/apis/library/siteverification.googleapis.com?project=toeslagbuddy) aan en vraag Claude om de code op de site te zetten (`vindbaar.verificatie.extra` in `site.config.js`). Zo is het op 27 december 2026 gedaan.
+
 **C. Zet de sleutel in GitHub**
 
 8. Open het gedownloade bestand met Kladblok, kopieer **alles**.
