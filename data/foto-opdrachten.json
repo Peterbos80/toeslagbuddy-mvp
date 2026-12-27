@@ -236,6 +236,8 @@
     101,
     102
    ],
+   "gekozen": 101,
+   "midden": [0.57, 0.5],
    "bestand": "hulp-bij-hoge-energierekening"
   },
   {
@@ -682,11 +684,14 @@
    "paginas": [
     "/hulpverleners/"
    ],
-   "alt": "Een hulpverlener zit met een cliënt aan tafel en kijkt samen met hem op een laptop.",
+   "alt": "Een hulpverlener legt aan tafel iets uit aan een cliënt, met een laptop en papieren erbij.",
    "prompt": "A female social worker of about forty-five with light brown skin, a dark bob and a plain mustard blouse sits at the corner of a table in a simple Dutch neighbourhood centre next to a client, a man of about thirty-five with a short beard and a dark green jacket. An open laptop seen from behind stands between them, she turns it slightly towards him and explains something with an open hand. Two paper cups of coffee, a closed folder, a noticeboard with blank papers out of focus. Equal and friendly, they are in conversation. All paper, envelopes and screens are blank or turned away.",
    "zaden": [
     291
    ],
+   "gekozen": 291,
+   "vak": [0, 34, 1053, 702],
+   "midden": [0.7, 0.5],
    "bestand": "hulpverlener-controleert-toeslagen-client"
   },
   {

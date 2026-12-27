@@ -110,3 +110,18 @@ export function maakZoekbron({ env = process.env, haalOp = fetch } = {}) {
   const sa = leesSleutel(env.GSC_SERVICE_ACCOUNT || ''), sleutel = (env.BING_API_KEY || '').trim();
   return { google: (o) => leesGoogle({ sa, haalOp, ...o }), bing: (o) => leesBing({ sleutel, haalOp, ...o }) };
 }
+
+/** Bronnen met een sleutel waar nog geen cijfers van zijn: die halen we meteen op, niet pas morgen. */
+export const nieuweBronnen = (vorige = {}, env = process.env) => [['google', 'GSC_SERVICE_ACCOUNT'], ['bing', 'BING_API_KEY']]
+  .filter(([bron, naam]) => (env[naam] || '').trim() && (!vorige[bron] || vorige[bron].fout)).map(([bron]) => bron);
+
+// node scripts/zoekdata.js: werkt de sleutel? Noemt nooit een cijfer, want het logboek is openbaar.
+export async function controleer(bron = maakZoekbron()) {
+  return Promise.all([['Google Search Console', 'google'], ['Bing Webmaster Tools', 'bing']].map(async ([naam, id]) => {
+    try {
+      const b = await bron[id]({ nu: new Date(), paginas: [], metIndex: false });
+      return b ? `✓ ${naam}: de sleutel werkt${b.dagen.length || b.vragen.length ? '' : ', er zijn nog geen zoekcijfers'}` : `– ${naam}: nog geen sleutel`;
+    } catch (e) { return `✗ ${naam}: ${String(e.message).replace(/https?:\S+/g, '…').slice(0, 100)}`; }
+  }));
+}
+if (import.meta.url === `file://${process.argv[1]}`) console.log((await controleer()).join('\n'));

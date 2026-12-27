@@ -9,7 +9,7 @@ import { maakClient } from '../scripts/partners/tradetracker.js';
 import { maakOpslag } from './opslag.js';
 import { draai, bordMarkdown } from './orkestrator.js';
 import { haal, maakVerstuurder } from './net.js';
-import { maakZoekbron } from '../scripts/zoekdata.js';
+import { maakZoekbron, nieuweBronnen } from '../scripts/zoekdata.js';
 
 export { haal, maakVerstuurder };
 
@@ -58,10 +58,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
   let stand;
   try {
+    // Net een sleutel voor zoekcijfers toegevoegd? Dan deze run al ophalen
+    const meteen = nieuweBronnen(await opslag.geheugen('zoekdata', {})).length ? ['cijfers.zoekdata'] : [];
     // De database start zelf ook runs; is die net bezig, dan wachten we even
     for (let i = 0; i < 6 && (!stand || stand.bezet); i++) {
       if (i) await new Promise((r) => setTimeout(r, 60000));
-      stand = await draai({ opslag, lees, bestaat, html, haal, web: fetch, zoekbron: maakZoekbron(), github, tradetracker, verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu, wie: process.env.GITHUB_RUN_ID || 'handmatig', plek: 'github' }, { rapport: process.argv.includes('--rapport') ? true : null });
+      stand = await draai({ opslag, lees, bestaat, html, haal, web: fetch, zoekbron: maakZoekbron(), github, tradetracker, verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu, wie: process.env.GITHUB_RUN_ID || 'handmatig', plek: 'github' }, { rapport: process.argv.includes('--rapport') ? true : null, meteen });
     }
   } catch (e) {
     // Foutmeldingen van de database kunnen gegevens bevatten: alleen de eerste woorden tonen

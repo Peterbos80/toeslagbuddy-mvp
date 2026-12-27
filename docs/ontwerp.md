@@ -25,6 +25,7 @@ Zwak: te veel dat tegelijk om aandacht vraagt. Alles had een kader, een schaduw 
 | Koppen in een verkeerde letter ("Eerstvolgend", betaaldatum) | Middel | Fout in de code hersteld |
 | Partnerkaarten: drie hoge blokken onder elkaar | Laag | Tekst links, knop rechts. Het label "Partnerlink" staat er nog precies zo |
 | Uitslag van een rekenhulp: de volgende stap was een klein linkje tussen zeven blokken | Hoog | Eén knop "Vraag aan in Mijn toeslagen" direct onder het bedrag, daarna de vervolgstappen. Het jaaroverzicht staat lager en de uitleg van Buddy is één regel tot je hem start |
+| Pagina's met 100 tot 160 bedragen onder elkaar | Hoog | Inkomensschuif: slepen, één bedrag en een lijn. De tabellen staan volledig achter "Bekijk alle bedragen" (wens van de eigenaar, 27-12: beeldender, minder losse getallen) |
 | Tekst kwam pas in beeld na scrollen | Middel | Staat er nu meteen |
 | Sectiemenu liep zonder teken buiten beeld | Laag | Vervaagt aan de rand, en je huidige plek staat altijd in beeld |
 | Voet: één lange kolom van bijna 3.000 pixels op de telefoon | Laag | Twee kolommen |
@@ -43,6 +44,7 @@ Zwak: te veel dat tegelijk om aandacht vraagt. Alles had een kader, een schaduw 
 8. **Geen zijkolom** op de startpagina en op pagina's met een breed invulscherm.
 9. **Iconen:** `icoon()` of een masker in de stijl; geen emoji.
 10. **Beweging:** tekst staat er meteen. Beweging alleen als antwoord op een tik of klik.
+11. **Getallen:** één groot bedrag per blok. Hangt een bedrag af van het inkomen, gebruik dan de schuif (`src/site/inkomensschuif.js`). Een tabel met meer dan acht rijen staat ingeklapt met `inklap()`, maar wel volledig.
 
 `test/ontwerp.test.js` bewaakt regel 1, 2, 4 en 9, zodat de agents ze niet per ongeluk loslaten.
 

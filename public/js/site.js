@@ -267,6 +267,7 @@ document.addEventListener('click', (e) => {
 // Formulieren (contact, pilot, wachtlijst)
 if (document.querySelector('form[data-formulier]')) import('./formulier.js');
 if (document.querySelector('[data-beeld]')) import('./beeld.js');
+if (document.querySelector('[data-schuif]')) import('./inkomensschuif.js');
 // Voorbeeldplaatje van een uitlegvideo pas laden als je er bijna bent (scheelt zo'n 25 kB per pagina)
 const films = document.querySelectorAll('video[data-poster]'), toonFilm = (v) => { v.poster = v.dataset.poster; };
 if (films.length && 'IntersectionObserver' in window) {

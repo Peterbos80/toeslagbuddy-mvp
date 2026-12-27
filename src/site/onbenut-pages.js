@@ -11,6 +11,7 @@ import { NIEUWSTE_JAAR } from '../calc/params-officieel.js';
 import { IACK } from '../calc/iack.js';
 import { aanvraagTot } from '../calc/jaarstrook.js';
 import { beeldBlok } from './beelden.js';
+import { samenSchuif, inklap } from './inkomensschuif.js';
 
 export const ONBENUT = JSON.parse(readFileSync(new URL('../../data/niet-gebruik.json', import.meta.url), 'utf8'));
 const J = NIEUWSTE_JAAR;
@@ -51,12 +52,11 @@ const tot = (gezin, welke) => { let n = 0; for (let i = 10000; i <= 160000; i +=
 
 const perInkomen = ([id, naam, gezin]) => {
   const kind = !!gezin.kinderen;
-  return `<h2 id="${id}">${naam}</h2>
-${tabel(['Inkomen per jaar', 'Zorgtoeslag', 'Huurtoeslag', ...(kind ? ['Kindgebonden budget'] : []), 'Samen per maand'], INKOMENS.map((i) => {
+  return `<div id="${id}">${inklap(tabel(['Inkomen per jaar', 'Zorgtoeslag', 'Huurtoeslag', ...(kind ? ['Kindgebonden budget'] : []), 'Samen per maand'], INKOMENS.map((i) => {
     const r = reken(gezin, i);
     const samen = [r.zorgtoeslag, r.huurtoeslag, r.kindgebondenBudget].reduce((s, x) => s + (x?.recht ? x.perMaand : 0), 0);
     return [euro(i), maand(r.zorgtoeslag), maand(r.huurtoeslag), ...(kind ? [maand(r.kindgebondenBudget)] : []), samen ? `<strong>${euro(samen)}</strong>` : '–'];
-  }), `${naam}: toeslag per maand in ${J}`)}`;
+  }), `${naam}: toeslag per maand in ${J}`), 'nl', naam)}</div>`;
 };
 
 const KB = reken({ kinderen: [6] }, 30000).kinderbijslag.bedragenVan;
@@ -160,12 +160,14 @@ ${bron([['Belastingdienst: kindgebonden budget', 'https://www.belastingdienst.nl
     title: `Hoeveel toeslag krijg ik bij mijn inkomen? Tabel ${J}`,
     description: `Zoek je inkomen op en zie hoeveel zorgtoeslag, huurtoeslag en kindgebonden budget je in ${J} per maand krijgt. Voor alleenstaanden, stellen en gezinnen.`,
     h1: `Hoeveel toeslag krijg je bij jouw inkomen?`,
-    intro: `Zoek je inkomen op in de tabel. Je ziet meteen wat je in ${J} ongeveer per maand krijgt, met de officiële bedragen.`,
+    intro: `Sleep naar je inkomen en zie meteen wat je in ${J} ongeveer per maand krijgt, met de officiële bedragen.`,
     body: () => `
-<p>Kies wat bij je past: ${GEZINNEN.map(([id, naam]) => `<a href="#${id}">${naam.replace(/^Je (bent )?/, '').replace(/^woont/, 'je woont')}</a>`).join(' · ')}.</p>
-<p>In elke tabel is de kale huur ${euro(HUUR)} per maand en is er weinig spaargeld. Huur je niet, dan vervalt de huurtoeslag. Het inkomen is bruto per jaar, en van jullie samen als je een toeslagpartner hebt.</p>
-${beeldBlok('per-inkomen')}
+${samenSchuif(J, HUUR, [['Alleen', GEZINNEN[0][2]], ['Alleen, 1 kind', GEZINNEN[1][2]], ['Samen', GEZINNEN[2][2]], ['Samen, 2 kinderen', GEZINNEN[3][2]]])}
+<h2>Alle bedragen in een tabel</h2>
+<p>Huur je niet, dan vervalt de huurtoeslag. Het inkomen is bruto per jaar, en van jullie samen als je een toeslagpartner hebt.</p>
 ${GEZINNEN.map(perInkomen).join('\n')}
+<h2>Deel dit overzicht</h2>
+${beeldBlok('per-inkomen')}
 ${radarBlok('Is jouw situatie anders?', 'Met jouw huur, spaargeld en kinderen wordt het precies. En je ziet ook wat je gemeente nog geeft.')}
 <h2>Tot welk inkomen krijg je iets?</h2>
 ${tabel(['Situatie', 'Zorgtoeslag tot', `Huurtoeslag tot (huur ${euro(HUUR)})`], GEZINNEN.map(([, naam, g]) => [naam, `ongeveer ${euro(tot(g, 'zorgtoeslag'))}`, `ongeveer ${euro(tot(g, 'huurtoeslag'))}`]), `Grenzen in ${J}, afgerond op € 500`)}
@@ -177,7 +179,7 @@ ${bron([[`Belastingdienst: toeslagen ${J}`, `https://www.belastingdienst.nl/wps/
     faq: [
       [`Hoeveel zorgtoeslag krijg ik met een inkomen van € 30.000 in ${J}?`, `Woon je alleen, dan is het ongeveer ${maand(reken({ partner: false }, 30000).zorgtoeslag)} per maand. Met een toeslagpartner en samen € 30.000 is het ongeveer ${maand(reken({ partner: true }, 30000).zorgtoeslag)} per maand.`],
       ['Is dit mijn bruto of netto inkomen?', 'Bruto per jaar, met vakantiegeld. Officieel heet het je toetsingsinkomen. Heb je een toeslagpartner, dan tel je jullie inkomens op.'],
-      ['Waarom staat er in de tabel iets anders dan bij mijn eigen berekening?', 'De tabel gaat uit van een huur van € 700 en weinig spaargeld. Bij jou kan dat anders zijn. Vul je eigen gegevens in bij de ToeslagenRadar of een rekenhulp.'],
+      ['Waarom staat er in de tabel iets anders dan bij mijn eigen berekening?', 'De schuif en de tabel gaan uit van een huur van € 700 en weinig spaargeld. Bij jou kan dat anders zijn. Vul je eigen gegevens in bij de ToeslagenRadar of een rekenhulp.'],
     ],
   },
 ];

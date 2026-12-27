@@ -3,7 +3,7 @@
 Alles hieronder is gratis en eenmalig. Samen ongeveer een kwartier voor stap 1 tot en met 3. Doe ze in deze volgorde.
 Zet een sleutel nooit in de chat, in een mail of in de code: alleen in GitHub, op de plek die erbij staat.
 
-## Stap 1. Zet “Enforce HTTPS” aan (1 minuut, P0)
+## Stap 1. Zet “Enforce HTTPS” aan (1 minuut, P0) – ✅ gedaan op 27 december 2026
 
 1. Open <https://github.com/Peterbos80/toeslagbuddy-mvp/settings/pages>.
 2. Zet onder *Custom domain* een vinkje bij **Enforce HTTPS**.

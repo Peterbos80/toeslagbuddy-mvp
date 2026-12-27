@@ -12,6 +12,7 @@ import {
   KINDERBIJSLAG as B,
 } from '../calc/params.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage, euro as euroTaal } from '../calc/toeslagen.js';
+import { zorgSchuif, huurSchuif, kgbSchuif, inklap } from './inkomensschuif.js';
 import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen } from './tabellen.js';
 import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbParams, KGB_JAAR as KJ } from '../calc/params-officieel.js';
 import { formulier } from './layout.js';
@@ -179,7 +180,8 @@ ${tabel(['', 'Single', 'With allowance partner'], [
 
 <h2>Healthcare allowance by income (${HJ})</h2>
 <p>This table shows the healthcare allowance per month for different incomes.</p>
-${zorgtoeslagTabel('en', HJ)}
+${zorgSchuif(HJ, 'en')}
+${inklap(zorgtoeslagTabel('en', HJ), 'en')}
 
 <h2>How healthcare allowance is calculated</h2>
 <p>The method is the same every year. These are the figures for ${JAAR}; for ${HJ} the calculator follows the official table of Dienst Toeslagen.</p>
@@ -230,9 +232,10 @@ ${checkLink}`,
 </ul>
 
 <h2>Rent allowance per month in ${HJ} – single person</h2>
-${huurtoeslagTabel(1, 'en', HJ)}
+${huurSchuif(HJ, 'en')}
+${inklap(huurtoeslagTabel(1, 'en', HJ), 'en')}
 <h2>Rent allowance per month in ${HJ} – 2 people</h2>
-${huurtoeslagTabel(2, 'en', HJ)}
+${inklap(huurtoeslagTabel(2, 'en', HJ), 'en')}
 
 <h2>Up to which income do you get rent allowance?</h2>
 <p>Because there is no fixed income limit, the maximum income depends on your rent. These amounts apply to households below the state pension age.</p>
@@ -279,7 +282,8 @@ ${tabel(['Situation', 'Maximum per year'], [
 
 <h2>Child budget per month at your income</h2>
 <p>Amounts per month for children under 12.</p>
-${kgbTabel('en', KJ)}
+${kgbSchuif(KJ, 'en')}
+${inklap(kgbTabel('en', KJ), 'en')}
 
 <h2>Up to which income do you get child budget?</h2>
 ${kgbGrensTabel('en', KJ)}

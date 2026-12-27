@@ -4,6 +4,7 @@
 // Alle bedragen en grenzen komen letterlijk uit de officiële regel van de gemeente
 // (data/gemeente-feiten.json). Een gemeente krijgt pas een eigen pagina als bedrag én
 // inkomensgrens eenduidig in de regel staan en er meer lokale hulp te melden is.
+import { inklap, spreiding } from './inkomensschuif.js';
 import { readFileSync } from 'node:fs';
 import { icoon } from './layout.js';
 import { euro } from '../calc/toeslagen.js';
@@ -171,10 +172,11 @@ function overzicht() {
 </ul>
 <p>Je hoeft geen uitkering te hebben. Ook met een baan of als zzp’er kun je het krijgen.</p>
 <h2>Hoe groot zijn de verschillen?</h2>
-<p>We lazen de officiële regels die gemeenten publiceren. Bij ${alle.length} gemeenten staat het bedrag er duidelijk in. Kijken we alleen naar bedragen van dit moment, dan krijgt iemand die alleen woont het minst in ${toonNaam(laagste.g)} (${euro(laagste.bedrag)}) en het meest in ${toonNaam(hoogste.g)} (${euro(hoogste.bedrag)}). Het midden ligt op ${euro(midden)}.</p>
+<p>We lazen de officiële regels die gemeenten publiceren. Bij ${alle.length} gemeenten staat het bedrag er duidelijk in. Dit krijgt iemand die alleen woont per jaar, als we kijken naar bedragen van dit moment:</p>
+${spreiding([[`Het minst, in ${toonNaam(laagste.g)}`, laagste.bedrag], ['Het midden', midden], [`Het meest, in ${toonNaam(hoogste.g)}`, hoogste.bedrag]])}
 <h2 id="tabel">Alle bedragen per gemeente</h2>
 <p>Het bedrag is per jaar. Het teken ± betekent: uitgerekend, want de gemeente noemt een percentage. Een pijltje ↑ betekent: de regel is ouder en het bedrag stijgt elk jaar, dus nu is het waarschijnlijk hoger. Staat jouw gemeente er niet bij? Dan bestaat de toeslag daar wel, maar staat het bedrag niet duidelijk in de regel. Vraag het dan na.</p>
-${tabel(['Gemeente', 'Alleen', 'Alleen met kinderen', 'Samen', 'Inkomensgrens', 'Bedrag van'], rijen, `Gelezen op ${BIJGEWERKT}`, 'gem-tabel')}
+${inklap(tabel(['Gemeente', 'Alleen', 'Alleen met kinderen', 'Samen', 'Inkomensgrens', 'Bedrag van'], rijen, `Gelezen op ${BIJGEWERKT}`, 'gem-tabel'), 'nl', `Bekijk de tabel met ${alle.length} gemeenten`)}
 <p>Wil je deze cijfers gebruiken in een artikel of op je eigen website? Dat mag, met een link naar deze pagina. <a href="/data/individuele-inkomenstoeslag.csv" download>Download de tabel voor Excel (CSV)</a>.</p>
 ${bronregel([['Lokale wet- en regelgeving, overheid.nl', 'https://lokaleregelgeving.overheid.nl/'], ['Individuele inkomenstoeslag, Rijksoverheid', IIT], ['Bijstandsnorm', NORM.bron], ['Vermogensgrens', RECHT]])}`,
     faq: [

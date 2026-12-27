@@ -314,13 +314,6 @@ header.site { position: sticky; top: 0; z-index: 20; background: color-mix(in sr
 .resultaat .bedrag { font-weight: 900; font-size: clamp(2.2rem, 7vw, 3rem); background: linear-gradient(90deg, #075641, #0d7a5f 60%, #10a37f); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .resultaat .bedrag small { -webkit-text-fill-color: var(--zacht); }
 @keyframes opduiken { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
-.balken { list-style: none; padding: 0; margin: 14px 0 6px; display: grid; gap: 8px; }
-.balken li { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 10px; font-size: .875rem; font-weight: 700; }
-.balken b { display: block; height: 14px; border-radius: 999px; width: var(--w); background: var(--grad); animation: groei 1s cubic-bezier(.2, 1, .3, 1) both; transform-origin: left; }
-.balken .balk-huurtoeslag b { background: linear-gradient(90deg, #2563eb, #60a5fa); }
-.balken .balk-kindgebondenBudget b { background: linear-gradient(90deg, #c98a12, #f2b233); }
-.balken .balk-kinderopvangtoeslag b { background: linear-gradient(90deg, #7c5cff, #a78bfa); }
-.balken .balk-kinderbijslag b { background: linear-gradient(90deg, #db2777, #f472b6); }
 @keyframes groei { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Persona-speler */
@@ -366,7 +359,6 @@ header.site { position: sticky; top: 0; z-index: 20; background: color-mix(in sr
 
 :where([data-thema='donker']) .resultaat.totaal { background: linear-gradient(135deg, #183229, #1a211d 60%, #2a2412); }
 :where([data-thema='donker']) .resultaat .bedrag { background: linear-gradient(90deg, #7fdcbf, #3cc49b); -webkit-background-clip: text; background-clip: text; }
-:where([data-thema='donker']) .balken b { filter: brightness(1.1); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .avatar .hand { display: none; }

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, createVerify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { leesBing, leesGoogle, leesSleutel, maakZoekbron, schoneVraag, voegPeriodesSamen } from '../scripts/zoekdata.js';
+import { controleer, leesBing, leesGoogle, leesSleutel, maakZoekbron, nieuweBronnen, schoneVraag, voegPeriodesSamen } from '../scripts/zoekdata.js';
 import { groepVan, radarTrechter, vindbaarheid, weeg, zoekKansen } from '../agents/taken/vindbaar.js';
 import { groei } from '../agents/rapport.js';
 
@@ -147,4 +147,18 @@ test('ToeslagenRadar: per vraag zichtbaar waar mensen stoppen, en pas een oordee
   assert.equal(radarTrechter([], [d('start-radar', 12), d('radar-stap-1', 3)]).grootste, null, 'twaalf mensen zegt nog niets');
   const b = { dagen: 60, vergelijken: true, bereik: { vertoningen: null, bezoek: { nu: 600, voor: 300 } }, vindbaar: { klikken: null, index: null, ai: { nu: 0, voor: 0 } }, commercieel: { partner: { nu: 0, voor: 0 }, conversies: 0, commissie: { nu: 0 } }, groepen: [], groeit: [], daalt: [], vragen: [], radar: r };
   assert.match(groei(b, []), /ToeslagenRadar: 100 begonnen, 45 klaar, 40 zagen een nieuwe kans, 17 gingen door .*vraag 4 \(43%\)/);
+});
+
+test('een nieuwe sleutel telt meteen mee; een werkende bron wacht op zijn dag', () => {
+  assert.deepEqual(nieuweBronnen({}, { BING_API_KEY: 'x' }), ['bing']);
+  assert.deepEqual(nieuweBronnen({ bing: { klikken: 1 } }, { BING_API_KEY: 'x' }), []);
+  assert.deepEqual(nieuweBronnen({ bing: { fout: true } }, { BING_API_KEY: 'x' }), ['bing']);
+  assert.deepEqual(nieuweBronnen({}, { BING_API_KEY: ' ' }), []);
+});
+
+test('controle van de sleutels: alleen werkt of werkt niet, nooit een cijfer of de sleutel', async () => {
+  const r = await controleer({ google: async () => null, bing: async () => ({ dagen: [{ klikken: 4321 }], vragen: [] }) });
+  assert.deepEqual(r, ['– Google Search Console: nog geen sleutel', '✓ Bing Webmaster Tools: de sleutel werkt']);
+  const f = await controleer({ google: async () => { throw new Error('fout bij https://x.y/?apikey=GEHEIM'); }, bing: async () => ({ dagen: [], vragen: [] }) });
+  assert.ok(!f.join().includes('GEHEIM') && /nog geen zoekcijfers/.test(f[1]));
 });

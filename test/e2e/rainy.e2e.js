@@ -334,7 +334,7 @@ test('hulpverleners en beheer: CSP-meta, geen scripts van derden, geen CSP-overt
   await f.locator('[name=kaleHuur]').fill('650');
   await f.locator('[data-volgende]').click();
   await f.locator('button[type=submit]').click();
-  await h.waitForSelector('.balken');
+  await h.waitForSelector('.rij-balk');
   assert.deepEqual(await h.evaluate(() => window.__csp), []);
   await ctx.close();
 });

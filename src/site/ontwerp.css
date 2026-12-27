@@ -323,7 +323,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--m
 .resultaat .bedrag { font-family: var(--font-kop); font-weight: 560; font-size: clamp(2.4rem, 7vw, 3.4rem); background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--merk-donker); letter-spacing: -.02em; }
 .resultaat .bedrag small { font-family: var(--font); -webkit-text-fill-color: currentColor; color: var(--zacht); letter-spacing: 0; }
 .resultaat.geen { background: var(--vlak); }
-.balken b { background: var(--merk-vast); height: 10px; }
 .badge { font-weight: 700; padding: 3px 10px; }
 .badge-groen { background: var(--goed-licht); color: var(--goed); }
 .badge-rood { background: var(--rood-licht); color: var(--rood); }
@@ -442,6 +441,7 @@ nav.hoofd a, .chip { display: inline-flex; align-items: center; }
 
 /* Volgende stap na een uitkomst: gratis zelf aanvragen, waarschuwing voor bureaus */
 .volgende { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--lijn); }
+.volgende-knoppen .knop { padding-inline: 18px; }
 .volgende-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .volgende p { margin: 0; }
 .volgende p + p { margin-top: 8px; }
@@ -606,11 +606,6 @@ body.spiekbriefje .js-balk { animation: none; }
 .jaarstrook, .strook-legenda, .voorschot-check, .strook-blok { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 :is(.uitleg-blok, .buddy-los) .speler:not(.speler-video) .speler-start { margin: 0; }
 /* Verdeling per toeslag in de kleuren van het ontwerpsysteem */
-.balken .balk-zorgtoeslag b { background: var(--merk); }
-.balken .balk-huurtoeslag b { background: var(--blauw); }
-.balken .balk-kindgebondenBudget b { background: var(--goud); }
-.balken .balk-kinderopvangtoeslag b { background: var(--pruim); }
-.balken .balk-kinderbijslag b { background: var(--accent); }
 
 /* Seizoensbalk: wat nu telt (wisselt vanzelf met de datum) */
 .seizoen { background: var(--goud-licht); font-size: .875rem; }
@@ -1667,3 +1662,65 @@ footer.site .kolommen li { break-inside: avoid; }
 :is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-start { grid-column: auto; background: var(--vlak); color: var(--tekst); border: 1px solid var(--lijn-sterk); box-shadow: none; }
 :is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-start:hover { background: var(--vlak-2); }
 @media (max-width: 640px) { :is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-scherm { grid-template-columns: 48px minmax(0, 1fr); } :is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-start { grid-column: 1 / -1; } }
+
+/* ── Inkomensschuif: één bedrag dat meebeweegt, in plaats van een muur van getallen ── */
+.inkomensschuif { margin: 20px 0 14px; padding: 22px 24px; border: 1px solid var(--lijn); border-radius: var(--radius-l); background: var(--vlak); }
+.is-keuze { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.is-keuze legend { padding: 0; margin-bottom: 8px; font-size: .875rem; font-weight: 600; }
+.is-keuze .keuze { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 8px; }
+.is-keuze.is-huren .keuze { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+.is-keuze .keuze label { padding: 8px 10px; min-height: 48px; justify-content: center; text-align: center; line-height: 1.25; }
+.is-uit { display: grid; gap: 2px; margin: 4px 0 6px; color: var(--zacht); }
+.is-uit strong { color: var(--tekst); white-space: nowrap; }
+.is-bedrag { min-height: 3.4rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.is-bedrag b { font-family: var(--font-kop); font-weight: 560; font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.1; color: var(--merk-donker); font-variant-numeric: tabular-nums; }
+.is-beeld { position: relative; margin: 8px 16px 0; }
+.is-beeld svg { display: block; width: 100%; height: clamp(130px, 24vw, 200px); overflow: visible; border-bottom: 1px solid var(--lijn-sterk); }
+.is-vlak { fill: var(--is-kleur); stroke: var(--vlak); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.is-lijn { fill: none; stroke: none; }
+.is-vlak:nth-last-of-type(2):first-of-type { opacity: .2; stroke: none; }
+.is-vlak:first-of-type:nth-last-of-type(2) + .is-lijn { stroke: var(--merk); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.is-zorg { --is-kleur: var(--merk); } .is-huur { --is-kleur: var(--blauw); } .is-kind { --is-kleur: var(--goud); } .is-een { --is-kleur: var(--merk); }
+.is-nu { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--lijn-sterk); }
+.is-nu i { position: absolute; left: -10px; width: 18px; height: 18px; margin-top: -9px; border-radius: 999px; background: var(--merk); border: 3px solid var(--vlak); box-shadow: 0 0 0 1px var(--merk); box-sizing: border-box; }
+.inkomensschuif input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; outline: 0; cursor: grab; touch-action: pan-y; }
+.inkomensschuif input[type=range]:active { cursor: grabbing; }
+.inkomensschuif input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--merk) var(--deel, 0%), var(--lijn-sterk) var(--deel, 0%)); }
+.inkomensschuif input[type=range]::-moz-range-track { height: 8px; border-radius: 999px; background: var(--lijn-sterk); }
+.inkomensschuif input[type=range]::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--merk); }
+.inkomensschuif input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border-radius: 999px; background: var(--vlak); border: 8px solid var(--merk); box-shadow: 0 2px 8px rgba(18, 40, 60, .25); }
+.inkomensschuif input[type=range]::-moz-range-thumb { width: 32px; height: 32px; box-sizing: border-box; border-radius: 999px; background: var(--vlak); border: 8px solid var(--merk); }
+.inkomensschuif input[type=range]:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--focus); outline-offset: 3px; }
+.inkomensschuif input[type=range]:focus-visible::-moz-range-thumb { outline: 3px solid var(--focus); outline-offset: 3px; }
+.is-as { display: flex; justify-content: space-between; font-size: .8rem; color: var(--zacht); font-variant-numeric: tabular-nums; }
+.is-legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding: 0; font-size: .875rem; font-weight: 600; }
+.is-legenda li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.is-legenda li::before { content: ''; width: 14px; height: 14px; border-radius: 4px; background: var(--is-kleur); }
+.inkomensschuif figcaption { margin-top: 12px; }
+.alle-bedragen { margin: 0 0 14px; border: 1px solid var(--lijn); border-radius: var(--radius-s); background: var(--vlak); }
+.alle-bedragen > summary { padding: 12px 16px; min-height: 44px; box-sizing: border-box; cursor: pointer; font-weight: 600; color: var(--merk-donker); }
+.alle-bedragen[open] > summary { border-bottom: 1px solid var(--lijn); }
+.alle-bedragen > .tabel-scroll { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.alle-bedragen > p { padding: 0 16px; }
+@media (max-width: 640px) { .inkomensschuif { padding: 18px 16px; } .is-as span:nth-child(even) { display: none; } }
+@media print { .alle-bedragen::details-content { content-visibility: visible; } .inkomensschuif input { display: none; } }
+
+/* Uitslag van de volledige check: per toeslag een icoon en een balk in de rij zelf */
+table.overzicht th { display: flex; align-items: flex-start; gap: 12px; }
+table.overzicht th > span { flex: 1; min-width: 0; }
+table.overzicht th .ico { width: 24px; height: 24px; flex: none; margin-top: 1px; color: var(--merk); }
+table.overzicht tr.nee .ico { color: var(--zacht); }
+.rij-balk { display: block; width: var(--w); height: 8px; margin-top: 8px; border-radius: 999px; background: var(--merk); }
+.balk-huurtoeslag .rij-balk { background: var(--blauw); } .balk-kindgebondenBudget .rij-balk { background: var(--goud); } .balk-kinderopvangtoeslag .rij-balk { background: var(--pruim); } .balk-kinderbijslag .rij-balk { background: var(--accent); }
+
+/* Tot welk inkomen: één balk en één getal per toeslag */
+.grenzen { display: grid; gap: 8px 32px; margin: 20px 0 32px; padding: 22px 24px; border: 1px solid var(--lijn); border-radius: var(--radius-l); }
+.grenzen h3 { margin: 0 0 10px; font-size: 1.125rem; }
+.grenzen ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 14px; }
+.grenzen li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
+.grenzen li a { font-weight: 600; } .grenzen li strong { grid-row: 1; grid-column: 2; font-variant-numeric: tabular-nums; }
+.gr-balk { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: linear-gradient(to right, var(--merk) var(--w), var(--vlak-2) var(--w)); }
+.gr-balk.geen-grens { background: linear-gradient(to right, var(--merk), var(--merk-licht)); }
+.grenzen .hint { margin: 0; }
+@media (min-width: 760px) { .grenzen { grid-template-columns: 1fr 1fr; } .grenzen .hint { grid-column: 1 / -1; } }
+.grenzen.een { grid-template-columns: 1fr; margin-bottom: 28px; } .grenzen.een ul { margin: 0; } .gr-naam { font-weight: 600; }

@@ -76,6 +76,11 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: node agents/controle.js --bronnen
+      - name: Werken de sleutels voor zoekcijfers?
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: node scripts/zoekdata.js
 
   # Bezoekcijfers en verwacht naast werkelijk, per mail aan de eigenaar. Het log noemt geen cijfers.
   verslag:

@@ -61,6 +61,7 @@ import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
 import { regelingen, DOELGROEPEN, GECONTROLEERD as REG_GECONTROLEERD } from './regelingen.js';
+import { zorgSchuif, huurSchuif, kgbSchuif, opvangSchuif, inklap, grensBalken } from './inkomensschuif.js';
 import { readFileSync, existsSync } from 'node:fs';
 
 // Officiële zorgtoeslagtabel 2027 (Belastingdienst), per € 1.000 inkomen
@@ -179,8 +180,9 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
 <p class="subtiel">Officiële bedragen van Dienst Toeslagen, automatisch gecontroleerd op ${datumNL(GECONTROLEERD_2027)}. In ${JAAR} was het maximum ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} (alleen) en ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} (samen) per maand.</p>
 
 <h2 id="zorgtoeslag-2027">Zorgtoeslag 2027: de nieuwe bedragen</h2>
-<p>Vanaf 1 januari 2027 krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner. De rekenhulp hierboven rekent met deze bedragen. Dit is de volledige tabel van Dienst Toeslagen:</p>
-${zorg2027Tabel()}
+<p>Vanaf 1 januari 2027 krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner. De rekenhulp hierboven rekent met deze bedragen.</p>
+${zorgSchuif(2027)}
+${inklap(zorg2027Tabel())}
 
 <h2>Voorwaarden voor zorgtoeslag</h2>
 <ul>
@@ -191,8 +193,8 @@ ${zorg2027Tabel()}
 </ul>
 
 <h2>Zorgtoeslag per inkomen in ${JAAR}</h2>
-<p>Wil je ${JAAR} nakijken, bijvoorbeeld voor je definitieve berekening of een aanvraag met terugwerkende kracht? In deze tabel zie je hoeveel zorgtoeslag je in ${JAAR} per maand kreeg bij verschillende inkomens.</p>
-${zorgtoeslagTabel()}
+<p>Wil je ${JAAR} nakijken, bijvoorbeeld voor je definitieve berekening of een aanvraag met terugwerkende kracht? Kies ${JAAR} in de rekenhulp hierboven, of zoek je inkomen op in de tabel.</p>
+${inklap(zorgtoeslagTabel(), 'nl', `Bekijk alle bedragen van ${JAAR}`)}
 
 <h2>Zo wordt zorgtoeslag berekend</h2>
 <p>De overheid gaat uit van een gemiddelde zorgpremie: de <strong>standaardpremie</strong>. Die is in ${JAAR} ${euro(Z.standaardpremie)} per persoon per jaar. Van dat bedrag moet je zelf een deel betalen: de <strong>normpremie</strong>. Het verschil krijg je als zorgtoeslag.</p>
@@ -240,10 +242,10 @@ ${alleCheckLink}`,
 <li>Je inkomen is niet te hoog. Er is geen vaste inkomensgrens meer: die hangt af van je huur (zie de tabel verderop).</li>
 </ul>
 
-<h2>Huurtoeslag per maand in ${HJ} – alleenstaand</h2>
-${huurtoeslagTabel(1, 'nl', HJ)}
-<h2>Huurtoeslag per maand in ${HJ} – 2 personen</h2>
-${huurtoeslagTabel(2, 'nl', HJ)}
+<h2>Huurtoeslag per maand in ${HJ} bij jouw inkomen en huur</h2>
+${huurSchuif(HJ)}
+${inklap(huurtoeslagTabel(1, 'nl', HJ), 'nl', 'Bekijk de tabel voor alleenstaanden')}
+${inklap(huurtoeslagTabel(2, 'nl', HJ), 'nl', 'Bekijk de tabel voor 2 personen')}
 
 <h2>Tot welk inkomen krijg je huurtoeslag in ${HJ}?</h2>
 <p>Omdat er geen vaste inkomensgrens is, hangt het maximale inkomen af van je huur. Deze bedragen gelden voor huishoudens zonder AOW-leeftijd.</p>
@@ -305,8 +307,8 @@ ${tabel(['Maximaal per jaar', `${KJ}`, `${JAAR}`], [
 <p class="bron">Bron: <a href="${KN.bronnen[0][1]}" rel="noopener">Staatscourant, bedragen per 1 januari ${KJ}</a> en <a href="${KN.bronnen[1][1]}" rel="noopener">Staatsblad 2024, 433</a>. Wil je ${JAAR} narekenen? Kies dat jaar in de rekenhulp.</p>` : ''}
 
 <h2>Kindgebonden budget per maand bij jouw inkomen</h2>
-<p>Bedragen per maand voor kinderen jonger dan 12 jaar.</p>
-${kgbTabel('nl', KJ)}
+${kgbSchuif(KJ)}
+${inklap(kgbTabel('nl', KJ))}
 
 <h2>Tot welk inkomen krijg je kindgebonden budget?</h2>
 ${kgbGrensTabel('nl', KJ)}
@@ -348,14 +350,15 @@ ${tabel(['Soort opvang', 'Maximale uurprijs', 'Bij 96% vergoeding'], [
 
 <h2>Welk percentage krijg je vergoed in ${HJ}?</h2>
 <p>Tot een gezamenlijk toetsingsinkomen van ${euro(ON.inkomenMaximaalPercentage)} krijg je 96% van de maximale uurprijs vergoed. Daarboven daalt het percentage. Voor het tweede en volgende kind daalt het minder snel.</p>
-${tabel(['Gezamenlijk inkomen', 'Eerste kind', 'Tweede en volgende kind'], [
+${opvangSchuif(HJ)}
+${inklap(tabel(['Gezamenlijk inkomen', 'Eerste kind', 'Tweede en volgende kind'], [
   ...[ON.inkomenMaximaalPercentage, 80000, 90000, 100000, 120000, 140000, 160000, 200000].map((i) => [
     `${i === ON.inkomenMaximaalPercentage ? 't/m ' : ''}${euro(i)}`,
     pctKot(kotPercentage(i, true, HJ)),
     pctKot(kotPercentage(i, false, HJ)),
   ]),
   ['Hoogste inkomens', pctKot(KOT_LAAGST[0]), pctKot(KOT_LAAGST[1])],
-])}
+]), 'nl', 'Bekijk alle percentages in een tabel')}
 <p class="hint">De rekenhulp rekent met de volledige officiële tabel van ${HJ} (${ON.tabel ? ON.tabel.length : 69} inkomensklassen). Het ‘eerste kind’ is het kind met de hoogste opvangkosten.</p>
 <p class="subtiel">Rekenen met ${HJ - 1}? Toen was de maximale uurprijs ${e2(O.maxUurprijs.dagopvang)} voor dagopvang, ${e2(O.maxUurprijs.bso)} voor de BSO en ${e2(O.maxUurprijs.gastouder)} voor gastouderopvang. De rekenhulp kan beide jaren.</p>
 
@@ -574,6 +577,13 @@ ${alleCheckLink}`,
     h1: `Inkomensgrenzen toeslagen ${HJ}`,
     intro: `Tot welk inkomen krijg je in ${HJ} nog toeslag? Hieronder staan alle grenzen op een rij, berekend met de officiële bedragen van ${HJ}. Waar die nog niet zijn gepubliceerd, staat dat erbij.`,
     body: () => `
+<h2>Tot welk inkomen krijg je toeslag?</h2>
+${grensBalken([[false, 'Je woont alleen'], [true, 'Je woont samen']].map(([partner, naam]) => [naam, [
+    ['Zorgtoeslag', maxInkomenZorg(HJ, partner), '/zorgtoeslag-berekenen/'],
+    ['Huurtoeslag', maxInkomen(huurtoeslag, { kaleHuur: 700, leeftijd: 35, personen: partner ? 2 : 1, partner, jaar: HJ }), '/huurtoeslag-berekenen/'],
+    ['Kindgebonden budget', maxInkomen(kindgebondenBudget, { kinderen: [5], partner, jaar: KJ }), '/kindgebonden-budget-berekenen/'],
+    ['Kinderopvangtoeslag', 0, '/kinderopvangtoeslag-berekenen/'],
+  ]]), `Ongeveer, met de officiële bedragen van ${HJ}. Huurtoeslag bij een kale huur van ${euro(700)}, kindgebonden budget bij één kind jonger dan 12.`)}
 <h2>Zorgtoeslag</h2>
 ${tabel(['', `Maximaal toetsingsinkomen ${HJ}`, `${HJ - 1}`], [['Alleenstaand', euro(maxInkomenZorg(HJ, false)), euro(Z.maxInkomenAlleen)], ['Met toeslagpartner', euro(maxInkomenZorg(HJ, true)), euro(Z.maxInkomenPartner)]])}
 <h2>Huurtoeslag ${HJ}</h2>
@@ -776,7 +786,7 @@ ${briefBuddyBlok({ kop: 'Brief over terugbetalen gekregen?', tekst: 'BriefBuddy 
     body: () => `
 <h2>Zorgtoeslag ${VOLGEND}</h2>
 <p>De zorgtoeslag gaat omhoog, omdat ook de zorgpremie stijgt. In ${VOLGEND} krijg je maximaal <strong>${euro(ZORGTOESLAG_2027_ALLEEN[0][1])} per maand</strong> als je alleen bent (in ${JAAR}: ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))}) en <strong>${euro(ZORGTOESLAG_2027_PARTNER[0][1])} per maand</strong> met een toeslagpartner (in ${JAAR}: ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))}). Zonder toeslagpartner krijg je zorgtoeslag tot een inkomen van ongeveer ${euro(ZORGTOESLAG_2027_ALLEEN.at(-1)[0])}, samen tot ongeveer ${euro(ZORGTOESLAG_2027_PARTNER.at(-1)[0])}.</p>
-${zorg2027Tabel()}
+${inklap(zorg2027Tabel())}
 <h2>Huurtoeslag ${VOLGEND}</h2>
 <ul>
 <li>Over het deel van je huur boven <strong>${eur2(H27.maximaleHuurgrens)}</strong> krijg je geen huurtoeslag (in ${JAAR}: € 932,93).</li>

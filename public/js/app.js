@@ -90,6 +90,7 @@ function lees(form) {
 
 const TIPS = T.tips;
 const NAMEN = T.namen;
+const ICOON = { zorgtoeslag: 'zorg', huurtoeslag: 'huis', kindgebondenBudget: 'familie', kinderopvangtoeslag: 'klok', kinderbijslag: 'geld' };
 
 // Na de uitkomst: de volgende stap is je vaste lasten omlaag (stap 3).
 // Per rekenhulp in volgorde van belang; we tonen er hooguit twee.
@@ -195,18 +196,6 @@ function kaart(naam, r, extra = '') {
   return `<div class="resultaat"><h3>${naam}</h3>
 <p class="bedrag"><span data-telop="${r.perMaand}" data-dec="${Number.isInteger(r.perMaand) ? 0 : 2}">${euro(r.perMaand, Number.isInteger(r.perMaand) ? 0 : 2)}</span> <small>${T.perMaand}</small></p>
 <p class="subtiel">${T.perJaarIndicatie(euro(r.perMaand * 12), r.jaar || REKENJAAR)}</p>${bedragenNoot(r)}${extra}</div>`;
-}
-
-// Geanimeerde balken: welk deel van het totaal komt uit welke toeslag
-function balken(r) {
-  const delen = Object.entries(NAMEN)
-    .filter(([k]) => r[k] && r[k].recht)
-    .map(([k, [naam]]) => [naam, r[k].perJaar, k]);
-  const max = Math.max(...delen.map((x) => x[1]), 1);
-  if (!delen.length) return '';
-  return `<ul class="balken" aria-hidden="true">${delen
-    .map(([naam, jaar, k]) => `<li class="balk-${k}"><span>${naam}</span><b style="--w:${Math.max(6, Math.round((jaar / max) * 100))}%"></b></li>`)
-    .join('')}</ul>`;
 }
 
 // Bedragen laten oplopen (niet bij 'minder beweging')
@@ -389,13 +378,15 @@ const reken = {
   },
   alles(d) {
     const r = allesCheck({ ...d, opvang: d.gebruiktOpvang ? d.opvang : [] });
+    const hoogste = Math.max(...Object.keys(NAMEN).map((k) => (r[k]?.recht ? r[k].perJaar : 0)), 1);
     const rijen = Object.entries(NAMEN)
       .filter(([k]) => r[k])
       .map(([k, [naam, url]]) => {
         const x = r[k];
         const bedrag = x.recht ? `${euro(x.perMaand, Number.isInteger(x.perMaand) ? 0 : 2)} ${T.pm}` : '—';
         const reden = x.recht ? '' : `<small>${esc(x.reden || '')}</small>`;
-        return `<tr class="${x.recht ? 'ja' : 'nee'}"><th scope="row"><a href="${url}">${naam}</a>${reden}</th><td>${bedrag}</td></tr>`;
+        const balk = x.recht ? `<b class="rij-balk" style="--w:${Math.max(6, Math.round((x.perJaar / hoogste) * 100))}%" aria-hidden="true"></b>` : '';
+        return `<tr class="${x.recht ? 'ja' : 'nee'} balk-${k}"><th scope="row"><svg class="ico" aria-hidden="true" focusable="false"><use href="/img/iconen.svg#${ICOON[k]}"/></svg><span><a href="${url}">${naam}</a>${reden}${balk}</span></th><td>${bedrag}</td></tr>`;
       })
       .join('');
     const tips = r.tips
@@ -407,7 +398,6 @@ const reken = {
 <h3>${T.jouwToeslagen(r.jaar || REKENJAAR)}</h3>
 <p class="bedrag"><span data-telop="${r.totaalPerMaand}" data-dec="0">${euro(r.totaalPerMaand)}</span> <small>${T.perMaand}</small></p>
 <p class="subtiel">${T.ongeveerJaar(euro(r.totaalPerJaar))}</p>
-${balken(r)}
 <table class="overzicht"><tbody>${rijen}</tbody></table>
 ${['kindgebondenBudget', 'kinderbijslag'].filter((k) => r[k] && r[k].recht).map((k) => bedragenNoot(r[k], NAMEN[k][0].toLowerCase())).join('')}
 ${r.totaalPerJaar > 0 ? aanvragen : ''}
