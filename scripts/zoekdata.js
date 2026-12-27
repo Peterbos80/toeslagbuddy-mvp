@@ -32,8 +32,11 @@ export function sleutelFout(tekst) {
   if (/^[^\s@]+@[^\s@]+$/.test(t)) return 'er staat een e-mailadres in plaats van de inhoud van het bestand';
   if (/^AIza/.test(t)) return 'er staat een gewone API-sleutel in plaats van de inhoud van het bestand';
   if (/^[0-9a-f]{40}$/i.test(t)) return 'er staat alleen het nummer van de sleutel (key ID) in plaats van de inhoud van het bestand';
-  if (/\.json$/i.test(t)) return 'er staat een bestandsnaam in plaats van de inhoud van het bestand';
-  return t.startsWith('{') ? 'het begin van een bestand, maar zonder de sleutel erin; plak het hele bestand' : 'dit is niet de inhoud van het JSON-bestand';
+  if (/^https?:/i.test(t)) return 'er staat een link in plaats van de inhoud van het bestand';
+  if (/\.(json|txt)$/i.test(t)) return 'er staat een bestandsnaam in plaats van de inhoud van het bestand';
+  return t.startsWith('{') ? 'het begin van een bestand, maar zonder de sleutel erin; plak het hele bestand'
+    : t.length < 60 ? 'er staat een kort stukje tekst in plaats van de inhoud van het bestand'
+      : /^[A-Za-z0-9+/=\\\s]+$/.test(t) ? 'er staat alleen een stuk uit het midden van de sleutel; plak het hele bestand' : 'er staat een lange tekst, maar niet de inhoud van het bestand';
 }
 
 export async function googleToken(sa, { haalOp = fetch, nu = Date.now() } = {}) {
