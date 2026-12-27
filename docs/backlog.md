@@ -162,7 +162,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B39 | **WordPress-plugin** met de rekenhulp als blok ([bron](../wordpress/toeslagbuddy-rekenhulp)), getest in WordPress 6.5; aanmelden bij de WordPress-winkel vraagt één keer een account van de eigenaar | B38 | ✅ |
 | B40 | **Vindbaarheid en bereik** ([controle, plan en oplevering](vindbaarheid-audit.md)): foute aanvraagdatum en partnerregels hersteld, eerlijke wijzigingsdatum, interne links, dagelijkse controle van de live site, zoekcijfers van Google en Bing, groeioverzicht en negen vragen in het weekrapport | opdracht eigenaar 25-12 | ✅ gebouwd; cijfers wachten op twee sleutels |
 | B41 | Betaaldata met agenda-abonnement, samenwonen, uit elkaar en *payment dates* | zoekvraag | ✅ |
-| B42 | Https afdwingen, sleutel van Bing, serviceaccount voor Search Console ([stappen](vindbaarheid-doe-dit-zelf.md)) | opdracht eigenaar 25-12 | ⛔ alleen de eigenaar |
+| B42 | Https afdwingen, sleutel van Bing, serviceaccount voor Search Console ([stappen](vindbaarheid-doe-dit-zelf.md)) | opdracht eigenaar 25-12 | ✅ gedaan op 27 december: https, Bing en Search Console gekoppeld |
 | B43 | **Verwacht en werkelijk per maand**, op weg naar € 3.000 per maand: omzet en bezoeken naast het pad, in /beheer/ en het weekrapport | opdracht eigenaar 26-12 | ✅ |
 | B44 | Inkomsten van AdSense in de vergelijking zodra Google de site goedkeurt (tot dan is dit € 0) | volgt uit B43 | wacht op Google |
 | B45 | **ToeslagenRadar** als kern van 2027: één check, zekerheid per uitkomst, volgende stap en terugkomen ([controle en plan](toeslagenradar.md)) | opdracht eigenaar 27-12 | ✅ |
@@ -176,6 +176,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B53 | **Beeld als groeimotor** ([strategie](beeldstrategie.md)): plaatjes met bedragen, foto's per doelgroep, meten per beeld, foto's in berichten voor sociale kanalen | opdracht eigenaar 27-12 | plaatjes ✅ live, foto's: eerste drie ✅ (goedgekeurd door eigenaar 27-12), rest bezig |
 | B54 | **Ontwerp van de hele site** beoordeeld en verbeterd ([oordeel en vaste regels](ontwerp.md)): één kolom op de startpagina, vaste lettermaten en hoeken, één accentkleur, gelijke keuzetegels, rustige Helder-knop; bewaakt door `test/ontwerp.test.js` | opdracht eigenaar 27-12 | ✅ |
 | B55 | **Beeld in plaats van losse getallen** (wens van de eigenaar, 27-12): inkomensschuif op vijf pagina's en drie keer op de Engelse pagina's, balken bij de inkomensgrenzen en de individuele inkomenstoeslag, icoon en balk per toeslag in de uitslag van de volledige check. Alle tabellen zijn gebleven, ingeklapt | Rustiger pagina's; of het meer rekenhulpen oplevert, meten we met `schuif-*` | ✅ Oordeel na vier weken cijfers |
+| B56 | **Site blijft werken als een script van buiten hapert**: AdSense en adblockers legden `site.js` stil (lege foto's, geen menu, geen Helder). Opgelost bij de bron, met tests die beide nabootsen | melding eigenaar 27-12 | ✅ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

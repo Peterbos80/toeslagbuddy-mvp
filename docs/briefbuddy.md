@@ -40,7 +40,10 @@ adressen, rechten en vaste zinnen komen uit onze gecontroleerde teksten.
 **Kosten: € 0.** Het gratis pakket geeft 10.000 neurons per dag; een brief kost er ongeveer 22 (dus zo'n 450 per dag).
 Is dat op, dan weigert Cloudflare. Er komt geen rekening, want er staat geen betaalmethode in het account.
 
-### Aanzetten (eenmalig, ongeveer 5 minuten)
+### Aanzetten (eenmalig, ongeveer 5 minuten) – ✅ gedaan op 27 december 2026
+
+Proef op die dag met twaalf verzonnen verhalen: Gemma 12 van 12 goed (eerder die dag 11), Mistral als reserve 9 van 12.
+Bij de drie andere liet Mistral een feit weg; er werd niets verzonnen. De bezoeker leest de tekst altijd zelf na.
 
 1. Maak een gratis account op https://dash.cloudflare.com/sign-up. Kies het gratis pakket en vul geen betaalgegevens in.
 2. Open **Workers AI** en kies **Use REST API**. Klik op **Create a Workers AI API Token** en maak hem aan. Kopieer het token en de **Account ID**.

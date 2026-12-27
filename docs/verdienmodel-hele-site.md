@@ -9,7 +9,7 @@ Oudere versies (abonnementen, DealBuddy, Familie-app) staan in de git-geschieden
 |---|---|---|
 | Vergelijkers op `/vergelijker/…`: energie, internet, mobiel, boekhouden (Daisycon) | ✅ goedgekeurd en live | bezoekers |
 | Losse campagnes TradeTracker (energie, internet, laadpaal, verzekeringen) | ⏳ aangevraagd, wachten op de adverteerders | goedkeuring; de partneragent zet links vanzelf live |
-| Zorgverzekering | ❌ geen campagne bij Daisycon of TradeTracker | een netwerk met zorgverzekeraars; voor 31 december 2026 niet meer haalbaar |
+| Zorgverzekering | ⏳ niet bij Daisycon of TradeTracker, wel bij Awin (Independer Zorg, ASR Zorg, ZorgKiezer; gezien op 27 december 2026) | aanmelding bij Awin door de eigenaar; voor dit seizoen waarschijnlijk te laat, op tijd voor november 2027 |
 | Advertenties (AdSense) | ⏳ code staat klaar | goedkeuring door Google |
 | Organisaties (rekenhulp op hun site) | ✅ aanvragen kan, gratis pilot | betaald pas na een KvK-besluit bij 3 of meer pilots |
 

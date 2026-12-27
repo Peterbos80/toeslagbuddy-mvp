@@ -11,7 +11,7 @@ Zet een sleutel nooit in de chat, in een mail of in de code: alleen in GitHub, o
 **Waarom:** nu bestaat elke pagina twee keer, met http en met https. Google kan de score verdelen.
 **Klaar als:** <http://www.toeslagbuddy.nl> vanzelf https wordt. De agent controleert het elke dag; in /beheer/ verdwijnt de melding.
 
-## Stap 2. Koppel Bing (3 minuten, P0)
+## Stap 2. Koppel Bing (3 minuten, P0) – ✅ gedaan op 27 december 2026
 
 1. Open <https://www.bing.com/webmasters/> en log in.
 2. Klik rechtsboven op het **tandwiel**, dan op **API access** (API-toegang).
@@ -19,7 +19,7 @@ Zet een sleutel nooit in de chat, in een mail of in de code: alleen in GitHub, o
 4. Open <https://github.com/Peterbos80/toeslagbuddy-mvp/settings/secrets/actions/new>.
 5. *Name*: `BING_API_KEY`. *Secret*: plak de sleutel. Klik **Add secret**.
 
-## Stap 3. Koppel Google Search Console (10 minuten, P0)
+## Stap 3. Koppel Google Search Console (10 minuten, P0) – ✅ gedaan op 27 december 2026; Google verzamelt nu de eerste cijfers
 
 **A. Maak een lezer in Google Cloud** (gratis; vul geen betaalgegevens in)
 
