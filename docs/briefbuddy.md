@@ -1,5 +1,7 @@
 # BriefBuddy: van brief naar antwoord
 
+Onderzoek, vergelijking en volgorde van verbeteren: [briefbuddy-plan.md](briefbuddy-plan.md).
+
 ## Onderzoek: hoe het was (24 december 2026)
 
 | Wat | Hoe het was |

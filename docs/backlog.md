@@ -180,6 +180,12 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B57 | **Integraties en groei 2027** ([controle, matrix en meetplan](integratie-audit-2027.md)): Pinterest-feed, bezoek per bericht, Pinterest, YouTube en TikTok als eigen herkomst, en een fout van een browseruitbreiding telt niet meer als onze fout | document van de eigenaar, 27-12 | ✅ gebouwd; wacht op accounts voor Pinterest en Instagram |
 | B58 | **Startpagina, tweede ronde** ([wat en waarom](ontwerp.md)): brede foto met de Snelcheck erop, staande foto's, één verhaal in drie stappen met per stap één knop, minder kaders, kopletter half zo zwaar op de hele site | vraag eigenaar 27-12 | ✅ gebouwd en getest; effect meten met echte bezoekers |
 | B59 | **Voorlezen alleen in het Nederlands**: Helder (chat, `/vraag/`, BriefBuddy) koos zonder Nederlandse stem de standaardstem van het apparaat, vaak Engels. Alle voorlezen loopt nu via `public/js/stem.js`; zonder Nederlandse stem op het apparaat geen knop en geen geluid | melding eigenaar 27-12 | ✅ gebouwd en getest |
+| B60 | **Altijd een echte stem** ([ontwerp.md](ontwerp.md), regel 13): robotstemmen van apparaten lezen niet meer voor, een uitkomst met bedragen blijft tekst, video’s zonder goedgekeurde stem worden niet gemaakt. De zes video’s krijgen een nieuwe stem met VoxCPM2 | vaste wens eigenaar 27-12 | 🔨 regel en tests klaar; nieuwe stem in de maak |
+| B61 | **BriefBuddy 1:** beginnen vanuit je situatie met vijf keuzes, en kortere pagina’s op de telefoon met de betaalvraag onderaan ([plan](briefbuddy-plan.md), nr. 1 en 4) | opdracht eigenaar 27-12 | open, **eerst** |
+| B62 | **BriefBuddy 2:** foto van een brief lezen op je eigen telefoon; eerst een proef met echte foto’s ([plan](briefbuddy-plan.md), nr. 2) | opdracht eigenaar 27-12 | open |
+| B63 | **BriefBuddy 3:** "ik wil meer tijd" en "ik wil mijn situatie uitleggen" voor alle ontvangers ([plan](briefbuddy-plan.md), nr. 3) | opdracht eigenaar 27-12 | open |
+| B64 | **BriefBuddy 4:** uitleg van 31 brieven beluisteren met de vaste stem ([plan](briefbuddy-plan.md), nr. 5) | opdracht eigenaar 27-12 | open, na B60 |
+| B65 | **BriefBuddy 5:** blad voor hulpverleners, vijf pagina’s voor vaak gezochte brieven, tegenstrijdige bedragen melden ([plan](briefbuddy-plan.md), nr. 6 tot en met 8) | opdracht eigenaar 27-12 | open |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.
