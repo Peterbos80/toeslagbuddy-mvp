@@ -332,6 +332,52 @@
     132
    ],
    "bestand": "aow-stel-checkt-toeslagen"
+  },
+  {
+   "id": "mislopen-gang",
+   "serie": "werkenden",
+   "doelgroep": "Mensen van 50 tot en met 64 met een baan",
+   "levensfase": "kinderen het huis uit, al jaren niets aangevraagd",
+   "situatie": "thuiskomen van het werk en de post doorkijken",
+   "functie": "ToeslagenRadar",
+   "vraag": "Al jaren niets aangevraagd? Kijk of het nu wel kan.",
+   "knop": [
+    "Kijk of jij iets mist",
+    "/toeslagenradar/"
+   ],
+   "paginas": [
+    "/toeslagen-mislopen/"
+   ],
+   "alt": "Een vrouw komt thuis van haar werk en bekijkt in de gang de post.",
+   "prompt": "A woman of about fifty-five with shoulder-length brown and grey hair has just come home from work and stands in the narrow hallway of a Dutch terraced house. She still wears her plain dark green coat, a cotton shoulder bag hangs from her shoulder, and she looks through three closed blank white envelopes that she holds in both hands. Behind her the front door with a tall narrow window, coats on a rack, a pair of shoes and an umbrella on a tiled floor. Soft daylight falls through the glass of the door. She looks curious and at ease.",
+   "zaden": [
+    141,
+    142
+   ],
+   "bestand": "vrouw-bekijkt-post-toeslagen-mislopen"
+  },
+  {
+   "id": "besparen-tafel",
+   "serie": "werkenden",
+   "doelgroep": "Huishoudens die minder kwijt willen zijn aan vaste lasten",
+   "levensfase": "werkend, vaste contracten voor energie, internet en zorg",
+   "situatie": "samen contracten vergelijken op de laptop",
+   "functie": "vergelijken van energie, internet en zorgverzekering",
+   "vraag": "Betaal je meer dan nodig is?",
+   "knop": [
+    "Kies wat je wilt verlagen",
+    "#vaste-lasten"
+   ],
+   "paginas": [
+    "/besparen/"
+   ],
+   "alt": "Een man en vrouw vergelijken thuis aan de eettafel hun vaste lasten op een laptop.",
+   "prompt": "A couple in their late forties at home on a weekday evening in a Dutch living room. He has dark brown skin, short greying hair and a navy sweater and sits at the dining table behind an open laptop seen from behind, with a blank notepad and a pen next to it. She has light brown skin and dark curly hair tied back and stands beside him with one hand on the back of his chair and a mug in the other hand, looking along at the laptop. One opened blank envelope on the table, a warm floor lamp, a bookcase out of focus, a large window with a street of brick houses at dusk. They look relaxed and interested.",
+   "zaden": [
+    151,
+    152
+   ],
+   "bestand": "stel-vergelijkt-vaste-lasten"
   }
  ]
 }

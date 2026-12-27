@@ -139,7 +139,7 @@ export const stappenPaginas = [
     h1: 'Vaste lasten omlaag',
     intro: 'Een toeslag is geld erbij. Wat je overhoudt, hangt ook af van wat er elke maand afgaat. Drie vaste lasten kun je zelf verlagen.',
     body: () => `
-<div class="vl-raster">
+<div class="vl-raster" id="vaste-lasten">
 ${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'De goedkoopste en duurste basisverzekering schelen ruim € 50 per maand, voor dezelfde basisdekking.', `Overstappen kan tot en met 31 december ${JAAR}`)}
 ${tegel('/energie-besparen/', 'bliksem', 'Energie', 'Vergelijk je contract, zet je maandbedrag goed en kijk of je gemeente helpt bij een laag inkomen.', 'Variabel contract: altijd. Vast contract: aan het einde.')}
 ${tegel('/noodfonds-energie/', 'hand', 'Noodfonds Energie', 'Steun van € 120 tot € 1.800 als je veel van je inkomen kwijt bent aan energie. Doe de check in een minuut.', 'Aanvragen van 4 januari tot en met 7 mei 2027')}
