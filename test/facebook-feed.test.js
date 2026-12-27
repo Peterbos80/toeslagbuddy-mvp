@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { kalender } from '../social/content.js';
+import { fotoVoorPost } from '../social/foto-bij.js';
 import { facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, nietGeplaatst, PER_MAAND } from '../social/feed.js';
 
 const url = 'https://www.toeslagbuddy.nl';
@@ -9,10 +10,10 @@ const posts = kalender('2026-10-05', { van: '2026-12-21', tot: '2027-06-30', url
 
 test('Facebook-feed: alleen berichten sinds de start en tot en met vandaag, nieuwste eerst, elk maar één keer', () => {
   const ids = (nu) => [...facebookFeed(posts, { url, nu: Date.parse(nu) }).matchAll(/<guid[^>]*>([^<]+)</g)].map((m) => m[1]);
-  const proef = 'flex-2-2026-12-28', deadline = 'seizoen-31december-2026-2026-12-30';
+  const proef = 'flex-2-2026-12-28', deadline = 'seizoen-31december-2026-2026-12-30-b';
   assert.deepEqual(ids('2026-12-26T12:00:00Z'), []);
   assert.deepEqual(ids('2026-12-27T16:50:00Z'), [proef], 'de proef: het bericht van maandag staat er een dag eerder in');
-  assert.deepEqual(ids('2026-12-27T17:00:00Z'), [deadline, proef], 'de deadline van 31 december ook');
+  assert.deepEqual(ids('2026-12-27T18:10:00Z'), [deadline, proef], 'de deadline van 31 december ook');
   assert.deepEqual(ids('2026-12-30T12:00:00Z'), [deadline, proef], 'en ze komen niet nog een keer');
   assert.deepEqual(ids('2027-01-01T04:59:00Z'), [deadline, proef], 'nog niet: het tijdstip ligt in de toekomst');
   assert.equal(ids('2027-01-01T05:15:00Z')[0], 'video-toeslagen-2027-01-01', 'wel bij de dagelijkse publicatie');
@@ -34,10 +35,13 @@ test('Facebook-feed: elk bericht heeft een adres en een beeld, zonder Swipe of b
   for (const p of posts) {
     assert.match(fbTekst(p), /www\.toeslagbuddy\.nl/, p.id);
     assert.doesNotMatch(fbTekst(p), /swipe|\bbio\b/i, p.id);
+    assert.equal(fbBeeld(p, url), `${url}/social/${p.id}/facebook.jpg`);
+    assert.doesNotMatch(fbDia(p).sub || '', /swipe|→/i, p.id);
     if (p.type === 'video') {
-      assert.ok(existsSync(new URL(`../public${fbBeeld(p, url).replace(url, '')}`, import.meta.url)), fbBeeld(p, url));
       assert.doesNotMatch(fbTekst(p), /met ondertitels/);
-    } else assert.doesNotMatch(fbDia(p).sub || '', /swipe|→/i, p.id);
+      assert.doesNotMatch(fbDia(p).titel, /🎬/u);
+      assert.ok(fotoVoorPost(p), `${p.id} heeft een foto nodig`);
+    }
   }
 });
 
@@ -51,4 +55,11 @@ test('Facebook: een bericht dat na zes uur niet op de pagina staat, valt op', ()
   assert.deepEqual(nietGeplaatst(posts, [{ tekst: fbTekst(p).replace(/\n+/g, ' ') }], nu('2027-01-01T17:00:00Z')), [], 'ook als de regels aan elkaar zijn geplakt');
   assert.equal(nietGeplaatst(posts, [{ tekst: fbTekst(p), tijd: '2026-11-01T09:00:00+0000' }], nu('2027-01-01T17:00:00Z')).length, 1, 'een oud bericht met dezelfde tekst telt niet');
   assert.equal(nietGeplaatst(posts, [{ tekst: '' }], nu('2027-01-01T17:00:00Z')).length, 1, 'een bericht zonder tekst (profielfoto) telt niet');
+});
+
+test('Facebook-beeld: tekst blijft ruim binnen het deel dat Facebook altijd laat zien', () => {
+  const css = readFileSync(new URL('../social/render.js', import.meta.url), 'utf8').match(/function facebookHtml[\s\S]*?\n}/)[0];
+  const [, zij, onder] = css.match(/\.t\{padding:\d+px (\d+)px (\d+)px/).map(Number);
+  assert.ok(zij >= 0.16 * 1080, 'op 27 december viel 12% van elke zijkant weg');
+  assert.ok(onder >= 0.1 * 1350, 'een vierkante uitsnede laat 10% onderaan weg');
 });

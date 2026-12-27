@@ -8,7 +8,7 @@ const x = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;
 export const fbTekst = (post) => voorFacebook(post.caption)
   .replace(/Uitleg in gewone taal, met ondertitels\. Meer weten of het zelf uitrekenen\? www\.toeslagbuddy\.nl\./, 'Bekijk de korte uitlegvideo op www.toeslagbuddy.nl, of reken het meteen uit.');
 
-export const fbBeeld = (post, url) => (post.type === 'video' ? post.video.replace(/\.mp4$/, '.jpg') : `${url}/social/${post.id}/facebook.jpg`);
+export const fbBeeld = (post, url) => `${url}/social/${post.id}/facebook.jpg`;
 
 // Gratis pakket van IFTTT: 1.000 punten per maand en 60 per bericht (20 feed + 40 foto), dus
 // hoogstens 16 berichten per maand. Vier per week is net te veel. Daarom slaan we om de week de
@@ -20,7 +20,10 @@ export const inFeed = (post) => post.type !== 'video' || Math.floor(Date.parse(`
 const START = '2026-12-28';
 // Naar voren gehaald op 27 december 2026: de proef van de hele keten, en de deadline van
 // 31 december zodat mensen nog een paar dagen hebben. Zelfde guid, dus nooit dubbel.
-const EERDER = { 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T16:55:00Z' };
+const EERDER = { 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T18:00:00Z' };
+// Verbeterde versie van een bericht dat verkeerd op de pagina kwam (tekst op de foto afgesneden):
+// een nieuwe guid, zodat de koppeldienst hem nog één keer plaatst.
+const VERSIE = { 'seizoen-31december-2026-2026-12-30': '-b' };
 const sleutel = (p) => `${p.id}-${p.datum}`;
 // Vlak voor de dagelijkse publicatie van 05:15 UTC. Een bericht komt pas in de feed als dit
 // tijdstip voorbij is: een koppeldienst mag nooit een item met een datum in de toekomst zien.
@@ -40,6 +43,8 @@ export function nietGeplaatst(posts, opPagina, nu = Date.now(), { marge = 6, dag
 
 /** De eerste dia als los plaatje: zonder "Swipe" en zonder "1/5". */
 export function fbDia(post) {
+  // Een stilstaand beeld uit de video toont een halve ondertitel; daarom een foto met de titel
+  if (post.type === 'video') return { soort: 'haak', titel: post.caption.split('\n')[0].replace(/\s*🎬\s*$/u, ''), sub: 'Bekijk de korte uitlegvideo' };
   const s = post.slides[0];
   const sub = /swipe/i.test(s.sub || '') ? 'Reken het gratis uit, zonder DigiD' : (s.sub || '').replace(/\s*→\s*$/, '');
   return { ...s, sub };
@@ -50,8 +55,8 @@ export function facebookFeed(posts, { url, nu = Date.now() }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>ToeslagBuddy op Facebook</title><link>${url}/</link><description>Berichten voor de Facebook-pagina</description><language>nl</language>
 ${items.map((p) => {
-    const beeld = fbBeeld(p, url);
-    return `<item><title>${x(fbTekst(p))}</title><link>${url}/?bericht=${x(sleutel(p))}</link><guid isPermaLink="false">${x(sleutel(p))}</guid><pubDate>${new Date(moment(p)).toUTCString()}</pubDate><description>${x(`<img src="${beeld}">`)}</description><enclosure url="${beeld}" type="image/jpeg" length="0"/><media:content url="${beeld}" medium="image"/></item>`;
+    const beeld = fbBeeld(p, url), id = sleutel(p) + (VERSIE[sleutel(p)] || '');
+    return `<item><title>${x(fbTekst(p))}</title><link>${url}/?bericht=${x(id)}</link><guid isPermaLink="false">${x(id)}</guid><pubDate>${new Date(moment(p)).toUTCString()}</pubDate><description>${x(`<img src="${beeld}">`)}</description><enclosure url="${beeld}" type="image/jpeg" length="0"/><media:content url="${beeld}" medium="image"/></item>`;
   }).join('\n')}
 </channel></rss>
 `;

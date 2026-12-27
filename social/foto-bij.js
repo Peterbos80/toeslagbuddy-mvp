@@ -6,5 +6,8 @@ export const FOTO_BIJ = {
   student: 'student-kamer', 'alleenstaande-ouder': 'eenouder-telefoon', 'jong-gezin': 'gezin-opvang', aow: 'ouderen-tafel', flex: 'zzp-werkplaats',
   'huur-geen-max': 'huurder-woning', 'zorgtoeslag-max': 'gezin-keukentafel', 'alo-kop': 'eenouder-verandering', 'opvang-96': 'gezin-opvang', terugbetalen: 'werkende-loonstrook', 'opa-oma': 'ouderen-tafel',
   'seizoen-overstappen': 'gezin-keukentafel', 'seizoen-voorschot': 'werkende-pauze', 'seizoen-aangifte': 'werkende-loonstrook', 'seizoen-31december': 'huurder-brief',
+  // Uitlegvideo's: op Facebook een foto met de titel
+  'video-toeslagen': 'radar-ontdekking', 'video-zorgtoeslag': 'zorgverzekering-avond', 'video-zzp': 'zzp-werkplaats', 'video-verpleeghuis': 'familie-dochter-vader', 'video-pro': 'hulpverlener-gesprek',
+  'video-na-overlijden': 'familie-dochter-vader',
 };
 export const fotoVoorPost = (post) => FOTOS.find((x) => x.id === (FOTO_BIJ[post.id.replace(/-\d{4}$/, '')] || FOTO_BIJ[post.persona])) || null;
