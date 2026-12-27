@@ -24,6 +24,7 @@ Zwak: te veel dat tegelijk om aandacht vraagt. Alles had een kader, een schaduw 
 | Gele balk bovenaan: vijf regels op de telefoon | Middel | Twee regels, met drie directe links |
 | Koppen in een verkeerde letter ("Eerstvolgend", betaaldatum) | Middel | Fout in de code hersteld |
 | Partnerkaarten: drie hoge blokken onder elkaar | Laag | Tekst links, knop rechts. Het label "Partnerlink" staat er nog precies zo |
+| Uitslag van een rekenhulp: de volgende stap was een klein linkje tussen zeven blokken | Hoog | Eén knop "Vraag aan in Mijn toeslagen" direct onder het bedrag, daarna de vervolgstappen. Het jaaroverzicht staat lager en de uitleg van Buddy is één regel tot je hem start |
 | Tekst kwam pas in beeld na scrollen | Middel | Staat er nu meteen |
 | Sectiemenu liep zonder teken buiten beeld | Laag | Vervaagt aan de rand, en je huidige plek staat altijd in beeld |
 | Voet: één lange kolom van bijna 3.000 pixels op de telefoon | Laag | Twee kolommen |

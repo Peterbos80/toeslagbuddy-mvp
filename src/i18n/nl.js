@@ -428,7 +428,7 @@ export default {
     voorschotTeHoogActie: 'Pas je inkomen of situatie nu aan. Hoe eerder, hoe minder je straks terug moet betalen.',
     voorschotTeLaagActie: 'Controleer je inkomen en situatie. Klopt iets niet, pas het dan aan: dan krijg je het verschil.',
     voorschotLink: 'Naar Mijn toeslagen',
-    aanvragen: '<div class="volgende"><p><strong>Volgende stap:</strong> vraag het zelf aan via <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen</a> met je DigiD. Dat is <strong>gratis</strong> en duurt een paar minuten. <a href="/toeslagen-aanvragen/">Zo werkt het</a>.</p><p class="volgende-let">Betaal geen bureau om het voor je te doen. Wij vragen nooit om je DigiD of BSN. Hulp nodig? Bel gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>.</p></div>',
+    aanvragen: '<div class="volgende"><p><strong>Volgende stap:</strong> vraag het zelf aan met je DigiD. Dat is <strong>gratis</strong> en duurt een paar minuten.</p><p class="volgende-knoppen"><a class="knop" href="https://www.toeslagen.nl" rel="noopener" target="_blank">Vraag aan in Mijn toeslagen</a> <a href="/toeslagen-aanvragen/">Zo werkt het</a></p><p class="volgende-let">Betaal geen bureau om het voor je te doen. Wij vragen nooit om je DigiD of BSN. Hulp nodig? Bel gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>.</p></div>',
     rekenhuur: 'Rekenhuur',
     bovenGrens: ' (je huur is hoger dan de grens, er wordt tot de grens gerekend)',
     basishuur: 'Basishuur (betaal je zelf)',

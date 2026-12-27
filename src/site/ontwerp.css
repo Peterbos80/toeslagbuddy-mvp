@@ -319,7 +319,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--m
 
 /* ── 9. Uitkomst van een rekenhulp ── */
 .resultaat { border-radius: var(--radius); background: var(--vlak-2); padding: 24px; animation: opduiken .4s var(--ease); }
-.resultaat.totaal { background: var(--merk-licht); box-shadow: none; border: 1px solid color-mix(in srgb, var(--merk) 25%, transparent); }
+.resultaat.totaal { font-weight: 400; letter-spacing: 0; background: var(--merk-licht); box-shadow: none; border: 1px solid color-mix(in srgb, var(--merk) 25%, transparent); }
 .resultaat .bedrag { font-family: var(--font-kop); font-weight: 560; font-size: clamp(2.4rem, 7vw, 3.4rem); background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--merk-donker); letter-spacing: -.02em; }
 .resultaat .bedrag small { font-family: var(--font); -webkit-text-fill-color: currentColor; color: var(--zacht); letter-spacing: 0; }
 .resultaat.geen { background: var(--vlak); }
@@ -441,10 +441,11 @@ main .speler-titel, main .speler-label, main .voortgang-tekst, main .privacy-noo
 nav.hoofd a, .chip { display: inline-flex; align-items: center; }
 
 /* Volgende stap na een uitkomst: gratis zelf aanvragen, waarschuwing voor bureaus */
-.volgende { margin-top: 18px; padding: 16px 18px; border-radius: var(--radius-s); background: var(--merk-licht); border: 1px solid color-mix(in srgb, var(--merk) 30%, transparent); font-size: 1rem; }
+.volgende { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--lijn); }
+.volgende-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .volgende p { margin: 0; }
 .volgende p + p { margin-top: 8px; }
-.volgende-let { color: var(--tekst); }
+.volgende-let { font-size: .875rem; color: var(--zacht); }
 .hulplijnen { margin-top: 10px; font-size: 1rem; color: var(--voet-tekst); } .hulplijnen a { color: var(--voet-tekst); font-weight: 700; }
 .knop:hover, .knop-licht:hover { transform: none; } /* niet verschuiven: voorkomt trillen als de muis op de rand staat */
 
@@ -659,7 +660,7 @@ body.spiekbriefje .js-balk { animation: none; }
 .mo-tegel { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
 a.mo-tegel:hover { border-color: var(--merk); }
 .mo-tegel p { margin: 0; }
-.mo-label { align-self: flex-start; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--goud-licht); color: var(--goud-tekst); }
+.mo-label { align-self: flex-start; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--merk-licht); color: var(--merk-donker); }
 .mo-erbij { background: var(--merk-licht); border-color: color-mix(in srgb, var(--merk) 25%, transparent); }
 .mo-erbij .mo-label { background: var(--vlak); color: var(--merk-donker); }
 .mo-actie { margin-top: auto; font-weight: 800; color: var(--merk-donker); }
@@ -785,6 +786,7 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .bh-spoed { background: color-mix(in srgb, var(--fout) 10%, var(--vlak)); border-left: 4px solid var(--fout); padding: 12px 14px; border-radius: var(--radius-s); }
 .bh-datumveld { max-width: 260px; }
 .bh-datum { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-s); background: var(--vlak-2); }
+.bu-uitkomst .bh-datum:not(.dringend) { background: var(--vlak); }
 .bh-datum.dringend { background: color-mix(in srgb, var(--fout) 10%, var(--vlak)); }
 .bh-datum p { margin: 0 0 8px; }
 .bh-te-laat { color: var(--fout); }
@@ -810,7 +812,7 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 
 /* ── Partnerkaart: herkenbaar als partnerlink, maar wel een echte volgende stap ── */
 .partner { position: relative; padding: 20px 22px 18px; margin: 20px 0; border: 1px solid var(--lijn); border-radius: var(--radius); background: var(--vlak); }
-.partner-label { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+.partner-label { display: block; line-height: 1.4; }
 .partner-label span { text-transform: none; letter-spacing: 0; }
 .partner h4, .partner .partner-kop { font-size: 1.25rem; line-height: 1.3; margin: 4px 0 6px; }
 .partner-punten { list-style: none; padding: 0; margin: 10px 0 14px; display: grid; gap: 6px; }
@@ -1654,3 +1656,14 @@ footer.site .kolommen li { break-inside: avoid; }
   .inhoud > .partner > :is(.knop, .partner-actie, p:has(> .knop)) { grid-column: 2; grid-row: 2 / span 3; margin: 0; }
 }
 .er-snel { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+
+/* ── Uitleg van Buddy: één regel tot je hem start, daarna de hele speler ── */
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) :is(.speler-balk, .speler-label, .speler-tekstversie, .speler-titel) { display: none; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) { padding: 12px 16px; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-scherm { grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-avatar { grid-row: auto; align-self: center; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-ballon { background: none; border: 0; padding: 0; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-ballon::before { display: none; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-start { grid-column: auto; background: var(--vlak); color: var(--tekst); border: 1px solid var(--lijn-sterk); box-shadow: none; }
+:is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-start:hover { background: var(--vlak-2); }
+@media (max-width: 640px) { :is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-scherm { grid-template-columns: 48px minmax(0, 1fr); } :is(.uitleg-blok, .buddy-los) .speler:not(.gestart, .speler-video) .speler-start { grid-column: 1 / -1; } }

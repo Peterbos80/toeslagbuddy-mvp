@@ -174,7 +174,7 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
 
   const start = () => {
     speelt = true;
-    s.classList.add('speelt');
+    s.classList.add('speelt', 'gestart');
     s.classList.remove('klaar');
     afspelen.textContent = '⏸';
     afspelen.setAttribute('aria-label', L.pauzeren);
@@ -198,7 +198,7 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
   s.querySelector('[data-volgende]').addEventListener('click', () => {
     if (!speelt) {
       speelt = true;
-      s.classList.add('speelt');
+      s.classList.add('speelt', 'gestart');
       afspelen.textContent = '⏸';
     }
     toon(Math.min(regels.length, i + 1));
@@ -275,7 +275,7 @@ function videoSpeler(root, persona, plan, manifest, regels) {
   video.addEventListener('ended', () => laad(i + 1));
   video.addEventListener('error', () => laad(i + 1));
   const start = () => {
-    s.classList.add('speelt');
+    s.classList.add('speelt', 'gestart');
     s.classList.remove('klaar');
     afspelen.textContent = '⏸';
     afspelen.setAttribute('aria-label', L.pauzeren);
@@ -296,7 +296,7 @@ function videoSpeler(root, persona, plan, manifest, regels) {
   s.querySelector('[data-start]').addEventListener('click', start);
   afspelen.addEventListener('click', () => (s.classList.contains('speelt') ? pauze() : start()));
   s.querySelector('[data-volgende]').addEventListener('click', () => {
-    s.classList.add('speelt');
+    s.classList.add('speelt', 'gestart');
     afspelen.textContent = '⏸';
     laad(Math.min(plan.length, i + 1));
   });

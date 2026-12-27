@@ -292,6 +292,10 @@ ${strookHtml(js)}
 ${voet ? `<p class="strook-voet">${voet}</p>` : ''}</section>`;
 }
 function jaarstrookBlok(calc, d) {
+  if (calc === 'alles') {
+    const r = RUW.alles(d);
+    return strookBlokHtml(MET_VOORSCHOT.filter((k) => r[k] && r[k].recht).map((k) => [k, r[k].perMaand]), true);
+  }
   if (!MET_VOORSCHOT.includes(calc) || d.voorschot > 0) return '';
   const r = RUW[calc](d);
   return r && r.recht ? strookBlokHtml([[calc, r.perMaand]]) : '';
@@ -408,7 +412,6 @@ ${balken(r)}
 ${['kindgebondenBudget', 'kinderbijslag'].filter((k) => r[k] && r[k].recht).map((k) => bedragenNoot(r[k], NAMEN[k][0].toLowerCase())).join('')}
 ${r.totaalPerJaar > 0 ? aanvragen : ''}
 </div>
-${strookBlokHtml(MET_VOORSCHOT.filter((k) => r[k] && r[k].recht).map((k) => [k, r[k].perMaand]), true)}
 ${tips ? `<div class="resultaat tips"><h3>${T.ookKrijgen}</h3><ul>${tips}</ul></div>` : ''}`;
   },
   // De toeslagbewaker is (nog) alleen Nederlands; deze teksten staan daarom niet in src/i18n
@@ -501,7 +504,7 @@ function render(form, { focus = false } = {}) {
     uit.innerHTML = `<p class="melding">${T.vulInkomen}</p>`;
     return false;
   }
-  uit.innerHTML = reken[calc](d) + jaarstrookBlok(calc, d) + voorschotBlok(calc, d) + radarBlok(calc) + meerOverhouden(calc, d, perMaandVan(calc, d)) + (TAAL === 'nl' ? helderBlok() : '') + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
+  uit.innerHTML = reken[calc](d) + voorschotBlok(calc, d) + meerOverhouden(calc, d, perMaandVan(calc, d)) + radarBlok(calc) + jaarstrookBlok(calc, d) + (TAAL === 'nl' ? helderBlok() : '') + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
   // Persoonlijke uitleg door een persona, direct onder de eerste uitkomst
   uit.querySelector('[data-naar-radar]')?.addEventListener('click', () => {
     try { sessionStorage.setItem('tb-radar-mee', JSON.stringify(voorRadar(calc, d))); } catch { /* opslag uit: dan begint de Radar leeg */ }

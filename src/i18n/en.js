@@ -322,7 +322,7 @@ export default {
     voorschotTeHoogActie: 'Update your income or situation now. The sooner you do, the less you will have to pay back.',
     voorschotTeLaagActie: 'Check your income and situation. If something is wrong, update it: then you get the difference.',
     voorschotLink: 'Go to Mijn toeslagen',
-    aanvragen: '<div class="volgende"><p><strong>Next step:</strong> apply yourself through <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen</a> with your DigiD. It is <strong>free</strong> and takes a few minutes. <a href="/en/#how-to-apply">How it works</a>.</p><p class="volgende-let">Do not pay an agency to do it for you. We never ask for your DigiD or BSN. Need help? Call the BelastingTelefoon for free: <a href="tel:08000543">0800 0543</a>.</p></div>',
+    aanvragen: '<div class="volgende"><p><strong>Next step:</strong> apply yourself with your DigiD. It is <strong>free</strong> and takes a few minutes.</p><p class="volgende-knoppen"><a class="knop" href="https://www.toeslagen.nl" rel="noopener" target="_blank">Apply in Mijn toeslagen</a> <a href="/en/#how-to-apply">How it works</a></p><p class="volgende-let">Do not pay an agency to do it for you. We never ask for your DigiD or BSN. Need help? Call the BelastingTelefoon for free: <a href="tel:08000543">0800 0543</a>.</p></div>',
     rekenhuur: 'Rent used in the calculation',
     bovenGrens: ' (your rent is above the limit, so the limit is used)',
     basishuur: 'Base rent (you always pay this yourself)',

@@ -258,6 +258,7 @@ for (const [naam, antwoord] of [
 const metStemmen = (stemmen) => (ctx) =>
   ctx.addInitScript((lijst) => {
     Object.defineProperty(window.speechSynthesis, 'getVoices', { value: () => lijst });
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } }; // het echte object weigert nagemaakte stemmen
     Object.defineProperty(window.speechSynthesis, 'speak', { value: (u) => setTimeout(() => u.onend && u.onend(), 10) });
   }, stemmen);
 
@@ -287,6 +288,7 @@ test('R9: met een lokale Nederlandse stem: voorleesknop en geluid zichtbaar', as
   await p.waitForSelector('.voorlees:not([hidden])');
   await p.locator('[name=inkomen]').fill('20000');
   await p.locator('button[type=submit]').click();
+  await p.click('[data-uitleg] [data-start]'); // tot die tijd is de uitleg één regel
   await p.waitForSelector('[data-uitleg] [data-geluid]');
   await ctx.close();
 });

@@ -595,7 +595,8 @@ function klein(s) {
   return s
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
-    .replace(/\s*([{}:;,>])\s*/g, '$1')
+    .replace(/\s*([{};,>])\s*/g, '$1')
+    .replace(/:\s+/g, ':') // niet vóór de dubbele punt: `.a :is(.b)` is iets anders dan `.a:is(.b)`
     .replace(/;}/g, '}')
     .trim();
 }
