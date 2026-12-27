@@ -44,7 +44,7 @@ De Radar belooft nooit dat je recht hebt. Partners staan los van de uitslag en v
 | 4 | Pagina's per zoekvraag die naar de Radar leiden | zie hieronder | ✅ gebouwd |
 | 5 | Terugkomen: bewaren, agenda, melding als er iets nieuws is | alleen na eigen keuze | ✅ live |
 | 5b | Jaarlijkse Geldcheck: elk jaar op 5 januari een herinnering in de agenda en per mail, met de Radar als knop | dubbele aanmelding, afmeldlink | ✅ eerste keer 5 januari 2027 |
-| 6 | Passende partner na de uitslag, bijvoorbeeld energie | gelabeld, onder de uitslag, eigen meting | ✅ energie en internet; zorg wacht op goedkeuring |
+| 6 | Passende partner na de uitslag, bijvoorbeeld energie | gelabeld, onder de uitslag, eigen meting | ✅ energie en internet; voor zorgverzekeringen heeft geen van de twee netwerken een campagne |
 | 6b | Radar voor organisaties in hun huisstijl | pas na minstens drie serieuze aanvragen | wacht op vraag |
 
 ### Zoekvragen en pagina's
