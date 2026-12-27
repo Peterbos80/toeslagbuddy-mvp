@@ -1,8 +1,13 @@
 {
- "tekst": "hoi, ik leg je rustig uit hoe het werkt. je hoeft niks voor te bereiden. we kijken samen waar je recht op hebt, en wat je daarna het beste kunt doen.",
- "model": "pevers/parkiet",
- "zaad": 11,
- "mos": 3.2,
- "wer": 0.0,
- "toonhoogte": 110
+ "stem": "voxcpm2-man-vlot",
+ "model": "openbmb/VoxCPM2",
+ "tekst": "Hoi! Ik leg je rustig uit hoe het werkt. Je hoeft niks voor te bereiden. We kijken samen waar je recht op hebt, en wat je daarna het beste kunt doen.",
+ "omschrijving": "A young Dutch man around thirty, friendly and relaxed, speaks like he explains something to a friend, native Dutch from the Netherlands",
+ "zaad": 1,
+ "mos": 3.27,
+ "proef": {
+  "mos": 3.79,
+  "wer": 0.0,
+  "score": 3.16
+ }
 }
