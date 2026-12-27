@@ -419,6 +419,8 @@
    "alt": "Een man zit aan het ontbijt en kijkt iets na op zijn telefoon.",
    "prompt": "A man of about thirty with short dark hair and light stubble sits at a tiny kitchen table in a small Dutch apartment early in the morning, eating a bowl of yoghurt, and looks at his phone that he holds in one hand with the screen facing him. A plain dark work jacket hangs over the chair next to him, a glass of orange juice and a small plate with a slice of toast on an otherwise empty table. Low morning sun through a window with a view of brick houses. He looks calm and awake.",
    "zaden": [162, 163],
+   "gekozen": 162,
+   "licht": 1.4,
    "bestand": "man-berekent-zorgtoeslag-aan-ontbijt"
   },
   {
@@ -598,9 +600,10 @@
    "paginas": [
     "/internet-en-mobiel-besparen/"
    ],
-   "alt": "Een vader en zijn twee tieners zitten op de bank met een laptop en telefoons.",
+   "alt": "Een vader zit met een laptop op de bank, tussen zijn twee tieners.",
    "prompt": "A father of about forty-five with dark blond hair and a green sweater sits on a large worn sofa with a plain black laptop without any logo on his knees, seen from the side. On either side a teenager: a girl of fifteen with braids and headphones around her neck looks at her phone, a boy of thirteen in a plain hoodie leans over to look along at the laptop. A cat sleeps on the armrest, a rainy window, a Dutch family living room with some mess. Relaxed Sunday afternoon.",
    "zaden": [242],
+   "gekozen": 242,
    "bestand": "gezin-online-internet-besparen"
   },
   {
@@ -618,9 +621,10 @@
    "paginas": [
     "/einde-salderen-thuisbatterij/"
    ],
-   "alt": "Een man en een vrouw staan in hun achtertuin en kijken omhoog naar de zonnepanelen op hun dak.",
+   "alt": "Een man en een vrouw staan in hun tuin. Hij wijst naar de zonnepanelen op het dak.",
    "prompt": "A couple of about sixty stands in the small back garden of a Dutch terraced brick house and looks up at the solar panels on the tiled roof. He wears a body warmer and points up with one hand, she has short grey hair, a striped sweater and holds a mug. A wooden shed, a bicycle, a hedge and a clothes line. Bright cloudy spring light. Both are interested and at ease. The house and the roof with dark solar panels are clearly visible behind them.",
    "zaden": [252],
+   "gekozen": 252,
    "bestand": "stel-met-zonnepanelen-einde-salderen"
   },
   {
@@ -662,11 +666,12 @@
    "paginas": [
     "/energiesubsidie/"
    ],
-   "alt": "Een vrouw bekijkt samen met een vakman de isolatie op haar zolder.",
+   "alt": "Een vrouw bekijkt met een vakman de isolatie onder haar schuine dak.",
    "prompt": "In the attic of an old Dutch house a craftsman of about forty-five in plain grey work trousers and a dark sweater, a pencil behind his ear, presses his hand against a yellow mineral wool insulation panel between the wooden roof beams and explains something to the owner, a woman of about fifty with curly grey hair and a denim shirt. A folding ruler and a work lamp on the wooden floor, daylight from a skylight. They look at the roof, not at the camera.",
    "zaden": [
     271
    ],
+   "gekozen": 271,
    "bestand": "isolatie-zolder-subsidie-aanvragen"
   },
   {
@@ -733,11 +738,12 @@
    "paginas": [
     "/voor-organisaties/"
    ],
-   "alt": "Een medewerker van een bibliotheek helpt een bezoeker achter een computer.",
+   "alt": "Een medewerker van de bibliotheek helpt een vrouw achter de computer.",
    "prompt": "In a bright modern Dutch public library a young male employee of about thirty with glasses and a plain navy polo shirt stands bent forward next to a seated visitor, a woman of about sixty-five with a short grey haircut and a purple cardigan, at a table with a computer monitor seen from behind. He points at the screen, she has one hand on the mouse. Bookshelves out of focus, large windows, a plant. Patient and friendly.",
    "zaden": [
     301
    ],
+   "gekozen": 301,
    "bestand": "bibliotheek-helpt-bezoeker-met-toeslagen"
   },
   {
@@ -755,9 +761,10 @@
    "paginas": [
     "/regelingen-gemeente/"
    ],
-   "alt": "Een moeder strikt de voetbalschoen van haar dochter langs het veld.",
+   "alt": "Een moeder strikt op het voetbalveld de schoen van haar kind.",
    "prompt": "At the edge of a Dutch amateur football pitch a mother of about thirty-eight with a dark braid and a plain rain jacket kneels on the grass and ties the football boot of her nine year old daughter, who wears a plain orange shirt without any text and blue socks and looks out over the field. A ball, a sports bag, other children playing far out of focus, a row of poplar trees and a grey-white sky. Everyday and cheerful.",
    "zaden": [312, 313],
+   "gekozen": 312,
    "bestand": "moeder-en-dochter-voetbal-gemeente-regeling"
   },
   {
@@ -801,8 +808,8 @@
     "/combinatiekorting-berekenen/"
    ],
    "alt": "Een moeder zet haar zoontje in het kinderzitje op haar fiets.",
-   "prompt": "On a quiet Dutch street with brick houses a woman of about thirty-five with straight brown hair, a long navy coat and a laptop bag over her shoulder lifts her three year old son into the child seat on the back of her sturdy city bike. He wears a red knitted hat and a yellow raincoat. Fallen leaves on the pavement, parked bicycles, soft morning light. She smiles at him, a little in a hurry.",
-   "zaden": [332, 333],
+   "prompt": "On a quiet Dutch street with brick houses a woman of about thirty-five with straight brown hair and a long navy coat cycles past on a sturdy city bike. Her three year old son sits in the child seat behind her and holds on to her coat with both hands. He wears a red knitted hat and a yellow raincoat. Fallen leaves on the pavement, a few parked bicycles, soft morning light. She smiles, a little in a hurry. No bags and no devices.",
+   "zaden": [334, 335],
    "bestand": "werkende-moeder-fiets-combinatiekorting"
   },
   {
@@ -820,11 +827,13 @@
    "paginas": [
     "/toeslagpartner/"
    ],
-   "alt": "Twee broers koken samen in hun gedeelde keuken.",
+   "alt": "Twee mannen koken samen in hun keuken.",
    "prompt": "Two brothers in their thirties who share a house cook together in a small, slightly messy Dutch kitchen. One, with a dark beard and an apron over a t-shirt, stirs a pan on a gas stove, the other, with the same dark hair but clean-shaven and in a checked shirt, chops vegetables on a wooden board and says something. Steam, spices on a shelf, a window with a rooftop view in the late afternoon. Familiar and relaxed.",
    "zaden": [
     341
    ],
+   "gekozen": 341,
+   "licht": 1.4,
    "bestand": "broers-delen-huis-toeslagpartner"
   },
   {
@@ -891,11 +900,12 @@
    "paginas": [
     "/familie/gids/administratie-ouders-regelen/"
    ],
-   "alt": "Een zoon sorteert aan tafel papieren en mappen, zijn moeder kijkt mee.",
+   "alt": "Een zoon legt aan tafel de post van zijn moeder op stapels. Zij geeft hem een envelop.",
    "prompt": "A son of about fifty-five with a grey beard and a dark sweater stands at a dining table and sorts closed envelopes and plain coloured folders into three neat piles. His mother of about eighty with white curls, a pearl earring and a soft pink cardigan sits at the table and hands him an envelope. All papers are blank or seen from behind. A sideboard with plants, net curtains, afternoon light in a Dutch senior home. Calm and organised.",
    "zaden": [
     371
    ],
+   "gekozen": 371,
    "bestand": "zoon-regelt-administratie-van-moeder"
   },
   {
@@ -913,11 +923,12 @@
    "paginas": [
     "/familie/gids/wat-kost-een-verpleeghuis/"
    ],
-   "alt": "Een dochter bekijkt samen met haar moeder een fotoalbum in een lichte kamer.",
+   "alt": "Een dochter bekijkt met haar oude moeder een fotoalbum.",
    "prompt": "A daughter of about fifty-eight with chin-length grey hair and a green blouse sits on a chair beside her mother of about eighty-six, who has short white hair and a lilac sweater and sits in a comfortable armchair. They look together at an old photo album on the mother's lap. A bright room in a Dutch nursing home with a large window to a garden, a plant, a small round table with flowers. Affectionate and peaceful.",
    "zaden": [
     381
    ],
+   "gekozen": 381,
    "bestand": "dochter-op-bezoek-verpleeghuis"
   },
   {
@@ -935,11 +946,13 @@
    "paginas": [
     "/familie/rekenhulp/wmo/"
    ],
-   "alt": "Een thuishulp en een oudere man vouwen samen de was op.",
+   "alt": "Een thuishulp vouwt de was op en praat met een oudere man met een rollator.",
    "prompt": "A home help of about thirty-five with dark skin, long thin braids tied back and a plain light blue polo shirt folds laundry at a table together with an elderly man of about eighty with white hair, a knitted vest and a walking frame next to him. He holds a towel, they chat and smile a little. A tidy Dutch living room with a sofa, a clock, plants and large windows with a view of a quiet street. Ordinary and respectful.",
    "zaden": [
     391
    ],
+   "gekozen": 391,
+   "licht": 1.3,
    "bestand": "thuishulp-wmo-eigen-bijdrage"
   },
   {
@@ -958,10 +971,8 @@
     "/familie/gids/toeslagen-na-overlijden-partner/"
    ],
    "alt": "Een oudere vrouw en haar dochter zitten samen aan tafel met thee.",
-   "prompt": "A woman of about seventy with a silver bob and a dark blue cardigan sits at a round table by the window with her adult daughter of about forty-five with brown hair in a low ponytail. They drink tea; the daughter has laid her hand on her mother's forearm and listens to her. A small vase with white flowers and a closed notebook on the table. Quiet grey morning light, a Dutch living room, trees outside. Dignified, calm and close, not dramatic.",
-   "zaden": [
-    401
-   ],
+   "prompt": "A woman of about seventy with a silver bob and a dark blue cardigan sits at a round table by the window with her adult daughter of about forty-five with brown hair in a low ponytail. The daughter holds her mother's hand on the table and listens to her while her mother talks. Two white teacups stand untouched on the table next to a small vase with white flowers and a closed notebook. Quiet grey morning light, a Dutch living room, trees outside. Dignified, calm and close, not dramatic.",
+   "zaden": [402, 403],
    "bestand": "moeder-en-dochter-na-overlijden-partner"
   },
   {

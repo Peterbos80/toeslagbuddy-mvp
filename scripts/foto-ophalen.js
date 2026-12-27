@@ -3,7 +3,7 @@
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map>     alle opdrachten met "gekozen"
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map> --vel vel.jpg   overzicht om te beoordelen
 // Per foto: 960, 720 en 330 breed (3:2) voor de pagina, 1200×675 en 1080×1350 (jpg) om te delen.
-// "midden": [x, y] in data/foto-opdrachten.json zegt waar het onderwerp zit (0 tot 1) bij het bijsnijden.
+// "licht": 1.3 maakt een te donkere foto lichter. "midden": [x, y] in data/foto-opdrachten.json zegt waar het onderwerp zit (0 tot 1) bij het bijsnijden.
 // "vak": [x, y, breedte, hoogte] in beeldpunten gebruikt alleen dat deel, bijvoorbeeld zonder onleesbare letters aan de rand.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -37,11 +37,15 @@ async function main() {
       const bron = join(map, `${o.id}-${o.gekozen}.jpg`);
       if (!existsSync(bron)) { console.log(`– ${o.id}: niet in de map, de foto op de site blijft staan`); continue; }
       for (const [eind, b, h, soort, q] of VORMEN) {
-        const maat = await p.evaluate(async ([src, wazig]) => { const i = new Image(); i.src = src; await i.decode();
+        const maat = await p.evaluate(async ([src, wazig, licht]) => { const i = new Image(); i.src = src; await i.decode();
           // Onleesbare letters op een scherm of papier: dat vlak wordt wazig
           const c = Object.assign(document.createElement('canvas'), { width: i.naturalWidth, height: i.naturalHeight }), x = c.getContext('2d'); x.drawImage(i, 0, 0);
           for (const vlak of wazig) { x.save(); x.beginPath(); vlak.forEach(([a, b]) => x.lineTo(a, b)); x.closePath(); x.clip(); x.filter = 'blur(9px)'; x.drawImage(i, 0, 0); x.restore(); }
-          window.foto = c; return [c.width, c.height]; }, [data(bron), o.wazig || []]);
+          // "licht": middentonen omhoog (1.3 = duidelijk lichter); wit blijft wit, zwart blijft zwart
+          if (licht > 1) { const d = x.getImageData(0, 0, c.width, c.height), t = Uint8ClampedArray.from({ length: 256 }, (_, v) => Math.round(255 * (v / 255) ** (1 / licht)));
+            for (let n = 0; n < d.data.length; n++) if (n % 4 !== 3) d.data[n] = t[d.data[n]];
+            x.putImageData(d, 0, 0); }
+          window.foto = c; return [c.width, c.height]; }, [data(bron), o.wazig || [], o.licht || 1]);
         const [vx, vy, vb, vh] = o.vak || [0, 0, ...maat];
         const u = uitsnede(vb, vh, b, h, o.midden); u.x += vx; u.y += vy;
         const uit = await p.evaluate(([b, h, u, soort, q]) => { const c = Object.assign(document.createElement('canvas'), { width: b, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(window.foto, u.x, u.y, u.w, u.h, 0, 0, b, h); return c.toDataURL(`image/${soort}`, q).split(',')[1]; }, [b, h, u, soort, q]);

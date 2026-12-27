@@ -166,42 +166,42 @@ Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezie
 | /toeslagen-met-kinderen/ | Samen de rekeningen en brieven doornemen aan de keukentafel | Krijgen jullie alles waar je met kinderen recht op hebt? | gekozen |
 | /kinderopvangtoeslag-berekenen/ | De jas aan, op weg naar de opvang | Wat kost de opvang jullie echt? | gekozen |
 | /toeslagen-alleenstaande-ouder/ | Op de telefoon opzoeken wat je krijgt, met je kind naast je | Wat krijg je als je er alleen voor staat? | gekozen |
-| /uit-elkaar-toeslagen/ | De administratie opnieuw regelen in een nieuwe woning | Uit elkaar? Dan kan je toeslag veranderen. | wordt gemaakt |
+| /uit-elkaar-toeslagen/ | De administratie opnieuw regelen in een nieuwe woning | Uit elkaar? Dan kan je toeslag veranderen. | gekozen |
 | /samenwonen-toeslagen/ | Net verhuisd, samen uitzoeken wat er verandert | Gaan jullie samenwonen? Dan kan je toeslag veranderen. | gekozen |
 | /toeslagen-student/ | Op je kamer voor het eerst je geldzaken regelen | Net 18, of op kamers? Er is vaak zorgtoeslag voor je. | gekozen |
 | /brief-uitleggen/ | Een brief over je toeslag lezen | Brief gekregen? Je hoeft hem niet alleen uit te zoeken. | gekozen |
-| /huurtoeslag-berekenen/ | Thuis op de bank opzoeken of je huurtoeslag krijgt | Hoeveel van je huur krijg je terug? | wordt gemaakt |
-| /noodfonds-energie/ | De verwarming en de rekening nakijken | Is je energierekening te hoog? Er is hulp. | wordt gemaakt |
-| /hoger-inkomen-toeslag/ | De loonstrook bekijken na een verandering in je uren | Ga je meer of juist minder verdienen? Dan kan je toeslag veranderen. | wordt gemaakt |
-| /toetsingsinkomen/ | In de pauze je inkomen narekenen | Wisselen je uren? Kijk of je bedrag nog klopt. | wordt gemaakt |
-| /zzp-toeslagen/ | De administratie doen tussen het werk door | Weet je niet wat je dit jaar verdient? Zo schat je het. | wordt gemaakt |
-| /toeslagen-aow/ | Samen uitzoeken of je nog iets mist | Ook met AOW en een klein pensioen is er vaak toeslag. | wordt gemaakt |
-| /toeslagen-mislopen/ | Thuiskomen van het werk en de post doorkijken | Al jaren niets aangevraagd? Kijk of het nu wel kan. | wordt gemaakt |
-| /besparen/ | Samen contracten vergelijken op de laptop | Betaal je meer dan nodig is? | wordt gemaakt |
-| /zorgtoeslag-berekenen/ | Voor het werk nog even iets nakijken op de telefoon | Betaal jij je zorgverzekering zelf? Kijk of je iets terugkrijgt. | wordt gemaakt |
+| /huurtoeslag-berekenen/ | Thuis op de bank opzoeken of je huurtoeslag krijgt | Hoeveel van je huur krijg je terug? | gekozen |
+| /noodfonds-energie/ | De verwarming en de rekening nakijken | Is je energierekening te hoog? Er is hulp. | gekozen |
+| /hoger-inkomen-toeslag/ | De loonstrook bekijken na een verandering in je uren | Ga je meer of juist minder verdienen? Dan kan je toeslag veranderen. | gekozen |
+| /toetsingsinkomen/ | In de pauze je inkomen narekenen | Wisselen je uren? Kijk of je bedrag nog klopt. | gekozen |
+| /zzp-toeslagen/ | De administratie doen tussen het werk door | Weet je niet wat je dit jaar verdient? Zo schat je het. | gekozen |
+| /toeslagen-aow/ | Samen uitzoeken of je nog iets mist | Ook met AOW en een klein pensioen is er vaak toeslag. | gekozen |
+| /toeslagen-mislopen/ | Thuiskomen van het werk en de post doorkijken | Al jaren niets aangevraagd? Kijk of het nu wel kan. | gekozen |
+| /besparen/ | Samen contracten vergelijken op de laptop | Betaal je meer dan nodig is? | gekozen |
+| /zorgtoeslag-berekenen/ | Voor het werk nog even iets nakijken op de telefoon | Betaal jij je zorgverzekering zelf? Kijk of je iets terugkrijgt. | gekozen |
 | /kindgebonden-budget-berekenen/ | Tussen de bedrijven door iets regelen | Heb je kinderen onder de 18? Kijk wat er bij kan komen. | wordt gemaakt |
-| /kinderbijslag-berekenen/ | Samen op de bank met de baby | Net een kind gekregen? Dit krijg je elk kwartaal. | wordt gemaakt |
-| /toeslag-terugbetalen/ | Rustig bellen en aantekeningen maken | Klopt je inkomen nog? Dan voorkom je een verrassing. | wordt gemaakt |
+| /kinderbijslag-berekenen/ | Samen op de bank met de baby | Net een kind gekregen? Dit krijg je elk kwartaal. | gekozen |
+| /toeslag-terugbetalen/ | Rustig bellen en aantekeningen maken | Klopt je inkomen nog? Dan voorkom je een verrassing. | gekozen |
 | /brief-van-toeslagen/ | Samen een brief van Dienst Toeslagen lezen | Brief van Dienst Toeslagen? Zoek hem hier op. | wordt gemaakt |
-| /warmterekening-niet-betalen/ | Samen kijken wat een normaal bedrag is | Is je warmterekening ineens hoger? Kijk eerst of hij klopt. | wordt gemaakt |
-| /energie-besparen/ | Zelf iets kleins doen aan de tocht | Wanneer keek je voor het laatst naar je energiecontract? | wordt gemaakt |
-| /zorgverzekering-overstappen/ | Op een rustige avond vergelijken | Overstappen of blijven? Bepaal eerst je eigen risico. | wordt gemaakt |
-| /internet-en-mobiel-besparen/ | Iedereen online op de bank | Betaal je nog voor snelheid die je niet gebruikt? | wordt gemaakt |
-| /einde-salderen-thuisbatterij/ | Kijken wat de panelen straks opleveren | Heb je zonnepanelen? Reken uit wat er voor jou verandert. | wordt gemaakt |
-| /laadpaal-vergoeding/ | Thuiskomen en de auto aansluiten | Laad je thuis je auto? Er kan geld terugkomen. | wordt gemaakt |
-| /energiesubsidie/ | Met een vakman bekijken wat er kan | Wil je isoleren? Kijk eerst welke subsidie er is. | wordt gemaakt |
-| /verhuizen-checklist/ | Met hulp van een vriend de dozen naar boven dragen | Ga je verhuizen? Zie wat je wanneer regelt. | wordt gemaakt |
-| /hulpverleners/ | Samen met een cliënt de inkomsten doornemen | Mist je cliënt geld? Controleer het tijdens het gesprek. | wordt gemaakt |
-| /voor-organisaties/ | Een bezoeker op weg helpen | Krijgen jullie vaak vragen over toeslagen? | wordt gemaakt |
-| /regelingen-gemeente/ | Een kind dat mee kan doen met sport | Sport, cultuur of school: veel gemeenten betalen mee. | wordt gemaakt |
-| /belasting-terugvragen/ | Oude papieren erbij pakken | Vijf jaar geleden een bijbaan? Misschien krijg je nog belasting terug. | wordt gemaakt |
+| /warmterekening-niet-betalen/ | Samen kijken wat een normaal bedrag is | Is je warmterekening ineens hoger? Kijk eerst of hij klopt. | gekozen |
+| /energie-besparen/ | Zelf iets kleins doen aan de tocht | Wanneer keek je voor het laatst naar je energiecontract? | gekozen |
+| /zorgverzekering-overstappen/ | Op een rustige avond vergelijken | Overstappen of blijven? Bepaal eerst je eigen risico. | gekozen |
+| /internet-en-mobiel-besparen/ | Iedereen online op de bank | Betaal je nog voor snelheid die je niet gebruikt? | gekozen |
+| /einde-salderen-thuisbatterij/ | Kijken wat de panelen straks opleveren | Heb je zonnepanelen? Reken uit wat er voor jou verandert. | gekozen |
+| /laadpaal-vergoeding/ | Thuiskomen en de auto aansluiten | Laad je thuis je auto? Er kan geld terugkomen. | gekozen |
+| /energiesubsidie/ | Met een vakman bekijken wat er kan | Wil je isoleren? Kijk eerst welke subsidie er is. | gekozen |
+| /verhuizen-checklist/ | Met hulp van een vriend de dozen naar boven dragen | Ga je verhuizen? Zie wat je wanneer regelt. | gekozen |
+| /hulpverleners/ | Samen met een cliënt de inkomsten doornemen | Mist je cliënt geld? Controleer het tijdens het gesprek. | gekozen |
+| /voor-organisaties/ | Een bezoeker op weg helpen | Krijgen jullie vaak vragen over toeslagen? | gekozen |
+| /regelingen-gemeente/ | Een kind dat mee kan doen met sport | Sport, cultuur of school: veel gemeenten betalen mee. | gekozen |
+| /belasting-terugvragen/ | Oude papieren erbij pakken | Vijf jaar geleden een bijbaan? Misschien krijg je nog belasting terug. | gekozen |
 | /combinatiekorting-berekenen/ | Op de fiets van de opvang naar het werk | Werk je en heb je een kind onder de 12? Dan betaal je vaak minder belasting. | wordt gemaakt |
-| /toeslagpartner/ | Samen koken in een gedeeld huis | Woon je samen met iemand? Dat maakt je niet altijd toeslagpartner. | wordt gemaakt |
-| /toeslagen-aanvragen/ | Samen met een kleinkind iets aanvragen op de laptop | Wil je iets aanvragen? Kijk eerst wat bij je past. | wordt gemaakt |
-| /familie/ | Samen aan tafel uitzoeken wat er geregeld moet worden | Help je je vader of moeder? Hier begin je. | wordt gemaakt |
-| /familie/gids/administratie-ouders-regelen/ | De papieren op stapels leggen | Neem je de papieren van je ouders over? Doe het stap voor stap. | wordt gemaakt |
-| /familie/gids/wat-kost-een-verpleeghuis/ | Op bezoek in de nieuwe kamer | Gaat je vader of moeder naar een verpleeghuis? Zie wat het kost. | wordt gemaakt |
-| /familie/rekenhulp/wmo/ | Hulp in huis van de gemeente | Krijg je hulp thuis? Zie wat je zelf betaalt. | wordt gemaakt |
+| /toeslagpartner/ | Samen koken in een gedeeld huis | Woon je samen met iemand? Dat maakt je niet altijd toeslagpartner. | gekozen |
+| /toeslagen-aanvragen/ | Samen met een kleinkind iets aanvragen op de laptop | Wil je iets aanvragen? Kijk eerst wat bij je past. | gekozen |
+| /familie/ | Samen aan tafel uitzoeken wat er geregeld moet worden | Help je je vader of moeder? Hier begin je. | gekozen |
+| /familie/gids/administratie-ouders-regelen/ | De papieren op stapels leggen | Neem je de papieren van je ouders over? Doe het stap voor stap. | gekozen |
+| /familie/gids/wat-kost-een-verpleeghuis/ | Op bezoek in de nieuwe kamer | Gaat je vader of moeder naar een verpleeghuis? Zie wat het kost. | gekozen |
+| /familie/rekenhulp/wmo/ | Hulp in huis van de gemeente | Krijg je hulp thuis? Zie wat je zelf betaalt. | gekozen |
 | /familie/gids/toeslagen-na-overlijden-partner/ | Met hulp van een kind de eerste dingen op een rij zetten | Je partner is overleden. Dit verandert er aan je toeslagen. | wordt gemaakt |
 | /toeslagenradar/ | Op de telefoon ontdekken dat er meer mogelijk is | Zes korte vragen. Dan weet je waar je misschien recht op hebt. | wordt gemaakt (op verzoek van de eigenaar) |
 
