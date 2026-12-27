@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { koppeling, verslag, voorFacebook } from '../social/meta.js';
+import { koppeling, laatsteBerichten, verslag, voorFacebook } from '../social/meta.js';
 import { kalender } from '../social/content.js';
 
 const nep = (antwoorden) => async (url, o) => {
@@ -49,4 +49,9 @@ test('Facebook krijgt een echte link in het bericht, en geen enkel voorbeeld ein
     assert.ok((t.match(/#/g) || []).length <= 3, p.id);
     assert.doesNotMatch(p.caption, /Totaal: € 0\b/, p.id);
   }
+});
+
+test('laatste berichten op de pagina: alleen wat openbaar op de pagina staat, nooit het token', async () => {
+  const b = await laatsteBerichten({ id: '61', token: 'geheim' }, {}, nep({ me: [200, { data: [{ created_time: 't', message: 'Kop\n\nTekst', is_published: true, full_picture: 'x' }] }] }));
+  assert.deepEqual(b, [{ tijd: 't', tekst: 'Kop', regels: 2, foto: true, openbaar: true }]);
 });

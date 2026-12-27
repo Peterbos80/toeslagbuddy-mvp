@@ -44,6 +44,12 @@ export async function koppeling(env = process.env, haal = fetch) {
   return uit;
 }
 
+/** De laatste berichten die echt op de pagina staan: zo controleren we of de keten werkt. */
+export async function laatsteBerichten(pagina, env = process.env, haal = fetch) {
+  const d = await lees(env, `${pagina.id}/posts?limit=5&fields=created_time,message,is_published,full_picture`, pagina.token, haal);
+  return (d.data || []).map((p) => ({ tijd: p.created_time, tekst: (p.message || '').split('\n')[0].slice(0, 90), regels: (p.message || '').split('\n').filter(Boolean).length, foto: !!p.full_picture, openbaar: p.is_published !== false }));
+}
+
 // Op Facebook bestaat geen "link in bio": daar staat het adres gewoon in het bericht.
 export function voorFacebook(tekst, adres = 'www.toeslagbuddy.nl') {
   const regels = tekst.replace(/via de link in (onze |de )?bio/gi, `op ${adres}`).replace(/link in (onze |de )?bio/gi, adres).split('\n');

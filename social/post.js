@@ -12,14 +12,21 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { API as adres, koppeling, verslag, voorFacebook } from './meta.js';
+import { API as adres, koppeling, laatsteBerichten, verslag, voorFacebook } from './meta.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = adres();
 const alleenProef = process.argv.includes('--proef');
 const meta = await koppeling();
 for (const regel of verslag(meta)) console.log(regel);
-if (process.argv.includes('--controle')) process.exit(meta.fout ? 1 : 0);
+if (process.argv.includes('--controle')) {
+  if (meta.pagina) {
+    const b = await laatsteBerichten(meta.pagina).catch((e) => (console.log(`! Berichten lezen lukt niet: ${e.message}`), []));
+    console.log(`– ${b.length} bericht(en) op de pagina`);
+    for (const x of b) console.log(`– ${x.tijd} | foto: ${x.foto ? 'ja' : 'nee'} | ${x.regels} alinea's | openbaar: ${x.openbaar ? 'ja' : 'nee'} | ${x.tekst}`);
+  }
+  process.exit(meta.fout ? 1 : 0);
+}
 const metInstagram = !!meta.instagram && !alleenProef;
 // Zolang de app bij Meta niet openbaar is, ziet alleen de eigenaar wat we zo plaatsen. Daarom
 // loopt Facebook via de feed (social/feed.js) en pas met FACEBOOK_DIRECT=ja rechtstreeks.

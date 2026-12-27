@@ -7,12 +7,15 @@ import { facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, PER_MAAND } from '../soc
 const url = 'https://www.toeslagbuddy.nl';
 const posts = kalender('2026-10-05', { van: '2026-12-21', tot: '2027-06-30', url });
 
-test('Facebook-feed: alleen berichten tot en met vandaag, nieuwste eerst, elk maar één keer', () => {
-  const xml = facebookFeed(posts, { url, vandaag: '2026-12-28' });
-  const ids = [...xml.matchAll(/<guid[^>]*>([^<]+)</g)].map((m) => m[1]);
-  assert.match(ids[0], /2026-12-28$/);
-  assert.ok(!ids.some((i) => i.endsWith('2026-12-30')), 'morgen staat er nog niet in');
-  assert.equal(new Set(ids).size, ids.length);
+test('Facebook-feed: alleen berichten sinds de start en tot en met vandaag, nieuwste eerst, elk maar één keer', () => {
+  const ids = (vandaag) => [...facebookFeed(posts, { url, vandaag }).matchAll(/<guid[^>]*>([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(ids('2026-12-26'), []);
+  assert.deepEqual(ids('2026-12-27'), ['flex-2-2026-12-28'], 'de proef: het bericht van maandag staat er een dag eerder in');
+  assert.deepEqual(ids('2026-12-28'), ['flex-2-2026-12-28'], 'en komt maandag niet nog een keer');
+  assert.deepEqual(ids('2026-12-30'), ['seizoen-31december-2026-2026-12-30', 'flex-2-2026-12-28']);
+  const xml = facebookFeed(posts, { url, vandaag: '2027-02-01' });
+  const links = [...xml.matchAll(/<link>([^<]+\?bericht=[^<]+)</g)].map((m) => m[1]);
+  assert.equal(new Set(links).size, 10, 'elk bericht heeft een eigen adres');
   assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;)/);
 });
 
