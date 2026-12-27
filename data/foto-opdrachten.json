@@ -107,6 +107,8 @@
    "alt": "Een vader bakt pannenkoeken met zijn dochter in de keuken van zijn nieuwe woning. Achter hen staan verhuisdozen.",
    "prompt": "A father of about forty-two with short dark hair and a warm brown sweater and his nine year old daughter with a ponytail and a red jumper bake pancakes together in the small kitchen of his new Dutch apartment. She stirs a bowl of batter, he holds the pan and looks at her with a small smile. Two closed moving boxes stand against the wall in the background, a plant that still has to find its place, warm lamp light and late-afternoon sun through the window. Cosy and hopeful. No paper, no writing and no screens in the picture.",
    "zaden": [73, 74],
+   "gekozen": 74,
+   "midden": [0.56, 0.5],
    "bestand": "vader-en-dochter-na-uit-elkaar-gaan"
   },
   {
@@ -213,6 +215,8 @@
    "alt": "Een vrouw zit thuis op de bank en typt op haar laptop.",
    "prompt": "A woman of about thirty-five who wears a plain dark green headscarf without any pattern and a plain mustard cardigan sits on a sofa in a rented Dutch apartment and types on a laptop on her knees. The laptop is seen from behind, only its plain grey lid is visible. A glass of tea on a low wooden table, two green houseplants, a balcony door with a view of brick apartment blocks, soft daylight. She looks calm and concentrated.",
    "zaden": [93, 94],
+   "gekozen": 94,
+   "midden": [0.68, 0.5],
    "bestand": "huurder-zoekt-huurtoeslag-op"
   },
   {
@@ -393,6 +397,8 @@
     151,
     152
    ],
+   "gekozen": 151,
+   "midden": [0.55, 0.5],
    "bestand": "stel-vergelijkt-vaste-lasten"
   },
   {
@@ -430,11 +436,9 @@
    "paginas": [
     "/kindgebonden-budget-berekenen/"
    ],
-   "alt": "Een moeder met een baby op haar arm staat in de keuken bij een laptop. Haar peuter speelt op de vloer.",
-   "prompt": "A mother of about thirty-three with dark skin and short natural black hair stands at the kitchen counter of a Dutch terraced house with a baby of six months on her hip, and types with one hand on an open laptop seen from behind. A toddler plays with wooden blocks on the floor beside her. A drying rack with bottles, a bunch of bananas, a tea towel. Daylight from a window to a small back garden. She looks concentrated, with a hint of a smile.",
-   "zaden": [
-    171
-   ],
+   "alt": "Een moeder met een baby in een draagdoek staat in de keuken bij een laptop. Haar peuter speelt op de vloer.",
+   "prompt": "A mother of about thirty-three with dark skin and short natural black hair stands at the kitchen counter of a Dutch terraced house with a baby of six months asleep in a plain grey baby sling tied on her chest, and types on an open laptop seen from behind. A toddler plays with wooden blocks on the floor beside her. A drying rack with bottles, a bunch of bananas, a tea towel. Daylight from a window to a small back garden. She looks concentrated, with a hint of a smile.",
+   "zaden": [172, 173],
    "bestand": "moeder-berekent-kindgebonden-budget"
   },
   {
@@ -457,6 +461,10 @@
    "zaden": [
     181
    ],
+   "gekozen": 181,
+   "vak": [36, 58, 1014, 678],
+   "midden": [0.62, 0.5],
+   "wazig": [[[38, 628], [190, 578], [300, 590], [262, 670], [168, 678]]],
    "bestand": "ouders-met-baby-kinderbijslag"
   },
   {
@@ -479,6 +487,8 @@
    "zaden": [
     191
    ],
+   "gekozen": 191,
+   "midden": [0.6, 0.5],
    "bestand": "vrouw-voorkomt-toeslag-terugbetalen"
   },
   {
@@ -497,10 +507,8 @@
     "/brief-van-toeslagen/"
    ],
    "alt": "Een volwassen zoon leest samen met zijn moeder een brief aan de keukentafel.",
-   "prompt": "A son of about twenty-eight with a trimmed black beard and a grey hoodie sits next to his mother of about sixty with dark grey hair tied in a bun and a burgundy cardigan at a kitchen table in a Dutch apartment. She holds a letter, seen from behind so that only its blank back is visible, and he leans in and points at it while he explains something. A teapot, two small glasses of tea, a plate with biscuits. Window with a balcony and brick flats. Warm, relaxed, both focused on the letter.",
-   "zaden": [
-    201
-   ],
+   "prompt": "A son of about twenty-eight with a trimmed black beard and a grey hoodie sits next to his mother, only the two of them in the room. The mother is a woman of about sixty with dark grey hair tied in a bun and a burgundy cardigan at a kitchen table in a Dutch apartment. She holds a letter, seen from behind so that only its blank back is visible, and he leans in and points at it while he explains something. A teapot, two small glasses of tea, a plate with biscuits. Window with a balcony and brick flats. Warm, relaxed, both focused on the letter.",
+   "zaden": [202, 203],
    "bestand": "zoon-helpt-moeder-met-brief-toeslagen"
   },
   {
@@ -518,11 +526,13 @@
    "paginas": [
     "/warmterekening-niet-betalen/"
    ],
-   "alt": "Een man en een vrouw kijken thuis op de bank samen op een laptop.",
+   "alt": "Een man en een vrouw zitten thuis op de bank. Hij kijkt op een laptop, zij schrijft mee.",
    "prompt": "A couple in their fifties sits on a sofa in a modern Dutch apartment on a winter afternoon. He has a shaved head and a thick knitted sweater and holds an open laptop on his knees, seen from behind. She has straight black hair with grey streaks, reading glasses and a wool scarf around her shoulders, and holds a pen and a plain notebook. Low winter light, a slim white radiator on the wall, bare trees and an apartment block outside. They discuss something calmly.",
    "zaden": [
     211
    ],
+   "gekozen": 211,
+   "midden": [0.74, 0.5],
    "bestand": "stel-controleert-warmterekening"
   },
   {
@@ -545,6 +555,8 @@
    "zaden": [
     221
    ],
+   "gekozen": 221,
+   "midden": [0.62, 0.5],
    "bestand": "vrouw-plakt-tochtstrip-energie-besparen"
   },
   {
@@ -631,6 +643,8 @@
    "zaden": [
     261
    ],
+   "gekozen": 261,
+   "midden": [0.52, 0.5],
    "bestand": "vrouw-laadt-auto-thuis-vergoeding"
   },
   {
@@ -675,6 +689,8 @@
    "zaden": [
     281
    ],
+   "gekozen": 281,
+   "midden": [0.5, 0.5],
    "bestand": "vrienden-dragen-verhuisdoos"
   },
   {
@@ -759,11 +775,14 @@
    "paginas": [
     "/belasting-terugvragen/"
    ],
-   "alt": "Een jonge man zit op de vloer van zijn kamer met een ordner en een laptop.",
+   "alt": "Een jonge man zit op de vloer van zijn kamer en maakt aantekeningen naast zijn laptop.",
    "prompt": "A young man of about twenty-four with East Asian features, messy black hair and a loose cream sweater sits cross-legged on the wooden floor of his room in a Dutch student house next to an open laptop seen from behind and looks through a thick plain ring binder on his lap. A shoebox, a mug and a desk lamp beside him, a guitar and a bicycle wheel against the wall, daylight from a high window. He looks curious.",
    "zaden": [
     321
    ],
+   "gekozen": 321,
+   "midden": [0.75, 0.5],
+   "wazig": [[[139, 540], [240, 485], [295, 622], [218, 688]]],
    "bestand": "jongeman-vraagt-belasting-terug"
   },
   {
@@ -823,11 +842,14 @@
    "paginas": [
     "/toeslagen-aanvragen/"
    ],
-   "alt": "Een kleindochter helpt haar opa aan tafel met de laptop.",
+   "alt": "Een opa typt aan tafel op de laptop. Zijn kleindochter kijkt mee.",
    "prompt": "A grandfather of about seventy-five with thin white hair, glasses and a brown cardigan sits at a dining table with an oilcloth and types slowly with two fingers on a laptop seen from behind. His granddaughter of about twenty with long dark blond hair and a simple black sweater sits next to him and looks along, her chin on her hand, smiling. A thermos of coffee, two cups, a cookie tin, a clock and family pictures out of focus on the wall. A cosy Dutch living room in daylight.",
    "zaden": [
     351
    ],
+   "gekozen": 351,
+   "midden": [0.58, 0.5],
+   "wazig": [[[345, 636], [640, 652], [640, 733], [272, 724]]],
    "bestand": "kleindochter-helpt-opa-toeslag-aanvragen"
   },
   {
