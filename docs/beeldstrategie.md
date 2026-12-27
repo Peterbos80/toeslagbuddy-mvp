@@ -24,7 +24,7 @@ Woorden in dit stuk: **aanname** (nog niet gemeten), **verwacht** (berekend uit 
 | Eigen rekenregels als bron voor bedragen in plaatjes | Werkt | Ja |
 | Eigen teller en overzicht in Beheer | Werkt, telt nu ook per beeld | Ja |
 | GitHub Actions: plaatjes tekenen en foto's maken | Werkt | Ja, de repository is openbaar |
-| Open beeldmodel Z-Image-Turbo (Apache 2.0, nagekeken in de log van `foto-maken.yml`) | Wordt getest op de gratis computers van GitHub | Ja |
+| Open beeldmodel Z-Image-Turbo (Apache 2.0, nagekeken in de log van `foto-maken.yml`) | Werkt op de gratis computers van GitHub, ongeveer een uur tot vijf kwartier per foto, 16 tegelijk | Ja |
 | Pixabay | Sleutel aanwezig, 235 foto's bekeken, niets gekozen (zie 5) | Ja |
 | Pexels | Geen sleutel | Ja, account nodig. Niet nodig zolang eigen foto's voldoen |
 | Instagram en Facebook | Ontbreekt: sleutels van Meta | Ja, eigenaar moet de app aanmaken |

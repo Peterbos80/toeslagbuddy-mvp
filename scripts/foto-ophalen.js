@@ -2,8 +2,9 @@
 //   git fetch origin foto-gemaakt-<nummer van de run> && git archive FETCH_HEAD | tar -x -C <map>
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map>     alle opdrachten met "gekozen"
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map> --vel vel.jpg   overzicht om te beoordelen
-// Per foto: 960 en 480 breed (3:2) voor de pagina, 1200×675 en 1080×1350 (jpg) om te delen.
+// Per foto: 960, 720 en 330 breed (3:2) voor de pagina, 1200×675 en 1080×1350 (jpg) om te delen.
 // "midden": [x, y] in data/foto-opdrachten.json zegt waar het onderwerp zit (0 tot 1) bij het bijsnijden.
+// "vak": [x, y, breedte, hoogte] in beeldpunten gebruikt alleen dat deel, bijvoorbeeld zonder onleesbare letters aan de rand.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +16,7 @@ export function uitsnede(W, H, b, h, [mx, my] = [0.5, 0.5]) {
   const klem = (x, max) => Math.max(0, Math.min(max, Math.round(x)));
   return { x: klem(mx * W - w / 2, W - w), y: klem(my * H - v / 2, H - v), w, h: v };
 }
-export const VORMEN = [['', 960, 640, 'webp', 0.8], ['-klein', 480, 320, 'webp', 0.76], ['-delen', 1200, 675, 'jpeg', 0.86], ['-staand', 1080, 1350, 'jpeg', 0.86]];
+export const VORMEN = [['', 960, 640, 'webp', 0.76], ['-midden', 720, 480, 'webp', 0.74], ['-klein', 330, 220, 'webp', 0.74], ['-delen', 1200, 675, 'jpeg', 0.86], ['-staand', 1080, 1350, 'jpeg', 0.86]];
 
 async function main() {
   const [map, vlag, vel] = process.argv.slice(2);
@@ -37,7 +38,8 @@ async function main() {
       if (!existsSync(bron)) { console.log(`– ${o.id}: niet in de map, de foto op de site blijft staan`); continue; }
       for (const [eind, b, h, soort, q] of VORMEN) {
         const maat = await p.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); window.foto = i; return [i.naturalWidth, i.naturalHeight]; }, data(bron));
-        const u = uitsnede(...maat, b, h, o.midden);
+        const [vx, vy, vb, vh] = o.vak || [0, 0, ...maat];
+        const u = uitsnede(vb, vh, b, h, o.midden); u.x += vx; u.y += vy;
         const uit = await p.evaluate(([b, h, u, soort, q]) => { const c = Object.assign(document.createElement('canvas'), { width: b, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(window.foto, u.x, u.y, u.w, u.h, 0, 0, b, h); return c.toDataURL(`image/${soort}`, q).split(',')[1]; }, [b, h, u, soort, q]);
         writeFileSync(join(UIT, `${o.bestand}${eind}.${soort === 'jpeg' ? 'jpg' : 'webp'}`), Buffer.from(uit, 'base64'));
       }

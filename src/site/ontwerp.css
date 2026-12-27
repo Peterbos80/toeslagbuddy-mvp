@@ -1561,6 +1561,7 @@ main .rd-rij, main .rd-eerst { max-width: none; }
 .foto-rij h2 { margin: 0 0 6px; }
 .foto-rij > p { margin: 0 0 18px; color: var(--zacht); }
 .foto-rij > .subtiel { margin: 14px 0 0; }
+.foto-rij { content-visibility: auto; contain-intrinsic-size: auto 720px; } /* foto's pas laden als je er bijna bent */
 .foto-kaarten { display: grid; gap: 14px; }
 .foto-kaart { display: grid; grid-template-columns: 40% minmax(0, 1fr); border-radius: 18px; overflow: hidden; background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
 .foto-kaart:hover { border-color: var(--merk); color: var(--tekst); }
@@ -1577,6 +1578,7 @@ main .rd-rij, main .rd-eerst { max-width: none; }
   .foto-kaart .foto-beeld { aspect-ratio: 3 / 2; }
   .foto-kaart:first-child { grid-row: span 2; grid-template-rows: 1fr auto; }
   .foto-kaart:first-child .foto-beeld { aspect-ratio: auto; min-height: 100%; }
+  .foto-kaart:first-child .foto-beeld img { object-position: center 12%; }
   .foto-kaart:first-child strong { font-family: var(--font-kop); font-size: 1.6rem; }
   .foto-tekst { justify-content: flex-start; }
 }

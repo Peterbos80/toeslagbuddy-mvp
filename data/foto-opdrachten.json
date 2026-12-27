@@ -28,6 +28,9 @@
     11,
     12
    ],
+   "gekozen": 11,
+   "vak": [40, 82, 1100, 733],
+   "midden": [0.6, 0.5],
    "bestand": "gezin-bekijkt-toeslagen-aan-keukentafel"
   },
   {
@@ -79,6 +82,8 @@
     21,
     22
    ],
+   "gekozen": 21,
+   "midden": [0.56, 0.5],
    "bestand": "alleenstaande-moeder-checkt-toeslagen"
   },
   {
@@ -88,7 +93,7 @@
    "levensfase": "kinderen op de basisschool",
    "situatie": "de administratie opnieuw regelen in een nieuwe woning",
    "functie": "uitleg en stappen bij uit elkaar gaan",
-   "vraag": "Uit elkaar? Je toeslag verandert mee.",
+   "vraag": "Uit elkaar? Dan kan je toeslag veranderen.",
    "knop": [
     "Kijk wat je nu krijgt",
     "/toeslagenradar/#partner=nee"
@@ -111,7 +116,7 @@
    "levensfase": "net op zichzelf",
    "situatie": "net verhuisd, samen uitzoeken wat er verandert",
    "functie": "rekenhulp samenwonen",
-   "vraag": "Gaan jullie samenwonen? Dan verandert je toeslag.",
+   "vraag": "Gaan jullie samenwonen? Dan kan je toeslag veranderen.",
    "knop": [
     "Reken uit wat het scheelt",
     "#sa-kop"
@@ -130,6 +135,8 @@
     31,
     32
    ],
+   "gekozen": 31,
+   "midden": [0.47, 0.5],
    "bestand": "stel-gaat-samenwonen-toeslagen"
   },
   {
@@ -236,7 +243,7 @@
    "levensfase": "werkende ouder",
    "situatie": "de loonstrook bekijken na een verandering in je uren",
    "functie": "rekenhulp hoger inkomen",
-   "vraag": "Ga je meer of juist minder verdienen? Dan verandert je toeslag.",
+   "vraag": "Ga je meer of juist minder verdienen? Dan kan je toeslag veranderen.",
    "knop": [
     "Bekijk wat het voor jou betekent",
     "#imp-kop"

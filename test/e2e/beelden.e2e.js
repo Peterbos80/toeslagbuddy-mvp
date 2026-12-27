@@ -51,3 +51,14 @@ test('startpagina: vijf herkenbare situaties, ook op een klein scherm netjes', a
     await p.context().close();
   }
 });
+
+test('uitlegvideo: het voorbeeldplaatje laadt pas als je er bijna bent', async (t) => {
+  const p = await (await s.browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await p.goto(`${s.basis}/`, { waitUntil: 'load' });
+  if (!(await p.locator('video[data-poster]').count())) return t.skip('nog geen uitlegvideo gemaakt');
+  const v = p.locator('video[data-poster]').first();
+  assert.equal(await v.getAttribute('poster'), null, 'niet meteen laden');
+  await v.scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => { const x = document.querySelector('video[data-poster]'); return x.poster && x.poster.endsWith(x.dataset.poster); }, null, { timeout: 5000 });
+  await p.close();
+});

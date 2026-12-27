@@ -267,6 +267,12 @@ document.addEventListener('click', (e) => {
 // Formulieren (contact, pilot, wachtlijst)
 if (document.querySelector('form[data-formulier]')) import('./formulier.js');
 if (document.querySelector('[data-beeld]')) import('./beeld.js');
+// Voorbeeldplaatje van een uitlegvideo pas laden als je er bijna bent (scheelt zo'n 25 kB per pagina)
+const films = document.querySelectorAll('video[data-poster]'), toonFilm = (v) => { v.poster = v.dataset.poster; };
+if (films.length && 'IntersectionObserver' in window) {
+  const nabij = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { nabij.unobserve(x.target); toonFilm(x.target); } }), { rootMargin: '700px 0px' });
+  films.forEach((v) => nabij.observe(v));
+} else films.forEach(toonFilm);
 
 // Meetplan (businessplan, hoofdstuk 10): elke stap van de klantreis één keer
 // per bezoek tellen, anoniem en zonder cookies. Nooit ingevulde gegevens.

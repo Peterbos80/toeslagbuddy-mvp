@@ -12,7 +12,7 @@ export const fotoVoorPagina = (slug) => FOTOS.find((f) => f.paginas.includes(slu
 export const fotoOg = (f) => `/foto/${f.bestand}-delen.jpg`;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const img = (f, sizes, lui) => `<img src="/foto/${f.bestand}.webp" srcset="/foto/${f.bestand}-klein.webp 480w, /foto/${f.bestand}.webp 960w" sizes="${sizes}" width="${FOTO_MAAT[0]}" height="${FOTO_MAAT[1]}" alt="${esc(f.alt)}"${lui ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`;
+const img = (f, sizes, lui) => `<img src="/foto/${f.bestand}.webp" srcset="/foto/${f.bestand}-klein.webp 330w, /foto/${f.bestand}-midden.webp 720w, /foto/${f.bestand}.webp 960w" sizes="${sizes}" width="${FOTO_MAAT[0]}" height="${FOTO_MAAT[1]}" alt="${esc(f.alt)}"${lui ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`;
 export const AI_LABEL = 'Beeld gemaakt met AI';
 
 /** De foto naast de titel van een pagina, met de vraag van de doelgroep en één knop. */
