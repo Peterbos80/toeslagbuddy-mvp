@@ -1005,6 +1005,29 @@
    "gekozen": 412,
    "midden": [0.6, 0.5],
    "bestand": "vrouw-ontdekt-toeslagen-op-telefoon"
+  },
+  {
+   "id": "start-breed",
+   "serie": "start",
+   "doelgroep": "Iedereen die voor het eerst binnenkomt",
+   "levensfase": "alle",
+   "situatie": "samen aan tafel even uitzoeken waar je recht op hebt",
+   "functie": "snelcheck op de startpagina",
+   "vraag": "Op welke toeslagen heb jij recht?",
+   "knop": [
+    "Doe de snelcheck",
+    "/"
+   ],
+   "paginas": [],
+   "alt": "Een moeder, een vader en hun twee kinderen zitten op een lichte ochtend samen aan de keukentafel met een laptop en een open brief.",
+   "prompt": "Wide panoramic photograph of a Dutch family at a long light wooden kitchen table on a bright morning. In the middle a mother of about thirty-six with shoulder-length brown hair and a sage green sweater holds an opened letter, seen from behind so that only its blank back is visible, and smiles with quiet relief at the father beside her, a man of about thirty-eight with short dark hair and a light blue shirt who has an open laptop in front of him, seen from behind. On the left their son of about seven eats breakfast, on the right their daughter of about ten leans in to look along. All faces are in the upper half of the frame. The lower third of the frame is the calm, almost empty light wooden table top with a mug, a bowl and one envelope. White walls, large window with soft morning light and a small green garden, airy and light, pale colours. Relaxed, warm, ordinary people.",
+   "zaden": [
+    411,
+    412,
+    413,
+    414
+   ],
+   "bestand": "gezin-aan-tafel-startpagina"
   }
  ]
 }
