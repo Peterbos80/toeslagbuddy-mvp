@@ -96,6 +96,7 @@ test('helder: toegankelijk (WCAG 2.1 AA), ook met een antwoord in beeld', async 
 const metStemmen = (ctx, stemmen) => ctx.addInitScript((lijst) => {
   window.gesproken = [];
   const synth = window.speechSynthesis;
+  window.synthVast = synth; // anders ruimt Safari het object op en zijn de nagemaakte stemmen weg
   Object.defineProperty(synth, 'getVoices', { value: () => lijst });
   Object.defineProperty(synth, 'speaking', { get: () => false });
   Object.defineProperty(synth, 'speak', { value: (u) => window.gesproken.push([u.lang, u.voice && u.voice.name, u.text]) });
