@@ -38,6 +38,8 @@ function rekenvoorbeeld(persona, ronde = 0) {
   const regels = Object.keys(NAMEN)
     .filter((k) => r[k] && r[k].recht)
     .map((k) => [`${NAMEN[k]}${r[k].bedragenVan && r[k].bedragenVan !== r[k].jaar ? ` (bedrag ${r[k].bedragenVan})` : ''}`, `${bedrag(r[k])} p/m`]);
+  // Het totaal is precies de som van de bedragen die we laten zien (de toeslagdienst rondt per toeslag af)
+  const totaal = Object.keys(NAMEN).filter((k) => r[k] && r[k].recht).reduce((som, k) => som + Math.round(r[k].perMaand), 0);
   const situatie = [
     p.situatie.partner ? 'met partner' : 'alleenstaand',
     `inkomen ${euro(p.situatie.inkomen)} per jaar`,
@@ -52,7 +54,7 @@ function rekenvoorbeeld(persona, ronde = 0) {
       { soort: 'haak', titel: haak, sub: 'Swipe voor het rekenvoorbeeld →' },
       { soort: 'persona', titel: `${p.naam}, ${p.leeftijd}`, sub: p.rol, lijst: situatie, label: 'Rekenvoorbeeld · fictief' },
       { soort: 'bedragen', titel: `Hier heeft ${p.naam} recht op in ${JAAR}`, lijst: regels },
-      { soort: 'totaal', titel: `${euro(r.totaalPerMaand)} per maand`, sub: `Dat is ${euro(r.totaalPerJaar)} per jaar` },
+      { soort: 'totaal', titel: `${euro(totaal)} per maand`, sub: `Dat is ${euro(totaal * 12)} per jaar` },
       { soort: 'cta', titel: 'Hoeveel is het bij jou?', sub: 'Gratis & anoniem, in 2 minuten', knop: 'toeslagbuddy.nl' },
     ],
     caption: [
@@ -61,7 +63,7 @@ function rekenvoorbeeld(persona, ronde = 0) {
       `Rekenvoorbeeld (fictief): ${p.naam}, ${p.leeftijd}, ${p.rol}. ${situatie.join(', ').replace(/^./, (c) => c.toUpperCase())}.`,
       '',
       ...regels.map(([n, b]) => `✅ ${n}: ${b}`),
-      `💰 Totaal: ${euro(r.totaalPerMaand)} per maand`,
+      `💰 Totaal: ${euro(totaal)} per maand`,
       '',
       'Jouw situatie is anders? Reken het zelf uit via de link in onze bio. Gratis, anoniem, geen DigiD nodig.',
       '',

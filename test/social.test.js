@@ -81,3 +81,12 @@ test('social: extra.json van de agent is geldig', () => {
     assert.doesNotMatch(JSON.stringify(p), /belastingdienst\.nl\/.*logo|Rijksoverheid-logo/i);
   }
 });
+
+test('social: het totaal is precies de som van de bedragen in het bericht', () => {
+  const getal = (t) => Number(t.replace(/\D/g, ''));
+  for (const p of kalender('2026-10-05', 40).filter((p) => p.type === 'rekenvoorbeeld')) {
+    const delen = [...p.caption.matchAll(/✅ [^:]+: €\s?([\d.]+) p\/m/g)].map((m) => getal(m[1]));
+    const totaal = getal(p.caption.match(/Totaal: €\s?([\d.]+) per maand/)[1]);
+    assert.equal(delen.reduce((a, b) => a + b, 0), totaal, p.id);
+  }
+});
