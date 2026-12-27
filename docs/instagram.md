@@ -19,6 +19,8 @@
 4. Maak in de Graph API Explorer (<https://developers.facebook.com/tools/explorer/>) een token met `pages_show_list`, `pages_read_engagement` en `pages_manage_posts` (voor Instagram later ook `instagram_basic` en `instagram_content_publish`).
 5. Verleng het in de Access Token Debugger (*Extend Access Token*), zet het verlengde token terug in de Explorer en vraag `me/accounts` op. Het `access_token` bij de pagina verloopt niet.
 6. Zet dat token in GitHub als secret **`FB_PAGE_TOKEN`**. De nummers van de pagina en van Instagram zoekt `social/meta.js` zelf op.
+   - **Let op:** een token vers uit de Graph API Explorer verloopt al na één of twee uur (zo ging het op 27 december 2026 om 18:00 uur mis). Eerst verlengen: plak het in https://developers.facebook.com/tools/debug/accesstoken/ en klik onderaan op *Extend Access Token*. Plak het verlengde token in de Explorer, vraag `me/accounts` op en zet dat hele antwoord in GitHub: `social/meta.js` pakt er het token van de pagina uit. Dat verloopt volgens ervaringen van anderen niet, zolang je je wachtwoord niet wijzigt en beheerder blijft; controleer bij *Expires* of er *Never* staat.
+   - Is het token verlopen, dan staat dat in het dagverslag. Plaatsen via IFTTT gaat gewoon door; alleen de controle valt stil.
 7. Zet de app op *Live / Published*. Zolang de app in ontwikkeling staat, ziet alleen de eigenaar de berichten. Vraagt Meta om een beoordeling (App Review), dan beslist de eigenaar.
 
 Controleren zonder iets te plaatsen: workflow *Instagram- en Facebook-post van vandaag* → *controle*.

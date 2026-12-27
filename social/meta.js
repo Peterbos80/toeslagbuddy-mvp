@@ -1,6 +1,7 @@
 // Koppeling met Meta uit één sleutel: het token van de Facebook-pagina (FB_PAGE_TOKEN).
 // De nummers van de pagina en van het gekoppelde Instagram-account zoeken we zelf op.
-// Een token van een persoon werkt ook, maar verloopt na zo'n 60 dagen; dat zeggen we erbij.
+// Een token van een persoon werkt ook, maar verloopt: vers uit de Graph API Explorer al na één
+// of twee uur, verlengd na zo'n 60 dagen. Dat zeggen we erbij.
 // Zonder versienummer kiest Meta zelf de oudste versie die deze app mag gebruiken.
 export const API = (env = process.env) => `https://graph.facebook.com${env.GRAPH_VERSION ? `/${env.GRAPH_VERSION}` : ''}`;
 const VELDEN = 'id,name,instagram_business_account{id,username}';
@@ -8,7 +9,7 @@ const VELDEN = 'id,name,instagram_business_account{id,username}';
 async function lees(env, pad, token, haal) {
   const r = await haal(`${API(env)}/${pad}`, { headers: { Authorization: `Bearer ${token}` } });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok || d.error) throw Object.assign(new Error(d.error?.message || `HTTP ${r.status}`), { code: d.error?.code });
+  if (!r.ok || d.error) throw Object.assign(new Error(d.error?.message || `HTTP ${r.status}`), { code: d.error?.code, subcode: d.error?.error_subcode });
   return d;
 }
 
@@ -16,7 +17,10 @@ async function lees(env, pad, token, haal) {
 export async function koppeling(env = process.env, haal = fetch) {
   // Ook goed: het hele antwoord uit de Graph API Explorer; we pakken het token eruit
   const ruw = (env.FB_PAGE_TOKEN || '').trim();
-  const token = ruw.match(/EAA[A-Za-z0-9]{30,}/)?.[0] || ruw;
+  let deze = ruw;
+  // Een antwoord met meer pagina's: dan alleen het stuk van ToeslagBuddy
+  try { const l = JSON.parse(ruw).data; deze = (l.find((x) => /toeslagbuddy/i.test(x.name)) || l[0]).access_token; } catch { /* gewoon een token, of een half geplakt antwoord */ }
+  const token = deze.match(/EAA[A-Za-z0-9]{30,}/)?.[0] || deze;
   const instaToken = (env.IG_ACCESS_TOKEN || '').trim();
   const uit = { pagina: null, instagram: null, let: [], fout: '' };
   if (env.IG_USER_ID && instaToken) uit.instagram = { id: env.IG_USER_ID.trim(), naam: '', token: instaToken };
@@ -33,13 +37,14 @@ export async function koppeling(env = process.env, haal = fetch) {
       if (!p) return { ...uit, fout: 'deze sleutel is van een persoon en geeft geen toegang tot de pagina ToeslagBuddy' };
       const rechten = ((await lees(env, 'me/permissions', token, haal).catch(() => ({}))).data || []).filter((x) => x.status === 'granted').map((x) => x.permission);
       if (rechten.length && !rechten.includes('pages_manage_posts')) return { ...uit, fout: 'het recht pages_manage_posts ontbreekt, dus berichten plaatsen kan niet' };
-      uit.let.push('dit is het token van een persoon: het verloopt na ongeveer 60 dagen. Zet liever het token van de pagina erin');
+      uit.let.push('dit is het token van een persoon: het verloopt na een paar uur, of na 60 dagen als het is verlengd. Zet liever het token van de pagina erin');
     }
     uit.pagina = { id: p.id, naam: p.name, token: p.access_token };
     const i = p.instagram_business_account;
     if (i && !uit.instagram) uit.instagram = { id: i.id, naam: i.username || '', token: p.access_token };
   } catch (e) {
-    uit.fout = e.code === 190 ? 'de sleutel is verlopen of ongeldig' : `Meta zegt: ${String(e.message).replace(/EAA\w+/g, '…').slice(0, 160)}`;
+    const reden = String(e.message).match(/expired on ([^.]*\d)/i)?.[1];
+    uit.fout = e.code === 190 ? `de sleutel is ${reden ? `verlopen op ${reden}` : e.subcode === 460 ? 'ongeldig geworden door een nieuw wachtwoord' : 'verlopen of ongeldig'}` : `Meta zegt: ${String(e.message).replace(/EAA\w+/g, '…').slice(0, 160)}`;
   }
   return uit;
 }

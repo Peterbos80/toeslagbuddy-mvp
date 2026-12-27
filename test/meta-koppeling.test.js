@@ -55,3 +55,14 @@ test('laatste berichten op de pagina: alleen wat openbaar op de pagina staat, no
   const b = await laatsteBerichten({ id: '61', token: 'geheim' }, {}, nep({ me: [200, { data: [{ created_time: 't', message: 'Kop\n\nTekst', is_published: true, full_picture: 'x' }] }] }));
   assert.deepEqual(b, [{ tijd: 't', tekst: 'Kop', regels: 2, foto: true, openbaar: true }]);
 });
+
+test('koppeling: zegt wanneer de sleutel verliep, en pakt uit een lijst de goede pagina', async () => {
+  const verlopen = async () => ({ ok: false, status: 400, json: async () => ({ error: { code: 190, error_subcode: 463, message: 'Error validating access token: Session has expired on Sunday, 27-Dec-26 09:00:00 PST. The current time is Sunday, 27-Dec-26 09:01:00 PST.' } }) });
+  assert.equal((await koppeling({ FB_PAGE_TOKEN: 'x' }, verlopen)).fout, 'de sleutel is verlopen op Sunday, 27-Dec-26 09:00:00');
+  let gebruikt = '';
+  const a = `EAA${'a'.repeat(40)}`, b = `EAA${'b'.repeat(40)}`;
+  const k = await koppeling({ FB_PAGE_TOKEN: JSON.stringify({ data: [{ name: 'Andere pagina', access_token: a }, { name: 'Toeslagbuddy', access_token: b }] }) }, async (_, o) => { gebruikt = o.headers.Authorization; return { ok: true, json: async () => ({ id: '1', name: 'Toeslagbuddy' }) }; });
+  assert.equal(gebruikt, `Bearer ${b}`);
+  assert.equal(k.pagina.token, b);
+  assert.deepEqual(k.let, [], 'het token van de pagina geeft geen waarschuwing');
+});
