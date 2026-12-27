@@ -74,6 +74,50 @@ test('van brief naar antwoord: datum, kenmerk en bedrag gaan mee, niet via het w
   await ctx.close();
 });
 
+test('beginnen vanuit je situatie: vijf keuzes, de gekozen stap bovenaan, ook zonder brief', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await open(ctx, `${s.basis}/brief-uitleggen/`, fouten);
+  assert.equal(await p.locator('input[name=doel]').count(), 5);
+  const onder = await p.locator('.bu-doel').evaluate((e) => e.getBoundingClientRect().bottom + scrollY);
+  assert.ok(onder <= 700, `de vijf keuzes staan in het eerste scherm (${Math.round(onder)} px)`);
+  assert.equal(await p.locator('[data-bu-direct]').isVisible(), false);
+  // Aanmaning van het CJIB: niet mee eens telt vanaf de eerste brief, dus zonder deze datum
+  await p.check('input[name=doel][value=klopt]');
+  assert.ok(await p.locator('[data-bu-direct]').isVisible());
+  await p.fill('#bu-tekst', `CJIB Centraal Justitieel Incassobureau\nDatum ${nl(-5)}\nEerste aanmaning\nEr is een verhoging van 50% bijgekomen. Te betalen: € 165,00. Betaal vóór ${nl(9)}.`);
+  await p.getByRole('button', { name: 'Leg mijn brief uit' }).click();
+  assert.match(await p.locator('.bu-stap').innerText(), /datum van de beslissing zelf/);
+  assert.equal(await p.locator('.bu-uitkomst a.knop').count(), 1, 'één groene knop');
+  // Andere keuze: de uitleg blijft staan, de stap verandert mee
+  await p.check('input[name=doel][value=betalen]');
+  assert.match(await p.locator('.bu-stap a.knop').getAttribute('href'), /van=cjib&wat=betalen/);
+  await p.check('input[name=doel][value=begrijpen]');
+  assert.equal(await p.locator('.bu-stap').count(), 0);
+  await p.check('input[name=doel][value=klopt]');
+  await p.locator('.bu-stap a.knop').click();
+  await p.waitForURL(/\/brief-maken\/\?van=cjib&wat=klopt/);
+  await p.locator('[data-bm-tekst]').waitFor();
+  assert.equal(await p.inputValue('[name=briefdatum]'), '');
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+  // Zonder brief: eerst de afzender kiezen, je keuze blijft staan
+  await p.goto(`${s.basis}/brief-uitleggen/`);
+  await p.check('input[name=doel][value=tijd]');
+  await p.locator('[data-bu-direct] a').click();
+  await p.waitForURL(/van=kies&wat=tijd/);
+  assert.equal(await p.inputValue('#bm-van'), '');
+  assert.equal(await p.locator('[data-bm-tekst]').count(), 0);
+  await p.selectOption('#bm-van', 'energie');
+  await p.locator('[data-bm-tekst]').waitFor();
+  assert.match(await p.locator('[data-bm-tekst]').innerText(), /Ik vraag u om uitstel tot/);
+  await p.selectOption('#bm-van', 'uwv');
+  await p.check('input[name=wat][value=tijd]');
+  assert.match(await p.locator('[data-bm-tekst]').innerText(), /voorlopig bezwaar/);
+  await p.selectOption('#bm-van', 'toeslagen');
+  await p.check('input[name=wat][value=tijd]');
+  assert.match(await p.locator('.bm-advies').innerText(), /6 weken zijn een vaste termijn/);
+  await ctx.close();
+});
+
 test('toegankelijk (WCAG 2.1 AA), licht en donker, met een uitleg in beeld', async () => {
   const ctx = await s.browser.newContext({ reducedMotion: 'reduce', bypassCSP: true });
   const p = await open(ctx, `${s.basis}/brief-uitleggen/`, fouten);

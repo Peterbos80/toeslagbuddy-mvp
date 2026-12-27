@@ -48,6 +48,7 @@ export function wensen(van) {
     return [
       ['klopt', 'Het bedrag of de berekening klopt niet', 'Bezwaar maken, of een beslissing laten herzien'],
       ['betalen', 'Ik kan het niet in één keer terugbetalen', 'Betalingsregeling of persoonlijke regeling'],
+      ['tijd', 'Ik heb meer tijd nodig', 'Om te betalen, gegevens te sturen of bezwaar te maken'],
       ['traag', 'Ik wacht te lang op een beslissing', 'Dienst Toeslagen in gebreke stellen'],
       ['wijziging', 'Mijn situatie is veranderd', 'Inkomen, huur, opvang of gezin'],
     ];
@@ -56,10 +57,13 @@ export function wensen(van) {
     : isOverheid(van) ? ['klopt', 'Ik ben het niet eens met de beslissing', 'Bezwaar maken, binnen 6 weken']
       : van === 'pensioen' ? ['klopt', 'Er klopt iets niet', 'Vraag om uitleg of een correctie']
         : ['klopt', 'De rekening klopt niet of is onduidelijk', 'Laat schriftelijk weten waarom je niet betaalt'];
-  if (van === 'pensioen') return [klopt];
+  const situatie = ['situatie', 'Ik wil mijn situatie uitleggen', 'Vertel wat er speelt en vraag wat je moet doen'];
+  if (van === 'pensioen') return [klopt, situatie];
   return [
     klopt,
     ['betalen', 'Ik kan het niet in één keer betalen', 'Vraag een betalingsregeling'],
+    ['tijd', 'Ik heb meer tijd nodig', isOverheid(van) && van !== 'cjib' ? 'Voorlopig bezwaar: je redenen stuur je later' : 'Vraag om uitstel'],
+    situatie,
     ['schuldhulp', 'Ik heb schuldhulp aangevraagd', 'Vraag om uitstel zolang je aanvraag loopt'],
     ...(isOverheid(van) && van !== 'cjib' ? [['traag', 'Ik wacht te lang op een beslissing', 'De overheid in gebreke stellen']] : []),
   ];
@@ -82,13 +86,18 @@ export function routeVoor(van, wat) {
   if (wat === 'betalen' && van === 'cjib') {
     return { geen: true, kop: 'Regel betalen in delen bij het CJIB', tekst: 'Of je een boete in delen mag betalen, regel je rechtstreeks met het CJIB. Doe dat vóór de datum in de brief, want te laat betalen maakt de boete hoger. Een eigen brief is niet nodig.', bron: BRON.cjib };
   }
-  const bron = wat === 'schuldhulp' ? (AFSLUITEN[van] ? BRON[van] : BRON.schulden)
-    : isOverheid(van) ? (wat === 'betalen' ? BRON.schulden : van === 'gemeente' ? BRON.gemeente : van === 'cjib' ? BRON.cjib : BRON.bezwaar)
+  if (wat === 'tijd' && van === 'cjib') {
+    return { geen: true, kop: 'Regel het met het CJIB, vóór de datum in de brief', tekst: 'Meer tijd om te betalen vraag je rechtstreeks aan het CJIB. Doe dat vóór de datum in de brief, want te laat betalen maakt de boete hoger. Ben je het niet eens met de boete? Dan loopt de termijn van 6 weken voor beroep gewoon door.', bron: BRON.cjib };
+  }
+  const bron = wat === 'tijd' && isOverheid(van) ? BRON.bezwaar : wat === 'schuldhulp' ? (AFSLUITEN[van] ? BRON[van] : BRON.schulden)
+    : isOverheid(van) ? (wat === 'betalen' ? BRON.schulden : wat === 'situatie' ? BRON.bezwaar : van === 'gemeente' ? BRON.gemeente : van === 'cjib' ? BRON.cjib : BRON.bezwaar)
       : BRON[van] || BRON.rekening;
-  const titel = wat === 'betalen' ? 'Verzoek om een betalingsregeling' : wat === 'schuldhulp' ? 'Melding: schuldhulp aangevraagd'
+  const titel = wat === 'tijd' ? (isOverheid(van) ? 'Voorlopig bezwaar' : 'Verzoek om uitstel') : wat === 'situatie' ? 'Uitleg over je situatie'
+    : wat === 'betalen' ? 'Verzoek om een betalingsregeling' : wat === 'schuldhulp' ? 'Melding: schuldhulp aangevraagd'
     : van === 'cjib' ? 'Beroep tegen een verkeersboete' : isOverheid(van) ? 'Bezwaar tegen een beslissing' : van === 'pensioen' ? 'Vraag om uitleg of correctie' : 'Ik ben het niet eens met de rekening';
   // 'doel' stuurt het AI-model: waar gaat de alinea over
-  return { brief: true, titel, doel: wat === 'klopt' ? (isOverheid(van) ? 'bezwaar' : 'betwist') : 'betalen', termijn: wat === 'klopt' && isOverheid(van), bron };
+  const doel = wat === 'klopt' ? (isOverheid(van) ? 'bezwaar' : 'betwist') : wat === 'tijd' || wat === 'situatie' ? wat : 'betalen';
+  return { brief: true, titel, doel, termijn: (wat === 'klopt' || wat === 'tijd') && isOverheid(van), bron };
 }
 
 const isDatum = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !Number.isNaN(Date.parse(`${s}T12:00:00Z`));
@@ -151,6 +160,31 @@ export function maakAntwoord(van, wat, g = {}, nu = new Date()) {
       ...(['zorgverzekeraar', 'pensioen', 'bedrijf'].includes(van) ? ['Wilt u dit opnieuw bekijken en mij schriftelijk uitleggen hoe u hieraan komt?'] : []),
       ...(van === 'pensioen' ? [] : [levering ? `Zolang u mijn klacht behandelt, vraag ik u om geen extra kosten te rekenen en mijn ${levering} niet af te sluiten.` : 'Zolang ik geen duidelijk antwoord heb, betaal ik het deel waar ik het niet mee eens ben nog niet. Wilt u in die tijd geen extra kosten rekenen?']),
     ];
+  } else if (wat === 'tijd' && overheid) {
+    betreft = 'voorlopig bezwaar tegen uw beslissing';
+    romp = [
+      `Hierbij maak ik bezwaar tegen uw beslissing van ${datum}. Dit is een voorlopig bezwaar.`,
+      `Ik ben het niet eens met deze beslissing, maar ik heb meer tijd nodig om mijn redenen op te schrijven en mijn bewijs te verzamelen.${verhaal ? ` ${verhaal}` : ''}`,
+      'Wilt u mij laten weten vóór welke datum ik mijn redenen kan aanvullen?',
+      'Een kopie van uw brief stuur ik mee.',
+    ];
+  } else if (wat === 'tijd') {
+    const tot = isDatum(g.uitstelTot) ? datumTekst(g.uitstelTot) : '[datum die voor jou haalbaar is]';
+    betreft = 'verzoek om uitstel';
+    romp = [
+      `Ik heb uw brief van ${datum} ontvangen${bedrag ? `, waarin u ${bedrag} vraagt` : ''}. Het lukt mij niet om op tijd te betalen of te reageren.`,
+      ...(verhaal ? [verhaal] : []),
+      `Ik vraag u om uitstel tot ${tot}.`,
+      'Wilt u mij schriftelijk laten weten of dat kan, en tot die tijd geen extra kosten rekenen?',
+    ];
+  } else if (wat === 'situatie') {
+    betreft = 'uitleg over mijn situatie';
+    romp = [
+      `Ik heb uw brief van ${datum} ontvangen. Voordat u verdergaat, wil ik u mijn situatie uitleggen.`,
+      verhaal || '[Leg in je eigen woorden uit wat er speelt.]',
+      'Wilt u hier rekening mee houden en mij schriftelijk laten weten wat ik nu moet doen?',
+      'Heeft u meer informatie nodig? Neem dan contact met mij op.',
+    ];
   } else if (wat === 'betalen') {
     betreft = 'verzoek om een betalingsregeling';
     romp = [
@@ -177,16 +211,28 @@ export function maakAntwoord(van, wat, g = {}, nu = new Date()) {
     `Betreft: ${betreft}`, `${label}: ${kenmerk}`, '',
     'Geachte heer, mevrouw,', '',
     ...romp.flatMap((r) => [r, '']),
-    'Met vriendelijke groet,', '', '', ...(wat === 'klopt' && overheid ? ['[handtekening]'] : []), naam,
+    'Met vriendelijke groet,', '', '', ...((wat === 'klopt' || wat === 'tijd') && overheid ? ['[handtekening]'] : []), naam,
   ].join('\n');
 
-  const checklist = wat === 'klopt' && overheid ? [
+  const checklist = wat === 'tijd' && overheid ? [
+    'Verstuur dit voorlopige bezwaar binnen de 6 weken. Meer tijd krijg je alleen voor je redenen, niet voor het bezwaar zelf.',
+    'Meestal krijg je een brief met een datum waarvóór je je redenen moet opsturen. Zet die in je agenda: ben je te laat, dan telt je bezwaar meestal niet mee.',
+    'Zet je handtekening onder de brief en stuur een kopie van de beslissing mee.',
+    'Op de brief staat waar je je bezwaar naartoe stuurt. Stuur aangetekend, dan kun je bewijzen dat je op tijd was.',
+    'Moet je ook betalen? Dan loopt die datum gewoon door. Vraag de afzender om uitstel van betaling.',
+  ] : wat === 'situatie' && overheid ? [
+    'Dit is geen bezwaar. Ben je het niet eens met een beslissing? Kies dan ‘Ik ben het niet eens met de beslissing’; de termijn van 6 weken loopt door.',
+    'Staat er een datum in de brief? Reageer vóór die datum, ook als je nog geen antwoord hebt op deze uitleg.',
+    'Stuur de brief naar het adres op de brief die je kreeg, en bewaar een kopie.',
+  ] : wat === 'klopt' && overheid ? [
     'Zet je handtekening onder de brief. Zonder handtekening is je bezwaar niet compleet.',
     `Op de brief staat waar je je ${van === 'cjib' ? 'beroep' : 'bezwaar'} naartoe stuurt en of het ook online kan. Neem dat adres over.`,
     'Stuur een kopie mee van de brief en van je bewijs. Bewaar zelf ook een kopie.',
     'Stuur aangetekend, dan kun je bewijzen dat je op tijd was.',
   ] : [
     'Stuur de brief per e-mail of post naar het adres op de rekening. Bewaar een kopie: zo kun je bewijzen dat je op tijd reageerde.',
+    ...(wat === 'tijd' ? ['Verstuur je verzoek vóór de uiterste datum in de brief. Het bedrijf hoeft geen uitstel te geven: betaal of reageer op tijd zolang je geen ‘ja’ op papier hebt.'] : []),
+    ...(wat === 'situatie' ? ['Staat er een uiterste datum in de brief? Die blijft gelden. Kun je niet betalen, vraag dan ook een betalingsregeling.'] : []),
     ...(wat === 'schuldhulp' ? ['Stuur het bewijs van je aanmelding bij schuldhulp mee.'] : []),
     ...(wat === 'betalen' ? ['Klopt de rekening niet? Kies dan ‘De rekening klopt niet’. Met deze brief zeg je dat je het bedrag wilt betalen.'] : []),
     ...(wat === 'betalen' && van === 'gemeente' ? ['Heb je een laag inkomen en weinig spaargeld? Vraag dan eerst kwijtschelding aan bij je gemeente of waterschap.'] : []),
@@ -197,6 +243,52 @@ export function maakAntwoord(van, wat, g = {}, nu = new Date()) {
 }
 
 // ── Van brief lezen naar antwoord maken ──
+/** Waarmee iemand begint, in gewone taal: [code, tekst]. 'begrijpen' is alleen uitleg. */
+export const DOELEN = [
+  ['begrijpen', 'Ik snap de brief niet'],
+  ['klopt', 'Ik ben het er niet mee eens'],
+  ['betalen', 'Ik kan het niet betalen'],
+  ['tijd', 'Ik heb meer tijd nodig'],
+  ['situatie', 'Ik wil mijn situatie uitleggen'],
+];
+const STAP_TEKST = {
+  klopt: 'Maak je brief: ik ben het er niet mee eens', betalen: 'Regel het betalen', tijd: 'Vraag om meer tijd', situatie: 'Leg je situatie uit',
+};
+const EERSTE_BRIEF = 'De 6 weken tellen vanaf de datum van de beslissing zelf, niet vanaf een herinnering of aanmaning. Pak die eerste brief erbij.';
+// Brieven waarbij een eigen brief niet de goede weg is: [soort, doel] → uitleg
+const ANDERS = {
+  'toeslagen-informatie/klopt': 'Dienst Toeslagen heeft nog niets beslist en vraagt eerst om gegevens. Stuur die vóór de datum in de brief op.',
+  'ib-voorlopig/klopt': 'Een voorlopige aanslag pas je aan in Mijn Belastingdienst. Een brief is niet nodig.',
+  'ib-aangifte/klopt': 'In deze brief staat nog geen beslissing. De Belastingdienst vraagt je om aangifte te doen.',
+  'ib-aangifte/betalen': 'In deze brief gaat het om je aangifte, nog niet om betalen.',
+  'ib-aangifte/tijd': 'Vraag vóór de datum in de brief uitstel aan bij de Belastingdienst.',
+};
+/**
+ * De volgende stap bij wat iemand wil: { url, tekst, uitleg, zonderDatum }, of null bij
+ * 'begrijpen'. zonderDatum: de datum van deze brief telt niet voor de 6 weken, dus niet overnemen.
+ */
+export function stapVoor(doel, { van = '', soort = null } = {}) {
+  if (!STAP_TEKST[doel]) return null;
+  if (!OP_ID[van]) return { url: `/brief-maken/?van=kies&wat=${doel}`, tekst: STAP_TEKST[doel], uitleg: '' };
+  const anders = soort && ANDERS[`${soort.id}/${doel}`];
+  if (anders) return { url: '', tekst: '', uitleg: anders };
+  const naar = (wat, tekst, rest = {}) => ({ url: `/brief-maken/?van=${van}&wat=${wat}`, tekst, uitleg: '', ...rest });
+  if (van === 'toeslagen') {
+    const besluit = /^toeslagen-(definitief|terugbetalen|voorschot)$/.test(soort?.id || '');
+    if (doel === 'situatie') return naar('wijziging', 'Geef je nieuwe situatie door');
+    return naar(doel, STAP_TEKST[doel], doel === 'klopt' && !besluit ? { uitleg: EERSTE_BRIEF, zonderDatum: true } : {});
+  }
+  const kan = wensen(van).map(([w]) => w);
+  if (!kan.includes(doel)) return naar('situatie', STAP_TEKST.situatie);
+  if (!isOverheid(van)) return naar(doel, STAP_TEKST[doel]);
+  const besluit = soort?.termijn === 'bezwaar';
+  if (doel === 'tijd') {
+    if ((soort && !besluit) || van === 'cjib') return naar('betalen', STAP_TEKST.betalen, { uitleg: 'Bij deze brief gaat het om betalen. Regel dat vóór de datum in de brief.' });
+    return naar('tijd', 'Maak een voorlopig bezwaar', { uitleg: `Zo ben je op tijd en stuur je je redenen later. ${besluit ? 'Gaat het je om betalen? Vraag dan een betalingsregeling of uitstel van betaling.' : EERSTE_BRIEF}`, zonderDatum: !besluit });
+  }
+  return naar(doel, STAP_TEKST[doel], doel === 'klopt' && !besluit ? { uitleg: EERSTE_BRIEF, zonderDatum: true } : {});
+}
+
 const GEEN_BETALEN = ['ib-aangifte'];
 /** De antwoorden die bij een herkende brief horen: [[url, tekst], …], hoogstens twee. */
 export function antwoordenBij(afzender, soort) {

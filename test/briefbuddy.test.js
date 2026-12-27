@@ -2,12 +2,13 @@
 // 'brief begrijpen' naar 'brief maken'.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ONTVANGERS, wensen, routeVoor, maakAntwoord, termijnVoor, bedragTekst, alsZin, isOverheid, antwoordenBij } from '../src/calc/briefbuddy.js';
+import { ONTVANGERS, wensen, routeVoor, maakAntwoord, termijnVoor, bedragTekst, alsZin, isOverheid, antwoordenBij, DOELEN, stapVoor } from '../src/calc/briefbuddy.js';
 import { AFZENDERS, SOORTEN, leesBrief } from '../src/calc/brieflezer.js';
 import { DOEL, WIE } from '../src/calc/brief-ai.js';
+import { BRIEVEN } from '../src/calc/terugbetalen.js';
 
 const NU = new Date(2026, 11, 24, 12);
-const VOL = { organisatie: 'Voorbeeld BV', nummer: 'AB-1', briefdatum: '2026-12-01', bedrag: '780,50', perMaand: '60', toelichting: 'ik heb dit al betaald', naam: 'J. Jansen', adres: 'Dorpsstraat 1', postcode: '1234 AB Best', plaats: 'Best', telefoon: '0612345678' };
+const VOL = { organisatie: 'Voorbeeld BV', nummer: 'AB-1', briefdatum: '2026-12-01', bedrag: '780,50', perMaand: '60', uitstelTot: '2027-02-01', toelichting: 'ik heb dit al betaald', naam: 'J. Jansen', adres: 'Dorpsstraat 1', postcode: '1234 AB Best', plaats: 'Best', telefoon: '0612345678' };
 
 test('elke afzender die BriefBuddy herkent, kun je ook terugschrijven', () => {
   const kan = new Set(ONTVANGERS.map((o) => o.id));
@@ -79,6 +80,52 @@ test('van uitleg naar antwoord: elke brief met een betaal- of bezwaartermijn hee
     if (s.termijn === 'betalen' && !isOverheid(s.afzender)) assert.ok(a.length, s.id);
     if (s.termijn === 'bezwaar') assert.ok(a.some(([u]) => /wat=klopt/.test(u)), s.id);
   }
+  // De uitleg geeft door of bezwaar kan; daar hangt je volgende stap van af
+  const g = leesBrief('Gemeente Utrecht. Aanslagbiljet gemeentelijke belastingen. Dagtekening 20 december 2026. Totaal te betalen € 812,40.', NU);
+  assert.match(stapVoor('tijd', { van: g.afzender.id, soort: g.soort }).url, /van=gemeente&wat=tijd/);
   const r = leesBrief('Incassobureau Voorbeeld. Datum 10 december 2026. Dossiernummer 12345. Laatste aanmaning. Wij verzoeken u € 143,50 binnen 14 dagen te betalen aan ons incassobureau.', NU);
   assert.ok(r.acties.some(([u]) => u.startsWith('/brief-maken/?van=incasso')), JSON.stringify(r.acties));
+});
+
+const ALLE_SOORTEN = [...SOORTEN, ...BRIEVEN.map((b) => ({ id: `toeslagen-${b.id}`, afzender: 'toeslagen', termijn: b.termijn }))];
+test('beginnen vanuit je situatie: elke keuze komt bij elke brief ergens op uit', () => {
+  assert.equal(DOELEN.length, 5);
+  assert.equal(stapVoor('begrijpen', { van: 'cjib' }), null);
+  for (const [doel] of DOELEN.slice(1)) {
+    assert.equal(stapVoor(doel).url, `/brief-maken/?van=kies&wat=${doel}`, 'zonder brief kies je zelf de afzender');
+    for (const soort of [null, ...ALLE_SOORTEN]) for (const van of soort ? [soort.afzender] : ONTVANGERS.map((o) => o.id)) {
+      const s = stapVoor(doel, { van, soort });
+      assert.ok(s.url || s.uitleg.length > 40, `${van}/${soort?.id}/${doel}`);
+      if (!s.url) continue;
+      const q = new URLSearchParams(s.url.split('?')[1]);
+      assert.equal(q.get('van'), van);
+      assert.ok(wensen(van).some(([w]) => w === q.get('wat')), s.url);
+      assert.ok(van === 'toeslagen' || routeVoor(van, q.get('wat')), s.url);
+    }
+  }
+});
+
+test('een herinnering of aanmaning telt niet als begin van de 6 weken', () => {
+  const soort = (id) => ALLE_SOORTEN.find((x) => x.id === id);
+  for (const id of ['cjib-aanmaning', 'toeslagen-aanmaning']) {
+    const s = stapVoor('klopt', { van: soort(id).afzender, soort: soort(id) });
+    assert.equal(s.zonderDatum, true, id);
+    assert.match(s.uitleg, /datum van de beslissing zelf/);
+  }
+  assert.ok(!stapVoor('klopt', { van: 'gemeente', soort: soort('gemeente-aanslag') }).zonderDatum);
+  assert.match(stapVoor('tijd', { van: 'gemeente', soort: soort('gemeente-aanslag') }).tekst, /voorlopig bezwaar/);
+  assert.match(stapVoor('tijd', { van: 'cjib', soort: soort('cjib-aanmaning') }).url, /wat=betalen/);
+  assert.equal(stapVoor('klopt', { van: 'belastingdienst', soort: soort('ib-voorlopig') }).url, '');
+});
+
+test('meer tijd: overheid krijgt een voorlopig bezwaar, een bedrijf een vraag om uitstel', () => {
+  const o = maakAntwoord('uwv', 'tijd', { ...VOL, toelichting: '' }, NU);
+  assert.match(o.tekst, /Hierbij maak ik bezwaar tegen uw beslissing van 1 december 2026[\s\S]*voorlopig bezwaar[\s\S]*vóór welke datum ik mijn redenen kan aanvullen[\s\S]*\[handtekening\]/);
+  assert.ok(o.checklist.some((c) => /binnen de 6 weken/.test(c)));
+  assert.equal(termijnVoor(routeVoor('uwv', 'tijd'), '2026-12-01', NU).uiterlijk, '2027-01-12');
+  const b = maakAntwoord('energie', 'tijd', VOL, NU);
+  assert.match(b.tekst, /uitstel tot 1 februari 2027/);
+  assert.doesNotMatch(b.tekst, /bezwaar/i);
+  assert.ok(b.checklist.some((c) => /hoeft geen uitstel te geven/.test(c)));
+  assert.match(maakAntwoord('gemeente', 'situatie', VOL, NU).checklist[0], /geen bezwaar/);
 });

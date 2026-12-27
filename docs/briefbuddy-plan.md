@@ -129,6 +129,7 @@ Alle namen zijn vast; inhoud van een brief wordt nooit gemeten.
 | Stap | Teller | Eerste doel (4 weken) |
 |---|---|---|
 | Brief uitgelegd | `briefbuddy-<afzender>-<soort>` | 20% van de bezoekers van de pagina |
+| Gekozen situatie | `briefbuddy-doel-<begrijpen, klopt, betalen, tijd of situatie>` | zien wat mensen het meest nodig hebben |
 | Doorgegaan naar antwoord | `briefbuddy-stap-naar-antwoord` | meten, dan doel kiezen |
 | Afzender, vraag, invullen | `briefbuddy-stap-afzender`, `-vraag`, `-invullen` | zien waar mensen stoppen |
 | Brief gemaakt | `brief-gemaakt` | 15% van de bezoekers van de pagina |

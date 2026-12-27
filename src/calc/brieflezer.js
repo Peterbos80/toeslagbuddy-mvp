@@ -343,7 +343,7 @@ function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen =
   const zekerheid = !afzender ? 'laag' : soort && afzender.score >= 2 ? 'hoog' : soort ? 'middel' : 'laag';
   return {
     afzender: afzender ? { id: afzender.id, naam: afzender.naam, overheid: afzender.overheid } : null,
-    soort: soort ? { id: soort.id, naam: soort.naam, betekenis: soort.betekenis, doen: soort.doen, termijnTekst: soort.termijnTekst || null, spoed: !!soort.spoed, links: soort.links || [] } : null,
+    soort: soort ? { id: soort.id, naam: soort.naam, betekenis: soort.betekenis, doen: soort.doen, termijn: soort.termijn || null, termijnTekst: soort.termijnTekst || null, spoed: !!soort.spoed, links: soort.links || [] } : null,
     zekerheid,
     dagtekening: dag,
     uiterst,

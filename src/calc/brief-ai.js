@@ -82,6 +82,8 @@ export const DOEL = {
   bezwaar: 'uitleggen waarom de beslissing volgens de schrijver niet klopt',
   betalen: 'uitleggen hoe de situatie van de schrijver is. De brief vraagt hierboven al om een betalingsregeling; vraag dat niet nog een keer. Noemt de schrijver een bedrag per maand als voorstel, neem dat dan over',
   betwist: 'uitleggen waarom de rekening volgens de schrijver niet klopt',
+  tijd: 'uitleggen waarom de schrijver meer tijd nodig heeft. De brief vraagt zelf al om uitstel; vraag dat niet nog een keer',
+  situatie: 'uitleggen wat de situatie van de schrijver is, zonder te zeggen dat de brief of de beslissing niet klopt, tenzij het verhaal dat zegt',
   traag: 'uitleggen waarop de schrijver wacht en wat dat betekent',
 };
 

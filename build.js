@@ -343,7 +343,13 @@ for (const page of pages) {
   if (page.taal === 'nl' && (page.calc || page.toonScore)) page.score = score(beoordelingen, home || page.toonScore ? undefined : page.calc);
   if (page.slug === '/beoordelingen/') page.noindex = page.score.aantal < config.reviews.minimum;
   const body = page.body({ config, beoordelingen, lokaal: lokaalInfo, themas: speeltNu, bronnen: page.bronnen ? bronnenHtml() : '' });
-  const foto = page.taal === 'nl' ? fotoKop(page.slug) : '';
+  // Hulp eerst: op pagina's met <!--na-hulp--> staat het invulscherm meteen onder de kop, ook op de
+  // telefoon. De stappenbalk en de foto komen er direct onder.
+  const NA_HULP = '<!--na-hulp-->';
+  const hulpEerst = page.taal === 'nl' && body.includes(NA_HULP);
+  const kopFoto = page.taal === 'nl' ? fotoKop(page.slug) : '';
+  const foto = hulpEerst ? '' : kopFoto;
+  const balk = page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : page.slug in BB_PAGINAS ? bbStappen(BB_PAGINAS[page.slug]) : '';
   const html = `
 ${home ? heroThuis(page, S) : `<div class="hero">
 <div class="hero-grid${foto ? ' hero-foto' : ''}"><div>
@@ -363,9 +369,9 @@ ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" ari
 ${home ? '</div>' : ''}
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
 ${advertentie('slotInhoud', page)}
-${page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : page.slug in BB_PAGINAS ? bbStappen(BB_PAGINAS[page.slug]) : ''}
+${hulpEerst ? '' : balk}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
-${body}
+${hulpEerst ? body.replace(NA_HULP, `${balk}\n${kopFoto.replace('class="foto', 'class="foto foto-naast')}`) : body}
 ${page.taal === 'nl' ? naarRadar(page.slug, body) : ''}
 ${leesOok(page)}
 ${verdienHtml(page, body)}

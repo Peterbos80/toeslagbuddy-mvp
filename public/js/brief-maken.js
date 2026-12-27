@@ -7,7 +7,7 @@ import { beoordeelBlok } from './beoordelen.js';
 import { tel } from './hulp-gedeeld.js';
 import { SOORTEN, REDENEN, TOESLAGEN, VOORSCHOT_BEZWAAR, BRONNEN, ADRES, termijn, maakBrief, redenVoorFormulier, agendaMoment } from './brieven.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
-import { ONTVANGERS, ontvanger, wensen, routeVoor, termijnVoor, maakAntwoord } from './briefbuddy.js';
+import { DOELEN, ONTVANGERS, isOverheid, ontvanger, wensen, routeVoor, termijnVoor, maakAntwoord } from './briefbuddy.js';
 import { zetAi } from './brief-ai-app.js';
 
 const app = document.querySelector('[data-brief-maken]');
@@ -30,9 +30,9 @@ function vraagWat() {
   const groepen = [...new Set(ONTVANGERS.map((o) => o.groep))];
   const vast = Boolean(app.dataset.van);
   return `<fieldset class="bh-keuzes">${stap(1, vast ? 'Wat wil je schrijven?' : 'Van wie is de brief, en wat wil je?')}
-${vast ? '' : `<div class="mb-veld bm-van"><label for="bm-van">Van wie is de brief?</label><select id="bm-van" name="van">${groepen.map((g) => `<optgroup label="${g}">${ONTVANGERS.filter((o) => o.groep === g).map((o) => `<option value="${o.id}"${o.id === keuze.van ? ' selected' : ''}>${esc(o.naam)}</option>`).join('')}</optgroup>`).join('')}</select></div>`}
+${vast ? '' : `<div class="mb-veld bm-van"><label for="bm-van">Van wie is de brief?</label><select id="bm-van" name="van">${keuze.van ? '' : '<option value="" selected>Kies…</option>'}${groepen.map((g) => `<optgroup label="${g}">${ONTVANGERS.filter((o) => o.groep === g).map((o) => `<option value="${o.id}"${o.id === keuze.van ? ' selected' : ''}>${esc(o.naam)}</option>`).join('')}</optgroup>`).join('')}</select></div>`}
 <div class="bh-raster" role="radiogroup" aria-label="Wat wil je regelen?">
-${wensen(keuze.van).map(([w, t, u]) => radio('wat', w, t, u)).join('\n')}
+${(keuze.van ? wensen(keuze.van) : DOELEN.slice(1)).map(([w, t, u]) => radio('wat', w, t, u)).join('\n')}
 </div></fieldset>`;
 }
 
@@ -56,6 +56,7 @@ function vraagTraag() {
 // Welke route hoort bij de keuzes en de datum?
 function route() {
   const datum = waarde('briefdatum');
+  if (!keuze.van) return null;
   if (keuze.van !== 'toeslagen') {
     const a = keuze.wat && routeVoor(keuze.van, keuze.wat);
     return a ? { soort: a.brief ? `ander-${keuze.van}-${keuze.wat}` : '', ander: a } : null;
@@ -90,6 +91,8 @@ const VOORBEELD = {
   klopt: 'Bijvoorbeeld: ik heb deze rekening al betaald op 4 november, zie mijn bankafschrift.',
   betalen: 'Bijvoorbeeld: ik ben sinds oktober minder gaan werken en houd per maand 60 euro over.',
   schuldhulp: 'Bijvoorbeeld: ik heb op 12 december een eerste gesprek gehad.',
+  tijd: 'Bijvoorbeeld: ik wacht nog op een brief van mijn werkgever. Die krijg ik eind januari.',
+  situatie: 'Bijvoorbeeld: ik ben in oktober gescheiden. Ik woon nu alleen en heb nog geen nieuw contract.',
 };
 function andereVelden(a) {
   const o = ontvanger(keuze.van);
@@ -101,7 +104,8 @@ ${veld('briefdatum', 'Datum op de brief', `type="date" max="${new Date().toISOSt
 ${veld('nummer', o.kenmerk || 'Kenmerk', 'type="text" autocomplete="off" spellcheck="false"', 'Staat bovenaan de brief.')}
 ${a.termijn ? '' : veld('bedrag', 'Bedrag in de brief (€)', 'type="text" inputmode="decimal" autocomplete="off"')}
 ${keuze.wat === 'betalen' ? veld('perMaand', 'Wat kun je per maand betalen? (€)', 'type="text" inputmode="decimal" autocomplete="off"') : ''}
-${verhaalVeld(keuze.wat === 'klopt' ? 'Vertel in je eigen woorden wat er niet klopt' : 'Vertel kort hoe het komt (mag leeg blijven)', VOORBEELD[keuze.wat])}
+${keuze.wat === 'tijd' && !isOverheid(keuze.van) ? veld('uitstelTot', 'Tot wanneer wil je uitstel?', `type="date" min="${new Date().toISOString().slice(0, 10)}"`) : ''}
+${verhaalVeld({ klopt: 'Vertel in je eigen woorden wat er niet klopt', situatie: 'Vertel in je eigen woorden wat er speelt', tijd: 'Vertel kort waarom je meer tijd nodig hebt (mag leeg blijven)' }[keuze.wat] || 'Vertel kort hoe het komt (mag leeg blijven)', VOORBEELD[keuze.wat])}
 </div>
 ${afzenderVelden()}
 </fieldset>`;
@@ -125,7 +129,7 @@ ${soort === 'bezwaar-definitief' ? '' : afzenderVelden()}
 </fieldset>`;
 }
 
-const gegevens = () => ({ organisatie: waarde('organisatie'), bedrag: waarde('bedrag'), perMaand: waarde('perMaand'), toeslag: waarde('toeslag'), jaar: waarde('jaar'), nummer: waarde('nummer'), briefdatum: waarde('briefdatum'), reden: waarde('reden') || 'anders', toelichting: waarde('toelichting'), uitstel: waarde('uitstel'), ingediend: waarde('ingediend'), waarop: keuze.waarop, naam: waarde('naam'), adres: waarde('adres'), postcode: waarde('postcode'), telefoon: waarde('telefoon'), plaats: waarde('plaats') });
+const gegevens = () => ({ organisatie: waarde('organisatie'), bedrag: waarde('bedrag'), perMaand: waarde('perMaand'), uitstelTot: waarde('uitstelTot'), toeslag: waarde('toeslag'), jaar: waarde('jaar'), nummer: waarde('nummer'), briefdatum: waarde('briefdatum'), reden: waarde('reden') || 'anders', toelichting: waarde('toelichting'), uitstel: waarde('uitstel'), ingediend: waarde('ingediend'), waarop: keuze.waarop, naam: waarde('naam'), adres: waarde('adres'), postcode: waarde('postcode'), telefoon: waarde('telefoon'), plaats: waarde('plaats') });
 
 function termijnHtml(soort, g) {
   const t = termijn(soort, { briefdatum: g.briefdatum, jaar: g.jaar, verlengd: waarde('verlengd'), waarop: keuze.waarop }, nu);
@@ -227,6 +231,13 @@ function render() {
 <p>Gratis hulp: je gemeente (schuldhulp) en Geldfit: <a href="tel:08008115">0800 8115</a>.</p>
 <p class="bron">Bron: <a href="${BRONNEN.betalingsregeling}" rel="noopener">Belastingdienst, betalingsregeling</a></p></div>`;
   }
+  if (dt && keuze.wat === 'tijd') {
+    html += `<div class="bm-advies"><h3>Waarvoor heb je meer tijd nodig?</h3>
+<p><strong>Om te betalen:</strong> kies hierboven ‘Ik kan het niet in één keer terugbetalen’. Je betaalt dan in delen, in hoogstens 24 maanden.</p>
+<p><strong>Om gegevens op te sturen:</strong> bel ${BEL} vóór de datum in de brief en vraag of het later mag.</p>
+<p><strong>Om bezwaar te maken:</strong> de 6 weken zijn een vaste termijn. Verstuur je bezwaar op tijd en schrijf erbij dat je de rest van je bewijs nastuurt. Kies hierboven ‘Het bedrag of de berekening klopt niet’.</p>
+<p class="bron">Bron: <a href="${BRONNEN.betalingsregeling}" rel="noopener">Belastingdienst, betalingsregeling</a></p></div>`;
+  }
   if (dt && keuze.wat === 'wijziging') {
     html += `<div class="bm-advies"><h3>Geef het door in Mijn toeslagen</h3><p>Een nieuw inkomen, andere huur, andere opvanguren of een nieuwe huisgenoot geef je door in <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/hulpmiddel-mijn-toeslagen-inloggen" rel="noopener">Mijn toeslagen</a> of de app Toeslagen. Dat kan binnen 4 weken; dan voorkom je terugbetalen. Een brief is niet nodig.</p><p><a class="knop-licht" href="/mijn-buddy/">Zet de momenten om je toeslag te checken in je agenda →</a></p></div>`;
   }
@@ -274,7 +285,8 @@ if (app) {
   app.addEventListener('change', (e) => {
     const n = e.target.name;
     if (n === 'van' || n === 'wat') telStap(n === 'van' ? 'afzender' : 'vraag');
-    if (n === 'van') { keuze.van = e.target.value; keuze.wat = ''; keuze.brief = ''; over = null; render(); app.querySelector('#bm-van')?.focus(); return; }
+    // Koos iemand eerst wat hij wil en pas daarna de afzender, dan blijft die keuze staan
+    if (n === 'van') { const eerst = !keuze.van && keuze.wat; keuze.van = e.target.value; keuze.wat = eerst && wensen(keuze.van).some(([w]) => w === eerst) ? eerst : eerst === 'situatie' && keuze.van === 'toeslagen' ? 'wijziging' : ''; keuze.brief = ''; over = null; render(); app.querySelector('#bm-van')?.focus(); return; }
     if (n === 'wat' || n === 'brief' || n === 'waarop') {
       keuze[n] = e.target.value;
       if (n === 'wat') { keuze.brief = ''; keuze.waarop = 'bezwaar'; }
@@ -319,8 +331,9 @@ if (app) {
   const q = new URLSearchParams(app.dataset.van ? '' : location.search);
   const van = app.dataset.van || q.get('van');
   if (ontvanger(van)) keuze.van = van;
+  if (van === 'kies') keuze.van = '';
   const wat = app.dataset.wat || q.get('wat');
-  if (wensen(keuze.van).some(([w]) => w === wat)) keuze.wat = wat;
+  if ((keuze.van ? wensen(keuze.van) : DOELEN).some(([w]) => w === wat)) keuze.wat = wat;
   if (keuze.van === 'toeslagen' && ['terugbetalen', 'definitief', 'voorschot', 'anders'].includes(q.get('brief'))) keuze.brief = q.get('brief');
   // Alleen gegevens uit dezelfde brief overnemen
   if (!app.dataset.van) {

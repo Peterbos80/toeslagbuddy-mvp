@@ -4,7 +4,8 @@
 //   stap 3: /eigen-risico-berekenen/ loont een vrijwillig eigen risico?
 // De inhoud staat ook zonder JavaScript op de pagina (voor zoekmachines en
 // voor wie JavaScript uit heeft); het script voegt de keuzehulp toe.
-import { BRON as BB_BRON } from '../calc/briefbuddy.js';
+import { BRON as BB_BRON, DOELEN } from '../calc/briefbuddy.js';
+import { inklap } from './inkomensschuif.js';
 import { aiUitleg, metAi } from './briefbuddy-blok.js';
 import { partnerBlok, icoon, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
@@ -116,11 +117,14 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
     title: 'BriefBuddy: snap je brief en zie wat je moet doen (gratis)',
     description: 'Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.',
     h1: 'Brief gekregen? Plak hem hier',
-    intro: 'BriefBuddy zegt van wie je brief is, wat hij betekent en vóór welke datum je iets moet doen. Daarna maakt hij je antwoord. Je brief blijft op je eigen apparaat.',
+    intro: 'BriefBuddy legt hem uit en maakt je antwoord. Je brief blijft op je eigen apparaat.',
     script: ['brief-uitleggen.js', 'interesse.js'],
     body: () => `
 <section class="rekenkaart bu-app" data-brief-uitleggen aria-label="BriefBuddy: brief begrijpen">
 <form novalidate>
+<fieldset class="bu-doel"><legend>Wat wil je?</legend><div class="bu-keuzes">
+${DOELEN.map(([id, t], i) => `<label class="bh-keuze"><input type="radio" name="doel" value="${id}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('\n')}
+</div></fieldset>
 <div class="mb-veld"><label for="bu-tekst">Tekst van je brief</label>
 <textarea id="bu-tekst" rows="9" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld: Belastingdienst. Datum 4 november 2026. Aanslag inkomstenbelasting 2025. Te betalen € 340,00 vóór 4 januari 2027."></textarea></div>
 <details class="bu-tip"><summary>Brief op papier? Zo kopieer je de tekst met je telefoon</summary>
@@ -130,17 +134,18 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
 <li>Je burgerservicenummer (BSN) is niet nodig. Laat het gerust weg.</li>
 </ul></details>
 <p class="mb-knoppen"><button type="submit" class="knop">Leg mijn brief uit</button> <button type="button" class="knop-licht" data-bu-wis>Wissen</button></p>
+<p data-bu-direct hidden>Heb je de brief niet bij de hand? <a href="/brief-maken/">Maak direct je antwoord →</a></p>
 </form>
 <div data-bu-uitkomst aria-live="polite"></div>
 </section>
+<!--na-hulp-->
 
-${interesseBlok('briefbuddy', 'Zou je betalen voor BriefBuddy met foto en herinnering?', 'Je maakt een foto van je brief, BriefBuddy leest hem op je telefoon, en je krijgt een herinnering per e-mail een paar dagen vóór de uiterste datum.')}
 
 <h2>Welke brieven herkent BriefBuddy?</h2>
-${tabel(['Van', 'Brieven'], [
+${inklap(tabel(['Van', 'Brieven'], [
   ['Dienst Toeslagen', 'Voorschot, definitieve berekening, terugbetalen, verrekenen, herinnering, aanmaning, dwangbevel, vraag om gegevens'],
   ...AFZENDERS.filter((a) => a.id !== 'toeslagen').map((a) => [a.naam[0].toUpperCase() + a.naam.slice(1), BRIEFSOORTEN.filter((s) => s.afzender === a.id).map((s) => s.naam).join(', ')]).filter(([, b]) => b),
-])}
+]), 'nl', 'Bekijk alle brieven')}
 <p>Staat je brief er niet bij, of herkent BriefBuddy hem niet zeker? Dan zie je wat bijna altijd geldt: de datum op de brief, de bezwaartermijn van 6 weken bij de overheid, en wie je kunt bellen.</p>
 
 <h2>Zo werkt het</h2>
@@ -150,7 +155,8 @@ ${tabel(['Van', 'Brieven'], [
 <li><strong>Wat je doet.</strong> Vaste, gecontroleerde teksten per soort brief, met links naar de officiële uitleg. Zet de datum met één tik in je agenda.</li>
 <li><strong>Je antwoord.</strong> Klopt het niet, of kun je niet betalen? BriefBuddy neemt de datum, het kenmerk en het bedrag over en <a href="/brief-maken/">maakt je brief</a>.</li>
 </ol>
-<p class="let-op"><strong>Geen persoonlijk advies.</strong> BriefBuddy is een automatische hulp, geen mens en geen jurist. Twijfel je, bel dan de afzender of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek, je gemeente (schuldhulp) of Het Juridisch Loket.</p>`,
+<p class="let-op"><strong>Geen persoonlijk advies.</strong> BriefBuddy is een automatische hulp, geen mens en geen jurist. Twijfel je, bel dan de afzender of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek, je gemeente (schuldhulp) of Het Juridisch Loket.</p>
+${interesseBlok('briefbuddy', 'Zou je betalen voor BriefBuddy met foto en herinnering?', 'Je maakt een foto van je brief, BriefBuddy leest hem op je telefoon, en je krijgt een herinnering per e-mail een paar dagen vóór de uiterste datum.')}`,
     faq: [
       ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst van je brief wordt op je eigen apparaat gelezen en gaat nergens naartoe, ook niet naar een AI-model. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
       ['Welke brieven kan BriefBuddy uitleggen?', 'Brieven van Dienst Toeslagen, de Belastingdienst (voorlopige aanslag, aanslag, aangifte), het CJIB, het CAK, de SVB, DUO, UWV, je gemeente of waterschap, je zorgverzekeraar, je energieleverancier, incassobureaus, deurwaarders en pensioenfondsen.'],
@@ -172,6 +178,7 @@ ${tabel(['Van', 'Brieven'], [
 <section class="rekenkaart bh-app bm-app" data-brief-maken aria-label="BriefBuddy: brief maken">
 <p class="subtiel">BriefBuddy wordt geladen… Werkt hij niet? Hieronder staat alles wat in je brief moet.</p>
 </section>
+<!--na-hulp-->
 
 ${aiUitleg()}
 
@@ -185,16 +192,16 @@ ${aiUitleg()}
 </ol>
 
 <h2>Aan wie kun je schrijven?</h2>
-${tabel(['Aan', 'Wat BriefBuddy voor je maakt'], [
+${inklap(tabel(['Aan', 'Wat BriefBuddy voor je maakt'], [
   ['Dienst Toeslagen', 'Bezwaar, verzoek om herziening of ingebrekestelling, en uitleg over terugbetalen in delen'],
-  ['Belastingdienst, gemeente, waterschap, SVB, UWV, DUO, CAK', 'Bezwaar binnen 6 weken, een betalingsregeling of uitstel bij schuldhulp'],
-  ['CJIB', 'Beroep tegen een verkeersboete, binnen 6 weken'],
-  ['Energieleverancier of warmtebedrijf', 'Betalingsregeling, melding van schuldhulp, of een klacht over de rekening'],
-  ['Zorgverzekeraar, incassobureau of ander bedrijf', 'De rekening klopt niet, een betalingsregeling, of uitstel bij schuldhulp'],
-])}
+  ['Belastingdienst, gemeente, waterschap, SVB, UWV, DUO, CAK', 'Bezwaar binnen 6 weken, een voorlopig bezwaar als je meer tijd nodig hebt, uitleg over je situatie, een betalingsregeling of uitstel bij schuldhulp'],
+  ['CJIB', 'Beroep tegen een verkeersboete, binnen 6 weken, of uitleg over je situatie'],
+  ['Energieleverancier of warmtebedrijf', 'Betalingsregeling, uitstel, uitleg over je situatie, melding van schuldhulp, of een klacht over de rekening'],
+  ['Zorgverzekeraar, incassobureau of ander bedrijf', 'De rekening klopt niet, een betalingsregeling, uitstel, uitleg over je situatie, of uitstel bij schuldhulp'],
+]), 'nl', 'Bekijk per afzender wat kan')}
 
 <h2>Heb je wel een brief nodig bij Dienst Toeslagen?</h2>
-${tabel(['Je situatie', 'Wat je doet'], [
+${inklap(tabel(['Je situatie', 'Wat je doet'], [
   ['Je inkomen, huur of opvanguren zijn veranderd', 'Geef een wijziging door in Mijn toeslagen of de app Toeslagen. Geen bezwaar nodig.'],
   ['Je kunt het bedrag niet in één keer terugbetalen', 'Betalingsregeling: betaal het eerste maandbedrag vóór de datum in de brief. Geen brief nodig.'],
   ['Je houdt te weinig over om in 24 maanden terug te betalen', 'Vraag een persoonlijke betalingsregeling aan, online of met een formulier.'],
@@ -202,7 +209,7 @@ ${tabel(['Je situatie', 'Wat je doet'], [
   ['Een brief over terugbetalen klopt niet', 'Bezwaar met een brief, binnen 6 weken na de datum op de brief.'],
   ['De 6 weken zijn voorbij', 'Vraag om de beslissing te herzien. Dat kan tot 5 jaar na het einde van het toeslagjaar.'],
   ['Dienst Toeslagen beslist te laat', 'Stel ze in gebreke. Ze krijgen dan nog 2 weken.'],
-])}
+]), 'nl', 'Bekijk je situatie')}
 
 <h2>Wat moet er in een bezwaar tegen je toeslag?</h2>
 <ul class="vinkjes">
@@ -215,8 +222,10 @@ ${tabel(['Je situatie', 'Wat je doet'], [
 <p>Stuur je bezwaar per post naar <strong>${ADRES.join(', ').replace(/\s+/g, ' ')}</strong>. Mailen kan niet. Je brief moet binnen 6 weken na de datum op de beschikking binnen zijn. Stuur hem daarom een paar dagen eerder, het liefst aangetekend.</p>
 
 <h2>Na je bezwaar</h2>
+<details class="alle-bedragen"><summary>Wanneer krijg je antwoord, en moet je intussen betalen?</summary>
 <p>Binnen ongeveer 5 werkdagen krijg je een ontvangstbevestiging. Soms word je uitgenodigd voor een gesprek (een hoorzitting). Dienst Toeslagen moet binnen 12 weken na de datum van de brief waartegen je bezwaar maakte beslissen. Dat mag één keer met 6 weken worden verlengd; dan krijg je een brief. Gebeurt er daarna niets? Dan kun je ze in gebreke stellen.</p>
 <p><strong>Uitstel van betaling:</strong> heb je bezwaar gemaakt tegen een brief over terugbetalen, dan krijg je meestal uitstel van betaling tot je bezwaar is beoordeeld. Niet als je zelf verkeerde gegevens doorgaf of een boete kreeg. Krijg je geen gelijk, dan betaal je alsnog, met ${procent(RENTE)} rente.</p>
+</details>
 
 <h2>Te laat voor bezwaar?</h2>
 <p>Vraag Dienst Toeslagen dan om de beslissing te <strong>herzien</strong>. Zet bovenaan je brief "Verzoek om een beslissing te herzien", met het beschikkingsnummer, je burgerservicenummer, naam, adres en telefoonnummer, en waarom het niet klopt. Zet je BSN rechtsboven op elke bijlage. Dat kan tot 5 jaar na het einde van het jaar waarover de beslissing gaat. Je krijgt binnen 8 weken antwoord.</p>

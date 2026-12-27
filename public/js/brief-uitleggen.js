@@ -6,6 +6,7 @@ import { leesBrief } from './brieflezer.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 import { euro } from './toeslagen.js';
 import { beoordeelBlok } from './beoordelen.js';
+import { stapVoor } from './briefbuddy.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const bedrag = (n) => euro(n, Number.isInteger(n) ? 0 : 2);
@@ -29,6 +30,16 @@ function download(naam, inhoud, type) {
 }
 
 let laatste = null;
+let stap = null;
+const doel = () => app.querySelector('input[name="doel"]:checked')?.value || 'begrijpen';
+// Welke keuze op /brief-maken/ hoort bij een link?
+const watIn = (u) => (/^\/brief-maken\/\?/.test(u) ? new URLSearchParams(u.split('?')[1]).get('wat') : '');
+
+/** Koos iemand vooraf wat hij wil, dan staat die stap bovenaan. */
+function stapHtml() {
+  if (!stap) return '';
+  return `<div class="bu-stap"><h3>Jouw volgende stap</h3>${stap.uitleg ? `<p>${esc(stap.uitleg)}</p>` : ''}${stap.url ? `<p class="mb-knoppen"><a class="knop" href="${esc(stap.url)}">${esc(stap.tekst)} →</a></p>` : ''}</div>`;
+}
 
 function wanneer(d) {
   if (d < 0) return '<strong class="bh-te-laat">Deze datum is voorbij.</strong> Neem vandaag contact op met de afzender.';
@@ -46,6 +57,11 @@ const moment = (r, t) => ({
 });
 
 function uitkomst(r) {
+  stap = r.leeg ? null : stapVoor(doel(), { van: r.afzender?.id, soort: r.soort });
+  // Kent de brief zelf al een preciezere link voor deze keuze, neem die dan
+  const zelfde = stap?.url && r.acties.find(([u]) => watIn(u) === watIn(stap.url));
+  if (zelfde && !stap.zonderDatum) stap = { ...stap, url: zelfde[0] };
+  const acties = r.leeg ? [] : r.acties.filter((a) => a !== zelfde);
   if (r.leeg) return '<p class="melding" role="alert">Plak eerst de tekst van je brief (minstens een paar zinnen).</p>';
   const kop = r.soort
     ? `<h2 tabindex="-1" data-bu-kop>${esc(r.soort.naam)}${r.afzender && !/ van /i.test(r.soort.naam) ? ` <span class="bu-van">van ${esc(r.afzender.naam)}</span>` : ''}</h2>`
@@ -63,12 +79,13 @@ ${twijfel}
 ${r.soort?.spoed ? '<p class="bh-spoed"><strong>Snel handelen.</strong> Wacht niet: hoe eerder je reageert, hoe minder extra kosten.</p>' : ''}
 ${r.soort ? `<p>${esc(r.soort.betekenis)}</p>` : ''}
 ${feiten.length ? `<dl class="bu-feiten">${feiten.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
+${stapHtml()}
 <h3>Wat moet je doen?</h3>
 <ol>${(r.soort ? r.soort.doen : r.algemeen).map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
 <h3>Vóór welke datum?</h3>
 ${r.zoekBriefdatum ? '<p class="let-op" data-zoek-datum><strong>Bezwaar maken kan tot 6 weken na de datum van de brief.</strong> Die datum vonden we niet in je tekst. Kijk bovenaan je brief en plak dat stuk erbij, dan rekenen we de laatste dag uit.</p>' : ''}
 ${termijnen || (r.zoekBriefdatum ? '' : `<p>${esc(r.soort?.termijnTekst || 'We vonden geen datum in de tekst. Kijk op de brief of er staat "vóór" of "uiterlijk", en zet die datum in je agenda.')}</p>`)}
-${r.acties.length || r.soort?.links.length ? `<p class="mb-knoppen">${[...r.acties, ...(r.soort?.links || [])].map(([u, t], i) => `<a class="${i === 0 && r.acties.length ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)} →</a>`).join(' ')}</p>` : ''}
+${acties.length || r.soort?.links.length ? `<p class="mb-knoppen">${[...acties, ...(r.soort?.links || [])].map(([u, t], i) => `<a class="${i === 0 && acties.length && !stap?.url ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)} →</a>`).join(' ')}</p>` : ''}
 <p class="subtiel">Dit is een automatische uitleg met vaste teksten, geen persoonlijk advies. Twijfel je? Bel de afzender; het nummer staat op de brief.</p>
 </div>`;
 }
@@ -86,6 +103,20 @@ if (app) {
     if (beoordeel) uit.after(beoordeel);
     if (!laatste.leeg) tel(`briefbuddy-${laatste.afzender?.id || 'onbekend'}-${laatste.soort?.id || 'onbekend'}`);
   });
+  // Wat wil je? De keuze bepaalt de stap bovenaan; zonder brief kun je meteen door naar je antwoord
+  const direct = app.querySelector('[data-bu-direct]');
+  const zetDoel = () => {
+    const s = stapVoor(doel());
+    direct.hidden = !s;
+    if (s) direct.querySelector('a').href = s.url;
+  };
+  zetDoel();
+  form.addEventListener('change', (e) => {
+    if (e.target.name !== 'doel') return;
+    tel(`briefbuddy-doel-${doel()}`);
+    zetDoel();
+    if (laatste && !laatste.leeg) uit.innerHTML = uitkomst(laatste);
+  });
   app.querySelector('[data-bu-wis]')?.addEventListener('click', () => {
     vak.value = '';
     uit.innerHTML = '';
@@ -100,7 +131,7 @@ if (app) {
     const teBetalen = laatste.bedragen.find((b) => b.label === 'te betalen') || laatste.bedragen[0];
     try {
       sessionStorage.setItem('tb-brief', JSON.stringify({
-        van: laatste.afzender?.id, datum: laatste.dagtekening || '', nummer: laatste.kenmerken[0]?.waarde || '', bedrag: teBetalen ? String(teBetalen.bedrag).replace('.', ',') : '',
+        van: laatste.afzender?.id, datum: stap?.zonderDatum && e.target.closest('.bu-stap') ? '' : laatste.dagtekening || '', nummer: laatste.kenmerken[0]?.waarde || '', bedrag: teBetalen ? String(teBetalen.bedrag).replace('.', ',') : '',
       }));
     } catch { /* zonder opslag vult iemand het zelf in */ }
   });
