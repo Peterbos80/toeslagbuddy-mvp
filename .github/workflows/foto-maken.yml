@@ -2,7 +2,7 @@ name: Foto's maken (open model, gratis)
 
 # Maakt fotorealistische beelden van mensen die niet bestaan, volgens data/foto-opdrachten.json,
 # met Z-Image-Turbo (open model, Apache 2.0) op de gewone gratis GitHub-computers. Kost niets
-# en er gaat niets naar een betaalde dienst. De foto's komen op de tijdelijke tak foto-kandidaten;
+# en er gaat niets naar een betaalde dienst. De foto's komen op de tijdelijke tak foto-gemaakt-<run>;
 # pas na het bekijken komt een foto in public/foto/ (docs/beeldstrategie.md).
 
 on:
@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: foto-maken
+  group: foto-maken-${{ inputs.alleen }}
   cancel-in-progress: false
 
 env:
@@ -71,7 +71,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 8
       matrix:
         taak: ${{ fromJSON(needs.lijst.outputs.taken) }}
     steps:
