@@ -1,0 +1,59 @@
+name: Stemproef (VoxCPM2)
+
+# Laat acht verzonnen Nederlandse stemmen de startpaginavideo inspreken met VoxCPM2 (open model,
+# Apache 2.0) op de gewone gratis GitHub-computers. De geluiden komen op de tijdelijke tak
+# stem-proef-<run>; er verandert niets aan de site.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: 'Welke video (id uit uitleg-scenes.js)'
+        default: 'toeslagen'
+
+permissions:
+  contents: write
+
+env:
+  HF_HOME: ${{ github.workspace }}/.hf
+  HF_HUB_DISABLE_TELEMETRY: '1'
+
+jobs:
+  proef:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        stem: [vrouw-rustig, vrouw-vlot, vrouw-rijp, vrouw-radio, man-rustig, man-vlot, man-rijp, man-radio]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/video/uitleg.js --teksten /tmp/teksten.json
+      - uses: ./.github/actions/stem-vox
+      - env:
+          VIDEO: ${{ github.event.inputs.video }}
+        run: python scripts/video/stem_vox.py proef --stem "${{ matrix.stem }}" --teksten /tmp/teksten.json --uit proef --video "${VIDEO:-toeslagen}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: proef-${{ matrix.stem }}
+          path: proef/eind
+
+  verzamelen:
+    needs: proef
+    if: always() && needs.proef.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: uit
+          merge-multiple: true
+      - run: |
+          cd uit && ls -la
+          git init -q -b "stem-proef-${{ github.run_id }}"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add . && git commit -q -m "Stemproef om te beluisteren (tijdelijke tak)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "stem-proef-${{ github.run_id }}"

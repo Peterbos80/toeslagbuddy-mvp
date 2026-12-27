@@ -1,0 +1,20 @@
+name: Omgeving voor de stem (VoxCPM2)
+description: Python met VoxCPM2, Whisper en UTMOS, op de processor
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - uses: actions/cache@v6
+      with:
+        path: |
+          .hf
+          ~/.cache/torch
+        key: voxcpm2-v1
+    - shell: bash
+      run: |
+        sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+        pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0
+        pip install -q "voxcpm==2.0.3" "torch==2.8.0" "torchaudio==2.8.0" "torchcodec==0.7.0" "faster-whisper>=1.1,<2" "librosa>=0.11,<0.12" soundfile
+        python -c "import torch, voxcpm; print('torch', torch.__version__)"
