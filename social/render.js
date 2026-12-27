@@ -116,7 +116,7 @@ function facebookHtml(s, foto) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss()}
 *{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;background:${bg};color:${fg};font-family:Figtree,system-ui,sans-serif;display:grid;grid-template-rows:${foto ? '1fr auto' : '1fr'};overflow:hidden;text-align:center}
 .f{background:url(${foto}) 50% 30%/cover}
-.t{padding:48px 194px 138px;align-self:center}.l{display:inline-block;font-size:30px;font-weight:700;background:#ffc83d;color:#12283c;padding:8px 24px;border-radius:99px;margin-bottom:34px}h1{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:${foto ? (s.titel.length > 60 ? 54 : 62) : s.titel.length > 52 ? 80 : 92}px;line-height:1.08;margin:0 0 18px;letter-spacing:-.02em;text-wrap:balance}
+.t{padding:48px 194px 138px;align-self:center}.l{display:inline-block;font-size:30px;font-weight:700;background:#ffc83d;color:#12283c;padding:8px 24px;border-radius:99px;${foto ? 'margin:-76px 0 18px;position:relative' : 'margin-bottom:34px'}}h1{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:${foto ? (s.titel.length > 60 ? 54 : 62) : s.titel.length > 52 ? 80 : 92}px;line-height:1.08;margin:0 0 18px;letter-spacing:-.02em;text-wrap:balance}
 p{font-size:${foto ? 34 : 42}px;line-height:1.3;margin:0;color:${foto ? '#3f5367' : '#e8f6f0'};text-wrap:balance}b{display:block;margin-top:30px;font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:600;color:${foto ? '#0b7a5e' : '#ffe08a'}}
 </style></head><body>${foto ? '<div class="f"></div>' : ''}<div class="t">${s.label ? `<div class="l">${vast(s.label)}</div>` : ''}<h1>${vast(s.titel)}</h1>${s.sub ? `<p>${vast(s.sub)}</p>` : ''}<b>toeslagbuddy.nl</b></div></body></html>`;
 }

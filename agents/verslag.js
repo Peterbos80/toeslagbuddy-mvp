@@ -25,13 +25,13 @@ const STAND = { 'op-koers': 'op koers', achter: 'achter', aanloop: 'aanloop', ko
 /** Regels over de Facebook-pagina: wat staat er, wat ontbreekt, wat komt er. */
 export function facebookRegels(f) {
   if (!f) return ['Nog niet gekoppeld.'];
-  if (f.fout) return [`De pagina is vandaag niet te lezen: ${f.fout}.`];
-  const dag = (d) => datum(d, { day: 'numeric', month: 'short' });
+  const dag = (d) => datum(d, { day: 'numeric', month: 'short' }), hierna = f.volgende ? [`Hierna, op ${dag(f.volgende.dag)}: ${f.volgende.tekst}`] : [];
+  if (f.klaargezet) return [...(f.klaargezet.length ? f.klaargezet.map((b) => `Klaargezet op ${dag(b.dag)}, IFTTT plaatst het vanzelf: ${b.tekst}`) : ['De laatste 7 dagen stond er niets op de planning.']), ...hierna];
   return [
     ...(f.volgers === null ? [] : [`Volgers: ${n(f.volgers)}`]),
     ...(f.berichten.length ? f.berichten.map((b) => `Geplaatst op ${dag(b.dag)}: ${b.tekst}${b.openbaar ? '' : ' (niet openbaar)'}`) : ['Er staat nog geen bericht op de pagina.']),
     ...f.mist.map((b) => `Niet geplaatst, terwijl het wel klaarstond (${dag(b.dag)}): ${b.tekst}`),
-    ...(f.volgende ? [`Hierna, op ${dag(f.volgende.dag)}: ${f.volgende.tekst}`] : []),
+    ...hierna,
   ];
 }
 

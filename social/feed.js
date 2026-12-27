@@ -20,7 +20,7 @@ export const inFeed = (post) => post.type !== 'video' || Math.floor(Date.parse(`
 const START = '2026-12-28';
 // Naar voren gehaald op 27 december 2026: de proef van de hele keten, en de deadline van
 // 31 december zodat mensen nog een paar dagen hebben. Zelfde guid, dus nooit dubbel.
-const EERDER = { 'mening-boete-2027-01-02': '2026-12-30T05:00:00Z', 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T18:00:00Z' };
+const EERDER = { 'mening-vanzelf-2027-01-02': '2026-12-30T05:00:00Z', 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T18:00:00Z' };
 // Verbeterde versie van een bericht dat verkeerd op de pagina kwam (tekst op de foto afgesneden):
 // een nieuwe guid, zodat de koppeldienst hem nog één keer plaatst.
 const VERSIE = { 'seizoen-31december-2026-2026-12-30': '-b' };
@@ -30,6 +30,26 @@ const sleutel = (p) => `${p.id}-${p.datum}`;
 const moment = (p) => EERDER[sleutel(p)] || `${p.datum}T05:00:00Z`;
 
 const inDeFeed = (posts, nu) => posts.filter((p) => p.datum >= START && Date.parse(moment(p)) <= nu && inFeed(p)).sort((a, b) => Date.parse(moment(b)) - Date.parse(moment(a)));
+
+/** Wat de koppeldienst de laatste dagen kreeg aangeboden, nieuwste eerst: [{ id, tijd, tekst, post }] */
+export const aangeboden = (posts, nu = Date.now(), dagen = 7) => inDeFeed(posts, +new Date(nu))
+  .filter((p) => +new Date(nu) - Date.parse(moment(p)) <= dagen * 864e5)
+  .map((p) => ({ id: sleutel(p) + (VERSIE[sleutel(p)] || ''), tijd: moment(p), tekst: fbTekst(p).split('\n')[0], post: p }));
+
+/** Kan de koppeldienst zijn werk doen? Zonder sleutel van Meta: staat elk bericht in de echte feed, en is de foto op te halen? */
+export async function feedFouten(posts, { url, haal = fetch, nu = Date.now(), marge = 2 }) {
+  const mis = [], verwacht = aangeboden(posts, nu).filter((b) => nu - Date.parse(b.tijd) >= marge * 36e5).slice(0, 10);
+  const pak = (u) => haal(u, { signal: AbortSignal.timeout(8000) }).catch(() => null); // IFTTT wacht ook niet langer
+  const r = await pak(`${url}/social/facebook.xml`);
+  if (!r?.ok) return [`de feed is niet te openen (${r ? r.status : 'geen antwoord binnen 8 seconden'})`];
+  const xml = await r.text();
+  for (const b of verwacht) {
+    if (!xml.includes(`>${b.id}</guid>`)) { mis.push(`"${b.id}" staat niet in de feed`); continue; }
+    const f = await pak(fbBeeld(b.post, url));
+    if (!f?.ok || !/^image\//.test(f.headers.get('content-type') || '')) mis.push(`de foto van "${b.id}" is niet op te halen`);
+  }
+  return mis;
+}
 
 const plat = (s) => String(s).replace(/\s+/g, ' ').trim();
 /** Berichten die al in de feed staan maar (na een ruime marge) nog niet op de pagina. */

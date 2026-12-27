@@ -9,5 +9,8 @@ export const FOTO_BIJ = {
   // Uitlegvideo's: op Facebook een foto met de titel
   'video-toeslagen': 'radar-ontdekking', 'video-zorgtoeslag': 'zorgverzekering-avond', 'video-zzp': 'zzp-werkplaats', 'video-verpleeghuis': 'familie-dochter-vader', 'video-pro': 'hulpverlener-gesprek',
   'video-na-overlijden': 'familie-dochter-vader',
+  // Berichten met een standpunt (social/meningen.js)
+  'mening-vanzelf': 'mislopen-gang', 'mening-eenvoudiger': 'aanvragen-opa', 'mening-miljard': 'besparen-tafel', 'mening-premie': 'zorg-ontbijt', 'mening-recht': 'huurder-woning',
+  'mening-opvang': 'gezin-opvang', 'mening-brieven': 'huurder-brief', 'mening-zzp': 'zzp-werkplaats', 'mening-doorgeven': 'werkende-loonstrook',
 };
 export const fotoVoorPost = (post) => FOTOS.find((x) => x.id === (FOTO_BIJ[post.id.replace(/-\d{4}$/, '')] || FOTO_BIJ[post.persona])) || null;

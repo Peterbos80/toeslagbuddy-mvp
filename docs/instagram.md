@@ -1,6 +1,6 @@
 # Doorlopend posten op Instagram en Facebook (sinds 28 november 2026)
 
-> **Stand 25 december 2026: er is nog nooit iets geplaatst.** De sleutels van Meta ontbreken, dus de workflow maakt alleen een proefversie en meldt toch ‘geslaagd’. Zodra je de stappen hieronder doet, begint het vanzelf.
+> **Stand 27 december 2026:** Facebook loopt automatisch via IFTTT en heeft **geen sleutel** nodig. Instagram is nog niet gekoppeld.
 
 **Wat er vanzelf gebeurt (na de sleutels)**
 - **Elke week 4 posts om 19:00:** maandag en zaterdag een rekenvoorbeeld van een persona, woensdag een feit of (om de week, in het seizoen) een seizoenspost, vrijdag een uitlegvideo als Reel.
@@ -10,9 +10,11 @@
 
 **Facebook loopt via een feed (sinds 27 december 2026).** Meta laat de eigen app pas openbaar gaan na een verificatie als bedrijf of persoon. Daarom zet `social/render.js` elke dag het bericht van die dag in `https://www.toeslagbuddy.nl/social/facebook.xml` (`social/feed.js`), en plaatst de gratis dienst IFTTT het op de pagina: *RSS Feed → New feed item* en dan *Facebook Pages → Upload a photo from URL*, met `EntryImageUrl` als foto en `EntryTitle` als tekst. Een bericht kost 60 van de 1.000 gratis punten per maand; daarom staan er hoogstens 16 per maand in de feed (de uitlegvideo om de week). Wordt de app later wel openbaar, zet dan de GitHub-variabele `FACEBOOK_DIRECT` op `ja` en schakel IFTTT uit, anders komt alles dubbel.
 
-**Zo weten we dat een bericht echt is opgepikt.** Een item komt pas in de feed als zijn tijdstip voorbij is (05:00 UTC, vlak voor de dagelijkse publicatie); een datum in de toekomst komt nooit voor. Elk bericht heeft een vaste guid en een eigen adres, dus IFTTT plaatst het hoogstens één keer. Elke avond leest `instagram.yml` de laatste berichten op de pagina en vergelijkt die met de feed. Staat een bericht er na zes uur nog niet, dan wordt de run rood; de agents en de dagelijkse sessie zien dat. Eerst kijken op https://ifttt.com/activity. Blijft het stil: dezelfde feed werkt ook in Make.com (gratis).
+**Zo weten we dat een bericht echt is opgepikt.** Een item komt pas in de feed als zijn tijdstip voorbij is (05:00 UTC, vlak voor de dagelijkse publicatie); een datum in de toekomst komt nooit voor. Elk bericht heeft een vaste guid en een eigen adres, dus IFTTT plaatst het hoogstens één keer. Elke avond controleert `instagram.yml` zonder sleutel of elk bericht in de echte feed staat en of de foto binnen 8 seconden op te halen is; zo niet, dan wordt de run rood. Alleen met een werkende `FB_PAGE_TOKEN` vergelijkt hij ook met de pagina zelf. Komt er niets op de pagina terwijl de feed klopt: kijk op https://ifttt.com/activity. Dezelfde feed werkt ook in Make.com (gratis).
 
-**Eenmalig door jou (gratis). Eén sleutel is genoeg: `FB_PAGE_TOKEN`**
+**Zonder sleutel (besluit van de eigenaar, 27 december 2026: niet steeds een nieuwe sleutel).** Vraag de eigenaar niet om `FB_PAGE_TOKEN` te vernieuwen. `instagram.yml` controleert elke avond of elk bericht in de echte feed staat en of de foto op te halen is, en wordt rood als dat niet zo is. Wat we zonder sleutel niet zien: of Facebook het bericht heeft geplaatst en hoeveel volgers er zijn. Dat staat in de app van IFTTT en op de pagina zelf.
+
+**Alleen voor wie later toch rechtstreeks wil plaatsen (Instagram): een sleutel van Meta**
 1. Maak een **Facebook-pagina** "ToeslagBuddy" (✅ 27 december 2026).
 2. Meld je aan als ontwikkelaar op <https://developers.facebook.com/async/registration/>.
 3. Maak een app op <https://developers.facebook.com/apps/creation/>. Kies het gebruik *Manage everything on your Page* en later ook *Manage messaging & content on Instagram*. Koppel geen zakelijke portfolio.
@@ -20,7 +22,7 @@
 5. Verleng het in de Access Token Debugger (*Extend Access Token*), zet het verlengde token terug in de Explorer en vraag `me/accounts` op. Het `access_token` bij de pagina verloopt niet.
 6. Zet dat token in GitHub als secret **`FB_PAGE_TOKEN`**. De nummers van de pagina en van Instagram zoekt `social/meta.js` zelf op.
    - **Let op:** een token vers uit de Graph API Explorer verloopt al na één of twee uur (zo ging het op 27 december 2026 om 18:00 uur mis). Eerst verlengen: plak het in https://developers.facebook.com/tools/debug/accesstoken/ en klik onderaan op *Extend Access Token*. Plak het verlengde token in de Explorer, vraag `me/accounts` op en zet dat hele antwoord in GitHub: `social/meta.js` pakt er het token van de pagina uit. Dat verloopt volgens ervaringen van anderen niet, zolang je je wachtwoord niet wijzigt en beheerder blijft; controleer bij *Expires* of er *Never* staat.
-   - Is het token verlopen, dan staat dat in het dagverslag. Plaatsen via IFTTT gaat gewoon door; alleen de controle valt stil.
+   - Is het token verlopen, dan gaat alles gewoon door via IFTTT. Het dagverslag laat dan zien wat er is klaargezet en wat er hierna komt.
 7. Zet de app op *Live / Published*. Zolang de app in ontwikkeling staat, ziet alleen de eigenaar de berichten. Vraagt Meta om een beoordeling (App Review), dan beslist de eigenaar.
 
 Controleren zonder iets te plaatsen: workflow *Instagram- en Facebook-post van vandaag* → *controle*.
@@ -132,13 +134,13 @@ Bij elke publicatie maakt de site van elke carrousel automatisch een verticale v
   5. Elke dag staat de video van die dag in je TikTok-inbox. Open de app, tik op de melding, plak de tekst en plaats. Dat kost ongeveer 1 minuut.
 - **Zonder API.** Download de video en tekst op `toeslagbuddy.nl/social/` en upload ze met de hand. Dat werkt meteen.
 
-## Toon: scherp op het systeem, netjes voor mensen
+## Toon: een duidelijk standpunt, zakelijk en niet polariserend
 
-Sinds 27 december 2026, op verzoek van de eigenaar: niet te braaf, uitdagend en met een duidelijke mening. Elke week staat er één mening tussen (`social/meningen.js`), als groene poster met het label *Onze mening*. Dezelfde regels gelden voor berichten in `social/extra.json`.
+Op 27 december 2026 vroeg de eigenaar eerst om uitdagender berichten, en zag daarna de eerste teksten ("Den Haag weet dat het stuk is"): niet professioneel, en het mag niet polariseren. Dit is dus de grens. Elke week staat er één bericht met een standpunt tussen (`social/meningen.js`), met een foto en het label *Onze mening*. Dezelfde regels gelden voor `social/extra.json`.
 
-- **Kleur bekennen op de inhoud, niet voor een partij.** Wij staan aan de kant van de mensen die het moeten invullen: toeslag hoort vanzelf te komen, brieven horen leesbaar te zijn, en het stelsel moet eenvoudiger. We noemen geen partij, politicus of ambtenaar en geven geen stemadvies.
-- **Prikken naar boven, nooit naar beneden.** Nooit grappen over mensen met weinig geld, schulden of een uitkering. Geen angst of schaamte.
+- **Eén helder standpunt met een reden.** Wij vinden dat toeslagen eenvoudiger mogen, dat brieven leesbaar moeten zijn en dat niemand geld hoort te missen.
+- **Geen schuldige en geen kampen.** Niet Den Haag, het kabinet, een partij, een politicus of ambtenaren aanwijzen. Geen groepen tegenover elkaar zetten. Geen spot, geen straattaal, geen boze of lachende gezichtjes.
+- **Vraag naar ervaringen of ideeën,** niet naar voor of tegen.
 - **Elk getal en elk citaat klopt letterlijk** en heeft een officiële bron in het bericht. Een schatting heet een schatting, een plan heet een plan.
-- **Altijd iets om te doen.** Eindig met een vraag en met een stap waar de lezer vandaag iets aan heeft.
-- Meten: vergelijk na acht weken bezoek vanuit Facebook en reacties op meningen met die op rekenvoorbeelden. Werkt het niet, dan minder.
-
+- **Altijd iets om te doen** waar de lezer vandaag iets aan heeft. Geen angst of schaamte.
+- Meten: vergelijk na acht weken bezoek vanuit Facebook op deze berichten met dat op rekenvoorbeelden. Werkt het niet, dan minder.

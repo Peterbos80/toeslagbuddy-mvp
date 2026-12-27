@@ -1,7 +1,8 @@
 // Plaatst de post(s) van vandaag uit dist/social/kalender.json op Instagram en
 // Facebook via de officiële Graph API van Meta (Content Publishing).
 //
-// Nodig: één GitHub-secret, FB_PAGE_TOKEN (het token van de Facebook-pagina), zie docs/instagram.md.
+// Facebook heeft geen sleutel nodig: IFTTT leest social/feed.js. FB_PAGE_TOKEN is alleen extra, om
+// op de pagina zelf mee te kijken; verloopt hij, dan gaat alles gewoon door (docs/instagram.md).
 // De nummers van de pagina en het gekoppelde Instagram-account zoekt social/meta.js op.
 // Ontbreekt een kanaal, dan wordt dat kanaal overgeslagen (proef: alleen tonen).
 // Video-posts (type 'video') gaan als Reel; de rest als carrousel/fotobericht.
@@ -12,29 +13,38 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { nietGeplaatst } from './feed.js';
+import { aangeboden, feedFouten, nietGeplaatst } from './feed.js';
 import { API as adres, koppeling, laatsteBerichten, verslag, voorFacebook } from './meta.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = adres();
 const alleenProef = process.argv.includes('--proef');
 const meta = await koppeling();
-for (const regel of verslag(meta)) console.log(regel);
-// Staat alles uit de feed ook echt op de pagina? Zo niet, dan wordt deze run rood. De agents en
+const viaFeed = process.env.FACEBOOK_DIRECT !== 'ja';
+for (const regel of verslag(meta)) console.log(viaFeed ? regel.replace(/^✗ Facebook: (.*)$/, '– Meekijken op de pagina kan niet ($1). Dat is niet nodig: IFTTT plaatst via de feed') : regel);
+// Zonder sleutel: kloppen de feed en de foto's die IFTTT ophaalt? Zo niet, dan wordt deze run rood.
+async function controleerFeed() {
+  for (const b of aangeboden(kalender)) console.log(`– aangeboden aan IFTTT op ${b.tijd.slice(0, 10)}: ${b.tekst}`);
+  const mis = await feedFouten(kalender, { url: 'https://www.toeslagbuddy.nl' });
+  for (const m of mis) console.log(`✗ Facebook-feed: ${m}`);
+  if (mis.length) process.exitCode = 1; else console.log("✓ Facebook-feed: berichten en foto's zijn op te halen");
+}
+// Met een werkende sleutel ook: staat alles uit de feed echt op de pagina? Zo niet, dan wordt deze run rood. De agents en
 // de dagelijkse sessie zien dat, zodat een stille storing bij de koppeldienst niet blijft liggen.
 const kalender = JSON.parse(readFileSync(join(ROOT, 'dist/social/kalender.json'), 'utf8'));
 async function controleerFacebook() {
   if (!meta.pagina || process.env.FACEBOOK_DIRECT === 'ja') return;
   const b = await laatsteBerichten(meta.pagina).catch((e) => (console.log(`! Berichten lezen lukt niet: ${e.message}`), null));
-  if (!b) { process.exitCode = 1; return; }
+  if (!b) return;
   console.log(`– ${b.length} bericht(en) op de pagina`);
   for (const x of b) console.log(`– ${x.tijd} | foto: ${x.foto ? 'ja' : 'nee'} | ${x.regels} alinea's | openbaar: ${x.openbaar ? 'ja' : 'nee'} | ${x.tekst}`);
   const mist = nietGeplaatst(kalender, b);
   for (const p of mist) console.log(`✗ Facebook: "${p.id}" van ${p.datum} staat in de feed maar niet op de pagina. Kijk op https://ifttt.com/activity`);
   if (mist.length) process.exitCode = 1;
 }
+if (viaFeed) await controleerFeed();
 await controleerFacebook();
-if (process.argv.includes('--controle')) process.exit(meta.fout ? 1 : process.exitCode || 0);
+if (process.argv.includes('--controle')) process.exit(meta.fout && !viaFeed ? 1 : process.exitCode || 0);
 const metInstagram = !!meta.instagram && !alleenProef;
 // Zolang de app bij Meta niet openbaar is, ziet alleen de eigenaar wat we zo plaatsen. Daarom
 // loopt Facebook via de feed (social/feed.js) en pas met FACEBOOK_DIRECT=ja rechtstreeks.

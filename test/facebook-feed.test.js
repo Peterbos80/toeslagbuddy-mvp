@@ -4,19 +4,19 @@ import { readFileSync } from 'node:fs';
 import { kalender } from '../social/content.js';
 import { fotoVoorPost } from '../social/foto-bij.js';
 import { MENINGEN } from '../social/meningen.js';
-import { facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, nietGeplaatst, PER_MAAND } from '../social/feed.js';
+import { feedFouten, facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, nietGeplaatst, PER_MAAND } from '../social/feed.js';
 
 const url = 'https://www.toeslagbuddy.nl';
 const posts = kalender('2026-10-05', { van: '2026-12-21', tot: '2027-06-30', url });
 
 test('Facebook-feed: alleen berichten sinds de start en tot en met vandaag, nieuwste eerst, elk maar één keer', () => {
   const ids = (nu) => [...facebookFeed(posts, { url, nu: Date.parse(nu) }).matchAll(/<guid[^>]*>([^<]+)</g)].map((m) => m[1]);
-  const proef = 'flex-2-2026-12-28', deadline = 'seizoen-31december-2026-2026-12-30-b', boete = 'mening-boete-2027-01-02';
+  const proef = 'flex-2-2026-12-28', deadline = 'seizoen-31december-2026-2026-12-30-b', vanzelf = 'mening-vanzelf-2027-01-02';
   assert.deepEqual(ids('2026-12-26T12:00:00Z'), []);
   assert.deepEqual(ids('2026-12-27T16:50:00Z'), [proef], 'de proef: het bericht van maandag staat er een dag eerder in');
   assert.deepEqual(ids('2026-12-27T18:10:00Z'), [deadline, proef], 'de deadline van 31 december ook');
-  assert.deepEqual(ids('2026-12-30T12:00:00Z'), [boete, deadline, proef], 'en ze komen niet nog een keer');
-  assert.deepEqual(ids('2027-01-01T04:59:00Z'), [boete, deadline, proef], 'nog niet: het tijdstip ligt in de toekomst');
+  assert.deepEqual(ids('2026-12-30T12:00:00Z'), [vanzelf, deadline, proef], 'en ze komen niet nog een keer');
+  assert.deepEqual(ids('2027-01-01T04:59:00Z'), [vanzelf, deadline, proef], 'nog niet: het tijdstip ligt in de toekomst');
   assert.equal(ids('2027-01-01T05:15:00Z')[0], 'video-toeslagen-2027-01-01', 'wel bij de dagelijkse publicatie');
   const nu = Date.parse('2027-02-01T05:15:00Z');
   const xml = facebookFeed(posts, { url, nu });
@@ -48,7 +48,7 @@ test('Facebook-feed: elk bericht heeft een adres en een beeld, zonder Swipe of b
 
 test('Facebook: een bericht dat na zes uur niet op de pagina staat, valt op', () => {
   const nu = (t) => Date.parse(t);
-  const ids = (l) => l.map((p) => p.id).filter((id) => id !== 'mening-boete'); // die ging op 30 december
+  const ids = (l) => l.map((p) => p.id).filter((id) => id !== 'mening-vanzelf'); // die ging op 30 december
   assert.deepEqual(ids(nietGeplaatst(posts, [], nu('2027-01-01T08:00:00Z'))).includes('video-toeslagen'), false, 'binnen de marge nog geen alarm');
   assert.deepEqual(ids(nietGeplaatst(posts, [], nu('2027-01-01T17:00:00Z'))), ['video-toeslagen']);
   const p = posts.find((x) => x.id === 'video-toeslagen' && x.datum === '2027-01-01');
@@ -68,15 +68,35 @@ test('Facebook-beeld: tekst blijft ruim binnen het deel dat Facebook altijd laat
 test('meningen: elke week één, herkenbaar als mening, met bron bij elk getal en zonder partij of persoon', () => {
   const alle = kalender('2026-10-05', { van: '2027-01-01', tot: '2027-04-30', url });
   const m = alle.filter((p) => p.type === 'mening');
-  assert.equal(m[0].id, 'mening-boete');
+  assert.equal(m[0].id, 'mening-vanzelf');
   assert.ok(m.length >= 16 && m.length <= 18, `${m.length} in 17 weken`);
   assert.equal(new Set(m.slice(0, MENINGEN.length).map((p) => p.id)).size, MENINGEN.length, 'pas herhalen als alles is geweest');
   for (const p of MENINGEN) {
     assert.equal(p.slides[0].label, 'Onze mening');
     assert.match(p.caption, /Onze mening: /, p.id);
-    if (/miljard|680\.000|1 op de|‘niet op korte/.test(p.caption)) assert.match(p.caption, /\nBron: /, p.id);
+    if (/miljard|680\.000|4,6 miljoen|1 op de|‘niet op korte/.test(p.caption)) assert.match(p.caption, /\nBron: /, p.id);
     if (/680\.000|miljard/.test(p.caption)) assert.match(p.caption, /naar schatting/i, p.id);
-    assert.doesNotMatch(p.caption, /\b(VVD|PVV|CDA|D66|GroenLinks|PvdA|SP|BBB|NSC|FvD|JA21|Volt|DENK|ChristenUnie|SGP)\b|minister |ambtenaren/, p.id);
+    if (/plan/i.test(p.slides[0].titel)) assert.match(p.caption, /moeten nog instemmen/, p.id);
+    // Zakelijk en niet polariserend (verzoek van de eigenaar, 27 december 2026)
+    const alles = [p.caption, ...p.slides.flatMap((d) => [d.titel, d.sub || '', ...(d.lijst || [])])].join('\n');
+    assert.doesNotMatch(alles, /\b(VVD|PVV|CDA|D66|GroenLinks|PvdA|SP|BBB|NSC|FvD|JA21|Volt|DENK|ChristenUnie|SGP)\b|minister|ambtena|Den Haag|kabinet|politiek|links, rechts/i, p.id);
+    assert.doesNotMatch(alles, /\bstuk\b|kapot|straf|boete|schuld|belachelijk|schande|eens of oneens|voor of tegen|afschaffen|\p{Extended_Pictographic}(?<!👇|👉)/iu, p.id);
+    assert.ok(fotoVoorPost(p), `${p.id} heeft een foto`);
     assert.ok(p.slides[0].titel.length <= 66, p.id);
   }
+});
+
+test('feed: zonder sleutel van Meta controleren of IFTTT elk bericht en elke foto kan ophalen', async () => {
+  const posts = kalender('2026-10-05', { van: '2026-12-28', tot: '2027-01-10', url }), nu = Date.parse('2027-01-04T17:00:00Z');
+  const xml = facebookFeed(posts, { url, nu }), jpg = { ok: true, headers: new Headers({ 'content-type': 'image/jpeg' }) };
+  const haal = (feed, foto = () => jpg) => async (u) => (/\.xml$/.test(u) ? { ok: true, text: async () => feed } : foto(u));
+  assert.deepEqual(await feedFouten(posts, { url, nu, haal: haal(xml) }), []);
+  assert.match((await feedFouten(posts, { url, nu, haal: haal('<rss/>') }))[0], /staat niet in de feed/);
+  assert.match((await feedFouten(posts, { url, nu, haal: haal(xml, () => ({ ok: false, status: 404 })) }))[0], /foto van .* niet op te halen/);
+  assert.deepEqual(await feedFouten(posts, { url, nu, haal: async () => { throw new Error('traag'); } }), ['de feed is niet te openen (geen antwoord binnen 8 seconden)']);
+});
+
+test('toon: ook de berichten van de wekelijkse agent zijn zakelijk en wijzen geen schuldige aan', () => {
+  const extra = JSON.parse(readFileSync(new URL('../social/extra.json', import.meta.url), 'utf8'));
+  for (const p of extra) assert.doesNotMatch(JSON.stringify(p), /\b(VVD|PVV|CDA|D66|GroenLinks|PvdA|BBB|NSC|FvD|JA21|ChristenUnie|SGP)\b|Den Haag|kapot|belachelijk|schande/i, p.id);
 });

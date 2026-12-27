@@ -85,5 +85,9 @@ test('verslag: de Facebook-pagina staat erin, ook als er iets ontbreekt of niet 
   assert.match(v.html, /Facebook-pagina<\/h2>/);
   assert.deepEqual(facebookRegels(null), ['Nog niet gekoppeld.']);
   const stuk = await facebookStand({ env: { FB_PAGE_TOKEN: 'EAA' + 'x'.repeat(40) }, haal: async () => ({ ok: false, status: 400, json: async () => ({ error: { code: 190, message: 'verlopen' } }) }), start: '2026-10-05', url: 'x' });
-  assert.match(facebookRegels(stuk)[0], /niet te lezen: de sleutel is verlopen/);
+  // Verlopen of geen sleutel: het verslag gaat gewoon door op basis van de feed, zonder iets van de eigenaar te vragen
+  const kl = facebookRegels(await facebookStand({ env: {}, nu: new Date('2027-01-02T15:00:00Z'), start: '2026-10-05', url: 'x' }));
+  assert.match(kl[0], /^Klaargezet op 1 jan, IFTTT plaatst het vanzelf: Op welke toeslagen/);
+  assert.match(kl.at(-1), /^Hierna, op 4 jan: /);
+  assert.doesNotMatch([...facebookRegels(stuk), ...kl].join(' '), /sleutel|niet te lezen/);
 });
