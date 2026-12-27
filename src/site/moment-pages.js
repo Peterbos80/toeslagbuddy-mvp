@@ -93,14 +93,27 @@ ${betaaldataBlok()}
 <li><strong>Klopt het nog steeds niet?</strong> Bel gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>.</li>
 </ol>
 <p><a class="knop-licht" href="/#check">Reken na hoeveel je hoort te krijgen</a> <a class="knop-licht" href="/brief-uitleggen/">Brief gekregen? Laat hem uitleggen</a></p>
+<h2 id="ander-bedrag">Waarom is je toeslag van januari anders?</h2>
+<p>Je krijgt de toeslag van januari al in december. Het bedrag is bijna altijd anders dan de maand ervoor. Dat komt door twee dingen:</p>
+<ul>
+<li><strong>Nieuwe bedragen.</strong> In 2027 krijgen de meeste mensen iets meer zorgtoeslag en kindgebonden budget. De huurtoeslag blijft voor de meeste mensen ongeveer gelijk. <a href="/toeslagen-2027/">Bekijk alle veranderingen</a>.</li>
+<li><strong>Een geschat inkomen.</strong> Dienst Toeslagen weet nog niet wat je in 2027 verdient. Ze nemen het inkomen dat je over 2026 doorgaf, of anders gegevens uit 2025. Daar tellen ze iets bij op, omdat lonen en uitkeringen meestal stijgen.</li>
+</ul>
+<p>Controleer de schatting, dan hoef je later niets terug te betalen:</p>
+<ol>
+<li>Kijk in Mijn toeslagen bij ‘Meldingen’ met welk inkomen ze rekenen.</li>
+<li>Vergelijk dat met je loonstrook of uitkering van januari. <a href="/toetsingsinkomen/">Reken je jaarinkomen uit</a>.</li>
+<li>Klopt het niet? Geef een betere schatting door, liever iets te hoog dan te laag. Binnen 5 weken krijg je een nieuwe berekening.</li>
+</ol>
 <h2>En kinderbijslag?</h2>
 <p>Kinderbijslag komt van de SVB, niet van Dienst Toeslagen. Je krijgt het na afloop van elk kwartaal: begin januari, april, juli en oktober. De precieze dag staat op <a href="https://www.svb.nl/nl/kinderbijslag" rel="noopener">svb.nl</a>. <a href="/kinderbijslag-berekenen/">Bereken je kinderbijslag</a>.</p>
 <h2>Nog geen toeslag?</h2>
 <p>Je kunt zorgtoeslag, huurtoeslag en kindgebonden budget tot en met 31 december van het jaar erna aanvragen. <a href="/toeslagen-aanvragen/#terug">Bekijk de uiterste data</a>.</p>
-${bron([['Dienst Toeslagen, betaaldatums', BETAALDATA.bron], ['Dienst Toeslagen, te weinig of geen toeslag', `${BD}/waarom-heb-ik-te-weinig-of-geen-toeslag-deze-maand`]])}`,
+${bron([['Dienst Toeslagen, betaaldatums', BETAALDATA.bron], ['Dienst Toeslagen, te weinig of geen toeslag', `${BD}/waarom-heb-ik-te-weinig-of-geen-toeslag-deze-maand`], ['Dienst Toeslagen, met welk inkomen berekenen we je toeslag', `${BD}/hoe-wordt-inkomen-toeslagen-nieuwe-jaar-geschat`], ['Dienst Toeslagen, wat verandert er in 2027', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027']])}`,
     faq: [
       ['Wanneer wordt zorgtoeslag uitbetaald?', `Rond de 20e van elke maand, voor de maand erna. ${BETAALDATA.data.slice(0, 3).map((x) => `${dagNaam(x.datum)} voor ${maandNaam(x.voor)}`).join(', ')}.`.replace(/, ([^,]*)$/, ' en $1')],
       ['Wanneer wordt de toeslag van januari betaald?', `In december. Je krijgt toeslag altijd vooraf: rond de 20e van de maand, voor de maand erna. ${eerstvolgende()}`],
+      ['Waarom is mijn toeslag van januari anders dan die van december?', 'Op 1 januari gelden er nieuwe bedragen. En Dienst Toeslagen rekent met een schatting van je inkomen voor het nieuwe jaar. Controleer die schatting in Mijn toeslagen, bij Meldingen. Klopt hij niet, geef dan zelf een betere door. Je krijgt binnen 5 weken een nieuwe berekening.'],
       ['Hoe laat staat mijn toeslag op mijn rekening?', 'Uiterlijk om 24.00 uur op de betaaldag. Het precieze tijdstip hangt af van je bank.'],
       ['Waarom heb ik deze maand minder toeslag gekregen?', 'Meestal omdat er iets is veranderd, zoals je inkomen of wie er bij je woont. Dienst Toeslagen rekent dan het hele jaar opnieuw uit en verdeelt wat er overblijft over de resterende maanden. In Mijn toeslagen zie je bij Meldingen wat er is veranderd.'],
       ['Worden huurtoeslag en zorgtoeslag op dezelfde dag betaald?', 'Ja, alle toeslagen hebben dezelfde betaaldag. Ze kunnen wel op verschillende momenten van die dag binnenkomen.'],

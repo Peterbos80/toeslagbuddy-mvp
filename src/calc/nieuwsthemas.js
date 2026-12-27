@@ -129,6 +129,14 @@ export const THEMAS = [
   { id: 'herstel', stil: true, bereik: 1, geld: 3, woorden: /toeslag(en)?-?affaire|toeslagenschandaal|toeslagen-?compensatie|gedupeerde ouder|gedupeerd.*toeslag|toeslag.*gedupeerd|hersteloperatie|toeslagenouder/i, kop: 'Toeslagenaffaire',
     check: ['/toeslag-terugbetalen/#affaire', 'Hulp voor gedupeerde ouders'] },
   {
+    id: 'eerste-betaling', bereik: 3, geld: 2, van: '2026-12-18', tot: '2027-01-31',
+    woorden: /(?=.*toeslag)(?=.*(eerste\s+(\w+\s+)?(toeslag|betaling)|toeslag\w*\s+(van|voor|in)\s+januari|komen?\s+(er\s+)?binnen|op\s+(je|de|uw)\s+rekening|(ander|lager|hoger)\s+bedrag|bedrag\w*\s+(kan|is|zijn)\s+anders))/i,
+    kop: 'Je eerste toeslag voor 2027 is vaak een ander bedrag', wie: 'Je krijgt toeslag, en zag in december een ander bedrag dan je gewend bent',
+    wat: 'Er gelden nieuwe bedragen, en Dienst Toeslagen schat je inkomen voor 2027. Klopt die schatting niet, dan krijg je te veel of te weinig.',
+    doen: ['Kijk in Mijn toeslagen bij Meldingen met welk inkomen ze rekenen.', 'Vergelijk dat met je loonstrook of uitkering van januari.', 'Klopt het niet? Geef een betere schatting door, liever iets te hoog.'],
+    check: ['/uitbetaaldatum-toeslagen/#ander-bedrag', 'Waarom is mijn bedrag anders?'], bron: ['Dienst Toeslagen: met welk inkomen berekenen we je toeslag?', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/hoe-wordt-inkomen-toeslagen-nieuwe-jaar-geschat'],
+  },
+  {
     id: 'bedragen', bereik: 3, geld: 2, van: '2026-11-01', tot: '2027-02-28',
     woorden: /toeslag|kindgebonden|kinderbijslag/i,
     kop: 'De toeslagen van 2027 zijn bekend', wie: 'Je krijgt toeslag, of misschien heb je er recht op',

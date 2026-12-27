@@ -172,7 +172,7 @@ ${bron([[`Belastingdienst: toeslagen ${J}`, `https://www.belastingdienst.nl/wps/
     faq: [
       [`Hoeveel zorgtoeslag krijg ik met een inkomen van € 30.000 in ${J}?`, `Woon je alleen, dan is het ongeveer ${maand(reken({ partner: false }, 30000).zorgtoeslag)} per maand. Met een toeslagpartner en samen € 30.000 is het ongeveer ${maand(reken({ partner: true }, 30000).zorgtoeslag)} per maand.`],
       ['Is dit mijn bruto of netto inkomen?', 'Bruto per jaar, met vakantiegeld. Officieel heet het je toetsingsinkomen. Heb je een toeslagpartner, dan tel je jullie inkomens op.'],
-      ['Waarom krijg ik een ander bedrag?', 'De tabel gaat uit van een huur van € 700 en weinig spaargeld. Bij jou kan dat anders zijn. Vul je eigen gegevens in bij de ToeslagenRadar of een rekenhulp.'],
+      ['Waarom staat er in de tabel iets anders dan bij mijn eigen berekening?', 'De tabel gaat uit van een huur van € 700 en weinig spaargeld. Bij jou kan dat anders zijn. Vul je eigen gegevens in bij de ToeslagenRadar of een rekenhulp.'],
     ],
   },
 ];

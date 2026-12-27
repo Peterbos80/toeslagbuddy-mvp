@@ -75,6 +75,12 @@ const UITDRUKKINGEN = [
   [/\b(rekening|warmte|energie|gas|stroom)\b.{0,40}\bniet\b.{0,20}\bbetalen\b/, 'betalingsregeling afgesloten energie rekening betalen noodfonds'],
   [/\bstroom\b.{0,30}\b(beschikbaar|piek|piekuren)\b/, 'piekuren vergoeding laadpaal'],
   [/\bmag ik (sparen|hebben)\b/, 'vermogensgrens vermogen'],
+  // Los geschreven: 'kinder bijslag', 'zorg toeslag'
+  [/\bkinder bijslag\b/, 'kinderbijslag kinderbijslag'],
+  [/\bzorg toeslag\b/, 'zorgtoeslag'],
+  [/\bhuur toeslag\b/, 'huurtoeslag'],
+  [/\bkinder ?opvang toeslag\b/, 'kinderopvangtoeslag'],
+  [/\b(ander|lager)\b.{0,8}\bbedrag\b/, 'anders januari december minder toeslag gekregen'],
 ];
 
 export function normaliseer(t) {
