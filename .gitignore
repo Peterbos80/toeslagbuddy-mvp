@@ -14,3 +14,6 @@ uit-jager/
 data/behoefte.json
 data/beoordelingen.json
 supabase/functions/agents/code/
+
+# Tijdelijke controlescripts in de hoofdmap
+/.*.mjs
