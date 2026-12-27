@@ -216,10 +216,9 @@ export default {
     bijgewerkt: (jaar) => `✓ Bijgewerkt voor ${jaar}`,
     vertrouwenLabel: 'Waarom ToeslagBuddy',
     vertrouwen: (jaar) => ['Gratis', 'Anoniem, zonder DigiD', 'Gegevens blijven op je telefoon', `Gebaseerd op de officiële regels ${jaar}`],
-    accent: 'recht',
     snelcheck: {
       kop: 'Snelcheck',
-      sub: '3 vragen · 20 seconden · niets typen',
+      sub: 'Twintig seconden, niets typen',
       partner: 'Woon je samen met een partner?',
       inkomen: (p) => (p ? 'Wat verdienen jullie samen per jaar, vóór belasting?' : 'Wat verdien je per jaar, vóór belasting?'),
       klassen: ['Tot € 25.000', '€ 25.000 – € 35.000', '€ 35.000 – € 50.000', 'Meer dan € 50.000'],
@@ -236,6 +235,8 @@ export default {
       voet: 'Een eerste inschatting. Spaargeld en je precieze huur tellen ook mee: dat vraagt de check hieronder.',
     },
     startCheck: 'Of doe meteen de volledige check (2 minuten)',
+    checkKop: 'Reken precies uit wat je krijgt',
+    checkTekst: 'In vier korte stappen, met al je toeslagen in één overzicht. Je ziet meteen wat je daarna moet doen.',
     snelLabel: 'Snel naar',
     snelKies: 'Of kies:',
     snel: [

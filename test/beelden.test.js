@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { BEELDEN, MATEN, beeldBlok, beeldHtml, beeldSchema, beeldVoorPagina, bestandVan } from '../src/site/beelden.js';
 import { FOTOS, fotoKop, fotoOg, fotoRij, fotoSchema } from '../src/site/fotos.js';
-import { uitsnede, VORMEN } from '../scripts/foto-ophalen.js';
+import { uitsnede, VORMEN, VORMEN_BREED } from '../scripts/foto-ophalen.js';
 import { verouderd } from '../scripts/beelden.js';
 import { beeldScore, zwakBeeld } from '../agents/taken/vindbaar.js';
 
@@ -72,6 +72,7 @@ test('foto op de site: met alt-tekst, in alle maten en licht genoeg; AI staat in
     for (const [eind, , , soort] of VORMEN) assert.ok(er(`public/foto/${f.bestand}${eind}.${soort === 'jpeg' ? 'jpg' : 'webp'}`), f.bestand + eind);
     assert.ok(statSync(new URL(`../public/foto/${f.bestand}.webp`, import.meta.url)).size < 130_000, `${f.bestand} is te zwaar`);
     assert.ok(statSync(new URL(`../public/foto/${f.bestand}-klein.webp`, import.meta.url)).size < 45_000, `${f.bestand}-klein is te zwaar`);
+    if (f.breed) for (const [eind] of VORMEN_BREED) assert.ok(er(`public/foto/${f.bestand}${eind}.webp`) && pagina('/').includes(`/foto/${f.bestand}${eind}.webp`), f.bestand + eind);
     for (const p of f.paginas) {
       const h = pagina(p);
       assert.ok(h.includes(`/foto/${f.bestand}.webp`) && h.includes(`alt="${f.alt}"`), p);
@@ -80,6 +81,7 @@ test('foto op de site: met alt-tekst, in alle maten en licht genoeg; AI staat in
     }
     assert.match(fotoSchema(f, 'https://x.nl', '/a/').primaryImageOfPage.digitalSourceType, /trainedAlgorithmicMedia/);
   }
+  assert.equal(FOTOS.filter((f) => f.breed).length, 1, 'precies één brede foto bovenaan de startpagina');
   assert.doesNotMatch(zichtbaar(pagina('/')), /gemaakt met AI/);
   assert.match(pagina('/disclaimer/'), /id="fotos">De foto’s van mensen[^<]*gemaakt met AI\. Deze mensen bestaan niet/);
   assert.equal(fotoKop('/bestaat-niet/'), '');

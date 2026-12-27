@@ -18,6 +18,9 @@ export function uitsnede(W, H, b, h, [mx, my] = [0.5, 0.5]) {
 }
 export const VORMEN = [['', 960, 640, 'webp', 0.76], ['-midden', 720, 480, 'webp', 0.74], ['-klein', 330, 220, 'webp', 0.74], ['-delen', 1200, 675, 'jpeg', 0.86], ['-staand', 1080, 1350, 'jpeg', 0.86]];
 
+// Alleen voor een foto met "breed": true (de startpagina): over de volle breedte, en een lagere voor de telefoon
+export const VORMEN_BREED = [['-breed', 1536, 640, 'webp', 0.72], ['-breed-klein', 720, 352, 'webp', 0.62]];
+
 async function main() {
   const [map, vlag, vel] = process.argv.slice(2);
   if (!map || !existsSync(map)) { console.log('✗ Geef de map met foto’s op'); process.exit(1); }
@@ -36,7 +39,7 @@ async function main() {
     for (const o of lijst.filter((x) => x.gekozen)) {
       const bron = join(map, `${o.id}-${o.gekozen}.jpg`);
       if (!existsSync(bron)) { console.log(`– ${o.id}: niet in de map, de foto op de site blijft staan`); continue; }
-      for (const [eind, b, h, soort, q] of VORMEN) {
+      for (const [eind, b, h, soort, q] of o.breed ? [...VORMEN, ...VORMEN_BREED] : VORMEN) {
         const maat = await p.evaluate(async ([src, wazig, licht]) => { const i = new Image(); i.src = src; await i.decode();
           // Onleesbare letters op een scherm of papier: dat vlak wordt wazig
           const c = Object.assign(document.createElement('canvas'), { width: i.naturalWidth, height: i.naturalHeight }), x = c.getContext('2d'); x.drawImage(i, 0, 0);
@@ -47,7 +50,7 @@ async function main() {
             x.putImageData(d, 0, 0); }
           window.foto = c; return [c.width, c.height]; }, [data(bron), o.wazig || [], o.licht || 1]);
         const [vx, vy, vb, vh] = o.vak || [0, 0, ...maat];
-        const u = uitsnede(vb, vh, b, h, o.midden); u.x += vx; u.y += vy;
+        const u = uitsnede(vb, vh, b, h, (eind.startsWith('-breed') && o.middenBreed) || o.midden); u.x += vx; u.y += vy;
         const uit = await p.evaluate(([b, h, u, soort, q]) => { const c = Object.assign(document.createElement('canvas'), { width: b, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(window.foto, u.x, u.y, u.w, u.h, 0, 0, b, h); return c.toDataURL(`image/${soort}`, q).split(',')[1]; }, [b, h, u, soort, q]);
         writeFileSync(join(UIT, `${o.bestand}${eind}.${soort === 'jpeg' ? 'jpg' : 'webp'}`), Buffer.from(uit, 'base64'));
       }

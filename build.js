@@ -23,11 +23,11 @@ import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.j
 import { kinderopvangWidget } from './src/site/organisaties.js';
 import { metTerugval } from './src/site/css-terugval.js';
 import { BB_PAGINAS, bbStappen } from './src/site/briefbuddy-blok.js';
-import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stappen.js';
+import { STAP_OP, stappenbalk } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
-import { speeltNuHome, missieHome } from './src/site/kansen-pages.js';
-import { naarRadar, radarHome } from './src/site/radar-pages.js';
-import { fotoKop, fotoRij } from './src/site/fotos.js';
+import { naarRadar } from './src/site/radar-pages.js';
+import { FOTOS, fotoKop, fotoRij } from './src/site/fotos.js';
+import { tafelFoto, stappenHome } from './src/site/thuis.js';
 import { beeldVoorPagina, bestandVan } from './src/site/beelden.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
@@ -156,7 +156,7 @@ function snelcheckHtml(taal) {
 <form>
 <fieldset><legend><span class="sc-nr">1</span> ${T.partner}</legend><div class="sc-rij">${keuze('partner', 'ja', F.ja)}${keuze('partner', 'nee', F.nee)}</div></fieldset>
 <fieldset><legend><span class="sc-nr">2</span> <span data-sc-inkomen>${T.inkomen(false)}</span></legend><div class="sc-rij sc-klassen">${T.klassen.map((k, i) => keuze('klasse', i, k)).join('')}</div></fieldset>
-<fieldset><legend><span class="sc-nr">3</span> ${T.situatie}</legend><div class="sc-rij">${keuze('huurt', 'ja', T.huurt, 'checkbox')}${keuze('kinderen', 'ja', T.kinderen, 'checkbox')}<span data-sc-opvang hidden>${keuze('opvang', 'ja', T.opvang, 'checkbox')}</span></div></fieldset>
+<fieldset><legend><span class="sc-nr">3</span> <span>${T.situatie}</span></legend><div class="sc-rij">${keuze('huurt', 'ja', T.huurt, 'checkbox')}${keuze('kinderen', 'ja', T.kinderen, 'checkbox')}<span data-sc-opvang hidden>${keuze('opvang', 'ja', T.opvang, 'checkbox')}</span></div></fieldset>
 </form>
 </div>
 <div class="sc-uitkomst" aria-live="polite" data-sc-uitkomst><p class="sc-leeg">${T.leeg}</p></div>
@@ -222,23 +222,6 @@ function doorverwijzing(van, naar, versie) {
     ? { slug: van, taal: 'en', title: 'This page has moved', description: 'This page has moved to a new address on ToeslagBuddy.', h1: 'Moved', versie, noindex: true, zonderHulp: true }
     : { slug: van, title: 'Deze pagina is verhuisd', description: 'Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.', h1: 'Verhuisd', versie, noindex: true, zonderHulp: true }, html);
   return pagina.replace(/(<link rel="canonical"[^>]*>)/, `$1\n<meta http-equiv="refresh" content="0; url=${naar}">`);
-}
-
-// Startpagina: de drie stappen, Mijn Buddy en wie er nog meer iets aan heeft
-function onderdelenHtml() {
-  const o = (klasse, url, ico, titel, tekst, meer) =>
-    `<a class="onderdeel o-${klasse}" href="${url}"><span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
-  return `${speeltNuHome(speeltNu)}
-${stappenHome()}
-<section class="onderdelen" aria-labelledby="onderdelen-kop">
-<h2 id="onderdelen-kop">Help je iemand anders?</h2>
-<div class="onderdelen-raster">
-${o('familie', '/familie/', 'zorg', 'Je ouders of je partner', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.', 'Naar ouders en zorg')}
-${o('pro', '/hulpverleners/', 'koffer', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: zie in een minuut of je cliënt geld mist of straks moet terugbetalen.', 'Controleer een cliënt')}
-</div>
-${uitlegVideo('toeslagen')}
-</section>
-${missieHome}`;
 }
 
 // Verdienen, eerlijk: een partnerblok op de informatiepagina waar het bij het
@@ -331,6 +314,25 @@ function leesOok(page) {
 // Uitlegvideo bovenaan de pagina van het onderwerp (scripts/video/uitleg-scenes.js)
 const VIDEO_OP = { '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoeslag' };
 
+// Bovenaan een pagina met een rekenhulp: waarom je dit kunt vertrouwen
+const vertrouwenHtml = (page, S) => (page.calc ? `<ul class="vertrouwen" aria-label="${S.vertrouwenLabel}">
+${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag', ...(KGB_JAAR === NIEUWSTE_JAAR ? ['kindgebondenBudget'] : [])].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} ${page.taal === 'en' ? 'and' : 'en'} ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
+</ul>${page.score ? scoreRegel(page.score, config.reviews.minimum) : ''}` : '');
+const voorlees = (S) => `<button type="button" class="voorlees" hidden aria-pressed="false" data-stop="${S.stopLezen}">${S.leesVoor}</button>`;
+// Situaties die al een foto hebben, staan niet nog een keer als knopje
+const snelHtml = (S) => `<nav class="snel" aria-label="${S.snelLabel}"><span>${S.snelKies}</span> ${S.snel.filter(([u]) => !FOTOS.some((f) => f.start?.[1] === u)).map(([u, n]) => `<a href="${u}">${n}</a>`).join(' ')}</nav>`;
+
+// Startpagina: de vraag, de foto van de keukentafel en de Snelcheck die erop ligt
+const heroThuis = (page, S) => `<div class="hero hero-thuis">
+<div class="hero-tekst"><h1>${esc(page.h1)}</h1>
+<p class="intro">${esc(page.intro)}</p></div>
+${tafelFoto(page.taal)}
+<div class="hero-check">${snelcheckHtml(page.taal)}</div>
+<div class="hero-meer">${vertrouwenHtml(page, S)}
+<p class="hero-knoppen"><a href="#check">${S.startCheck}</a></p>
+${page.taal === 'nl' ? '' : snelHtml(S)}${voorlees(S)}</div>
+</div>`;
+
 const beoordelingen = leesBeoordelingen();
 const sitemap = [];
 for (const page of pages) {
@@ -343,28 +345,23 @@ for (const page of pages) {
   const body = page.body({ config, beoordelingen, lokaal: lokaalInfo, themas: speeltNu, bronnen: page.bronnen ? bronnenHtml() : '' });
   const foto = page.taal === 'nl' ? fotoKop(page.slug) : '';
   const html = `
-<div class="hero">
-<div class="hero-deco" aria-hidden="true"><span class="munt"></span><span class="munt"></span><span class="munt"></span><span class="munt"></span></div>
-<div class="hero-grid${home ? ' hero-home' : foto ? ' hero-foto' : ''}"><div${home ? ' class="hero-tekst"' : ''}>
+${home ? heroThuis(page, S) : `<div class="hero">
+<div class="hero-grid${foto ? ' hero-foto' : ''}"><div>
 ${page.calc ? `<span class="bijgewerkt">${S.bijgewerkt(NIEUWSTE_JAAR)}</span>` : ''}
-<h1>${home ? esc(page.h1).replace(S.accent, `<span class="accent">${S.accent}</span>`) : esc(page.h1)}</h1>
+<h1>${esc(page.h1)}</h1>
 <p class="intro">${esc(page.intro)}</p>
-${home ? `</div>\n<div class="hero-check">${snelcheckHtml(page.taal)}</div>\n<div class="hero-meer">` : ''}
-${page.calc ? `<ul class="vertrouwen" aria-label="${S.vertrouwenLabel}">
-${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag', ...(KGB_JAAR === NIEUWSTE_JAAR ? ['kindgebondenBudget'] : [])].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} ${page.taal === 'en' ? 'and' : 'en'} ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
-</ul>${page.score ? scoreRegel(page.score, config.reviews.minimum) : ''}` : ''}
-${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startCheck} ↓</a></p>
-<nav class="snel" aria-label="${S.snelLabel}"><span>${S.snelKies}</span> ${S.snel.map(([u, n]) => `<a href="${u}">${n}</a>`).join(' ')}</nav>` : ''}
-<button type="button" class="voorlees" hidden aria-pressed="false" data-stop="${S.stopLezen}">${S.leesVoor}</button>
+${vertrouwenHtml(page, S)}
+${voorlees(S)}
 </div>${foto}
 </div>
-</div>
-${home && page.taal === 'nl' ? `${fotoRij()}<div class="wrap-breed">${radarHome}</div>${verschilHome()}` : ''}
+</div>`}
+${home && page.taal === 'nl' ? `${fotoRij(snelHtml(S))}${stappenHome()}` : ''}
 <div class="raster${page.zonderZij ? ' raster-breed' : ''}${home && page.zonderZij ? ' raster-thuis' : ''}">
 <div class="inhoud">
+${home ? `<div class="check-band"><h2>${S.checkKop}</h2><p>${S.checkTekst}</p>` : ''}
 ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${forms[page.calc](page.taal)}\n</section>` : ''}
+${home ? '</div>' : ''}
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
-${home && page.taal === 'nl' ? onderdelenHtml() : ''}
 ${advertentie('slotInhoud', page)}
 ${page.taal === 'nl' && page.slug in STAP_OP ? stappenbalk(STAP_OP[page.slug]) : page.slug in BB_PAGINAS ? bbStappen(BB_PAGINAS[page.slug]) : ''}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}

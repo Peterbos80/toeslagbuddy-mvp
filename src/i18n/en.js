@@ -114,10 +114,9 @@ export default {
     bijgewerkt: (jaar) => `✓ Updated for ${jaar}`,
     vertrouwenLabel: 'Why ToeslagBuddy',
     vertrouwen: (jaar) => ['Free', 'Anonymous, no DigiD needed', 'Your data stays on your phone', `Based on the official ${jaar} rules`],
-    accent: 'benefits',
     snelcheck: {
       kop: 'Quick check',
-      sub: '3 questions · 20 seconds · no typing',
+      sub: 'Twenty seconds, no typing',
       partner: 'Do you live with a partner?',
       inkomen: (p) => (p ? 'What do you earn together per year, before tax?' : 'What do you earn per year, before tax?'),
       klassen: ['Up to € 25,000', '€ 25,000 – € 35,000', '€ 35,000 – € 50,000', 'More than € 50,000'],
@@ -134,6 +133,8 @@ export default {
       voet: 'A first estimate. Savings and your exact rent also count: the check below asks for those.',
     },
     startCheck: 'Or go straight to the full check (2 minutes)',
+    checkKop: 'Work out exactly what you can get',
+    checkTekst: 'Four short steps, with all your allowances in one overview. You also see what to do next.',
     snelLabel: 'Go to',
     snelKies: 'Or choose:',
     snel: [

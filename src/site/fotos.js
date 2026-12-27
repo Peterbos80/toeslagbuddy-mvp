@@ -13,7 +13,7 @@ export const fotoVoorPagina = (slug) => FOTOS.find((f) => f.paginas.includes(slu
 export const fotoOg = (f) => `/foto/${f.bestand}-delen.jpg`;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const img = (f, sizes, lui) => `<img src="/foto/${f.bestand}.webp" srcset="/foto/${f.bestand}-klein.webp 330w, /foto/${f.bestand}-midden.webp 720w, /foto/${f.bestand}.webp 960w" sizes="${sizes}" width="${FOTO_MAAT[0]}" height="${FOTO_MAAT[1]}" alt="${esc(f.alt)}"${lui ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`;
+export const img = (f, sizes, lui) => `<img src="/foto/${f.bestand}.webp" srcset="/foto/${f.bestand}-klein.webp 330w, /foto/${f.bestand}-midden.webp 720w, /foto/${f.bestand}.webp 960w" sizes="${sizes}" width="${FOTO_MAAT[0]}" height="${FOTO_MAAT[1]}" alt="${esc(f.alt)}"${lui ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`;
 
 /** De foto naast de titel van een pagina, met de vraag van de doelgroep en één knop. */
 export function fotoKop(slug) {
@@ -30,11 +30,13 @@ export function fotoKop(slug) {
 }
 
 /** Startpagina: herken je dit? Elke foto gaat naar de pagina voor die situatie. */
-export function fotoRij() {
+export function fotoRij(snel = '') {
   const l = FOTOS.filter((f) => f.start);
   if (l.length < 3) return '';
-  return `<section class="wrap-breed foto-rij" aria-labelledby="foto-rij"><h2 id="foto-rij">Herken je dit?</h2><p>Kies wat op jou lijkt. Dan zie je meteen wat je kunt krijgen of moet doen.</p>
-<div class="foto-kaarten">${l.map((f, i) => `<a class="foto-kaart" href="${f.start[1]}" data-beeld="foto-${f.id}" data-beeld-knop><span class="foto-beeld">${img(f, i ? '(max-width: 700px) 40vw, 290px' : '(max-width: 700px) 92vw, 600px', true)}</span><span class="foto-tekst"><strong>${f.start[0]}</strong><span>${f.start[2]}</span></span></a>`).join('\n')}</div></section>`;
+  // Staande uitsnede: "midden" zegt waar de mensen op de foto staan
+  const plek = (f) => (f.start[3] !== undefined ? f.start[3] : f.midden ? f.midden[0] : 0.5) * 100;
+  return `<section class="foto-rij" aria-labelledby="foto-rij"><h2 id="foto-rij">Herken je dit?</h2><p>Kies wat op jou lijkt. Dan zie je meteen wat je kunt krijgen of moet doen.</p>
+<div class="foto-kaarten">${l.map((f) => `<a class="foto-kaart" href="${f.start[1]}" data-beeld="foto-${f.id}" data-beeld-knop><span class="foto-beeld" style="--plek:${Math.round(plek(f))}%">${img(f, '460px', true)}</span><span class="foto-tekst"><strong>${f.start[0]}</strong><span>${f.start[2]}</span></span></a>`).join('\n')}</div>${snel}</section>`;
 }
 
 /** Gegevens voor zoekmachines, met de vermelding dat het beeld door AI is gemaakt. */

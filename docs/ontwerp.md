@@ -46,6 +46,25 @@ Zwak: te veel dat tegelijk om aandacht vraagt. Alles had een kader, een schaduw 
 10. **Beweging:** tekst staat er meteen. Beweging alleen als antwoord op een tik of klik.
 11. **Getallen:** één groot bedrag per blok. Hangt een bedrag af van het inkomen, gebruik dan de schuif (`src/site/inkomensschuif.js`). Een tabel met meer dan acht rijen staat ingeklapt met `inklap()`, maar wel volledig.
 
+12. **Startpagina:** de vragen van de Snelcheck staan in het eerste scherm (getest op 1366×768, 1280×720, 390×844 en 360×740). Elk onderdeel van de site heeft één vaste plek in het verhaal; iets nieuws komt bij een stap, niet als los blok ernaast.
+
+## Startpagina, tweede ronde (27 december, avond)
+
+Vraag van de eigenaar: "een mooiere en strakkere beginpagina". Wat er nog niet goed was: veertien blokken in dezelfde kaartstijl,
+vijf startpunten die om aandacht vroegen, geen mens in het eerste scherm en één geel gemarkeerd woord in de titel.
+
+| Van boven naar beneden | Waarom |
+|---|---|
+| De vraag, een brede foto van een opa en zijn kleindochter aan de keukentafel, met de Snelcheck erop | Eén groot beeld. De check ligt waar anders de brieven liggen |
+| Vijf staande foto's: "Herken je dit?" | Zonder kader, zodat de mensen opvallen. Op de telefoon veeg je opzij |
+| Eén verhaal in drie stappen, met per stap één groene knop | Radar, BriefBuddy, vaste lasten en Mijn Buddy waren losse blokken; nu zie je waarom ze er zijn |
+| De volledige check op een lichtblauwe strook | Het enige grote kleurvlak op de pagina, dus vindbaar als je scrolt |
+| Helder, wat er nu speelt, alle toeslagen, iemand anders helpen, missie met video, zo weet je dat het klopt | Tekst op wit, weinig randen |
+
+Er is geen functie of link weg. "Wat is er veranderd" staat ingeklapt. Op de computer is de pagina ongeveer even lang gebleven en op de telefoon ruim een tiende korter.
+De kopletter is voor de hele site teruggebracht van 31 naar 17 kB, zodat de foto de pagina niet trager maakt.
+Code: `src/site/thuis.js` en het blok "Startpagina" in `src/site/ontwerp.css`. Of bezoekers er meer mee doen, is nog niet gemeten.
+
 `test/ontwerp.test.js` bewaakt regel 1, 2, 4 en 9, zodat de agents ze niet per ongeluk loslaten.
 
 ## Meten

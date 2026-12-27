@@ -62,7 +62,7 @@ test('uitlegvideo: het voorbeeldplaatje laadt pas als je er bijna bent', async (
   await p.close();
 });
 
-test('startpagina op een trage telefoon: niets verspringt door de check, en foto’s laden pas bij het scrollen', async () => {
+test('startpagina op een trage telefoon: niets verspringt door de check, en alleen de foto bovenaan laadt meteen', async () => {
   const c = await s.browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }), p = await c.newPage(), fotos = [];
   p.on('request', (r) => r.url().includes('/foto/') && fotos.push(r.url().split('/').pop()));
   // Het script van de check komt een seconde later, zoals op een trage verbinding
@@ -75,11 +75,12 @@ test('startpagina op een trage telefoon: niets verspringt door de check, en foto
   await p.waitForFunction(() => !document.querySelector('[data-snelcheck]').hidden, null, { timeout: 8000 });
   await p.waitForTimeout(400);
   assert.ok(Math.abs((await plek()) - eerst) < 20, `verspringt van ${eerst} naar ${await plek()}`);
-  assert.deepEqual(fotos, [], 'nog geen foto geladen');
+  // Bovenaan staat één foto, in de kleine uitsnede voor de telefoon; de rest wacht tot je er bijna bent
+  assert.ok(fotos.every((f) => /-breed-klein\.webp$/.test(f)), `te vroeg geladen: ${fotos}`);
   if (await p.locator('.foto-rij').count()) {
     await p.locator('.foto-rij').scrollIntoViewIfNeeded();
     await p.waitForFunction(() => { const i = document.querySelector('.foto-rij img'); return i.complete && i.naturalWidth > 0; }, null, { timeout: 8000 });
-    assert.ok(fotos.length > 0);
+    assert.ok(fotos.some((f) => !/-breed/.test(f)));
   }
   await c.close();
 });

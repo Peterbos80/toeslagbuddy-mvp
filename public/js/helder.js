@@ -12,6 +12,7 @@ import { postcodes, lokaal, feiten } from './gemeente-data.js';
 import { bedragVoor } from './gemeentefeiten.js';
 import { herkenDoel, uitZin } from './helder-gids.js';
 import { maakGids, doelenHtml } from './gids-ui.js';
+import { leesVoor, voorleesKnop } from './stem.js';
 
 const versie = new URL(import.meta.url).searchParams.get('v') || '';
 const NAMEN = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebondenBudget: 'Kindgebonden budget', kinderbijslag: 'Kinderbijslag' };
@@ -171,16 +172,6 @@ function voorleesTekst(el) {
   return (tekst.length ? tekst : [kop?.textContent || el.textContent]).slice(0, 4).join('. ').replace(/€\s?/g, '').slice(0, 600);
 }
 
-function spreek(tekst) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(tekst);
-  u.lang = 'nl-NL';
-  const stem = speechSynthesis.getVoices().find((v) => v.lang?.toLowerCase().startsWith('nl'));
-  if (stem) u.voice = stem;
-  speechSynthesis.speak(u);
-}
-
 export function start(root) {
   if (root.dataset.klaar) return;
   root.dataset.klaar = '1';
@@ -221,9 +212,9 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     return el;
   };
 
-  const acties = () => `<div class="hb-acties">${'speechSynthesis' in window ? '<button type="button" class="hb-lees knop-stil">Lees voor</button>' : ''}<button type="button" class="hb-wis knop-stil">Begin opnieuw</button></div>`;
+  const acties = () => `<div class="hb-acties"><button type="button" class="hb-lees knop-stil" hidden>Lees voor</button><button type="button" class="hb-wis knop-stil">Begin opnieuw</button></div>`;
   const bindActies = (el) => {
-    el.querySelector('.hb-lees')?.addEventListener('click', () => spreek(voorleesTekst(el)));
+    voorleesKnop(el.querySelector('.hb-lees'), () => voorleesTekst(el));
     el.querySelector('.hb-wis')?.addEventListener('click', () => { situatie = {}; verteld = {}; gids.stop(); gesprek.innerHTML = ''; root.closest('.chat-paneel')?.classList.remove('chat-bezig'); root.querySelector('.hg-doel')?.focus(); });
   };
   const gids = maakGids({
@@ -232,7 +223,7 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     tel,
     briefHtml: (r) => briefUitlegHtml(r, { geplakt: false }),
     gemeenteHtml: (plaats) => gemeenteBlok(plaats, { zeker: true }),
-    klaar: (el) => { el.insertAdjacentHTML('beforeend', acties()); bindActies(el); if (voorlezen) spreek(voorleesTekst(el)); },
+    klaar: (el) => { el.insertAdjacentHTML('beforeend', acties()); bindActies(el); if (voorlezen) leesVoor(voorleesTekst(el)); },
   });
   // Een doel kiezen: op de startkaarten, onder een antwoord of na een resultaat
   root.addEventListener('click', (e) => {
@@ -265,7 +256,7 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
       gids.stop();
       const el = voegToe('helder', `${briefUitlegHtml(brief, { geplakt, bsn: geplakt && lijktBsn(tekst) })}${acties()}`);
       bindActies(el);
-      if (voorlezen) spreek(voorleesTekst(el));
+      if (voorlezen) leesVoor(voorleesTekst(el));
       tel(`helder-brief-${brief.afzender?.id || 'onbekend'}-${brief.soort?.id || 'onbekend'}`);
       return;
     }
@@ -287,7 +278,7 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     const aanvullen = !inGesprek && r.berekening.length ? '<p><button type="button" class="knop hg-aanvullen" data-hg-doel="recht">Maak het compleet met een paar korte vragen</button></p>' : '';
     const el = voegToe('helder', `${plaats || ''}${hoofd}${aanvullen}${acties()}`);
     bindActies(el);
-    if (voorlezen) spreek(voorleesTekst(el));
+    if (voorlezen) leesVoor(voorleesTekst(el));
     if (inGesprek) gids.herhaal();
     // Geen antwoord: tel alleen onderwerpen uit een vaste lijst, nooit de vraag zelf
     const ow = onderwerpenIn(tekst).join('-');

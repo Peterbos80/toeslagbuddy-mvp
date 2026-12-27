@@ -1,6 +1,7 @@
 // Voorlezen alleen met lokale stemmen (R9)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { kiesLokaleStem, lokaleStem } from '../public/js/stem.js';
 
 const stem = (name, lang, localService) => ({ name, lang, localService });
@@ -27,4 +28,17 @@ test('geen of rare stemmenlijst geeft null', () => {
 
 test('buiten de browser: geen stem', () => {
   assert.equal(lokaleStem('nl-NL'), null);
+});
+
+// Zonder stem kiezen spreekt een browser met de standaardstem, vaak Engels.
+// Daarom mag geen enkel script zelf een stem zoeken: dat gaat altijd via stem.js.
+test('voorlezen gaat overal via een stem in de taal van de tekst', () => {
+  const map = new URL('../public/js/', import.meta.url);
+  for (const f of readdirSync(map).filter((x) => x.endsWith('.js'))) {
+    const code = readFileSync(new URL(f, map), 'utf8');
+    if (f !== 'stem.js') assert.doesNotMatch(code, /getVoices\(/, `${f} kiest zelf een stem`);
+    const spreekt = (code.match(/new SpeechSynthesisUtterance/g) || []).length;
+    const metStem = (code.match(/\bu\.voice = stem;/g) || []).length;
+    assert.equal(metStem, spreekt, `${f}: elke uitspraak krijgt een gekozen stem`);
+  }
 });

@@ -38,22 +38,15 @@ ${groot ? `<p class="thema-doen">Wat moet ik nu doen?</p><ol>${t.doen.map((d) =>
 </li>`;
 }
 
-export function speeltNuHome(themas) {
+export function speeltNuHome(themas, nieuws = '') {
   if (!themas.length) return '';
   return `<section class="speelt-nu" aria-labelledby="speelt-kop">
 <h2 id="speelt-kop">Dit speelt nu. Geldt het ook voor jou?</h2>
 <p class="visie-intro">Elke dag kijken we wat er in het nieuws is en verandert. Daarna zoeken we uit wat jij ermee moet.</p>
 <ul class="thema-raster">${themas.slice(0, 3).map((t) => themaKaart(t)).join('\n')}</ul>
-<p><a href="/nieuws/">Bekijk alles wat er nu speelt</a></p>
+${nieuws}<p><a href="/nieuws/">Bekijk al het nieuws over toeslagen</a></p>
 </section>`;
 }
-
-export const missieHome = `<section class="missie" aria-labelledby="missie-kop">
-<h2 id="missie-kop">Waarom ToeslagBuddy bestaat</h2>
-<p class="missie-zin">Hulp die niemand kan vinden, helpt niemand.</p>
-<p>In Nederland is veel hulp geregeld. Toch laten mensen geld liggen, of moeten ze het later terugbetalen. Dat komt niet doordat ze iets fout willen doen, maar doordat de regels ingewikkeld zijn en over tientallen websites verspreid staan. Wij brengen dat bij elkaar, in gewone taal, gratis en zonder dat je je gegevens hoeft af te geven.</p>
-<p><a href="/over/">Lees wat we willen bereiken</a></p>
-</section>`;
 
 export const kansenPaginas = [
   {

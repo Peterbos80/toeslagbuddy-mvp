@@ -41,16 +41,6 @@ ${veld('rd-plaats', 'plaats', 'Wat is je postcode of gemeente? (mag je overslaan
 
 export const radarBeeld = `<svg class="rd-beeld" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><g class="rd-ringen"><circle cx="160" cy="160" r="150"/><circle cx="160" cy="160" r="112"/><circle cx="160" cy="160" r="74"/><circle cx="160" cy="160" r="36"/><path d="M160 10v300M10 160h300"/></g><g class="rd-straal"><path d="M160 160V10a150 150 0 0 1 106 44z"/></g><g data-stippen></g><circle class="rd-jij" cx="160" cy="160" r="13"/><text class="rd-jij-t" x="160" y="164" text-anchor="middle">jij</text></svg>`;
 
-// Blok op de startpagina: de Radar als de volledige versie van de snelle check
-export const radarHome = `<section class="rd-band" aria-labelledby="rd-band-kop">
-<div class="rd-band-beeld">${radarBeeld.replace('<g data-stippen></g>', '<g class="rd-stippen"><circle class="s-erbij" cx="196" cy="128" r="9"/><circle class="s-erbij" cx="118" cy="196" r="9"/><circle class="s-lager" cx="236" cy="206" r="8"/><circle class="s-erbij" cx="92" cy="96" r="8"/><circle class="s-let-op" cx="188" cy="262" r="7"/><circle class="s-lager" cx="54" cy="176" r="7"/></g>')}</div>
-<div><p class="rd-label">ToeslagenRadar ${J}</p>
-<h2 id="rd-band-kop">Laat geen geld liggen</h2>
-<p>Zes korte vragen, daarna zie je alles op één scherm: je toeslagen in euro’s, hulp bij je energierekening, geld van je gemeente en subsidies. Met wat je moet doen en hoe zeker het is.</p>
-<p class="rd-band-knoppen"><a class="knop" href="/toeslagenradar/">Start de ToeslagenRadar</a> <a class="knop-licht" href="/regelingen-gemeente/">Alleen je gemeente bekijken</a></p>
-<p class="rd-klein">Gratis, zonder account. Je antwoorden blijven op je apparaat.</p></div>
-</section>`;
-
 // Op elke pagina over geld of een regeling: de weg naar de Radar, met de situatie van die pagina
 // alvast ingevuld. Wat achter # staat, blijft in de browser en gaat niet mee naar een server.
 const RADAR_OP = {

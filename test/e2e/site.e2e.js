@@ -447,11 +447,26 @@ test('kop en menu passen op elke breedte, ook met groter lezen', async () => {
   await ctx.close();
 });
 
+test('startpagina: de vragen van de Snelcheck staan in het eerste scherm, met de foto erboven', async () => {
+  for (const [width, height, vragen] of [[1366, 768, 3], [1280, 720, 3], [390, 844, 1], [360, 740, 1]]) {
+    const ctx = await s.browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+    for (const pad of ['/', '/en/']) {
+      const p = await open(ctx, s.basis + pad, fouten);
+      await p.evaluate(() => document.fonts.ready);
+      const onder = await p.locator('[data-snelcheck] fieldset').evaluateAll((l) => l.map((f) => { const r = f.querySelector('.sc-keuze').getBoundingClientRect(); return Math.round(r.bottom); }));
+      assert.ok(onder.slice(0, vragen).every((y) => y <= height), `${pad} ${width}x${height}: ${onder}`);
+      if (await p.locator('.tafel img').count()) assert.ok(await p.locator('.tafel img').evaluate((i) => i.complete && i.naturalWidth > 0 && i.alt.length > 40), pad);
+      await p.close();
+    }
+    await ctx.close();
+  }
+});
+
 test('startpagina: laat meteen zien wat er na het bedrag komt', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/', fouten);
-  const v = p.locator('.verschil');
-  assert.deepEqual(await v.locator('.vs-vragen a').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['/toeslagen-aanvragen/', '/brief-uitleggen/', '/brief-maken/', '/herinneringen/']);
+  const v = p.locator('#stappen');
+  for (const u of ['/toeslagenradar/', '/regelingen-gemeente/', '/toeslagen-aanvragen/', '/brief-uitleggen/', '/brief-maken/', '/herinneringen/']) assert.equal(await v.locator(`a[href="${u}"]`).count(), 1, u);
   assert.match(await tekst(v), /Bezwaar maken kan tot en met \d+ [a-z]+ 20\d\d/);
   await ctx.close();
 });
@@ -459,9 +474,11 @@ test('startpagina: laat meteen zien wat er na het bedrag komt', async () => {
 test('drie stappen: home, stappenbalk op de onderdelen en het menu vertellen hetzelfde verhaal', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/', fouten);
-  const kaarten = p.locator('#stappen .stapkaart');
-  assert.equal(await kaarten.count(), 3);
-  assert.deepEqual(await kaarten.evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['#check', '/toeslag-terugbetalen/', '/besparen/']);
+  // Elke stap heeft precies één groene knop; de rest zijn gewone links
+  const delen = p.locator('#stappen .stap-deel');
+  assert.deepEqual(await delen.locator('h3').allTextContents(), ['Krijg wat je toekomt', 'Betaal niets terug', 'Verlaag je vaste lasten']);
+  assert.deepEqual(await delen.locator('.knop').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['/toeslagenradar/', '/brief-uitleggen/', '/besparen/']);
+  for (const u of ['#check', '/toeslag-terugbetalen/', '/zorgverzekering-overstappen/']) assert.equal(await delen.locator(`a[href="${u}"]`).count(), 1, u);
   assert.equal(await p.locator('#stappen a[href="/mijn-buddy/"]').count(), 1);
   for (const [pad, stap] of [['/zorgtoeslag-berekenen/', 1], ['/toeslag-terugbetalen/', 2], ['/besparen/', 3], ['/energie-besparen/', 3]]) {
     await p.goto(s.basis + pad);

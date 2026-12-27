@@ -33,3 +33,29 @@ export function bijStemmen(terug) {
     /* oude browsers: alleen de eerste controle */
   }
 }
+
+/**
+ * Leest een tekst voor, maar alleen met een stem in de juiste taal die op het apparaat zelf staat.
+ * Zonder zo'n stem blijft het stil: de standaardstem is vaak Engels en maakt Nederlands onverstaanbaar.
+ */
+export function leesVoor(tekst, lang = 'nl-NL') {
+  const stem = lokaleStem(lang);
+  if (!stem) return false;
+  const u = new SpeechSynthesisUtterance(tekst);
+  u.lang = stem.lang.replace('_', '-');
+  u.voice = stem;
+  u.rate = 0.95;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+  return true;
+}
+
+/** Maakt van een knop een voorleesknop: verborgen zonder passende stem, nog een keer drukken stopt. */
+export function voorleesKnop(knop, tekst, lang = 'nl-NL') {
+  if (!knop) return;
+  bijStemmen(() => { knop.hidden = !lokaleStem(lang); });
+  knop.addEventListener('click', () => {
+    if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+    else if (!leesVoor(tekst(), lang)) knop.hidden = true;
+  });
+}

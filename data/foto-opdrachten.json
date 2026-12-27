@@ -863,6 +863,10 @@
    "gekozen": 351,
    "midden": [0.58, 0.5],
    "wazig": [[[345, 636], [640, 652], [640, 733], [272, 724]]],
+   "licht": 1.2,
+   "breed": true,
+   "middenBreed": [0.5, 0.42],
+   "altEn": "A grandfather types on a laptop at the table while his granddaughter looks on.",
    "bestand": "kleindochter-helpt-opa-toeslag-aanvragen"
   },
   {
@@ -1027,6 +1031,7 @@
     413,
     414
    ],
+   "altEn": "A mother, a father and their two children sit together at the kitchen table on a bright morning, with a laptop and an open letter.",
    "bestand": "gezin-aan-tafel-startpagina"
   }
  ]

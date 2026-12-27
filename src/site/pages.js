@@ -52,7 +52,8 @@ const datumNL = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL'
 const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
 import { organisatiePaginas } from './organisaties.js';
-import { kansenPaginas, themaKaart } from './kansen-pages.js';
+import { kansenPaginas, speeltNuHome, themaKaart } from './kansen-pages.js';
+import { voorAnderen, missieHome } from './thuis.js';
 import { radarPaginas } from './radar-pages.js';
 import { belastingPaginas } from './belasting-pages.js';
 import { gemeentePaginas } from './gemeente-pages.js';
@@ -89,6 +90,9 @@ const nieuwsLijst = (items) =>
   `<ul class="nieuws-lijst">${items
     .map((i) => `<li><a href="${escN(i.link)}" rel="noopener" target="_blank">${escN(i.titel)}</a><span class="meta">${escN(i.bron)}${i.datum ? ' · ' + datumNl(i.datum) : ''}</span>${i.samenvatting ? `<p>${escN(i.samenvatting)}</p>` : ''}${impactLink(i)}</li>`)
     .join('')}</ul>`;
+// Startpagina: alleen de koppen van de laatste vier maanden (ouder is geen nieuws); de uitleg en de knop erbij staan op /nieuws/
+const vers = (i) => i.datum && Date.now() - new Date(i.datum) < 120 * 864e5;
+const nieuwsKort = (alle, items = alle.filter(vers).slice(0, 3)) => (items.length ? `<h3 class="nieuws-kop">Laatste nieuws</h3><ul class="nieuws-kort">${items.map((i) => `<li><a href="${escN(i.link)}" rel="noopener" target="_blank">${escN(i.titel)}</a><span class="meta">${escN(i.bron)}${i.datum ? `, ${datumNl(i.datum)}` : ''}</span></li>`).join('')}</ul>` : '');
 import { ZZP } from '../calc/params.js';
 
 const e2 = (n) => euro(n, 2);
@@ -97,8 +101,8 @@ const VOLGEND = JAAR + 1;
 const pctKot = (p) => `${(p * 100).toLocaleString('nl-NL', { maximumFractionDigits: 1 })}%`;
 
 const kaartenAlle = `<div class="kaarten">
-<a href="/zorgtoeslag-berekenen/"><strong>Zorgtoeslag</strong><span>Tot ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand voor je zorgverzekering</span></a>
-<a href="/huurtoeslag-berekenen/"><strong>Huurtoeslag</strong><span>Vanaf ${JAAR} ook bij een huur boven ${e2(H.maximaleHuurgrens)}</span></a>
+<a href="/zorgtoeslag-berekenen/"><strong>Zorgtoeslag</strong><span>Tot ${euro(Math.floor(zorgtoeslag({ inkomen: 0, jaar: NIEUWSTE_JAAR }).perJaar / 12))} per maand voor je zorgverzekering</span></a>
+<a href="/huurtoeslag-berekenen/"><strong>Huurtoeslag</strong><span>Ook als je huur hoger is dan ${e2(huurtoeslagParams(NIEUWSTE_JAAR).maximaleHuurgrens)}</span></a>
 <a href="/kindgebonden-budget-berekenen/"><strong>Kindgebonden budget</strong><span>Tot ${euro(KN.bedragPerKind)} per kind per jaar</span></a>
 <a href="/kinderopvangtoeslag-berekenen/"><strong>Kinderopvangtoeslag</strong><span>Tot 96% van de opvangkosten vergoed</span></a>
 <a href="/kinderbijslag-berekenen/"><strong>Kinderbijslag</strong><span>Voor elk kind, zonder inkomenstoets</span></a>
@@ -116,41 +120,41 @@ export const pages = [
     title: `Toeslagen berekenen ${NIEUWSTE_JAAR} én regelen | ToeslagBuddy`,
     description: `Bereken gratis al je toeslagen voor ${NIEUWSTE_JAAR} en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.`,
     h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
-    intro: 'Tik drie antwoorden aan en zie meteen waar je kans op maakt. Daarna helpen we je met aanvragen, brieven en bezwaar.',
+    intro: 'Drie vragen, en je ziet meteen waar je kans op maakt. Daarna helpen we met aanvragen, brieven en bezwaar.',
     calc: 'alles',
     anker: 'check',
     script: ['snelcheck.js', 'helder-laden.js'],
     zonderZij: true, // op de startpagina staat alles al onder elkaar; geen tweede kolom ernaast
-    body: () => `
+    body: ({ themas }) => `
 <section class="helder-blok" aria-labelledby="helder-kop">
 <div class="hg-kop-rij"><img src="/img/helder.svg" alt="" width="64" height="64" loading="lazy"><div><h2 id="helder-kop">Liever samen uitzoeken? Vraag het Helder</h2>
-<p>Helder is onze chatassistent. Kies waar je hulp bij wilt. Helder laat zien wat hij van je nodig heeft, vraagt het één voor één en geeft meteen antwoord.</p></div></div>
+<p>Helder is onze chatassistent. Kies waar je hulp bij wilt, dan vraagt hij één voor één wat hij nodig heeft en krijg je meteen antwoord.</p></div></div>
 <div class="helder" id="helder-home" data-vraagbaak data-compact></div>
 <noscript><p>Helder werkt met JavaScript. Gebruik anders de <a href="#check">check</a> hierboven.</p></noscript>
 </section>
-<h2>Alle toeslagen en regelingen op een rij</h2>
-<p>Veel mensen laten elk jaar geld liggen. Ze weten niet dat ze recht hebben op een toeslag. Hier check je alles in één keer.</p>
+${speeltNuHome(themas, nieuwsKort(nieuws.items))}
+<section class="alle" aria-labelledby="alle-kop">
+<h2 id="alle-kop">Alle toeslagen en regelingen op een rij</h2>
 ${kaartenAlle}
-${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nieuws.items.slice(0, 3))}<p><a href="/nieuws/">Meer nieuws →</a></p>` : ''}
-<div class="twee-kolom">
-<div>
-<h2>Wat is er veranderd in ${JAAR}?</h2>
+</section>
+${voorAnderen()}
+${missieHome()}
+<section class="klopt" aria-labelledby="klopt-kop">
+<h2 id="klopt-kop">Zo weet je dat het klopt</h2>
+<ul class="klopt-lijst">
+<li><strong>Officiële bedragen</strong> Elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO (laatst op ${datumNL(GECONTROLEERD_2027)}). <a href="/bronnen/">Bekijk onze bronnen</a>.</li>
+<li><strong>Privé</strong> De berekening gebeurt op je eigen telefoon of computer. We slaan je antwoorden niet op en je hebt geen account nodig.</li>
+<li><strong>Gratis, zonder kleine lettertjes</strong> We leggen uit <a href="/over/">hoe we ons geld verdienen</a>.</li>
+</ul>
+<details class="veranderd"><summary>Wat is er in ${JAAR} veranderd, en wat in ${VOLGEND}?</summary><div>
 <ul>
 <li><strong>Huurtoeslag is eenvoudiger en voor meer mensen.</strong> Je huur mag hoger zijn dan ${e2(H.maximaleHuurgrens)}: er wordt dan tot die grens gerekend. Servicekosten tellen niet meer mee. Jongeren krijgen vanaf 21 jaar (was 23) de volledige huurtoeslag.</li>
 <li><strong>Zorgtoeslag:</strong> maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand voor alleenstaanden en ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} met toeslagpartner. De inkomensgrens is ${euro(Z.maxInkomenAlleen)} (alleen) en ${euro(Z.maxInkomenPartner)} (samen).</li>
 <li><strong>Kinderopvangtoeslag:</strong> tot een gezamenlijk inkomen van ${euro(O.inkomenMaximaalPercentage)} krijg je 96% van de maximale uurprijs vergoed.</li>
 </ul>
 <p>Bekijk ook <a href="/toeslagen-2027/">wat er verandert in ${VOLGEND}</a>.</p>
-</div>
-<div>
-<h2>Zo weet je dat het klopt</h2>
-<ul>
-<li><strong>Officiële bedragen</strong> – elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO (laatst op ${datumNL(GECONTROLEERD_2027)}). <a href="/bronnen/">Bekijk onze bronnen</a>.</li>
-<li><strong>Privé</strong> – de berekening gebeurt op je eigen telefoon of computer. We slaan je antwoorden niet op en je hebt geen account nodig.</li>
-<li><strong>Gratis, zonder kleine lettertjes</strong> – <a href="/over/">zo verdienen we ons geld</a>.</li>
-</ul>
-</div>
-</div>`,
+</div></details>
+</section>`,
     faq: [
       ['Hoeveel toeslag krijg ik?', 'Dat hangt af van je inkomen, je spaargeld, je huur en je gezin. Doe de check bovenaan deze pagina. Dan zie je in 2 minuten wat je ongeveer krijgt.'],
       ['Is deze berekening officieel?', 'Nee. ToeslagBuddy is een onafhankelijke rekenhulp. De berekening is gebaseerd op de officiële rekenregels, maar alleen Dienst Toeslagen stelt vast hoeveel je echt krijgt. Vraag je toeslag altijd aan via toeslagen.nl.'],

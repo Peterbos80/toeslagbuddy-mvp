@@ -91,3 +91,32 @@ test('helder: toegankelijk (WCAG 2.1 AA), ook met een antwoord in beeld', async 
   }
   await ctx.close();
 });
+
+// Nagebootste stemmen; elke uitspraak komt in window.gesproken
+const metStemmen = (ctx, stemmen) => ctx.addInitScript((lijst) => {
+  window.gesproken = [];
+  const synth = window.speechSynthesis;
+  Object.defineProperty(synth, 'getVoices', { value: () => lijst });
+  Object.defineProperty(synth, 'speaking', { get: () => false });
+  Object.defineProperty(synth, 'speak', { value: (u) => window.gesproken.push([u.lang, u.voice && u.voice.name, u.text]) });
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } }; // het echte object weigert nagemaakte stemmen
+}, stemmen);
+
+test('voorlezen: Helder leest alleen voor met een Nederlandse stem, ook bij BriefBuddy', async () => {
+  const engels = { name: 'Samantha', lang: 'en-US', localService: true, default: true };
+  for (const [stemmen, verwacht] of [[[engels], null], [[engels, { name: 'Xander', lang: 'nl_NL', localService: true }], ['nl-NL', 'Xander']]]) {
+    const ctx = await s.browser.newContext({ reducedMotion: 'reduce', bypassCSP: true });
+    await metStemmen(ctx, stemmen);
+    const p = await open(ctx, s.basis + '/vraag/', fouten);
+    await vraag(p, '#helder-vraag', 'Hoe maak ik bezwaar?');
+    const knop = p.locator('#helder-vraag .hb-lees').last();
+    assert.equal(await knop.isVisible(), !!verwacht, 'knop alleen met een Nederlandse stem');
+    if (verwacht) await knop.click();
+    const g = await p.evaluate(() => window.gesproken);
+    assert.deepEqual(g.map((x) => x.slice(0, 2)), verwacht ? [verwacht] : []);
+    if (verwacht) assert.match(g[0][2], /bezwaar/i);
+    await p.goto(s.basis + '/brief-uitleggen/');
+    assert.equal(await p.locator('.voorlees').isVisible(), !!verwacht, 'voorleesknop bij BriefBuddy');
+    await ctx.close();
+  }
+});

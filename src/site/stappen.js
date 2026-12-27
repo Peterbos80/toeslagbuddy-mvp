@@ -7,7 +7,6 @@
 // Elke pagina die bij een stap hoort, toont de stappenbalk, zodat een
 // bezoeker ziet waarom een onderdeel op de site staat.
 import { icoon, partnerBlok, vergelijkerBlok, formulier, interesseBlok } from './layout.js';
-import { betalingsregeling, plusDagen, BEZWAAR_DAGEN } from '../calc/terugbetalen.js';
 import { tabel } from './tabellen.js';
 import { hulpverlenersPagina } from './hulpverleners.js';
 import { JAAR } from '../calc/params.js';
@@ -72,55 +71,6 @@ export function stappenbalk(huidig) {
 <p class="sb-kop"><strong>Meer overhouden in 3 stappen.</strong> ${uitleg} <a href="/#stappen">Waarom deze stappen?</a></p>
 <ol>${STAPPEN.map((s) => `<li class="sb-stap${s.nr === huidig ? ' nu' : ''}"><a href="${s.url}"${s.nr === huidig ? ' aria-current="step"' : ''}><span class="sb-nr" aria-hidden="true">${s.nr}</span><span><strong>${s.kop}</strong><small>${s.sub}</small></span></a></li>`).join('')}</ol>
 </nav>`;
-}
-
-// Startpagina: wat ToeslagBuddy anders maakt dan een rekensite. Links de vragen
-// die na het bedrag komen, rechts een voorbeeldbrief met onze uitleg. De
-// datums en bedragen in het voorbeeld komen uit dezelfde regels als de site.
-export function verschilHome(nu = new Date()) {
-  const briefdatum = plusDagen(nu.toISOString().slice(0, 10), -14);
-  const lang = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const r = betalingsregeling(312);
-  const jaar = Number(briefdatum.slice(0, 4)) - 1;
-  const vraag = (url, ico, kop, tekst) => `<li><a href="${url}"><span class="o-ico">${icoon(ico)}</span><span><strong>${kop}</strong><span class="vs-tekst">${tekst}</span></span>${icoon('pijl', 'klein')}</a></li>`;
-  return `<section class="verschil" aria-labelledby="verschil-kop">
-<div class="vs-links">
-<h2 id="verschil-kop">Rekenen is het begin. Wij helpen tot het geregeld is.</h2>
-<p class="vs-intro">Een bedrag uitrekenen kan op veel plekken. De lastige vragen komen daarna. Daar helpen we je ook mee, gratis en zonder account.</p>
-<ul class="vs-vragen">
-${vraag('/toeslagen-aanvragen/', 'taak', 'Hoe vraag ik het aan?', 'Stap voor stap, met de uiterste datum.')}
-${vraag('/brief-uitleggen/', 'brief', 'Wat staat er in deze brief?', 'BriefBuddy zegt wat je moet doen, en vóór wanneer.')}
-${vraag('/brief-maken/', 'document', 'Het klopt niet, of ik kan niet betalen', 'BriefBuddy maakt je bezwaar of betalingsverzoek.')}
-${vraag('/herinneringen/', 'kalender', 'Hoe vergeet ik niets?', 'Een mail op de vaste momenten van het jaar.')}
-</ul>
-</div>
-<figure class="vs-voorbeeld">
-<figcaption>Voorbeeld: van brief naar wat je kunt doen</figcaption>
-<div class="vs-brief"><p class="vs-datum">Datum: ${lang(briefdatum)}</p><p><strong>Definitieve berekening zorgtoeslag ${jaar}</strong></p><p>U hebt te veel zorgtoeslag ontvangen. U moet <mark>€ ${r.bedrag}</mark> terugbetalen.</p></div>
-<div class="vs-uitleg"><p class="vs-naam">${icoon('vink', 'klein')} In gewone taal</p>
-<dl>
-<div><dt>Wat is dit?</dt><dd>De eindafrekening van ${jaar}. Je kreeg meer dan waar je recht op had.</dd></div>
-<div><dt>In één keer lukt niet?</dt><dd>In ${r.maanden} delen van € ${r.maandbedrag}, plus ongeveer € ${r.rente} rente in totaal.</dd></div>
-<div><dt>Niet mee eens?</dt><dd>Bezwaar maken kan tot en met <strong>${lang(plusDagen(briefdatum, BEZWAAR_DAGEN))}</strong>.</dd></div>
-</dl>
-<a class="knop" href="/brief-uitleggen/">Laat je brief uitleggen</a></div>
-</figure>
-</section>`;
-}
-
-// Startpagina: de drie stappen groot, met Mijn Buddy eronder
-export function stappenHome() {
-  const kaart = (nr, url, kop, tekst, actie) => `<li><a class="stapkaart s${nr}" href="${url}"><span class="stap-nr">Stap ${nr}</span><strong>${kop}</strong><span class="stap-tekst">${tekst}</span><span class="stap-actie">${actie} ${icoon('pijl', 'klein')}</span></a></li>`;
-  return `<section class="visie" id="stappen" aria-labelledby="visie-kop">
-<h2 id="visie-kop">Meer overhouden van je maand, in drie stappen</h2>
-<p class="visie-intro">Huishoudens laten elk jaar geld liggen: toeslagen die niet zijn aangevraagd, voorschotten die niet meer kloppen en vaste lasten die te duur zijn. ToeslagBuddy helpt je met alle drie. Gratis, onafhankelijk, en je gegevens blijven van jou.</p>
-<ol class="drie-stappen">
-${kaart(1, '#check', 'Krijg wat je toekomt', 'Zorgtoeslag, huurtoeslag, kindgebonden budget en regelingen van je gemeente. Aanvragen kan nog tot en met 31 december van het jaar erna.', 'Doe de check (2 minuten)')}
-${kaart(2, '/toeslag-terugbetalen/', 'Betaal niets terug', 'Klopt je voorschot nog met je inkomen? Een kleine wijziging nu voorkomt dat je later honderden euro’s moet terugbetalen.', 'Controleer je voorschot')}
-${kaart(3, '/besparen/', 'Verlaag je vaste lasten', 'Zorgverzekering, energie, internet en mobiel. Overstappen kost een kwartier en scheelt vaak tientallen euro’s per maand.', 'Zo verlaag je ze')}
-</ol>
-<div class="stap-buddy"><span class="o-ico">${icoon('kalender', 'groot')}</span><div><strong>Mijn Buddy houdt het voor je bij.</strong> <span>Alle deadlines van de drie stappen op één rij, in je eigen agenda: aanvragen, voorschot controleren, overstappen, contracten die aflopen. Zonder account.</span></div><a class="knop-licht" href="/mijn-buddy/">Open Mijn Buddy</a></div>
-</section>`;
 }
 
 // Cliëntenlijst controleren (public/js/pro-app.js); alles lokaal in de browser
