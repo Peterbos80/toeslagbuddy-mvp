@@ -503,6 +503,8 @@ video:focus-visible, .tabel-scroll:focus-visible { outline: 3px solid var(--merk
 .sc-rij > span[hidden] { display: none; }
 .sc-keuze { position: relative; display: inline-flex; }
 .sc-keuze input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+/* Meteen tonen, niet pas als het script klaar is: anders springt alles eronder zo'n 800 beeldpunten omlaag */
+.js .hero-check .snelcheck[hidden] { display: block !important; }
 .sc-keuze span { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border: 1.5px solid var(--veld-rand); border-radius: 24px; background: var(--vlak); font-weight: 600; transition: background .15s var(--ease), border-color .15s var(--ease); }
 .sc-keuze input[type=checkbox] + span::before { content: ''; width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 4px; flex: none; }
 .sc-keuze input:hover + span { border-color: var(--tekst); }
