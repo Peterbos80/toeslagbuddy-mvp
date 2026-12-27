@@ -7,6 +7,7 @@ import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 import { euro } from './toeslagen.js';
 import { beoordeelBlok } from './beoordelen.js';
 import { stapVoor } from './briefbuddy.js';
+import { bladHtml, drukBladAf } from './brief-blad.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const bedrag = (n) => euro(n, Number.isInteger(n) ? 0 : 2);
@@ -88,6 +89,7 @@ ${stapHtml()}
 ${r.zoekBriefdatum ? '<p class="let-op" data-zoek-datum><strong>Bezwaar maken kan tot 6 weken na de datum van de brief.</strong> Die datum vonden we niet in je tekst. Kijk bovenaan je brief en plak dat stuk erbij, dan rekenen we de laatste dag uit.</p>' : ''}
 ${termijnen || (r.zoekBriefdatum ? '' : `<p>${esc(r.soort?.termijnTekst || 'We vonden geen datum in de tekst. Kijk op de brief of er staat "vóór" of "uiterlijk", en zet die datum in je agenda.')}</p>`)}
 ${acties.length || r.soort?.links.length ? `<p class="mb-knoppen">${[...acties, ...(r.soort?.links || [])].map(([u, t], i) => `<a class="${i === 0 && acties.length && !stap?.url ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)} →</a>`).join(' ')}</p>` : ''}
+<p class="mb-knoppen"><button type="button" class="knop-licht" data-bu-print>Druk deze uitleg af</button></p>
 <p class="subtiel">Dit is een automatische uitleg met vaste teksten, geen persoonlijk advies. Twijfel je? Bel de afzender; het nummer staat op de brief.</p>
 </div>`;
 }
@@ -166,6 +168,12 @@ if (app) {
         van: laatste.afzender?.id, datum: stap?.zonderDatum && e.target.closest('.bu-stap') ? '' : laatste.dagtekening || '', nummer: laatste.kenmerken[0]?.waarde || '', bedrag: teBetalen ? String(teBetalen.bedrag).replace('.', ',') : '',
       }));
     } catch { /* zonder opslag vult iemand het zelf in */ }
+  });
+  uit.addEventListener('click', (e) => {
+    if (!laatste || !e.target.closest('[data-bu-print]')) return;
+    tel('briefbuddy-stap-afgedrukt');
+    const d = new Date();
+    drukBladAf(bladHtml(laatste, stap, `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`));
   });
   uit.addEventListener('click', (e) => {
     const knop = e.target.closest('[data-bu-ics]');

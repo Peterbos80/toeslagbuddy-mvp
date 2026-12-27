@@ -131,3 +131,22 @@ test('toegankelijk (WCAG 2.1 AA), licht en donker, met een uitleg in beeld', asy
   }
   await ctx.close();
 });
+
+test('uitleg afdrukken: één A4 met vakjes, daarna is de pagina weer gewoon', async () => {
+  const p = await open(await s.browser.newContext({ viewport: { width: 1280, height: 900 } }), `${s.basis}/brief-uitleggen/`, fouten);
+  await p.evaluate(() => { window.print = () => { window.geprint = document.getElementById('blad').innerText; window.open_ = document.body.className; }; });
+  await p.locator('input[name="doel"][value="betalen"]').check();
+  await p.fill('#bu-tekst', `CJIB Centraal Justitieel Incassobureau\nDatum ${nl(-5)}\nEerste aanmaning\nEr is een verhoging van 50% bijgekomen. Te betalen: € 165,00. Betaal vóór ${nl(9)}.`);
+  await p.getByRole('button', { name: 'Leg mijn brief uit' }).click();
+  await p.getByRole('button', { name: 'Druk deze uitleg af' }).click();
+  assert.match(await p.evaluate(() => window.geprint), /Aanmaning van het CJIB/);
+  if (s.browser.browserType().name() === 'chromium') {
+    const pdf = await p.pdf({ format: 'A4', margin: { top: '15mm', bottom: '15mm', left: '18mm', right: '18mm' } });
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, 1, 'past op één blad');
+    if (process.env.BLAD_UIT) (await import('node:fs')).writeFileSync(process.env.BLAD_UIT, pdf);
+  }
+  await p.evaluate(() => dispatchEvent(new Event('afterprint')));
+  assert.equal(await p.locator('.bu-uitkomst').isVisible(), true);
+  assert.equal(await p.evaluate(() => document.getElementById('blad').innerHTML), '');
+  await p.context().close();
+});

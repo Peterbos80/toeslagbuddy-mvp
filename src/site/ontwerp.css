@@ -823,6 +823,17 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
   body.bm-print > *:not(#bm-print) { display: none !important; }
   body.bm-print #bm-print { display: block; white-space: pre-wrap; font: 11pt/1.5 Georgia, 'Times New Roman', serif; color: #000; margin: 0; }
 }
+/* BriefBuddy: uitleg op één A4 (public/js/brief-blad.js) */
+#blad { display: none; }
+@media print {
+  body.blad-print > *:not(#blad) { display: none !important; }
+  body.blad-print #blad { display: block; font: 11.5pt/1.45 Figtree, Arial, sans-serif; color: #000; }
+  #blad h1 { font-size: 19pt; margin: 0 0 6pt; } #blad h2 { font-size: 13pt; margin: 13pt 0 4pt; } #blad p, #blad ul { margin: 0 0 6pt; }
+  #blad .blad-merk { font-weight: 700; } #blad .blad-voet { margin-top: 14pt; font-size: 9pt; }
+  #blad .blad-vinken { list-style: none; padding: 0; } #blad .blad-vinken li { position: relative; padding-left: 20pt; margin-bottom: 5pt; break-inside: avoid; }
+  #blad .blad-vinken li::before { content: ''; position: absolute; left: 0; top: 2pt; width: 10pt; height: 10pt; border: 1pt solid #000; }
+  #blad .blad-lijnen { height: 66pt; background: repeating-linear-gradient(transparent 0 21pt, #999 21pt 22pt); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 @media (max-width: 480px) { .bm-advies { padding: 14px; } .bm-brief { padding: 14px; font-size: 1rem; } }
 
 /* Stappenbalk op de telefoon: drie compacte tegels naast elkaar, zodat de rekenhulp of het invulscherm hoger in beeld staat */

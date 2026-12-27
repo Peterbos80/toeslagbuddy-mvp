@@ -62,7 +62,7 @@ vijf startpunten die om aandacht vroegen, geen mens in het eerste scherm en éé
 
 | Van boven naar beneden | Waarom |
 |---|---|
-| De vraag, een brede foto van een opa en zijn kleindochter aan de keukentafel, met de Snelcheck erop | Eén groot beeld. De check ligt waar anders de brieven liggen |
+| De vraag, een brede foto van een gezin aan de keukentafel, met de Snelcheck erop | Eén groot beeld. De check ligt waar anders de brieven liggen |
 | Vijf staande foto's: "Herken je dit?" | Zonder kader, zodat de mensen opvallen. Op de telefoon veeg je opzij |
 | Eén verhaal in drie stappen, met per stap één groene knop | Radar, BriefBuddy, vaste lasten en Mijn Buddy waren losse blokken; nu zie je waarom ze er zijn |
 | De volledige check op een lichtblauwe strook | Het enige grote kleurvlak op de pagina, dus vindbaar als je scrolt |

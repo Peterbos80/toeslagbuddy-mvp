@@ -152,7 +152,7 @@ ${uitlegVideo('pro')}
 <h2>Hulp bij wat eruit komt</h2>
 <ul>
 <li><strong>Moet je cliënt terugbetalen of klopt een beslissing niet?</strong> <a href="/brief-maken/">Maak een brief met BriefBuddy</a>: bezwaar, een betalingsregeling of uitstel bij schuldhulp.</li>
-<li><strong>Een brief die je cliënt niet begrijpt?</strong> <a href="/brief-uitleggen/">Laat BriefBuddy de brief uitleggen</a>: wat staat er, wat moet je doen en vóór welke datum.</li>
+<li><strong>Een brief die je cliënt niet begrijpt?</strong> <a href="/brief-uitleggen/">Laat BriefBuddy de brief uitleggen</a>: wat staat er, wat moet je doen en vóór welke datum. Met <strong>Druk deze uitleg af</strong> geef je die mee op één A4, met vakjes om af te vinken. Handig aan de balie of bij een inloopspreekuur. Er staan geen kenmerken of andere nummers op.</li>
 <li><strong>Laag inkomen?</strong> Bekijk de <a href="/regelingen-gemeente/">regelingen van de gemeente</a>, zoals bijzondere bijstand en kwijtschelding.</li>
 <li><strong>Kinderopvang?</strong> Die zit niet in deze controle. Gebruik de <a href="/kinderopvangtoeslag-berekenen/">rekenhulp voor kinderopvangtoeslag</a>.</li>
 <li><strong>Willen cliënten zelf iets nakijken?</strong> Zet de <a href="/widget/">snelcheck op de website van je organisatie</a>.</li>

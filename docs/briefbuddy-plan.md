@@ -95,7 +95,7 @@ Score 1 (laag) tot 5 (hoog). Werk = 5 is weinig werk. Risico = 5 is weinig risic
 | 5 | Uitleg van 31 brieven beluisteren met de echte stem | 4 | 3 | 3 | 5 | 4 | **19** |
 | 6 | Vijf pagina's voor vaak gezochte brieven, elk met officiële bron | 3 | 5 | 3 | 4 | 3 | **18** |
 | 7 | Tegenstrijdige bedragen of datums in een verhaal melden | 3 | 2 | 4 | 4 | 5 | **18** |
-| 8 | Blad voor hulpverleners: uitleg en brief op één A4, met uitleg voor de bibliotheek | 3 | 4 | 3 | 5 | 4 | **19** |
+| 8 | Blad voor hulpverleners: de uitleg op één A4 (gebouwd 27-12; de brief zelf blijft een los blad, want die gaat naar de afzender) | 3 | 4 | 3 | 5 | 4 | **19** |
 
 Uitvoering: 1 en 4 samen (dezelfde pagina), dan 2, 3, 5, 8, 6, 7.
 
