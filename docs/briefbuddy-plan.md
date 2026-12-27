@@ -102,8 +102,18 @@ Uitvoering: 1 en 4 samen (dezelfde pagina), dan 2, 3, 5, 8, 6, 7.
 ### Foto lezen: haalbaarheidsproef
 
 Drie verzonnen brieven, elk als scan en als schuine, licht onscherpe nagebootste foto, gelezen met Tesseract.js (open, Apache 2.0), volledig op het apparaat:
-afzender, briefdatum, alle bedragen en alle kenmerken waren in 6 van de 6 gevallen goed. Er moet eenmalig ongeveer 7 MB worden geladen, alleen na een tik op de knop.
-Nog niet bewezen: echte foto's met schaduw en vouwen, en snelheid op een goedkope telefoon. Pas na die proef zetten we het live. Lukt het niet, dan blijft plakken de route.
+afzender, briefdatum, alle bedragen en alle kenmerken waren in 6 van de 6 gevallen goed. Er moet eenmalig ongeveer 5 MB worden geladen, alleen na een tik op de knop.
+Tweede proef op 27 december met twintig nagemaakte foto's van vijf brieven, met schaduw, scheve hoek, ruis en vouwen:
+
+| Foto | Goed gelezen | Zekerheid |
+|---|---|---|
+| Goed licht | 5 van 5 | 93-94 |
+| Gewoon: scheef, schaduw | 5 van 5 | 79-88 |
+| Twee keer gevouwen, scheef, schaduw | 5 van 5 | 62-76 |
+| Donker, wazig, erg scheef | 0 van 5: datum of bedrag fout | 27-43 |
+
+Daarom ligt de grens op 60: daaronder nemen we niets over. Op een nagebootste trage telefoon duurde lezen ongeveer 5 seconden, zonder het laden.
+We zetten het live omdat het bij twijfel niets invult en altijd vraagt om datum en bedragen te vergelijken. Nog niet bewezen: echte brieven op echte telefoons. We volgen `briefbuddy-foto-gelezen`, `-onscherp` en `-fout`; lukt minder dan de helft, dan gaan de knoppen eraf tot het beter is.
 
 ## 6. Bezoekers
 
