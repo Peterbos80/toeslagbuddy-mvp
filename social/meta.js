@@ -31,6 +31,8 @@ export async function koppeling(env = process.env, haal = fetch) {
       const paginas = (await lees(env, `me/accounts?fields=${VELDEN},access_token`, token, haal)).data || [];
       p = paginas.find((x) => x.id === env.FB_PAGE_ID) || paginas.find((x) => /toeslagbuddy/i.test(x.name)) || null;
       if (!p) return { ...uit, fout: 'deze sleutel is van een persoon en geeft geen toegang tot de pagina ToeslagBuddy' };
+      const rechten = ((await lees(env, 'me/permissions', token, haal).catch(() => ({}))).data || []).filter((x) => x.status === 'granted').map((x) => x.permission);
+      if (rechten.length && !rechten.includes('pages_manage_posts')) return { ...uit, fout: 'het recht pages_manage_posts ontbreekt, dus berichten plaatsen kan niet' };
       uit.let.push('dit is het token van een persoon: het verloopt na ongeveer 60 dagen. Zet liever het token van de pagina erin');
     }
     uit.pagina = { id: p.id, naam: p.name, token: p.access_token };

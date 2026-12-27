@@ -6,7 +6,7 @@ import { kalender } from '../social/content.js';
 const nep = (antwoorden) => async (url, o) => {
   assert.ok(!url.includes('geheim'), 'het token staat nooit in een adres');
   assert.match(o.headers.Authorization, /^Bearer /);
-  const [status, d] = antwoorden[url.includes('/me/accounts') ? 'accounts' : 'me'];
+  const [status, d] = antwoorden[url.includes('/me/accounts') ? 'accounts' : url.includes('/me/permissions') ? 'rechten' : 'me'] || [200, {}];
   return new Response(JSON.stringify(d), { status });
 };
 const insta = { id: '178', username: 'toeslagbuddy' };
@@ -29,6 +29,9 @@ test('token van een persoon: de pagina wordt gevonden, met waarschuwing', async 
   assert.equal(k.pagina.token, 'p');
   assert.match(verslag(k).join('\n'), /60 dagen/);
   assert.match((await koppeling({ FB_PAGE_TOKEN: 'geheim' }, nep({ me: persoon, accounts: [200, { data: [] }] }))).fout, /geen toegang/);
+  const pagina = [200, { data: [{ id: '61', name: 'Toeslagbuddy', access_token: 'p' }] }];
+  const zonderRecht = [200, { data: [{ permission: 'pages_show_list', status: 'granted' }, { permission: 'pages_manage_posts', status: 'declined' }] }];
+  assert.match((await koppeling({ FB_PAGE_TOKEN: 'geheim' }, nep({ me: persoon, accounts: pagina, rechten: zonderRecht }))).fout, /pages_manage_posts/);
 });
 
 test('verlopen sleutel, geen sleutel en losse nummers van vroeger', async () => {
