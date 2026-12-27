@@ -132,6 +132,23 @@ const feiten = () => [
     ],
     caption: `Stuur dit door naar je ouders, opa of oma. ❤️\n\nMet AOW en een klein pensioen heb je vaak recht op zorgtoeslag en huurtoeslag. Heeft iemand in huis de AOW-leeftijd, dan krijg je zelfs extra vergoeding over het deel van de huur boven de aftoppingsgrens.\n\n👉 Doe samen de check via de link in bio. Gratis, anoniem en zonder DigiD.\n\n#aow #pensioen #ouderen #mantelzorg #huurtoeslag #toeslagbuddy`,
   },
+  // Plaatjes met bedragen uit de eigen rekenregels (src/site/beelden.js)
+  {
+    id: 'plaatje-betaaldagen',
+    slides: [
+      { soort: 'plaatje', titel: 'Alle betaaldagen', bestand: 'betaaldagen-toeslagen' },
+      { soort: 'cta', titel: 'Zet ze in je agenda', sub: 'Gratis, zonder account', knop: 'toeslagbuddy.nl' },
+    ],
+    caption: `Wanneer komt je toeslag binnen? Bewaar dit plaatje. 📅\n\nHet geld is altijd voor de maand erna. Op onze site zet je alle dagen in één keer in je agenda.\n\nToeslagBuddy is onafhankelijk en geen onderdeel van de Belastingdienst.\n\n#toeslagen #zorgtoeslag #huurtoeslag #kindgebondenbudget #toeslagbuddy`,
+  },
+  {
+    id: 'plaatje-inkomen',
+    slides: [
+      { soort: 'plaatje', titel: 'Toeslag per inkomen', bestand: 'hoeveel-toeslag-per-inkomen' },
+      { soort: 'cta', titel: 'Hoeveel is het bij jou?', sub: 'Gratis & anoniem, in 2 minuten', knop: 'toeslagbuddy.nl' },
+    ],
+    caption: `Hoeveel toeslag hoort bij jouw inkomen? 👀\n\nDit zijn voorbeelden met een kale huur van € 700 en weinig spaargeld. Bij jou kan het anders zijn. Reken het zelf uit via de link in onze bio.\n\nℹ️ Indicatie, met de officiële rekenregels. ToeslagBuddy is onafhankelijk en geen onderdeel van de Belastingdienst.\n\n#toeslagen #huurtoeslag #zorgtoeslag #kindgebondenbudget #toeslagbuddy`,
+  },
 ];
 
 // Seizoenspost: hetzelfde moment als de seizoensbalk op de site (src/site/seizoen.js)
