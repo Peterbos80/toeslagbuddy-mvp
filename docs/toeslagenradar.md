@@ -40,13 +40,13 @@ De Radar belooft nooit dat je recht hebt. In de Radar staan geen partnerlinks; p
 | 1 | Controle van alles wat er al is | geen dubbele functie | ✅ |
 | 2 | Eén intake met zes vragen, zelfde rekenmotor | uitkomst gelijk aan de losse rekenhulpen (`test/radar.test.js`) | ✅ live |
 | 3 | Uitslag met bedrag, zekerheid, volgende stap en officiële link | elke regel heeft een volgende stap | ✅ live |
-| 3b | Bedrag en inkomensgrens van je gemeente | uit de officiële regel gelezen, twijfel wordt weggelaten | ✅ gebouwd |
-| 4 | Pagina's per zoekvraag die naar de Radar leiden | zie hieronder | ✅ gebouwd |
-| 4b | Een passend blok naar de Radar op 24 pagina's over geld, met de situatie alvast ingevuld | elke pagina uit de lijst heeft er precies één (`test/radar.test.js`) | ✅ gebouwd |
-| 4c | De Radar als eerste knop na de snelle check, ook in de rekenhulp op andere sites; alleen rekenen blijft ernaast | antwoorden gaan mee | ✅ gebouwd |
+| 3b | Bedrag en inkomensgrens van je gemeente | uit de officiële regel gelezen, twijfel wordt weggelaten | ✅ live |
+| 4 | Pagina's per zoekvraag die naar de Radar leiden | zie hieronder | ✅ live |
+| 4b | Een passend blok naar de Radar op 24 pagina's over geld, met de situatie alvast ingevuld | elke pagina uit de lijst heeft er precies één (`test/radar.test.js`) | ✅ live |
+| 4c | De Radar als eerste knop na de snelle check, ook in de rekenhulp op andere sites; alleen rekenen blijft ernaast | antwoorden gaan mee | ✅ live |
 | 5 | Terugkomen: bewaren, agenda, melding als er iets nieuws is | alleen na eigen keuze | ✅ live |
 | 5b | Jaarlijkse Geldcheck: elk jaar op 5 januari een herinnering in de agenda en per mail, met de Radar als knop | dubbele aanmelding, afmeldlink | ✅ eerste keer 5 januari 2027 |
-| 5c | Is er iets veranderd? Alleen inkomen, huishouden, woning of kinderen opnieuw, met het verschil per maand en de tip om het binnen 4 weken door te geven | bewaarde lijst gaat mee | ✅ gebouwd |
+| 5c | Is er iets veranderd? Alleen inkomen, huishouden, woning of kinderen opnieuw, met het verschil per maand en de tip om het binnen 4 weken door te geven | bewaarde lijst gaat mee | ✅ live |
 | 6 | Na de uitslag door naar `/besparen/`, waar de partners staan | geen partnerlinks in de Radar zelf, doorklik apart geteld | ✅ energie, internet en mobiel; voor zorgverzekeringen heeft geen van de twee netwerken een campagne |
 | 6b | Radar voor organisaties in hun huisstijl | pas na minstens drie serieuze aanvragen | wacht op vraag |
 

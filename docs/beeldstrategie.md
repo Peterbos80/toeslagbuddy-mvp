@@ -24,7 +24,7 @@ Woorden in dit stuk: **aanname** (nog niet gemeten), **verwacht** (berekend uit 
 | Eigen rekenregels als bron voor bedragen in plaatjes | Werkt | Ja |
 | Eigen teller en overzicht in Beheer | Werkt, telt nu ook per beeld | Ja |
 | GitHub Actions: plaatjes tekenen en foto's maken | Werkt | Ja, de repository is openbaar |
-| Open beeldmodel Z-Image-Turbo (licentie: zie log van `foto-maken.yml`) | Werkt op een gewone processor | Ja |
+| Open beeldmodel Z-Image-Turbo (Apache 2.0, nagekeken in de log van `foto-maken.yml`) | Wordt getest op de gratis computers van GitHub | Ja |
 | Pixabay | Sleutel aanwezig, 235 foto's bekeken, niets gekozen (zie 5) | Ja |
 | Pexels | Geen sleutel | Ja, account nodig. Niet nodig zolang eigen foto's voldoen |
 | Instagram en Facebook | Ontbreekt: sleutels van Meta | Ja, eigenaar moet de app aanmaken |
@@ -62,6 +62,19 @@ Score van 1 tot 5. Alles is een aanname tot de teller genoeg heeft geteld.
 - **Inhoud.** 235 foto's van Pixabay bekeken op 30 zoekvragen. Vooral kantoren, munten, poserende modellen en buitenlandse bonnen. Geen enkele met een Nederlands huis en een situatie van onze doelgroep.
 - **Rechten.** Fotobanken geven geen garantie dat herkenbare mensen toestemming gaven. Een echt gezicht naast "kun je je rekening niet betalen?" zet iemand neer als arm. Dat willen we niet.
 - **Keuze.** Foto's gemaakt met een open AI-model. Deze mensen bestaan niet. Bij elke foto staat "Beeld gemaakt met AI", ook in de gegevens voor zoekmachines. De Europese AI-wet vraagt die openheid bij beeld dat echt lijkt.
+
+### Andere gratis bronnen (uitgezocht 27 december)
+Uit zoekresultaten, dus de voorwaarden eerst op de site zelf nalezen voordat we er iets van gebruiken.
+
+| Bron | Soort | Oordeel |
+|---|---|---|
+| StockCake, Lummi | Kant-en-klare AI-foto's | Reserve als eigen foto's niet goed genoeg zijn. Ook dan het label "Beeld gemaakt met AI" |
+| Gemini van Google, Adobe Firefly | Zelf maken met een beschrijving, beperkt per dag | Handwerk. De eigenaar kan foto's in de chat aanleveren |
+| Bing Image Creator | Zelf maken | Niet: onduidelijk of zakelijk gebruik mag |
+| Centre for Ageing Better | Echte ouderen, CC0 | Reserve voor ouderen, wel Brits |
+| Vecteezy | Echte mensen, bron noemen verplicht | Alleen met toestemming van de mensen op de foto |
+| Pexels, Burst | Echte mensen | Alleen zonder herkenbare gezichten |
+| Unsplash | Echte mensen | Niet voor mensen: de voorwaarden geven geen recht op herkenbare gezichten |
 
 ### Stijl
 Gewone Nederlandse huizen, daglicht, gewone kleren, echte aandacht voor elkaar. Niemand kijkt in de camera. Rust, geen wanhoop en geen overdreven lach. Geen leesbare tekst op papier of schermen.
