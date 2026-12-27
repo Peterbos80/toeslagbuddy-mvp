@@ -26,7 +26,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: foto-maken-${{ inputs.alleen }}${{ inputs.uit_run && '-bewaren' }}
+  # Eén ronde tegelijk: er zijn 20 gratis computers, en de publicatie en de agents moeten er altijd bij kunnen
+  group: foto-maken${{ inputs.uit_run && '-bewaren' }}
   cancel-in-progress: false
 
 env:
