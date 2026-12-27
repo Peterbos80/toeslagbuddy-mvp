@@ -70,6 +70,8 @@ async function main() {
   const gemaakt = new Set();
   for (const t of taken) {
     const html = readFileSync(t.bestand, 'utf8');
+    // Heeft de pagina een foto of plaatje met het antwoord, dan deelt ze dat al
+    if (/property="og:image" content="[^"]*\/(beeld|foto)\//.test(html)) continue;
     const kaart = paginaKaart(uitHtml(html), `${host}${t.slug.replace(/\/$/, '')}`);
     await pagina.evaluate(([inhoud, kleur]) => {
       document.body.style.setProperty('--k', kleur);

@@ -23,6 +23,7 @@ export function groei(b, kansen) {
     `Groeit: ${l(b.groeit, (x) => `${x.pagina} (${n(x.voor)} naar ${n(x.nu)})`, b.vergelijken ? 'geen pagina duidelijk' : `te vroeg, ${b.dagen} dagen geteld`)}`,
     `Bezoek: ${tegen(b.bereik.bezoek)}, uit ${l([...b.groepen].sort((x, y) => y.nu - x.nu), (x) => `${x.naam.toLowerCase()} ${n(x.nu)}`, 'nog onbekend')}`,
     ...(b.radar?.bekeken ? [`ToeslagenRadar: ${n(b.radar.begonnen)} begonnen, ${n(b.radar.klaar)} klaar, ${n(b.radar.kans)} zagen een nieuwe kans, ${n(b.radar.verder)} gingen door naar aanvragen of uitleg${b.radar.grootste ? `. Meeste uitval bij vraag ${b.radar.grootste.vraag} (${Math.round(b.radar.grootste.weg * 100)}%)` : ''}${b.radar.vanaf?.length ? `. Meeste mensen komen er via ${b.radar.vanaf[0].pagina}` : ''}`] : []),
+    ...(b.beelden?.length ? [`Beeld: ${b.beelden[0].beeld} werkt het best, ${n(b.beelden[0].klik)} van ${n(b.beelden[0].gezien)} kijkers gebruikten de knop${b.beelden[0].gezien < 100 ? ' (te weinig om iets te zeggen)' : ''}`] : []),
     `Werkt niet: ${l(b.daalt, (x) => `${x.pagina} (${n(x.voor)} naar ${n(x.nu)})`, b.vergelijken ? 'geen pagina daalt duidelijk' : 'te vroeg om te zeggen')}`,
     `Nieuwe kansen: ${l(kansen, (x) => kort(x.titel, 90), 'geen')}`,
     `Levert op: ${tegen(b.commercieel.partner)} partnerklikken, ${n(b.commercieel.conversies)} verkopen, ${cent(b.commercieel.commissie.nu)}`,

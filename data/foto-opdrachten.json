@@ -1,11 +1,330 @@
 {
-  "uitleg": "Elke foto heeft een doelgroep, een situatie, een vraag en een volgende stap (docs/beeldstrategie.md). De personen bestaan niet: de foto's zijn gemaakt met een open AI-model. Nooit een foto zonder doel.",
-  "stijl": "Candid documentary photograph for a Dutch newspaper magazine. Shot on a full-frame camera with a 35mm lens at f/2.8, soft natural daylight, realistic skin texture with small imperfections, ordinary clothes, lived-in Dutch home, muted natural colours, fine film grain. Nobody looks at the camera. No readable text anywhere, screens are turned away from the camera.",
-  "opdrachten": [
-    { "id": "gezin-keukentafel", "serie": "gezin", "vraag": "Komen we samen rond, en krijgen we alles waar we recht op hebben?", "prompt": "A Dutch family at home in the late afternoon. A mother in her late thirties and a father in his early forties sit close together at a wooden kitchen table and look at an open laptop seen from behind. A few opened envelopes, folded letters and two mugs of tea lie on the table. Their daughter of about eight sits at the end of the table drawing with coloured pencils. A normal terraced house kitchen with a window to a small garden and children's drawings on the fridge. The parents look concentrated but calm, the father points at something on the laptop.", "zaden": [11, 12] },
-    { "id": "eenouder-telefoon", "serie": "eenouder", "vraag": "Wat krijg ik als ik er alleen voor sta?", "prompt": "A mother in her early thirties with dark curly hair sits at a small kitchen table in a rented Dutch flat and reads something on her smartphone, seen from the side so the screen is not visible. Her son of about six leans against her shoulder with a bowl of fruit in front of him. An opened letter and a pen lie on the table. Morning light from a balcony window, a drying rack with laundry in the soft background. She looks thoughtful and relaxed.", "zaden": [21, 22] },
-    { "id": "starters-verhuisdozen", "serie": "starters", "vraag": "We gaan samenwonen of huren. Wat verandert er?", "prompt": "A couple in their mid twenties sits on the wooden floor of their first rented apartment in a Dutch city, surrounded by a few cardboard moving boxes. They lean against the wall and look together at a laptop on her knees, seen from behind the screen. She has a blonde ponytail and a wool jumper, he has short black hair and a grey hoodie. Mugs of coffee on a box, tall windows with a view of brick houses. Natural smiles, relaxed, talking to each other.", "zaden": [31, 32] },
-    { "id": "huurder-brief", "serie": "huurders", "vraag": "Ik krijg een brief over mijn toeslag. Wat moet ik doen?", "prompt": "A man of about sixty with short grey hair and reading glasses sits at a table by the window in a modest Dutch rented apartment and reads a letter that he holds in both hands, seen from the side so the text is not visible. A laptop stands half open next to him, with an envelope and a cup of coffee. Houseplants on the windowsill, brick apartment blocks outside. He looks attentive and calm.", "zaden": [41, 42] },
-    { "id": "werkende-pauze", "serie": "werkenden", "vraag": "Mijn uren wisselen. Klopt mijn toeslag dan nog?", "prompt": "A woman of about forty-five in a plain navy healthcare tunic sits in a small staff break room during her break and checks something on her smartphone, seen from the side so the screen is not visible. A lunch box, an apple and a folded sheet of paper lie on the table in front of her, a jacket hangs over the chair. Daylight from a window, lockers softly out of focus. She looks concentrated and at ease.", "zaden": [51, 52] }
-  ]
+ "uitleg": "Elke foto heeft een doelgroep, een situatie, een vraag en een volgende stap (docs/beeldstrategie.md). De personen bestaan niet: de foto's zijn gemaakt met een open AI-model. Een foto komt pas op de site als hij is bekeken: zet dan 'gekozen' op het zaad en draai scripts/foto-ophalen.js. Nooit een foto zonder doel.",
+ "stijl": "Candid documentary photograph for a Dutch newspaper magazine. Shot on a full-frame camera with a 35mm lens at f/2.8, soft natural daylight, realistic skin texture with small imperfections, ordinary clothes, lived-in Dutch home, muted natural colours, fine film grain. Nobody looks at the camera. No readable text anywhere, screens are turned away from the camera.",
+ "opdrachten": [
+  {
+   "id": "gezin-keukentafel",
+   "serie": "gezin",
+   "doelgroep": "Gezinnen met kinderen",
+   "levensfase": "kinderen op de basisschool",
+   "situatie": "samen de rekeningen en brieven doornemen aan de keukentafel",
+   "functie": "ToeslagenRadar",
+   "vraag": "Krijgen jullie alles waar je met kinderen recht op hebt?",
+   "knop": [
+    "Controleer wat bij jouw gezin past",
+    "/toeslagenradar/#partner=ja&kinderen=1"
+   ],
+   "paginas": [
+    "/toeslagen-met-kinderen/"
+   ],
+   "alt": "Een vader en moeder kijken aan de keukentafel samen op een laptop, tussen open brieven. Hun dochter zit erbij te tekenen.",
+   "start": [
+    "Wij hebben kinderen",
+    "/toeslagen-met-kinderen/",
+    "Zie wat een gezin krijgt, en wat niet vanzelf komt."
+   ],
+   "prompt": "A Dutch family at home in the late afternoon. A mother in her late thirties and a father in his early forties sit close together at a wooden kitchen table and look at an open laptop seen from behind. A few opened envelopes, folded letters and two mugs of tea lie on the table. Their daughter of about eight sits at the end of the table drawing with coloured pencils. A normal terraced house kitchen with a window to a small garden and children's drawings on the fridge. The parents look concentrated but calm, the father points at something on the laptop.",
+   "zaden": [
+    11,
+    12
+   ],
+   "bestand": "gezin-bekijkt-toeslagen-aan-keukentafel"
+  },
+  {
+   "id": "gezin-opvang",
+   "serie": "gezin",
+   "doelgroep": "Werkende ouders",
+   "levensfase": "kind op de opvang",
+   "situatie": "de jas aan, op weg naar de opvang",
+   "functie": "rekenhulp kinderopvangtoeslag",
+   "vraag": "Wat kost de opvang jullie echt?",
+   "knop": [
+    "Reken je opvang uit",
+    "#rekenhulp"
+   ],
+   "paginas": [
+    "/kinderopvangtoeslag-berekenen/"
+   ],
+   "alt": "Een vader helpt zijn zoontje bij de voordeur in zijn jas, met een rugzakje klaar voor de opvang.",
+   "prompt": "A father in his mid thirties with a short beard kneels in the narrow hallway of a Dutch terraced house and helps his three year old son into a blue raincoat. A small backpack stands on the floor, children's boots and coats on hooks, a bicycle with a child seat visible through the open front door. Early morning light. The boy looks at his sleeve, the father looks at the zipper, both relaxed.",
+   "zaden": [
+    61,
+    62
+   ],
+   "bestand": "vader-brengt-kind-naar-opvang"
+  },
+  {
+   "id": "eenouder-telefoon",
+   "serie": "eenouder",
+   "doelgroep": "Alleenstaande ouders",
+   "levensfase": "jonge kinderen",
+   "situatie": "op de telefoon opzoeken wat je krijgt, met je kind naast je",
+   "functie": "check voor alleenstaande ouders",
+   "vraag": "Wat krijg je als je er alleen voor staat?",
+   "knop": [
+    "Controleer jouw toeslagen",
+    "#rekenhulp"
+   ],
+   "paginas": [
+    "/toeslagen-alleenstaande-ouder/"
+   ],
+   "alt": "Een moeder leest aan tafel iets op haar telefoon. Haar zoontje leunt tegen haar schouder.",
+   "start": [
+    "Ik sta er alleen voor",
+    "/toeslagen-alleenstaande-ouder/",
+    "Je krijgt vaak meer toeslagen tegelijk."
+   ],
+   "prompt": "A mother in her early thirties with dark curly hair sits at a small kitchen table in a rented Dutch flat and reads something on her smartphone, seen from the side so the screen is not visible. Her son of about six leans against her shoulder with a bowl of fruit in front of him. An opened letter and a pen lie on the table. Morning light from a balcony window, a drying rack with laundry in the soft background. She looks thoughtful and relaxed.",
+   "zaden": [
+    21,
+    22
+   ],
+   "bestand": "alleenstaande-moeder-checkt-toeslagen"
+  },
+  {
+   "id": "eenouder-verandering",
+   "serie": "eenouder",
+   "doelgroep": "Ouders die net uit elkaar zijn",
+   "levensfase": "kinderen op de basisschool",
+   "situatie": "de administratie opnieuw regelen in een nieuwe woning",
+   "functie": "uitleg en stappen bij uit elkaar gaan",
+   "vraag": "Uit elkaar? Je toeslag verandert mee.",
+   "knop": [
+    "Kijk wat je nu krijgt",
+    "/toeslagenradar/#partner=nee"
+   ],
+   "paginas": [
+    "/uit-elkaar-toeslagen/"
+   ],
+   "alt": "Een vader zit met zijn dochter aan een kleine tafel. Hij schrijft iets op, zij maakt haar huiswerk.",
+   "prompt": "A father of about forty with greying dark hair in a plain sweater sits at a small round table in a simple, recently furnished Dutch flat and writes something on a sheet of paper that lies flat in front of him. Next to him his ten year old daughter does her homework in an exercise book. A lamp is on, a few unpacked boxes stand against the wall, evening light through the window. Both are quietly busy, close to each other.",
+   "zaden": [
+    71,
+    72
+   ],
+   "bestand": "vader-en-dochter-na-uit-elkaar-gaan"
+  },
+  {
+   "id": "starters-verhuisdozen",
+   "serie": "starters",
+   "doelgroep": "Jonge stellen in hun eerste huurwoning",
+   "levensfase": "net op zichzelf",
+   "situatie": "net verhuisd, samen uitzoeken wat er verandert",
+   "functie": "rekenhulp samenwonen",
+   "vraag": "Gaan jullie samenwonen? Dan verandert je toeslag.",
+   "knop": [
+    "Reken uit wat het scheelt",
+    "#sa-kop"
+   ],
+   "paginas": [
+    "/samenwonen-toeslagen/"
+   ],
+   "alt": "Een jong stel zit tussen de verhuisdozen op de vloer en kijkt samen op een laptop.",
+   "start": [
+    "Wij gaan samenwonen",
+    "/samenwonen-toeslagen/",
+    "Reken uit wat er met je toeslag gebeurt."
+   ],
+   "prompt": "A couple in their mid twenties sits on the wooden floor of their first rented apartment in a Dutch city, surrounded by a few cardboard moving boxes. They lean against the wall and look together at a laptop on her knees, seen from behind the screen. She has a blonde ponytail and a wool jumper, he has short black hair and a grey hoodie. Mugs of coffee on a box, tall windows with a view of brick houses. Natural smiles, relaxed, talking to each other.",
+   "zaden": [
+    31,
+    32
+   ],
+   "bestand": "stel-gaat-samenwonen-toeslagen"
+  },
+  {
+   "id": "student-kamer",
+   "serie": "starters",
+   "doelgroep": "Studenten en jongeren vanaf 18",
+   "levensfase": "studie of eerste baan",
+   "situatie": "op je kamer voor het eerst je geldzaken regelen",
+   "functie": "check voor studenten",
+   "vraag": "Net 18, of op kamers? Er is vaak zorgtoeslag voor je.",
+   "knop": [
+    "Controleer jouw mogelijkheden",
+    "#rekenhulp"
+   ],
+   "paginas": [
+    "/toeslagen-student/"
+   ],
+   "alt": "Een student zit op zijn kamer aan een bureau en kijkt op zijn telefoon. Naast hem liggen boeken en een schrift.",
+   "prompt": "A nineteen year old student with curly hair and a green sweatshirt sits at a small desk in a modest student room in a Dutch city and looks at his smartphone, seen from the side so the screen is not visible. A closed laptop, a few textbooks with blank spines, a plate with a sandwich, a bed with a striped cover and a bicycle helmet on a shelf. Overcast daylight from a tall window. He looks curious.",
+   "zaden": [
+    81,
+    82
+   ],
+   "bestand": "student-regelt-zorgtoeslag"
+  },
+  {
+   "id": "huurder-brief",
+   "serie": "huurders",
+   "doelgroep": "Alleenstaanden en huurders",
+   "levensfase": "50 jaar en ouder",
+   "situatie": "een brief over je toeslag lezen",
+   "functie": "BriefBuddy",
+   "vraag": "Brief gekregen? Je hoeft hem niet alleen uit te zoeken.",
+   "knop": [
+    "Plak je brief hieronder",
+    "#bu-tekst"
+   ],
+   "paginas": [
+    "/brief-uitleggen/"
+   ],
+   "alt": "Een man met een leesbril leest thuis bij het raam aandachtig een brief.",
+   "start": [
+    "Ik snap mijn brief niet",
+    "/brief-uitleggen/",
+    "BriefBuddy zegt wat je moet doen, en wanneer."
+   ],
+   "prompt": "A man of about sixty with short grey hair and reading glasses sits at a table by the window in a modest Dutch rented apartment and reads a letter that he holds in both hands, seen from the side so the text is not visible. A laptop stands half open next to him, with an envelope and a cup of coffee. Houseplants on the windowsill, brick apartment blocks outside. He looks attentive and calm.",
+   "zaden": [
+    41,
+    42
+   ],
+   "bestand": "man-leest-brief-van-toeslagen"
+  },
+  {
+   "id": "huurder-woning",
+   "serie": "huurders",
+   "doelgroep": "Alleenwonende huurders",
+   "levensfase": "alleen wonend, 25 tot 50",
+   "situatie": "thuis op de bank opzoeken of je huurtoeslag krijgt",
+   "functie": "rekenhulp huurtoeslag",
+   "vraag": "Hoeveel van je huur krijg je terug?",
+   "knop": [
+    "Controleer jouw huurtoeslag",
+    "#rekenhulp"
+   ],
+   "paginas": [
+    "/huurtoeslag-berekenen/"
+   ],
+   "alt": "Een vrouw zit met een laptop op schoot op de bank in haar huurwoning.",
+   "prompt": "A woman of about thirty-five with a headscarf and a mustard cardigan sits on a second-hand sofa in a small Dutch rental apartment with a laptop on her knees, seen from slightly behind the screen. A notebook and a cup of tea on a low table, plants, a bicycle leaning in the hallway, a balcony door with a view of other brick apartment buildings. Soft grey daylight. She reads with calm attention.",
+   "zaden": [
+    91,
+    92
+   ],
+   "bestand": "huurder-zoekt-huurtoeslag-op"
+  },
+  {
+   "id": "huurder-energie",
+   "serie": "huurders",
+   "doelgroep": "Huishoudens met een hoge energierekening",
+   "levensfase": "alle leeftijden",
+   "situatie": "de verwarming en de rekening nakijken",
+   "functie": "hulp bij energiekosten",
+   "vraag": "Is je energierekening te hoog? Er is hulp.",
+   "knop": [
+    "Kijk welke hulp er is",
+    "/toeslagenradar/#speelt=energie"
+   ],
+   "paginas": [
+    "/noodfonds-energie/"
+   ],
+   "alt": "Een vrouw draait thuis aan de knop van de verwarming, met een warme trui aan.",
+   "prompt": "A woman of about fifty-five with short grey-blonde hair in a thick knitted cardigan stands beside a white radiator under the window of a Dutch living room and turns the thermostat knob with one hand. In her other hand she holds a mug. An opened envelope lies on the windowsill beside a plant, wet winter street with brick houses outside. She looks practical and composed.",
+   "zaden": [
+    101,
+    102
+   ],
+   "bestand": "hulp-bij-hoge-energierekening"
+  },
+  {
+   "id": "werkende-loonstrook",
+   "serie": "werkenden",
+   "doelgroep": "Werkenden met een wisselend inkomen",
+   "levensfase": "werkende ouder",
+   "situatie": "de loonstrook bekijken na een verandering in je uren",
+   "functie": "rekenhulp hoger inkomen",
+   "vraag": "Ga je meer of juist minder verdienen? Dan verandert je toeslag.",
+   "knop": [
+    "Bekijk wat het voor jou betekent",
+    "#imp-kop"
+   ],
+   "paginas": [
+    "/hoger-inkomen-toeslag/"
+   ],
+   "alt": "Een werkende vader bekijkt na zijn dienst aan het aanrecht een vel papier. Zijn werkjas hangt over de stoel.",
+   "prompt": "A man of about forty of Surinamese descent in a dark work polo stands at the kitchen counter of a Dutch home just after his shift and reads a sheet of paper that he holds in one hand, seen from the side so the text is not visible. His high-visibility work jacket hangs over a chair, a lunch box and keys lie on the counter. In the soft background a child sits at the table with a glass of milk. Late afternoon light. He looks attentive.",
+   "zaden": [
+    111,
+    112
+   ],
+   "bestand": "werkende-ouder-bekijkt-loonstrook"
+  },
+  {
+   "id": "werkende-pauze",
+   "serie": "werkenden",
+   "doelgroep": "Mensen met wisselende uren",
+   "levensfase": "werkend in de zorg, winkel of horeca",
+   "situatie": "in de pauze je inkomen narekenen",
+   "functie": "rekenhulp toetsingsinkomen",
+   "vraag": "Wisselen je uren? Kijk of je bedrag nog klopt.",
+   "knop": [
+    "Bereken je jaarinkomen",
+    "#rekenhulp"
+   ],
+   "paginas": [
+    "/toetsingsinkomen/"
+   ],
+   "alt": "Een vrouw in werkkleding kijkt in de kantine op haar telefoon, met haar lunch voor zich.",
+   "start": [
+    "Mijn inkomen verandert",
+    "/hoger-inkomen-toeslag/",
+    "Voorkom dat je later moet terugbetalen."
+   ],
+   "prompt": "A woman of about forty-five in a plain navy healthcare tunic sits in a small staff break room during her break and checks something on her smartphone, seen from the side so the screen is not visible. A lunch box, an apple and a folded sheet of paper lie on the table in front of her, a jacket hangs over the chair. Daylight from a window, lockers softly out of focus. She looks concentrated and at ease.",
+   "zaden": [
+    51,
+    52
+   ],
+   "bestand": "wisselende-uren-toeslag-checken"
+  },
+  {
+   "id": "zzp-werkplaats",
+   "serie": "werkenden",
+   "doelgroep": "Zzp’ers",
+   "levensfase": "eigen bedrijf",
+   "situatie": "de administratie doen tussen het werk door",
+   "functie": "check voor zzp’ers",
+   "vraag": "Weet je niet wat je dit jaar verdient? Zo schat je het.",
+   "knop": [
+    "Controleer je toeslag",
+    "#rekenhulp"
+   ],
+   "paginas": [
+    "/zzp-toeslagen/"
+   ],
+   "alt": "Een zelfstandige timmervrouw zit in haar werkplaats met een schrift en een laptop.",
+   "prompt": "A self-employed carpenter, a woman in her early forties with tied back hair and a canvas apron, sits on a stool at a workbench in a small Dutch workshop and writes in a plain notebook next to an open laptop seen from behind. Wood shavings, clamps and a half finished chair around her, daylight through dusty windows. She looks focused.",
+   "zaden": [
+    121,
+    122
+   ],
+   "bestand": "zzp-er-doet-administratie"
+  },
+  {
+   "id": "ouderen-tafel",
+   "serie": "ouderen",
+   "doelgroep": "AOW’ers en gepensioneerden",
+   "levensfase": "65 jaar en ouder",
+   "situatie": "samen uitzoeken of je nog iets mist",
+   "functie": "check voor AOW’ers",
+   "vraag": "Ook met AOW en een klein pensioen is er vaak toeslag.",
+   "knop": [
+    "Controleer of je iets mist",
+    "#rekenhulp"
+   ],
+   "paginas": [
+    "/toeslagen-aow/"
+   ],
+   "alt": "Een ouder echtpaar zit aan tafel en kijkt samen op een tablet.",
+   "prompt": "An elderly couple in their early seventies sits side by side at a dining table with a plain tablecloth in a Dutch senior apartment and looks together at a tablet that she holds, seen from behind the tablet. He has a grey moustache and a checked shirt, she has short white hair and glasses. A coffee pot, two cups, a folder and an envelope on the table, net curtains and a view of a canal and bare trees. He points at the tablet, both interested.",
+   "zaden": [
+    131,
+    132
+   ],
+   "bestand": "aow-stel-checkt-toeslagen"
+  }
+ ]
 }

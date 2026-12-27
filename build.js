@@ -27,6 +27,8 @@ import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stap
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { speeltNuHome, missieHome } from './src/site/kansen-pages.js';
 import { naarRadar, radarHome } from './src/site/radar-pages.js';
+import { fotoKop, fotoRij } from './src/site/fotos.js';
+import { beeldVoorPagina, bestandVan } from './src/site/beelden.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
 import { agendaMomenten } from './src/site/moment-pages.js';
@@ -337,10 +339,11 @@ for (const page of pages) {
   if (page.taal === 'nl' && (page.calc || page.toonScore)) page.score = score(beoordelingen, home || page.toonScore ? undefined : page.calc);
   if (page.slug === '/beoordelingen/') page.noindex = page.score.aantal < config.reviews.minimum;
   const body = page.body({ config, beoordelingen, lokaal: lokaalInfo, themas: speeltNu, bronnen: page.bronnen ? bronnenHtml() : '' });
+  const foto = page.taal === 'nl' ? fotoKop(page.slug) : '';
   const html = `
 <div class="hero">
 <div class="hero-deco" aria-hidden="true"><span class="munt"></span><span class="munt"></span><span class="munt"></span><span class="munt"></span></div>
-<div class="hero-grid${home ? ' hero-home' : ''}"><div${home ? ' class="hero-tekst"' : ''}>
+<div class="hero-grid${home ? ' hero-home' : foto ? ' hero-foto' : ''}"><div${home ? ' class="hero-tekst"' : ''}>
 ${page.calc ? `<span class="bijgewerkt">${S.bijgewerkt(NIEUWSTE_JAAR)}</span>` : ''}
 <h1>${home ? esc(page.h1).replace(S.accent, `<span class="accent">${S.accent}</span>`) : esc(page.h1)}</h1>
 <p class="intro">${esc(page.intro)}</p>
@@ -351,10 +354,10 @@ ${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag', ...(KGB_JAA
 ${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startCheck} ↓</a></p>
 <nav class="snel" aria-label="${S.snelLabel}"><span>${S.snelKies}</span> ${S.snel.map(([u, n]) => `<a href="${u}">${n}</a>`).join(' ')}</nav>` : ''}
 <button type="button" class="voorlees" hidden aria-pressed="false" data-stop="${S.stopLezen}">${S.leesVoor}</button>
+</div>${foto}
 </div>
 </div>
-</div>
-${home && page.taal === 'nl' ? `<div class="wrap-breed">${radarHome}</div>${verschilHome()}` : ''}
+${home && page.taal === 'nl' ? `<div class="wrap-breed">${radarHome}</div>${fotoRij()}${verschilHome()}` : ''}
 <div class="raster${page.zonderZij ? ' raster-breed' : ''}">
 <div class="inhoud">
 ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${forms[page.calc](page.taal)}\n</section>` : ''}
@@ -450,7 +453,7 @@ const datums = wijzigingsdatums(afdrukken, vorigeStand, vandaag);
 writeFileSync(
   join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemap
   .map((p) => {
     const s = p.slug;
@@ -460,7 +463,8 @@ ${sitemap
       ? [...Object.entries(p.hreflang), ['x-default', p.hreflang.nl]].map(([t, u]) => `<xhtml:link rel="alternate" hreflang="${t}" href="${config.url}${u}"/>`).join('')
       : '';
     const datum = datums[s] ? `<lastmod>${datums[s]}</lastmod>` : '';
-    return `<url><loc>${config.url}${s}</loc>${alt}${datum}<priority>${prioriteit}</priority></url>`;
+    const beeld = p.taal === 'en' ? null : beeldVoorPagina(s);
+    return `<url><loc>${config.url}${s}</loc>${alt}${datum}<priority>${prioriteit}</priority>${beeld ? `<image:image><image:loc>${config.url}${bestandVan(beeld)}</image:loc></image:image>` : ''}</url>`;
   })
   .join('\n')}
 </urlset>

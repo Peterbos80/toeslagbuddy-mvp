@@ -10,6 +10,7 @@ import { allesCheck, euro } from '../calc/toeslagen.js';
 import { NIEUWSTE_JAAR } from '../calc/params-officieel.js';
 import { IACK } from '../calc/iack.js';
 import { aanvraagTot } from '../calc/jaarstrook.js';
+import { beeldBlok } from './beelden.js';
 
 export const ONBENUT = JSON.parse(readFileSync(new URL('../../data/niet-gebruik.json', import.meta.url), 'utf8'));
 const J = NIEUWSTE_JAAR;
@@ -75,9 +76,11 @@ export const onbenutPaginas = [
     body: () => `
 ${radarBlok('Kijk wat jij kunt krijgen', 'Vertel hoe je woont en wat je verdient. Je ziet meteen welke toeslagen en regelingen bij je passen, met het bedrag en hoe je het aanvraagt.')}
 <h2>Hoeveel mensen missen toeslag?</h2>
+${beeldBlok('een-op-acht')}
 ${tabel(['Toeslag', 'Mist het', 'Hoeveel', 'Gemiddeld per jaar'], T.map((t) => [`<a href="${t.pagina}">${t.naam}</a>`, `${pct(t.procent)} van wie er recht op heeft`, `${duizend(t.mist)} ${t.eenheid}`, `ongeveer ${euro(gemiddeld(t))}`]), `Toeslag die niet is aangevraagd in ${ONBENUT.jaar}`)}
 <p>Het gemiddelde rekenden we zelf uit: het totale bedrag gedeeld door het aantal ${ZT.eenheid} of ${HT.eenheid}. Voor kinderopvangtoeslag zijn er geen cijfers. Het zijn schattingen van onderzoekers, in opdracht van Dienst Toeslagen.</p>
 <h2>Wie mist het vaakst iets?</h2>
+${beeldBlok('wie-mist')}
 <ul>
 ${ONBENUT.groepen.map((g) => `<li><strong>${g.wie}:</strong> ${g.wat.replace('{p}', pct(g.procent))} <a href="${g.pagina}">${g.link}</a></li>`).join('\n')}
 </ul>
@@ -125,6 +128,7 @@ ${tabel(['Wat', 'Voor wie', 'Gaat het vanzelf?', 'Waar'], [
     ], `Regelingen voor ouders in ${J}`)}
 ${radarBlok('Wat geldt voor jouw gezin?', 'De Radar rekent alles in één keer uit, ook de hulp van je gemeente.')}
 <h2>Voorbeelden: wat krijgt een gezin?</h2>
+${beeldBlok('per-gezin', { pagina: '/toeslagen-met-kinderen/' })}
 <p>In deze voorbeelden is de kale huur ${euro(HUUR)} per maand en is er weinig spaargeld.</p>
 ${tabel(['Gezin', 'Kindgebonden budget', 'Huurtoeslag', 'Zorgtoeslag', 'Kinderbijslag per kwartaal'], [
       gezinRij('Alleen, kind van 4', { partner: false, kinderen: [4] }, 22000),
@@ -160,6 +164,7 @@ ${bron([['Belastingdienst: kindgebonden budget', 'https://www.belastingdienst.nl
     body: () => `
 <p>Kies wat bij je past: ${GEZINNEN.map(([id, naam]) => `<a href="#${id}">${naam.replace(/^Je (bent )?/, '').replace(/^woont/, 'je woont')}</a>`).join(' · ')}.</p>
 <p>In elke tabel is de kale huur ${euro(HUUR)} per maand en is er weinig spaargeld. Huur je niet, dan vervalt de huurtoeslag. Het inkomen is bruto per jaar, en van jullie samen als je een toeslagpartner hebt.</p>
+${beeldBlok('per-inkomen')}
 ${GEZINNEN.map(perInkomen).join('\n')}
 ${radarBlok('Is jouw situatie anders?', 'Met jouw huur, spaargeld en kinderen wordt het precies. En je ziet ook wat je gemeente nog geeft.')}
 <h2>Tot welk inkomen krijg je iets?</h2>

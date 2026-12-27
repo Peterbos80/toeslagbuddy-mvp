@@ -236,6 +236,9 @@ ${metAi() ? '<li>BriefBuddy kan je eigen verhaal netjes laten opschrijven door e
 </ul>
 <h2 id="beelden">Beelden in de video’s</h2>
 <p>In de uitlegvideo’s gebruiken we gratis beelden van Pixabay en Pexels. Met dank aan de makers: ${videoMakers().map((m) => `<a href="${m.url}" rel="noopener nofollow">${m.naam}</a> (${m.platform})`).join(', ')}.</p>
+<h2 id="plaatjes">Foto’s en plaatjes</h2>
+<p>De foto’s van mensen zijn gemaakt met een open AI-model. De mensen op de foto’s bestaan niet. Dat staat ook bij elke foto. Zo zetten we niemand neer als iemand met geldzorgen. We kiezen elke foto zelf en kijken of er niets vreemds op staat.</p>
+<p>De plaatjes met bedragen en data maken we zelf, uit dezelfde rekenregels als onze rekenhulpen. Je mag ze gratis gebruiken op je eigen site, in een nieuwsbrief of in een les. Laat de link naar ToeslagBuddy dan staan. Een plaatje aanpassen of verkopen mag niet.</p>
 <h2>Advertenties en partnerlinks</h2>
 <p>De site wordt betaald met partnerlinks en advertenties. Die zijn altijd herkenbaar als ‘Partnerlink’ of advertentie en hebben geen invloed op de berekening. Op de pagina voor hulpverleners staan nooit advertenties.</p>
 <h2>Techniek</h2>

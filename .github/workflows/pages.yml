@@ -36,6 +36,9 @@ jobs:
       - name: Officiële bedragen controleren (mag mislukken; dan blijven de vastgelegde bedragen staan)
         run: node scripts/officieel.js
         continue-on-error: true
+      - name: Plaatjes met bedragen opnieuw tekenen als een bedrag is veranderd (mag mislukken; dan blijft het vorige plaatje staan)
+        run: node scripts/beelden.js
+        continue-on-error: true
       # Eerst een testversie zonder Supabase (de tests bootsen Supabase zelf na)
       - run: TB_ZONDER_SUPABASE=1 node build.js
       # Eigen deelafbeelding (1200 × 630) per Nederlandse pagina in dist/og/;

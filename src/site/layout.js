@@ -9,6 +9,8 @@ import { vergelijkerHtml } from './vergelijkers.js';
 import { teksten } from '../i18n/i18n.js';
 import { verificatie } from './vindbaar.js';
 import { ogAfbeelding, OG_MAAT } from './og.js';
+import { beeldSchema, beeldVoorPagina, bestandVan } from './beelden.js';
+import { fotoOg, fotoSchema, fotoVoorPagina } from './fotos.js';
 import { seizoen } from './seizoen.js';
 
 // Deelafbeelding: de eigen afbeelding van de pagina (dist/og/, gemaakt door
@@ -308,6 +310,7 @@ export function layout(page, body) {
   const sub = (S.sub[sectie] || []).filter(([u]) => !page.zonderSub);
   const actie = S.kopActie[sectie];
   const logo = `<a class="logo" href="${T.home}"><span aria-hidden="true">€</span><b>${config.naam}<small>${S.slogan}</small></b></a>`;
+  const beeld = taal === 'nl' ? beeldVoorPagina(page.slug) : null, foto = taal === 'nl' && !beeld ? fotoVoorPagina(page.slug) : null;
   const schemas = [
     {
       '@context': 'https://schema.org',
@@ -364,7 +367,10 @@ export function layout(page, body) {
         }]
       : []),
     ...(page.schemas || []),
+    ...(beeld ? [beeldSchema(beeld, config.url, page.slug)] : foto ? [fotoSchema(foto, config.url, page.slug)] : []),
   ];
+  // Een plaatje met het antwoord of een foto van de situatie gaat vóór het deelplaatje met alleen tekst
+  const deel = beeld ? bestandVan(beeld, 'breed', 'jpg') : foto ? fotoOg(foto) : null;
 
   return `<!doctype html>
 <html lang="${taal}">
@@ -374,7 +380,7 @@ export function layout(page, body) {
 ${afgeschermd(page) ? `<script src="/js/framebuster.js?v=${page.versie}"></script>\n` : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(page.description)}">
-<link rel="canonical" href="${url}">${alternatieven(page)}${page.noindex ? '\n<meta name="robots" content="noindex">' : ''}${thuis ? verificatie(config) : ''}
+<link rel="canonical" href="${url}">${alternatieven(page)}\n<meta name="robots" content="${page.noindex ? 'noindex' : 'max-image-preview:large'}">${thuis ? verificatie(config) : ''}
 <meta name="theme-color" content="#e3f1fd">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${T.ogLocale}">\n<meta property="og:locale:alternate" content="${teksten(S.wissel.naar).ogLocale}">
@@ -382,9 +388,9 @@ ${afgeschermd(page) ? `<script src="/js/framebuster.js?v=${page.versie}"></scrip
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${config.url}${ogAfbeelding(page, sectie, inDist)}">
+<meta property="og:image" content="${config.url}${deel || ogAfbeelding(page, sectie, inDist)}">
 <meta property="og:image:width" content="${OG_MAAT.breedte}">
-<meta property="og:image:height" content="${OG_MAAT.hoogte}">
+<meta property="og:image:height" content="${deel ? 675 : OG_MAAT.hoogte}">${deel ? `\n<meta property="og:image:alt" content="${esc(beeld ? beeld.naam : foto.alt)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">

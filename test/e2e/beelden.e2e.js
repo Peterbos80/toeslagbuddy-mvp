@@ -1,0 +1,52 @@
+// Foto's en plaatjes in de browser: zichtbaar, gelabeld, de knop werkt en het gebruik wordt geteld.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { start } from './helpers.js';
+
+let s;
+before(async () => { s = await start(); });
+after(async () => { await s.stop(); });
+const open = async (pad, maat) => {
+  const c = await s.browser.newContext({ viewport: maat }), p = await c.newPage();
+  await p.addInitScript(() => { window.geteld = []; window.goatcounter = { count: (x) => window.geteld.push(x.path) }; });
+  await p.goto(s.basis + pad, { waitUntil: 'load' });
+  return p;
+};
+
+test('plaatje met bedragen: staand op de telefoon, delen en code kopiëren', async () => {
+  const p = await open('/uitbetaaldatum-toeslagen/', { width: 390, height: 844 });
+  const b = p.locator('[data-beeld="betaaldagen"]');
+  await b.scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => document.querySelector('[data-beeld] img').naturalWidth > 0);
+  assert.match(await b.locator('img').evaluate((i) => i.currentSrc), /-staand\.webp$/);
+  assert.ok(await b.locator('[data-beeld-deel]').isVisible());
+  await b.locator('summary').click();
+  assert.match(await b.locator('textarea').inputValue(), /^<a href="https:\/\/www\.toeslagbuddy\.nl\/uitbetaaldatum-toeslagen\/"><img /);
+  await b.locator('[data-beeld-kopieer]').click();
+  assert.equal(await b.locator('[data-beeld-kopieer]').textContent(), 'Gekopieerd');
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await p.context().close();
+});
+
+test('foto bij de titel: gelabeld, geladen en met een knop naar de volgende stap', async (t) => {
+  const p = await open('/toeslagen-met-kinderen/', { width: 1280, height: 900 });
+  const f = p.locator('.foto');
+  if (!(await f.count())) { t.skip('nog geen foto gekozen'); return; }
+  await p.waitForFunction(() => document.querySelector('.foto img').naturalWidth > 0);
+  assert.match(await f.locator('.foto-ai').textContent(), /AI/);
+  await f.locator('[data-beeld-knop]').click();
+  await p.waitForURL(/toeslagenradar/);
+  await p.context().close();
+});
+
+test('startpagina: vijf herkenbare situaties, ook op een klein scherm netjes', async (t) => {
+  for (const maat of [{ width: 360, height: 740 }, { width: 1280, height: 900 }]) {
+    const p = await open('/', maat), k = p.locator('.foto-kaart');
+    if (!(await k.count())) { t.skip('nog geen foto gekozen'); await p.context().close(); return; }
+    assert.ok((await k.count()) >= 3);
+    await k.last().scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => [...document.querySelectorAll('.foto-kaart img')].every((i) => i.naturalWidth > 0));
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.context().close();
+  }
+});

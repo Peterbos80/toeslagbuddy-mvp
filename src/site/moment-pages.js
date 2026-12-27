@@ -9,6 +9,7 @@ import { tabel } from './tabellen.js';
 import { euro } from '../calc/toeslagen.js';
 import { samenOfApart, SITUATIES } from '../calc/samen.js';
 
+import { beeldBlok } from './beelden.js';
 export const BETAALDATA = JSON.parse(readFileSync(new URL('../../data/betaaldata.json', import.meta.url), 'utf8'));
 const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content';
 const maandNaam = (ym, taal = 'nl') => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString(taal === 'en' ? 'en-GB' : 'nl-NL', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -82,6 +83,7 @@ export const momentPaginas = [
     body: () => `
 ${betaaldataBlok()}
 <p>De data gelden voor alle vier de toeslagen. Je geld staat er uiterlijk om 24.00 uur op. Hoe laat precies, hangt af van je bank. Krijg je meer dan één toeslag? Dan komen ze soms niet tegelijk binnen.</p>
+${beeldBlok('betaaldagen')}
 <h2 id="agenda">Zet de betaaldagen in je agenda</h2>
 <p>Je telefoon laat dan elke maand zien wanneer het geld komt. Nieuwe data komen er vanzelf bij. We vragen geen account en geen e-mailadres.</p>
 <p><a class="knop" href="webcal://www.toeslagbuddy.nl/agenda/toeslagen.ics" data-agenda="abonneren">Abonneer op de agenda</a> <a class="knop-licht" href="/agenda/toeslagen.ics" download data-agenda="bestand">Download als bestand</a></p>

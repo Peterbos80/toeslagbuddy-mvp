@@ -138,12 +138,25 @@ export function radarTrechter(paginas, daden, kanaal = []) {
   };
 }
 
+/** Welke foto of welk plaatje zet mensen aan tot een volgende stap? Een percentage pas vanaf 100 keer gezien. */
+export function beeldScore(daden) {
+  const per = {};
+  for (const r of daden) { const m = r.p === 'nu' && r.naam.match(/^beeld-(gezien|klik|deel|code)-(.+)$/); if (m) (per[m[2]] ||= { beeld: m[2], gezien: 0, klik: 0, deel: 0, code: 0 })[m[1]] += Number(r.n); }
+  return Object.values(per).map((b) => ({ ...b, deelKlik: b.gezien >= 100 ? Math.round((Math.min(b.klik, b.gezien) / b.gezien) * 1000) / 1000 : null })).sort((a, b) => b.klik - a.klik || b.gezien - a.gezien);
+}
+
+/** Een foto die vaak gezien is maar minder dan half zo goed werkt als de beste, moet anders. Eén tegelijk. */
+export function zwakBeeld(score) {
+  const l = score.filter((b) => b.beeld.startsWith('foto-') && b.gezien >= 300 && b.deelKlik !== null), best = Math.max(0, ...l.map((b) => b.deelKlik));
+  return l.length >= 3 ? l.filter((b) => b.deelKlik < best / 2).sort((a, b) => a.deelKlik - b.deelKlik)[0] || null : null;
+}
+
 export async function bereik({ opslag, nu }) {
   const s = opslag.sql, T = `from agents.teller where dag > current_date - 56`, P = `case when dag > current_date - 28 then 'nu' else 'voor' end`;
   const [paginas, bronnen, daden, kanaal, omzet] = [
     await s(`select naam, ${P} as p, sum(aantal)::int as n ${T} and soort = 'pagina' group by 1, 2`),
     await s(`select naam, ${P} as p, sum(aantal)::int as n ${T} and soort = 'bron' group by 1, 2`),
-    await s(`select naam, pagina, ${P} as p, sum(aantal)::int as n ${T} and soort = 'gebeurtenis' and (naam ~ '^(start-|partner-|agenda-|herinner|gelezen$|snelheid-|radar-|funnel-naar-radar$)') group by 1, 2, 3`),
+    await s(`select naam, pagina, ${P} as p, sum(aantal)::int as n ${T} and soort = 'gebeurtenis' and (naam ~ '^(start-|partner-|agenda-|herinner|gelezen$|snelheid-|radar-|beeld-|funnel-naar-radar$)') group by 1, 2, 3`),
     await s(`select naam, pagina, sum(aantal)::int as n from agents.teller where dag > current_date - 28 and soort = 'kanaal' group by 1, 2`),
     (await s(`select coalesce(sum(waarde) filter (where maat = 'commissie' and dag > current_date - 28), 0)::float as nu, coalesce(sum(waarde) filter (where maat = 'commissie' and dag <= current_date - 28), 0)::float as voor, coalesce(sum(waarde) filter (where maat = 'conversies' and dag > current_date - 28), 0)::int as conversies from agents.metingen where dag > current_date - 56`))[0],
   ];
@@ -167,12 +180,14 @@ export async function bereik({ opslag, nu }) {
     bereik: { vertoningen: zoekt('vertoningen'), bezoek, sites: sites.length, nieuweSites, social: paar(bronnen, (r) => groepVan(r.naam) === 'social') },
     vindbaar: { klikken: zoekt('klikken'), positie: z.google?.positie ?? null, top10: z.google || z.bing ? top10 : null, index: z.index ? { goed: z.index.goed, totaal: z.index.totaal, niet: z.index.niet.slice(0, 10) } : null, bingIndex: z.bing?.index?.aantal ?? null, ai: paar(bronnen, (r) => groepVan(r.naam) === 'ai'), aiGoogle: z.google?.ai ? { vertoningen: z.google.ai.vertoningen, klikken: z.google.ai.klikken } : null, controles: v.controles ? { goed: v.controles.filter((x) => x.ok).length, totaal: v.controles.length } : null },
     betrokken: { weergaven, perBezoek: bezoek.nu ? Math.round((weergaven.nu / bezoek.nu) * 10) / 10 : null, gelezen: paar(daden, (r) => r.naam === 'gelezen'), starten, terug: paar(bronnen, (r) => groepVan(r.naam) === 'terug'), agenda: paar(daden, (r) => r.naam.startsWith('agenda-')), snel: snelN >= 20 ? Math.round((snel.filter((r) => r.naam === 'snelheid-goed').reduce((a, r) => a + Number(r.n), 0) / snelN) * 100) / 100 : null },
-    radar: radarTrechter(paginas, daden, kanaal),
+    radar: radarTrechter(paginas, daden, kanaal), beelden: beeldScore(daden),
     commercieel: { partner, conversies: omzet.conversies, commissie: { nu: Math.round(omzet.nu * 100) / 100, voor: Math.round(omzet.voor * 100) / 100 }, perPagina },
     groepen, groeit, daalt, vragen, sites: [...new Set([...gezien, ...sites])].slice(-500), gepubliceerd: (v.gepubliceerd || []).filter((x) => x.dag > iso(nu - 7 * DAG)).map((x) => x.pagina), bijgewerkt: v.bijgewerkt || [], zelf: [...(v.zelf || []), ...ZELF_SLEUTELS.filter((x) => !z[x.bron]).map(({ bron, ...x }) => x)],
   };
   await opslag.onthoud('bereik', d);
-  return { samenvatting: `${bezoek.nu} bezoeken in 28 dagen; ${groepen.filter((g) => g.nu).map((g) => `${g.naam.toLowerCase()} ${g.nu}`).join(', ') || 'nog geen herkomst bekend'}.${nieuweSites.length ? ` Nieuwe websites die naar ons linken: ${nieuweSites.length}.` : ''}`, nieuw: nieuweSites.length + groeit.length };
+  const zwak = zwakBeeld(d.beelden);
+  const vervolg = zwak ? [{ sleutel: `beeld:${zwak.beeld}:${iso(nu).slice(0, 7)}`, soort: 'cijfers.beeld', agent: 'cijfers', uitvoerder: 'claude', prioriteit: 4, invoer: { titel: `Probeer een andere foto of vraag voor ${zwak.beeld}`, reden: `${Math.round(zwak.deelKlik * 1000) / 10}% van de kijkers gebruikt de knop, de beste foto haalt meer dan twee keer zoveel (docs/beeldstrategie.md)` } }] : [];
+  return { samenvatting: `${bezoek.nu} bezoeken in 28 dagen; ${groepen.filter((g) => g.nu).map((g) => `${g.naam.toLowerCase()} ${g.nu}`).join(', ') || 'nog geen herkomst bekend'}.${nieuweSites.length ? ` Nieuwe websites die naar ons linken: ${nieuweSites.length}.` : ''}`, nieuw: nieuweSites.length + groeit.length, vervolg };
 }
 
 // Wat alleen de eigenaar kan: een sleutel maken in zijn eigen account

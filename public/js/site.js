@@ -266,6 +266,7 @@ document.addEventListener('click', (e) => {
 
 // Formulieren (contact, pilot, wachtlijst)
 if (document.querySelector('form[data-formulier]')) import('./formulier.js');
+if (document.querySelector('[data-beeld]')) import('./beeld.js');
 
 // Meetplan (businessplan, hoofdstuk 10): elke stap van de klantreis één keer
 // per bezoek tellen, anoniem en zonder cookies. Nooit ingevulde gegevens.
