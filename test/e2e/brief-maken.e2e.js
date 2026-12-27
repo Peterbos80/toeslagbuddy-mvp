@@ -163,3 +163,15 @@ test('toegankelijk (WCAG 2.1 AA), licht en donker, met een brief in beeld', asyn
   }
   await ctx.close();
 });
+
+test('spreekt je verhaal zichzelf tegen, dan stelt BriefBuddy een vraag en verandert niets', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await open(ctx, `${s.basis}/brief-maken/?van=incasso&wat=klopt`, fouten);
+  await p.fill('[name=toelichting]', 'Ik heb betaald op 4 november 2026. Ik heb het overgemaakt op 6 november 2026.');
+  assert.match(await p.locator('[data-bm-letop]').innerText(), /4 november 2026 en 6 november 2026/);
+  assert.match(await p.locator('[data-bm-tekst]').innerText(), /betaald op 4 november 2026/);
+  await p.fill('[name=toelichting]', 'Ik heb betaald op 4 november 2026.');
+  assert.equal(await p.locator('[data-bm-letop]').count(), 0);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+  await ctx.close();
+});

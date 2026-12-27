@@ -9,6 +9,7 @@ import { SOORTEN, REDENEN, TOESLAGEN, VOORSCHOT_BEZWAAR, BRONNEN, ADRES, termijn
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 import { DOELEN, ONTVANGERS, isOverheid, ontvanger, wensen, routeVoor, termijnVoor, maakAntwoord } from './briefbuddy.js';
 import { zetAi } from './brief-ai-app.js';
+import { tegenspraak } from './verhaal-check.js';
 
 const app = document.querySelector('[data-brief-maken]');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -146,7 +147,8 @@ function termijnHtml(soort, g) {
 <p class="bh-acties"><button class="knop-licht" type="button" data-bm-ics="${esc(JSON.stringify(m))}">Zet in je agenda (.ics)</button> <a class="knop-licht" href="${esc(googleAgendaUrl(m))}" target="_blank" rel="noopener">Google Agenda</a></p></div>`;
 }
 
-const briefVak = (tekst) => `<h4>Je brief</h4>
+const letOp = () => { const v = tegenspraak(waarde('toelichting'), nu); return v.length ? `<div class="let-op" data-bm-letop><p><strong>Kijk dit nog even na</strong></p><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; };
+const briefVak = (tekst) => `${letOp()}<h4>Je brief</h4>
 <div class="bm-brief" data-bm-tekst tabindex="0" role="region" aria-label="Voorbeeld van je brief">${esc(tekst)}</div>
 <p class="bh-acties"><button class="knop" type="button" data-bm-print>Afdrukken</button> <button class="knop-licht" type="button" data-bm-kopieer>Kopieer</button> <button class="knop-licht" type="button" data-bm-download>Download (.txt)</button></p>
 <p class="bm-melding" data-bm-melding role="status" aria-live="polite"></p>
