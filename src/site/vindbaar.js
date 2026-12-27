@@ -98,7 +98,7 @@ export function verificatie(config) {
   const v = config.vindbaar || {};
   const veilig = (s) => /^[\w-]{10,100}$/.test(s || '');
   // Overige verificaties (bijv. een partnernetwerk): alleen veilige namen en waarden
-  const extra = (v.extra || []).filter((m) => /^[\w.-]{3,64}$/.test(m.name || '') && veilig(m.content));
+  const extra = (v.extra || []).filter((m) => /^[\w.:-]{3,64}$/.test(m.name || '') && veilig(m.content));
   return `${veilig(v.google) ? `\n<meta name="google-site-verification" content="${v.google}">` : ''}${veilig(v.bing) ? `\n<meta name="msvalidate.01" content="${v.bing}">` : ''}${extra.map((m) => `\n<meta name="${m.name}" content="${m.content}">`).join('')}`;
 }
 

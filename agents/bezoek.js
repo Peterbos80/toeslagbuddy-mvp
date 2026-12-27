@@ -18,6 +18,8 @@ export const VRAAG = `select to_char(now() at time zone 'Europe/Amsterdam', 'YYY
     'rekenhulp_begonnen', ${som('gebeurtenis', `naam like 'start-%' and dag = ${DAG}`)}, 'gebeurtenissen', ${top('gebeurtenis')}, 'apparaten', ${top('apparaat')}) as signalen,
   -- Fouten in onze eigen code, per pagina: zo is te zien of het één bezoeker is of een kapotte pagina
   (select coalesce(jsonb_agg(jsonb_build_array(dag, pagina, n) order by dag desc, n desc, pagina), '[]') from (select dag::text as dag, pagina, sum(aantal)::int as n from agents.teller where soort = 'gebeurtenis' and naam = 'fout-script' and dag > ${DAG} - 3 group by 1, 2 order by 1 desc, 3 desc, 2 limit 30) f) as fouten,
+  -- Welk bericht op Facebook of Pinterest leverde bezoek op?
+  (select coalesce(jsonb_agg(jsonb_build_array(naam, n) order by n desc, naam), '[]') from (select substr(naam, 9) as naam, sum(aantal)::int as n from agents.teller where soort = 'gebeurtenis' and naam like 'bericht-%' and dag > ${DAG} - 28 group by 1 order by 2 desc, 1 limit 10) q) as per_post,
   ${top('pagina')} as paginas, ${top('bron')} as bronnen from agents.teller`;
 
 const oaep = (key) => ({ key, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' });

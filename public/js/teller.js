@@ -6,6 +6,7 @@ const BEKEND = [
   [/(^|\.)gemini\.google\./, 'gemini'], [/(^|\.)google\./, 'google'], [/(^|\.)bing\.com$/, 'bing'], [/(^|\.)duckduckgo\.com$/, 'duckduckgo'], [/(^|\.)ecosia\.org$/, 'ecosia'],
   [/(^|\.)(chatgpt|openai)\.com$/, 'chatgpt'], [/(^|\.)perplexity\.ai$/, 'perplexity'], [/(^|\.)copilot\.microsoft\.com$/, 'copilot'], [/(^|\.)claude\.ai$/, 'claude'],
   [/(^|\.)facebook\.com$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)linkedin\.com$|^lnkd\.in$/, 'linkedin'], [/(^|\.)(whatsapp\.com|wa\.me)$/, 'whatsapp'], [/^t\.co$|(^|\.)x\.com$/, 'x'], [/(^|\.)reddit\.com$/, 'reddit'],
+  [/(^|\.)pinterest\.(com|nl|de|fr|co\.uk)$|^pin\.it$/, 'pinterest'], [/(^|\.)youtube\.com$|^youtu\.be$/, 'youtube'], [/(^|\.)tiktok\.com$/, 'tiktok'],
 ];
 
 /** Waar komt iemand vandaan? null = geen nieuw bezoek (doorgeklikt binnen de site, ververst of terug). */
@@ -37,11 +38,14 @@ export function haakIn(w, stuur) {
   Object.defineProperty(gc, 'count', { configurable: true, enumerable: true, get: () => count, set: (f) => { echt = f; } });
 }
 
-/** Een echte fout in onze eigen code, met de naam van het bestand. Een browsermelding zonder fout (zoals 'ResizeObserver loop', door een advertentie die van formaat verandert) draagt ook ons adres, maar telt niet. */
+/** Via welk eigen bericht kwam iemand binnen (?bericht=…)? Alleen de vorm van onze eigen berichten telt, naam plus datum of jaar, dus nooit vrije tekst. */
+export const berichtUit = (zoek) => (new URLSearchParams(zoek).get('bericht') || '').match(/^[a-z][a-z0-9-]{1,60}-20\d\d(-\d\d-\d\d)?(-[a-z])?$/)?.[0] || '';
+
+/** Een echte fout in onze eigen code, met de naam van het bestand. Een browsermelding zonder fout (zoals 'ResizeObserver loop', door een advertentie die van formaat verandert) draagt ook ons adres, maar telt niet. Een fout op het adres van de pagina zelf ook niet: onze pagina's hebben geen los script (test/teller-fouten.test.js), dus die code komt van een uitbreiding of een app met een eigen browser. */
 export function foutNaam(e, eigen) {
   const f = String(e.filename || '');
-  if (!e.error || !(f === eigen || f.startsWith(`${eigen}/`))) return null;
-  return `fout-in-${(f.slice(eigen.length).match(/^\/js\/([a-z0-9-]{1,40})\.js/) || [])[1] || 'pagina'}`;
+  const bestand = e.error && f.startsWith(`${eigen}/`) && f.slice(eigen.length).match(/^\/js\/([a-z0-9-]{1,40})\.js/);
+  return bestand ? `fout-in-${bestand[1]}` : null;
 }
 
 // Vier signalen om de site te verbeteren, elk hoogstens één keer per pagina: een rekenhulp
@@ -75,10 +79,12 @@ export function startTeller({ url, sleutel }, w = window) {
   };
   // Alleen op de pagina waar iemand binnenkomt weten we het kanaal; er wordt niets onthouden
   const kanaal = bronVan({ verwijzer: w.document.referrer, zoek: w.location.search, host: w.location.hostname, soort: w.performance.getEntriesByType?.('navigation')[0]?.type });
+  const bericht = kanaal && berichtUit(w.location.search);
   const daad = (e) => stuur({ p: pagina, e, ...(kanaal && /^(partner-|start-|radar-klaar$|radar-kans$|code-gekopieerd$)/.test(e) ? { b: kanaal } : {}) });
   haakIn(w, (naam) => daad(naam.toLowerCase().replace(/[^a-z0-9/-]/g, '-').slice(0, 98)));
   const bekeken = () => {
     stuur({ p: pagina, ...(kanaal ? { b: kanaal, a: w.matchMedia('(max-width: 760px)').matches ? 'm' : 'c' } : {}) });
+    if (bericht) daad(`bericht-${bericht}`);
   };
   extra(w, daad);
   if (w.document.prerendering) w.document.addEventListener('prerenderingchange', bekeken, { once: true });

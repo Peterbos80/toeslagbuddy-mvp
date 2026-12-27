@@ -47,9 +47,9 @@ Werkt het gemeente-experiment, dan volgen kwijtschelding en bijzondere bijstand 
 | Drie pagina's per zoekvraag | ✅ gebouwd | Claude | geen | mislopen, met kinderen, per inkomen | `recht-vinden.e2e.js` | wacht op bezoek |
 | Radar meten per vraag | ✅ gebouwd | agent cijfers | eigen teller | trechter in `/beheer/` en weekrapport | `zoekdata.test.js` | telt vanaf publicatie |
 | Aanmelden bij Bing en andere | ✅ | dagelijkse publicatie | IndexNow | nieuwe pagina's worden vanzelf gemeld | logboek van de publicatie | werkt |
-| Zoekcijfers Google | ⛔ | **jij**, 10 min | Search Console | [stap 3](vindbaarheid-doe-dit-zelf.md) | agent meldt “gekoppeld” | tot dan sturen we op bezoek, niet op zoekvragen |
-| Zoekcijfers Bing | ⛔ | **jij**, 2 min | Bing Webmaster | [stap 2](vindbaarheid-doe-dit-zelf.md) | idem | idem |
-| Https afdwingen | ⛔ | **jij**, 1 min | GitHub Pages | [stap 1](vindbaarheid-doe-dit-zelf.md) | agent controleert elke dag | open |
+| Zoekcijfers Google | ✅ | gedaan 27-12 | Search Console | [stap 3](vindbaarheid-doe-dit-zelf.md) | agent meldt “gekoppeld” | tot dan sturen we op bezoek, niet op zoekvragen |
+| Zoekcijfers Bing | ✅ | gedaan 27-12 | Bing Webmaster | [stap 2](vindbaarheid-doe-dit-zelf.md) | idem | idem |
+| Https afdwingen | ✅ | gedaan 27-12 | GitHub Pages | [stap 1](vindbaarheid-doe-dit-zelf.md) | agent controleert elke dag | open |
 | Rekenhulp in de WordPress-winkel | ⛔ | **jij**, 15 min | wordpress.org | besluit staat in `/beheer/` | pluginpagina bestaat | open |
 | Tip aan lokale media | klaar om te sturen | **jij**, als je wilt | geen | tekst E in [outreach.md](outreach.md) | – | hoogstens één per week |
 

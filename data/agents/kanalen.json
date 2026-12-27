@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-25",
+ "bijgewerkt": "2026-12-27",
  "uitleg": "Alle wegen waarlangs bezoekers en organisaties binnenkomen. stand: aan (agents doen het), eigenaar (mag alleen als de eigenaar het zelf doet of goedkeurt) of nee. conversie en schaal 1-5, uren = tijd van de eigenaar per maand, bezoek = aanname voor het aantal bezoeken per maand na zes maanden [laag, hoog]. De groeiagent telt het echte bezoek erbij. prioriteit P0 (eerst) tot P3 (bewust later); alle kanalen zijn gratis.",
  "kanalen": [
   {
@@ -123,7 +123,7 @@
     400
    ],
    "recht": "Eigen kanaal",
-   "prioriteit": "P2"
+   "prioriteit": "P1"
   },
   {
    "id": "youtube",
@@ -139,7 +139,7 @@
     20,
     500
    ],
-   "recht": "Eigen kanaal. Uploaden doet de eigenaar: via de API blijven video's privé tot Google het project heeft gekeurd",
+   "recht": "Eigen kanaal. Kanaal maken en uploaden doet de eigenaar; of een niet gekeurd project via de API openbaar mag uploaden, is niet bevestigd door Google",
    "prioriteit": "P2"
   },
   {
@@ -230,19 +230,19 @@
   {
    "id": "pinterest",
    "naam": "Pinterest",
-   "hoe": "Overzichten als plaatje, bijvoorbeeld de betaaldata",
+   "hoe": "Pinterest leest zelf de feed /social/pinterest.xml: plaatjes met bedragen en data, en rekenvoorbeelden, met een link naar de pagina erover",
    "bronnen": "^pinterest$",
-   "stand": "nee",
+   "stand": "eigenaar",
    "conversie": 1,
    "schaal": 3,
-   "uren": 1,
+   "uren": 0,
    "weken": 16,
    "bezoek": [
     0,
-    0
+    200
    ],
-   "recht": "Mag wel, maar weinig Nederlands bereik over geldzaken: bewust later",
-   "prioriteit": "P3"
+   "recht": "Eigen kanaal. Het bedrijfsaccount maken en het domein claimen doet de eigenaar, één keer",
+   "prioriteit": "P2"
   },
   {
    "id": "tiktok",

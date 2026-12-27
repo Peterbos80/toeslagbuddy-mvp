@@ -1,7 +1,7 @@
 # Vindbaarheid en bereik: controle, plan en oplevering
 
 25 december 2026. Alles is nagekeken op de live site, in de code of in de runs, niet alleen in documentatie.
-Bij elk onderdeel staat het bewijs. Wat jij zelf moet doen: [vindbaarheid-doe-dit-zelf.md](vindbaarheid-doe-dit-zelf.md) (onderdeel C).
+Bij elk onderdeel staat het bewijs. Alle koppelingen op een rij, met de stand van 27 december: [integratie-audit-2027.md](integratie-audit-2027.md). Wat jij zelf moet doen: [vindbaarheid-doe-dit-zelf.md](vindbaarheid-doe-dit-zelf.md) (onderdeel C).
 
 **Betekenis:** ✅ aanwezig en werkend · 🟡 aanwezig maar niet werkend · ❌ ontbreekt · 👤 jouw actie nodig · ➖ niet nodig
 
@@ -71,11 +71,12 @@ Bij elk onderdeel staat het bewijs. Wat jij zelf moet doen: [vindbaarheid-doe-di
 |---|---|---|---|---|
 | Delen via WhatsApp | hoog | ja, bezoeker deelt zelf | ✅ | P1 |
 | Mail en agenda | hoog | ja, na eigen aanmelding | ✅ | P1 |
-| Instagram en Facebook | redelijk | ja, na sleutels van Meta | 🟡 👤 nooit geplaatst | P2 |
+| Facebook | redelijk | ja, via RSS en IFTTT | ✅ sinds 27-12 | P1 |
+| Instagram | redelijk | ja, na het account | 👤 | P1 |
 | YouTube | redelijk, ook via Google | nee: via de API blijven video's privé tot Google het project keurt | 👤 | P2 |
 | LinkedIn | hulpverleners, gemeenten | nee, eigen profiel | 👤 | P2 |
 | Reddit en Nederlandse forums | redelijk | nee, reclameregels | 👤 | P2 |
-| Pinterest | laag | ja | ➖ | P3 |
+| Pinterest | onbekend | ja, uit de eigen feed | 👤 feed klaar sinds 27-12 | P2 |
 | TikTok | redelijk, jong | nee, app moet gekeurd | ➖ | P3 |
 | X | laag | nee, X rekent per bericht | ➖ betaald | P3 |
 

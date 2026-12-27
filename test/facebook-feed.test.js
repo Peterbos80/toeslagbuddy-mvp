@@ -5,7 +5,7 @@ import { kalender } from '../social/content.js';
 import { fotoVoorPost } from '../social/foto-bij.js';
 import { MENINGEN } from '../social/meningen.js';
 import { ALLE_PAGINAS, paginaVoorPost } from '../social/pagina-bij.js';
-import { bronVan } from '../public/js/teller.js';
+import { berichtUit, bronVan } from '../public/js/teller.js';
 import { feedFouten, facebookFeed, fbBeeld, fbDia, fbTekst, inFeed, nietGeplaatst, PER_MAAND } from '../social/feed.js';
 
 const url = 'https://www.toeslagbuddy.nl';
@@ -122,4 +122,12 @@ test('doorklikken: elk bericht linkt bovenaan naar de pagina over dat onderwerp,
 test('kalender: een extra bericht op een vrije dag komt erbij, op volgorde', () => {
   const k = kalender('2026-10-05', { van: '2026-12-28', tot: '2027-01-02', url, extra: [{ datum: '2026-12-29', id: 'los', slides: [], caption: 'x' }, { datum: '2027-02-02', id: 'later', slides: [], caption: 'x' }] });
   assert.deepEqual(k.map((p) => p.datum), ['2026-12-28', '2026-12-29', '2026-12-30', '2027-01-01', '2027-01-02']);
+});
+
+test('elk bericht op Facebook is apart te tellen, en alleen een eigen bericht', () => {
+  const xml = facebookFeed(posts, { url, nu: Date.parse('2027-02-01T05:15:00Z') });
+  const l = [...xml.matchAll(/bericht=([^<&]+)/g)].map((m) => m[1]);
+  assert.ok(l.length >= 10);
+  for (const b of l) assert.equal(berichtUit(`?ref=facebook&bericht=${b}`), b);
+  for (const b of ['', 'jan@voorbeeld.nl', 'ik ben Jan 2027', '123456789', 'x'.repeat(90) + '-2027-01-01', '<b>-2027-01-01']) assert.equal(berichtUit(`?bericht=${encodeURIComponent(b)}`), '', b);
 });

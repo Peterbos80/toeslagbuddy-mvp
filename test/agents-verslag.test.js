@@ -82,6 +82,8 @@ test('verslag: de Facebook-pagina staat erin, ook als er iets ontbreekt of niet 
   assert.match(r.at(-1), /^Hierna, op 4 jan: Minder uren gaan werken/);
   const v = maakVerslag({ bezoek, maanden, maanddoel: 3000, per1000: 15, facebook: f });
   assert.match(v.tekst, /FACEBOOK-PAGINA\nVolgers: 12/);
+  assert.match(v.tekst, /Nog geen bezoek via een bericht/);
+  assert.match(maakVerslag({ bezoek: { ...bezoek, per_post: [['aow-3-2027-01-11', 4]] }, maanden, maanddoel: 3000, per1000: 15, facebook: f }).tekst, /Bezoek per bericht \(28 dagen\): aow-3-2027-01-11 4\./);
   assert.match(v.html, /Facebook-pagina<\/h2>/);
   assert.deepEqual(facebookRegels(null), ['Nog niet gekoppeld.']);
   const stuk = await facebookStand({ env: { FB_PAGE_TOKEN: 'EAA' + 'x'.repeat(40) }, haal: async () => ({ ok: false, status: 400, json: async () => ({ error: { code: 190, message: 'verlopen' } }) }), start: '2026-10-05', url: 'x' });

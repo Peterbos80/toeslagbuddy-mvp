@@ -177,6 +177,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B54 | **Ontwerp van de hele site** beoordeeld en verbeterd ([oordeel en vaste regels](ontwerp.md)): één kolom op de startpagina, vaste lettermaten en hoeken, één accentkleur, gelijke keuzetegels, rustige Helder-knop; bewaakt door `test/ontwerp.test.js` | opdracht eigenaar 27-12 | ✅ |
 | B55 | **Beeld in plaats van losse getallen** (wens van de eigenaar, 27-12): inkomensschuif op vijf pagina's en drie keer op de Engelse pagina's, balken bij de inkomensgrenzen en de individuele inkomenstoeslag, icoon en balk per toeslag in de uitslag van de volledige check. Alle tabellen zijn gebleven, ingeklapt | Rustiger pagina's; of het meer rekenhulpen oplevert, meten we met `schuif-*` | ✅ Oordeel na vier weken cijfers |
 | B56 | **Site blijft werken als een script van buiten hapert**: AdSense en adblockers legden `site.js` stil (lege foto's, geen menu, geen Helder). Opgelost bij de bron, met tests die beide nabootsen | melding eigenaar 27-12 | ✅ |
+| B57 | **Integraties en groei 2027** ([controle, matrix en meetplan](integratie-audit-2027.md)): Pinterest-feed, bezoek per bericht, Pinterest, YouTube en TikTok als eigen herkomst, en een fout van een browseruitbreiding telt niet meer als onze fout | document van de eigenaar, 27-12 | ✅ gebouwd; wacht op accounts voor Pinterest en Instagram |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

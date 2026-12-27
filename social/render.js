@@ -13,6 +13,7 @@ import { kalender } from './content.js';
 import { updates, tiktokScripts } from './updates.js';
 import { fotoVoorPost } from './foto-bij.js';
 import { facebookFeed, fbDia } from './feed.js';
+import { pinterestFeed } from './pinterest.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UIT = join(ROOT, 'dist/social');
@@ -36,6 +37,7 @@ const uniek = [...new Map(posts.filter((p) => p.slides.length).map((p) => [p.id,
 mkdirSync(UIT, { recursive: true });
 writeFileSync(join(UIT, 'kalender.json'), JSON.stringify(posts, null, 2));
 writeFileSync(join(UIT, 'facebook.xml'), facebookFeed(posts, { url: config.url }));
+writeFileSync(join(UIT, 'pinterest.xml'), pinterestFeed(posts, { url: config.url }));
 writeFileSync(join(UIT, 'updates.json'), JSON.stringify({ updates, tiktokScripts }, null, 2));
 
 // Overzicht om te lezen en te controleren (niet geïndexeerd)

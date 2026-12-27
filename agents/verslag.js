@@ -47,7 +47,8 @@ export function maakVerslag({ bezoek, maanden, maanddoel, per1000, zelf = [], fa
     `Bezoeken nodig is gerekend met ${euro(per1000, 2)} per 1.000 bezoeken.`,
     ...(bezoek.sinds <= '2026-12-25' && bezoek.op < '2027-01-02' ? ['Tot en met 25 december telden robots mee. Die dagen zijn dus te hoog.'] : []),
   ];
-  const fb = facebookRegels(facebook);
+  const via = bezoek.per_post || [];
+  const fb = [...facebookRegels(facebook), via.length ? `Bezoek per bericht (28 dagen): ${via.slice(0, 5).map(([b, a]) => `${b} ${n(a)}`).join(', ')}.` : 'Nog geen bezoek via een bericht (28 dagen).'];
   const kern = `Vandaag (tot ${bezoek.op.slice(11)}): ${n(bezoek.weergaven.vandaag)} views van ${n(bezoek.bezoeken.vandaag)} ${bezoek.bezoeken.vandaag === 1 ? 'bezoek' : 'bezoeken'}.${richt ? ` Voor ${maand(richt.maand)} zijn ${n(richt.bezoekVerwacht)} bezoeken nodig.` : ''}`;
   const tekst = [`Verslag van ${dag}`, '', kern, '', 'BEZOEKERS', ...bezoeken.map(([w, v, b]) => `${w}: ${n(v)} views, ${n(b)} bezoeken`), '', `VERWACHT EN WERKELIJK, OP WEG NAAR ${euro(maanddoel)} PER MAAND`,
     ...rijen.map(([m, v, w, bn, b, s]) => `${m}: verwacht ${v}, werkelijk ${w}, bezoeken nodig ${bn}, bezoeken ${b}, ${s}`), '', ...uitleg, '', 'FACEBOOK-PAGINA', ...fb,

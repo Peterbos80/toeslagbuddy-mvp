@@ -48,10 +48,13 @@ Zet een sleutel nooit in de chat, in een mail of in de code: alleen in GitHub, o
 
 Open <https://search.google.com/search-console/sitemaps>. Achter `sitemap.xml` hoort **Geslaagd** te staan. Zo niet: vul `sitemap.xml` in en klik **Indienen**. Daarna controleert de agent het zelf.
 
-## Stap 5. Instagram en Facebook aanzetten (30 minuten, P2, mag later)
+## Stap 5. Sociale kanalen (één keer instellen, daarna vanzelf)
 
-De berichten worden al gemaakt, maar er is **nog nooit iets geplaatst**: de sleutels van Meta ontbreken. De stappen staan in [instagram.md](instagram.md).
-Verwacht er niet te veel van: mensen zoeken toeslagen vooral in Google, niet op Instagram. Doe stap 1 tot en met 3 eerst.
+- **Facebook** – ✅ aan sinds 27 december 2026, via IFTTT en zonder sleutel. Zet de actie één keer om naar *Create a link post*: zie [instagram.md](instagram.md).
+- **Pinterest** (10 minuten): maak een gratis bedrijfsaccount op https://www.pinterest.com/business/create/, claim in de instellingen de website `www.toeslagbuddy.nl` en geef de code die je krijgt aan Claude (die code is openbaar, geen geheim). Zet daarna bij automatisch publiceren (*Auto-publish*) het adres `https://www.toeslagbuddy.nl/social/pinterest.xml`.
+- **Instagram** (10 minuten): maak het account `toeslagbuddy`, kies *professioneel account* en dan *bedrijf*. De rest doet Claude daarna.
+
+Wat het oplevert, staat vanaf half februari in `/beheer/`. Zie ook [integratie-audit-2027.md](integratie-audit-2027.md).
 
 ## Stap 6. Links van andere websites (P1, alleen als je wilt)
 
