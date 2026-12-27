@@ -37,7 +37,11 @@ async function main() {
       const bron = join(map, `${o.id}-${o.gekozen}.jpg`);
       if (!existsSync(bron)) { console.log(`– ${o.id}: niet in de map, de foto op de site blijft staan`); continue; }
       for (const [eind, b, h, soort, q] of VORMEN) {
-        const maat = await p.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); window.foto = i; return [i.naturalWidth, i.naturalHeight]; }, data(bron));
+        const maat = await p.evaluate(async ([src, wazig]) => { const i = new Image(); i.src = src; await i.decode();
+          // Onleesbare letters op een scherm of papier: dat vlak wordt wazig
+          const c = Object.assign(document.createElement('canvas'), { width: i.naturalWidth, height: i.naturalHeight }), x = c.getContext('2d'); x.drawImage(i, 0, 0);
+          for (const vlak of wazig) { x.save(); x.beginPath(); vlak.forEach(([a, b]) => x.lineTo(a, b)); x.closePath(); x.clip(); x.filter = 'blur(9px)'; x.drawImage(i, 0, 0); x.restore(); }
+          window.foto = c; return [c.width, c.height]; }, [data(bron), o.wazig || []]);
         const [vx, vy, vb, vh] = o.vak || [0, 0, ...maat];
         const u = uitsnede(vb, vh, b, h, o.midden); u.x += vx; u.y += vy;
         const uit = await p.evaluate(([b, h, u, soort, q]) => { const c = Object.assign(document.createElement('canvas'), { width: b, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(window.foto, u.x, u.y, u.w, u.h, 0, 0, b, h); return c.toDataURL(`image/${soort}`, q).split(',')[1]; }, [b, h, u, soort, q]);

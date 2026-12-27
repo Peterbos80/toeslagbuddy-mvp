@@ -1,9 +1,9 @@
 // Scripts voor elke pagina: mobiel menu, voorlezen en meten van partnerklikken.
 import { lokaleStem, bijStemmen } from './stem.js';
 import { CONFIG } from './config.js';
-import { startTeller } from './teller.js';
 
-startTeller({ url: CONFIG.supabaseUrl, sleutel: CONFIG.supabaseAnonKey });
+// Los geladen: een adblocker die de teller tegenhoudt, mag de rest van de site nooit stilleggen
+import('./teller.js').then((t) => t.startTeller({ url: CONFIG.supabaseUrl, sleutel: CONFIG.supabaseAnonKey })).catch(() => {});
 
 // Wachtrij voor Plausible-events tot het script geladen is (voorheen inline)
 window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
@@ -274,13 +274,6 @@ if (films.length && 'IntersectionObserver' in window) {
   const nabij = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { nabij.unobserve(x.target); toonFilm(x.target); } }), { rootMargin: '700px 0px' });
   films.forEach((v) => nabij.observe(v));
 } else films.forEach(toonFilm);
-
-// Startpagina: de foto's onder de Snelcheck laden pas als je er bijna bent. De check gaat voor op een trage telefoon.
-const rij = document.querySelector('.foto-rij');
-if (rij && 'IntersectionObserver' in window) {
-  const dichtbij = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { dichtbij.disconnect(); rij.classList.add('nabij'); } }, { rootMargin: '400px 0px' });
-  dichtbij.observe(rij);
-} else rij?.classList.add('nabij');
 
 // Meetplan (businessplan, hoofdstuk 10): elke stap van de klantreis één keer
 // per bezoek tellen, anoniem en zonder cookies. Nooit ingevulde gegevens.

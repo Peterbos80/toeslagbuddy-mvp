@@ -1560,7 +1560,7 @@ main .rd-rij, main .rd-eerst { max-width: none; }
 .foto-rij { margin-top: 44px; margin-bottom: 44px; }
 .foto-rij h2 { margin: 0 0 6px; }
 .foto-rij > p { margin: 0 0 18px; color: var(--zacht); }
-.js .foto-rij:not(.nabij) img { display: none; } /* foto's pas laden als je er bijna bent (public/js/site.js); de plek staat vast, dus niets verspringt */
+.foto-wacht .foto-rij img { display: none; } /* foto's pas laden als je er bijna bent; public/js/thema.js zet dit aan en uit. De plek staat vast, dus niets verspringt */
 .foto-kaarten { display: grid; gap: 14px; }
 .foto-kaart { display: grid; grid-template-columns: 40% minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
 .foto-kaart:hover { border-color: var(--merk); color: var(--tekst); }

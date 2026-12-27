@@ -9,3 +9,13 @@ try {
 } catch (e) {
   /* opslag uit: licht en gewone letters */
 }
+// Startpagina: de foto's laden pas als je er bijna bent, want de check gaat voor op een trage telefoon.
+// Hetzelfde kleine script zet het wachten aan én uit. Komt het niet aan de beurt, dan staan de foto's er gewoon.
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('foto-wacht');
+  addEventListener('DOMContentLoaded', () => {
+    const rij = document.querySelector('.foto-rij'), toon = () => document.documentElement.classList.remove('foto-wacht');
+    if (!rij) return toon();
+    new IntersectionObserver((l, o) => { if (l.some((x) => x.isIntersecting)) { o.disconnect(); toon(); } }, { rootMargin: '400px 0px' }).observe(rij);
+  });
+}

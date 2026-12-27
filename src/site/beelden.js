@@ -94,7 +94,7 @@ export const BEELDEN = [
     },
   },
   {
-    id: 'een-op-acht', concept: 'feit', bestand: 'een-op-de-acht-mist-zorgtoeslag', og: ['/toeslagen-mislopen/'],
+    id: 'een-op-acht', concept: 'feit', bestand: 'een-op-de-acht-mist-zorgtoeslag', og: [],
     titel: `<em>1 op de ${EEN_OP}</em> loopt zorgtoeslag mis`, sub: `Gemiddeld ${euro(PER_JAAR)} per jaar. Je hebt er recht op, maar moet het zelf aanvragen.`, bron: `Van de mensen met recht op zorgtoeslag in ${MIS.jaar}. Onderzoek voor Dienst Toeslagen`,
     naam: `1 op de ${EEN_OP} mensen met recht op zorgtoeslag vraagt het niet aan`,
     alt: `Tekening van ${EEN_OP} voordeuren naast elkaar. Bij één deur ligt nog een envelop met geld op de mat: 1 op de ${EEN_OP} mensen met recht op zorgtoeslag vroeg het in ${MIS.jaar} niet aan.`,

@@ -291,6 +291,9 @@
     51,
     52
    ],
+   "gekozen": 52,
+   "vak": [163, 0, 1053, 668],
+   "midden": [0.6, 0.5],
    "bestand": "wisselende-uren-toeslag-checken"
   },
   {
@@ -314,6 +317,9 @@
     121,
     122
    ],
+   "gekozen": 121,
+   "wazig": [[[298, 318], [407, 298], [466, 438], [360, 490]]],
+   "midden": [0.62, 0.5],
    "bestand": "zzp-er-doet-administratie"
   },
   {
@@ -362,6 +368,8 @@
     141,
     142
    ],
+   "gekozen": 142,
+   "midden": [0.54, 0.45],
    "bestand": "vrouw-bekijkt-post-toeslagen-mislopen"
   },
   {
@@ -403,10 +411,8 @@
     "/zorgtoeslag-berekenen/"
    ],
    "alt": "Een man zit aan het ontbijt en kijkt iets na op zijn telefoon.",
-   "prompt": "A man of about thirty with short dark hair and light stubble sits at a tiny kitchen table in a small Dutch apartment early in the morning, eating a bowl of yoghurt, and looks at his phone that he holds in one hand with the screen facing him. A plain dark work jacket hangs over the chair next to him, a glass of orange juice and half a loaf of bread on the table. Low morning sun through a window with a view of brick houses. He looks calm and awake. All paper, envelopes and screens are blank or turned away.",
-   "zaden": [
-    161
-   ],
+   "prompt": "A man of about thirty with short dark hair and light stubble sits at a tiny kitchen table in a small Dutch apartment early in the morning, eating a bowl of yoghurt, and looks at his phone that he holds in one hand with the screen facing him. A plain dark work jacket hangs over the chair next to him, a glass of orange juice and a small plate with a slice of toast on an otherwise empty table. Low morning sun through a window with a view of brick houses. He looks calm and awake. All paper, envelopes and screens are blank or turned away.",
+   "zaden": [162, 163],
    "bestand": "man-berekent-zorgtoeslag-aan-ontbijt"
   },
   {
@@ -561,6 +567,8 @@
    "zaden": [
     231
    ],
+   "gekozen": 231,
+   "midden": [0.6, 0.5],
    "bestand": "man-vergelijkt-zorgverzekering"
   },
   {
@@ -850,6 +858,8 @@
    "zaden": [
     361
    ],
+   "gekozen": 361,
+   "midden": [0.62, 0.5],
    "bestand": "dochter-helpt-vader-ouders-en-zorg"
   },
   {

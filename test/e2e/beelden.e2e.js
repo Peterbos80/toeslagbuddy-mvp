@@ -83,3 +83,19 @@ test('startpagina op een trage telefoon: niets verspringt door de check, en foto
   }
   await c.close();
 });
+
+test('adblocker houdt de teller of een ander script tegen: foto’s en menu werken gewoon', async () => {
+  for (const weg of ['teller.js', 'site.js', 'thema.js']) {
+    const c = await s.browser.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage();
+    await c.route(`**/js/${weg}*`, (r) => r.abort());
+    await p.goto(s.basis + '/');
+    await p.locator('.foto-rij').scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => [...document.querySelectorAll('.foto-rij img')].every((i) => { i.scrollIntoView(); return i.offsetWidth > 0 && i.naturalWidth > 0; }), null, { timeout: 8000 });
+    if (weg !== 'site.js') {
+      await p.evaluate(() => window.scrollTo(0, 0));
+      await p.locator('header button').filter({ hasText: 'Menu' }).click();
+      assert.ok(await p.locator('header nav a').first().isVisible(), `menu zonder ${weg}`);
+    }
+    await c.close();
+  }
+});

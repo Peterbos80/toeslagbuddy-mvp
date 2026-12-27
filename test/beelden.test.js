@@ -34,7 +34,7 @@ test('een veranderd bedrag maakt een plaatje verouderd', () => {
 
 test('pagina met plaatje: afbeelding in de tekst, deelafbeelding, gegevens voor Google en in de sitemap', () => {
   const kaart = lees('dist/sitemap.xml');
-  for (const s of ['/toeslagen-per-inkomen/', '/uitbetaaldatum-toeslagen/', '/toeslagen-mislopen/']) {
+  for (const s of ['/toeslagen-per-inkomen/', '/uitbetaaldatum-toeslagen/']) {
     const h = pagina(s), b = beeldVoorPagina(s);
     assert.match(h, new RegExp(`<img src="${bestandVan(b)}"`), s);
     assert.match(h, new RegExp(`property="og:image" content="[^"]*${bestandVan(b, 'breed', 'jpg')}"`), s);

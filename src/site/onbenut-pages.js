@@ -76,7 +76,6 @@ export const onbenutPaginas = [
     body: () => `
 ${radarBlok('Kijk wat jij kunt krijgen', 'Vertel hoe je woont en wat je verdient. Je ziet meteen welke toeslagen en regelingen bij je passen, met het bedrag en hoe je het aanvraagt.')}
 <h2>Hoeveel mensen missen toeslag?</h2>
-${beeldBlok('een-op-acht')}
 ${tabel(['Toeslag', 'Mist het', 'Hoeveel', 'Gemiddeld per jaar'], T.map((t) => [`<a href="${t.pagina}">${t.naam}</a>`, `${pct(t.procent)} van wie er recht op heeft`, `${duizend(t.mist)} ${t.eenheid}`, `ongeveer ${euro(gemiddeld(t))}`]), `Toeslag die niet is aangevraagd in ${ONBENUT.jaar}`)}
 <p>Het gemiddelde rekenden we zelf uit: het totale bedrag gedeeld door het aantal ${ZT.eenheid} of ${HT.eenheid}. Voor kinderopvangtoeslag zijn er geen cijfers. Het zijn schattingen van onderzoekers, in opdracht van Dienst Toeslagen.</p>
 <h2>Wie mist het vaakst iets?</h2>
