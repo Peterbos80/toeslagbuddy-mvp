@@ -28,6 +28,10 @@ concurrency:
 env:
   # Vastgezet op één versie: een nieuwe versie eerst bekijken
   SD_TAG: master-1339-75c49f8
+  # Per onderdeel een of meer adressen op huggingface.co; het eerste dat werkt, telt
+  MODEL: leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_0.gguf
+  VAE: Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors
+  TEKST: unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf
 
 jobs:
   lijst:
@@ -45,8 +49,13 @@ jobs:
           d = json.load(open('data/foto-opdrachten.json')); alleen = [x.strip() for x in os.environ['ALLEEN'].split(',') if x.strip()]
           print('taken=' + json.dumps([{'id': o['id'], 'zaad': z} for o in d['opdrachten'] if not alleen or o['id'] in alleen for z in o['zaden']]))
           PY
+      - name: Zijn de modelbestanden er nog?
+        run: |
+          for soort in MODEL VAE TEKST; do goed=0; for u in ${!soort}; do c=$(curl -sIL -o /dev/null -w '%{http_code}' "https://huggingface.co/$u" || true); echo "$soort $c $u"; if [ "$c" = 200 ]; then goed=1; fi; done; [ $goed = 1 ] || { echo "✗ $soort ontbreekt"; exit 1; }; done
   # Eén keer bouwen; alle foto's gebruiken hetzelfde programma
   programma:
+    needs: lijst
+    if: needs.lijst.outputs.taken != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -67,6 +76,7 @@ jobs:
           path: sd/build/bin
   maken:
     needs: [lijst, programma]
+    if: needs.lijst.outputs.taken != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 170
     strategy:
@@ -85,11 +95,10 @@ jobs:
       - name: Model ophalen
         run: |
           curl -s https://huggingface.co/api/models/Tongyi-MAI/Z-Image-Turbo | python3 -c "import json,sys;d=json.load(sys.stdin);print('Licentie van het model:', d.get('cardData',{}).get('license'))"
-          haal() { for r in "$@"; do f=$(curl -s "https://huggingface.co/api/models/$r/tree/main?recursive=true" | python3 -c "import json,re,sys,os;d=json.load(sys.stdin);p=re.compile(os.environ['PATROON']);print(next((x['path'] for x in d if isinstance(x,dict) and p.search(x['path'])),''))" 2>/dev/null); if [ -n "$f" ] && curl -sfL --retry 3 -o "$DOEL" "https://huggingface.co/$r/resolve/main/$f"; then echo "$DOEL: $r/$f $(du -h "$DOEL" | cut -f1)"; return 0; fi; done; echo "✗ $DOEL niet gevonden"; return 1; }
-          export PATROON DOEL
-          DOEL=model.gguf PATROON='[Zz].*[Qq]4_(0|K|K_M)\.gguf$'; haal leejet/Z-Image-Turbo-GGUF jayn7/Z-Image-Turbo-GGUF
-          DOEL=vae.safetensors PATROON='(^|/)ae\.safetensors$'; haal Comfy-Org/z_image_turbo black-forest-labs/FLUX.1-schnell
-          DOEL=tekst.gguf PATROON='Q4_K_M\.gguf$'; haal unsloth/Qwen3-4B-Instruct-2507-GGUF unsloth/Qwen3-4B-GGUF
+          haal() { doel=$1; shift; for u in "$@"; do if curl -sfL --retry 5 --retry-delay 10 --retry-all-errors -o "$doel" "https://huggingface.co/$u"; then echo "$doel: $u $(du -h "$doel" | cut -f1)"; return 0; fi; done; echo "✗ $doel niet gevonden"; return 1; }
+          haal model.gguf $MODEL
+          haal vae.safetensors $VAE
+          haal tekst.gguf $TEKST
       - name: Foto maken
         env:
           ID: ${{ matrix.taak.id }}
