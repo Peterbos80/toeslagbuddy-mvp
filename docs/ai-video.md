@@ -1,5 +1,7 @@
 # Realistische AI-video's met fictieve personen
 
+> **Staat uit sinds 27 december 2026.** De clips van Henk en Sanne zijn ingesproken met Piper, een robotstem. Vaste regel ([ontwerp.md](ontwerp.md), regel 13): bezoekers horen alleen een stem die echt klinkt. `planCompleet()` in `src/calc/videoplan.js` speelt daarom alleen clips met een goedgekeurde `stem`; deze clips worden niet getoond. Wil je dit ooit weer aanzetten, spreek de teksten dan eerst in met de vaste stem (`scripts/video/stem_vox.py`). De uitlegvideo's in `public/video/uitleg/` hebben die stem al.
+
 Na elke berekening legt een persona de uitkomst uit. Er zijn twee vormen:
 1. **Getekende persona** (werkt nu al): een geanimeerd figuur met Nederlandse stem en ondertiteling.
 2. **Realistische AI-presentator** (klaar om aan te zetten): een fotorealistische, fictieve persoon in echte video, gemaakt met **HeyGen**.
