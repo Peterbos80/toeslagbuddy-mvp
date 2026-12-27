@@ -13,10 +13,13 @@ on:
         default: ''
       breedte:
         description: 'Breedte in beeldpunten'
-        default: '1216'
+        default: '1088'
       hoogte:
         description: 'Hoogte in beeldpunten'
-        default: '816'
+        default: '736'
+      tegelijk:
+        description: 'Zoveel foto''s tegelijk (samen hoogstens 18 van de 20 gratis computers, anders wacht de publicatie)'
+        default: '16'
       uit_run:
         description: 'Niets maken, alleen de foto''s die al klaar zijn uit deze run (nummer) op de tijdelijke tak zetten'
         default: ''
@@ -26,8 +29,7 @@ permissions:
   actions: read
 
 concurrency:
-  # Eén ronde tegelijk: er zijn 20 gratis computers, en de publicatie en de agents moeten er altijd bij kunnen
-  group: foto-maken${{ inputs.uit_run && '-bewaren' }}
+  group: foto-maken-${{ inputs.alleen }}${{ inputs.uit_run && '-bewaren' }}
   cancel-in-progress: false
 
 env:
@@ -87,7 +89,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: ${{ fromJSON(inputs.tegelijk) }}
       matrix:
         taak: ${{ fromJSON(needs.lijst.outputs.taken) }}
     steps:
