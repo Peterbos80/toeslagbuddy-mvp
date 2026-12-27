@@ -41,19 +41,20 @@ export default {
     nietVerwarren: 'Nederlandse hulp bij toeslagen, brieven en vaste lasten. Particulier initiatief, niet verbonden met Dienst Toeslagen of met andere websites met “Buddy” in de naam.',
     // Knop rechts in de kop, per onderdeel: [url, tekst]
     kopActie: {
-      toeslagen: ['/#check', 'Start de check'],
+      toeslagen: ['/toeslagenradar/', 'Start de Radar'],
       familie: ['/familie/rekenhulp/wmo/', 'Bereken de eigen bijdrage'],
       deals: ['/zorgverzekering-overstappen/', 'Vergelijk premies'],
       pro: ['/hulpverleners/#check', 'Cliënt controleren'],
       brieven: ['/brief-uitleggen/', 'Plak je brief'],
       zzp: ['/zzp-toeslagen/', 'Open de toeslagbewaker'],
-      buddy: ['/#check', 'Start de check'],
-      vraag: ['/#check', 'Start de check'],
-      nieuws: ['/#check', 'Start de check'],
+      buddy: ['/toeslagenradar/', 'Start de Radar'],
+      vraag: ['/toeslagenradar/', 'Start de Radar'],
+      nieuws: ['/toeslagenradar/', 'Start de Radar'],
     },
     // Menu per onderdeel (tweede rij in de kop)
     sub: {
       toeslagen: [
+        ['/toeslagenradar/', 'ToeslagenRadar'],
         ['/', 'Alle toeslagen'],
         ['/zorgtoeslag-berekenen/', 'Zorgtoeslag'],
         ['/huurtoeslag-berekenen/', 'Huurtoeslag'],
@@ -125,6 +126,7 @@ export default {
     // [kop, [[url, tekst, taal van het doel (optioneel)]]]
     footer: [
       ['1. Krijg wat je toekomt', [
+        ['/toeslagenradar/', 'ToeslagenRadar: alles in één check'],
         ['/', 'Alle toeslagen berekenen'],
         ['/zorgtoeslag-berekenen/', 'Zorgtoeslag berekenen'],
         ['/huurtoeslag-berekenen/', 'Huurtoeslag berekenen'],

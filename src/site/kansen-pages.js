@@ -48,15 +48,6 @@ export function speeltNuHome(themas) {
 </section>`;
 }
 
-export function kansenHome() {
-  return `<section class="kansen-band" aria-labelledby="kansen-band-kop">
-<div><h2 id="kansen-band-kop">Er is meer dan alleen toeslag</h2>
-<p>Steun voor je energierekening, geld van je gemeente, subsidie voor je huis, een vergoeding voor thuisladen. Vink aan wat bij jou past en zie je hele lijst.</p></div>
-<div class="kansen-band-knoppen"><a class="knop" href="/kansen/">Doe de kansencheck</a>
-<a class="knop-licht" href="/regelingen-gemeente/">Zoek op je postcode</a></div>
-</section>`;
-}
-
 export const missieHome = `<section class="missie" aria-labelledby="missie-kop">
 <h2 id="missie-kop">Waarom ToeslagBuddy bestaat</h2>
 <p class="missie-zin">Hulp die niemand kan vinden, helpt niemand.</p>
@@ -76,7 +67,7 @@ export const kansenPaginas = [
     body: ({ nu = new Date() } = {}) => `
 <section class="helder-blok" data-kansen aria-labelledby="kan-kop">
 <h2 id="kan-kop">Wat past bij jou?</h2>
-<p>Kies er zoveel als je wilt. ${PRIVE}</p>
+<p>Kies er zoveel als je wilt. ${PRIVE} Wil je ook de bedragen zien? Doe dan de <a href="/toeslagenradar/">ToeslagenRadar</a>.</p>
 <div class="filter-chips" role="group" aria-label="Kies je situatie">${Object.entries(SITUATIES).map(([k, t]) => `<button type="button" class="chip" data-situatie="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
 <p class="kan-teller" data-kansen-teller role="status">Kies hierboven wat bij jou past.</p>
 <div data-kansen-uit></div>

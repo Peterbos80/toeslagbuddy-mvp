@@ -53,6 +53,7 @@ const eur2 = (n) => euro(n, 2);
 import { hulpPaginas } from './hulpmiddelen.js';
 import { organisatiePaginas } from './organisaties.js';
 import { kansenPaginas, themaKaart } from './kansen-pages.js';
+import { radarPaginas } from './radar-pages.js';
 import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
@@ -102,7 +103,7 @@ const kaartenAlle = `<div class="kaarten">
 
 // Het Pro-hulpmiddel: volledig (in de afgeschermde omgeving) of als demo
 
-const alleCheckLink = `<p class="let-op"><strong>Tip:</strong> reken in één keer uit waar je recht op hebt met de <a href="/#check">complete toeslagen-check</a>. Je ziet dan ook regelingen van je gemeente.</p>`;
+const alleCheckLink = `<p class="let-op"><strong>Laat geen geld liggen:</strong> de <a href="/toeslagenradar/">ToeslagenRadar</a> zoekt in zes vragen alles op wat bij je past, ook energiehulp en regelingen van je gemeente.</p>`;
 
 export const pages = [
   // ───────────────────────────── HOME ─────────────────────────────
@@ -524,7 +525,7 @@ ${kgbTabel('nl', KJ)}
     h1: 'Regelingen bij een laag inkomen',
     intro: 'Toeslagen van de Belastingdienst zijn niet het enige. Je gemeente, het UWV en de SVB hebben ook regelingen. Dit zijn de belangrijkste.',
     body: () => `
-<p class="let-op"><strong>Wat heeft jouw gemeente?</strong> <a href="/regelingen-gemeente/">Zoek op je postcode</a> en zie de regels van je eigen gemeente. Wil je alles in één lijst? Doe de <a href="/kansen/">kansencheck</a>.</p>
+<p class="let-op"><strong>Wat heeft jouw gemeente?</strong> <a href="/regelingen-gemeente/">Zoek op je postcode</a> en zie de regels van je eigen gemeente. Wil je alles in één lijst, met bedragen? Doe de <a href="/toeslagenradar/">ToeslagenRadar</a>.</p>
 <h2 id="kwijtschelding">Kwijtschelding gemeentelijke belastingen</h2>
 <p>Met een laag inkomen en weinig vermogen hoef je gemeentelijke belastingen (zoals afvalstoffenheffing en rioolheffing) en waterschapsbelasting soms niet te betalen. Vraag kwijtschelding aan bij je gemeente of via de belastingsamenwerking in je regio, meestal binnen 3 maanden na de aanslag.</p>
 <h2 id="bijzondere-bijstand">Bijzondere bijstand</h2>
@@ -1169,6 +1170,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   ...stappenPaginas,
   ...hulpPaginas,
   ...organisatiePaginas,
+  ...radarPaginas,
   ...kansenPaginas,
   ...momentPaginas,
 

@@ -24,7 +24,8 @@ import { metTerugval } from './src/site/css-terugval.js';
 import { BB_PAGINAS, bbStappen } from './src/site/briefbuddy-blok.js';
 import { STAP_OP, stappenbalk, stappenHome, verschilHome } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
-import { speeltNuHome, kansenHome, missieHome } from './src/site/kansen-pages.js';
+import { speeltNuHome, missieHome } from './src/site/kansen-pages.js';
+import { radarHome } from './src/site/radar-pages.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
 import { agendaMomenten } from './src/site/moment-pages.js';
@@ -206,7 +207,6 @@ function onderdelenHtml() {
     `<a class="onderdeel o-${klasse}" href="${url}"><span class="o-icoon">${icoon(ico)}</span><strong>${titel}</strong><span class="o-tekst">${tekst}</span><span class="o-meer">${meer} ${icoon('pijl', 'klein')}</span></a>`;
   return `${speeltNuHome(speeltNu)}
 ${stappenHome()}
-${kansenHome()}
 <section class="onderdelen" aria-labelledby="onderdelen-kop">
 <h2 id="onderdelen-kop">Help je iemand anders?</h2>
 <div class="onderdelen-raster">
@@ -271,7 +271,10 @@ const LEES_OOK = {
   '/toeslagen-aow/': ['/familie/', '/familie/rekenhulp/wmo/', '/familie/rekenhulp/verpleeghuis/'],
   '/toeslagen-2027/': ['/uitbetaaldatum-toeslagen/', '/toeslagpartner/', '/eigen-risico-berekenen/'],
   '/toetsingsinkomen/': ['/inkomensgrenzen-toeslagen/', '/hoger-inkomen-toeslag/'],
-  '/regelingen-laag-inkomen/': ['/alle-regelingen/', '/kansen/', '/regelingen-gemeente/'],
+  '/regelingen-laag-inkomen/': ['/toeslagenradar/', '/alle-regelingen/', '/regelingen-gemeente/'],
+  '/toeslagenradar/': ['/toeslagen-aanvragen/', '/kansen/', '/alle-regelingen/'],
+  '/kansen/': ['/toeslagenradar/', '/regelingen-gemeente/', '/alle-regelingen/'],
+  '/alle-regelingen/': ['/toeslagenradar/', '/regelingen-gemeente/'],
   '/samenwonen-toeslagen/': ['/toeslagpartner/', '/verhuizen-checklist/', '/huurtoeslag-berekenen/'],
   '/uit-elkaar-toeslagen/': ['/toeslagpartner/', '/toeslagen-alleenstaande-ouder/', '/verhuizen-checklist/'],
   '/uitbetaaldatum-toeslagen/': ['/toeslagen-aanvragen/', '/brief-van-toeslagen/', '/herinneringen/'],
@@ -324,7 +327,7 @@ ${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startC
 </div>
 </div>
 </div>
-${home && page.taal === 'nl' ? verschilHome() : ''}
+${home && page.taal === 'nl' ? `<div class="wrap-breed">${radarHome}</div>${verschilHome()}` : ''}
 <div class="raster${page.zonderZij ? ' raster-breed' : ''}">
 <div class="inhoud">
 ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${forms[page.calc](page.taal)}\n</section>` : ''}

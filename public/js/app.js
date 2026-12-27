@@ -20,6 +20,7 @@ import { uitlegBijResultaat } from './persona.js';
 import { CONFIG } from './config.js';
 import { valideer } from './validatie.js';
 import { jaarstrook } from './jaarstrook.js';
+import { grenzen } from './vermogenscheck.js';
 import { teksten, paginaTaal } from './i18n.js';
 
 // Taal uit <html lang>; alle teksten van de uitkomst komen uit src/i18n (app)
@@ -127,6 +128,31 @@ function deelBlok() {
 <a class="knop-licht" href="https://wa.me/?text=${encodeURIComponent(tekst)}" target="_blank" rel="noopener">${T.deelWhatsapp}</a>
 <button type="button" class="knop-licht" data-kopieer="${esc(url)}">${T.kopieer}</button>
 <button type="button" class="knop-licht" data-spiek>${T.spiekbriefje}</button></div>`;
+}
+
+// Na één toeslag of de hele check: verder zoeken in de ToeslagenRadar, met de
+// antwoorden van zojuist. Die gaan via sessionStorage mee (alleen dit apparaat,
+// alleen na een klik) en worden gewist zodra de Radar ze heeft gelezen.
+const NAAR_RADAR = ['zorgtoeslag', 'huurtoeslag', 'kindgebondenBudget', 'kinderopvangtoeslag', 'kinderbijslag', 'alles'];
+function radarBlok(calc) {
+  if (TAAL !== 'nl' || !NAAR_RADAR.includes(calc)) return '';
+  return `<section class="naar-radar" aria-labelledby="nr-kop"><h3 id="nr-kop">Er kan nog meer bij je passen</h3>
+<p>De ToeslagenRadar zoekt verder met wat je net invulde: hulp bij je energierekening, geld van je gemeente en subsidies.</p>
+<p><a class="knop" href="/toeslagenradar/" data-naar-radar>Zoek verder in de Radar</a></p></section>`;
+}
+function voorRadar(calc, d) {
+  const v = Number(d.vermogen) || 0;
+  const x = grenzen();
+  const g = [x.huurtoeslag, x.zorgtoeslag].map((y) => y[d.partner ? 'partner' : 'alleen']);
+  return {
+    partner: typeof d.partner === 'boolean' && calc !== 'huurtoeslag' ? d.partner : null,
+    leeftijd: d.leeftijd || (d.aow ? 67 : null),
+    wonen: d.huurt || calc === 'huurtoeslag' ? 'huur' : null,
+    kaleHuur: d.kaleHuur || null, medebewoners: d.medebewoners || 0, inkomenMedebewoners: d.inkomenMedebewoners || null,
+    kinderen: d.kinderen || [], opvang: d.gebruiktOpvang ?? (calc === 'kinderopvangtoeslag' ? true : null), opvangUren: d.opvang?.[0]?.uren || null,
+    inkomen: d.inkomen ?? null, spaargeld: d.vermogen === undefined ? null : v <= g[0] ? 'laag' : v <= g[1] ? 'midden' : 'hoog',
+    krijgt: d.voorschot > 0 && NAAR_RADAR.slice(0, 4).includes(calc) ? [calc] : null,
+  };
 }
 
 // Bij een uitkomst komt vaak de volgende vraag; Helder begint daar meteen mee
@@ -475,8 +501,11 @@ function render(form, { focus = false } = {}) {
     uit.innerHTML = `<p class="melding">${T.vulInkomen}</p>`;
     return false;
   }
-  uit.innerHTML = reken[calc](d) + jaarstrookBlok(calc, d) + voorschotBlok(calc, d) + meerOverhouden(calc, d, perMaandVan(calc, d)) + (TAAL === 'nl' ? helderBlok() : '') + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
+  uit.innerHTML = reken[calc](d) + jaarstrookBlok(calc, d) + voorschotBlok(calc, d) + radarBlok(calc) + meerOverhouden(calc, d, perMaandVan(calc, d)) + (TAAL === 'nl' ? helderBlok() : '') + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
   // Persoonlijke uitleg door een persona, direct onder de eerste uitkomst
+  uit.querySelector('[data-naar-radar]')?.addEventListener('click', () => {
+    try { sessionStorage.setItem('tb-radar-mee', JSON.stringify(voorRadar(calc, d))); } catch { /* opslag uit: dan begint de Radar leeg */ }
+  });
   const eerste = uit.querySelector('.resultaat');
   if (eerste && RUW[calc]) {
     const blok = document.createElement('div');

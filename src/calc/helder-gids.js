@@ -438,7 +438,9 @@ function rechtResultaat(a) {
   if (a.woning === 'huur' && a.huur === null) noten.push('Je kale huur weet ik nog niet. Kijk in je huurcontract; dan reken ik ook je huurtoeslag uit.');
   if (a.woning === 'huur') noten.push('Woon je met anderen in huis? Hun inkomen telt mee voor de huurtoeslag. Reken het dan na met de complete check.');
   if ((a.kinderen || []).some((l) => l < 13)) noten.push('Gaat je kind naar de opvang? Dan kun je ook kinderopvangtoeslag krijgen.');
-  return { soort: 'recht', jaar: JAAR, totaal: rijen.reduce((s, x) => s + (x.recht ? x.perMaand : 0), 0), rijen, laag, noten, opvang: (a.kinderen || []).some((l) => l < 13) };
+  return { soort: 'recht', jaar: JAAR, totaal: rijen.reduce((s, x) => s + (x.recht ? x.perMaand : 0), 0), rijen, laag, noten, opvang: (a.kinderen || []).some((l) => l < 13),
+    // Wat de ToeslagenRadar kan overnemen (gaat alleen mee na een klik, op dit apparaat)
+    mee: { partner: a.wonen === 'samen', leeftijd: a.leeftijd === 'aow' ? 67 : null, wonen: { huur: 'huur', koop: 'koop', inwonend: 'anders' }[a.woning] || null, kaleHuur: a.huur || null, kinderen: a.kinderen || [], inkomen: perJaar(a.inkomen) || null } };
 }
 
 const DOORGEVEN = 'Geef de verandering binnen 4 weken door in Mijn toeslagen of de app Toeslagen.';

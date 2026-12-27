@@ -57,6 +57,14 @@ if (document.querySelector('[data-niet-gevonden]')) {
   if (naar) location.replace(naar);
 }
 
+// Van Helder naar de ToeslagenRadar: antwoorden gaan mee na een klik, alleen op
+// dit apparaat (sessionStorage); de Radar wist ze zodra hij ze heeft gelezen.
+document.addEventListener('click', (e) => {
+  const mee = e.target.closest?.('[data-radar-mee]');
+  if (!mee) return;
+  try { sessionStorage.setItem('tb-radar-mee', mee.dataset.radarMee); } catch { /* opslag uit */ }
+});
+
 // Mobiel menu
 const knop = document.querySelector('.menu-knop');
 const menu = document.getElementById('hoofdmenu');

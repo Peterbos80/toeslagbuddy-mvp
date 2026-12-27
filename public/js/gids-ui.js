@@ -18,7 +18,7 @@ export function doelenHtml(eerst, { klein = false, zonder = null } = {}) {
 }
 
 const link = ([u, t], klasse) => `<a class="${klasse}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)}</a>`;
-const knoppen = (links, max = 3) => (links.length ? `<p class="hb-acties">${links.slice(0, max).map((l, i) => link(l, i === 0 ? 'knop' : 'knop-licht')).join(' ')}</p>` : '');
+const knoppen = (links, max = 3, tweede = false) => (links.length ? `<p class="hb-acties">${links.slice(0, max).map((l, i) => link(l, i === 0 && !tweede ? 'knop' : 'knop-licht')).join(' ')}</p>` : '');
 const notenHtml = (n) => n.map((x) => `<p class="subtiel">${esc(x)}</p>`).join('');
 
 function rechtHtml(r) {
@@ -32,7 +32,8 @@ ${met.length ? `<ul class="hg-rijen">${met.map((x) => `<li><a href="${x.url}">${
 ${zonder.length ? `<p class="subtiel">Waarschijnlijk niet: ${zonder.map((x) => `<a href="${x.url}">${x.naam.toLowerCase()}</a>${x.reden ? ` (${esc(x.reden.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase()))})` : ''}`).join(', ')}.</p>` : ''}
 ${notenHtml(r.noten)}
 <p class="subtiel">Indicatie met de bedragen van ${r.jaar}. Dienst Toeslagen beslist.</p>
-${knoppen(r.totaal ? [['/toeslagen-aanvragen/', 'Zo vraag je het aan'], ['/#check', 'Reken precies na'], ...(r.opvang ? [['/kinderopvangtoeslag-berekenen/', 'Kinderopvangtoeslag']] : [])] : [['/kansen/', 'Bekijk je andere kansen'], ['/#check', 'Reken precies na']])}
+${r.mee ? `<p class="hb-acties"><a class="knop" href="/toeslagenradar/" data-radar-mee="${esc(JSON.stringify(r.mee))}">Zoek alles op in de Radar</a></p>` : ''}
+${knoppen(r.totaal ? [['/toeslagen-aanvragen/', 'Zo vraag je het aan'], ['/#check', 'Reken precies na'], ...(r.opvang ? [['/kinderopvangtoeslag-berekenen/', 'Kinderopvangtoeslag']] : [])] : [['/kansen/', 'Bekijk je andere kansen'], ['/#check', 'Reken precies na']], 3, !!r.mee)}
 ${r.laag ? '<p><button type="button" class="knop-licht" data-hg-doel="gemeente">Zoek ook hulp van mijn gemeente</button></p>' : ''}`;
 }
 

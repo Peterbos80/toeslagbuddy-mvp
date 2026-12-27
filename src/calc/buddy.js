@@ -41,7 +41,7 @@ function vanJaar(j, p) {
     toeslag
       ? 'Op 1 januari veranderen de toeslagbedragen en vaak ook je inkomen. Controleer of je voorschot nog klopt, dan hoef je achteraf niets terug te betalen.'
       : 'De bedragen en inkomensgrenzen veranderen op 1 januari. Doe de check: misschien heb je dit jaar wel recht op toeslag.',
-    '/#check', 'Doe de check');
+    '/toeslagenradar/', 'Doe de jaarlijkse check');
   voeg('aangifte', ymd(j, 3, 1), 2, `Belastingaangifte over ${j - 1}: kan nu, uiterlijk 1 mei`,
     'Het inkomen op je aangifte is het toetsingsinkomen voor je toeslag. Wijkt het af van wat je aan Dienst Toeslagen doorgaf, pas je toeslag dan aan.',
     '/toetsingsinkomen/', 'Bereken je toetsingsinkomen');

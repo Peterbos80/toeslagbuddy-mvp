@@ -101,6 +101,7 @@ ${tabel(['Part', 'Which data', 'Why (purpose and legal basis)', 'Who helps us (w
 <p>We do not use tracking cookies. Some parts do store something in your browser’s storage (<code>localStorage</code>). This is needed to make those parts work, so we do not ask for permission. It stays on your device.</p>
 <ul>
 <li><strong>Allowance guard:</strong> your saved checks, only if you click ‘Bewaar’ (save). Delete them with ‘Alles wissen’ (delete all).</li>
+<li><strong>ToeslagenRadar:</strong> your answers and what you ticked off, only if you click ‘Bewaar op dit apparaat’ (save on this device). Delete it with ‘Wis mijn lijst’ (delete my list).</li>
 <li><strong>Mijn Buddy:</strong> what you ticked and what you ticked off. Delete it with ‘Wis alles’ (delete all).</li>
 <li><strong>Checklist after a death:</strong> which steps you ticked off.</li>
 <li><strong>Larger text:</strong> whether you turned on the larger letters.</li>

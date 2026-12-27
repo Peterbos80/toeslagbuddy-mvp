@@ -44,6 +44,7 @@ if (blok) {
     uit.innerHTML = `<h3>${T.uitkomstKop}</h3>
 <ul class="sc-lijst">${lijst.map((r) => `<li class="sc-${r.kans}"><a href="${naar(T.urls[r.id])}"${doel}><span class="sc-naam">${T.namen[r.id]}</span><span class="sc-kans">${T.kans[r.kans]}</span>${nieuw}</a></li>`).join('')}</ul>
 <p><a class="knop" href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>${T.verder} →${nieuw}</a></p>
+${paginaTaal() === 'nl' ? `<p class="sc-radar"><a href="${naar('/toeslagenradar/')}"${doel} data-sc-radar>Of zoek alles op in de ToeslagenRadar${nieuw}</a></p>` : ''}
 <p class="sc-voet">${T.voet}</p>`;
   };
 
@@ -72,6 +73,10 @@ if (blok) {
   form.addEventListener('change', toon);
   uit.addEventListener('click', (e) => {
     if (e.target.closest('[data-sc-verder]')) vulIn();
+    if (e.target.closest('[data-sc-radar]') && !widget) {
+      const a = antwoorden();
+      try { sessionStorage.setItem('tb-radar-mee', JSON.stringify({ partner: a.partner === 'ja', wonen: a.huurt ? 'huur' : null, kinderen: a.kinderen ? [8] : [], opvang: a.opvang || null })); } catch { /* opslag uit */ }
+    }
   });
   toon();
 }

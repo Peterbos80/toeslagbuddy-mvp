@@ -56,6 +56,17 @@ function contractenHtml() {
 <div class="mb-velden">${veld('energie', 'Energie')}${veld('internet', 'Internet en tv')}${veld('mobiel', 'Mobiel')}</div></fieldset>`;
 }
 
+// De bewaarde lijst van de ToeslagenRadar: wat is er nog te regelen?
+function radarHtml() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem('toeslagbuddy-radar-v1') || 'null'); } catch { /* opslag uit */ }
+  if (!d?.antwoorden || !Array.isArray(d.ids)) return `<section class="naar-radar"><h2>Weet je al alles waar je recht op hebt?</h2><p>De ToeslagenRadar zoekt het in zes vragen op. Bewaar je lijst, dan zie je hem hier terug.</p><p><a class="knop-licht" href="/toeslagenradar/">Start de ToeslagenRadar</a></p></section>`;
+  const klaar = Array.isArray(d.gedaan) ? d.gedaan : [];
+  const open = d.ids.filter((x) => !klaar.includes(x)).length;
+  const datum = /^\d{4}-\d{2}-\d{2}/.test(d.datum) ? datumTekst(d.datum.slice(0, 10)) : '';
+  return `<section class="naar-radar"><h2>Je lijst van de ToeslagenRadar</h2><p>${open ? `Nog <strong>${open}</strong> ${open === 1 ? 'ding' : 'dingen'} te bekijken of te regelen.` : 'Je hebt alles afgevinkt. Doe de check opnieuw als er iets verandert.'}${datum ? ` Bewaard op ${esc(datum)}.` : ''}</p><p><a class="knop-licht" href="/toeslagenradar/">Open mijn lijst</a></p></section>`;
+}
+
 function momentHtml(x, nu) {
   const gedaan = staat.gedaan.includes(x.sleutel);
   const [, m, d] = x.datum.split('-').map(Number);
@@ -92,7 +103,7 @@ ${staat.profiel.toeslag ? '<p class="mb-tip"><strong>Altijd:</strong> verandert 
 }
 
 function render() {
-  app.innerHTML = `<div class="mb">
+  app.innerHTML = `${radarHtml()}<div class="mb">
 <section class="mb-blok mb-profiel" aria-labelledby="mb-p-kop">
 <h2 id="mb-p-kop"><span class="mb-nr" aria-hidden="true">1</span> Wat past bij jou?</h2>
 <p class="hint">Overslaan mag altijd. Je momenten worden meteen bijgewerkt.</p>
