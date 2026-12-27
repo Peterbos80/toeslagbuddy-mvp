@@ -1,0 +1,80 @@
+{
+ "stem": "man-radio",
+ "referentie": {
+  "zaad": 2,
+  "wer": 0.0,
+  "mos": 3.08,
+  "duur": 7.97,
+  "tempo": 18.7,
+  "toonhoogte": 176,
+  "melodie": 4.79,
+  "ruis_db": -48.5,
+  "gehoord": "Hoi! Ik leg je rustig uit hoe het werkt. Je hoeft niks voor te bereiden.  We kijken samen waar je recht op hebt en wat je daarna het beste kunt doen.",
+  "score": 2.52
+ },
+ "fragmenten": {
+  "toeslagen-1": {
+   "zaad": 11,
+   "wer": 0.0,
+   "mos": 3.71,
+   "duur": 4.37,
+   "tempo": 18.8,
+   "toonhoogte": 190,
+   "melodie": 4.01,
+   "ruis_db": -53.1,
+   "gehoord": "Veel mensen krijgen geen toeslag, terwijl ze er wel recht op hebben, jaar na jaar.",
+   "score": 3.13
+  },
+  "toeslagen-2": {
+   "zaad": 11,
+   "wer": 0.028,
+   "mos": 3.29,
+   "duur": 7.9,
+   "tempo": 16.2,
+   "toonhoogte": 175,
+   "melodie": 3.65,
+   "ruis_db": -46.3,
+   "gehoord": "Bereken in twee minuten je zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag.  Gratis en zonder interlochen.",
+   "score": 2.69
+  },
+  "toeslagen-3": {
+   "zaad": 12,
+   "wer": 0.0,
+   "mos": 3.75,
+   "duur": 4.16,
+   "tempo": 19.2,
+   "toonhoogte": 169,
+   "melodie": 4.01,
+   "ruis_db": -51.2,
+   "gehoord": "Binnen twee minuten zie je waar je recht op hebt.  Soms is dat meer dan je dacht.",
+   "score": 3.13
+  },
+  "toeslagen-4": {
+   "zaad": 12,
+   "wer": 0.0,
+   "mos": 3.5,
+   "duur": 3.98,
+   "tempo": 18.1,
+   "toonhoogte": 191,
+   "melodie": 4.1,
+   "ruis_db": -43.0,
+   "gehoord": "Je ziet ook of je moet terugbetalen, zo pas je je voorschot op tijd aan.",
+   "score": 3.01
+  },
+  "toeslagen-5": {
+   "zaad": 12,
+   "wer": 0.0,
+   "mos": 3.65,
+   "duur": 2.27,
+   "tempo": 14.5,
+   "toonhoogte": 209,
+   "melodie": 4.14,
+   "ruis_db": -51.7,
+   "gehoord": "Begin op toeslagbuddy.nl",
+   "score": 3.59
+  }
+ },
+ "mos": 3.58,
+ "wer": 0.006,
+ "score": 3.11
+}
