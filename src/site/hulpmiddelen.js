@@ -6,7 +6,7 @@
 // voor wie JavaScript uit heeft); het script voegt de keuzehulp toe.
 import { BRON as BB_BRON, DOELEN } from '../calc/briefbuddy.js';
 import { inklap } from './inkomensschuif.js';
-import { aiUitleg, metAi } from './briefbuddy-blok.js';
+import { aiUitleg, metAi, metFotoLezer } from './briefbuddy-blok.js';
 import { partnerBlok, icoon, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
 import { BRIEVEN, RENTE, MAX_MAANDEN } from '../calc/terugbetalen.js';
@@ -116,7 +116,7 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
     kort: 'Brief begrijpen',
     title: 'BriefBuddy: snap je brief en zie wat je moet doen (gratis)',
     description: 'Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.',
-    h1: 'Brief gekregen? Plak hem hier',
+    h1: 'Brief gekregen? Zo pak je het aan',
     intro: 'BriefBuddy legt hem uit en maakt je antwoord. Je brief blijft op je eigen apparaat.',
     script: ['brief-uitleggen.js', 'interesse.js'],
     body: () => `
@@ -125,9 +125,15 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
 <fieldset class="bu-doel"><legend>Wat wil je?</legend><div class="bu-keuzes">
 ${DOELEN.map(([id, t], i) => `<label class="bh-keuze"><input type="radio" name="doel" value="${id}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('\n')}
 </div></fieldset>
-<div class="mb-veld"><label for="bu-tekst">Tekst van je brief</label>
+${metFotoLezer() ? `<div class="bu-foto" data-bu-foto hidden>
+<p class="mb-knoppen"><label class="knop-licht bu-camera">${icoon('camera')} Maak een foto van je brief<input type="file" accept="image/*" capture="environment"></label>
+<label class="knop-licht">${icoon('upload')} Kies een foto<input type="file" accept="image/*" multiple></label></p>
+<p class="subtiel">We lezen je foto op je eigen apparaat. Hij wordt niet verstuurd en niet bewaard.</p>
+<p class="bu-foto-melding" data-bu-foto-melding role="status" aria-live="polite"></p>
+</div>
+` : ''}<div class="mb-veld"><label for="bu-tekst">${metFotoLezer() ? 'Of plak de tekst van je brief' : 'Tekst van je brief'}</label>
 <textarea id="bu-tekst" rows="9" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld: Belastingdienst. Datum 4 november 2026. Aanslag inkomstenbelasting 2025. Te betalen € 340,00 vóór 4 januari 2027."></textarea></div>
-<details class="bu-tip"><summary>Brief op papier? Zo kopieer je de tekst met je telefoon</summary>
+<details class="bu-tip"><summary>${metFotoLezer() ? 'Lukt de foto niet? Kopieer de tekst met je telefoon' : 'Brief op papier? Zo kopieer je de tekst met je telefoon'}</summary>
 <ul>
 <li><strong>iPhone:</strong> open de Camera en richt op de brief. Tik op het tekst-icoon rechtsonder en daarna op <em>Kopieer alles</em>. Plak het hierboven.</li>
 <li><strong>Android:</strong> open de Camera of Google Lens, kies <em>Tekst</em>, selecteer alles en tik op <em>Kopiëren</em>. Plak het hierboven.</li>
@@ -156,9 +162,10 @@ ${inklap(tabel(['Van', 'Brieven'], [
 <li><strong>Je antwoord.</strong> Klopt het niet, of kun je niet betalen? BriefBuddy neemt de datum, het kenmerk en het bedrag over en <a href="/brief-maken/">maakt je brief</a>.</li>
 </ol>
 <p class="let-op"><strong>Geen persoonlijk advies.</strong> BriefBuddy is een automatische hulp, geen mens en geen jurist. Twijfel je, bel dan de afzender of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek, je gemeente (schuldhulp) of Het Juridisch Loket.</p>
-${interesseBlok('briefbuddy', 'Zou je betalen voor BriefBuddy met foto en herinnering?', 'Je maakt een foto van je brief, BriefBuddy leest hem op je telefoon, en je krijgt een herinnering per e-mail een paar dagen vóór de uiterste datum.')}`,
+${interesseBlok('briefbuddy-overzicht', 'Zou je betalen voor BriefBuddy met al je brieven op een rij?', 'Je bewaart je brieven en antwoorden, ziet elke uiterste datum in één overzicht en krijgt een herinnering per e-mail, een paar dagen van tevoren.')}`,
     faq: [
-      ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst van je brief wordt op je eigen apparaat gelezen en gaat nergens naartoe, ook niet naar een AI-model. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
+      ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst en de foto van je brief worden op je eigen apparaat gelezen en gaan nergens naartoe, ook niet naar een AI-model. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
+      ...(metFotoLezer() ? [['Waar moet een foto van mijn brief aan voldoen?', 'Leg de brief plat op tafel, zorg voor veel licht en houd je telefoon er recht boven. De hele bladzijde moet in beeld zijn. Is de foto niet scherp genoeg, dan zegt BriefBuddy dat en nemen we niets over. Vergelijk de datum en de bedragen altijd met je brief.']] : []),
       ['Welke brieven kan BriefBuddy uitleggen?', 'Brieven van Dienst Toeslagen, de Belastingdienst (voorlopige aanslag, aanslag, aangifte), het CJIB, het CAK, de SVB, DUO, UWV, je gemeente of waterschap, je zorgverzekeraar, je energieleverancier, incassobureaus, deurwaarders en pensioenfondsen.'],
       ['Hoe lang heb ik om bezwaar te maken?', 'Tegen een besluit van de overheid maak je bezwaar binnen 6 weken na de datum op de brief. Tegen een verkeersboete stel je binnen 6 weken beroep in bij de officier van justitie. Bij een zorgverzekeraar of bedrijf is er geen bezwaar; je dient dan een klacht in.'],
       ['Wat als ik een brief van een deurwaarder krijg?', 'Reageer altijd vóór de datum in de brief, ook als je het eens bent met de schuld. Bel je gemeente voor gratis schuldhulp of Het Juridisch Loket voor gratis juridisch advies.'],

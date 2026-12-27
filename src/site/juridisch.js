@@ -2,7 +2,7 @@
 // toegankelijkheidsverklaring. De gegevens van de beheerder
 // komen uit site.config.js → bedrijf. Geen juridisch advies: laat deze teksten
 // toetsen door een jurist (docs/compliance-checklist.md).
-import { metAi } from './briefbuddy-blok.js';
+import { metAi, metFotoLezer } from './briefbuddy-blok.js';
 import { JAAR } from '../calc/params.js';
 import { videoMakers } from './layout.js';
 
@@ -68,7 +68,7 @@ function privacyBody({ config }) {
     ['Toeslagbewaker voor zzp’ers', 'Je bewaarde checks (winst, inkomen, datum)', 'Je eigen overzicht, alleen als je op ‘Bewaar’ klikt', 'Niemand. Het staat alleen in de opslag van je eigen browser', 'Tot je het zelf wist'],
     ['Mijn Buddy', 'Wat je aanklikt: of je huurt, toeslag krijgt of een wisselend inkomen hebt, geboortemaand en bijnaam van je kinderen, einddatum van je contracten en wat je hebt afgevinkt', 'Je eigen tijdlijn en agendabestand maken', 'Niemand. Het staat alleen in de opslag van je eigen browser', 'Tot je het zelf wist'],
     ['Documentenkluis', 'De documenten die je toevoegt, met naam, soort en jaar', 'Je eigen papieren bewaren', 'Niemand. Ze worden met je wachtwoord versleuteld en staan alleen in de opslag van je eigen browser. Wij kunnen er niet bij', 'Tot je ze zelf verwijdert of je browsergegevens wist'],
-    ['BriefBuddy: brief begrijpen en brief maken', 'De tekst van je brief en wat je invult voor je antwoord', 'Je brief uitleggen en je antwoord klaarzetten', 'Niemand. Het lezen en maken gebeurt op je eigen apparaat. De datum, het kenmerk en het bedrag uit je brief gaan mee naar ‘Brief maken’ in hetzelfde tabblad', 'Tot je het tabblad sluit'],
+    ['BriefBuddy: brief begrijpen en brief maken', 'De tekst of een foto van je brief en wat je invult voor je antwoord', 'Je brief uitleggen en je antwoord klaarzetten', 'Niemand. Het lezen en maken gebeurt op je eigen apparaat, ook bij een foto. De foto bewaren we niet. De datum, het kenmerk en het bedrag uit je brief gaan mee naar ‘Brief maken’ in hetzelfde tabblad', 'Tot je het tabblad sluit'],
     ...(metAi()
       ? [['BriefBuddy: AI schrijft je verhaal netjes op (alleen als je daarvoor kiest)', 'Alleen wat je in je eigen woorden vertelt. Je naam, adres, telefoonnummer, e-mailadres, rekeningnummer, BSN en kenmerken halen we er eerst op je eigen apparaat uit. Je ziet vooraf precies wat we versturen', 'Een nette tekst voor je brief maken. Grondslag: jouw toestemming (a), elke keer opnieuw. Vertel je iets over je gezondheid, dan geldt je uitdrukkelijke toestemming ook daarvoor', 'Supabase geeft de tekst door aan een AI-model bij Cloudflare (Verenigde Staten). Dat kan buiten de EU gebeuren, onder de standaardcontractbepalingen van de Europese Commissie. Je tekst wordt niet gebruikt om AI te trainen', 'We bewaren je verhaal en de tekst niet. Tegen misbruik tellen we per uur een onherkenbare code (hash) van je IP-adres']]
       : []),
@@ -231,7 +231,7 @@ ${gegevensLijst(config)}
 <li>De persona’s die je uitkomst uitleggen, zijn <strong>fictief</strong>. De getekende persona wordt op je eigen apparaat gemaakt.</li>
 <li>Realistische video’s zijn gemaakt met AI (HeyGen). Ze hebben altijd een zichtbaar label ‘AI-gegenereerde video · fictief persoon’.</li>
 <li>De stem in de uitlegvideo’s is een <strong>computerstem</strong>, geen echt persoon. We maken hem met het open Nederlandse spraakmodel <a href="https://github.com/pevers/parkiet" rel="noopener nofollow">Parkiet</a> van Peter Evers (licentie RAIL-M). De teksten schrijven en controleren we zelf.</li>
-<li>De foto’s van mensen zijn gemaakt met een open AI-model. Deze mensen bestaan niet.</li>
+${metFotoLezer() ? '<li>BriefBuddy leest een foto van je brief met het open programma <a href="https://github.com/naptha/tesseract.js" rel="noopener nofollow">Tesseract</a> (licentie Apache 2.0). Dat draait op je eigen apparaat.</li>\n' : ''}<li>De foto’s van mensen zijn gemaakt met een open AI-model. Deze mensen bestaan niet.</li>
 <li>Bij het schrijven van teksten en code gebruiken we AI-hulpmiddelen. Rekenregels en bedragen controleren we zelf, met tests.</li>
 ${metAi() ? '<li>BriefBuddy kan je eigen verhaal netjes laten opschrijven door een AI-model (een open model van Google of Mistral, bij Cloudflare). Alleen als je daarvoor kiest. We controleren of het model niets verzint, en jij leest het na. De regels en termijnen in de brief komen niet van AI.</li>\n' : ''}<li>Helder, onze vraagbaak, is geen AI-model. Hij zoekt het antwoord op in onze eigen gecontroleerde teksten en rekent met onze rekenhulpen.</li>
 </ul>

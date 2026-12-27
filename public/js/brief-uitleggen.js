@@ -31,6 +31,7 @@ function download(naam, inhoud, type) {
 
 let laatste = null;
 let stap = null;
+let vanFoto = false; // tekst uit een foto: vraag om datum en bedragen te vergelijken
 const doel = () => app.querySelector('input[name="doel"]:checked')?.value || 'begrijpen';
 // Welke keuze op /brief-maken/ hoort bij een link?
 const watIn = (u) => (/^\/brief-maken\/\?/.test(u) ? new URLSearchParams(u.split('?')[1]).get('wat') : '');
@@ -78,6 +79,7 @@ ${kop}
 ${twijfel}
 ${r.soort?.spoed ? '<p class="bh-spoed"><strong>Snel handelen.</strong> Wacht niet: hoe eerder je reageert, hoe minder extra kosten.</p>' : ''}
 ${r.soort ? `<p>${esc(r.soort.betekenis)}</p>` : ''}
+${vanFoto ? '<p class="let-op" data-van-foto><strong>Gelezen van je foto.</strong> Vergelijk de datum en de bedragen met je brief. Klopt er iets niet? Pas de tekst hierboven aan.</p>' : ''}
 ${feiten.length ? `<dl class="bu-feiten">${feiten.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
 ${stapHtml()}
 <h3>Wat moet je doen?</h3>
@@ -117,6 +119,36 @@ if (app) {
     zetDoel();
     if (laatste && !laatste.leeg) uit.innerHTML = uitkomst(laatste);
   });
+  // Foto van de brief: lezen op dit apparaat, tekst in het vak zetten en meteen uitleggen
+  const fotoVak = app.querySelector('[data-bu-foto]');
+  if (fotoVak && typeof WebAssembly === 'object' && typeof createImageBitmap === 'function') {
+    fotoVak.hidden = false;
+    const meld = (t) => { fotoVak.querySelector('[data-bu-foto-melding]').textContent = t; };
+    const TIP = 'Leg de brief plat, zorg voor veel licht en houd je telefoon er recht boven. Of plak de tekst hieronder.';
+    fotoVak.addEventListener('change', async (e) => {
+      const bestanden = [...(e.target.files || [])];
+      if (!bestanden.length) return;
+      fotoVak.classList.add('bezig');
+      fotoVak.querySelectorAll('input').forEach((i) => { i.disabled = true; });
+      try {
+        const { leesFotos } = await import('./brief-foto.js');
+        const { tekst, onscherp } = await leesFotos(bestanden, meld);
+        tel(`briefbuddy-foto-${tekst ? 'gelezen' : 'onscherp'}`);
+        if (tekst) {
+          vak.value = tekst;
+          vanFoto = true;
+          form.requestSubmit();
+          meld(onscherp.length ? `Bladzijde ${onscherp.join(' en ')} was niet goed te lezen. ${TIP}` : 'Je foto is gelezen. De tekst staat hieronder.');
+        } else meld(`Deze foto is niet goed te lezen. We hebben niets overgenomen. ${TIP}`);
+      } catch {
+        tel('briefbuddy-foto-fout');
+        meld(`Het lezen van de foto lukt niet op dit apparaat. ${TIP}`);
+      }
+      fotoVak.classList.remove('bezig');
+      fotoVak.querySelectorAll('input').forEach((i) => { i.disabled = false; i.value = ''; });
+    });
+  }
+  vak.addEventListener('input', () => { vanFoto = false; });
   app.querySelector('[data-bu-wis]')?.addEventListener('click', () => {
     vak.value = '';
     uit.innerHTML = '';

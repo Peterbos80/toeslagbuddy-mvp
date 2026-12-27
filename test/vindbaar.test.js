@@ -1,6 +1,7 @@
 // Vindbaarheid: robots.txt, llms.txt, vingerafdrukken en de IndexNow-melding.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { robotsTxt, llmsTxt, vingerafdruk, verificatie, sleutelGeldig, AI_ROBOTS } from '../src/site/vindbaar.js';
 import { verschil, bericht, meld } from '../scripts/indexnow.js';
 
@@ -79,4 +80,7 @@ test('advertenties: nooit op Familie of in de apps', async () => {
   assert.equal(zonderAdvertenties({ slug: '/familie/' }), true);
   assert.equal(zonderAdvertenties({ slug: '/familie/rekenhulp/verpleeghuis/' }), true);
   assert.equal(zonderAdvertenties({ slug: '/zorgtoeslag-berekenen/' }), false);
+  // Brieven: geen code van een advertentiebedrijf op de pagina waar iemand zijn brief plakt
+  assert.equal(zonderAdvertenties({ slug: '/brief-uitleggen/', script: ['brief-uitleggen.js'] }), true);
+  for (const u of ['brief-uitleggen', 'brief-maken', 'brief-van-toeslagen', 'warmterekening-niet-betalen']) assert.doesNotMatch(readFileSync(new URL(`../dist/${u}/index.html`, import.meta.url), 'utf8'), /googlesyndication/, u);
 });

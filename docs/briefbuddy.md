@@ -16,11 +16,15 @@ Onderzoek, vergelijking en volgorde van verbeteren: [briefbuddy-plan.md](briefbu
 ## Hoe het nu is
 
 Eén naam en één route: **1 Begrijp je brief → 2 Maak je antwoord → 3 Verstuur op tijd.**
-De drie stappen staan boven elke BriefBuddy-pagina.
+De drie stappen staan op elke BriefBuddy-pagina. Het invulscherm staat voorop: op `/brief-uitleggen/` en
+`/brief-maken/` komen de stappen en de foto er direct onder (`<!--na-hulp-->`).
 
 | Onderdeel | Waar |
 |---|---|
 | Begrijpen, 13 afzenders | `/brief-uitleggen/`, `src/calc/brieflezer.js` |
+| Beginnen vanuit je situatie, 5 keuzes | `DOELEN` en `stapVoor` in `src/calc/briefbuddy.js`; een aanmaning telt niet als begin van de 6 weken |
+| Foto van een brief lezen | `public/js/brief-foto.js` met Tesseract van onze eigen site (`dist/lezer/`, uit `node_modules`). Zekerheid onder 60: niets overnemen |
+| Geen code van een advertentiebedrijf waar een brief staat | `zonderAdvertenties` in `src/site/layout.js` |
 | Antwoord maken, 15 ontvangers | `/brief-maken/`, `src/calc/briefbuddy.js` (Dienst Toeslagen: `src/calc/brieven.js`) |
 | Dezelfde BriefBuddy op een andere pagina | `<section data-brief-maken data-van="warmte" data-wat="betalen">` |
 | Verwijzing op andere pagina's | `briefBuddyBlok()` in `src/site/briefbuddy-blok.js` |

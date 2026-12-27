@@ -45,7 +45,7 @@ test('toeslagbrief leidt naar brief maken; onbekende brief geeft algemene tips',
   await p.getByRole('button', { name: 'Leg mijn brief uit' }).click();
   assert.match(await p.locator('.bu-uitkomst').innerText(), /6 weken/);
   // Prijsproef: na een klik verdwijnt de vraag en staat er een bedankje
-  await p.locator('[data-interesse="briefbuddy"] button[data-keuze="ja-299"]').click();
+  await p.locator('[data-interesse="briefbuddy-overzicht"] button[data-keuze="ja-299"]').click();
   assert.ok(await p.locator('[data-interesse-dank]').isVisible());
   assert.equal(await p.locator('[data-interesse-vraag]').isVisible(), false);
   await ctx.close();

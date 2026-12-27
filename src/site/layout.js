@@ -133,7 +133,9 @@ function analytics(page) {
 
 // Geen advertenties op Familie (het vertrouwen is het product) en niet op de
 // afgeschermde apps.
-export const zonderAdvertenties = (page) => afgeschermd(page) || sectieVan(page) === 'familie';
+// Ook niet waar iemand een brief leest of schrijft: daar laden we geen code van een advertentiebedrijf
+const metBrief = (page) => [page.script || []].flat().some((s) => /^brief-/.test(s));
+export const zonderAdvertenties = (page) => afgeschermd(page) || sectieVan(page) === 'familie' || metBrief(page);
 
 function adsenseHead(page) {
   if (!config.adsense.client || zonderAdvertenties(page)) return '';

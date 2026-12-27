@@ -1,5 +1,6 @@
 // BriefBuddy is één hulp in drie stappen. Deze onderdelen staan op elke pagina die over
 // brieven gaat, zodat naam, volgorde en links overal gelijk zijn (test/briefbuddy-site.test.js).
+import { existsSync } from 'node:fs';
 import config from '../../site.config.js';
 import { icoon } from './layout.js';
 
@@ -21,6 +22,9 @@ export function briefBuddyBlok({ kop = 'Brief gekregen?', tekst = 'BriefBuddy le
   return `<div class="bb-blok"><span class="o-ico">${icoon('brief')}</span><div><p class="bb-kop"><strong>${kop}</strong></p><p>${tekst}</p>
 <p class="mb-knoppen"><a class="knop" href="/brief-uitleggen/">Laat je brief uitleggen</a> <a class="knop-licht" href="/brief-maken/${q ? `?${q.replace(/&/g, '&amp;')}` : ''}">${maak}</a></p></div></div>`;
 }
+
+// Kan BriefBuddy een foto lezen? Alleen als de leeshulp is geïnstalleerd (npm ci)
+export const metFotoLezer = () => existsSync(new URL('../../node_modules/tesseract.js/dist/worker.min.js', import.meta.url));
 
 // Uitleg over het AI-model; staat alleen op de site als het model echt gekoppeld is
 export const metAi = () => Boolean(config.briefAi && config.pro.supabaseUrl);
