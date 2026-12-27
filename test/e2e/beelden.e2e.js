@@ -23,7 +23,8 @@ test('plaatje met bedragen: staand op de telefoon, delen en code kopiëren', asy
   await b.locator('summary').click();
   assert.match(await b.locator('textarea').inputValue(), /^<a href="https:\/\/www\.toeslagbuddy\.nl\/uitbetaaldatum-toeslagen\/"><img /);
   await b.locator('[data-beeld-kopieer]').click();
-  assert.equal(await b.locator('[data-beeld-kopieer]').textContent(), 'Gekopieerd');
+  // Kopiëren gebeurt op de achtergrond: wachten tot de knop het zegt
+  await p.waitForFunction(() => document.querySelector('[data-beeld="betaaldagen"] [data-beeld-kopieer]').textContent === 'Gekopieerd', null, { timeout: 5000 });
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await p.context().close();
 });
