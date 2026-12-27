@@ -29,7 +29,7 @@ Woorden in dit stuk: **aanname** (nog niet gemeten), **verwacht** (berekend uit 
 | Pexels | Geen sleutel | Ja, account nodig. Niet nodig zolang eigen foto's voldoen |
 | Facebook | Werkt sinds 27 december: IFTTT plaatst elk bericht uit `/social/facebook.xml` met foto | Ja, tot ongeveer 16 berichten per maand |
 | Instagram | Ontbreekt nog: account en koppeling | Ja |
-| Pinterest | Ontbreekt, niet nodig: eerst zien of plaatjes gedeeld worden | Ja |
+| Pinterest | Feed klaar sinds 27 december (`/social/pinterest.xml`); account en domein claimen ontbreken nog | Ja |
 | Google Search Console-cijfers | Gekoppeld op 27 december, nog geen cijfers | Ja. Daarmee zien we straks vertoningen in Google Afbeeldingen en Discover |
 
 ## 3. Doelgroepen, in volgorde van kans
@@ -140,8 +140,8 @@ Samen verwacht: 3% tot 8% extra omzet, dus € 600 tot € 1.600 per jaar **als*
 
 ## 10. Wat alleen de eigenaar kan
 
-- Google Search Console koppelen (10 minuten): dan zien we vertoningen van de plaatjes.
-- Sleutels van Meta: dan gaan foto's en plaatjes vanzelf naar Instagram en Facebook.
+- Google Search Console: ✅ gekoppeld op 27 december.
+- Accounts voor Pinterest en Instagram maken; daarna gaan plaatjes en foto's vanzelf mee. Stappen: [vindbaarheid-doe-dit-zelf.md](vindbaarheid-doe-dit-zelf.md), stap 5.
 
 ## Bronnen
 - [Google over afbeeldingen](https://developers.google.com/search/docs/appearance/google-images), [Discover](https://developers.google.com/search/docs/appearance/google-discover) en [grote voorbeelden](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
@@ -204,7 +204,7 @@ Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezie
 | /familie/gids/wat-kost-een-verpleeghuis/ | Op bezoek in de nieuwe kamer | Gaat je vader of moeder naar een verpleeghuis? Zie wat het kost. | gekozen |
 | /familie/rekenhulp/wmo/ | Hulp in huis van de gemeente | Krijg je hulp thuis? Zie wat je zelf betaalt. | gekozen |
 | /familie/gids/toeslagen-na-overlijden-partner/ | Met hulp van een kind de eerste dingen op een rij zetten | Je partner is overleden. Dit verandert er aan je toeslagen. | ✅ live |
-| /toeslagenradar/ | Op de telefoon ontdekken dat er meer mogelijk is | Zes korte vragen. Dan weet je waar je misschien recht op hebt. | wordt gemaakt (op verzoek van de eigenaar) |
+| /toeslagenradar/ | Op de telefoon ontdekken dat er meer mogelijk is | Zes korte vragen. Dan weet je waar je misschien recht op hebt. | ✅ live (op verzoek van de eigenaar) |
 
 ### Bewust geen foto
 
