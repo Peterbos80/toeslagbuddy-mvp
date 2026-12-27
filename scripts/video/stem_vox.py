@@ -50,10 +50,14 @@ STEMMEN = {
 def spreektekst(tekst):
     """Cijfers en afkortingen als woorden; hoofdletters en leestekens blijven, die sturen de melodie."""
     t = re.sub(r'\s*\(GJ\)', '', uitspraak(tekst).replace('’', "'")).replace('%', ' procent')
+    # Tekst tussen haakjes slikt het model in of mompelt het: maak er een gewone bijzin van
+    t = re.sub(r'\b(de|het|een) \(([^)]+)\) ', r'\1 \2 ', t)
+    t = re.sub(r'\s*\(([^)]+)\)(?=[.,?!:;])', r', \1', t)
+    t = re.sub(r'\s*\(([^)]+)\)', r', \1,', t)
     for kort in ('CAK', 'CJIB', 'OZB', 'ACM', 'Wmo', 'Wlz'):  # letter voor letter; WOZ spreek je uit als woord
         t = re.sub(rf'\b{kort}\b', '.'.join(kort.upper()) + '.', t)
     t = re.sub(r'\bpunt n l\b', 'punt en el', t, flags=re.I)
-    return re.sub(r'\.\.$', '.', re.sub(r'\s+', ' ', t).strip())
+    return re.sub(r'\.\.(?=\s|$)', '.', re.sub(r'\s+', ' ', t).strip())
 
 
 class Vox:
@@ -168,6 +172,7 @@ def spreek(a):
     if not werk:
         return
     vox, meter = Vox(), Meter()
+    eis_meter(meter)
     for naam, tekst in werk:
         pad, beste = os.path.join(a.stem, naam), None
         for ronde in range(a.rondes):
@@ -185,6 +190,12 @@ def spreek(a):
             print(f'{naam}: niet goed genoeg, niet bewaard', flush=True)
         for p in glob.glob(pad + '.*.wav'):
             os.remove(p)
+
+
+def eis_meter(meter):
+    """Zonder meter wordt alles afgekeurd. Dan liever meteen stoppen dan uren voor niets rekenen."""
+    if meter.mos is None:
+        sys.exit('De meter voor natuurlijkheid (UTMOS) laadt niet. Er is niets ingesproken; start deze taak opnieuw.')
 
 
 def goed(m):

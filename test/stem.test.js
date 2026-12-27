@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { isEchteStem, klinktEcht, kiesLokaleStem } from '../src/calc/echte-stem.js';
 
 const stem = (name, lang, localService) => ({ name, lang, localService });
@@ -92,4 +93,12 @@ test('BriefBuddy voorlezen: elke soort brief heeft vaste zinnen, zonder gegevens
   }
   const r = leesBrief('CJIB\nEerste aanmaning\nVerhoging van 50%. Te betalen: € 165,00. CJIB-nummer 1234 5678 9012 3456');
   assert.doesNotMatch(voorleesZinnen(r.soort).join(' '), /165|1234/);
+});
+
+test('spreektekst: haakjes worden een gewone zin, afkortingen letter voor letter', { skip: spawnSync('python3', ['--version']).status !== 0 && 'python3 ontbreekt' }, async () => {
+  const { videoZinnen, siteZinnen } = await import('../scripts/video/zinnen.js');
+  const alle = { ...videoZinnen(), ...siteZinnen() };
+  const r = spawnSync('python3', ['-c', "import json,sys\nsys.path.insert(0,'scripts/video')\nfrom stem_vox import spreektekst\njson.dump({k:spreektekst(v) for k,v in json.load(sys.stdin).items()}, sys.stdout)"], { cwd: new URL('..', import.meta.url), input: JSON.stringify(alle), encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+  assert.equal(r.status, 0, r.stderr);
+  for (const [naam, tekst] of Object.entries(JSON.parse(r.stdout))) assert.doesNotMatch(tekst, /[()%€\d]|\.\.|\bCAK\b|\bCJIB\b/, `${naam}: ${tekst}`);
 });

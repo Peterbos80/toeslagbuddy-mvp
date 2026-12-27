@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import sys
+import time
 
 
 def cpu_laden():
@@ -78,11 +79,14 @@ def mos_model():
     """UTMOS22 (MIT): voorspelt hoe natuurlijk spraak klinkt, 1 (robot) tot 5 (mens)."""
     import torch
 
-    try:
-        return torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True)
-    except Exception as e:  # meten is nuttig, maar mag het maken niet blokkeren
-        print(f'UTMOS niet beschikbaar: {e}', file=sys.stderr)
-        return None
+    # skip_validation: anders vraagt torch bij elke start de API van GitHub, en die weigert als acht taken dat tegelijk doen
+    for wacht in (0, 20, 60, 120):
+        time.sleep(wacht)
+        try:
+            return torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True, skip_validation=True)
+        except Exception as e:  # meten is nuttig, maar mag het maken niet blokkeren
+            print(f'UTMOS niet beschikbaar: {e}', file=sys.stderr)
+    return None
 
 
 def mos(model, pad):
