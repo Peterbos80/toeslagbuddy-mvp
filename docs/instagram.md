@@ -8,6 +8,8 @@
 - **Elke maandag schrijft een AI-agent** 1–2 nieuwe posts voor de week erna in `social/extra.json` (actueel, met bedragen uit de rekenmotor) en controleert ze met de tests. Die gaan voor op hun datum.
 - **Bedragen** komen altijd uit de rekenmotor van de site; persona's staan als *fictief* gemarkeerd; nooit logo's of huisstijl van de overheid.
 
+**Facebook loopt via een feed (sinds 27 december 2026).** Meta laat de eigen app pas openbaar gaan na een verificatie als bedrijf of persoon. Daarom zet `social/render.js` elke dag het bericht van die dag in `https://www.toeslagbuddy.nl/social/facebook.xml` (`social/feed.js`), en plaatst de gratis dienst IFTTT het op de pagina: *RSS Feed → New feed item* en dan *Facebook Pages → Upload a photo from URL*, met `EntryImageUrl` als foto en `EntryTitle` als tekst. Wordt de app later wel openbaar, zet dan de GitHub-variabele `FACEBOOK_DIRECT` op `ja` en schakel IFTTT uit, anders komt alles dubbel.
+
 **Eenmalig door jou (gratis). Eén sleutel is genoeg: `FB_PAGE_TOKEN`**
 1. Maak een **Facebook-pagina** "ToeslagBuddy" (✅ 27 december 2026).
 2. Meld je aan als ontwikkelaar op <https://developers.facebook.com/async/registration/>.

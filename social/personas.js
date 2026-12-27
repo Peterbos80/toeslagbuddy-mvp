@@ -62,7 +62,7 @@ export const personas = [
     id: 'aow',
     naam: 'Henk',
     leeftijd: 71,
-    rol: 'AOW’er, alleenstaand, huurwoning',
+    rol: 'AOW’er in een huurwoning',
     wie: 'Gepensioneerden met AOW en een klein pensioen. Veel minder online, maar kinderen en kleinkinderen zijn dat wel: content richt zich óók op hen (“check dit voor je opa/oma”).',
     pijn: ['Rondkomen van AOW', 'Digitale overheid is lastig', 'Wil niemand tot last zijn'],
     kanaal: 'Facebook-crossposts, carrousels met grote letters, overdag',

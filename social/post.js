@@ -21,7 +21,9 @@ const meta = await koppeling();
 for (const regel of verslag(meta)) console.log(regel);
 if (process.argv.includes('--controle')) process.exit(meta.fout ? 1 : 0);
 const metInstagram = !!meta.instagram && !alleenProef;
-const metFacebook = !!meta.pagina && !alleenProef;
+// Zolang de app bij Meta niet openbaar is, ziet alleen de eigenaar wat we zo plaatsen. Daarom
+// loopt Facebook via de feed (social/feed.js) en pas met FACEBOOK_DIRECT=ja rechtstreeks.
+const metFacebook = !!meta.pagina && !alleenProef && process.env.FACEBOOK_DIRECT === 'ja';
 const { id: IG_USER_ID, token: IG_ACCESS_TOKEN } = meta.instagram || {};
 const { id: FB_PAGE_ID, token: FB_PAGE_TOKEN } = meta.pagina || {};
 const proef = !metInstagram && !metFacebook;

@@ -58,7 +58,7 @@ function rekenvoorbeeld(persona, ronde = 0) {
     caption: [
       haak,
       '',
-      `Rekenvoorbeeld (fictief): ${p.naam}, ${p.leeftijd}, ${p.rol}. ${situatie.join(', ')}.`,
+      `Rekenvoorbeeld (fictief): ${p.naam}, ${p.leeftijd}, ${p.rol}. ${situatie.join(', ').replace(/^./, (c) => c.toUpperCase())}.`,
       '',
       ...regels.map(([n, b]) => `✅ ${n}: ${b}`),
       `💰 Totaal: ${euro(r.totaalPerMaand)} per maand`,

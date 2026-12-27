@@ -28,6 +28,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FACEBOOK_DIRECT: ${{ vars.FACEBOOK_DIRECT }}
           IG_FORMAT: ${{ vars.IG_FORMAT || 'carrousel' }}
         run: node social/post.js ${{ inputs.controle && '--controle' || '' }} ${{ github.event.inputs.datum && format('--datum {0}', github.event.inputs.datum) || '' }}
       - name: TikTok-concept klaarzetten (je plaatst zelf in de TikTok-app)
