@@ -1,0 +1,116 @@
+name: Foto's maken (open model, gratis)
+
+# Maakt fotorealistische beelden van mensen die niet bestaan, volgens data/foto-opdrachten.json,
+# met Z-Image-Turbo (open model, Apache 2.0) op de gewone gratis GitHub-computers. Kost niets
+# en er gaat niets naar een betaalde dienst. De foto's komen op de tijdelijke tak foto-kandidaten;
+# pas na het bekijken komt een foto in public/foto/ (docs/beeldstrategie.md).
+
+on:
+  workflow_dispatch:
+    inputs:
+      alleen:
+        description: "Alleen deze opdrachten (id's met komma's, leeg = alles)"
+        default: ''
+      breedte:
+        description: 'Breedte in beeldpunten'
+        default: '1216'
+      hoogte:
+        description: 'Hoogte in beeldpunten'
+        default: '816'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foto-maken
+  cancel-in-progress: false
+
+env:
+  # Vastgezet op één versie: een nieuwe versie eerst bekijken
+  SD_TAG: master-1339-75c49f8
+
+jobs:
+  lijst:
+    runs-on: ubuntu-24.04
+    outputs:
+      taken: ${{ steps.l.outputs.taken }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: l
+        env:
+          ALLEEN: ${{ inputs.alleen }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          d = json.load(open('data/foto-opdrachten.json')); alleen = [x.strip() for x in os.environ['ALLEEN'].split(',') if x.strip()]
+          print('taken=' + json.dumps([{'id': o['id'], 'zaad': z} for o in d['opdrachten'] if not alleen or o['id'] in alleen for z in o['zaden']]))
+          PY
+  maken:
+    needs: lijst
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        taak: ${{ fromJSON(needs.lijst.outputs.taken) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Programma bouwen
+        uses: actions/cache@v5
+        id: cache
+        with:
+          path: sd/build/bin
+          key: sd-${{ env.SD_TAG }}-avx2-v1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          rm -rf sd && git clone -q --depth 1 --recursive --shallow-submodules -b "$SD_TAG" https://github.com/leejet/stable-diffusion.cpp sd
+          cmake -S sd -B sd/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON > /dev/null
+          cmake --build sd/build --config Release -j 4 2>&1 | tail -3
+      - name: Model ophalen
+        run: |
+          curl -s https://huggingface.co/api/models/Tongyi-MAI/Z-Image-Turbo | python3 -c "import json,sys;d=json.load(sys.stdin);print('Licentie van het model:', d.get('cardData',{}).get('license'))"
+          haal() { for r in "$@"; do f=$(curl -s "https://huggingface.co/api/models/$r/tree/main?recursive=true" | python3 -c "import json,re,sys,os;d=json.load(sys.stdin);p=re.compile(os.environ['PATROON']);print(next((x['path'] for x in d if isinstance(x,dict) and p.search(x['path'])),''))" 2>/dev/null); if [ -n "$f" ] && curl -sfL --retry 3 -o "$DOEL" "https://huggingface.co/$r/resolve/main/$f"; then echo "$DOEL: $r/$f $(du -h "$DOEL" | cut -f1)"; return 0; fi; done; echo "✗ $DOEL niet gevonden"; return 1; }
+          export PATROON DOEL
+          DOEL=model.gguf PATROON='[Zz].*[Qq]4_(0|K|K_M)\.gguf$'; haal leejet/Z-Image-Turbo-GGUF jayn7/Z-Image-Turbo-GGUF
+          DOEL=vae.safetensors PATROON='(^|/)ae\.safetensors$'; haal Comfy-Org/z_image_turbo black-forest-labs/FLUX.1-schnell
+          DOEL=tekst.gguf PATROON='Q4_K_M\.gguf$'; haal unsloth/Qwen3-4B-Instruct-2507-GGUF unsloth/Qwen3-4B-GGUF
+      - name: Foto maken
+        env:
+          ID: ${{ matrix.taak.id }}
+          ZAAD: ${{ matrix.taak.zaad }}
+          B: ${{ inputs.breedte }}
+          H: ${{ inputs.hoogte }}
+        run: |
+          mkdir -p uit
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open('data/foto-opdrachten.json')); o = next(x for x in d['opdrachten'] if x['id'] == os.environ['ID'])
+          open('prompt.txt', 'w').write(o['prompt'] + ' ' + d['stijl'])
+          PY
+          ls sd/build/bin
+          s=$(date +%s)
+          sd/build/bin/sd-cli --diffusion-model model.gguf --vae vae.safetensors --llm tekst.gguf -p "$(cat prompt.txt)" --cfg-scale 1.0 --steps 8 --diffusion-fa --vae-tiling -W "$B" -H "$H" -s "$ZAAD" -t 4 -o "uit/$ID-$ZAAD.png" 2>&1 | tr '\r' '\n' | grep -vE '^\s*$|^\s*\|' | tail -25
+          echo "Klaar in $(( ($(date +%s) - s) / 60 )) minuten"
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q imagemagick > /dev/null
+          convert "uit/$ID-$ZAAD.png" -quality 94 "uit/$ID-$ZAAD.jpg" && rm "uit/$ID-$ZAAD.png"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: foto-${{ matrix.taak.id }}-${{ matrix.taak.zaad }}
+          path: uit
+  bewaren:
+    needs: maken
+    if: always() && needs.maken.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: uit
+          merge-multiple: true
+      - run: |
+          cd uit && ls -la
+          git init -q -b foto-gemaakt
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add . && git commit -q -m "Gemaakte foto's om te bekijken (tijdelijke tak)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" foto-gemaakt
