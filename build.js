@@ -12,6 +12,7 @@ import { vergelijkerPagina } from './src/site/vergelijkers.js';
 const partnersGekoppeld = koppelPartners(config);
 import * as params from './src/calc/params.js';
 import { pages as pagesNl, nieuws } from './src/site/pages.js';
+import { gemeenteLinks, inkomenstoeslagCsv } from './src/site/gemeente-pages.js';
 import { pagesEn } from './src/site/pages-en.js';
 import { koppel } from './src/site/talen.js';
 import { forms } from './src/site/forms.js';
@@ -85,6 +86,12 @@ for (let [naam, code] of Object.entries(js)) {
 
 // Lokale regels en postcodetabel: pas geladen als iemand ze nodig heeft
 for (const naam of ['lokaal', 'postcodes']) cpSync(join(ROOT, 'data', `${naam}.json`), join(DIST, 'js', `${naam}.json`));
+{
+  const d = JSON.parse(readFileSync(join(ROOT, 'data/gemeente-feiten.json'), 'utf8'));
+  writeFileSync(join(DIST, 'js/gemeente-feiten.json'), JSON.stringify({ bijgewerkt: d.bijgewerkt, norm: d.norm, gemeenten: d.gemeenten, paginas: gemeenteLinks }));
+  mkdirSync(join(DIST, 'data'), { recursive: true });
+  writeFileSync(join(DIST, 'data/individuele-inkomenstoeslag.csv'), inkomenstoeslagCsv());
+}
 const lokaalInfo = (() => {
   const d = JSON.parse(readFileSync(join(ROOT, 'data/lokaal.json'), 'utf8'));
   return { aantal: Object.keys(d.gemeenten).length, datum: new Date(d.bijgewerkt).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) };
@@ -162,6 +169,7 @@ export const DOORVERWIJZINGEN = {
   '/blog/2025/08/laatste-week-toeslagen-2024-deadline-1-september/': '/toeslagen-aanvragen/',
   // Adressen van de eerste versie van de site die nog in zoekmachines staan
   '/iack/': '/combinatiekorting-berekenen/',
+  '/gemeente/': '/individuele-inkomenstoeslag/',
   '/arbeidskorting/': '/combinatiekorting-berekenen/#arbeidskorting',
   '/zorgtoeslag/': '/zorgtoeslag-berekenen/',
   '/huurtoeslag/': '/huurtoeslag-berekenen/',
@@ -272,12 +280,16 @@ function verdienHtml(page, body) {
 // Lees ook: de logische volgende vraag. Zo vinden mensen (en zoekmachines) pagina's
 // die anders alleen in de voettekst staan. Teksten: de kop van de pagina zelf.
 const LEES_OOK = {
+  '/toeslagen-mislopen/': ['/toeslagen-per-inkomen/', '/toeslagen-met-kinderen/', '/toeslagen-aanvragen/'],
+  '/toeslagen-met-kinderen/': ['/toeslagen-per-inkomen/', '/combinatiekorting-berekenen/', '/toeslagen-mislopen/'],
+  '/toeslagen-per-inkomen/': ['/inkomensgrenzen-toeslagen/', '/toeslagen-mislopen/', '/hoger-inkomen-toeslag/'],
+  '/inkomensgrenzen-toeslagen/': ['/toeslagen-per-inkomen/', '/toetsingsinkomen/', '/vermogensgrens-toeslagen/'],
   '/zorgtoeslag-berekenen/': ['/uitbetaaldatum-toeslagen/', '/inkomensgrenzen-toeslagen/', '/samenwonen-toeslagen/'],
   '/huurtoeslag-berekenen/': ['/uitbetaaldatum-toeslagen/', '/samenwonen-toeslagen/', '/verhuizen-checklist/'],
   '/kindgebonden-budget-berekenen/': ['/combinatiekorting-berekenen/', '/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/', '/inkomensgrenzen-toeslagen/'],
   '/kinderopvangtoeslag-berekenen/': ['/combinatiekorting-berekenen/', '/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/'],
   '/toeslagpartner/': ['/samenwonen-toeslagen/', '/uit-elkaar-toeslagen/'],
-  '/toeslagen-alleenstaande-ouder/': ['/uit-elkaar-toeslagen/', '/alle-regelingen/'],
+  '/toeslagen-alleenstaande-ouder/': ['/uit-elkaar-toeslagen/', '/toeslagen-met-kinderen/', '/alle-regelingen/'],
   '/toeslag-terugbetalen/': ['/brief-van-toeslagen/', '/brief-uitleggen/', '/toetsingsinkomen/'],
   '/toeslagen-aow/': ['/familie/', '/familie/rekenhulp/wmo/', '/familie/rekenhulp/verpleeghuis/'],
   '/toeslagen-2027/': ['/uitbetaaldatum-toeslagen/', '/toeslagpartner/', '/eigen-risico-berekenen/'],
@@ -285,7 +297,9 @@ const LEES_OOK = {
   '/regelingen-laag-inkomen/': ['/toeslagenradar/', '/alle-regelingen/', '/regelingen-gemeente/'],
   '/combinatiekorting-berekenen/': ['/belasting-terugvragen/', '/kindgebonden-budget-berekenen/', '/kinderopvangtoeslag-berekenen/'],
   '/belasting-terugvragen/': ['/combinatiekorting-berekenen/', '/toeslagen-aanvragen/', '/toetsingsinkomen/'],
-  '/toeslagenradar/': ['/toeslagen-aanvragen/', '/kansen/', '/alle-regelingen/'],
+  '/individuele-inkomenstoeslag/': ['/regelingen-gemeente/', '/regelingen-laag-inkomen/', '/kansen/'],
+  '/regelingen-gemeente/': ['/individuele-inkomenstoeslag/', '/kansen/', '/energiesubsidie/'],
+  '/toeslagenradar/': ['/toeslagen-aanvragen/', '/toeslagen-mislopen/', '/kansen/', '/alle-regelingen/'],
   '/kansen/': ['/toeslagenradar/', '/regelingen-gemeente/', '/alle-regelingen/'],
   '/alle-regelingen/': ['/toeslagenradar/', '/regelingen-gemeente/'],
   '/samenwonen-toeslagen/': ['/toeslagpartner/', '/verhuizen-checklist/', '/huurtoeslag-berekenen/'],

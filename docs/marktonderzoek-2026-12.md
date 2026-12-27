@@ -8,8 +8,8 @@ Gecontroleerd op 23 december 2026. Bronnen onderaan.
 
 | Behoefte | Omvang | Bron |
 |---|---|---|
-| Weten of je recht hebt | 1 op 6 mensen met recht op zorgtoeslag vraagt die niet aan (mediaan € 62 p/m); ruim € 1 miljard per jaar blijft liggen | CPB, Dienst Toeslagen |
-| Dat geldt vooral voor | zzp'ers (20–25% niet-gebruik), net gepensioneerden (~1 op 5), studenten, nieuwkomers | CPB |
+| Weten of je recht hebt | In 2023 vroeg 12,7% van wie recht had op zorgtoeslag die niet aan, bij huurtoeslag 11,0% en kindgebonden budget 7,8%. Samen bleef € 1,4 miljard liggen | Monitor niet-gebruik toeslagen 2021–2023 (Panteia, in opdracht van Dienst Toeslagen) |
+| Dat geldt vooral voor | zelfstandigen (21,9% mist zorgtoeslag), net samenwonenden (19,3%), net AOW (17,9%), 50–64 jaar (17,1%); ook studenten en nieuwkomers | zelfde monitor; studenten en nieuwkomers: CPB |
 | Niets terug hoeven betalen | ± 269.000 terugvorderingen huurtoeslag over 2024, gemiddeld € 1.138; totaal honderdduizenden per jaar | Kamerbrief, NOS |
 | Brieven begrijpen | Vernieuwde beschikking pas gefaseerd vanaf juni 2026; veel vragen over voorschot, definitieve berekening, aanmaning | Kamerbrief stand van zaken |
 | Vaste lasten omlaag | Einde salderen 1-1-2027, eigen risico € 400 in 2027, premies omhoog | Rijksoverheid, Staatscourant |
@@ -77,6 +77,7 @@ hulpverleners.
 
 ## Bronnen
 
+- Monitor niet-gebruik toeslagen 2021–2023 (18 november 2026): https://www.tweedekamer.nl/downloads/document?id=2026D63250
 - CPB, Onbenut recht: https://www.cpb.nl/onbenut-recht-het-niet-gebruik-van-huur-en-zorgtoeslag-en-het-kindgebonden-budget
 - Dienst Toeslagen, aantallen en bedragen: https://www.overtoeslagen.nl/over-ons-werk/aantallen-en-bedragen
 - Kamerbrief stand van zaken Dienst Toeslagen (juli 2026): https://www.overtoeslagen.nl/site/binaries/site-content/collections/documents/2026/07/07/stand-van-zakenbrief-2026/stand-van-zaken-dienst-toeslagen.pdf

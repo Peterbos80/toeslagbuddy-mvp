@@ -8,7 +8,8 @@ import { datumTekst, googleAgendaUrl } from './buddy.js';
 import { leesBrief } from './brieflezer.js';
 import { onderwerpenIn } from './onderwerpen.js';
 import { gemeenteIn, themasIn, voorGemeente, postcodeGemeente, vindGemeente } from './lokaal.js';
-import { postcodes, lokaal } from './gemeente-data.js';
+import { postcodes, lokaal, feiten } from './gemeente-data.js';
+import { bedragVoor } from './gemeentefeiten.js';
 import { herkenDoel, uitZin } from './helder-gids.js';
 import { maakGids, doelenHtml } from './gids-ui.js';
 
@@ -65,7 +66,10 @@ async function gemeenteBlok(tekst, { zeker = false } = {}) {
     const themas = themasIn(tekst);
     const lijst = (voorGemeente(await lokaal(), g, themas) || []);
     const met = lijst.filter((t) => t.regels.length).slice(0, 4);
-    const rij = met.map((t) => `<li><strong>${esc(t.naam)}</strong>: ${esc(t.uitleg)} <a href="${esc(t.regels[0].url)}" rel="noopener">Bekijk de regel</a></li>`).join('');
+    const d = met.some((t) => t.id === 'inkomenstoeslag') ? await feiten().catch(() => null) : null;
+    const x = bedragVoor(d?.gemeenten[g], 'alleen', d?.norm);
+    const bedrag = (t) => (t.id === 'inkomenstoeslag' && x ? ` In ${esc(g)} is dat <strong>vanaf ${x.geschat ? 'ongeveer ' : ''}€ ${x.bedrag} per jaar</strong> (<a href="${esc(d.paginas[g] || '/individuele-inkomenstoeslag/')}">bekijk de inkomensgrens</a>).` : '');
+    const rij = met.map((t) => `<li><strong>${esc(t.naam)}</strong>: ${esc(t.uitleg)}${bedrag(t)} <a href="${esc(t.regels[0].url)}" rel="noopener">Bekijk de regel</a></li>`).join('');
     return `<div class="hb-reken"><p class="hb-reken-kop">Hulp van de gemeente ${esc(g)}</p>${met.length ? `<ul>${rij}</ul>` : `<p>Ik vond hiervoor geen aparte regel van de gemeente ${esc(g)}. Dat betekent niet dat het er niet is. Vraag ernaar bij je gemeente.</p>`}
 <p class="subtiel">Uit de officiële regelingenbank van de overheid. Vraag altijd na of je nog kunt aanvragen.</p>
 <p><a class="knop-licht" href="/regelingen-gemeente/${themas[0] ? `#${themas[0]}` : ''}">Alles van je gemeente, met een kant-en-klare vraag</a></p></div>`;

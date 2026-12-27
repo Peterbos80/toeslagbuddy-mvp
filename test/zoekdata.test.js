@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, createVerify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { leesBing, leesGoogle, leesSleutel, maakZoekbron, schoneVraag, voegPeriodesSamen } from '../scripts/zoekdata.js';
-import { groepVan, vindbaarheid, weeg, zoekKansen } from '../agents/taken/vindbaar.js';
+import { groepVan, radarTrechter, vindbaarheid, weeg, zoekKansen } from '../agents/taken/vindbaar.js';
 import { groei } from '../agents/rapport.js';
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
@@ -131,4 +131,15 @@ test('weekrapport: negen vragen over groei, en zonder gegevens staat dat er eerl
   assert.match(t, /niet gekoppeld/);
   assert.match(t, /te vroeg, 2 dagen geteld/);
   assert.doesNotMatch(t, /undefined|NaN|null/);
+});
+
+test('ToeslagenRadar: per vraag zichtbaar waar mensen stoppen, en pas een oordeel bij genoeg mensen', () => {
+  const d = (naam, n, extra = {}) => ({ naam, pagina: '/toeslagenradar/', p: 'nu', n, ...extra });
+  const daden = [d('start-radar', 100), d('radar-stap-1', 95), d('radar-stap-2', 90), d('radar-stap-3', 88), d('radar-stap-4', 50), d('radar-stap-5', 48), d('radar-stap-6', 45), d('radar-klaar', 45), d('radar-kans', 40), d('radar-verder-huurtoeslag', 9), d('radar-aanvraag-zorgtoeslag', 6), d('radar-terug', 3), d('partner-energie', 2), d('partner-energie', 7, { pagina: '/energie-besparen/' }), d('radar-klaar', 99, { p: 'voor' })];
+  const r = radarTrechter([d('/toeslagenradar/', 160), d('/', 500)], daden);
+  assert.deepEqual([r.bekeken, r.begonnen, r.klaar, r.kans, r.verder, r.terug, r.partner], [160, 100, 45, 40, 15, 3, 2]);
+  assert.deepEqual(r.grootste, { vraag: 4, weg: 0.432 });
+  assert.equal(radarTrechter([], [d('start-radar', 12), d('radar-stap-1', 3)]).grootste, null, 'twaalf mensen zegt nog niets');
+  const b = { dagen: 60, vergelijken: true, bereik: { vertoningen: null, bezoek: { nu: 600, voor: 300 } }, vindbaar: { klikken: null, index: null, ai: { nu: 0, voor: 0 } }, commercieel: { partner: { nu: 0, voor: 0 }, conversies: 0, commissie: { nu: 0 } }, groepen: [], groeit: [], daalt: [], vragen: [], radar: r };
+  assert.match(groei(b, []), /ToeslagenRadar: 100 begonnen, 45 klaar, 40 zagen een nieuwe kans, 15 gingen door .*vraag 4 \(43%\)/);
 });

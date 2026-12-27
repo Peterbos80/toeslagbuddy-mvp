@@ -57,7 +57,7 @@ ${groep('Voor organisaties: gratis rekenhulpen op de eigen website', (p) => is('
 }
 
 // Een nieuwe controledatum bij dezelfde bedragen is geen wijziging van de pagina
-const zonderControledatum = (s) => s.replace(/(gecontroleerd(?: op|:)|checked on)((?:\s|<[^>]+>)*)\d{1,2} [a-z]+ \d{4}/gi, '$1$2');
+const zonderControledatum = (s) => s.replace(/(gecontroleerd(?: op|:)|gelezen op|checked on)((?:\s|<[^>]+>)*)\d{1,2} [a-z]+ \d{4}/gi, '$1$2');
 
 // Vingerafdruk van de inhoud: zonder versienummers, zodat een pagina alleen
 // 'gewijzigd' is als de tekst of opmaak echt anders is.

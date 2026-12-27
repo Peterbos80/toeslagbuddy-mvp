@@ -65,7 +65,8 @@ function bronnenVan(dist) {
 export function maakIndex(dist) {
   const docs = [];
   for (const [slug, bestand] of paginas(dist)) {
-    if (OVERSLAAN.test(slug)) continue;
+    // Gemeentepagina's lijken op elkaar: Helder zoekt het bedrag zelf op bij de gemeente
+    if (OVERSLAAN.test(slug) || slug.startsWith('/gemeente/')) continue;
     const html = readFileSync(bestand, 'utf8');
     if (/name="robots"[^>]*noindex|http-equiv="refresh"/i.test(html)) continue;
     const titel = tekst((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]).replace(/\s*[|–-]\s*ToeslagBuddy.*$/, '');

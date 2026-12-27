@@ -2,7 +2,7 @@
 // Bewaren gebeurt alleen na een klik op 'Bewaar', en alleen op dit apparaat.
 import { radar, schoonAntwoorden, spaarKeuzes, verschil, alsTekst, ZEKERHEID, KRIJGT } from './radar.js';
 import { postcodeGemeente, vindGemeente, lijktPostcode, vraagAanGemeente } from './lokaal.js';
-import { postcodes, lokaal } from './gemeente-data.js';
+import { postcodes, lokaal, feiten } from './gemeente-data.js';
 import { ics } from './buddy.js';
 import { download } from './dom.js';
 import { esc, eur, getal, tel, kopieer } from './hulp-gedeeld.js';
@@ -32,6 +32,7 @@ if (app) {
   let stap = 1;
   let gemeente = null;
   let lok = null;
+  let bedragen = null; // inkomenstoeslag per gemeente; zonder dit bestand werkt alles ook
   let gedaan = [];
   let bewaard = false;
   let uitslag = null;
@@ -88,7 +89,7 @@ if (app) {
     toonVervolg();
     const a = antwoorden();
     const leeg = stap === 1 && a.partner === null && a.leeftijd === null;
-    const u = radar(a, { lokaal: lok });
+    const u = radar(a, { lokaal: lok, feiten: bedragen });
     const l = leeg ? [] : u.items.filter((x) => x.soort !== 'let-op');
     teken(l, $('.rd-rechts svg'));
     $('[data-teller]').innerHTML = leeg ? 'Je Radar is nog leeg. Bij elke vraag komt er meer in beeld.' : `<b>${l.length}</b> ${l.length === 1 ? 'regeling' : 'regelingen'} in beeld${u.totaal.perMaand ? `<br>samen al ongeveer <b>${eur(u.totaal.perMaand)}</b> per maand` : ''}`;
@@ -132,7 +133,7 @@ if (app) {
     m.hidden = true;
     if (!q) { gemeente = null; return true; }
     try {
-      const [t, d] = await Promise.all([postcodes(), lokaal()]);
+      const [t, d] = await Promise.all([postcodes(), lokaal(), feiten().then((x) => { bedragen = x; }).catch(() => {})]);
       lok = d;
       gemeente = lijktPostcode(q) ? postcodeGemeente(t, q) : vindGemeente(t.namen, q);
     } catch { gemeente = null; return true; } // zonder lokale regels is er nog steeds een uitslag
@@ -172,7 +173,7 @@ ${knoppen(x)}</div></details>${x.soort === 'let-op' ? '' : vink(x)}</li>`;
   const groep = (kop, uitleg, l) => (l.length ? `<h3>${kop}</h3>${uitleg ? `<p>${uitleg}</p>` : ''}<ul class="rd-lijst">${l.map(rij).join('')}</ul>` : '');
 
   function toonUitslag({ welkom = null } = {}) {
-    const u = (uitslag = radar(antwoorden(), { lokaal: lok }));
+    const u = (uitslag = radar(antwoorden(), { lokaal: lok, feiten: bedragen }));
     const erbij = u.items.filter((x) => x.soort === 'erbij');
     const kansen = erbij.filter((x) => !x.krijgt);
     const open = Object.entries(KRIJGT).length && u.antwoorden.krijgt;
@@ -311,8 +312,8 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
     bewaard = true;
     een('radar-terug');
     (async () => {
-      if (vorige.antwoorden.gemeente) { try { lok = await lokaal(); } catch { /* dan zonder lokale regels */ } }
-      toonUitslag({ welkom: { datum: vorige.datum || new Date().toISOString().slice(0, 10), v: verschil(vorige, radar(antwoorden(), { lokaal: lok })) } });
+      if (vorige.antwoorden.gemeente) { try { [lok, bedragen] = await Promise.all([lokaal(), feiten().catch(() => null)]); } catch { /* dan zonder lokale regels */ } }
+      toonUitslag({ welkom: { datum: vorige.datum || new Date().toISOString().slice(0, 10), v: verschil(vorige, radar(antwoorden(), { lokaal: lok, feiten: bedragen })) } });
     })();
   } else {
     // Vanaf een gemeentepagina of uitlegpagina: /toeslagenradar/#gemeente=Zwolle&speelt=energie

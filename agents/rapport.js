@@ -22,6 +22,7 @@ export function groei(b, kansen) {
     `Nieuwe zoekvragen: ${l(b.vragen, (x) => `“${kort(x.zoekvraag, 50)}”`, 'nog geen gegevens')}`,
     `Groeit: ${l(b.groeit, (x) => `${x.pagina} (${n(x.voor)} naar ${n(x.nu)})`, b.vergelijken ? 'geen pagina duidelijk' : `te vroeg, ${b.dagen} dagen geteld`)}`,
     `Bezoek: ${tegen(b.bereik.bezoek)}, uit ${l([...b.groepen].sort((x, y) => y.nu - x.nu), (x) => `${x.naam.toLowerCase()} ${n(x.nu)}`, 'nog onbekend')}`,
+    ...(b.radar?.bekeken ? [`ToeslagenRadar: ${n(b.radar.begonnen)} begonnen, ${n(b.radar.klaar)} klaar, ${n(b.radar.kans)} zagen een nieuwe kans, ${n(b.radar.verder)} gingen door naar aanvragen of uitleg${b.radar.grootste ? `. Meeste uitval bij vraag ${b.radar.grootste.vraag} (${Math.round(b.radar.grootste.weg * 100)}%)` : ''}`] : []),
     `Werkt niet: ${l(b.daalt, (x) => `${x.pagina} (${n(x.voor)} naar ${n(x.nu)})`, b.vergelijken ? 'geen pagina daalt duidelijk' : 'te vroeg om te zeggen')}`,
     `Nieuwe kansen: ${l(kansen, (x) => kort(x.titel, 90), 'geen')}`,
     `Levert op: ${tegen(b.commercieel.partner)} partnerklikken, ${n(b.commercieel.conversies)} verkopen, ${cent(b.commercieel.commissie.nu)}`,

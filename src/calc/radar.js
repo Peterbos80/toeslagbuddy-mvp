@@ -17,6 +17,7 @@ import { NIEUWSTE_JAAR, kinderopvangParams } from './params-officieel.js';
 import { KINDEROPVANGTOESLAG } from './params.js';
 import { aanvraagTot } from './jaarstrook.js';
 import { LOKALE_THEMAS, lokaalUrl } from './lokaal.js';
+import { bedragVoor, grensVoor, isOud } from './gemeentefeiten.js';
 
 export const AOW_LEEFTIJD = 67;
 export const ZEKERHEID = {
@@ -144,7 +145,7 @@ export function noodfondsVanaf({ volwassenen = 1, inkomenPerJaar = 0 }) {
  * @param {object} antwoorden  zie schoonAntwoorden
  * @param {{ nu?: Date, jaar?: number, lokaal?: object }} opties  lokaal = data/lokaal.json
  */
-export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaal = null } = {}) {
+export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaal = null, feiten = null } = {}) {
   const a = schoonAntwoorden(antwoorden);
   const vandaag = dag(nu);
   const weetInkomen = a.inkomen !== null;
@@ -197,7 +198,15 @@ export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaa
     }
     if (k.id === 'inkomenstoeslag') {
       if (a.leeftijd !== null && a.leeftijd < 21) { af.push({ id: k.id, naam: k.naam, reden: 'Dit kan vanaf 21 jaar.' }); continue; }
-      if (!s.has('lang')) { it.zeker = 'nodig'; it.nodig = 'Je moet al een paar jaar een laag inkomen hebben, meestal drie jaar.'; }
+      const f = a.gemeente ? feiten?.gemeenten?.[a.gemeente] : null;
+      const wie = a.partner ? (a.kinderen.length ? 'samenkind' : 'samen') : a.kinderen.length ? 'ouder' : 'alleen';
+      const x = f && bedragVoor(f, wie, feiten.norm);
+      const grens = f && grensVoor(f, !!a.partner, feiten.norm);
+      if (x) it.waarde = `${isOud(f, jaar) ? 'Minstens ' : x.geschat ? 'Ongeveer ' : ''}${euro(x.bedrag)} per jaar`;
+      const inkomenEis = grens ? `Je inkomen is hoogstens ongeveer ${euro(grens)} netto per maand` : null;
+      if (inkomenEis) it.nodig = `${inkomenEis}${f.j ? `, al ${f.j} jaar lang` : ''}.`;
+      if (!s.has('lang')) { it.zeker = 'nodig'; it.nodig = inkomenEis ? `${inkomenEis}, al ${f.j ? `${f.j} jaar` : 'een paar jaar'} lang.` : 'Je moet al een paar jaar een laag inkomen hebben, meestal drie jaar.'; }
+      if (feiten?.paginas?.[a.gemeente]) { it.url = feiten.paginas[a.gemeente]; it.knop = 'Zo werkt het in jouw gemeente'; }
     }
     if (g.thema) { it.thema = g.thema; it.regels = regelsVan(g.thema); if (a.gemeente) it.gemeente = a.gemeente; }
     items.push(it);

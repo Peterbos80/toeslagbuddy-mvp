@@ -1127,7 +1127,7 @@ body.widget .snelcheck { margin: 0; }
 .missie-zin { font-family: var(--font-kop); font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1.25; color: var(--merk); margin: 0 0 12px; }
 .missie p:not(.missie-zin) { max-width: 66ch; }
 
-.tabel-scroll caption { text-align: left; padding: 0 0 8px; font-weight: 600; }
+.tabel-scroll caption { text-align: left; padding: 6px 12px 10px; font-weight: 600; }
 
 /* ── Partnervergelijkers op eigen pagina's (src/site/vergelijkers.js) ── */
 .vergelijker { padding: 20px 22px; margin: 22px 0; border: 1px solid var(--lijn); border-left: 5px solid var(--goud); border-radius: var(--radius); background: var(--vlak); }

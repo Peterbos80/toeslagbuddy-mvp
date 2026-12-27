@@ -28,11 +28,14 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/lokaal.js
+      # Bedragen en inkomensgrenzen uit nieuwe of gewijzigde regels. Lukt dat niet,
+      # dan blijven de vorige gecontroleerde bedragen staan.
+      - run: node scripts/gemeente-feiten.js || echo "::warning::Bedragen per gemeente niet bijgewerkt; de vorige blijven staan"
       - name: Opslaan
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lokaal.json
+          git add data/lokaal.json data/gemeente-feiten.json
           git diff --cached --quiet && { echo "Niets veranderd"; exit 0; }
           git commit -m "Regelingen per gemeente bijgewerkt $(date -u +%F)"
           for i in 1 2 3 4; do

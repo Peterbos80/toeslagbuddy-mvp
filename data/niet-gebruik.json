@@ -1,0 +1,18 @@
+{
+  "jaar": 2023,
+  "bron": { "titel": "Monitor niet-gebruik toeslagen 2021–2023 (Panteia, in opdracht van Dienst Toeslagen, 18 november 2026)", "url": "https://www.tweedekamer.nl/downloads/document?id=2026D63250" },
+  "gecontroleerd": "2026-12-27",
+  "toeslagen": [
+    { "naam": "Zorgtoeslag", "pagina": "/zorgtoeslag-berekenen/", "procent": 12.7, "mist": 680655, "eenheid": "personen", "miljoen": 743 },
+    { "naam": "Huurtoeslag", "pagina": "/huurtoeslag-berekenen/", "procent": 11.0, "mist": 174805, "eenheid": "huishoudens", "miljoen": 459 },
+    { "naam": "Kindgebonden budget", "pagina": "/kindgebonden-budget-berekenen/", "procent": 7.8, "mist": 102314, "eenheid": "huishoudens", "miljoen": 207 }
+  ],
+  "groepen": [
+    { "wie": "Zelfstandigen", "procent": 21.9, "wat": "{p} mist zorgtoeslag, en een kwart mist huurtoeslag.", "pagina": "/zzp-toeslagen/", "link": "Toeslagen als zzp’er" },
+    { "wie": "Mensen die net samenwonen", "procent": 19.3, "wat": "{p} mist zorgtoeslag.", "pagina": "/samenwonen-toeslagen/", "link": "Samenwonen en toeslagen" },
+    { "wie": "Mensen die net AOW krijgen", "procent": 17.9, "wat": "{p} mist zorgtoeslag.", "pagina": "/toeslagen-aow/", "link": "Toeslagen met AOW" },
+    { "wie": "Mensen van 50 tot en met 64 jaar", "procent": 17.1, "wat": "{p} mist zorgtoeslag.", "pagina": "/zorgtoeslag-berekenen/", "link": "Bereken je zorgtoeslag" },
+    { "wie": "Mensen met een baan", "procent": 14.4, "wat": "{p} mist zorgtoeslag. Ook met een gewoon loon kun je er recht op hebben.", "pagina": "/toeslagen-per-inkomen/", "link": "Bekijk het per inkomen" }
+  ],
+  "ook": { "huurEnZorg": 21.6, "metHuur": 1.2 }
+}

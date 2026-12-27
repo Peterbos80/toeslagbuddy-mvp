@@ -165,6 +165,13 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B42 | Https afdwingen, sleutel van Bing, serviceaccount voor Search Console ([stappen](vindbaarheid-doe-dit-zelf.md)) | opdracht eigenaar 25-12 | ⛔ alleen de eigenaar |
 | B43 | **Verwacht en werkelijk per maand**, op weg naar € 3.000 per maand: omzet en bezoeken naast het pad, in /beheer/ en het weekrapport | opdracht eigenaar 26-12 | ✅ |
 | B44 | Inkomsten van AdSense in de vergelijking zodra Google de site goedkeurt (tot dan is dit € 0) | volgt uit B43 | wacht op Google |
+| B45 | **ToeslagenRadar** als kern van 2027: één check, zekerheid per uitkomst, volgende stap en terugkomen ([controle en plan](toeslagenradar.md)) | opdracht eigenaar 27-12 | ✅ |
+| B46 | Oude adressen uit Google hersteld, combinatiekorting en belasting terugvragen (einddatum 31 december) | opdracht eigenaar 27-12 | ✅ |
+| B47 | **Pagina per gemeente** met bedrag en grens van de inkomenstoeslag uit de officiële regel, plus overzicht en databestand | opdracht eigenaar 27-12 | ✅ gemeten tot 27 april |
+| B48 | Pagina's per zoekvraag: welke toeslagen mis ik, met kinderen, per inkomen | opdracht eigenaar 27-12 | ✅ |
+| B49 | **Bezoekers werven** ([kanalen, experimenten en checklist](bezoekerswerving.md)): Radar per vraag gemeten in /beheer/ en het weekrapport | opdracht eigenaar 27-12 | ✅ |
+| B50 | Kwijtschelding en bijzondere bijstand per gemeente op dezelfde manier | volgt uit B47 | wacht op de cijfers van B47 |
+| B51 | Radar in de huisstijl van een organisatie | volgt uit B45 | wacht op drie serieuze aanvragen |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

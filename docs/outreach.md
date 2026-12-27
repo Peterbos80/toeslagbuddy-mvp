@@ -168,6 +168,28 @@ met gratis rekenhulpen. Ik help graag met cijfers of uitleg.
 Met vriendelijke groet,
 Peter Bos – ToeslagBuddy, info@toeslagbuddy.nl
 
+### F. Lokale media: het bedrag in jouw gemeente (sterkste tip van dit moment)
+
+Zoek eerst je gemeente op in https://www.toeslagbuddy.nl/individuele-inkomenstoeslag/ en vul de bedragen in.
+Controleer ze met de link naar de officiële regel. Stuur dit alleen naar het tipadres van een redactie, één per week.
+
+Onderwerp: Wie lang weinig verdient, krijgt in [gemeente] € [bedrag]. In [buurgemeente] is dat € [bedrag]
+
+Beste redactie,
+
+Elke gemeente geeft mensen die al jaren een laag inkomen hebben één keer per jaar een extra bedrag: de
+individuele inkomenstoeslag. Hoeveel dat is, verschilt sterk. In [gemeente] is het € [bedrag] voor iemand die
+alleen woont, in [buurgemeente] € [bedrag]. Je moet het zelf aanvragen, en veel mensen kennen het niet.
+
+Wij lazen de officiële regels van gemeenten en zetten alle bedragen naast elkaar, met de bron erbij:
+https://www.toeslagbuddy.nl/individuele-inkomenstoeslag/ (ook als bestand om te downloaden).
+
+Landelijk bleef er in 2023 € 1,4 miljard aan toeslagen liggen (monitor niet-gebruik, in opdracht van
+Dienst Toeslagen, november 2026).
+
+Met vriendelijke groet,
+Peter Bos – ToeslagBuddy, info@toeslagbuddy.nl
+
 ### Herinnering (één keer, na 14 dagen)
 
 Onderwerp: Re: [oorspronkelijk onderwerp]

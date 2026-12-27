@@ -252,8 +252,10 @@ test('vindbaarheid: zoekcijfers en tellingen worden één groeidashboard; het op
   await voerUit({ id: 0, soort: 'cijfers.zoekdata', agent: 'cijfers', invoer: {} }, { ...c, zoekbron: { ...zoekbron, google: async (o) => { assert.equal(o.metIndex, false, 'indexstatus één keer per week'); return { ...bron, index: null, sitemaps: [] }; } } });
   assert.equal((await een(`select count(*)::int as n from agents.zoekvragen`)).n, 2, 'opnieuw lezen geeft geen dubbele rijen');
   await db.sql(`select public.tel_bezoek('{"p":"/toeslagpartner/","b":"chatgpt","a":"m"}'::jsonb)`);
+  await db.sql(`insert into agents.teller (dag, soort, naam, pagina, aantal) values (current_date, 'gebeurtenis', 'start-radar', '/toeslagenradar/', 4), (current_date, 'gebeurtenis', 'radar-stap-1', '/toeslagenradar/', 3)`);
   await voerUit({ id: 0, soort: 'cijfers.bereik', agent: 'cijfers', invoer: {} }, c);
   const b = await opslag.geheugen('bereik');
+  assert.deepEqual([b.radar.begonnen, b.radar.stappen[0].door, b.radar.grootste], [4, 3, null]);
   assert.deepEqual([b.bereik.vertoningen.nu, b.vindbaar.klikken.nu, b.vindbaar.klikken.voor, b.vindbaar.ai.nu, b.vindbaar.index.goed, b.vergelijken], [431, 7, 61, 1, 1, false]);
   assert.ok(b.groepen.some((g) => g.id === 'zoeken' && g.partner >= 1) && b.zelf.some((x) => /Bing/.test(x.wat)) && !b.zelf.some((x) => /Google/.test(x.wat)));
   const k = await voerUit({ id: 0, soort: 'groei.zoekkansen', agent: 'groei', invoer: {} }, c);

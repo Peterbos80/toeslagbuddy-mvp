@@ -55,6 +55,8 @@ import { organisatiePaginas } from './organisaties.js';
 import { kansenPaginas, themaKaart } from './kansen-pages.js';
 import { radarPaginas } from './radar-pages.js';
 import { belastingPaginas } from './belasting-pages.js';
+import { gemeentePaginas } from './gemeente-pages.js';
+import { onbenutPaginas } from './onbenut-pages.js';
 import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
 import { privacyBody, juridischePaginas } from './juridisch.js';
@@ -1173,6 +1175,8 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   ...organisatiePaginas,
   ...radarPaginas,
   ...belastingPaginas,
+  ...gemeentePaginas,
+  ...onbenutPaginas,
   ...kansenPaginas,
   ...momentPaginas,
 

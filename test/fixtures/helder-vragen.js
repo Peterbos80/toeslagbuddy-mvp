@@ -123,7 +123,7 @@ export const VRAGEN = [
   ['bijzondere bijstand', ['/alle-regelingen/', '/regelingen-laag-inkomen/']],
   ['kwijtschelding gemeentelijke belastingen', ['/alle-regelingen/', '/regelingen-laag-inkomen/']],
   ['Ik heb geldzorgen', ['/regelingen-laag-inkomen/', '/alle-regelingen/', '/toeslag-terugbetalen/', '/vraag/', '/energie-besparen/']],
-  ['individuele inkomenstoeslag', ['/alle-regelingen/', '/regelingen-laag-inkomen/']],
+  ['individuele inkomenstoeslag', ['/individuele-inkomenstoeslag/']],
   ['energietoeslag', ['/noodfonds-energie/', '/alle-regelingen/', '/regelingen-laag-inkomen/', '/energie-besparen/']],
   // Vaste lasten
   ['Hoe hoog is het eigen risico?', ['/eigen-risico-berekenen/', '/zorgverzekering-overstappen/']],
@@ -204,7 +204,7 @@ export const CONTROLE = [
   ['wat gebeurt er als ik te veel toeslag heb gekregen', ['/toeslag-terugbetalen/', '/brief-van-toeslagen/']],
   ['kan ik in termijnen terugbetalen', ['/brief-van-toeslagen/', '/toeslag-terugbetalen/']],
   ['mijn vriendin komt bij mij wonen', ['/samenwonen-toeslagen/', '/toeslagpartner/', '/toeslagen-alleenstaande-ouder/']],
-  ['geld voor kinderen van de overheid', ['/kindgebonden-budget-berekenen/', '/kinderbijslag-berekenen/', '/toeslagen-alleenstaande-ouder/', '/inkomensgrenzen-toeslagen/']],
+  ['geld voor kinderen van de overheid', ['/toeslagen-met-kinderen/', '/kindgebonden-budget-berekenen/', '/kinderbijslag-berekenen/', '/toeslagen-alleenstaande-ouder/', '/inkomensgrenzen-toeslagen/']],
   ['wanneer betaalt de svb kinderbijslag', ['/kinderbijslag-berekenen/', '/uitbetaaldatum-toeslagen/']],
   ['is er een maximum huur voor huurtoeslag', ['/huurtoeslag-berekenen/', '/toeslagen-2027/']],
   ['ik heb een definitieve berekening gekregen en moet geld terug', ['/brief-van-toeslagen/', '/toeslag-terugbetalen/']],

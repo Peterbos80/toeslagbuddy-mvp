@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-24",
+  "bijgewerkt": "2026-12-27",
   "uitleg": "Vragen die de groeiagent met echte tellingen beantwoordt. Elk experiment heeft een hypothese, doelgroep, verwachting, actie, meetmethode, looptijd (dagen vanaf start) en succesgrens (drempel); de agent vult resultaat, conclusie en vervolg in. teller en noemer tellen in de eigen teller ({soort, naam, pagina} als regex) of in de leadadministratie ({naar, segment}). minimaal = hoe vaak de noemer geteld moet zijn voordat er een uitslag komt.",
   "experimenten": [
     {
@@ -43,6 +43,24 @@
       "hypothese": "Organisaties willen betalen voor een versie in hun eigen huisstijl", "doelgroep": "Organisaties die de rekenhulp aanvragen", "verwacht": "Minstens 50% kiest een bedrag boven € 0", "actie": "Eén vrijwillige prijsvraag in het aanvraagformulier; er wordt niets verkocht", "meetmethode": "aanvragen met een bedrag gedeeld door aanvragen met een antwoord",
       "start": "2026-12-25", "looptijd": 180, "teller": { "budget": ["tot-15", "15-35", "35-plus"] }, "noemer": { "budget": ["gratis", "tot-15", "15-35", "35-plus"] }, "drempel": 0.5, "minimaal": 10,
       "bij_ja": "Prijs en pakket uitwerken voor het KvK-besluit", "bij_nee": "Rekenhulp gratis houden en alleen op bereik sturen"
+    },
+    {
+      "id": "radar-afmaken", "soort": "bezoek", "vraag": "Maakt minstens 60% van de starters de ToeslagenRadar af?",
+      "hypothese": "Zes korte vragen zijn weinig genoeg om af te maken", "doelgroep": "Bezoekers die aan de Radar beginnen", "verwacht": "60% ziet de uitslag", "actie": "Eén intake met zes vragen, alleen vragen wat nodig is, gemeente mag je overslaan", "meetmethode": "radar-klaar gedeeld door start-radar; radar-stap-1 tot 6 laten zien waar mensen stoppen",
+      "start": "2026-12-28", "looptijd": 90, "teller": { "soort": "gebeurtenis", "naam": "^radar-klaar$" }, "noemer": { "soort": "gebeurtenis", "naam": "^start-radar$" }, "drempel": 0.6, "minimaal": 100,
+      "bij_ja": "De Radar op meer pagina's als eerste knop zetten", "bij_nee": "De vraag met de grootste uitval korter maken of naar achteren zetten"
+    },
+    {
+      "id": "radar-kans", "soort": "bezoek", "vraag": "Ontdekt minstens 70% in de Radar een kans die hij nog niet had?",
+      "hypothese": "De meeste mensen missen minstens één regeling of korting", "doelgroep": "Bezoekers die de uitslag van de Radar zien", "verwacht": "70% ziet minstens één kans die nog niet is geregeld", "actie": "Toeslagen, gemeente, belasting en energie in één uitslag met bedrag en volgende stap", "meetmethode": "radar-kans gedeeld door radar-klaar",
+      "start": "2026-12-28", "looptijd": 90, "teller": { "soort": "gebeurtenis", "naam": "^radar-kans$" }, "noemer": { "soort": "gebeurtenis", "naam": "^radar-klaar$" }, "drempel": 0.7, "minimaal": 100,
+      "bij_ja": "Dit cijfer (zonder personen) gebruiken in de tekst voor pers en organisaties", "bij_nee": "Kijken welke situaties weinig opleveren en daar regelingen voor zoeken"
+    },
+    {
+      "id": "gemeentepaginas", "soort": "bezoek", "vraag": "Komt minstens 10% van het bezoek binnen op de pagina's per gemeente?",
+      "hypothese": "Mensen zoeken op 'individuele inkomenstoeslag' met de naam van hun gemeente, en geen andere site zet de officiële bedragen naast elkaar", "doelgroep": "Mensen met langdurig een laag inkomen", "verwacht": "10% van alle bekeken pagina's na 120 dagen", "actie": "Overzicht met alle gemeenten en een eigen pagina als bedrag én inkomensgrens duidelijk in de regel staan", "meetmethode": "bekeken /gemeente/- en /individuele-inkomenstoeslag/-pagina's gedeeld door alle bekeken pagina's",
+      "start": "2026-12-28", "looptijd": 120, "teller": { "soort": "pagina", "naam": "^/(gemeente/.*|individuele-inkomenstoeslag/)$" }, "noemer": { "soort": "pagina", "naam": "^/" }, "drempel": 0.1, "minimaal": 1000,
+      "bij_ja": "Hetzelfde doen voor kwijtschelding en bijzondere bijstand, met bedragen en grenzen uit de regels", "bij_nee": "Geen nieuwe gemeentepagina's maken; alleen het overzicht bijhouden"
     }
   ]
 }
