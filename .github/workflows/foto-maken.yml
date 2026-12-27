@@ -17,12 +17,16 @@ on:
       hoogte:
         description: 'Hoogte in beeldpunten'
         default: '816'
+      uit_run:
+        description: 'Niets maken, alleen de foto''s die al klaar zijn uit deze run (nummer) op de tijdelijke tak zetten'
+        default: ''
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: foto-maken-${{ inputs.alleen }}
+  group: foto-maken-${{ inputs.alleen }}${{ inputs.uit_run && '-bewaren' }}
   cancel-in-progress: false
 
 env:
@@ -35,6 +39,7 @@ env:
 
 jobs:
   lijst:
+    if: inputs.uit_run == ''
     runs-on: ubuntu-24.04
     outputs:
       taken: ${{ steps.l.outputs.taken }}
@@ -124,7 +129,7 @@ jobs:
           path: uit
   bewaren:
     needs: maken
-    if: always() && contains(fromJSON('["success","failure"]'), needs.maken.result)
+    if: always() && (inputs.uit_run != '' || contains(fromJSON('["success","failure"]'), needs.maken.result))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v8
@@ -132,10 +137,12 @@ jobs:
           path: uit
           pattern: foto-*
           merge-multiple: true
+          run-id: ${{ inputs.uit_run || github.run_id }}
+          github-token: ${{ github.token }}
       - run: |
           cd uit && ls -la
-          git init -q -b "foto-gemaakt-${{ github.run_id }}"
+          git init -q -b "foto-gemaakt-${{ inputs.uit_run || github.run_id }}"
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add . && git commit -q -m "Gemaakte foto's om te bekijken (tijdelijke tak)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "foto-gemaakt-${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "foto-gemaakt-${{ inputs.uit_run || github.run_id }}"
