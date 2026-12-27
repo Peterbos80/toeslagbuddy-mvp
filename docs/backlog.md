@@ -174,6 +174,7 @@ zijn, hangt af van hoe structureel ze zijn: laat dat bij de Belastingdienst of e
 | B51 | Radar in de huisstijl van een organisatie | volgt uit B45 | wacht op drie serieuze aanvragen |
 | B52 | Radar als kern, deel 2: blok met ingevulde situatie op 24 pagina's, hercontrole van alleen wat verandert, eerste knop na de snelle check, meten per kanaal en per pagina | opdracht eigenaar 27-12 | ✅ |
 | B53 | **Beeld als groeimotor** ([strategie](beeldstrategie.md)): plaatjes met bedragen, foto's per doelgroep, meten per beeld, foto's in berichten voor sociale kanalen | opdracht eigenaar 27-12 | plaatjes ✅ live, foto's: eerste drie ✅ (goedgekeurd door eigenaar 27-12), rest bezig |
+| B54 | **Ontwerp van de hele site** beoordeeld en verbeterd ([oordeel en vaste regels](ontwerp.md)): één kolom op de startpagina, vaste lettermaten en hoeken, één accentkleur, gelijke keuzetegels, rustige Helder-knop; bewaakt door `test/ontwerp.test.js` | opdracht eigenaar 27-12 | ✅ |
 
 Wat het plan uitdrukkelijk **niet** in de eerste 90 dagen wil, doen we ook niet: geen superapp,
 geen bankkoppelingen, geen advertentiebudget, geen gemeentelijke aanbestedingen.

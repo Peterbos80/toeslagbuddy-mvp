@@ -65,7 +65,7 @@ document.addEventListener('tb:zzp-resultaat', (e) => {
     knop.type = 'button';
     knop.className = 'knop-licht';
     knop.dataset.bewaar = '';
-    knop.textContent = '💾 Bewaar deze check op dit apparaat';
+    knop.textContent = 'Bewaar deze check op dit apparaat';
     uitkomst.appendChild(knop);
   }
 });

@@ -65,6 +65,13 @@ document.addEventListener('click', (e) => {
   try { sessionStorage.setItem('tb-radar-mee', mee.dataset.radarMee); } catch { /* opslag uit */ }
 });
 
+// Sectiemenu: het onderdeel waar je bent staat altijd volledig in beeld
+const plekInMenu = document.querySelector('nav.sub [aria-current]');
+if (plekInMenu) {
+  const rij = plekInMenu.parentElement;
+  if (plekInMenu.offsetLeft + plekInMenu.offsetWidth > rij.clientWidth - 60) rij.scrollLeft = plekInMenu.offsetLeft - (rij.clientWidth - plekInMenu.offsetWidth) / 2;
+}
+
 // Mobiel menu
 const knop = document.querySelector('.menu-knop');
 const menu = document.getElementById('hoofdmenu');
@@ -133,20 +140,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Onthullen bij scrollen: secties schuiven zacht in beeld
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const io = new IntersectionObserver(
-    (items) => items.forEach((it) => it.isIntersecting && (it.target.classList.add('zichtbaar'), io.unobserve(it.target))),
-    { rootMargin: '0px 0px -8% 0px' },
-  );
-  document.querySelectorAll('.inhoud > h2, .kaarten, .inhoud > .tabel-scroll, .faq details, .nieuws-lijst li, .hulp, .prijs').forEach((el) => {
-    if (el.getBoundingClientRect().top > window.innerHeight) {
-      el.classList.add('onthul');
-      io.observe(el);
-    }
-  });
-}
-
 // Welkomstvideo van Buddy op de homepage
 const intro = document.querySelector('[data-intro]');
 if (intro) import('./persona.js').then((m) => m.introSpeler(intro));
@@ -197,6 +190,13 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
   chatKnop.setAttribute('aria-controls', 'chat-paneel');
   chatKnop.innerHTML = '<img src="/img/helder.svg" alt="" width="40" height="40"><span>Vraag het Helder</span>';
   document.body.append(chatKnop);
+  // Na een stukje scrollen alleen het gezicht: de knop mag niet over de tekst heen staan
+  const krapte = document.querySelector('.hero-check') || window.matchMedia('(max-width: 700px)').matches; // daar zou hij over de vragen heen staan
+  let voorgesteld = !!krapte;   // na vijf tellen weet je dat hij er is
+  const krimp = () => chatKnop.classList.toggle('klein', voorgesteld || window.scrollY > 240);
+  setTimeout(() => { voorgesteld = true; krimp(); }, 5000);
+  window.addEventListener('scroll', krimp, { passive: true });
+  krimp();
   let bezig = false;
   let tip = null;
   const wegMetTip = () => {
@@ -273,6 +273,13 @@ if (films.length && 'IntersectionObserver' in window) {
   const nabij = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { nabij.unobserve(x.target); toonFilm(x.target); } }), { rootMargin: '700px 0px' });
   films.forEach((v) => nabij.observe(v));
 } else films.forEach(toonFilm);
+
+// Startpagina: de foto's onder de Snelcheck laden pas als je er bijna bent. De check gaat voor op een trage telefoon.
+const rij = document.querySelector('.foto-rij');
+if (rij && 'IntersectionObserver' in window) {
+  const dichtbij = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { dichtbij.disconnect(); rij.classList.add('nabij'); } }, { rootMargin: '400px 0px' });
+  dichtbij.observe(rij);
+} else rij?.classList.add('nabij');
 
 // Meetplan (businessplan, hoofdstuk 10): elke stap van de klantreis één keer
 // per bezoek tellen, anoniem en zonder cookies. Nooit ingevulde gegevens.

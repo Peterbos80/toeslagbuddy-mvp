@@ -115,10 +115,11 @@ export const pages = [
     title: `Toeslagen berekenen ${NIEUWSTE_JAAR} én regelen | ToeslagBuddy`,
     description: `Bereken gratis al je toeslagen voor ${NIEUWSTE_JAAR} en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.`,
     h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
-    intro: 'Tik drie antwoorden aan en zie meteen waar je kans op maakt. Daarna helpen we je verder: aanvragen, brieven begrijpen, bezwaar maken en niets te laat doorgeven.',
+    intro: 'Tik drie antwoorden aan en zie meteen waar je kans op maakt. Daarna helpen we je met aanvragen, brieven en bezwaar.',
     calc: 'alles',
     anker: 'check',
     script: ['snelcheck.js', 'helder-laden.js'],
+    zonderZij: true, // op de startpagina staat alles al onder elkaar; geen tweede kolom ernaast
     body: () => `
 <section class="helder-blok" aria-labelledby="helder-kop">
 <div class="hg-kop-rij"><img src="/img/helder.svg" alt="" width="64" height="64" loading="lazy"><div><h2 id="helder-kop">Liever samen uitzoeken? Vraag het Helder</h2>
@@ -130,6 +131,8 @@ export const pages = [
 <p>Veel mensen laten elk jaar geld liggen. Ze weten niet dat ze recht hebben op een toeslag. Hier check je alles in één keer.</p>
 ${kaartenAlle}
 ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nieuws.items.slice(0, 3))}<p><a href="/nieuws/">Meer nieuws →</a></p>` : ''}
+<div class="twee-kolom">
+<div>
 <h2>Wat is er veranderd in ${JAAR}?</h2>
 <ul>
 <li><strong>Huurtoeslag is eenvoudiger en voor meer mensen.</strong> Je huur mag hoger zijn dan ${e2(H.maximaleHuurgrens)}: er wordt dan tot die grens gerekend. Servicekosten tellen niet meer mee. Jongeren krijgen vanaf 21 jaar (was 23) de volledige huurtoeslag.</li>
@@ -137,12 +140,16 @@ ${nieuws.items.length ? `<h2>Laatste nieuws over toeslagen</h2>${nieuwsLijst(nie
 <li><strong>Kinderopvangtoeslag:</strong> tot een gezamenlijk inkomen van ${euro(O.inkomenMaximaalPercentage)} krijg je 96% van de maximale uurprijs vergoed.</li>
 </ul>
 <p>Bekijk ook <a href="/toeslagen-2027/">wat er verandert in ${VOLGEND}</a>.</p>
+</div>
+<div>
 <h2>Zo weet je dat het klopt</h2>
 <ul>
 <li><strong>Officiële bedragen</strong> – elke 6 uur automatisch gecontroleerd bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO (laatst op ${datumNL(GECONTROLEERD_2027)}). <a href="/bronnen/">Bekijk onze bronnen</a>.</li>
 <li><strong>Privé</strong> – de berekening gebeurt op je eigen telefoon of computer. We slaan je antwoorden niet op en je hebt geen account nodig.</li>
 <li><strong>Gratis, zonder kleine lettertjes</strong> – <a href="/over/">zo verdienen we ons geld</a>.</li>
-</ul>`,
+</ul>
+</div>
+</div>`,
     faq: [
       ['Hoeveel toeslag krijg ik?', 'Dat hangt af van je inkomen, je spaargeld, je huur en je gezin. Doe de check bovenaan deze pagina. Dan zie je in 2 minuten wat je ongeveer krijgt.'],
       ['Is deze berekening officieel?', 'Nee. ToeslagBuddy is een onafhankelijke rekenhulp. De berekening is gebaseerd op de officiële rekenregels, maar alleen Dienst Toeslagen stelt vast hoeveel je echt krijgt. Vraag je toeslag altijd aan via toeslagen.nl.'],

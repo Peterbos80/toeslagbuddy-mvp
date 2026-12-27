@@ -1,6 +1,7 @@
 # Huisstijl ToeslagBuddy (vanaf 24 december 2026)
 
 Bron van de waarden: `:root` in `src/site/ontwerp.css`. Voorbeelden: `/stijl/` op de site.
+Lettergroottes, hoeken, kaarten, knoppen en de beoordeling van het hele ontwerp: [ontwerp.md](ontwerp.md).
 
 ## In één zin
 Witte pagina's met lichtblauwe lucht, fris groen voor alles wat je kunt aanklikken en zonnig geel als
@@ -14,7 +15,7 @@ accent. Geen zwarte vlakken. Donker is er alleen als de bezoeker dat zelf kiest 
 | Tekst | `--tekst`, `--zacht` | `#12283c`, `#3f5367` | Donkerblauw in plaats van zwart |
 | Merkgroen | `--merk` | `#0b7a5e` | Knoppen, links, actieve stap. Groen = klikken |
 | Zongeel | `--goud` | `#ffc83d` | Markeerstift onder één woord in de kop, stip in het logo. Nooit als tekstkleur |
-| Koraal, blauw, pruim | `--accent`, `--blauw`, `--pruim` | zie css | Alleen als klein herkenningspunt per onderdeel |
+| Koraal, blauw, pruim | `--accent`, `--blauw`, `--pruim` | zie css | Alleen in grafieken en bij een status. Sinds 27 december 2026 niet meer per onderdeel: groen is overal het enige accent |
 
 ## Regels
 1. Eén groene hoofdknop per scherm.

@@ -104,7 +104,7 @@ ${janee('langdurig_laag_inkomen', 'Is het inkomen al 3 jaar of langer laag?', 'D
 <p><button type="button" class="knop" id="pro-controleer">Controleer de lijst</button></p>
 <details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Je hoeft niet alles te vullen. Met alleen <code>clientnr</code>, <code>inkomen</code>, <code>huurt</code> en <code>kale_huur</code> krijg je al een uitkomst. Andere kolommen slaan we over.</p>${tabel(['Kolom', 'Wat vul je in?'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>
 </div>
-<p class="privacy-noot">🔒 Alles wordt op je eigen computer berekend. Cliëntgegevens gaan niet naar ons of naar iemand anders.</p>
+<p class="privacy-noot">Alles wordt op je eigen computer berekend. Cliëntgegevens gaan niet naar ons of naar iemand anders.</p>
 </section>
 <div id="hv-uitkomst" aria-live="polite"></div>
 <div id="pro-uitkomst" aria-live="polite"></div>`;

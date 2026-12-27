@@ -128,7 +128,7 @@ ${contractenHtml()}
 <label class="knop-licht" style="cursor:pointer">Zet bestand terug<input type="file" accept="application/json,.json" data-mb-import hidden></label>
 <button type="button" class="knop-stil" data-mb-wis>Wis alles</button></p>
 </details>
-<p class="privacy-noot">🔒 Wat je hier invult, blijft op dit apparaat. Wij ontvangen niets.</p>
+<p class="privacy-noot">Wat je hier invult, blijft op dit apparaat. Wij ontvangen niets.</p>
 <p class="formulier-status" data-mb-status role="status" aria-live="polite"></p>
 </section>
 </div>`;

@@ -171,7 +171,7 @@ ${kop('Gratis rekenhulp', `<h1>${esc(h1)}</h1><p class="intro">${intro}</p>`, sl
 <noscript><p class="geen-js">Deze rekenhulp werkt alleen met JavaScript. De uitleg hieronder kun je wel lezen.</p></noscript>
 ${formulier}
 <button class="knop" type="submit">Bereken</button>
-<p class="privacy-noot">${icoon('slot', 'klein')} Wat je invult, blijft op je eigen apparaat. We slaan niets op.</p>
+<p class="privacy-noot">Wat je invult, blijft op je eigen apparaat. We slaan niets op.</p>
 </form>
 <div class="f-uitkomst" data-uitkomst data-leeg aria-live="polite"><div><div style="max-width:180px;margin:0 auto 12px">${ILLU.leeg}</div><p>Vul links je situatie in. De uitkomst komt hier te staan, met de berekening erbij.</p></div></div>
 </div>

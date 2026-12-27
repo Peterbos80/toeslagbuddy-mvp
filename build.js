@@ -103,12 +103,14 @@ const speeltNu = weegThemas(nieuws.items, new Date());
 
 const zijbalk = (slug, S) => {
   const z = S.zijbalk;
+  // Op de pagina's over vaste lasten hoeft de zijbalk niet naar die pagina's te wijzen
+  const metBesparen = z.besparenKop && STAP_OP[slug] !== 3;
   const links = z.links.filter(([u]) => u !== slug);
   return `<aside class="zij">
-${z.besparenKop ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}
+${metBesparen ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}
 <div class="blok"><h2>${z.meer}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
-<div class="blok"><h2>${z.bijgewerkt(NIEUWSTE_JAAR)}</h2><p>${z.bronnen}</p></div>
-<div class="blok"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst}</p></div>
+<div class="zij-stil"><h2>${z.bijgewerkt(NIEUWSTE_JAAR)}</h2><p>${z.bronnen}</p></div>
+<div class="zij-stil"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst}</p></div>
 </aside>`;
 };
 
@@ -357,8 +359,8 @@ ${home ? `<p class="hero-knoppen"><a class="knop-licht" href="#check">${S.startC
 </div>${foto}
 </div>
 </div>
-${home && page.taal === 'nl' ? `<div class="wrap-breed">${radarHome}</div>${fotoRij()}${verschilHome()}` : ''}
-<div class="raster${page.zonderZij ? ' raster-breed' : ''}">
+${home && page.taal === 'nl' ? `${fotoRij()}<div class="wrap-breed">${radarHome}</div>${verschilHome()}` : ''}
+<div class="raster${page.zonderZij ? ' raster-breed' : ''}${home && page.zonderZij ? ' raster-thuis' : ''}">
 <div class="inhoud">
 ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${forms[page.calc](page.taal)}\n</section>` : ''}
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}

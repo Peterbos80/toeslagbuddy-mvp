@@ -82,7 +82,7 @@ export const hulpPaginas = [
 </div>
 <p><button class="knop" type="submit">Reken uit</button></p>
 <div data-bh-uitkomst aria-live="polite"></div>
-<p class="privacy-noot">${icoon('slot', 'klein')} Wat je invult, blijft op je eigen apparaat.</p>
+<p class="privacy-noot">Wat je invult, blijft op je eigen apparaat.</p>
 </form>
 <p class="subtiel">De rente is een schatting. Je krijgt na afloop van de regeling een brief met het precieze bedrag. Lukt ${MAX_MAANDEN} maanden niet, omdat je dan te weinig overhoudt om van te leven? Vraag een <strong>persoonlijke betalingsregeling</strong> aan; dan kijkt Dienst Toeslagen naar je inkomsten en uitgaven.</p>
 
@@ -262,7 +262,7 @@ ${tabel(['Je situatie', 'Wat je doet'], [
 </div>
 <p><button class="knop" type="submit">Reken uit</button></p>
 <div data-er-uitkomst aria-live="polite"></div>
-<p class="privacy-noot">${icoon('slot', 'klein')} Wat je invult, blijft op je eigen apparaat.</p>
+<p class="privacy-noot">Wat je invult, blijft op je eigen apparaat.</p>
 </form>
 
 <h2>Zo werkt het eigen risico in ${JAAR_ER}</h2>

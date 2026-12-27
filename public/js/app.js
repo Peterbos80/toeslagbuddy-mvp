@@ -431,7 +431,7 @@ ${tips ? `<div class="resultaat tips"><h3>${T.ookKrijgen}</h3><ul>${tips}</ul></
 <li>Verwacht toetsingsinkomen${d.partner ? ' (met partner)' : ''}: <strong>${euro(r.verwachtInkomen)}</strong> – opgegeven: ${euro(d.opgegevenInkomen)}</li></ul>
 <div class="tabel-scroll" tabindex="0" role="region" aria-label="Overzicht per toeslag"><table class="overzicht"><thead><tr><td></td><th>Voorschot/jaar</th><th>Verwacht recht</th><th>Verschil</th></tr></thead><tbody>${rijen}</tbody></table></div>
 ${r.status === 'goed' ? '' : `<p><strong>Advies:</strong> geef in <a href="https://www.toeslagen.nl" target="_blank" rel="noopener">Mijn toeslagen</a> een inkomen van <strong>${euro(r.adviesInkomen)}</strong> op (je schatting plus 5% marge).</p>`}
-<p><button type="button" class="knop-licht" data-ics>📅 Zet een maandelijkse herinnering in mijn agenda</button></p>
+<p><button type="button" class="knop-licht" data-ics>Zet een maandelijkse herinnering in mijn agenda</button></p>
 <p class="subtiel">Automatisch vanuit je boekhouding? <a href="/zzp-toeslagen/#wachtlijst">Zet je op de wachtlijst</a>.</p></div>`;
   },
   toetsingsinkomen(d) {

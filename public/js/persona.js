@@ -8,6 +8,8 @@ import { videoPlan, planCompleet, SEGMENTEN } from './videoplan.js';
 import { lokaleStem } from './stem.js';
 import { teksten, paginaTaal } from './i18n.js';
 
+const geluidIcoon = (aan) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>${aan ? '<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+
 const minderBeweging = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const spraakApi = () => 'speechSynthesis' in window;
 // Alleen spreken met een stem op het apparaat zelf; anders alleen ondertitels
@@ -92,7 +94,7 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
     <button type="button" class="speler-knop" data-volgende aria-label="${L.volgendeZin}">⏭</button>
     <div class="speler-voortgang" aria-hidden="true"><i></i></div>
     <span class="speler-teller">0/${regels.length}</span>
-    ${kanSpreken(spraak) ? `<button type="button" class="speler-knop" data-geluid aria-pressed="true" aria-label="${L.geluidAan}">🔊</button>` : ''}
+    ${kanSpreken(spraak) ? `<button type="button" class="speler-knop" data-geluid aria-pressed="true" aria-label="${L.geluidAan}">${geluidIcoon(true)}</button>` : ''}
   </div>
   <p class="speler-label">${L.label(persona)}</p>
   <details class="speler-tekstversie"><summary>${L.tekstversie}</summary><ol>${regels.map((r) => `<li>${r}</li>`).join('')}</ol></details>
@@ -203,7 +205,7 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
   });
   geluidKnop?.addEventListener('click', () => {
     geluid = !geluid;
-    geluidKnop.textContent = geluid ? '🔊' : '🔇';
+    geluidKnop.innerHTML = geluidIcoon(geluid);
     geluidKnop.setAttribute('aria-pressed', String(geluid));
     geluidKnop.setAttribute('aria-label', geluid ? L.geluidAan : L.geluidUit);
     if (speelt) toon(i);
@@ -240,7 +242,7 @@ function videoSpeler(root, persona, plan, manifest, regels) {
     <button type="button" class="speler-knop" data-volgende aria-label="${L.volgendeClip}">⏭</button>
     <div class="speler-voortgang" aria-hidden="true"><i></i></div>
     <span class="speler-teller">0/${plan.length}</span>
-    <button type="button" class="speler-knop" data-geluid aria-pressed="true" aria-label="${L.geluidAan}">🔊</button>
+    <button type="button" class="speler-knop" data-geluid aria-pressed="true" aria-label="${L.geluidAan}">${geluidIcoon(true)}</button>
   </div>
   <p class="speler-label">${L.videoUitleg(persona.naam)}</p>
   <details class="speler-tekstversie"><summary>${L.tekstversie}</summary><ol>${regels.map((r) => `<li>${r}</li>`).join('')}</ol></details>
@@ -300,7 +302,7 @@ function videoSpeler(root, persona, plan, manifest, regels) {
   });
   geluidKnop.addEventListener('click', () => {
     video.muted = !video.muted;
-    geluidKnop.textContent = video.muted ? '🔇' : '🔊';
+    geluidKnop.innerHTML = geluidIcoon(!video.muted);
     geluidKnop.setAttribute('aria-pressed', String(!video.muted));
   });
   return s;

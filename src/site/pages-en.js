@@ -49,6 +49,7 @@ export const pagesEn = [
     description: `Free calculator for Dutch allowances (toeslagen) in ${HJ}: healthcare, rent, child budget, childcare and child benefit. In English, no account needed.`,
     h1: `Which Dutch benefits can you get in ${HJ}?`,
     intro: 'Tap three answers and see straight away which allowances you may get. Then work out exactly how much: healthcare allowance, rent allowance and money for your children in the Netherlands.',
+    zonderZij: true,
     calc: 'alles',
     anker: 'check',
     script: 'snelcheck.js',

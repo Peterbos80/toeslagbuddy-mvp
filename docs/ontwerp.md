@@ -1,0 +1,52 @@
+# Beoordeling van het ontwerp en de vaste regels (27 december 2026)
+
+Lat: de principes waar Apple en Tesla om bekendstaan. Rust, één boodschap per blok, groot beeld, niets overbodigs.
+De beoordeling is door Claude gedaan op basis van schermafbeeldingen en metingen, niet door een ontwerper van die bedrijven
+en niet met echte bezoekers. Wat bezoekers ervan vinden, meten we (zie onderaan).
+
+**Doel van de site:** een bezoeker ziet snel waar hij recht op heeft en zet de volgende stap.
+
+## Oordeel vooraf
+
+Sterk: lichte kleuren, duidelijke koppen, foto's van herkenbare situaties, uitkomst eerst.
+Zwak: te veel dat tegelijk om aandacht vraagt. Alles had een kader, een schaduw en een eigen kleur, dus niets viel op.
+
+| Bevinding | Ernst | Wat er is gedaan |
+|---|---|---|
+| Startpagina: drie startpunten door elkaar, met een zijkolom ernaast | Hoog | Eén kolom. Volgorde: Snelcheck, herken je situatie, ToeslagenRadar, hulp daarna, volledige check |
+| Helder-knop lag groen over tekst en knoppen heen | Hoog | Wit, en na het scrollen of vijf tellen alleen het gezicht. Op de telefoon en de startpagina meteen klein |
+| Keuzes in de Snelcheck, Radar en Mijn Buddy: pillen van ongelijke breedte | Hoog | Gelijke tegels in een raster |
+| "Sla over" in Mijn Buddy leek de hoofdknop | Hoog | Neutraal grijsblauw |
+| 25 lettergroottes op de startpagina, 10 tot 17 op andere pagina's | Middel | Vaste trap van acht maten |
+| Zes tot acht soorten hoeken | Middel | Drie: 12, 20 en 28 pixels, plus rond voor labels |
+| Gekleurde randen in geel, blauw, rood en paars zonder betekenis | Middel | Eén accentkleur. Kleur alleen nog voor goed, let op en fout |
+| Kader én schaduw op elke kaart | Middel | Kaarten plat. Schaduw alleen op het invulscherm |
+| Gele balk bovenaan: vijf regels op de telefoon | Middel | Twee regels, met drie directe links |
+| Koppen in een verkeerde letter ("Eerstvolgend", betaaldatum) | Middel | Fout in de code hersteld |
+| Partnerkaarten: drie hoge blokken onder elkaar | Laag | Tekst links, knop rechts. Het label "Partnerlink" staat er nog precies zo |
+| Tekst kwam pas in beeld na scrollen | Middel | Staat er nu meteen |
+| Sectiemenu liep zonder teken buiten beeld | Laag | Vervaagt aan de rand, en je huidige plek staat altijd in beeld |
+| Voet: één lange kolom van bijna 3.000 pixels op de telefoon | Laag | Twee kolommen |
+| Emoji naast eigen iconen | Laag | Eigen iconen |
+| "€" en het bedrag op twee regels | Laag | Blijven op de hele site bij elkaar |
+
+## Vaste regels voor alles wat erbij komt
+
+1. **Letters:** alleen .8, .875, 1, 1.125, 1.25, 1.5, 1.8 en 2.1 rem, en `clamp()` voor grote koppen. Koppen met `--font-kop`.
+2. **Hoeken:** `--radius-s`, `--radius`, `--radius-l`, of 999px voor labels.
+3. **Kleur:** groen is het enige accent. Geel is "let op", rood is "fout", groen vlak is "goed". Nooit kleur als versiering.
+4. **Kaarten:** een rand, geen schaduw. `--schaduw-hoog` is alleen voor het invulscherm en bij aanwijzen.
+5. **Knoppen:** hoogstens één groene knop per blok. De rest is `knop-licht` of een link.
+6. **Keuzes:** gelijke tegels in een raster, nooit losse pillen van ongelijke breedte.
+7. **Foto's:** één per pagina, naast de titel, met één vraag en één knop. Geen tekst over AI bij de foto; die staat in de disclaimer.
+8. **Geen zijkolom** op de startpagina en op pagina's met een breed invulscherm.
+9. **Iconen:** `icoon()` of een masker in de stijl; geen emoji.
+10. **Beweging:** tekst staat er meteen. Beweging alleen als antwoord op een tik of klik.
+
+`test/ontwerp.test.js` bewaakt regel 1, 2, 4 en 9, zodat de agents ze niet per ongeluk loslaten.
+
+## Meten
+
+- `foto-vraagt-actie`, `radar-afmaken` en `check-naar-partner` in `data/agents/experimenten.json` lopen door. Ze begonnen op 24 en 28 december;
+  het nieuwe ontwerp kwam op 27 december. Cijfers van 24 tot en met 27 december horen dus nog bij het oude ontwerp.
+- Let op bij het oordeel in maart: een verschil kan ook door het ontwerp komen, niet alleen door het onderdeel dat we testen.

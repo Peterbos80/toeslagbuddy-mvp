@@ -6,7 +6,7 @@ const d = (s) => new Date(`${s}T08:00:00`);
 test('seizoensbalk wisselt vanzelf met de datum', () => {
   assert.equal(seizoen(d('2026-11-28')).url, '/zorgverzekering-overstappen/');
   assert.match(seizoen(d('2026-12-17')).tekst, /Zorgverzekering 2027/);
-  assert.match(seizoen(d('2026-12-31')).tekst, /31 december:<\/strong> toeslag over 2025/);
+  assert.match(seizoen(d('2026-12-31')).tekst, /31 december:<\/strong> <a href=\"\/toeslagen-aanvragen\/#terug\">toeslag over 2025/);
   assert.equal(seizoen(d('2026-12-31')).anker, '#terug');
   assert.equal(seizoen(d('2027-01-15')).url, '/zorgtoeslag-berekenen/');
   assert.equal(seizoen(d('2027-02-15')).url, '/noodfonds-energie/');

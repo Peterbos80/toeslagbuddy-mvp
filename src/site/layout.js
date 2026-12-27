@@ -258,7 +258,7 @@ const ZONDER_SEIZOEN = ['/privacy/', '/disclaimer/', '/colofon/', '/contact/', '
 function seizoenHtml(page) {
   const z = seizoen();
   if (!z || page.taal === 'en' || afgeschermd(page) || !['toeslagen', 'zzp'].includes(sectieVan(page)) || ZONDER_SEIZOEN.includes(page.slug) || z.url.replace(/#.*/, '') === page.slug) return '';
-  return `<aside class="seizoen" aria-label="Nu belangrijk"><div class="wrap"><p>${z.tekst}</p><a href="${z.url}${z.anker || ''}">${z.knop} →</a></div></aside>\n`;
+  return `<aside class="seizoen" aria-label="Nu belangrijk"><div class="wrap"><p>${z.tekst}</p>${z.knop ? `<a href="${z.url}${z.anker || ''}">${z.knop} →</a>` : ''}</div></aside>\n`;
 }
 
 // Stap 3 (vaste lasten): deze pagina's horen bij het onderdeel Besparen
@@ -292,6 +292,12 @@ function alternatieven(page) {
 
 const TABEL_SCROLL = /<div class="tabel-scroll">/g;
 const TABEL_SCROLL_A11Y = '<div class="tabel-scroll" tabindex="0" role="region" aria-label="Tabel (scroll opzij voor alle kolommen)">';
+
+// Een bedrag breekt nooit af tussen het euroteken en het getal. Alleen in lopende tekst, niet in scripts of attributen.
+const vasteBedragen = (html) => {
+  const b = html.indexOf('<body');
+  return html.slice(0, b) + html.slice(b).split(/(<(?:script|style|textarea)\b[\s\S]*?<\/(?:script|style|textarea)>|<[^>]*>)/).map((d) => (d[0] === '<' ? d : d.replace(/€ (?=\d)/g, '€\u00a0'))).join('');
+};
 
 export function layout(page, body) {
   let tabelNr = 0;
@@ -372,7 +378,7 @@ export function layout(page, body) {
   // Een plaatje met het antwoord of een foto van de situatie gaat vóór het deelplaatje met alleen tekst
   const deel = beeld ? bestandVan(beeld, 'breed', 'jpg') : foto ? fotoOg(foto) : null;
 
-  return `<!doctype html>
+  return vasteBedragen(`<!doctype html>
 <html lang="${taal}">
 <head>
 <meta charset="utf-8">
@@ -438,7 +444,7 @@ ${taal === 'en' ? `<script type="module" src="/js/en-laden.js?v=${page.versie}">
 ${page.calc ? `<script type="module" src="/js/app.js?v=${page.versie}"></script>` : ''}${page.pro && config.pro.supabaseUrl ? `\n<script src="/js/vendor/supabase.js"></script>` : ''}${[].concat(page.script || [], page.metVergelijker ? 'vergelijker.js' : []).map((sc) => `\n<script type="module" src="/js/${sc}?v=${page.versie}"></script>`).join('')}
 </body>
 </html>
-`;
+`);
 }
 
 // Prijsproef zonder verkoop (businessplan, week 2): we vragen of mensen voor een
