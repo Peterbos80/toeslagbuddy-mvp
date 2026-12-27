@@ -1,5 +1,5 @@
 // Hulpfuncties voor de Edge Function 'brief-ai' (los getest in test/brief-ai.test.js).
-import { DOEL, MAX_VERHAAL, MIN_VERHAAL, nietAfgeschermd, WIE } from './brief-ai.js';
+import { aanvraag, DOEL, MAX_VERHAAL, MIN_VERHAAL, nietAfgeschermd, WIE } from './brief-ai.js';
 
 export const HERKOMST = ['https://www.toeslagbuddy.nl', 'https://toeslagbuddy.nl'];
 
@@ -44,7 +44,7 @@ export async function vraagModel({ account, token, model, messages, haal = fetch
     const r = await haal(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/ai/run/${model}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages, temperature: 0.2, max_tokens: 700, max_completion_tokens: 700, chat_template_kwargs: { enable_thinking: false } }),
+      body: JSON.stringify(aanvraag(model, messages)),
       signal: AbortSignal.timeout(ms),
     });
     const d = await r.json().catch(() => null) as { result?: { response?: unknown; choices?: { message?: { content?: unknown } }[] }; errors?: { code?: number; message?: string }[] } | null;

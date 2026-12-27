@@ -3,7 +3,7 @@
 // Cloudflare op het model van de site, anders op hetzelfde open model dat de workflow
 // zelf start (llama.cpp). Alle verhalen zijn verzonnen; er komt niets van bezoekers in.
 import { readFileSync } from 'node:fs';
-import { berichten, keur, schermAf, zetTerug } from '../src/calc/brief-ai.js';
+import { aanvraag, berichten, keur, schermAf, zetTerug } from '../src/calc/brief-ai.js';
 
 const { verhalen } = JSON.parse(readFileSync(new URL('../test/fixtures/briefbuddy-verhalen.json', import.meta.url), 'utf8'));
 const e = process.env;
@@ -15,8 +15,8 @@ async function lokaal(model, messages) {
   return (await r.json()).choices[0].message.content;
 }
 async function cloudflare(model, messages) {
-  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${e.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`, { method: 'POST', headers: { Authorization: `Bearer ${e.CLOUDFLARE_AI_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ messages, temperature: 0.2, max_tokens: 700, max_completion_tokens: 700, chat_template_kwargs: { enable_thinking: false } }) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${e.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`, { method: 'POST', headers: { Authorization: `Bearer ${e.CLOUDFLARE_AI_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(aanvraag(model, messages)) });
+  if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
   const d = (await r.json()).result;
   return d.response ?? d.choices?.[0]?.message?.content;
 }

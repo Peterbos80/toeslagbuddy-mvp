@@ -204,3 +204,9 @@ export function keur(verhaal, ruw, terug = {}) {
   const ontbreekt = (Array.isArray(a.ontbreekt) ? a.ontbreekt : []).filter((c, i, l) => Object.hasOwn(ONTBREEKT, c) && l.indexOf(c) === i).slice(0, 2);
   return { tekst, ontbreekt };
 }
+
+/** De vraag aan Workers AI. Alleen Gemma kent de knop 'niet hardop denken'; Mistral weigert onbekende velden (HTTP 400). */
+export function aanvraag(model, messages) {
+  const v = { messages, temperature: 0.2, max_tokens: 700 };
+  return /gemma/.test(model) ? { ...v, max_completion_tokens: 700, chat_template_kwargs: { enable_thinking: false } } : v;
+}

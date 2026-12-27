@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { schermAf, zetTerug, nietAfgeschermd, bezwaren, keur, berichten, leesAntwoord, OPDRACHT, MAX_VERHAAL, weggelaten } from '../src/calc/brief-ai.js';
+import { schermAf, zetTerug, nietAfgeschermd, bezwaren, keur, aanvraag, berichten, leesAntwoord, OPDRACHT, MAX_VERHAAL, weggelaten } from '../src/calc/brief-ai.js';
 import { beoordeel, corsKoppen, vraagModel, MODELLEN } from '../supabase/functions/brief-ai/logica.ts';
 import { zetInConfig } from '../scripts/supabase-installeren.js';
 
@@ -90,6 +90,11 @@ test('server: gratis ruimte op, storing en antwoord van het model', async () => 
   assert.equal((await doe(429, { errors: [{ message: 'you have used up your daily free allocation of 10,000 neurons' }] })).fout, 'op');
   assert.equal((await doe(500, {})).fout, 'storing');
   assert.equal((await vraagModel({ account: 'a', token: 't', model: 'm', messages: [], haal: async () => { throw new Error('net'); } })).fout, 'storing');
+});
+
+test('elk model krijgt alleen velden die het kent', () => {
+  assert.deepEqual(Object.keys(aanvraag(MODELLEN[1], [])), ['messages', 'temperature', 'max_tokens']);
+  assert.equal(aanvraag(MODELLEN[0], []).chat_template_kwargs.enable_thinking, false);
 });
 
 test('de functie logt en bewaart nooit een verhaal', () => {
