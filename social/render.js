@@ -11,7 +11,8 @@ import config from '../site.config.js';
 import { csp, bedrijfsgegevens } from '../src/site/layout.js';
 import { kalender } from './content.js';
 import { updates, tiktokScripts } from './updates.js';
-import { FOTOS, AI_LABEL } from '../src/site/fotos.js';
+import { AI_LABEL } from '../src/site/fotos.js';
+import { fotoVoorPost } from './foto-bij.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UIT = join(ROOT, 'dist/social');
@@ -86,14 +87,8 @@ function strook(donker) {
   return `<div class="strook">${Array.from({ length: 12 }, (_, m) => `<i class="${m < nu ? 'terug' : m === nu ? 'nu' : ''}"></i>`).join('')}</div>`;
 }
 
-// Een foto van de situatie bij de eerste dia (docs/beeldstrategie.md). Zonder gekozen foto blijft de groene dia.
-const FOTO_BIJ = {
-  student: 'student-kamer', 'alleenstaande-ouder': 'eenouder-telefoon', 'jong-gezin': 'gezin-opvang', aow: 'huurder-brief', flex: 'zzp-werkplaats',
-  'huur-geen-max': 'huurder-woning', 'zorgtoeslag-max': 'gezin-keukentafel', 'alo-kop': 'eenouder-verandering', 'opvang-96': 'gezin-opvang', terugbetalen: 'werkende-loonstrook', 'opa-oma': 'ouderen-tafel',
-  'seizoen-overstappen': 'gezin-keukentafel', 'seizoen-voorschot': 'werkende-pauze', 'seizoen-aangifte': 'werkende-loonstrook', 'seizoen-31december': 'huurder-brief',
-};
 function fotoBij(post) {
-  const f = FOTOS.find((x) => x.id === (FOTO_BIJ[post.id.replace(/-\d{4}$/, '')] || FOTO_BIJ[post.persona]));
+  const f = fotoVoorPost(post);
   return f && `data:image/jpeg;base64,${readFileSync(join(ROOT, `public/foto/${f.bestand}-staand.jpg`)).toString('base64')}`;
 }
 function fotoHtml(s, nr, totaal, foto) {

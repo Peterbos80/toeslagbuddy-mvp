@@ -100,3 +100,15 @@ test('een zwakke foto wordt pas gemeld bij genoeg kijkers en een duidelijk beter
   assert.equal(zwakBeeld([f('foto-a', 400, 40), f('foto-b', 200, 1), f('foto-c', 400, 30)]), null, 'te weinig kijkers');
   assert.equal(zwakBeeld([f('foto-a', 400, 40), f('foto-b', 400, 8), f('foto-c', 400, 30)]).beeld, 'foto-b');
 });
+
+test('berichten: elke gekoppelde foto bestaat als opdracht, en het maken van de dia’s loopt', async () => {
+  const { FOTO_BIJ, fotoVoorPost } = await import('../social/foto-bij.js');
+  const ids = JSON.parse(readFileSync(new URL('../data/foto-opdrachten.json', import.meta.url), 'utf8')).opdrachten.map((o) => o.id);
+  for (const [bericht, foto] of Object.entries(FOTO_BIJ)) assert.ok(ids.includes(foto), `${bericht}: opdracht ${foto} bestaat niet`);
+  assert.equal(fotoVoorPost({ id: 'bestaat-niet', persona: 'niemand' }), null);
+  assert.equal(fotoVoorPost({ id: 'zorgtoeslag-max-2027' })?.id, 'gezin-keukentafel');
+  assert.equal(fotoVoorPost({ id: 'x', persona: 'alleenstaande-ouder' })?.id, 'eenouder-telefoon');
+  // De foto's worden pas gebruikt ná alle definities: eerder liep de publicatie hierop vast
+  const code = readFileSync(new URL('../social/render.js', import.meta.url), 'utf8');
+  assert.ok(!/^const [A-Z_]+ = /m.test(code.slice(code.indexOf('for (const post of uniek)'))), 'geen vaste lijsten onder de lus die ze gebruikt');
+});
