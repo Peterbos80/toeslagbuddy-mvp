@@ -5,8 +5,8 @@
   "poster": "/video/uitleg/toeslagen-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 27.9,
-  "stem": "parkiet-11",
+  "duur": 24.9,
+  "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
    {
@@ -28,7 +28,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "ab90d350a9cc"
+  "hash": "0a9bcd606436"
  },
  "pro": {
   "titel": "Mist je cliënt geld, of dreigt een terugbetaling?",
@@ -36,8 +36,8 @@
   "poster": "/video/uitleg/pro-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 32.8,
-  "stem": "parkiet-11",
+  "duur": 30.2,
+  "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
    {
@@ -59,7 +59,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "5077cf1fc320"
+  "hash": "be8219aec6fe"
  },
  "zzp": {
   "titel": "Toeslagbewaker voor zzp’ers",
@@ -67,8 +67,8 @@
   "poster": "/video/uitleg/zzp-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 23.7,
-  "stem": "parkiet-11",
+  "duur": 21.5,
+  "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
    {
@@ -84,7 +84,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "1e0ec36e4dd0"
+  "hash": "6e0377b590c9"
  },
  "zorgtoeslag": {
   "titel": "Zorgtoeslag in 1 minuut",
@@ -92,8 +92,8 @@
   "poster": "/video/uitleg/zorgtoeslag-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 20.5,
-  "stem": "parkiet-11",
+  "duur": 18.4,
+  "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
    {
@@ -109,7 +109,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "c5ead82a8b1a"
+  "hash": "cf2f180c4e10"
  },
  "verpleeghuis": {
   "titel": "Wat kost het verpleeghuis?",
@@ -117,8 +117,8 @@
   "poster": "/video/uitleg/verpleeghuis-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 34.8,
-  "stem": "parkiet-11",
+  "duur": 30.8,
+  "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
    {
@@ -134,7 +134,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "a19b25b25a51"
+  "hash": "2c720ceebf2a"
  },
  "na-overlijden": {
   "titel": "Na een overlijden: wat moet er geregeld?",
@@ -142,8 +142,8 @@
   "poster": "/video/uitleg/na-overlijden-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 23.5,
-  "stem": "parkiet-11",
+  "duur": 19.7,
+  "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
    {
@@ -159,6 +159,6 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "c828eb1be10b"
+  "hash": "323ed7731eb5"
  }
 }
