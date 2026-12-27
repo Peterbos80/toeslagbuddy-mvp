@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { kiesLokaleStem, lokaleStem } from '../public/js/stem.js';
+import { isEchteStem, klinktEcht, kiesLokaleStem } from '../src/calc/echte-stem.js';
 
 const stem = (name, lang, localService) => ({ name, lang, localService });
 
@@ -26,7 +26,8 @@ test('geen of rare stemmenlijst geeft null', () => {
   assert.equal(kiesLokaleStem([null, {}, stem('Zonder taal', undefined, true), stem('Onbekend', 'nl-NL', undefined)], 'nl-NL'), null);
 });
 
-test('buiten de browser: geen stem', () => {
+test('buiten de browser: geen stem', async () => {
+  const { lokaleStem } = await import('../dist/js/stem.js');
   assert.equal(lokaleStem('nl-NL'), null);
 });
 
@@ -41,4 +42,32 @@ test('voorlezen gaat overal via een stem in de taal van de tekst', () => {
     const metStem = (code.match(/\bu\.voice = stem;/g) || []).length;
     assert.equal(metStem, spreekt, `${f}: elke uitspraak krijgt een gekozen stem`);
   }
+});
+
+// Vaste regel (docs/ontwerp.md, regel 13): je hoort alleen een stem die echt klinkt.
+test('robotstemmen op het apparaat lezen nooit voor; een verbeterde stem gaat voor', () => {
+  const apple = (soort, naam = 'Xander') => ({ name: naam, voiceURI: `com.apple.voice.${soort}.nl-NL.${naam}`, lang: 'nl-NL', localService: true });
+  for (const robot of [apple('compact'), apple('super-compact'), { name: 'Microsoft Frank - Dutch (Netherlands)', lang: 'nl-NL', localService: true }, { name: 'eSpeak Dutch', lang: 'nl', localService: true }]) {
+    assert.equal(klinktEcht(robot), false, robot.name);
+    assert.equal(kiesLokaleStem([robot], 'nl-NL'), null, robot.name);
+  }
+  const gewoon = { name: 'Nederlands Nederland', voiceURI: 'nl-NL-language', lang: 'nl-NL', localService: true };
+  assert.equal(kiesLokaleStem([apple('compact'), gewoon, apple('enhanced')], 'nl-NL').voiceURI, 'com.apple.voice.enhanced.nl-NL.Xander');
+  assert.equal(kiesLokaleStem([apple('compact'), gewoon], 'nl-NL'), gewoon);
+});
+
+test('alles wat we zelf laten horen, is ingesproken met een goedgekeurde stem', () => {
+  const lees = (p) => JSON.parse(readFileSync(new URL(p, new URL('../public/', import.meta.url)), 'utf8'));
+  for (const bestand of ['video/uitleg/manifest.json', 'video/uitleg/verticaal.json']) {
+    for (const [id, v] of Object.entries(lees(bestand))) assert.ok(isEchteStem(v.stem), `${bestand}: ${id} heeft stem ${v.stem}`);
+  }
+  const opnames = lees('stem/opnames.json');
+  if (Object.keys(opnames.zinnen).length) assert.ok(isEchteStem(opnames.stem), `stem van de ingesproken zinnen: ${opnames.stem}`);
+  assert.equal(isEchteStem('piper'), false);
+  assert.equal(isEchteStem(null), false);
+});
+
+test('bij het maken van een video is er geen terugval op een robotstem', () => {
+  const maken = readFileSync(new URL('../.github/workflows/uitlegvideos.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(maken, /piper|chatterbox/i);
 });

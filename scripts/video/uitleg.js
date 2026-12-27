@@ -4,7 +4,7 @@
 //
 //   node build.js
 //   node scripts/video/uitleg.js --teksten /tmp/teksten.json   (alleen de teksten voor de stem)
-//   python scripts/video/uitleg_stem.py --teksten /tmp/teksten.json --map ~/.cache/piper --uit /tmp/stem
+//   python scripts/video/stem_vox.py klaar --teksten /tmp/teksten.json --stem data/video/stem --uit /tmp/stem
 //   node scripts/video/uitleg.js --stem /tmp/stem                (met voice-over)
 //   node scripts/video/uitleg.js                                 (zonder stem: stille versie)
 //   node scripts/video/uitleg.js --verticaal [--stem /tmp/stem]   (9:16 voor Reels/TikTok)
@@ -21,6 +21,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { VIDEOS, STIJL, STIJL_FILM, STIJL_VERTICAAL, ondertitels, schatDuur } from './uitleg-scenes.js';
+import { isEchteStem } from '../../src/calc/echte-stem.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const UIT = join(ROOT, 'public/video/uitleg');
@@ -84,8 +85,8 @@ const bestandHash = (p) => (p ? createHash('sha256').update(readFileSync(p)).dig
 // telt daarbij haar eigen stijl en instellingen op.
 export function vingerafdruk(video, scenes, formaat = FORMATEN.liggend, stem = null) {
   const basis = [STIJL, STIJL_FILM, video, scenes.map((s) => [s.duur, !!s.wav, bestandHash(s.clip), s.bron?.label || '']), MASTER];
-  // Een andere vaste stem (Parkiet of Google) betekent opnieuw renderen; Piper/Chatterbox houden de oude vingerafdruk
-  if (stem && /^(google-|parkiet)/.test(String(stem))) basis.push(stem);
+  // Een andere vaste stem betekent opnieuw renderen
+  if (isEchteStem(stem)) basis.push(stem);
   const invoer = formaat.naam === 'liggend' ? basis : [...basis, formaat.naam, formaat.stijl, formaat.breedte, formaat.hoogte, formaat.schaal, formaat.crf, formaat.ondertitelMax, formaat.band];
   return createHash('sha256').update(JSON.stringify(invoer)).digest('hex').slice(0, 12);
 }
@@ -317,6 +318,11 @@ async function main() {
     for (const video of VIDEOS) {
       if (alleen && video.id !== alleen) continue;
       const scenes = plan(video, stemMap, formaat);
+      // Nooit een robotstem of een video die halverwege stilvalt: dan blijft de vorige video staan
+      if (stemMap && !(isEchteStem(stem) && scenes.every((x) => x.wav))) {
+        console.log(`= ${video.id}${formaat.achtervoegsel} overgeslagen: nog niet helemaal ingesproken met een echte stem`);
+        continue;
+      }
       const hash = vingerafdruk(video, scenes, formaat, stem);
       const id = `${video.id}${formaat.achtervoegsel}`;
       const mp4 = join(UIT, `${id}.mp4`);
@@ -338,7 +344,7 @@ async function main() {
       const klaar = `${duur.toFixed(1)} s${metStem ? ' met stem' : ' zonder stem'}, gerenderd in ${((Date.now() - begin) / 1000).toFixed(0)} s`;
       if (formaat.naam !== 'liggend') {
         // Verticaal: voor sociale media; eigen manifest met de bronvermelding
-        manifest[video.id] = { titel: video.titel, src: `/video/uitleg/${id}.mp4`, poster: `/video/uitleg/${id}.jpg`, breedte: pixels(formaat).breedte, hoogte: pixels(formaat).hoogte, duur: Math.round(duur * 10) / 10, stem: metStem ? stem || 'piper' : null, ai: scenes.some((x) => x.clip && x.bron?.soort === 'ai'), credits, hash };
+        manifest[video.id] = { titel: video.titel, src: `/video/uitleg/${id}.mp4`, poster: `/video/uitleg/${id}.jpg`, breedte: pixels(formaat).breedte, hoogte: pixels(formaat).hoogte, duur: Math.round(duur * 10) / 10, stem: metStem ? stem : null, ai: scenes.some((x) => x.clip && x.bron?.soort === 'ai'), credits, hash };
         writeFileSync(manifestPad, JSON.stringify(manifest, null, 1) + '\n');
         console.log(`✓ ${id}: ${klaar}`);
         continue;
@@ -351,7 +357,7 @@ async function main() {
         poster: `/video/uitleg/${video.id}.jpg`,
         vtt: `/video/uitleg/${video.id}.vtt`,
         duur: Math.round(duur * 10) / 10,
-        stem: metStem ? stem || 'piper' : null,
+        stem: metStem ? stem : null,
         ai: scenes.some((x) => x.clip && x.bron?.soort === 'ai'),
         credits,
         transcript: video.scenes.map((x) => x.ondertitel || x.tekst).join(' '),

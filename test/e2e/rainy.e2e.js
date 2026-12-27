@@ -278,19 +278,44 @@ test('R9: alleen netwerkstemmen: voorleesknop verborgen, persona met alleen onde
   await ctx.close();
 });
 
-test('R9: met een lokale Nederlandse stem: voorleesknop en geluid zichtbaar', async () => {
+test('R9: een natuurlijke Nederlandse stem leest voor; een robotstem nooit, en de persoonlijke uitleg blijft tekst', async () => {
+  const xander = (soort) => ({ name: 'Xander', lang: 'nl-NL', localService: true, voiceURI: `com.apple.voice.${soort}.nl-NL.Xander`, default: false });
+  const metRobot = await s.browser.newContext({ reducedMotion: 'reduce' });
+  await metStemmen([xander('compact'), { name: 'Microsoft Frank', lang: 'nl-NL', localService: true, voiceURI: 'Microsoft Frank', default: true }])(metRobot);
+  const r = await open(metRobot, s.basis + '/zorgtoeslag-berekenen/');
+  await r.waitForTimeout(200);
+  assert.equal(await r.locator('.voorlees').isHidden(), true, 'robotstem: geen voorleesknop');
+  await metRobot.close();
+
   const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
-  await metStemmen([
-    { name: 'Google Nederlands', lang: 'nl-NL', localService: false, voiceURI: 'g', default: true },
-    { name: 'Xander', lang: 'nl-NL', localService: true, voiceURI: 'x', default: false },
-  ])(ctx);
+  await metStemmen([xander('compact'), xander('enhanced')])(ctx);
   const p = await open(ctx, s.basis + '/zorgtoeslag-berekenen/');
   await p.waitForSelector('.voorlees:not([hidden])');
   await p.locator('[name=inkomen]').fill('20000');
   await p.locator('button[type=submit]').click();
-  await p.click('[data-uitleg] [data-start]'); // tot die tijd is de uitleg één regel
-  await p.waitForSelector('[data-uitleg] [data-geluid]');
+  await p.click('[data-uitleg] [data-start]');
+  await p.waitForFunction(() => /^1\//.test(document.querySelector('[data-uitleg] .speler-teller')?.textContent || ''));
+  assert.equal(await p.locator('[data-uitleg] [data-geluid]').count(), 0, 'jouw bedragen worden niet uitgesproken');
   await ctx.close();
+});
+
+test('ingesproken zinnen: Buddy op de startpagina heeft alleen geluid als elke zin is ingesproken', async () => {
+  const { default: nl } = await import('../../src/i18n/nl.js');
+  for (const [zinnen, knoppen] of [[nl.uitleg.intro, 1], [nl.uitleg.intro.slice(1), 0]]) {
+    const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
+    await ctx.route('**/stem/opnames.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ stem: 'voxcpm2-vrouw-rustig', zinnen: Object.fromEntries(zinnen.map((z, i) => [z, `/stem/proef-${i}.mp3`])) }) }));
+    const gevraagd = [];
+    await ctx.route('**/stem/proef-*.mp3', (r) => { gevraagd.push(new URL(r.request().url()).pathname); return r.fulfill({ status: 200, contentType: 'audio/mpeg', body: 'geen geluid' }); });
+    const p = await open(ctx, s.basis + '/');
+    await p.locator('[data-intro] .speler').waitFor({ state: 'attached' });
+    assert.equal(await p.locator('[data-intro] [data-geluid]').count(), knoppen);
+    if (knoppen) {
+      await p.locator('[data-intro] [data-start]').click();
+      await p.waitForFunction(() => /^2\//.test(document.querySelector('[data-intro] .speler-teller').textContent), null, { timeout: 15000 });
+      assert.ok(gevraagd.includes('/stem/proef-0.mp3'), 'speelt de opname; lukt dat niet, dan gaat de tekst door');
+    }
+    await ctx.close();
+  }
 });
 
 test('R17: zonder JavaScript: uitleg leesbaar, rekenhulp vraagt om JavaScript', async () => {

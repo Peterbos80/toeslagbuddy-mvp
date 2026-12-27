@@ -176,7 +176,7 @@ ${tabel(['Onderdeel', 'Welke gegevens', 'Waarom (doel en grondslag)', 'Wie helpt
 </ul>
 
 <h2>Voorlezen en video’s</h2>
-<p>De voorleesknop en de uitleg door een persona gebruiken alleen een stem die op je eigen apparaat draait. Is die er niet, dan zie je alleen de ondertitels. Zo gaat er geen tekst met jouw bedragen naar een spraakdienst. De AI-video’s zijn vooraf gemaakt met HeyGen. Jouw gegevens gaan niet naar HeyGen: je persoonlijke bedragen staan alleen in de ondertiteling op je eigen apparaat.</p>
+<p>De voorleesknop gebruikt alleen een stem die op je eigen apparaat draait en die natuurlijk klinkt. Is die er niet, dan zie je de knop niet. De persoonlijke uitleg bij je uitkomst is tekst, zonder stem. Zo gaat er geen tekst met jouw bedragen naar een spraakdienst. De AI-video’s zijn vooraf gemaakt met HeyGen. Jouw gegevens gaan niet naar HeyGen: je persoonlijke bedragen staan alleen in de ondertiteling op je eigen apparaat.</p>
 
 ${metAi() ? `<h2 id="ai">AI in BriefBuddy</h2>
 <p>In BriefBuddy kun je een AI-model je verhaal netjes laten opschrijven. Dat gebeurt alleen als je op de knop tikt en daarna ‘Ja, verstuur’ kiest. De brief die je hebt gekregen, gaat nooit naar het AI-model. Het model beslist niets over jou: het herschrijft alleen je eigen woorden, en jij leest het na. Wil je dit niet, dan werkt BriefBuddy ook zonder AI.</p>
@@ -268,13 +268,13 @@ ${metAi() ? '<li>BriefBuddy kan je eigen verhaal netjes laten opschrijven door e
 <ul>
 <li>Teksten in eenvoudige taal (taalniveau B1).</li>
 <li>Rekenhulpen in kleine stappen, met een melding in gewone taal als iets niet klopt.</li>
-<li>Een voorleesknop, als je apparaat een eigen stem heeft.</li>
+<li>Een voorleesknop, als je apparaat een eigen stem heeft die natuurlijk klinkt.</li>
 <li>Bij elke uitleg door een persona: ondertitels en de hele tekst om te lezen.</li>
 <li>Goed contrast, ook in de donkere modus, en minder beweging als je dat in je apparaat hebt ingesteld.</li>
 </ul>
 <h2>Wat nog niet goed gaat</h2>
 <ul>
-<li>De voorleesknop werkt alleen als je apparaat een stem op het apparaat zelf heeft. Stemmen via internet gebruiken we niet, voor je privacy.</li>
+<li>De voorleesknop werkt alleen als er op je apparaat zelf een stem staat die natuurlijk klinkt. Stemmen via internet gebruiken we niet, voor je privacy. Op een iPhone of iPad kun je gratis een betere stem ophalen: Instellingen, Toegankelijkheid, Gesproken materiaal, Stemmen, Nederlands.</li>
 <li>Brede tabellen moet je op een klein scherm opzij schuiven.</li>
 <li>De AI-video’s hebben ondertitels, maar geen gebarentaal.</li>
 <li>Zonder JavaScript werken de rekenhulpen niet. De uitleg kun je wel lezen.</li>

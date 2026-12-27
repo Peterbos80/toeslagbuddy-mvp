@@ -48,6 +48,13 @@ Zwak: te veel dat tegelijk om aandacht vraagt. Alles had een kader, een schaduw 
 
 12. **Startpagina:** de vragen van de Snelcheck staan in het eerste scherm (getest op 1366×768, 1280×720, 390×844 en 360×740). Elk onderdeel van de site heeft één vaste plek in het verhaal; iets nieuws komt bij een stap, niet als los blok ernaast.
 
+13. **Stem:** je hoort alleen een stem die echt klinkt, nooit een robotstem (vaste wens van de eigenaar, 27-12-2026; geldt ook voor alles wat er later bijkomt).
+    - Video's en vaste zinnen spreken we vooraf in met één vaste stem (`stem.yml`, `scripts/video/stem_vox.py`). Elk fragment wordt teruggeluisterd en gemeten. Haalt het de lat niet, dan bewaren we het niet en blijft de vorige video staan.
+    - Een uitkomst met bedragen van de bezoeker blijft tekst: die spreken we niet in en sturen we nergens heen.
+    - De voorleesknop verschijnt alleen als het apparaat zelf een natuurlijk klinkende stem in de goede taal heeft (`src/calc/echte-stem.js`).
+    - De stem is verzonnen door het model, nooit de stem van een bestaand persoon. Bij elke video staat 'computerstem'.
+    - `test/stem.test.js` houdt publiceren tegen als er toch een robotstem in zit.
+
 ## Startpagina, tweede ronde (27 december, avond)
 
 Vraag van de eigenaar: "een mooiere en strakkere beginpagina". Wat er nog niet goed was: veertien blokken in dezelfde kaartstijl,

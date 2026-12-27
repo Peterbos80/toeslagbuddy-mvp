@@ -1,15 +1,8 @@
 // Voorlezen alleen met stemmen die op het apparaat zelf draaien (localService).
 // Netwerkstemmen (zoals de 'Google'-stemmen in Chrome) kunnen de voorgelezen
 // tekst, met persoonlijke bedragen, naar een server sturen. Die gebruiken we niet.
-
-/** Kiest een lokale stem voor de taal ('nl-NL' of 'nl'), of null als er geen is. */
-export function kiesLokaleStem(voices, lang = 'nl-NL') {
-  const taal = String(lang).toLowerCase().replace('_', '-');
-  const basis = taal.split('-')[0];
-  const lokaal = [...(voices || [])].filter((v) => v && v.localService === true && typeof v.lang === 'string');
-  const code = (v) => v.lang.toLowerCase().replace('_', '-');
-  return lokaal.find((v) => code(v) === taal) || lokaal.find((v) => code(v).split('-')[0] === basis) || null;
-}
+// Klinkt de stem van het apparaat als een robot, dan lezen we niet voor (echte-stem.js).
+import { kiesLokaleStem } from './echte-stem.js';
 
 const heeftSpraak = () => typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 
@@ -58,4 +51,14 @@ export function voorleesKnop(knop, tekst, lang = 'nl-NL') {
     if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
     else if (!leesVoor(tekst(), lang)) knop.hidden = true;
   });
+}
+
+// Zinnen die vooraf zijn ingesproken (public/stem/opnames.json, gemaakt met scripts/video/stem_vox.py)
+let opnames = null;
+/** Geluidsbestanden bij deze zinnen, op volgorde; null als er een zin ontbreekt. */
+export async function opnamesVoor(zinnen) {
+  if (!opnames) opnames = fetch('/stem/opnames.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const lijst = (await opnames).zinnen || {};
+  const uit = zinnen.map((z) => lijst[z]);
+  return uit.length && uit.every(Boolean) ? uit : null;
 }

@@ -1,26 +1,17 @@
 // Geanimeerde uitleg-speler: een getekende persona legt de uitkomst uit,
-// met stem (Web Speech API, alleen lokale stemmen) en ondertitels, in de taal
-// van de pagina. Alles gebeurt in de browser; er gaan geen gegevens naar buiten.
+// met ondertitels, in de taal van de pagina. Geluid is er alleen bij vaste zinnen
+// die vooraf zijn ingesproken met een echt klinkende stem: een uitkomst met jouw
+// bedragen blijft tekst. Alles gebeurt in de browser; er gaat niets naar buiten.
 // De realistische AI-video's zijn alleen Nederlands; op Engelse pagina's
 // spreekt altijd de getekende persona.
-import { kiesPersona, maakScript, voorSpraak, personas } from './uitleg.js';
+import { kiesPersona, maakScript, personas } from './uitleg.js';
 import { videoPlan, planCompleet, SEGMENTEN } from './videoplan.js';
-import { lokaleStem } from './stem.js';
+import { opnamesVoor } from './stem.js';
 import { teksten, paginaTaal } from './i18n.js';
 
 const geluidIcoon = (aan) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>${aan ? '<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
 
 const minderBeweging = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const spraakApi = () => 'speechSynthesis' in window;
-// Alleen spreken met een stem op het apparaat zelf; anders alleen ondertitels
-const kanSpreken = (spraak) => !!lokaleStem(spraak);
-const stopSpraak = () => {
-  try {
-    if (spraakApi()) speechSynthesis.cancel();
-  } catch {
-    /* geen spraak: niets te stoppen */
-  }
-};
 
 // ── Avatars (SVG) ────────────────────────────────────────────────────
 function haar(stijl, kleur) {
@@ -77,11 +68,9 @@ ${u.bril ? '<g fill="none" stroke="#1d2521" stroke-width="3"><circle cx="82" cy=
 }
 
 // ── Speler ───────────────────────────────────────────────────────────
-function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
-  stopSpraak();
+function maakSpeler(root, persona, regels, { titel, taal = 'nl', opnames = null } = {}) {
   const T = teksten(taal);
   const L = T.speler;
-  const spraak = T.spraak;
   const duur = Math.round(regels.join(' ').length / 14);
   root.innerHTML = `<div class="speler" data-persona="${persona.id}">
   <div class="speler-scherm">
@@ -94,7 +83,7 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
     <button type="button" class="speler-knop" data-volgende aria-label="${L.volgendeZin}">⏭</button>
     <div class="speler-voortgang" aria-hidden="true"><i></i></div>
     <span class="speler-teller">0/${regels.length}</span>
-    ${kanSpreken(spraak) ? `<button type="button" class="speler-knop" data-geluid aria-pressed="true" aria-label="${L.geluidAan}">${geluidIcoon(true)}</button>` : ''}
+    ${opnames ? `<button type="button" class="speler-knop" data-geluid aria-pressed="true" aria-label="${L.geluidAan}">${geluidIcoon(true)}</button>` : ''}
   </div>
   <p class="speler-label">${L.label(persona)}</p>
   <details class="speler-tekstversie"><summary>${L.tekstversie}</summary><ol>${regels.map((r) => `<li>${r}</li>`).join('')}</ol></details>
@@ -107,7 +96,8 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
   const teller = s.querySelector('.speler-teller');
   const balk = s.querySelector('.speler-voortgang i');
   const geluidKnop = s.querySelector('[data-geluid]');
-  let geluid = !!geluidKnop;
+  let geluid = !!opnames;
+  const audio = opnames ? new Audio() : null;
   let i = -1;
   let speelt = false;
   let timer = null;
@@ -116,7 +106,7 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
   const stopAlles = () => {
     clearTimeout(timer);
     clearInterval(typTimer);
-    stopSpraak();
+    if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); }
     svg.classList.remove('praat');
   };
 
@@ -155,20 +145,17 @@ function maakSpeler(root, persona, regels, { titel, taal = 'nl' } = {}) {
       svg.classList.remove('praat');
       if (speelt) timer = setTimeout(() => toon(i + 1), 450);
     };
-    const stem = geluid ? lokaleStem(spraak) : null;
-    if (stem) {
-      const u = new SpeechSynthesisUtterance(voorSpraak(zin, taal));
-      u.lang = spraak;
-      u.rate = 1;
-      u.pitch = persona.id === 'henk' ? 0.85 : persona.id === 'sanne' || persona.id === 'ilse' ? 1.15 : 1;
-      u.voice = stem;
-      u.onend = volgende;
-      u.onerror = () => {
-        timer = setTimeout(volgende, Math.max(2200, zin.length * 55));
-      };
-      speechSynthesis.speak(u);
-    } else {
+    const zonderGeluid = () => {
+      clearTimeout(timer);
       timer = setTimeout(volgende, Math.max(2200, zin.length * 55));
+    };
+    if (geluid) {
+      audio.src = opnames[i];
+      audio.onended = volgende;
+      audio.onerror = zonderGeluid;
+      audio.play().catch(() => { if (speelt && i === k) zonderGeluid(); });
+    } else {
+      zonderGeluid();
     }
   };
 
@@ -227,7 +214,6 @@ function laadManifest() {
 }
 
 function videoSpeler(root, persona, plan, manifest, regels) {
-  stopSpraak();
   const L = teksten('nl').speler;
   const clips = manifest[persona.id];
   root.innerHTML = `<div class="speler speler-video" data-persona="${persona.id}">
@@ -321,10 +307,11 @@ export async function uitlegBijResultaat(root, calc, invoer, uitkomst, taal = pa
 }
 
 /** Korte introductie door Buddy (homepage) */
-export function introSpeler(root, taal = paginaTaal()) {
+export async function introSpeler(root, taal = paginaTaal()) {
   const b = personas(taal).buddy;
   const t = teksten(taal).uitleg;
-  return maakSpeler(root, { ...b, intro: t.intro[0] }, t.intro, { titel: t.introTitel, taal });
+  const opnames = await opnamesVoor(t.intro);
+  return maakSpeler(root, { ...b, intro: t.intro[0] }, t.intro, { titel: t.introTitel, taal, opnames });
 }
 
 export { kiesPersona };

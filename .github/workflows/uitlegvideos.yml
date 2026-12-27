@@ -2,7 +2,7 @@ name: Uitlegvideo's maken
 
 # Maakt de uitlegvideo's van Familie, Besparen en Toeslagen: geanimeerde
 # scènes in de huisstijl (scripts/video/uitleg-scenes.js), ingebrande
-# ondertitels en een open Nederlandse computerstem (Parkiet, zie stem.yml). Geen
+# ondertitels en één vaste, echt klinkende computerstem (zie stem.yml). Geen
 # pratende hoofden, geen echte personen. Draait alleen opnieuw als de
 # scènes veranderen; de video's gaan naar public/video/uitleg/ in git.
 
@@ -19,7 +19,7 @@ on:
   push:
     branches: [claude/toeslagbuddy-mvp]
     paths:
-      # Nieuwe teksten: eerst "Menselijke stem maken" (stem.yml); die start deze taak daarna zelf
+      # Nieuwe teksten: eerst "Echte stem inspreken" (stem.yml); die start deze taak daarna zelf
       - scripts/video/uitleg.js
       - data/video/beelden/*.mp4
 
@@ -40,20 +40,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.10'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get update -q && sudo apt-get install -y ffmpeg
-      - uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cache/piper
-            ~/.cache/huggingface
-            ~/.cache/torch
-            .tts
-          key: stemmen-v2
       - name: Met de hand toegevoegde beelden verkleinen
         run: node scripts/video/ai-beelden.js --verklein
       # Echte stockvideo's van Pixabay of Pexels (gratis, commercieel toegestaan).
@@ -73,36 +62,12 @@ jobs:
           [[ "$max" =~ ^[0-9]+$ ]] || max=12
           [ "$max" = "0" ] && { echo "AI-beelden overgeslagen"; exit 0; }
           node scripts/video/ai-beelden.js --max "$max"
-      # Natuurlijke stem: Chatterbox Multilingual (open source, MIT) spreekt de
-      # teksten in met de klankkleur van een Piper-referentie. Per fragment de
-      # beste volgens UTMOS; lukt Chatterbox niet, dan blijft Piper.
-      - name: Voice-over (natuurlijke stem)
-        env:
-          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-          GOOGLE_TTS_STEM: ${{ vars.GOOGLE_TTS_STEM }}
+      # De vaste stem is al ingesproken (stem.yml). Ontbreekt er een fragment, dan slaat uitleg.js
+      # die video over en blijft de vorige staan. Er is met opzet geen terugval op een andere stem.
+      - name: Voice-over klaarzetten
         run: |
-          # Eerst de vaste menselijke stem (Parkiet, .github/workflows/stem.yml): die is al ingesproken
-          node scripts/video/uitleg.js --teksten /tmp/teksten.json
-          if python3 scripts/video/stem_parkiet.py klaar --teksten /tmp/teksten.json --stem data/video/stem --uit /tmp/stem; then exit 0; fi
-          # Met een Google-sleutel: Chirp 3 HD (menselijk, binnen het gratis maandtegoed)
-          if [ -n "$GOOGLE_TTS_KEY" ]; then
-            node scripts/video/uitleg.js --teksten /tmp/teksten.json
-            if node scripts/video/stem_google.js --teksten /tmp/teksten.json --uit /tmp/stem; then exit 0; fi
-            echo "Google-stem niet gelukt: terug naar de open-source stem"
-          fi
-          [ -x .tts/bin/python ] || python -m venv .tts
-          .tts/bin/pip install -q --upgrade pip wheel
-          .tts/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0
-          .tts/bin/pip install -q chatterbox-tts piper-tts==1.8.0
-          node scripts/video/uitleg.js --teksten /tmp/teksten.json
-          .tts/bin/python scripts/video/uitleg_stem.py --teksten /tmp/teksten.json --map ~/.cache/piper --uit /tmp/stem
-          # Dezelfde klank als de vaste stem, zodat een enkel ontbrekend fragment niet opvalt
-          [ -f data/video/stem/referentie.flac ] && ffmpeg -y -loglevel error -i data/video/stem/referentie.flac /tmp/stem/referentie.wav
-          mkdir -p /tmp/stem-nat
-          node scripts/video/stem_kies.js opdracht /tmp/teksten.json /tmp/stem /tmp/stem-nat
-          timeout 75m .tts/bin/python scripts/video/stem_natuurlijk.py --opdracht /tmp/stem-nat/opdracht.json --doorgaan --expressie 0.4 --cfg 0.45 || echo "Chatterbox niet (helemaal) gelukt: Piper blijft waar nodig"
-          node scripts/video/stem_kies.js kies /tmp/stem /tmp/stem-nat
-          python3 scripts/video/stem_parkiet.py klaar --teksten /tmp/teksten.json --stem data/video/stem --uit /tmp/stem || true
+          node scripts/video/zinnen.js --video /tmp/teksten.json
+          python3 scripts/video/stem_vox.py klaar --teksten /tmp/teksten.json --uit /tmp/stem
       - name: Video's renderen
         env:
           OPNIEUW: ${{ github.event.inputs.opnieuw }}

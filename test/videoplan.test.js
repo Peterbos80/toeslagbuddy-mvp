@@ -21,8 +21,10 @@ test('videoplan: geen recht, onbekende rekenhulp en volledigheid manifest', () =
   const plan = videoPlan('zorgtoeslag', zorgtoeslag({ inkomen: 80000 }), PERSONAS.buddy);
   assert.equal(plan[1].segment, 'nee');
   assert.equal(videoPlan('toetsingsinkomen', {}, PERSONAS.buddy), null);
-  const manifest = { buddy: Object.fromEntries(Object.keys(SEGMENTEN).map((k) => [k, { src: `/video/buddy/${k}.mp4` }])) };
+  const manifest = { buddy: Object.fromEntries(Object.keys(SEGMENTEN).map((k) => [k, { src: `/video/buddy/${k}.mp4`, stem: 'voxcpm2-man-rustig' }])) };
   assert.equal(planCompleet(plan, manifest, 'buddy'), true);
+  manifest.buddy.nee.stem = 'piper'; // een robotstem speelt nooit
+  assert.equal(planCompleet(plan, manifest, 'buddy'), false);
   delete manifest.buddy.nee;
   assert.equal(planCompleet(plan, manifest, 'buddy'), false);
   assert.equal(alleClips().length, Object.keys(PERSONAS).length * Object.keys(SEGMENTEN).length);

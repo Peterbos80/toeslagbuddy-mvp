@@ -169,12 +169,22 @@ ${briefVak(b.tekst)}
 ${bron}</div>`;
 }
 
+// 'Hielp dit je?' hoort bij elke brief die klaarstaat, naar wie hij ook gaat
+function vraagBeoordeling() {
+  const blok = beoordeelBlok('brief-maken');
+  if (blok && !blok.isConnected) app.after(blok);
+}
+
+// Waar haken mensen af? Per bezoek hoogstens één keer per stap, met een vaste naam; nooit wat iemand invult.
+const geteld = new Set();
+const telStap = (stap) => { if (!geteld.has(stap)) { geteld.add(stap); tel(`briefbuddy-stap-${stap}`, 'BriefBuddy'); } };
+
 function uitkomst() {
   const doel = app.querySelector('[data-bm-uitkomst]');
   if (!doel) return;
   const r = route();
   if (!r) { doel.innerHTML = ''; return; }
-  if (r.ander) { doel.innerHTML = andereUitkomst(r.ander); return; }
+  if (r.ander) { doel.innerHTML = andereUitkomst(r.ander); if (r.ander.brief) vraagBeoordeling(); return; }
   if (r.geen === 'voorschot-laat') {
     doel.innerHTML = `<div class="bm-advies"><h3>Geen bezwaar nodig: geef een wijziging door</h3><p>Klopt je voorschot niet? Geef de juiste gegevens door in <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/hulpmiddel-mijn-toeslagen-inloggen" rel="noopener">Mijn toeslagen</a> of de app Toeslagen. Gaat het over je gezin of verblijfsstatus, bel dan de BelastingTelefoon: ${BEL}.</p></div>`;
     return;
@@ -202,8 +212,7 @@ ${termijnHtml(r.soort, g)}
 ${briefVak(b.tekst)}
 <ul class="vinkjes">${b.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
 <p class="bron">Bron: <a href="${b.bron}" rel="noopener">Belastingdienst</a>. Adres: ${ADRES.map(esc).join(', ')}.</p></div>`;
-  const beoordeel = beoordeelBlok('brief-maken');
-  if (beoordeel) app.after(beoordeel);
+  vraagBeoordeling();
 }
 
 function render() {
@@ -264,6 +273,7 @@ const briefTekst = () => app.querySelector('[data-bm-tekst]')?.textContent || ''
 if (app) {
   app.addEventListener('change', (e) => {
     const n = e.target.name;
+    if (n === 'van' || n === 'wat') telStap(n === 'van' ? 'afzender' : 'vraag');
     if (n === 'van') { keuze.van = e.target.value; keuze.wat = ''; keuze.brief = ''; over = null; render(); app.querySelector('#bm-van')?.focus(); return; }
     if (n === 'wat' || n === 'brief' || n === 'waarop') {
       keuze[n] = e.target.value;
@@ -279,9 +289,10 @@ if (app) {
     velden();
   });
   app.addEventListener('input', (e) => {
-    if (e.target.matches('input[type=text], input[type=tel], textarea')) uitkomst();
+    if (e.target.matches('input[type=text], input[type=tel], textarea')) { telStap('invullen'); uitkomst(); }
   });
   app.addEventListener('click', async (e) => {
+    if (e.target.closest('a[href^="https://"]')) telStap('officieel');
     const knop = e.target.closest('button');
     if (!knop) return;
     if (knop.matches('[data-bm-kopieer], [data-bm-download], [data-bm-print]')) tel('brief-gemaakt', 'Brief gemaakt'); // alleen dát, nooit welke of wat erin staat
@@ -299,6 +310,7 @@ if (app) {
       window.print();
       setTimeout(() => document.body.classList.remove('bm-print'), 500);
     } else if (knop.dataset.bmIcs) {
+      telStap('agenda');
       download('termijn-toeslagen.ics', ics([JSON.parse(knop.dataset.bmIcs)]), 'text/calendar;charset=utf-8');
     }
   });

@@ -94,7 +94,9 @@ if (app) {
   });
   // Naar 'Brief maken': datum, kenmerk en bedrag gaan mee, alleen in dit tabblad (niet in het webadres)
   uit.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="https://"]')) tel('briefbuddy-stap-officieel');
     if (!laatste || !e.target.closest('a[href^="/brief-maken/"]')) return;
+    tel('briefbuddy-stap-naar-antwoord');
     const teBetalen = laatste.bedragen.find((b) => b.label === 'te betalen') || laatste.bedragen[0];
     try {
       sessionStorage.setItem('tb-brief', JSON.stringify({

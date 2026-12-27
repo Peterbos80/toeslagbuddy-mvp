@@ -4,6 +4,7 @@
 // gegevens nooit naar de videodienst gaan.
 import { euro } from './toeslagen.js';
 import { PERSONAS } from './uitleg.js';
+import { isEchteStem } from './echte-stem.js';
 
 // Gesproken tekst per segment. {intro} en {tip} komen uit de persona.
 export const SEGMENTEN = {
@@ -69,8 +70,8 @@ export function alleClips(personas = PERSONAS) {
   return clips;
 }
 
-/** Heeft het manifest alle clips voor dit plan? */
+/** Heeft het manifest alle clips voor dit plan, ingesproken met een echt klinkende stem? */
 export function planCompleet(plan, manifest, personaId) {
   const m = manifest && manifest[personaId];
-  return !!(plan && m && plan.every((s) => m[s.segment] && m[s.segment].src));
+  return !!(plan && m && plan.every((s) => m[s.segment] && m[s.segment].src && isEchteStem(m[s.segment].stem)));
 }

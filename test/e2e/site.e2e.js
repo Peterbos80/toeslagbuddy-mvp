@@ -318,7 +318,7 @@ test('realistische AI-video: clips met persoonlijke ondertitels en AI-label', as
   const { readFile } = await import('node:fs/promises');
   const clip = await readFile(new URL('../fixtures/clip.webm', import.meta.url));
   const { SEGMENTEN } = await import('../../src/calc/videoplan.js');
-  const manifest = { buddy: Object.fromEntries(Object.keys(SEGMENTEN).map((k) => [k, { src: `/video/buddy/${k}.webm` }])) };
+  const manifest = { buddy: Object.fromEntries(Object.keys(SEGMENTEN).map((k) => [k, { src: `/video/buddy/${k}.webm`, stem: 'voxcpm2-man-rustig' }])) };
   const ctx = await s.browser.newContext({ reducedMotion: 'reduce' });
   await ctx.route('**/video/manifest.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(manifest) }));
   await ctx.route('**/video/buddy/*.webm', (r) => r.fulfill({ status: 200, contentType: 'video/webm', body: clip }));

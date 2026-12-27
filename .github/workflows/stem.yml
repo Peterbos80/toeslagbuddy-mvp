@@ -1,22 +1,21 @@
-name: Menselijke stem maken (Parkiet)
+name: Echte stem inspreken (VoxCPM2)
 
-# Spreekt de teksten van de uitlegvideo's in met Parkiet, een open Nederlands
-# spraakmodel. Eenmalig wordt één vaste stem gekozen (data/video/stem/referentie.flac);
-# daarna worden alleen nieuwe of gewijzigde teksten ingesproken. Gratis: draait op de
-# gewone GitHub-runners. Na afloop maakt "Uitlegvideo's maken" de video's opnieuw.
+# Spreekt de uitlegvideo's en vaste zinnen van de site in met VoxCPM2, een open spraakmodel
+# (Apache 2.0) op de gewone gratis GitHub-computers. De vaste stem staat in
+# data/video/stem/referentie.flac en is verzonnen door het model, nooit een opname van een persoon.
+# Alleen nieuwe of gewijzigde teksten worden ingesproken. Elk fragment wordt teruggeluisterd en
+# gemeten; klinkt het niet echt genoeg, dan wordt het niet bewaard. Er is geen terugval op een robotstem.
+# Een andere vaste stem kiezen: eerst stem-proef.yml, daarna `stem_vox.py kies`.
 
 on:
   workflow_dispatch:
-    inputs:
-      nieuwe_stem:
-        description: 'Opnieuw een vaste stem kiezen'
-        type: boolean
-        default: false
   push:
     branches: [claude/toeslagbuddy-mvp]
     paths:
       - scripts/video/uitleg-scenes.js
-      - scripts/video/stem_parkiet.py
+      - scripts/video/zinnen.js
+      - data/video/stem/referentie.json
+      - src/i18n/nl.js
 
 permissions:
   contents: write
@@ -34,58 +33,26 @@ jobs:
   nodig:
     runs-on: ubuntu-24.04
     outputs:
-      referentie: ${{ steps.kijk.outputs.referentie }}
+      aantal: ${{ steps.kijk.outputs.aantal }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - id: kijk
-        env:
-          NIEUW: ${{ github.event.inputs.nieuwe_stem }}
         run: |
-          if [ ! -f data/video/stem/referentie.flac ] || [ "$NIEUW" = "true" ]; then echo "referentie=ja" >> "$GITHUB_OUTPUT"; else echo "referentie=nee" >> "$GITHUB_OUTPUT"; fi
-
-  kandidaten:
-    needs: nodig
-    if: needs.nodig.outputs.referentie == 'ja'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        zaden: ['11,12', '21,22', '31,32', '41,42', '51,52', '61,62']
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/stem-omgeving
-      - run: python scripts/video/stem_parkiet.py referentie --uit kandidaten --zaden "${{ matrix.zaden }}"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: kandidaten-${{ strategy.job-index }}
-          path: kandidaten
-
-  kiezen:
-    needs: [nodig, kandidaten]
-    if: always() && needs.nodig.outputs.referentie == 'ja' && needs.kandidaten.result != 'cancelled'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          path: kandidaten
-      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
-      - run: python3 scripts/video/stem_parkiet.py kies --map kandidaten --naar data/video/stem
-      - uses: ./.github/actions/bewaar
-        with:
-          pad: data/video/stem
-          bericht: 'Vaste stem voor de uitlegvideo’s gekozen'
+          node scripts/video/zinnen.js --alles /tmp/alles.json
+          echo "aantal=$(python3 scripts/video/stem_vox.py mist --teksten /tmp/alles.json)" | tee -a "$GITHUB_OUTPUT"
 
   spreken:
-    needs: [nodig, kiezen]
-    if: always() && (needs.nodig.outputs.referentie == 'nee' || needs.kiezen.result == 'success')
+    needs: nodig
+    if: needs.nodig.outputs.aantal != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        deel: [1, 2, 3, 4, 5, 6]
+        deel: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -93,20 +60,34 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node scripts/video/uitleg.js --teksten /tmp/teksten.json
-      - uses: ./.github/actions/stem-omgeving
-      - run: python scripts/video/stem_parkiet.py spreek --teksten /tmp/teksten.json --stem data/video/stem --deel "${{ matrix.deel }}/6"
+      - run: node scripts/video/zinnen.js --alles /tmp/alles.json
+      - uses: ./.github/actions/stem-vox
+      - run: python scripts/video/stem_vox.py spreek --teksten /tmp/alles.json --deel "${{ matrix.deel }}/8"
       - uses: ./.github/actions/bewaar
         if: always()
         with:
           pad: data/video/stem
-          bericht: 'Uitlegvideo’s ingesproken (deel ${{ matrix.deel }})'
+          bericht: 'Ingesproken met de vaste stem (deel ${{ matrix.deel }})'
 
-  video:
+  verwerken:
     needs: spreken
     if: always() && needs.spreken.result != 'cancelled' && needs.spreken.result != 'skipped'
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - run: |
+          node scripts/video/zinnen.js --site /tmp/site.json
+          python3 scripts/video/stem_vox.py site --teksten /tmp/site.json --uit public/stem
+      - uses: ./.github/actions/bewaar
+        with:
+          pad: public/stem
+          bericht: 'Vaste zinnen op de site ingesproken'
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/uitlegvideos.yml/dispatches" -f ref="${{ github.ref_name }}"

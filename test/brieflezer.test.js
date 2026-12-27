@@ -2,7 +2,7 @@
 // bedragen en vervolgstappen. Alles lokaal; vaste teksten.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { leesBrief, datumsIn, bedragenIn, kenmerkenIn, SOORTEN, AFZENDERS } from '../src/calc/brieflezer.js';
+import { leesBrief, datumsIn, bedragenIn, kenmerkenIn, binnenTermijn, SOORTEN, AFZENDERS } from '../src/calc/brieflezer.js';
 
 const NU = new Date(2026, 11, 23);
 const VOORBEELDEN = [
@@ -101,4 +101,20 @@ test('een geplakte brief met veel witregels geeft dezelfde datums', () => {
   const r = leesBrief('Dienst Toeslagen\n\n\n\nPostbus 4510\n\n\n   6401 JA   Heerlen\n\n\n\nDatum\n\n\n18 december 2026\n\n\n\nBetreft: Definitieve berekening zorgtoeslag 2025\n\n\nU moet € 312 terugbetalen.\n\n\nBetaal   uiterlijk    15 februari 2027.', NU);
   assert.deepEqual([r.dagtekening, r.uiterst], ['2026-12-18', '2027-02-15']);
   assert.deepEqual(r.termijnen.map((t) => t.datum), ['2027-01-29', '2027-02-15']);
+});
+
+test('een incassobureau dat met een deurwaarder dreigt, is zelf geen deurwaarder', () => {
+  const incasso = 'Incassobureau Van Dalen\nLaatste aanmaning\nDatum: 9 december 2026\nDossiernummer: 88213-441\nNamens onze opdrachtgever verzoeken wij u het openstaande bedrag van € 264,18 binnen 14 dagen te betalen, inclusief € 40,00 incassokosten. Betaalt u niet, dan geven wij het dossier over aan de deurwaarder.';
+  const r = leesBrief(incasso, NU);
+  assert.equal(r.soort.id, 'incasso');
+  assert.deepEqual(r.termijnen.map((t) => [t.datum, /binnen 14 dagen/.test(t.label)]), [['2026-12-23', true]]);
+  const echt = leesBrief('Gerechtsdeurwaarders en Incassobureau Jansen\nDatum 8 december 2026\nExploot van dagvaarding. U moet verschijnen voor de kantonrechter op 20 januari 2027.', NU);
+  assert.equal(echt.soort.id, 'deurwaarder');
+});
+
+test('binnen een aantal dagen: alleen als het over betalen of reageren gaat, en nooit werkdagen', () => {
+  assert.equal(binnenTermijn('U moet dit bedrag binnen veertien dagen betalen.').dagen, 14);
+  assert.equal(binnenTermijn('Betaal het bedrag binnen 2 weken.').dagen, 14);
+  assert.equal(binnenTermijn('U krijgt binnen 14 dagen een nieuwe pas.'), null);
+  assert.equal(binnenTermijn('Betaal binnen 10 werkdagen.'), null);
 });
