@@ -31,7 +31,7 @@ Mist iemand er één, dan mist hij er vaak meer. De onderzoekers raden aan om me
 | Nog één ding nodig | hangt af van iets dat we niet vroegen; dat staat erbij | Noodfonds Energie, inkomenstoeslag |
 | De instantie beslist | niet betrouwbaar automatisch vast te stellen | bijzondere bijstand |
 
-De Radar belooft nooit dat je recht hebt. Partners staan los van de uitslag en veranderen niets aan de volgorde. Er is geen BSN nodig en er gaat niets naar een server.
+De Radar belooft nooit dat je recht hebt. In de Radar staan geen partnerlinks; partners hebben geen invloed op de uitslag. Er is geen BSN nodig en er gaat niets naar een server.
 
 ## 3. Uitvoeringsplan
 
@@ -44,7 +44,7 @@ De Radar belooft nooit dat je recht hebt. Partners staan los van de uitslag en v
 | 4 | Pagina's per zoekvraag die naar de Radar leiden | zie hieronder | ✅ gebouwd |
 | 5 | Terugkomen: bewaren, agenda, melding als er iets nieuws is | alleen na eigen keuze | ✅ live |
 | 5b | Jaarlijkse Geldcheck: elk jaar op 5 januari een herinnering in de agenda en per mail, met de Radar als knop | dubbele aanmelding, afmeldlink | ✅ eerste keer 5 januari 2027 |
-| 6 | Passende partner na de uitslag, bijvoorbeeld energie | gelabeld, onder de uitslag, eigen meting | ✅ energie en internet; voor zorgverzekeringen heeft geen van de twee netwerken een campagne |
+| 6 | Na de uitslag door naar `/besparen/`, waar de partners staan | geen partnerlinks in de Radar zelf, doorklik apart geteld | ✅ energie, internet en mobiel; voor zorgverzekeringen heeft geen van de twee netwerken een campagne |
 | 6b | Radar voor organisaties in hun huisstijl | pas na minstens drie serieuze aanvragen | wacht op vraag |
 
 ### Zoekvragen en pagina's
@@ -62,7 +62,7 @@ De Radar belooft nooit dat je recht hebt. Partners staan los van de uitslag en v
 
 ## 4. Meten
 
-Elke dag geteld, zonder iemand te herkennen: bekeken, begonnen, door per vraag, uitslag gezien, **nieuwe kans gezien**, doorgeklikt, teruggekomen en partnerklik.
+Elke dag geteld, zonder iemand te herkennen: bekeken, begonnen, door per vraag, uitslag gezien, **nieuwe kans gezien**, doorgeklikt, door naar vaste lasten en teruggekomen.
 Dit staat in `/beheer/` onder *Groei* en elke maandag in het weekrapport. De agent noemt de vraag met de meeste uitval vanaf 30 mensen.
 Twee experimenten lopen vanaf 28 december: 60% maakt de Radar af, en 70% ontdekt een nieuwe kans (`data/agents/experimenten.json`).
 

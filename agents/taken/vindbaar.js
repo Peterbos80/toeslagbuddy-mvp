@@ -129,7 +129,7 @@ export function radarTrechter(paginas, daden) {
   return {
     bekeken: som(paginas, (r) => r.naam === '/toeslagenradar/'), begonnen, stappen, klaar, kans: d(/^radar-kans$/),
     verder: d(/^radar-(verder|aanvraag)-/), terug: d(/^radar-terug$/), bewaard: d(/^radar-(bewaard|agenda)$/), gedeeld: d(/^radar-(gedeeld|gekopieerd)$/),
-    partner: som(daden, (r) => r.naam.startsWith('partner-') && r.pagina === '/toeslagenradar/'), grootste,
+    besparen: d(/^radar-verder-besparen$/), grootste, // de Radar zelf heeft geen partnerlinks; die staan op /besparen/
   };
 }
 
