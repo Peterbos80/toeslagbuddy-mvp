@@ -215,4 +215,5 @@ Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezie
 | De pagina's per gemeente | Dezelfde foto op tientallen pagina's voegt niets toe, en een foto die op die plaats lijkt maar het niet is, misleidt |
 | Nieuws, beoordelingen, widget | Een verzonnen mens naast een nieuwsbericht of een beoordeling wekt de indruk dat die persoon echt is |
 | Engelse pagina's | Eerst meten of de foto's op de Nederlandse pagina's iets opleveren |
-| Checklist en zorgkosten aftrekken bij Ouders en zorg | De overzichtspagina en de gidsen ervoor laten de situatie al zien |
+| Overige pagina's bij Ouders en zorg: checklist na overlijden, zorgkosten aftrekken, rekenhulp verpleeghuis, overzicht van de gidsen, geld verantwoorden, bronnen | De overzichtspagina en drie gidsen laten de situatie al zien; hier vul je iets in of zoek je iets op |
+| Rekenhulp voor kinderopvangorganisaties | De pagina voor organisaties ervoor heeft al een foto |
