@@ -8,8 +8,15 @@ import('./teller.js').then((t) => t.startTeller({ url: CONFIG.supabaseUrl, sleut
 // Wachtrij voor Plausible-events tot het script geladen is (voorheen inline)
 window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
 
-// Advertentieblokken vullen (voorheen een inline script per blok)
-document.querySelectorAll('ins.adsbygoogle').forEach(() => (window.adsbygoogle = window.adsbygoogle || []).push({}));
+// Advertentieblokken vullen, alleen onze eigen lege blokken. AdSense zet zelf ook een verborgen <ins> op de
+// pagina en geeft dan een fout; die mag de rest van dit script (menu, foto's, Helder) nooit stilleggen.
+document.querySelectorAll('.advertentie ins.adsbygoogle:not([data-adsbygoogle-status])').forEach(() => {
+  try {
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  } catch {
+    /* geen advertentie: de pagina werkt gewoon door */
+  }
+});
 
 // Donkere weergave: alleen als de bezoeker dat zelf kiest (thema.js past het toe)
 document.querySelectorAll('.thema-knop').forEach((k) => {

@@ -99,3 +99,27 @@ test('adblocker houdt de teller of een ander script tegen: foto’s en menu werk
     await c.close();
   }
 });
+
+test('AdSense laadt vóór ons script en geeft een fout: foto’s, menu en Helder werken gewoon', async () => {
+  // Zo gedraagt AdSense zich echt: een eigen verborgen <ins> op de pagina en een TagError bij elke volgende aanvraag
+  const adsense = () => addEventListener('readystatechange', () => {
+    if (document.querySelector('ins.adsbygoogle-noablate')) return;
+    const i = Object.assign(document.createElement('ins'), { className: 'adsbygoogle adsbygoogle-noablate' });
+    i.dataset.adsbygoogleStatus = 'done';
+    document.documentElement.appendChild(i);
+    window.adsbygoogle = { loaded: true, push() { throw new Error('TagError: already have ads in them'); } };
+  }, true);
+  const c = await s.browser.newContext({ viewport: { width: 1503, height: 700 } }), p = await c.newPage(), fouten = [];
+  p.on('pageerror', (e) => fouten.push(e.message));
+  await p.addInitScript(adsense);
+  await p.goto(s.basis + '/');
+  assert.equal(await p.locator('ins.adsbygoogle-noablate').count(), 1);
+  await p.locator('.foto-rij').scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => [...document.querySelectorAll('.foto-rij img')].every((i) => i.offsetWidth > 0 && i.naturalWidth > 0), null, { timeout: 8000 });
+  assert.deepEqual(fouten, []);
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.locator('header button').filter({ hasText: 'Menu' }).click();
+  assert.ok(await p.locator('header nav a').first().isVisible());
+  await c.close();
+});
