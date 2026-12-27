@@ -50,6 +50,11 @@ export async function laatsteBerichten(pagina, env = process.env, haal = fetch) 
   return (d.data || []).map((p) => ({ tijd: p.created_time, tekst: (p.message || '').split('\n')[0].slice(0, 90), regels: (p.message || '').split('\n').filter(Boolean).length, foto: !!p.full_picture, openbaar: p.is_published !== false }));
 }
 
+export async function volgers(pagina, env = process.env, haal = fetch) {
+  const d = await lees(env, `${pagina.id}?fields=followers_count`, pagina.token, haal);
+  return Number.isFinite(d.followers_count) ? d.followers_count : null;
+}
+
 // Op Facebook bestaat geen "link in bio": daar staat het adres gewoon in het bericht.
 export function voorFacebook(tekst, adres = 'www.toeslagbuddy.nl') {
   const regels = tekst.replace(/via de link in (onze |de )?bio/gi, `op ${adres}`).replace(/link in (onze |de )?bio/gi, adres).split('\n');

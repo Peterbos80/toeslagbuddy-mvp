@@ -6,10 +6,12 @@
 import { readFileSync } from 'node:fs';
 import { maakApi } from '../scripts/supabase-installeren.js';
 import { VRAAG } from './bezoek.js';
+import { facebookStand } from './facebook.js';
 import { iso } from './kern.js';
 import { maakVerstuurder } from './net.js';
 import { maakOpslag } from './opslag.js';
 import { economie } from './taken/economie.js';
+import config from '../site.config.js';
 
 export const ADRES = 'info@toeslagbuddy.nl';
 // Dezelfde afzender als de berichten van het contactformulier, want die komen aantoonbaar aan
@@ -20,7 +22,20 @@ const euro = (x, cent = 0) => (x === null || x === undefined ? '–' : `€ ${Nu
 const datum = (d, o) => new Date(`${d}T12:00:00Z`).toLocaleDateString('nl-NL', o);
 const STAND = { 'op-koers': 'op koers', achter: 'achter', aanloop: 'aanloop', komt: 'komt nog', 'niet-gemeten': 'niet gemeten' };
 
-export function maakVerslag({ bezoek, maanden, maanddoel, per1000, zelf = [] }) {
+/** Regels over de Facebook-pagina: wat staat er, wat ontbreekt, wat komt er. */
+export function facebookRegels(f) {
+  if (!f) return ['Nog niet gekoppeld.'];
+  if (f.fout) return [`De pagina is vandaag niet te lezen: ${f.fout}.`];
+  const dag = (d) => datum(d, { day: 'numeric', month: 'short' });
+  return [
+    ...(f.volgers === null ? [] : [`Volgers: ${n(f.volgers)}`]),
+    ...(f.berichten.length ? f.berichten.map((b) => `Geplaatst op ${dag(b.dag)}: ${b.tekst}${b.openbaar ? '' : ' (niet openbaar)'}`) : ['Er staat nog geen bericht op de pagina.']),
+    ...f.mist.map((b) => `Niet geplaatst, terwijl het wel klaarstond (${dag(b.dag)}): ${b.tekst}`),
+    ...(f.volgende ? [`Hierna, op ${dag(f.volgende.dag)}: ${f.volgende.tekst}`] : []),
+  ];
+}
+
+export function maakVerslag({ bezoek, maanden, maanddoel, per1000, zelf = [], facebook = null }) {
   const dag = datum(bezoek.op.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }), nu = maanden.find((m) => m.loopt);
   const komt = maanden.find((m) => m.stand === 'komt'), richt = nu?.bezoekVerwacht != null ? nu : komt;
   const bezoeken = [['Vandaag', bezoek.weergaven.vandaag, bezoek.bezoeken.vandaag], ['Gisteren', bezoek.weergaven.gisteren, bezoek.bezoeken.gisteren], ['Laatste 7 dagen', bezoek.weergaven.week, bezoek.bezoeken.week]];
@@ -32,24 +47,25 @@ export function maakVerslag({ bezoek, maanden, maanddoel, per1000, zelf = [] }) 
     `Bezoeken nodig is gerekend met ${euro(per1000, 2)} per 1.000 bezoeken.`,
     ...(bezoek.sinds <= '2026-12-25' && bezoek.op < '2027-01-02' ? ['Tot en met 25 december telden robots mee. Die dagen zijn dus te hoog.'] : []),
   ];
+  const fb = facebookRegels(facebook);
   const kern = `Vandaag (tot ${bezoek.op.slice(11)}): ${n(bezoek.weergaven.vandaag)} views van ${n(bezoek.bezoeken.vandaag)} ${bezoek.bezoeken.vandaag === 1 ? 'bezoek' : 'bezoeken'}.${richt ? ` Voor ${maand(richt.maand)} zijn ${n(richt.bezoekVerwacht)} bezoeken nodig.` : ''}`;
   const tekst = [`Verslag van ${dag}`, '', kern, '', 'BEZOEKERS', ...bezoeken.map(([w, v, b]) => `${w}: ${n(v)} views, ${n(b)} bezoeken`), '', `VERWACHT EN WERKELIJK, OP WEG NAAR ${euro(maanddoel)} PER MAAND`,
-    ...rijen.map(([m, v, w, bn, b, s]) => `${m}: verwacht ${v}, werkelijk ${w}, bezoeken nodig ${bn}, bezoeken ${b}, ${s}`), '', ...uitleg,
+    ...rijen.map(([m, v, w, bn, b, s]) => `${m}: verwacht ${v}, werkelijk ${w}, bezoeken nodig ${bn}, bezoeken ${b}, ${s}`), '', ...uitleg, '', 'FACEBOOK-PAGINA', ...fb,
     ...(zelf.length ? ['', 'DIT KUN ALLEEN JIJ DOEN', ...zelf.map((z) => `- ${z.wat}. ${z.hoe} ${z.waar}`)] : []), '', 'Alles staat ook in https://www.toeslagbuddy.nl/beheer/'].join('\n');
   const cel = 'padding:8px 6px;border-bottom:1px solid #d9e4ee;text-align:left;vertical-align:top';
   const tabel = (kop, r) => `<table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr>${kop.map((k) => `<th scope="col" style="${cel};background:#eff7fe">${veilig(k)}</th>`).join('')}</tr></thead><tbody>${r.map((x) => `<tr>${x.map((c) => `<td style="${cel}">${veilig(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const h2 = (t) => `<h2 style="font-size:18px;margin:28px 0 10px">${veilig(t)}</h2>`;
-  const html = `<!doctype html><html lang="nl"><body style="margin:0;padding:20px;font-family:Arial,sans-serif;color:#10283b;line-height:1.5"><div style="max-width:680px;margin:0 auto"><h1 style="font-size:22px;margin:0 0 10px">Verslag van ${veilig(dag)}</h1><p>${veilig(kern)}</p>${h2('Bezoekers')}${tabel(['Periode', 'Views', 'Bezoeken'], bezoeken.map(([w, v, b]) => [w, n(v), n(b)]))}${h2(`Verwacht en werkelijk, op weg naar ${euro(maanddoel)} per maand`)}${tabel(['Maand', 'Omzet verwacht', 'Omzet echt', 'Bezoek nodig', 'Bezoek echt'], rijen.map(([, ...r], i) => [`${datum(`${maanden[i].maand}-15`, { month: 'short', year: 'numeric' })}${maanden[i].loopt ? ' (loopt)' : ''}`, ...r.slice(0, 4)]))}<ul style="padding-left:20px">${uitleg.map((u) => `<li>${veilig(u)}</li>`).join('')}</ul>${zelf.length ? `${h2('Dit kun alleen jij doen')}<ul style="padding-left:20px">${zelf.map((z) => `<li>${/^https:\/\//.test(z.waar) ? `<a href="${veilig(z.waar)}">${veilig(z.wat)}</a>` : veilig(z.wat)}. ${veilig(z.hoe)}</li>`).join('')}</ul>` : ''}<p>Alles staat ook in <a href="https://www.toeslagbuddy.nl/beheer/">je beheerscherm</a>.</p></div></body></html>`;
+  const html = `<!doctype html><html lang="nl"><body style="margin:0;padding:20px;font-family:Arial,sans-serif;color:#10283b;line-height:1.5"><div style="max-width:680px;margin:0 auto"><h1 style="font-size:22px;margin:0 0 10px">Verslag van ${veilig(dag)}</h1><p>${veilig(kern)}</p>${h2('Bezoekers')}${tabel(['Periode', 'Views', 'Bezoeken'], bezoeken.map(([w, v, b]) => [w, n(v), n(b)]))}${h2(`Verwacht en werkelijk, op weg naar ${euro(maanddoel)} per maand`)}${tabel(['Maand', 'Omzet verwacht', 'Omzet echt', 'Bezoek nodig', 'Bezoek echt'], rijen.map(([, ...r], i) => [`${datum(`${maanden[i].maand}-15`, { month: 'short', year: 'numeric' })}${maanden[i].loopt ? ' (loopt)' : ''}`, ...r.slice(0, 4)]))}<ul style="padding-left:20px">${uitleg.map((u) => `<li>${veilig(u)}</li>`).join('')}</ul>${h2('Facebook-pagina')}<ul style="padding-left:20px">${fb.map((u) => `<li>${veilig(u)}</li>`).join('')}</ul>${zelf.length ? `${h2('Dit kun alleen jij doen')}<ul style="padding-left:20px">${zelf.map((z) => `<li>${/^https:\/\//.test(z.waar) ? `<a href="${veilig(z.waar)}">${veilig(z.wat)}</a>` : veilig(z.wat)}. ${veilig(z.hoe)}</li>`).join('')}</ul>` : ''}<p>Alles staat ook in <a href="https://www.toeslagbuddy.nl/beheer/">je beheerscherm</a>.</p></div></body></html>`;
   return { onderwerp: `[ToeslagBuddy] Verslag van ${dag}`, tekst, html };
 }
 
 /** Eén keer per dag; bij twijfel of de mail wegging sturen we niet nog eens. */
-export async function stuurVerslag({ opslag, lees, verstuur, nu, opnieuw = false }) {
+export async function stuurVerslag({ opslag, lees, verstuur, nu, opnieuw = false, facebook = null }) {
   if (!verstuur) return 'geen mailsleutel';
   if (!opnieuw && (await opslag.geheugen('verslag', {})).dag === iso(nu)) return 'vandaag al gestuurd';
   await economie({ opslag, lees, nu });
   const e = await opslag.geheugen('economie'), bezoek = (await opslag.sql(VRAAG))[0];
-  const verslag = maakVerslag({ bezoek, maanden: e.maanden, maanddoel: e.maanddoel, per1000: e.scenarios[1].per1000, zelf: (await opslag.geheugen('bereik', {})).zelf });
+  const verslag = maakVerslag({ bezoek, maanden: e.maanden, maanddoel: e.maanddoel, per1000: e.scenarios[1].per1000, zelf: (await opslag.geheugen('bereik', {})).zelf, facebook });
   const uit = await verstuur({ adres: ADRES, ...verslag, van: VAN, tags: ['verslag'] });
   if (uit !== 'geweigerd') await opslag.onthoud('verslag', { dag: iso(nu) });
   return uit === 'ok' ? 'verstuurd' : uit;
@@ -80,7 +96,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
     const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
-    const uit = await stuurVerslag({ opslag, lees: (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')), verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu: new Date(), opnieuw: process.argv.includes('--opnieuw') });
+    const uit = await stuurVerslag({ opslag, lees: (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')), verstuur: maakVerstuurder(process.env.BREVO_API_KEY), nu: new Date(), opnieuw: process.argv.includes('--opnieuw'), facebook: await facebookStand({ start: config.instagram.startDatum, url: config.url }) });
     console.log(`Verslag aan de eigenaar: ${uit}`);
     if (process.env.BREVO_API_KEY) console.log(`Bezorging: ${await bezorging(process.env.BREVO_API_KEY)}`);
     if (!['verstuurd', 'vandaag al gestuurd'].includes(uit)) process.exit(1);

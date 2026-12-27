@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ADRES, bezorging, maakVerslag, stuurVerslag } from '../agents/verslag.js';
+import { facebookStand } from '../agents/facebook.js';
+import { ADRES, bezorging, facebookRegels, maakVerslag, stuurVerslag } from '../agents/verslag.js';
 import { maakVerstuurder } from '../agents/net.js';
 
 const bezoek = { op: '2027-01-20 15:42', sinds: '2026-12-24', bezoeken: { vandaag: 4, gisteren: 7, week: 41 }, weergaven: { vandaag: 24, gisteren: 30, week: 1174 } };
@@ -61,4 +62,28 @@ test('bezorging: noemt wat er gebeurde, zonder adres in het openbare log', async
   const twee = await bezorging('s', { wacht, haalFn: async () => ({ ok: true, json: async () => ({ events: n++ ? [{ event: 'delivered', date: '2026-12-26T16:20:00.000+01:00' }, { event: 'requests', date: '2026-12-26T16:20:00.000+01:00' }, ...eerst] : [{ event: 'requests', date: '2026-12-26T16:20:00.000+01:00' }, ...eerst] }) }) });
   assert.equal(twee, 'aangenomen 15:56, bezorgd 15:56, aangenomen 16:20, bezorgd 16:20');
   assert.equal(await bezorging('s', { wacht, haalFn: async () => ({ ok: false, status: 401 }) }), 'niet op te vragen (HTTP 401)');
+});
+
+test('verslag: de Facebook-pagina staat erin, ook als er iets ontbreekt of niet te lezen is', async () => {
+  const antwoorden = {
+    'me?': { id: '1', name: 'Toeslagbuddy' },
+    '1/posts': { data: [
+      { created_time: '2027-01-02T05:40:00+0000', message: '18 geworden? Doe deze check vóór je eerste premie\n\nMeer', is_published: true, full_picture: 'x' },
+      { created_time: '2026-12-27T14:52:44+0000', is_published: true, full_picture: 'x' },
+    ] },
+    '1?fields=followers': { followers_count: 12 },
+  };
+  const haal = async (u) => ({ ok: true, json: async () => antwoorden[Object.keys(antwoorden).find((k) => u.split('.com/')[1].startsWith(k))] });
+  const f = await facebookStand({ env: { FB_PAGE_TOKEN: 'EAA' + 'x'.repeat(40) }, haal, nu: new Date('2027-01-02T15:00:00Z'), start: '2026-10-05', url: 'https://www.toeslagbuddy.nl' });
+  assert.equal(f.volgers, 12);
+  const r = facebookRegels(f);
+  assert.deepEqual(r.slice(0, 3), ['Volgers: 12', 'Geplaatst op 2 jan: 18 geworden? Doe deze check vóór je eerste premie', 'Geplaatst op 27 dec: Foto zonder tekst']);
+  assert.ok(r.some((x) => /^Niet geplaatst.*1 jan.*Op welke toeslagen/.test(x)), r.join('\n'));
+  assert.match(r.at(-1), /^Hierna, op 4 jan: Minder uren gaan werken/);
+  const v = maakVerslag({ bezoek, maanden, maanddoel: 3000, per1000: 15, facebook: f });
+  assert.match(v.tekst, /FACEBOOK-PAGINA\nVolgers: 12/);
+  assert.match(v.html, /Facebook-pagina<\/h2>/);
+  assert.deepEqual(facebookRegels(null), ['Nog niet gekoppeld.']);
+  const stuk = await facebookStand({ env: { FB_PAGE_TOKEN: 'EAA' + 'x'.repeat(40) }, haal: async () => ({ ok: false, status: 400, json: async () => ({ error: { code: 190, message: 'verlopen' } }) }), start: '2026-10-05', url: 'x' });
+  assert.match(facebookRegels(stuk)[0], /niet te lezen: de sleutel is verlopen/);
 });
