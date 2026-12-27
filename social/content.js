@@ -5,6 +5,7 @@ import { HUURTOESLAG, KINDGEBONDEN_BUDGET, KINDEROPVANGTOESLAG } from '../src/ca
 import { NIEUWSTE_JAAR as JAAR, KGB_JAAR, huurtoeslagParams, kinderopvangParams, kgbParams } from '../src/calc/params-officieel.js';
 import { maxInkomen } from '../src/site/tabellen.js';
 import { personas } from './personas.js';
+import { meningVoorWeek } from './meningen.js';
 import { seizoen } from '../src/site/seizoen.js';
 
 // Altijd de bedragen van het nieuwste officiële jaar, net als op de site
@@ -226,6 +227,7 @@ export const VIDEOS = Object.keys(VIDEO_TEKST);
 /**
  * Doorlopende contentkalender: 4 posts per week om 19:00.
  * ma: rekenvoorbeeld · wo: feit (of seizoenspost) · vr: video (Reel) · za: rekenvoorbeeld.
+ * Vanaf 2027 staat er elke week één mening tussen (social/meningen.js): om en om op za en wo.
  * De volgorde loopt rond, dus de kalender stopt nooit. Posts uit
  * social/extra.json (geschreven door de wekelijkse AI-agent) gaan voor op hun datum.
  * @param {string} startDatum YYYY-MM-DD (een maandag)
@@ -251,6 +253,7 @@ export function kalender(startDatum, opties = {}) {
       const iso = datum.toISOString().slice(0, 10);
       let post;
       if (extraOp.has(iso)) post = { type: 'extra', ...extraOp.get(iso) };
+      else if (iso >= '2027-01-01' && dag === (w % 2 === 0 ? 5 : 2)) post = meningVoorWeek(w);
       else if (soort === 'persona') {
         const pi = (w * 2 + n) % maxRekenvoorbeelden;
         const p = personas[pi % personas.length];

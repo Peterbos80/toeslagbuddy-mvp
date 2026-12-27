@@ -131,3 +131,14 @@ Bij elke publicatie maakt de site van elke carrousel automatisch een verticale v
   4. Zet in GitHub de secrets `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` en `TIKTOK_REFRESH_TOKEN`.
   5. Elke dag staat de video van die dag in je TikTok-inbox. Open de app, tik op de melding, plak de tekst en plaats. Dat kost ongeveer 1 minuut.
 - **Zonder API.** Download de video en tekst op `toeslagbuddy.nl/social/` en upload ze met de hand. Dat werkt meteen.
+
+## Toon: scherp op het systeem, netjes voor mensen
+
+Sinds 27 december 2026, op verzoek van de eigenaar: niet te braaf, uitdagend en met een duidelijke mening. Elke week staat er één mening tussen (`social/meningen.js`), als groene poster met het label *Onze mening*. Dezelfde regels gelden voor berichten in `social/extra.json`.
+
+- **Kleur bekennen op de inhoud, niet voor een partij.** Wij staan aan de kant van de mensen die het moeten invullen: toeslag hoort vanzelf te komen, brieven horen leesbaar te zijn, en het stelsel moet eenvoudiger. We noemen geen partij, politicus of ambtenaar en geven geen stemadvies.
+- **Prikken naar boven, nooit naar beneden.** Nooit grappen over mensen met weinig geld, schulden of een uitkering. Geen angst of schaamte.
+- **Elk getal en elk citaat klopt letterlijk** en heeft een officiële bron in het bericht. Een schatting heet een schatting, een plan heet een plan.
+- **Altijd iets om te doen.** Eindig met een vraag en met een stap waar de lezer vandaag iets aan heeft.
+- Meten: vergelijk na acht weken bezoek vanuit Facebook en reacties op meningen met die op rekenvoorbeelden. Werkt het niet, dan minder.
+

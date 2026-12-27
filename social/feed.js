@@ -20,7 +20,7 @@ export const inFeed = (post) => post.type !== 'video' || Math.floor(Date.parse(`
 const START = '2026-12-28';
 // Naar voren gehaald op 27 december 2026: de proef van de hele keten, en de deadline van
 // 31 december zodat mensen nog een paar dagen hebben. Zelfde guid, dus nooit dubbel.
-const EERDER = { 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T18:00:00Z' };
+const EERDER = { 'mening-boete-2027-01-02': '2026-12-30T05:00:00Z', 'flex-2-2026-12-28': '2026-12-27T16:45:00Z', 'seizoen-31december-2026-2026-12-30': '2026-12-27T18:00:00Z' };
 // Verbeterde versie van een bericht dat verkeerd op de pagina kwam (tekst op de foto afgesneden):
 // een nieuwe guid, zodat de koppeldienst hem nog één keer plaatst.
 const VERSIE = { 'seizoen-31december-2026-2026-12-30': '-b' };
