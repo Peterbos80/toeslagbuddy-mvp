@@ -231,13 +231,13 @@ ${gegevensLijst(config)}
 <li>De persona’s die je uitkomst uitleggen, zijn <strong>fictief</strong>. De getekende persona wordt op je eigen apparaat gemaakt.</li>
 <li>Realistische video’s zijn gemaakt met AI (HeyGen). Ze hebben altijd een zichtbaar label ‘AI-gegenereerde video · fictief persoon’.</li>
 <li>De stem in de uitlegvideo’s is een <strong>computerstem</strong>, geen echt persoon. We maken hem met het open Nederlandse spraakmodel <a href="https://github.com/pevers/parkiet" rel="noopener nofollow">Parkiet</a> van Peter Evers (licentie RAIL-M). De teksten schrijven en controleren we zelf.</li>
+<li>De foto’s van mensen zijn gemaakt met een open AI-model. Deze mensen bestaan niet.</li>
 <li>Bij het schrijven van teksten en code gebruiken we AI-hulpmiddelen. Rekenregels en bedragen controleren we zelf, met tests.</li>
 ${metAi() ? '<li>BriefBuddy kan je eigen verhaal netjes laten opschrijven door een AI-model (een open model van Google of Mistral, bij Cloudflare). Alleen als je daarvoor kiest. We controleren of het model niets verzint, en jij leest het na. De regels en termijnen in de brief komen niet van AI.</li>\n' : ''}<li>Helder, onze vraagbaak, is geen AI-model. Hij zoekt het antwoord op in onze eigen gecontroleerde teksten en rekent met onze rekenhulpen.</li>
 </ul>
 <h2 id="beelden">Beelden in de video’s</h2>
 <p>In de uitlegvideo’s gebruiken we gratis beelden van Pixabay en Pexels. Met dank aan de makers: ${videoMakers().map((m) => `<a href="${m.url}" rel="noopener nofollow">${m.naam}</a> (${m.platform})`).join(', ')}.</p>
-<h2 id="plaatjes">Foto’s en plaatjes</h2>
-<p>De foto’s van mensen zijn gemaakt met een open AI-model. De mensen op de foto’s bestaan niet. Dat staat ook bij elke foto. Zo zetten we niemand neer als iemand met geldzorgen. We kiezen elke foto zelf en kijken of er niets vreemds op staat.</p>
+<h2 id="plaatjes">Plaatjes met bedragen</h2>
 <p>De plaatjes met bedragen en data maken we zelf, uit dezelfde rekenregels als onze rekenhulpen. Je mag ze gratis gebruiken op je eigen site, in een nieuwsbrief of in een les. Laat de link naar ToeslagBuddy dan staan. Een plaatje aanpassen of verkopen mag niet.</p>
 <h2>Advertenties en partnerlinks</h2>
 <p>De site wordt betaald met partnerlinks en advertenties. Die zijn altijd herkenbaar als ‘Partnerlink’ of advertentie en hebben geen invloed op de berekening. Op de pagina voor hulpverleners staan nooit advertenties.</p>

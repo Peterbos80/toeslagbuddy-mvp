@@ -61,14 +61,14 @@ Score van 1 tot 5. Alles is een aanname tot de teller genoeg heeft geteld.
 
 - **Inhoud.** 235 foto's van Pixabay bekeken op 30 zoekvragen. Vooral kantoren, munten, poserende modellen en buitenlandse bonnen. Geen enkele met een Nederlands huis en een situatie van onze doelgroep.
 - **Rechten.** Fotobanken geven geen garantie dat herkenbare mensen toestemming gaven. Een echt gezicht naast "kun je je rekening niet betalen?" zet iemand neer als arm. Dat willen we niet.
-- **Keuze.** Foto's gemaakt met een open AI-model. Deze mensen bestaan niet. Bij elke foto staat "Beeld gemaakt met AI", ook in de gegevens voor zoekmachines. De Europese AI-wet vraagt die openheid bij beeld dat echt lijkt.
+- **Keuze.** Foto's gemaakt met een open AI-model. Deze mensen bestaan niet. Dat staat in kleine letters in de disclaimer, in het colofon en in de gegevens voor zoekmachines, en op verzoek van de eigenaar (27 december) niet bij de foto zelf. **Open punt:** de Europese AI-wet vraagt bij een "deepfake" een duidelijk label op de plek waar iemand het beeld ziet. De wet noemt dat beeld dat op bestaande personen lijkt. Of een verzonnen gezicht daaronder valt, konden we niet bevestigen. Geldt de regel wel, dan is een vermelding in de disclaimer niet genoeg. De tekst van de Commissie staat in EUR-Lex, C/2026/6005.
 
 ### Andere gratis bronnen (uitgezocht 27 december)
 Uit zoekresultaten, dus de voorwaarden eerst op de site zelf nalezen voordat we er iets van gebruiken.
 
 | Bron | Soort | Oordeel |
 |---|---|---|
-| StockCake, Lummi | Kant-en-klare AI-foto's | Reserve als eigen foto's niet goed genoeg zijn. Ook dan het label "Beeld gemaakt met AI" |
+| StockCake, Lummi | Kant-en-klare AI-foto's | Reserve als eigen foto's niet goed genoeg zijn. Ook dan in de disclaimer vermelden |
 | Gemini van Google, Adobe Firefly | Zelf maken met een beschrijving, beperkt per dag | Handwerk. De eigenaar kan foto's in de chat aanleveren |
 | Bing Image Creator | Zelf maken | Niet: onduidelijk of zakelijk gebruik mag |
 | Centre for Ageing Better | Echte ouderen, CC0 | Reserve voor ouderen, wel Brits |
@@ -157,9 +157,9 @@ Vraag van de eigenaar: veel meer foto's van mensen, omdat dat vertrouwen geeft, 
 
 Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezien en hoe vaak de knop is gebruikt.
 
-**Vaste vorm, overal gelijk:** één foto per pagina, naast de titel, dezelfde fotostijl, dezelfde kaart, "Beeld gemaakt met AI" in beeld, en nergens twee keer dezelfde persoon.
+**Vaste vorm, overal gelijk:** één foto per pagina, naast de titel, dezelfde fotostijl, dezelfde kaart, geen tekst over AI bij de foto (die staat in de disclaimer), en nergens twee keer dezelfde persoon.
 
-### Wel een foto (40 pagina's, plus de rij op de startpagina)
+### Wel een foto (41 pagina's, plus de rij op de startpagina)
 
 | Pagina | Situatie | Vraag bij de foto | Stand op 27 december |
 |---|---|---|---|
@@ -203,13 +203,14 @@ Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezie
 | /familie/gids/wat-kost-een-verpleeghuis/ | Op bezoek in de nieuwe kamer | Gaat je vader of moeder naar een verpleeghuis? Zie wat het kost. | wordt gemaakt |
 | /familie/rekenhulp/wmo/ | Hulp in huis van de gemeente | Krijg je hulp thuis? Zie wat je zelf betaalt. | wordt gemaakt |
 | /familie/gids/toeslagen-na-overlijden-partner/ | Met hulp van een kind de eerste dingen op een rij zetten | Je partner is overleden. Dit verandert er aan je toeslagen. | wordt gemaakt |
+| /toeslagenradar/ | Op de telefoon ontdekken dat er meer mogelijk is | Zes korte vragen. Dan weet je waar je misschien recht op hebt. | wordt gemaakt (op verzoek van de eigenaar) |
 
 ### Bewust geen foto
 
 | Pagina's | Waarom niet |
 |---|---|
 | Over ToeslagBuddy, colofon, contact, disclaimer, privacy, toegankelijkheid, bronnen | Een door AI gemaakt mens lijkt hier een medewerker of de eigenaar. Dat is misleidend |
-| ToeslagenRadar, Kansen, Vraag het Helder, Mijn Buddy, documentenkluis, herinneringen, brief maken, eigen risico, abonnementen | Hulpmiddelen waar je meteen begint. Een foto schuift de eerste vraag naar beneden |
+| Kansen, Vraag het Helder, Mijn Buddy, documentenkluis, herinneringen, brief maken, eigen risico, abonnementen | Hulpmiddelen waar je meteen begint. Een foto schuift de eerste vraag naar beneden |
 | Betaaldagen en toeslagen per inkomen | Hebben al een eigen plaatje met datums en bedragen. Dat beantwoordt de vraag, een foto niet |
 | Inkomensgrenzen, vermogensgrens, toeslagen 2027, alle regelingen, regelingen bij een laag inkomen, individuele inkomenstoeslag | Opzoekpagina's: mensen komen voor een getal of een lijst |
 | De pagina's per gemeente | Dezelfde foto op tientallen pagina's voegt niets toe, en een foto die op die plaats lijkt maar het niet is, misleidt |

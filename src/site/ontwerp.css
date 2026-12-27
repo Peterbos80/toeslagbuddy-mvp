@@ -1554,7 +1554,6 @@ main .rd-rij, main .rd-eerst { max-width: none; }
 .foto { margin: 0; border-radius: var(--radius-l); overflow: hidden; background: var(--vlak); border: 1px solid var(--lijn); box-shadow: var(--schaduw); }
 .foto-beeld { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--lucht); }
 .foto-beeld img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.foto-ai { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 8px; background: rgba(18, 40, 60, .82); color: #fff; font-size: .8rem; line-height: 1.4; }
 .foto figcaption { padding: 16px 20px 20px; }
 .foto figcaption p { margin: 0 0 12px; font-weight: 600; font-size: 1.08rem; line-height: 1.4; color: var(--tekst); }
 @media (max-width: 899px) {
@@ -1563,17 +1562,14 @@ main .rd-rij, main .rd-eerst { max-width: none; }
   .foto-breed { display: grid; grid-template-columns: 38% minmax(0, 1fr); border-radius: 18px; box-shadow: none; max-width: 520px; }
   .foto-breed .foto-beeld { aspect-ratio: auto; min-height: 118px; }
   .foto-breed .foto-beeld img { position: absolute; inset: 0; }
-  .foto-breed .foto-ai, .foto-breed .knop { display: none; }
+  .foto-breed .knop { display: none; }
   .foto-breed figcaption { padding: 12px 16px; align-self: center; }
   .foto-breed figcaption p { margin: 0; font-size: 1rem; }
 }
-.foto-klein-ai { display: none; margin-top: 4px; font-size: .84rem; color: var(--zacht); }
-@media (max-width: 899px) { .foto-breed .foto-klein-ai { display: block; } }
 @media (min-width: 900px) { .hero-foto { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; } }
 .foto-rij { margin-top: 44px; margin-bottom: 44px; }
 .foto-rij h2 { margin: 0 0 6px; }
 .foto-rij > p { margin: 0 0 18px; color: var(--zacht); }
-.foto-rij > .subtiel { margin: 14px 0 0; }
 .foto-rij { content-visibility: auto; contain-intrinsic-size: auto 720px; } /* foto's pas laden als je er bijna bent */
 .foto-kaarten { display: grid; gap: 14px; }
 .foto-kaart { display: grid; grid-template-columns: 40% minmax(0, 1fr); border-radius: 18px; overflow: hidden; background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
@@ -1593,6 +1589,10 @@ main .rd-rij, main .rd-eerst { max-width: none; }
   .foto-kaart:first-child .foto-beeld { aspect-ratio: auto; min-height: 100%; }
   .foto-kaart:first-child .foto-beeld img { object-position: center 12%; }
   .foto-kaart:first-child strong { font-family: var(--font-kop); font-size: 1.6rem; }
+  /* Vier foto's: de laatste is breed, zodat er geen leeg vak overblijft */
+  .foto-kaart:nth-child(4):last-child { grid-column: span 2; grid-template: 1fr / 1fr 1fr; }
+  .foto-kaart:nth-child(4):last-child .foto-beeld { aspect-ratio: auto; min-height: 190px; }
+  .foto-kaart:nth-child(4):last-child .foto-tekst { align-self: center; }
   .foto-tekst { justify-content: flex-start; }
 }
 /* Plaatje met het antwoord: delen en overnemen */
@@ -1606,3 +1606,4 @@ main .rd-rij, main .rd-eerst { max-width: none; }
 .beeld-code summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--merk-donker); font-weight: 600; }
 .beeld-code textarea { width: 100%; font-family: ui-monospace, monospace; font-size: .85rem; margin-bottom: 10px; }
 @media print { .foto, .foto-rij, .beeld-acties, .beeld-code { display: none; } }
+.kleine-letters { margin-top: 36px; font-size: .7rem; line-height: 1.5; color: var(--zacht); }

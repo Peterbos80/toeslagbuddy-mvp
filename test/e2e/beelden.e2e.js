@@ -29,12 +29,11 @@ test('plaatje met bedragen: staand op de telefoon, delen en code kopiëren', asy
   await p.context().close();
 });
 
-test('foto bij de titel: gelabeld, geladen en met een knop naar de volgende stap', async (t) => {
+test('foto bij de titel: geladen en met een knop naar de volgende stap', async (t) => {
   const p = await open('/toeslagen-met-kinderen/', { width: 1280, height: 900 });
   const f = p.locator('.foto');
   if (!(await f.count())) { t.skip('nog geen foto gekozen'); return; }
   await p.waitForFunction(() => document.querySelector('.foto img').naturalWidth > 0);
-  assert.match(await f.locator('.foto-ai').textContent(), /AI/);
   await f.locator('[data-beeld-knop]').click();
   await p.waitForURL(/toeslagenradar/);
   await p.context().close();

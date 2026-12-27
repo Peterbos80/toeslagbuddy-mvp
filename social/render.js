@@ -11,7 +11,6 @@ import config from '../site.config.js';
 import { csp, bedrijfsgegevens } from '../src/site/layout.js';
 import { kalender } from './content.js';
 import { updates, tiktokScripts } from './updates.js';
-import { AI_LABEL } from '../src/site/fotos.js';
 import { fotoVoorPost } from './foto-bij.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -94,10 +93,10 @@ function fotoBij(post) {
 function fotoHtml(s, nr, totaal, foto) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss()}
 *{box-sizing:border-box}body{margin:0;width:1080px;height:1350px;background:#fff;color:#12283c;font-family:Figtree,system-ui,sans-serif;display:grid;grid-template-rows:1fr auto;overflow:hidden}
-.f{background:url(${foto}) 50% 30%/cover;position:relative}.f span{position:absolute;right:28px;bottom:28px;background:rgba(18,40,60,.82);color:#fff;font-size:26px;padding:8px 18px;border-radius:14px}
+.f{background:url(${foto}) 50% 30%/cover;position:relative}
 .t{padding:52px 72px 48px}h1{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:${s.titel.length > 48 ? 68 : 80}px;line-height:1.06;margin:0 0 18px;letter-spacing:-.02em}p{font-size:38px;margin:0;color:#3f5367}
 .o{display:flex;justify-content:space-between;align-items:center;margin-top:36px;font-size:28px;color:#3f5367}.o b{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:600;color:#0b7a5e}
-</style></head><body><div class="f"><span>${AI_LABEL}</span></div><div class="t"><h1>${esc(s.titel)}</h1>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}<div class="o"><b>toeslagbuddy.nl</b><span>${nr}/${totaal}</span></div></div></body></html>`;
+</style></head><body><div class="f"></div><div class="t"><h1>${esc(s.titel)}</h1>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}<div class="o"><b>toeslagbuddy.nl</b><span>${nr}/${totaal}</span></div></div></body></html>`;
 }
 function plaatjeHtml(s) {
   return `<!doctype html><html><body style="margin:0"><img alt="" style="display:block;width:1080px;height:1350px" src="data:image/jpeg;base64,${readFileSync(join(ROOT, `public/beeld/${s.bestand}-staand.jpg`)).toString('base64')}"></body></html>`;

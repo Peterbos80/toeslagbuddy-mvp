@@ -1166,7 +1166,8 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
     body: () => `
 <p>ToeslagBuddy is een onafhankelijke rekenhulp en is <strong>geen</strong> onderdeel van de Belastingdienst, Dienst Toeslagen, de SVB, het UWV of een gemeente.</p>
 <p>De berekeningen zijn een indicatie op basis van de rekenregels en bedragen voor ${JAAR}, en op basis van de gegevens die je zelf invult. Je kunt er geen rechten aan ontlenen. Alleen Dienst Toeslagen stelt vast of en hoeveel toeslag je krijgt.</p>
-<p>We zijn niet aansprakelijk voor schade die ontstaat door het gebruik van deze website of de berekeningen, tenzij de wet dat wel vereist, bijvoorbeeld bij opzet of grove schuld. Neem bij twijfel contact op met de BelastingTelefoon Toeslagen of een onafhankelijke adviseur, zoals het Juridisch Loket of een sociaal raadslieden.</p>`,
+<p>We zijn niet aansprakelijk voor schade die ontstaat door het gebruik van deze website of de berekeningen, tenzij de wet dat wel vereist, bijvoorbeeld bij opzet of grove schuld. Neem bij twijfel contact op met de BelastingTelefoon Toeslagen of een onafhankelijke adviseur, zoals het Juridisch Loket of een sociaal raadslieden.</p>
+<p class="kleine-letters" id="fotos">De foto’s van mensen op deze site en in onze berichten zijn gemaakt met AI. Deze mensen bestaan niet.</p>`,
   },
 
   // ───────────────────────────── STAP 3, MIJN BUDDY, HULPVERLENERS ─────────────────────────────

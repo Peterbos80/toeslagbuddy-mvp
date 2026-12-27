@@ -930,6 +930,29 @@
     401
    ],
    "bestand": "moeder-en-dochter-na-overlijden-partner"
+  },
+  {
+   "id": "radar-ontdekking",
+   "serie": "werkenden",
+   "doelgroep": "Iedereen die wil weten waar hij recht op heeft",
+   "levensfase": "midden in het gewone leven",
+   "situatie": "op de telefoon ontdekken dat er meer mogelijk is",
+   "functie": "ToeslagenRadar",
+   "vraag": "Zes korte vragen. Dan weet je waar je misschien recht op hebt.",
+   "knop": [
+    "Begin met vraag 1",
+    "#rd-kop"
+   ],
+   "paginas": [
+    "/toeslagenradar/"
+   ],
+   "alt": "Een vrouw staat in haar keuken en kijkt verrast en blij op haar telefoon.",
+   "prompt": "A woman of about forty-five with olive skin and dark wavy shoulder-length hair with a few grey strands, in a plain coral sweater, leans against the kitchen counter of an ordinary Dutch home and looks at her phone with a small surprised smile, her eyebrows slightly raised. The phone is seen from behind. Next to her a mug, a bowl of apples and two closed envelopes, a window with herbs on the sill and brick houses outside. Bright morning light. Natural and unposed, as if she has just found out something good. All paper, envelopes and screens are blank or turned away.",
+   "zaden": [
+    411,
+    412
+   ],
+   "bestand": "vrouw-ontdekt-toeslagen-op-telefoon"
   }
  ]
 }

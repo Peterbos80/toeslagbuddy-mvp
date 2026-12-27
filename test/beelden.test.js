@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { BEELDEN, MATEN, beeldBlok, beeldHtml, beeldSchema, beeldVoorPagina, bestandVan } from '../src/site/beelden.js';
-import { FOTOS, fotoKop, fotoOg, fotoRij, fotoSchema, AI_LABEL } from '../src/site/fotos.js';
+import { FOTOS, fotoKop, fotoOg, fotoRij, fotoSchema } from '../src/site/fotos.js';
 import { uitsnede, VORMEN } from '../scripts/foto-ophalen.js';
 import { verouderd } from '../scripts/beelden.js';
 import { beeldScore, zwakBeeld } from '../agents/taken/vindbaar.js';
@@ -65,19 +65,23 @@ test('elke foto-opdracht heeft doelgroep, situatie, vraag, functie, pagina en ve
   }
 });
 
-test('foto op de site: gelabeld als AI, met alt-tekst, in alle maten en licht genoeg', () => {
+const zichtbaar = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '');
+
+test('foto op de site: met alt-tekst, in alle maten en licht genoeg; AI staat in de voorwaarden, niet bij de foto', () => {
   for (const f of FOTOS) {
     for (const [eind, , , soort] of VORMEN) assert.ok(er(`public/foto/${f.bestand}${eind}.${soort === 'jpeg' ? 'jpg' : 'webp'}`), f.bestand + eind);
     assert.ok(statSync(new URL(`../public/foto/${f.bestand}.webp`, import.meta.url)).size < 130_000, `${f.bestand} is te zwaar`);
     assert.ok(statSync(new URL(`../public/foto/${f.bestand}-klein.webp`, import.meta.url)).size < 45_000, `${f.bestand}-klein is te zwaar`);
     for (const p of f.paginas) {
       const h = pagina(p);
-      assert.ok(h.includes(AI_LABEL) && h.includes(`/foto/${f.bestand}.webp`), p);
+      assert.ok(h.includes(`/foto/${f.bestand}.webp`) && h.includes(`alt="${f.alt}"`), p);
+      assert.doesNotMatch(zichtbaar(h), /(foto|beeld)\S* (zijn )?gemaakt met AI/i, p);
       assert.ok(h.includes(`content="https://www.toeslagbuddy.nl${fotoOg(f)}"`) && h.includes('trainedAlgorithmicMedia'), p);
     }
     assert.match(fotoSchema(f, 'https://x.nl', '/a/').primaryImageOfPage.digitalSourceType, /trainedAlgorithmicMedia/);
   }
-  if (fotoRij()) assert.match(pagina('/'), /Deze mensen bestaan niet/);
+  assert.doesNotMatch(zichtbaar(pagina('/')), /gemaakt met AI/);
+  assert.match(pagina('/disclaimer/'), /id="fotos">De foto’s van mensen[^<]*gemaakt met AI\. Deze mensen bestaan niet/);
   assert.equal(fotoKop('/bestaat-niet/'), '');
   assert.match(pagina('/colofon/'), /id="plaatjes"/);
 });
