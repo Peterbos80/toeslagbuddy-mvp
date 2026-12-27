@@ -14,7 +14,9 @@ async function lees(env, pad, token, haal) {
 
 /** → { pagina: { id, naam, token } | null, instagram: { id, naam, token } | null, let: [waarschuwingen], fout } */
 export async function koppeling(env = process.env, haal = fetch) {
-  const token = (env.FB_PAGE_TOKEN || '').trim();
+  // Ook goed: het hele antwoord uit de Graph API Explorer; we pakken het token eruit
+  const ruw = (env.FB_PAGE_TOKEN || '').trim();
+  const token = ruw.match(/EAA[A-Za-z0-9]{30,}/)?.[0] || ruw;
   const instaToken = (env.IG_ACCESS_TOKEN || '').trim();
   const uit = { pagina: null, instagram: null, let: [], fout: '' };
   if (env.IG_USER_ID && instaToken) uit.instagram = { id: env.IG_USER_ID.trim(), naam: '', token: instaToken };
@@ -38,6 +40,16 @@ export async function koppeling(env = process.env, haal = fetch) {
     uit.fout = e.code === 190 ? 'de sleutel is verlopen of ongeldig' : `Meta zegt: ${String(e.message).replace(/EAA\w+/g, '…').slice(0, 160)}`;
   }
   return uit;
+}
+
+// Op Facebook bestaat geen "link in bio": daar staat het adres gewoon in het bericht.
+export function voorFacebook(tekst, adres = 'www.toeslagbuddy.nl') {
+  const regels = tekst.replace(/via de link in (onze |de )?bio/gi, `op ${adres}`).replace(/link in (onze |de )?bio/gi, adres).split('\n');
+  const i = regels.findIndex((r) => /^#/.test(r));
+  const kop = (i < 0 ? regels : regels.slice(0, i)).join('\n').trimEnd();
+  // Veel hashtags helpen op Facebook niet; drie is genoeg
+  const tags = i < 0 ? '' : `\n\n${regels[i].split(' ').slice(0, 3).join(' ')}`;
+  return `${kop}${kop.includes(adres) ? '' : `\n\n👉 ${adres}`}${tags}`;
 }
 
 export function verslag(k) {

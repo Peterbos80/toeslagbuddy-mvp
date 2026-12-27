@@ -29,8 +29,10 @@ const bedrag = (r) => (Number.isInteger(r.perMaand) ? euro(r.perMaand) : euro(Ma
 const INKOMEN_VARIANT = [1, 1.3, 0.8];
 
 function rekenvoorbeeld(persona, ronde = 0) {
-  const factor = INKOMEN_VARIANT[ronde % INKOMEN_VARIANT.length];
-  const p = { ...persona, situatie: { ...persona.situatie, inkomen: Math.round((persona.situatie.inkomen * factor) / 500) * 500 } };
+  // Een voorbeeld zonder toeslag helpt niemand: dan rekenen we met een lager inkomen
+  const metInkomen = (factor) => ({ ...persona, situatie: { ...persona.situatie, inkomen: Math.round((persona.situatie.inkomen * factor) / 500) * 500 } });
+  const heeftRecht = (x) => allesCheck({ ...x.situatie, jaar: JAAR }).totaalPerMaand >= 25;
+  const p = [INKOMEN_VARIANT[ronde % INKOMEN_VARIANT.length], 0.9, 0.8].map(metInkomen).find(heeftRecht) || metInkomen(1);
   const haakIndex = ronde;
   const r = allesCheck({ ...p.situatie, jaar: JAAR });
   const regels = Object.keys(NAMEN)

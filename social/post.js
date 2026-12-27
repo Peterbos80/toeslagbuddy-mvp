@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { API as adres, koppeling, verslag } from './meta.js';
+import { API as adres, koppeling, verslag, voorFacebook } from './meta.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = adres();
@@ -64,12 +64,12 @@ async function wachtTotKlaar(id) {
 async function naarFacebook(post) {
   const fb = (pad, params) => api(pad, params, FB_PAGE_TOKEN);
   if (post.type === 'video') {
-    const v = await fb(`${FB_PAGE_ID}/videos`, { file_url: post.video, description: post.caption });
+    const v = await fb(`${FB_PAGE_ID}/videos`, { file_url: post.video, description: voorFacebook(post.caption) });
     return v.id;
   }
   const fotos = [];
   for (const url of post.afbeeldingen) fotos.push((await fb(`${FB_PAGE_ID}/photos`, { url, published: 'false' })).id);
-  const bericht = { message: post.caption };
+  const bericht = { message: voorFacebook(post.caption) };
   fotos.forEach((id, i) => (bericht[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id })));
   return (await fb(`${FB_PAGE_ID}/feed`, bericht)).id;
 }

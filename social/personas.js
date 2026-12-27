@@ -37,7 +37,7 @@ export const personas = [
     haakjes: [
       `Alleenstaande ouder? Check of je deze ${euro((kgbParams(KGB_JAAR) || KINDGEBONDEN_BUDGET).alleenstaandeOuderkop)} extra krijgt`,
       'Zoveel toeslag hoort bij een parttimebaan met 2 kinderen',
-      'Minder uren gaan werken? Zo verandert je toeslag',
+      'Minder uren gaan werken? Reken je toeslag opnieuw uit',
     ],
     hashtags: ['#alleenstaandeouder', '#alleenstaandemoeder', '#momlife', '#kindgebondenbudget', '#geldzaken'],
   },
@@ -88,7 +88,7 @@ export const personas = [
     haakjes: [
       'Samen huren in de vrije sector? Check dit 👇',
       'Huur boven € 932? Sinds 2026 kun je tóch huurtoeslag krijgen',
-      'Minder opdrachten dit jaar? Dit gebeurt er met je toeslag',
+      'Minder opdrachten dit jaar? Reken je toeslag opnieuw uit',
     ],
     hashtags: ['#zzp', '#flexwerk', '#huren', '#huurtoeslag', '#financieletips'],
   },

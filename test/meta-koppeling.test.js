@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { koppeling, verslag } from '../social/meta.js';
+import { koppeling, verslag, voorFacebook } from '../social/meta.js';
+import { kalender } from '../social/content.js';
 
 const nep = (antwoorden) => async (url, o) => {
   assert.ok(!url.includes('geheim'), 'het token staat nooit in een adres');
@@ -14,6 +15,9 @@ test('één sleutel van de pagina is genoeg voor Facebook en Instagram', async (
   const k = await koppeling({ FB_PAGE_TOKEN: ' geheim ' }, nep({ me: [200, { id: '61', name: 'Toeslagbuddy', instagram_business_account: insta }] }));
   assert.deepEqual([k.pagina, k.instagram], [{ id: '61', naam: 'Toeslagbuddy', token: 'geheim' }, { id: '178', naam: 'toeslagbuddy', token: 'geheim' }]);
   assert.ok(!verslag(k).join().includes('geheim'));
+  const lang = `EAA${'x1Z'.repeat(20)}`;
+  const geplakt = await koppeling({ FB_PAGE_TOKEN: `{ "data": [ { "access_token": "${lang}", "name": "Toeslagbuddy" } ] }` }, nep({ me: [200, { id: '61', name: 'Toeslagbuddy' }] }));
+  assert.equal(geplakt.pagina.token, lang);
   const zonder = await koppeling({ FB_PAGE_TOKEN: 'geheim' }, nep({ me: [200, { id: '61', name: 'Toeslagbuddy' }] }));
   assert.equal(zonder.instagram, null);
   assert.match(verslag(zonder).join('\n'), /✓ Facebook[\s\S]*– Instagram/);
@@ -32,4 +36,14 @@ test('verlopen sleutel, geen sleutel en losse nummers van vroeger', async () => 
   assert.match(verslag(await koppeling({}, null)).join('\n'), /ontbreekt/);
   const oud = await koppeling({ FB_PAGE_ID: '61', FB_PAGE_TOKEN: 'geheim', IG_USER_ID: '178', IG_ACCESS_TOKEN: 'i' }, null);
   assert.deepEqual([oud.pagina.id, oud.instagram.token], ['61', 'i']);
+});
+
+test('Facebook krijgt een echte link in het bericht, en geen enkel voorbeeld eindigt op € 0', () => {
+  for (const p of kalender('2026-10-05', 40)) {
+    const t = voorFacebook(p.caption);
+    assert.doesNotMatch(t, /\bbio\b/i, `${p.id}: ${t.slice(0, 80)}`);
+    assert.equal(t.split('www.toeslagbuddy.nl').length, 2, p.id);
+    assert.ok((t.match(/#/g) || []).length <= 3, p.id);
+    assert.doesNotMatch(p.caption, /Totaal: € 0\b/, p.id);
+  }
 });
