@@ -32,3 +32,8 @@ test('elke pagina: bron, gratis hulp waar het om schulden gaat, geen reclame, ne
     assert.ok(x.description.length <= 158, `${x.slug}: ${x.description.length}`);
   }
 });
+
+test('bij schulden geen verwijzing naar overstappen in de zijkolom', () => {
+  for (const p of ['brief-incassobureau', 'brief-deurwaarder', 'achterstand-zorgverzekering']) assert.doesNotMatch(readFileSync(`dist/${p}/index.html`, 'utf8'), /blok-omlaag/, p);
+  assert.match(readFileSync('dist/bezwaar-woz-waarde/index.html', 'utf8'), /blok-omlaag/);
+});

@@ -689,7 +689,7 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .mb-kinderen label, .mb-veld label { font-size: 1rem; font-weight: 600; }
 .mb-kinderen input, .mb-veld input { min-height: 44px; padding: 8px 12px; border: 1px solid var(--veld-rand); border-radius: var(--radius-s); font: inherit; background: var(--vlak); color: var(--tekst); width: 100%; }
 .mb-velden { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
-.mb-veld { display: grid; gap: 4px; }
+.mb-veld { display: grid; gap: 4px; align-content: start; }
 .mb-tl-kop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .mb-teller { margin: 0; color: var(--zacht); font-weight: 600; }
 .mb-eerst { margin: 14px 0 6px; padding: 18px 20px; border-radius: var(--radius); background: var(--st-licht); border: 1px solid var(--st); }
