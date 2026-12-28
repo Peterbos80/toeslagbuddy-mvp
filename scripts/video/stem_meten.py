@@ -9,7 +9,7 @@ from stem_natuurlijk import mos, mos_model, uitspraak  # noqa: E402
 
 
 def woorden(t):
-    t = uitspraak(t.lower().replace('’', "'"))
+    t = uitspraak(t.lower().replace('’', "'").replace('%', ' procent'))  # de spraakherkenner schrijft 50% voor 'vijftig procent'
     t = t.replace('punt nl', 'punt en el').replace('.nl', ' punt en el').replace('/', ' schuine streep ')
     return re.findall(r"[a-zà-ÿ']+", t)
 
