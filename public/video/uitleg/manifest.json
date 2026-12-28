@@ -120,7 +120,7 @@
   "src": "/video/uitleg/verpleeghuis.mp4",
   "poster": "/video/uitleg/verpleeghuis.jpg",
   "vtt": "/video/uitleg/verpleeghuis.vtt",
-  "duur": 30.8,
+  "duur": 30.3,
   "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
@@ -138,8 +138,8 @@
    }
   ],
   "transcript": "Gaat je vader of moeder naar een verpleeghuis? Dan betaalt hij of zij een eigen bijdrage aan het CAK. Hoe hoog, hangt af van inkomen en vermogen. Onze rekenhulp gebruikt de rekenmethode van het CAK. In 2026 is de lage eigen bijdrage minimaal € 212,60 en maximaal € 1.115,80 per maand. Je ziet stap voor stap hoe het is berekend. Het CAK stelt de bijdrage vast. Reken het na op toeslagbuddy.nl/familie",
-  "hash": "884d9bf1beea",
-  "gemaakt": "2026-12-27"
+  "hash": "50119b50f537",
+  "gemaakt": "2026-12-28"
  },
  "na-overlijden": {
   "titel": "Na een overlijden: wat moet er geregeld?",

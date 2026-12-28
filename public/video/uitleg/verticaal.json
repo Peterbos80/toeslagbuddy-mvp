@@ -117,7 +117,7 @@
   "poster": "/video/uitleg/verpleeghuis-verticaal.jpg",
   "breedte": 1080,
   "hoogte": 1920,
-  "duur": 30.8,
+  "duur": 30.3,
   "stem": "voxcpm2-man-vlot",
   "ai": false,
   "credits": [
@@ -134,7 +134,7 @@
     "platform": "Pixabay"
    }
   ],
-  "hash": "2c720ceebf2a"
+  "hash": "208daba08d8e"
  },
  "na-overlijden": {
   "titel": "Na een overlijden: wat moet er geregeld?",
