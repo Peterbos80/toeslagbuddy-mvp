@@ -54,7 +54,7 @@ def spreektekst(tekst):
     t = re.sub(r'\b(de|het|een) \(([^)]+)\) ', r'\1 \2 ', t)
     t = re.sub(r'\s*\(([^)]+)\)(?=[.,?!:;])', r', \1', t)
     t = re.sub(r'\s*\(([^)]+)\)', r', \1,', t)
-    for kort in ('CAK', 'CJIB', 'OZB', 'ACM', 'Wmo', 'Wlz'):  # letter voor letter; WOZ spreek je uit als woord
+    for kort in ('CAK', 'CJIB', 'OZB', 'ACM', 'BSN', 'Wmo', 'Wlz'):  # letter voor letter; WOZ spreek je uit als woord
         t = re.sub(rf'\b{kort}\b', '.'.join(kort.upper()) + '.', t)
     t = re.sub(r'\bpunt n l\b', 'punt en el', t, flags=re.I)
     return re.sub(r'\.\.(?=\s|$)', '.', re.sub(r'\s+', ' ', t).strip())

@@ -84,10 +84,10 @@ test('de colofon noemt het spraakmodel dat echt in de video’s zit', () => {
 });
 
 test('BriefBuddy voorlezen: elke soort brief heeft vaste zinnen, zonder gegevens uit de brief', async () => {
-  const { SOORTEN, voorleesZinnen, leesBrief } = await import('../src/calc/brieflezer.js');
+  const { SOORTEN, soortenVan, voorleesZinnen, leesBrief } = await import('../src/calc/brieflezer.js');
   const { briefZinnen } = await import('../scripts/video/zinnen.js');
   const klaar = new Set(Object.values(briefZinnen()));
-  for (const s of SOORTEN) for (const z of voorleesZinnen(s)) {
+  for (const s of [...SOORTEN, ...soortenVan('toeslagen')]) for (const z of voorleesZinnen(s)) {
     assert.ok(klaar.has(z), z);
     assert.ok(z.length < 300, `${z.length} tekens is te lang om goed in te spreken: ${z}`);
   }

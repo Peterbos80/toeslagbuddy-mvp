@@ -62,10 +62,15 @@ def getal_als_woord(n):
 def uitspraak(tekst):
     import re
 
+    # Gratis nummers cijfer voor cijfer (0800 0543), percentages met 'komma'
+    cijfer = lambda m: 'nul achthonderd, ' + ' '.join('één' if c == '1' else EENHEDEN[int(c)] for c in m.groups())
+    tekst = re.sub(r'\b(?:0800|0 ?800|nul 800)[\s,.-]*(\d)[\s-]?(\d)[\s-]?(\d)[\s-]?(\d)\b', cijfer, tekst)
+    tekst = re.sub(r'\b(\d+),(\d+)(?=\s*(?:%|procent))', r'\1 komma \2', tekst)
     for kort, lang in AFKORTINGEN.items():
         tekst = re.sub(rf'\b{re.escape(kort)}\b', lang, tekst)
     # Duizendtallen met punt (1.115) als één getal
     tekst = re.sub(r'\b(\d{1,3})\.(\d{3})\b', lambda m: getal_als_woord(int(m.group(1) + m.group(2))), tekst)
+    tekst = re.sub(r'\b1\b', 'één', tekst)  # '1 januari' is niet 'een januari'
     tekst = re.sub(r'\b\d{1,4}\b', lambda m: getal_als_woord(int(m.group())), tekst)
     return tekst
 

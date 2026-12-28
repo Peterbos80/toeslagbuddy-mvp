@@ -16,6 +16,8 @@ on:
       - scripts/video/zinnen.js
       - data/video/stem/referentie.json
       - src/i18n/nl.js
+      - src/calc/brieflezer.js # uitleg van brieven in BriefBuddy
+      - src/calc/terugbetalen.js
 
 permissions:
   contents: write
