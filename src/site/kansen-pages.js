@@ -357,7 +357,7 @@ ${tabel(['Maatregel', '2026', 'Vanaf 1 januari 2027'], [
 ], 'ISDE-subsidie: de belangrijkste wijzigingen')}
 <p><strong>Voorbeeld van de RVO:</strong> voor een slimme lucht-water warmtepomp van 4 kW met label A+++ krijg je in 2027 € 1.955.</p>
 <p class="let-op"><strong>Had je al een offerte?</strong> Teken je de opdracht voor een warmtepomp of voor triple of vacuümglas met nieuwe kozijnen uiterlijk op 31 december 2026, dan gelden de bedragen van 2026, ook als het in 2027 wordt geplaatst. Bewaar het bewijs. Laat je niet opjagen: teken alleen als je het toch al wilde en de offerte klopt.</p>
-<h2>Zo werkt de aanvraag</h2>
+${new Date() < new Date('2027-01-01T00:00:00+01:00') ? '<p class="let-op"><strong>Is je maatregel tussen 17 en 31 december 2024 geplaatst?</strong> Vraag dan nog in 2026 aan, ook al is het geld op. Je krijgt een afwijzing, maar die heb je nodig: daarna kun je binnen 12 maanden opnieuw aanvragen, uit het geld voor 2027. <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren" rel="noopener">Aanvragen bij de RVO</a>.</p>\n' : ''}<h2>Zo werkt de aanvraag</h2>
 <ol>
 <li><strong>Laat het eerst doen.</strong> Je vraagt de subsidie aan nadat de klus klaar is, binnen 24 maanden.</li>
 <li><strong>Een bedrijf voert het uit.</strong> Isoleer je zelf, dan krijg je geen subsidie.</li>
