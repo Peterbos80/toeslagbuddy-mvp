@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-21T11:55:23.988Z",
+ "bijgewerkt": "2026-12-28T13:16:43.236Z",
  "links": [
   {
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/aangifte_doen/praktische_informatie/burgerservicenummer/burgerservicenummer",
@@ -962,13 +962,18 @@
    "via": "cak-wlz"
   },
   {
-   "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/nieuws-wlz/nieuwe-opzet-informatie-wlz/",
-   "tekst": "Nieuwe opzet informatie Wlz",
-   "via": "cak-wlz"
+   "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/nieuws-wlz/gevolgen-na-herstel-wia/",
+   "tekst": "Lees meer over de gevolgen voor uw eigen bijdrage na het herstel van uw WIA-uitkering",
+   "via": "cak-wmo-2027"
   },
   {
-   "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/nieuws-wlz/wlz-beschermd-wonen-veranderingen-2027/",
-   "tekst": "Wlz en beschermd wonen: wat verandert er in 2027?",
+   "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/nieuws-wlz/nieuw-factuursysteem-wlz-wmo-2026/",
+   "tekst": "nieuw factuursysteem",
+   "via": "cak-wmo-2027"
+  },
+  {
+   "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/nieuws-wlz/nieuwe-opzet-informatie-wlz/",
+   "tekst": "Nieuwe opzet informatie Wlz",
    "via": "cak-wlz"
   },
   {
