@@ -360,8 +360,8 @@ header.site nav.sub .wrap { flex-wrap: nowrap; }
 /* ── Kleuren voor dealkaarten, prijsgrafiek en labels: zelfde familie als de rest van de site.
    Op :root, zodat ze ook werken op Mijn Buddy en in Beheer. ── */
 :root {
-  --db-1: var(--pruim); --db-2: var(--accent);
-  --db-licht: var(--pruim-licht); --db-glas: var(--vlak); --db-rand: var(--lijn);
+  --db-1: var(--merk); --db-2: var(--accent);
+  --db-licht: var(--vlak-2); --db-glas: var(--vlak); --db-rand: var(--lijn);
   --db-goed: var(--goed); --db-goed-licht: var(--goed-licht); --db-let: var(--goud-tekst); --db-let-licht: var(--goud-licht); --db-fout: var(--fout); --db-fout-licht: var(--rood-licht);
   --db-schaduw: var(--schaduw);
   --pg-0: #6d28d9; --pg-1: #be185d; --pg-2: #0e7490; --pg-3: #b45309; --pg-4: #047857; --pg-5: #4338ca; --pg-6: #9f1239; --pg-7: #374151;
