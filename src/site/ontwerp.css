@@ -357,9 +357,16 @@ header.site nav.sub .wrap { flex-wrap: nowrap; }
   nav.sub .wrap { padding: 0 12px; }
 }
 
-/* ── Besparen (/deals/): zelfde familie als de rest van de site ──
-   De oude paars-roze neonkleuren zijn vervangen door pruim met terracotta
-   en goud; knoppen en links zijn het groen van de hele site. */
+/* ── Kleuren voor dealkaarten, prijsgrafiek en labels: zelfde familie als de rest van de site.
+   Op :root, zodat ze ook werken op Mijn Buddy en in Beheer. ── */
+:root {
+  --db-1: var(--pruim); --db-2: var(--accent);
+  --db-licht: var(--pruim-licht); --db-glas: var(--vlak); --db-rand: var(--lijn);
+  --db-goed: var(--goed); --db-goed-licht: var(--goed-licht); --db-let: var(--goud-tekst); --db-let-licht: var(--goud-licht); --db-fout: var(--fout); --db-fout-licht: var(--rood-licht);
+  --db-schaduw: var(--schaduw);
+  --pg-0: #6d28d9; --pg-1: #be185d; --pg-2: #0e7490; --pg-3: #b45309; --pg-4: #047857; --pg-5: #4338ca; --pg-6: #9f1239; --pg-7: #374151;
+}
+:root:where([data-thema='donker']) { --pg-0: #c4b5fd; --pg-1: #f9a8d4; --pg-2: #67e8f9; --pg-3: #fcd34d; --pg-4: #6ee7b7; --pg-5: #a5b4fc; --pg-6: #fda4af; --pg-7: #d1d5db; }
 .teller { color: #f3ebe4; }   /* het submenu staat nu in de kop van de site */
 
 /* Doorverwijzing naar een ander onderdeel van de site (onder een artikel) */
