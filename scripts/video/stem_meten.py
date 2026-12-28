@@ -2,6 +2,7 @@
 import difflib
 import os
 import re
+import unicodedata
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +12,9 @@ from stem_natuurlijk import mos, mos_model, uitspraak  # noqa: E402
 def woorden(t):
     t = uitspraak(t.lower().replace('’', "'").replace('%', ' procent'))  # de spraakherkenner schrijft 50% voor 'vijftig procent'
     t = t.replace('punt nl', 'punt en el').replace('.nl', ' punt en el').replace('/', ' schuine streep ')
-    return re.findall(r"[a-zà-ÿ']+", t.replace('é', 'e'))  # één en een schrijft de spraakherkenner door elkaar
+    # Accenten tellen niet mee: de spraakherkenner schrijft 'voor' voor 'vóór' en 'een' voor 'één'
+    t = ''.join(c for c in unicodedata.normalize('NFD', t) if not unicodedata.combining(c))
+    return re.findall(r"[a-z']+", t)
 
 
 def wer(gewenst, gehoord):
