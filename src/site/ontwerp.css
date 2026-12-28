@@ -202,7 +202,7 @@ footer.site h2 { font-family: var(--font); font-size: .8rem; font-weight: 700; l
 footer.site li { margin: 0; }
 footer.site a { color: var(--voet-tekst); text-decoration: none; display: inline-block; padding: 5px 0; }
 footer.site a:hover { color: var(--merk-donker); text-decoration: underline; }
-footer.site .bedrijf, footer.site .disclaimer, footer.site .voet-onder { border-top: 1px solid var(--voet-lijn); margin-top: 32px; padding-top: 20px; color: var(--voet-zacht); font-size: .875rem; }
+footer.site .bedrijf, footer.site .disclaimer { border-top: 1px solid var(--voet-lijn); margin-top: 32px; padding-top: 20px; color: var(--voet-zacht); font-size: .875rem; }
 footer.site .disclaimer { margin-top: 16px; }
 .thema-regel { margin: 28px 0 0; }
 .thema-knop { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; border: 1px solid var(--veld-rand); background: var(--vlak); color: var(--tekst); font: 600 1rem var(--font); cursor: pointer; }
@@ -237,8 +237,6 @@ footer.site .bedrijf a, footer.site .disclaimer a, footer.site p > a { padding: 
 .knop-stil { background: none; border: 0; color: var(--merk); padding: 11px 12px; cursor: pointer; font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
 .knop-stil:hover { color: var(--merk-donker); background: var(--vlak-2); }
 .knop[disabled], .knop-licht[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
-.knop.gevaar { background: var(--rood); }
-:where([data-thema='donker']) .knop.gevaar { color: #2a0d0a; }
 
 /* ── 7. Kaarten en vlakken ── */
 .rekenkaart { border: 1px solid var(--lijn); border-radius: var(--radius-l); box-shadow: var(--schaduw-hoog); padding: 24px; background: var(--vlak); }
@@ -263,7 +261,6 @@ aside.zij li a:hover { text-decoration: underline; }
 .regeling:hover { box-shadow: var(--schaduw-hoog); }
 .regeling-bron { color: var(--sectie-tekst); }
 .prijs { padding: 26px; }
-.prijs.uitgelicht { border: 2px solid var(--merk); box-shadow: var(--schaduw-hoog); }
 .prijs .bedrag, .tegel strong { font-family: var(--font-kop); font-weight: 560; }
 .tegel { padding: 18px 20px; }
 .tegel strong, .tegel small { display: block; }
@@ -292,10 +289,6 @@ aside.zij li a:hover { text-decoration: underline; }
 .nieuws-lijst a { font-weight: 700; text-decoration: none; }
 .nieuws-lijst a:hover { text-decoration: underline; }
 .partner { border-style: solid; box-shadow: none; }
-.pro-voordelen { background: var(--merk-vast); border-radius: var(--radius-l); padding: 28px; }
-.pro-voordelen h2 { color: #fff; }
-.pro-tabs button { border-radius: 999px; background: var(--vlak-2); color: var(--tekst); }
-.pro-tabs button[aria-selected='true'] { background: var(--merk-vast); color: #fff; }
 
 /* ── 8. Formulieren ── */
 input, select, textarea { font-family: var(--font); border: 1.5px solid var(--veld-rand); border-radius: var(--radius-s); background: var(--vlak); min-height: 48px; transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
@@ -367,25 +360,7 @@ header.site nav.sub .wrap { flex-wrap: nowrap; }
 /* ── Besparen (/deals/): zelfde familie als de rest van de site ──
    De oude paars-roze neonkleuren zijn vervangen door pruim met terracotta
    en goud; knoppen en links zijn het groen van de hele site. */
-.deals-pagina {
-  --db-1: var(--pruim); --db-2: var(--accent); --db-3: var(--goud); --db-diep: var(--tekst);
-  --db-licht: var(--pruim-licht); --db-glas: var(--vlak); --db-rand: var(--lijn);
-  --db-goed: var(--goed); --db-goed-licht: var(--goed-licht); --db-let: var(--goud-tekst); --db-let-licht: var(--goud-licht); --db-fout: var(--fout); --db-fout-licht: var(--rood-licht);
-  --grad: var(--merk-vast);
-  --db-schaduw: var(--schaduw);
-}
-.deals-pagina .knop, .deals-pagina .knop:hover { box-shadow: none; }
-.deals-pagina .knop-licht { background: var(--vlak); color: var(--tekst); border: 1.5px solid var(--lijn-sterk); }
-.deals-pagina .knop-licht:hover { background: var(--vlak-2); }
-.deals-pagina .chip[aria-pressed='true'] { box-shadow: none; }
-.deals-hero { border-radius: var(--radius-l); box-shadow: var(--schaduw-hoog);
-  background: radial-gradient(110% 130% at 100% 0%, rgb(194 100 58 / 55%) 0%, transparent 55%), radial-gradient(90% 120% at 0% 100%, rgb(111 58 115 / 70%) 0%, transparent 60%), linear-gradient(135deg, #1e1420, #3b2140 60%, #4a2a22); }
-.deals-hero .intro, .teller { color: #f3ebe4; }
-.db-merk { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
-.db-logo { background: #ffc83d; color: #2b1a2e; box-shadow: none; }
-.db-accent { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #f2cf8a; font-style: italic; font-weight: 500; }
-.deals-hero-deco { display: none; }
-.deals-sub { display: none; }   /* het submenu staat nu in de kop van de site */
+.teller { color: #f3ebe4; }   /* het submenu staat nu in de kop van de site */
 
 /* Doorverwijzing naar een ander onderdeel van de site (onder een artikel) */
 .kruis { --o: var(--merk); --o-licht: var(--merk-licht); display: flex; gap: 18px; align-items: flex-start; background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--radius); padding: 22px; margin: 24px 0; }
@@ -417,7 +392,7 @@ main summary, .uitlegvideo summary { min-height: 44px; display: flex; align-item
 /* anywhere en niet break-word: niet elke browser kan Nederlandse woorden afbreken, en dan duwt
    'Kinderopvangtoeslag' een smalle pagina uit beeld */
 main h1, main h2, main h3, .kaarten strong { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
-main .speler-titel, main .speler-label, main .voortgang-tekst, main .privacy-noot, main .deal-meta, main .deal-winkel, main .deal-gangbaar, main .nep-waarschuwing, main .disclosure, main details p, main ol li, main .f-etiket { font-size: max(.94rem, 15px); }
+main .speler-titel, main .speler-label, main .voortgang-tekst, main .privacy-noot, main .deal-meta, main .deal-winkel, main .deal-gangbaar, main .nep-waarschuwing, main details p, main ol li, main .f-etiket { font-size: max(.94rem, 15px); }
 /* Genummerde stappen in de lopende tekst zijn vaak het belangrijkste: even groot als de rest */
 main .inhoud > ol > li, main .bu-uitkomst ol li, main .bm-advies ol li { font-size: inherit; }
 .kruimel a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
@@ -582,33 +557,9 @@ body.spiekbriefje .js-balk { animation: none; }
 
 /* ── Eén lijn: geld erbij én kosten omlaag ── */
 /* Besparen in dezelfde huisstijl als de rest van de site (geen aparte donkere wereld) */
-.deals-hero { background: var(--vlak); color: var(--tekst); border: 1px solid var(--lijn); box-shadow: var(--schaduw); padding: clamp(22px, 4vw, 40px); }
-.deals-hero h1 { color: var(--tekst); }
-.deals-hero .intro, .deals-hero .teller { color: var(--zacht); }
-.deals-hero .teller strong, .deals-hero .teller-getal { color: var(--tekst); }
-.deals-hero .teller-getal { background: var(--merk-licht); color: var(--merk-donker); }
-.db-accent { color: var(--merk); }
-.db-merk { color: var(--merk-donker); }
-.db-logo { background: var(--goud); color: #231a00; }
-.pijlers { list-style: none; margin: 22px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px; }
-.pijlers a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 14px 16px; border-radius: var(--radius-s); background: var(--bg); border: 1px solid var(--lijn); color: var(--tekst); text-decoration: none; }
-.pijlers a:hover { border-color: var(--merk); }
-.pijlers strong { color: var(--merk-donker); }
-.pijlers span { color: var(--zacht); font-size: 1rem; }
-.brug { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 18px 0; padding: 14px 18px; border-radius: var(--radius); background: var(--goud-licht); border: 1px solid color-mix(in srgb, var(--goud) 45%, transparent); }
-.brug p { margin: 0; flex: 1 1 260px; }
-.brug-icoon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--merk-vast); color: #fff; font-weight: 800; flex: none; }
 .deal-nieuw { color: var(--zacht); font-size: 1rem; }
 
 /* Home: de visie in twee pijlers */
-.pijler { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: var(--radius-l); text-decoration: none; color: var(--tekst); border: 1px solid var(--lijn); box-shadow: var(--schaduw); background: var(--vlak); transition: border-color .15s var(--ease); }
-.pijler:hover { border-color: var(--merk); }
-.pijler strong { font-family: var(--font-kop); font-size: 1.5rem; font-weight: 560; line-height: 1.15; }
-.pijler > span:not(.pijler-label):not(.pijler-actie) { color: var(--zacht); }
-.pijler-label { align-self: flex-start; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-.pijler-erbij .pijler-label { background: var(--merk-licht); color: var(--merk-donker); }
-.pijler-omlaag .pijler-label { background: var(--goud-licht); color: var(--goud-tekst); }
-.pijler-actie { margin-top: auto; font-weight: 800; color: var(--merk-donker); display: inline-flex; align-items: center; gap: 6px; }
 
 /* Na elke uitkomst: meer overhouden */
 .meer-overhouden { margin-top: 18px; }
@@ -626,7 +577,6 @@ a.mo-tegel:hover { border-color: var(--merk); }
 /* Zijbalk: kosten omlaag, en meescrollen op desktop (geen lege kolom) */
 aside.zij .blok-omlaag p { margin: 0 0 12px; }
 @media (min-width: 900px) { aside.zij { position: sticky; top: calc(var(--kop-hoogte) + 64px); align-self: start; max-height: calc(100vh - var(--kop-hoogte) - 80px); overflow-y: auto; } }
-.deals-hero .deal-cat { color: var(--merk-donker); }
 .buddy-los .speler:not(.speler-video) .avatar .hand { display: none; }
 
 /* ── De drie stappen: meer overhouden (src/site/stappen.js) ── */
