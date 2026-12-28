@@ -5,7 +5,7 @@
 //   4. taken uitvoeren, keuren, opslaan en vervolgtaken aan andere agents geven
 //   5. op maandag het weekrapport, daarna het openbare opdrachtenbord (zonder namen)
 import { TAKEN } from './register.js';
-import { aanDeBeurt, iso, DAG, nieuwRitme, prioriteit, wachttijd, magZelf, keurLead, keurUitkomst, veilig, week } from './kern.js';
+import { aanDeBeurt, iso, DAG, nieuwRitme, ritmeVan, prioriteit, wachttijd, magZelf, keurLead, keurUitkomst, veilig, week } from './kern.js';
 import { maakRapport } from './rapport.js';
 import * as markt from './taken/markt.js';
 import * as leads from './taken/leads.js';
@@ -109,14 +109,14 @@ export async function draai(ctx, { maxTaken = 24, maxMs = 12 * 60000, rapport = 
         const u = await voerUit(taak, ctx);
         await opslag.klaar(taak.id, u);
         await opslag.log(taak.agent, u.samenvatting + (u.let_op ? ` Let op: ${u.let_op}` : ''), { taak: taak.id, niveau: u.let_op ? 'let-op' : 'info', ms: klok() - t0 });
-        if (taak.sleutel === taak.soort) ritmes[taak.soort] = { laatst: nu.toISOString(), dagen: nieuwRitme(TAKEN[taak.soort], ritmes[taak.soort]?.dagen, u.nieuw) };
+        if (taak.sleutel === taak.soort) ritmes[taak.soort] = { laatst: nu.toISOString(), elk: TAKEN[taak.soort].elk, dagen: nieuwRitme(TAKEN[taak.soort], ritmeVan(TAKEN[taak.soort], ritmes[taak.soort]), u.nieuw) };
         stand.gedaan.push({ soort: taak.soort, nieuw: u.nieuw, let_op: Boolean(u.let_op) });
       } catch (e) {
         const uren = wachttijd(Number(taak.pogingen));
         await opslag.mislukt(taak.id, e.message, uren);
         await opslag.log(taak.agent, `${taak.soort} mislukt: ${e.message}`, { taak: taak.id, niveau: 'fout', ms: klok() - t0 });
         // Een terugkerende taak die definitief mislukt, komt pas in het volgende ritme terug
-        if (uren === null && taak.sleutel === taak.soort) ritmes[taak.soort] = { laatst: nu.toISOString(), dagen: TAKEN[taak.soort]?.elk || 7 };
+        if (uren === null && taak.sleutel === taak.soort) ritmes[taak.soort] = { laatst: nu.toISOString(), elk: TAKEN[taak.soort]?.elk || 7, dagen: TAKEN[taak.soort]?.elk || 7 };
         stand.mislukt.push({ soort: taak.soort });
       }
       await opslag.onthoud('ritmes', ritmes);

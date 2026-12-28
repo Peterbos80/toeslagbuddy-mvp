@@ -32,6 +32,9 @@ export function waarom(t, { gewicht = 1, dagenTeLaat = 0 } = {}) {
   return [`waarde ${f.waarde} van 10`, `kans ${Math.round(f.kans * 100)}%`, `resultaat na ongeveer ${f.weken} ${f.weken === 1 ? 'week' : 'weken'}`, f.risico && `risico ${Math.round(f.risico * 100)}%`, f.steun && `ondersteuning ${Math.round(f.steun * 100)}%`, dagenTeLaat >= 1 && `${Math.round(dagenTeLaat)} dagen te laat`, gewicht !== 1 && `gewicht ${gewicht} door strategie en resultaten`].filter(Boolean).join(', ');
 }
 
+/** Het onthouden ritme, tenzij het register sindsdien is aangepast: dan geldt het nieuwe ritme meteen. */
+export const ritmeVan = (t, r) => Math.min(r?.elk === t.elk && r.dagen ? r.dagen : t.elk, t.max || Infinity);
+
 /** Nieuw ritme: niets nieuws = rustiger (tot max), wel iets nieuws = terug naar het normale ritme. */
 export function nieuwRitme(t, huidig, nieuw) {
   if (nieuw > 0) return t.elk;
@@ -43,7 +46,7 @@ export function aanDeBeurt(ritmes, nu, gewichten = {}) {
   return Object.entries(TAKEN).flatMap(([soort, t]) => {
     const r = ritmes[soort];
     // Een paar uur speling, zodat een dagelijkse taak niet telkens een dag opschuift
-    const dagen = Math.min(r?.dagen || t.elk, t.max || Infinity);
+    const dagen = ritmeVan(t, r);
     const over = r?.laatst ? (nu - new Date(r.laatst)) / DAG - dagen + Math.min(0.25, dagen / 4) : 0;
     if (over < 0) return [];
     const o = { gewicht: gewichten[t.agent] || 1, dagenTeLaat: over };

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { AGENTS, TAKEN } from '../agents/register.js';
-import { prioriteit, nieuwRitme, aanDeBeurt, wachttijd, geleerd, leadscore, magZelf, MAG, persoonsgegevens, keurLead, keurUitkomst, week } from '../agents/kern.js';
+import { prioriteit, nieuwRitme, ritmeVan, aanDeBeurt, wachttijd, geleerd, leadscore, magZelf, MAG, persoonsgegevens, keurLead, keurUitkomst, week } from '../agents/kern.js';
 import { uitvoerderVan, bordMarkdown } from '../agents/orkestrator.js';
 import { overheid, kinderopvang, csv, netjes } from '../agents/recepten.js';
 import { magLezen, productfit, contactpagina, zoeken } from '../agents/taken/leads.js';
@@ -49,9 +49,21 @@ test('ritme: niets nieuws is rustiger, nieuws is weer normaal, en nooit te vroeg
   assert.equal(nieuwRitme(t, 7, 0), 10.5);
   assert.equal(nieuwRitme(t, 28, 0), 28);
   assert.equal(nieuwRitme(t, 28, 2), 7);
-  const net = { 'markt.segmenten': { laatst: '2026-12-26T08:00:00Z', dagen: 7 } };
+  const net = { 'markt.segmenten': { laatst: '2026-12-26T08:00:00Z', elk: t.elk, dagen: 7 } };
   assert.ok(!aanDeBeurt(net, nu).some((x) => x.soort === 'markt.segmenten'));
   assert.deepEqual([1, 2, 3, 4].map(wachttijd), [1, 6, null, null]);
+});
+
+test('ritme: een aangepast ritme in het register geldt meteen, ook als het oude nog onthouden is', () => {
+  const t = TAKEN['leads.zoeken'];
+  assert.equal(t.elk, 1);
+  // Zo stond het in de database: 7 dagen, onthouden toen de taak nog wekelijks was
+  const oud = { 'leads.zoeken': { laatst: new Date(+nu - 2 * 86400000).toISOString(), dagen: 7 } };
+  assert.ok(aanDeBeurt(oud, nu).some((x) => x.soort === 'leads.zoeken'));
+  assert.equal(ritmeVan(t, { elk: 7, dagen: 10.5 }), 1);
+  // Rustiger geworden bij hetzelfde ritme: dat blijft wel onthouden
+  assert.equal(ritmeVan(t, { elk: 1, dagen: 5.1 }), 5.1);
+  assert.equal(ritmeVan(t, undefined), 1);
 });
 
 test('leren: pas vanaf tien contacten een meting, en één toevalstreffer zegt niets', () => {
