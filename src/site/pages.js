@@ -96,6 +96,11 @@ const vers = (i) => i.datum && Date.now() - new Date(i.datum) < 120 * 864e5;
 const nieuwsKort = (alle, items = alle.filter(vers).slice(0, 3)) => (items.length ? `<h3 class="nieuws-kop">Laatste nieuws</h3><ul class="nieuws-kort">${items.map((i) => `<li><a href="${escN(i.link)}" rel="noopener" target="_blank">${escN(i.titel)}</a><span class="meta">${escN(i.bron)}${i.datum ? `, ${datumNl(i.datum)}` : ''}</span></li>`).join('')}</ul>` : '');
 import { ZZP } from '../calc/params.js';
 
+/** In december bovenaan: de laatste weken om toeslag over vorig jaar aan te vragen. Verdwijnt vanzelf op 1 januari. */
+export const laatsteKans = (nu = new Date()) => (nu.getMonth() === 11 ? `<div class="let-op"><p><strong>Nog tot en met 31 december: toeslag over ${nu.getFullYear() - 1}.</strong> Vroeg je toen geen zorgtoeslag, huurtoeslag of kindgebonden budget aan, maar had je er wel recht op? Dan kun je het nu nog aanvragen, voor het hele jaar.</p>
+<p class="mb-knoppen"><a class="knop" href="https://www.toeslagen.nl" rel="noopener">Naar Mijn toeslagen</a> <a href="#terug">Zo werkt het</a></p></div>
+` : '');
+
 const e2 = (n) => euro(n, 2);
 const pct = (n) => `${(n * 100).toLocaleString('nl-NL', { maximumFractionDigits: 3 })}%`;
 const VOLGEND = JAAR + 1;
@@ -703,7 +708,7 @@ ${alleCheckLink}`,
     h1: 'Toeslagen aanvragen: zo werkt het',
     intro: 'Toeslagen vraag je aan bij Dienst Toeslagen, online met je DigiD. Met dit stappenplan ben je in 15 minuten klaar.',
     body: () => `
-<h2>Wat heb je nodig?</h2>
+${laatsteKans()}<h2>Wat heb je nodig?</h2>
 <ul>
 <li>Je DigiD (met sms-controle of de DigiD-app).</li>
 <li>Een schatting van je inkomen voor dit jaar (en dat van je toeslagpartner). <a href="/toetsingsinkomen/">Bereken je toetsingsinkomen</a>.</li>

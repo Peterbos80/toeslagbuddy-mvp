@@ -270,6 +270,9 @@ aside.zij li a:hover { text-decoration: underline; }
 .hulp h2 { font-size: 1.25rem; }
 .hulp li { margin: 6px 0; }
 .let-op, .geen-js { border-left: 0; border-radius: var(--radius-s); background: var(--goud-licht); color: var(--tekst); padding: 14px 18px; box-shadow: inset 4px 0 0 var(--goud); }
+.let-op > p:first-child { margin-top: 0; }
+.let-op > p:last-child { margin-bottom: 0; }
+.let-op > .mb-knoppen { align-items: center; gap: 12px 18px; }
 .let-op[data-soort='fout'] { background: var(--rood-licht); box-shadow: inset 4px 0 0 var(--rood); }
 .melding { background: var(--goud-licht); color: var(--tekst); border-radius: var(--radius-s); }
 :is(.faq details, .veranderd) { box-shadow: none; border-radius: var(--radius); margin-bottom: 8px; transition: border-color .15s var(--ease); }

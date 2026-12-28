@@ -17,3 +17,9 @@ test('seizoensbalk wisselt vanzelf met de datum', () => {
   assert.equal(seizoen(d('2027-09-01')), null);
   assert.equal(seizoen(d('2027-06-15')), null);
 });
+
+test('toeslag over vorig jaar: in december bovenaan de pagina, daarna weg', async () => {
+  const { laatsteKans } = await import('../src/site/pages.js');
+  assert.match(laatsteKans(d('2026-12-28')), /31 december: toeslag over 2025/);
+  assert.equal(laatsteKans(d('2027-01-01')), '');
+});
