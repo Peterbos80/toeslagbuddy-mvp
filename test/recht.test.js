@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leesBrief, kortereBezwaartermijn, SOORTEN } from '../src/calc/brieflezer.js';
-import { stapVoor, antwoordenBij, routeVoor, termijnVoor, teLaatVoor } from '../src/calc/briefbuddy.js';
+import { stapVoor, antwoordenBij, routeVoor, termijnVoor, teLaatVoor, maakAntwoord } from '../src/calc/briefbuddy.js';
 import { eersteWerkdag } from '../src/calc/terugbetalen.js';
 import { termijn } from '../src/calc/brieven.js';
 
@@ -73,9 +73,16 @@ test('de laatste dag in het weekend of op een feestdag: de eerstvolgende werkdag
 });
 
 test('te laat: belasting kan nog via vermindering, anders uitleg en gratis hulp', () => {
-  assert.match(teLaatVoor('belastingdienst')[0], /verzoek om vermindering.*5 jaar/);
-  assert.match(teLaatVoor('belastingdienst')[1][0], /te-laat-voor-bezwaar/);
-  assert.match(teLaatVoor('gemeente')[0], /sociaal raadslieden.*Juridisch Loket/);
+  assert.match(teLaatVoor('belastingdienst'), /verzoek om vermindering.*5 jaar/);
+  for (const wat of ['klopt', 'tijd']) {
+    const laat = maakAntwoord('belastingdienst', wat, { briefdatum: '2026-10-01' }, NU);
+    assert.match(laat.tekst, /Betreft: verzoek om ambtshalve vermindering/);
+    assert.doesNotMatch(laat.tekst, /maak ik bezwaar/);
+    assert.match(laat.bron[0], /te-laat-voor-bezwaar/);
+    assert.match(maakAntwoord('belastingdienst', wat, { briefdatum: '2026-12-01' }, NU).tekst, /maak ik bezwaar/);
+  }
+  assert.match(maakAntwoord('gemeente', 'klopt', { briefdatum: '2026-10-01' }, NU).tekst, /maak ik bezwaar/);
+  assert.match(teLaatVoor('gemeente'), /sociaal raadslieden.*Juridisch Loket/);
 });
 
 test('gemeente: bijstand en parkeren krijgen hun eigen uitleg, de aanslag blijft de aanslag', () => {
