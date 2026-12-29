@@ -9,10 +9,10 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | Prioriteit | Totaal | IN_PROGRESS | TESTING | OPEN | BLOCKED | DEFERRED | DONE |
 |---|---|---|---|---|---|---|---|
 | P0 | 21 | 0 | 2 | 1 | 0 | 0 | 18 |
-| P1 | 69 | 0 | 6 | 8 | 5 | 0 | 50 |
+| P1 | 69 | 1 | 6 | 7 | 5 | 0 | 50 |
 | P2 | 29 | 0 | 0 | 9 | 8 | 3 | 9 |
 | P3 | 7 | 0 | 0 | 1 | 1 | 5 | 0 |
-| **Totaal** | 126 | 0 | 8 | 19 | 14 | 8 | 77 |
+| **Totaal** | 126 | 1 | 8 | 18 | 14 | 8 | 77 |
 
 ## Waar elk hoofdstuk van de opdracht is gepland
 
@@ -40,6 +40,7 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | PLAN-01a | P0 | 1 | Bedragen, grenzen en jaarovergang | Fouten in inkomens- of vermogensgrenzen, toeslagpartner, huishouden of de overgang van 2026 naar 2027 kosten mensen geld | Elk kritiek bedrag en elke grens nakijken bij de officiële bron, met controledatum, en narekenen | TESTING | Nagekeken en verbeterd (zie INH-punten); wat nog wacht op een bron staat daar apart. Volledige browsertest volgt |
 | PLAN-01b | P0 | 1 | Juridische juistheid | Uitleg over bezwaar, voorlopige aanslag, herziening, betalingsregeling en energieafsluiting moet kloppen | Elke bewering nakijken bij wet of officiële bron en per soort markeren | TESTING | Nagekeken en verbeterd (zie REC-punten). Volledige browsertest volgt |
 | PLAN-12a | P0 | 12 | Integrale eindcontrole | Losse delen kunnen elkaar beïnvloeden | Alle unit-, database- en browsertests, vergelijking met de nulmeting, en de hoofdroutes van begin tot eind | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 12 |
+| PLAN-11 | P1 | 11 | Techniek en beveiliging | Lint en typecontrole ontbreken; rechten, invoer en limieten zijn niet in één keer nagelopen | Lint en typecontrole toevoegen, afhankelijkheden, database-rechten, invoer, limieten en workflows nalopen | IN_PROGRESS | Loopt nu |
 | PLAN-02 | P1 | 2 | Navigatie | Het menu gebruikte namen die een nieuwe bezoeker niet kent (BriefBuddy, Helder), en professionals stonden tussen bezoekers | Menu zegt wat je er doet, uitleg per onderdeel op de telefoon, hulpverleners apart | TESTING | Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen |
 | PLAN-03 | P1 | 3 | Startpagina | De briefroute stond pas halverwege, en nergens was te zien hoe het werkt; de drie stappen waren geen stappen | Twee ingangen in het eerste scherm, zo werkt het in drie plaatjes, en drie soorten hulp zonder nummers | TESTING | Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen |
 | PLAN-04 | P1 | 4 | ToeslagenRadar | De Radar, Snelcheck, Kansencheck en volledige check lijken voor een bezoeker op elkaar | Vragen, uitslag en volgende stap nalopen; verschil duidelijk maken; matrix van minstens 25 situaties | TESTING | Gebouwd en getest (zie RAD-punten). Volledige browsertest volgt; niet met echte bezoekers getest |
@@ -52,12 +53,11 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | PLAN-00a | P1 | 0 | Inventaris van functies en architectuur | Er is geen volledig overzicht van alle functies, koppelingen en tests | Functie-overzicht en architectuur maken, met per functie de zes statusniveaus uit de opdracht | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 11 |
 | PLAN-08 | P1 | 8 | SEO en content | Overlap tussen pagina’s, links en gegevens nog niet volledig nagelopen | Alle vindbare pagina’s controleren; per zoekvraag één hoofdpagina; links herstellen | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 6 |
 | PLAN-10 | P1 | 10 | Toegankelijkheid en vormgeving | Automatische controle dekt toetsenbord, schermlezer, zoom en doelgrootte niet | Hoofdroutes met toetsenbord, 320 pixels, 200% zoom en schermlezerboom nalopen; vormgeving gelijk trekken | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 7 |
-| PLAN-11 | P1 | 11 | Techniek en beveiliging | Lint en typecontrole ontbreken; rechten, invoer en limieten zijn niet in één keer nagelopen | Lint en typecontrole toevoegen, afhankelijkheden, database-rechten, invoer, limieten en workflows nalopen | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 8 |
 | PLAN-12b | P1 | 12 | Eindrapport | De opdracht vraagt aantallen, voor en na, risico’s en scores | Rapport met de vijftien onderdelen en dertien onderbouwde scores van hoofdstuk 19 | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 13 |
-| BRF-16 | P1 | 5 | Nieuwe afscherming op de server | De server gebruikt de oude, smallere controle tot de functie opnieuw is geïnstalleerd. De browser schermt al wel met de nieuwe regels af. | Na samenvoegen de functie brief-ai opnieuw installeren. | BLOCKED | live zetten mag niet zonder de eigenaar |
+| BRF-16 | P1 | 5 | Nieuwe afscherming op de server | De server gebruikt de oude, smallere controle tot de functie opnieuw is geïnstalleerd. De browser schermt al wel met de nieuwe regels af. | Na samenvoegen de functie brief-ai opnieuw installeren. | BLOCKED | Site staat live sinds 29-12-2026. Op de server zetten mislukte: het toegangstoken van Supabase in GitHub is niet meer geldig. De eigenaar maakt een nieuw token. |
 | EER-03 | P1 | 5 | BriefBuddy, foto | De fotolezer is alleen getest met nagemaakte foto's, niet met echte brieven op een echte telefoon | Proef met echte brieven door de eigenaar; de foto zelf wordt nergens heen gestuurd | BLOCKED | Kan alleen met een echte telefoon |
 | INH-10 | P1 | 1 | kinderbijslag 2027 | Bedragen voor 2027 zijn nog niet gepubliceerd. | Overnemen zodra de SVB ze publiceert. | BLOCKED | Wacht op publicatie. svb.nl weigerde onze lezer (403), niet omzeild. De site zegt dat er met juli 2026 wordt gerekend. |
-| PLAN-12c | P1 | 12 | Publicatie | De opdracht zegt: publiceer niet automatisch naar productie | Na het eindrapport beslist de eigenaar of het live gaat | BLOCKED | Wacht op het eindrapport en toestemming van de eigenaar |
+| PLAN-12c | P1 | 12 | Publicatie | De opdracht zegt: publiceer niet automatisch naar productie | Na het eindrapport beslist de eigenaar of het live gaat | BLOCKED | Startpagina, menu, BriefBuddy, Radar, Mijn Buddy en Helder staan na goedkeuring live sinds 29-12-2026. De volgende delen gaan pas live na een nieuwe goedkeuring. |
 | REC-19 | P1 | 2 | Stem | Door gewijzigde of nieuwe zinnen is de knop Luister weg bij zeven soorten: cak-wanbetaler, cak-eigen-bijdrage, cjib-aanmaning, uwv-besluit, cjib-strafbeschikking, gemeente-parkeren en gemeente-besluit. | De nieuwe zinnen inspreken met de bestaande stem. | BLOCKED | Gebeurt vanzelf na publicatie: de bestaande workflow spreekt gewijzigde zinnen opnieuw in met de vaste stem |
 | BUD-10 | P2 | 6 | Abonnementen naar Mijn Buddy | Een uiterste opzegdatum uit het abonnementenoverzicht gaat alleen naar Google Agenda. | Dezelfde knop als bij BriefBuddy: voegDatumToe() uit buddy-opslag.js is er klaar voor. | OPEN | P2; deze ronde alleen P0 en P1 |
 | BUD-12 | P2 | 6 | Mijn Buddy is lang op de telefoon | De pagina is 10.200 pixels hoog op 390 px (was 11.400), vooral door de gewone blokken onder de tool. | Blokken onder de tool inklappen of combineren. | OPEN | raakt de opbouw van alle pagina’s |
@@ -268,7 +268,7 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 
 | ID | Prio | Onderdeel | Probleem | Oplossing | Bestanden | Afhankelijk van | Risico | Goed als | Tests | Status | Commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PLAN-11 | P1 | Techniek en beveiliging | Lint en typecontrole ontbreken; rechten, invoer en limieten zijn niet in één keer nagelopen | Lint en typecontrole toevoegen, afhankelijkheden, database-rechten, invoer, limieten en workflows nalopen | – | – | middel | Build, lint, typecontrole en alle tests slagen; geen open kritieke bevinding | – | OPEN | – |
+| PLAN-11 | P1 | Techniek en beveiliging | Lint en typecontrole ontbreken; rechten, invoer en limieten zijn niet in één keer nagelopen | Lint en typecontrole toevoegen, afhankelijkheden, database-rechten, invoer, limieten en workflows nalopen | – | – | middel | Build, lint, typecontrole en alle tests slagen; geen open kritieke bevinding | – | IN_PROGRESS | – |
 
 ## Batch 12: Integrale eindcontrole
 

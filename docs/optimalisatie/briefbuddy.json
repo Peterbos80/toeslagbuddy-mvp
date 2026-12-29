@@ -288,7 +288,7 @@
    "acceptatie": "De functie draait met hetzelfde bestand als de site.",
    "tests": "niet uitgevoerd",
    "status": "BLOCKED",
-   "reden": "live zetten mag niet zonder de eigenaar",
+   "reden": "Site staat live sinds 29-12-2026. Op de server zetten mislukte: het toegangstoken van Supabase in GitHub is niet meer geldig. De eigenaar maakt een nieuw token.",
    "voor": "eigenaar"
   },
   {
