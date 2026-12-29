@@ -186,7 +186,7 @@ export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaa
         it.perMaand = Math.round(x.perMaand);
         it.perJaar = Math.round(x.perJaar);
         if (g.toeslag === 'kinderopvangtoeslag') it.nodig = `${a.partner ? 'Jij en je partner werken, studeren of volgen allebei een traject' : 'Je werkt, studeert of volgt een traject'}. We rekenen met het hoogste uurtarief dat meetelt.`;
-        if (g.toeslag === 'huurtoeslag') it.nodig = 'Je woning heeft een eigen voordeur, keuken en toilet.';
+        if (g.toeslag === 'huurtoeslag') it.nodig = ['Je woning heeft een eigen voordeur, keuken, wc en douche of bad.', ...(x.letOp || [])].join(' ');
         const v = vorig?.[g.toeslag];
         if (v?.recht && ['zorgtoeslag', 'huurtoeslag', 'kindgebondenBudget'].includes(g.toeslag)) it.vorig = { jaar: jaar - 1, perJaar: Math.round(v.perJaar), tot: aanvraagTot(jaar - 1) };
       }

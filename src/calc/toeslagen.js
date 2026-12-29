@@ -76,8 +76,13 @@ export function zorgtoeslag(i) {
  * @param {{
  *   kaleHuur: number, inkomen: number, vermogen?: number,
  *   personen?: number, volwassenen?: number, leeftijd?: number,
- *   aow?: boolean, aangepasteWoning?: boolean, zelfstandig?: boolean, taal?: string
+ *   aow?: boolean, aangepasteWoning?: boolean, zelfstandig?: boolean, taal?: string,
+ *   partner?: boolean
  * }} i
+ *   vermogen = van jou, je kinderen onder de 18 en je toeslagpartner samen. De grens geldt per
+ *   persoon; alleen toeslagpartners tellen hun grens bij elkaar op. Een medebewoner met te veel
+ *   vermogen kost je de hele huurtoeslag. Is `partner` niet bekend, dan staat dat in `letOp`.
+ *   letOp = zinnen over wat we niet weten en wat het bedrag kan veranderen.
  */
 export function huurtoeslag(i) {
   const p = isNieuw(i) ? huurtoeslagParams(jaarVan(i)) : HUURTOESLAG;
@@ -95,7 +100,9 @@ export function huurtoeslag(i) {
   if (leeftijd < 18) {
     return resultaat(0, t.huurLeeftijd, {}, t);
   }
-  const vermogensgrens = p.vermogensgrensPerPersoon * volwassenen;
+  const perPersoon = p.vermogensgrensPerPersoon;
+  const partnerOnbekend = i.partner === undefined && volwassenen > 1;
+  const vermogensgrens = perPersoon * (i.partner || partnerOnbekend ? 2 : 1);
   if (vermogen > vermogensgrens) {
     return resultaat(0, t.huurVermogen(euro(vermogensgrens, 0, i.taal)), {}, t);
   }
@@ -119,12 +126,17 @@ export function huurtoeslag(i) {
   const maand = Math.max(0, maxPerMaand - verminderingPerMaand);
 
   const reden = maxPerMaand <= 0 ? t.huurBasishuur : null;
+  const letOp = [];
+  if (partnerOnbekend && vermogen > perPersoon) letOp.push(t.huurLetOpPartner(euro(perPersoon, 0, i.taal), euro(perPersoon * 2, 0, i.taal)));
+  else if (volwassenen > (i.partner ? 2 : 1)) letOp.push(t.huurLetOpVermogen(euro(perPersoon, 0, i.taal)));
+  if (leeftijd < p.leeftijdVolledig && volwassenen > 1 && kaleHuur > p.maximaleHuurgrensJong) letOp.push(t.huurLetOpLeeftijd);
   return resultaat(maand * 12, reden, {
     rekenhuur: round2(rekenhuur),
     basishuur,
     maximaalPerMaand: round2(maxPerMaand),
     verminderingPerMaand: round2(verminderingPerMaand),
     huurBovenGrens: kaleHuur > maxHuur,
+    letOp,
     jaar: jaarVan(i),
   }, t);
 }
@@ -160,26 +172,12 @@ export function kindgebondenBudget(i) {
   return resultaat(jaar, null, { maximum, vermindering: Math.round(vermindering), jaar: jaarVan(i), bedragenVan: officieel ? jaarVan(i) : BASISJAAR }, t);
 }
 
-// Vergoedingspercentage kinderopvangtoeslag. Nieuw jaar: de officiële tabel
-// precies; 2026: benadering van de officiële tabel.
+// Vergoedingspercentage kinderopvangtoeslag: voor elk jaar de volledige officiële tabel.
 export function kotPercentage(inkomen, eersteKind = true, jaar = BASISJAAR) {
-  const officieel = isOfficieel(jaar) ? kinderopvangParams(jaar) : null;
-  if (officieel) {
-    const x = num(inkomen);
-    const rij = officieel.tabel.find(([tot]) => x <= tot);
-    return eersteKind ? rij[1] : rij[2];
-  }
-  const tabel = eersteKind ? KINDEROPVANGTOESLAG.tabelEersteKind : KINDEROPVANGTOESLAG.tabelVolgendKind;
+  const { tabel } = isOfficieel(jaar) ? kinderopvangParams(jaar) : KINDEROPVANGTOESLAG;
   const x = num(inkomen);
-  if (x <= tabel[0][0]) return tabel[0][1];
-  for (let k = 1; k < tabel.length; k++) {
-    const [x1, y1] = tabel[k];
-    if (x <= x1) {
-      const [x0, y0] = tabel[k - 1];
-      return round3(y0 + ((y1 - y0) * (x - x0)) / (x1 - x0));
-    }
-  }
-  return tabel[tabel.length - 1][1];
+  const rij = tabel.find(([tot]) => x <= tot);
+  return eersteKind ? rij[1] : rij[2];
 }
 
 /**
@@ -264,6 +262,7 @@ export function allesCheck(i) {
           kaleHuur: i.kaleHuur,
           inkomen: num(i.inkomen) + num(i.inkomenMedebewoners),
           vermogen: i.vermogen,
+          partner,
           personen,
           volwassenen,
           leeftijd: i.leeftijd,
@@ -322,7 +321,4 @@ export function euro(n, decimalen = 0, taal = 'nl') {
 
 function round2(n) {
   return Math.round(n * 100) / 100;
-}
-function round3(n) {
-  return Math.round(n * 1000) / 1000;
 }

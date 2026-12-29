@@ -9,7 +9,7 @@
 // - Kinderbijslagbedragen (svb.nl), wijzigen per 1 januari en 1 juli
 
 export const JAAR = 2026;
-export const GECONTROLEERD_OP = '2026-09-28';
+export const GECONTROLEERD_OP = '2026-12-29';
 
 // Awir: een toeslag lager dan € 24 per jaar wordt niet uitgekeerd.
 export const MINIMUM_TOESLAG_PER_JAAR = 24;
@@ -26,10 +26,15 @@ export const ZORGTOESLAG = {
   maxInkomenAlleen: 40857,
   maxInkomenPartner: 51142,
   bronnen: [
-    ['Dienst Toeslagen – Hoeveel zorgtoeslag krijg ik in 2026?', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag-in-2026'],
+    ['Dienst Toeslagen – Hoeveel zorgtoeslag krijg ik? (tabellen 2026)', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag'],
+    ['Dienst Toeslagen – Maximaal inkomen voor zorgtoeslag', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag'],
     ['Regeling vaststelling standaardpremie 2026', 'https://wetten.overheid.nl/BWBR0051838/2026-01-01'],
   ],
 };
+
+// Maximaal inkomen voor zorgtoeslag [alleen, met toeslagpartner], letterlijk van de pagina
+// ‘Maximaal inkomen voor zorgtoeslag’ van Dienst Toeslagen (gelezen op 29 december 2026).
+export const MAX_INKOMEN_ZORGTOESLAG = { 2026: [40857, 51142], 2027: [43017, 54290] };
 
 export const HUURTOESLAG = {
   // Vanaf 2026: vaste basishuur + lineaire inkomensafbouw (Wet huurtoeslag, kamerstuk 36608)
@@ -77,25 +82,25 @@ export const KINDEROPVANGTOESLAG = {
   maxUurprijs: { dagopvang: 11.23, bso: 9.98, gastouder: 8.49 },
   maxUrenPerMaand: 230,
   inkomenMaximaalPercentage: 56412,
-  // Ankerpunten uit de officiële tabel 2026 (gezamenlijk toetsingsinkomen → %).
-  // Tussen de ankerpunten wordt lineair geïnterpoleerd: dit is een benadering
-  // van de officiële tabel met 69 inkomensklassen (afwijking ca. 1 procentpunt).
-  tabelEersteKind: [
-    [56412, 0.96],
-    [80000, 0.859],
-    [100000, 0.721],
-    [120000, 0.606],
-    [165658, 0.365],
-  ],
-  tabelVolgendKind: [
-    [56412, 0.96],
-    [80000, 0.939],
-    [100000, 0.905],
-    [120000, 0.879],
-    [235689, 0.682],
+  maximaalPercentage: 0.96,
+  // De volledige officiële tabel 2026: [toetsingsinkomen t/m, eerste kind, volgend kind].
+  // Overgenomen op 29 december 2026 van rijksoverheid.nl (zelfde vorm als officieel-data.js).
+  tabel: [
+    [24149, 0.96, 0.96], [25756, 0.96, 0.96], [27363, 0.96, 0.96], [28973, 0.96, 0.96], [30579, 0.96, 0.96], [32189, 0.96, 0.96],
+    [33795, 0.96, 0.96], [35400, 0.96, 0.96], [37129, 0.96, 0.96], [38855, 0.96, 0.96], [40586, 0.96, 0.96], [42313, 0.96, 0.96],
+    [44046, 0.96, 0.96], [45776, 0.96, 0.96], [47546, 0.96, 0.96], [49318, 0.96, 0.96], [51092, 0.96, 0.96], [52864, 0.96, 0.96],
+    [54641, 0.96, 0.96], [56412, 0.96, 0.96], [58184, 0.955, 0.956], [59957, 0.948, 0.956], [61895, 0.939, 0.956], [65695, 0.924, 0.956],
+    [69492, 0.916, 0.952], [73292, 0.905, 0.946], [77094, 0.882, 0.942], [80891, 0.859, 0.939], [84693, 0.837, 0.932], [88491, 0.812, 0.927],
+    [92291, 0.789, 0.922], [96091, 0.767, 0.915], [99889, 0.743, 0.909], [103694, 0.721, 0.905], [107492, 0.696, 0.902], [111290, 0.673, 0.895],
+    [115090, 0.651, 0.891], [118963, 0.627, 0.886], [122857, 0.606, 0.879], [126747, 0.585, 0.874], [130638, 0.564, 0.87], [134527, 0.542, 0.867],
+    [138420, 0.523, 0.86], [142312, 0.504, 0.854], [146205, 0.485, 0.85], [150092, 0.465, 0.844], [153982, 0.445, 0.84], [157877, 0.425, 0.833],
+    [161766, 0.405, 0.827], [165657, 0.385, 0.817], [169547, 0.365, 0.814], [173440, 0.365, 0.806], [177335, 0.365, 0.797], [181223, 0.365, 0.791],
+    [185114, 0.365, 0.782], [189002, 0.365, 0.777], [192896, 0.365, 0.769], [196789, 0.365, 0.762], [200681, 0.365, 0.755], [204571, 0.365, 0.745],
+    [208458, 0.365, 0.74], [212353, 0.365, 0.733], [216242, 0.365, 0.725], [220134, 0.365, 0.718], [224026, 0.365, 0.712], [227915, 0.365, 0.704],
+    [231807, 0.365, 0.696], [235697, 0.365, 0.691], [Infinity, 0.365, 0.682],
   ],
   bronnen: [
-    ['Rijksoverheid – Bedragen kinderopvangtoeslag 2026', 'https://www.rijksoverheid.nl/onderwerpen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2026'],
+    ['Rijksoverheid – Bedragen kinderopvangtoeslag 2026', 'https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2026'],
     ['Dienst Toeslagen – Maximale uurprijs', 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kinderopvangtoeslag/hoeveel-kinderopvangtoeslag-kan-ik-krijgen/maximaal-uurtarief-voor-de-kinderopvang'],
   ],
 };
@@ -109,11 +114,15 @@ export const KINDERBIJSLAG = {
   ],
 };
 
+// Zelfstandigenaftrek per jaar (Wet IB 2001, art. 3.76). De mkb-winstvrijstelling is in 2026
+// 12,7%; voor 2027 is nog geen andere officiële waarde gevonden, dus die houden we aan.
+export const ZELFSTANDIGENAFTREK = { 2026: 1200, 2027: 900 };
 export const ZZP = {
   zelfstandigenaftrek: 1200, // bij urencriterium (1.225 uur)
   mkbWinstvrijstelling: 0.127,
   bronnen: [
     ['Belastingdienst – Mkb-winstvrijstelling 2026', 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/mkb-winstvrijstelling-2026'],
+    ['Staatsblad 2022, 532 – Zelfstandigenaftrek tot en met 2027', 'https://zoek.officielebekendmakingen.nl/stb-2022-532.html'],
     ['Belastingdienst – Zelfstandigenaftrek 2026', 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026'],
   ],
 };
