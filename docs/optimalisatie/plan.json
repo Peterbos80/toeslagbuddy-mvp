@@ -223,9 +223,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Werkt zonder account; niets raakt stil kwijt; duidelijk wat waar bewaard wordt",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/helder-nood.test.js, test/buddy.test.js, test/e2e/mijn-buddy.e2e.js",
+   "status": "TESTING",
+   "reden": "Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest"
   },
   {
    "id": "PLAN-06b",
@@ -238,9 +238,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Bestaande lat van 156 van 160 blijft gehaald; geen verzonnen antwoorden; nood leidt naar de juiste hulp",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/helder-nood.test.js, test/buddy.test.js, test/e2e/mijn-buddy.e2e.js",
+   "status": "TESTING",
+   "reden": "Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest"
   },
   {
    "id": "PLAN-07a",

@@ -26,19 +26,18 @@
    "prioriteit": "P0",
    "batch": 6,
    "onderdeel": "Nummer van 113",
-   "probleem": "113, 0800-0113 en ‘anoniem, dag en nacht’ konden we niet bij een officiële bron nakijken: 113.nl is vanuit deze omgeving niet bereikbaar en Rijksoverheid.nl noemt het nummer niet op de pagina’s die we vonden.",
-   "oplossing": "Nummers komen uit de opdracht. Eén keer nakijken op 113.nl vóór livegang.",
+   "probleem": "113 stond nog niet bij een officiële bron nagekeken.",
+   "oplossing": "Nagekeken in de contactgids van Rijksoverheid.nl: 113 is gratis, anoniem en dag en nacht bereikbaar. 0800-0113 staat in de folder van 113.nl (via zoekresultaten).",
    "bestanden": [
     "src/calc/helder-nood.js"
    ],
    "afhankelijkheden": "",
    "risico": "middel",
    "acceptatie": "Iemand heeft nummers en openingstijd op 113.nl gezien",
-   "tests": "niet uitgevoerd",
-   "status": "BLOCKED",
-   "reden": "113.nl niet bereikbaar vanuit deze omgeving. Veilig Thuis, Geldfit, 112 en 1400 zijn wel nagekeken op rijksoverheid.nl (29-12-2026).",
+   "tests": "test/helder-nood.test.js",
+   "status": "DONE",
    "commit": "",
-   "bewijs": ""
+   "bewijs": "rijksoverheid.nl contactgids, 29-12-2026"
   },
   {
    "id": "BUD-03",

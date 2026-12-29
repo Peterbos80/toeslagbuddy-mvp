@@ -14,6 +14,18 @@ Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand o
 | 46 verzonnen teksten door de herkenning: 27 gewone brieven van ruim 20 afzenders en 19 lastige gevallen | lokaal | `eenmalig script, niet bewaard` | geslaagd | de gevonden fouten staan als vaste test in test/brieflezer.test.js |
 | AI-model en server in productie | extern | `-` | niet uitgevoerd | er is niets naar buiten gestuurd; antwoorden zijn nagebootst |
 
+## Mijn Buddy en Helder
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests | automatisch | `node --test --test-concurrency=2 test/*.test.js` | geslaagd | 700 geslaagd op de eindstand |
+| Helder: ruim 120 vragen over nood, BSN, onbekend en spreektaal | automatisch | `node --test test/helder-nood.test.js` | geslaagd | zonder browser |
+| Vraagbaak: 160 veelgestelde vragen | automatisch | `node --test test/vraagbaak.test.js` | geslaagd | 157 van 160, lat is 156. Eén rekenvoorbeeld is aangepast van samenwonen naar getrouwd (INH-13) |
+| Browser: mijn-buddy, helder, brief-uitleggen, gewicht | lokaal | `node --test --test-concurrency=1 test/e2e/<bestand>.e2e.js` | geslaagd | 22 geslaagd op de eindstand |
+| Browser: gids, chat, site, rainy, radar | lokaal | `idem` | geslaagd | gids en chat na de Helder-wijziging; site, rainy en radar vlak voor de laatste kleine wijziging in brief-uitleggen.js |
+| Browser: kluis, abonnementen, herinneringen, momenten-toeslag | lokaal | `idem` | niet uitgevoerd | bestanden niet geraakt, behalve gedeelde stijl en buddy.js |
+| Echte telefoon, Safari en schermlezer | lokaal | – | niet uitgevoerd | alleen Chromium |
+
 ## inhoud: bedragen, grenzen en rekenregels
 
 | Wat | Soort | Opdracht | Uitkomst | Toelichting |

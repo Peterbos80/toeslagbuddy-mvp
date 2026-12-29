@@ -13,6 +13,15 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 | Antwoord heet een concept, met open plekken gemarkeerd | Voorkomt dat iemand een brief met gaten verstuurt | public/js/brief-maken.js | aef3e62 |
 | Geen datum uit een brief in het webadres | De privacytekst klopt nu met de code | src/calc/brieflezer.js | aef3e62 |
 
+## Mijn Buddy en Helder
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Helder geeft in nood eerst hulp van mensen, zegt eerlijk dat hij iets niet weet en haalt een BSN uit beeld | Een bezoeker in nood kreeg een antwoord over toeslagen of overlijden | src/calc/helder-nood.js, src/calc/vraagbaak.js, public/js/helder.js, src/site/vraagbaak-index.js | 217c15e |
+| Helder vraagt bij samenwonen of jullie toeslagpartners zijn | De stille aanname gaf een verkeerd bedrag | src/calc/vraagbaak.js, src/calc/helder-gids.js | 217c15e |
+| Mijn Buddy begint met je eerste datum en drie stappen; uiterste datums blijven staan | Een nieuwe bezoeker zag niet wat het was, en datums verdwenen terwijl het nog kon | public/js/mijn-buddy.js, src/calc/buddy.js, build.js, src/site/stappen.js, src/site/ontwerp.css | cd7ca67 |
+| Datum uit BriefBuddy en antwoorden uit de Radar met één klik in Mijn Buddy; geen stil verlies van gegevens | Opnieuw invullen en stil overschrijven | public/js/buddy-opslag.js, public/js/brief-uitleggen.js, public/js/mijn-buddy.js | cd7ca67 |
+
 ## inhoud: bedragen, grenzen en rekenregels
 
 | Wat | Waarom | Bestanden | Commit |

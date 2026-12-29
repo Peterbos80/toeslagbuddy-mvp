@@ -4,6 +4,8 @@
 // de browser. Er wordt niets verstuurd en niets geteld over de inhoud.
 //
 // Nummers, gecontroleerd op 29 december 2026:
+// 113, gratis, anoniem, 24/7 rijksoverheid.nl, contactgids 'Stichting 113 Zelfmoordpreventie'
+// 0800-0113                 folder 'Algemene Folder 113 Zelfmoordpreventie' van 113.nl
 // 0800-2000 (Veilig Thuis)  rijksoverheid.nl, 'Wat moet ik doen bij huiselijk geweld?'
 // 0800-8115 (Geldfit)       rijksoverheid.nl, 'Schulden aanpakken'
 // 112                       rijksoverheid.nl, 'Alarmnummer 112'
@@ -24,7 +26,7 @@ export const NOOD = [
     ],
     kop: 'Praat nu met iemand',
     tekst: 'Wat naar dat het zo zwaar is. Denk jij, of iemand om je heen, aan zelfdoding? Bel dan 113. Je praat anoniem met iemand die luistert, dag en nacht.',
-    bellen: [['Bel 113', '113'], ['Bel gratis 0800-0113', '08000113']],
+    bellen: [['Bel gratis 113', '113'], ['Of bel 0800-0113', '08000113']],
     stappen: ['Is er nu direct gevaar? Bel 112.', 'Ben je liever niet alleen? Bel iemand die je vertrouwt, of je huisarts.'],
     slot: 'Spelen er ook geldzorgen? Die zijn op te lossen, samen met iemand. Geldfit helpt gratis: <a href="tel:08008115">0800 8115</a>. Dat kan ook later.',
   },
@@ -64,6 +66,7 @@ export const NOOD = [
     re: [
       /\b(huisuitzetting|uithuiszetting|ontruim\w*|huurachterstand|dakloos|dakloze|evict\w*|homeless)\b/,
       /\b(uit|kwijt)\b.{0,12}\b(mijn|me|mn|ons|onze) (huis|woning)\b.{0,12}\b(gezet|zetten|moet|moeten)\b|\b(ik|we|wij)\b.{0,25}\bhuis uit (gezet|moet|moeten)\b|\b(raak|raken|verlies|verliezen)\b.{0,12}\b(mijn|ons|onze) (huis|woning)\b/,
+      /\buit (het )?(huis|de woning) (gezet|gegooid|gestuurd)\b|\b(ik moet|we moeten|wij moeten)\b.{0,20}\b(huis|woning) uit\b/,
       /\b(sta|staan|slaap|slapen|kom|komen|beland|leef)\b.{0,20}\bop straat\b|\bop straat (sta|staan|gezet|slaap|slapen|kom|komen|beland|leven)\b|\bslaap in (mijn|de|me) auto\b|\bgeen (slaapplek|dak boven)\b/,
     ],
     kop: 'Je huis kwijt of bijna kwijt? Bel vandaag',
@@ -97,6 +100,7 @@ export const NOOD = [
       /\b(bankrekening|rekening)\b.{0,20}\b(leeggehaald|geblokkeerd|geplunderd|leeg)\b|\bbeslag\b.{0,20}\b(bankrekening|rekening|toeslag\w*|uitkering)\b/,
       /\b(overal|alleen maar|zoveel|zo veel|hoge|grote|enorme) schulden\b|\b(diep |tot over mijn oren )?in de schulden\b|\bschulden\b.{0,30}\b(weet het niet|geen uitweg|hopeloos|gek van|wakker)\b/,
       /\bgeen (geld|cent|rooie cent)\b.{0,15}\b(meer|over|voor (mijn |de )?(medicijnen|medicatie|dokter|huisarts|tandarts))\b|\bgin geld\b|\b(blut|platzak|zwart zaad|kan niet rondkomen|kom niet rond)\b|\bgeld is op\b/,
+      /\bga er ?aan onderdoor\b|\b(red|redden) (het|dit) (echt |financieel |gewoon )*niet meer\b/,
     ],
     kop: 'Je hoeft dit niet alleen op te lossen',
     tekst: 'Bij geldzorgen is er gratis hulp. Hoe eerder je belt, hoe meer er kan.',
