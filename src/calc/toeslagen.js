@@ -266,6 +266,7 @@ export function allesCheck(i) {
           personen,
           volwassenen,
           leeftijd: i.leeftijd,
+          aangepasteWoning: i.aangepasteWoning,
           aow,
           taal,
           jaar,

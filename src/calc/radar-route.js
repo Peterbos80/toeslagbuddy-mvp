@@ -19,7 +19,7 @@ export function uitSnelcheck(a) {
 
 /** Van een rekenhulp. d = de gelezen velden uit app.js. Wat een formulier niet vraagt, weten we niet. */
 export function uitRekenhulp(calc, d) {
-  const uit = { van: calc, partner: null, leeftijd: null, wonen: null, kaleHuur: null, medebewoners: 0, inkomenMedebewoners: null, aantal: null, kinderen: [], opvang: null, opvangUren: null, inkomen: null, spaargeld: null, speelt: [], krijgt: d.voorschot > 0 && TOESLAGEN.includes(calc) ? [calc] : null };
+  const uit = { van: calc, partner: null, leeftijd: null, wonen: null, kaleHuur: null, aangepast: !!d.aangepasteWoning, medebewoners: 0, inkomenMedebewoners: null, aantal: null, kinderen: [], opvang: null, opvangUren: null, inkomen: null, spaargeld: null, speelt: [], krijgt: d.voorschot > 0 && TOESLAGEN.includes(calc) ? [calc] : null };
   const weet = new Set();
   const heeft = (...x) => x.forEach((v) => weet.add(v));
   // Alleen als er één volwassene is, is het inkomen van het hele huishouden ook jouw inkomen
@@ -74,6 +74,7 @@ export function weetAl(a, weet, eur) {
   if (heeft.has('partner')) r.push(a.partner ? 'met een toeslagpartner' : 'geen toeslagpartner');
   if (heeft.has('leeftijd') && a.leeftijd) r.push(`${a.leeftijd} jaar`);
   if (heeft.has('wonen') && a.wonen === 'huur') r.push(heeft.has('huur') && a.kaleHuur ? `huurwoning van ${eur(a.kaleHuur)} per maand` : 'huurwoning');
+  if (a.aangepast) r.push('aangepaste woning');
   if (heeft.has('aantal')) r.push(!a.aantal ? 'geen kinderen onder de 18' : a.aantal === 1 ? '1 kind' : `${a.aantal} kinderen`);
   if (heeft.has('inkomen') && a.inkomen !== null) r.push(`inkomen ${eur(a.inkomen)} per jaar`);
   if (heeft.has('spaargeld')) r.push({ laag: 'weinig of geen spaargeld', midden: 'spaargeld boven de grens voor huurtoeslag', hoog: 'spaargeld boven de grens' }[a.spaargeld]);
@@ -92,6 +93,7 @@ export function naarRekenhulp(id, a) {
   if (metPartner && a.partner !== null) zet('partner', a.partner ? 'ja' : 'nee');
   if (calc === 'huurtoeslag') {
     const volwassenen = 1 + (a.partner ? 1 : 0) + (a.medebewoners || 0);
+    if (a.aangepast) v.push(['aangepasteWoning', 'ja']);
     zet('kaleHuur', a.kaleHuur); zet('volwassenen', volwassenen); zet('personen', volwassenen + kinderen.length);
     if (a.inkomen !== null) zet('inkomen', a.inkomen + (a.inkomenMedebewoners || 0));
   } else if (calc !== 'kinderbijslag') zet('inkomen', a.inkomen);

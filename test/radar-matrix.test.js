@@ -135,6 +135,9 @@ test('wat een rekenhulp niet vraagt, vult de Radar niet stil in', () => {
   const een = uitRekenhulp('huurtoeslag', { partner: false, volwassenen: 1, personen: 2, inkomen: 21000, kaleHuur: 650, vermogen: 0 });
   assert.deepEqual([een.partner, een.inkomen, een.aantal], [false, 21000, 1]);
   assert.equal(een.weet.includes('leeftijden'), false);
+  // Een aangepaste woning vinkte je daar aan: dat telt in de Radar mee, dus hetzelfde bedrag
+  const d = { jaar: JAAR, partner: false, volwassenen: 1, personen: 1, inkomen: 22000, kaleHuur: 900, vermogen: 0, leeftijd: 45, aangepasteWoning: true };
+  assert.equal(bedrag(radar(uitRekenhulp('huurtoeslag', d), { nu: NU, jaar: JAAR }), 'huurtoeslag'), huurtoeslag(d).perMaand);
   // Kinderopvangtoeslag: samen inkomen, maar geen vraag naar een partner. Kinderbijslag: geen inkomen.
   assert.equal(uitRekenhulp('kinderopvangtoeslag', { partner: false, inkomen: 70000, opvang: [{ uren: 80 }] }).weet.includes('partner'), false);
   const kb = uitRekenhulp('kinderbijslag', { partner: false, inkomen: 0, kinderen: [4] });

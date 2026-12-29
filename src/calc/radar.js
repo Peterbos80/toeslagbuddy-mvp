@@ -127,6 +127,7 @@ export function schoonAntwoorden(a = {}) {
     leeftijd: n(a.leeftijd) !== null && a.leeftijd <= 120 ? Math.round(n(a.leeftijd)) : null,
     wonen: kies(a.wonen, ['huur', 'kamer', 'koop', 'anders']),
     kaleHuur: n(a.kaleHuur),
+    aangepast: a.aangepast === true, // woning aangepast om een handicap; komt mee van de huurtoeslaghulp
     medebewoners: Math.min(10, Math.round(n(a.medebewoners) || 0)),
     inkomenMedebewoners: n(a.inkomenMedebewoners),
     kinderen: (Array.isArray(a.kinderen) ? a.kinderen : []).map(n).filter((x) => x !== null && x < 18).map(Math.round).slice(0, 12),
@@ -148,7 +149,7 @@ function reken(a, jaar) {
   return allesCheck({
     partner: !!a.partner, leeftijd: a.leeftijd ?? 30, aow: (a.leeftijd || 0) >= AOW_LEEFTIJD,
     inkomen: a.inkomen, vermogen: spaarKeuzes(!!a.partner, jaar).waarde[a.spaargeld || 'laag'],
-    huurt: a.wonen === 'huur' && a.kaleHuur > 0, kaleHuur: a.kaleHuur || 0, medebewoners: a.medebewoners, inkomenMedebewoners: a.inkomenMedebewoners || 0,
+    aangepasteWoning: a.aangepast, huurt: a.wonen === 'huur' && a.kaleHuur > 0, kaleHuur: a.kaleHuur || 0, medebewoners: a.medebewoners, inkomenMedebewoners: a.inkomenMedebewoners || 0,
     kinderen: a.kinderen, opvang, jaar,
   });
 }

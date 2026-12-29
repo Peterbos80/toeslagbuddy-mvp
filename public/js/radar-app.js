@@ -47,6 +47,7 @@ if (app) {
   let aanvullen = false; // kort, maar dan om iets in te vullen wat nog ontbrak
   let weet = new Set(); // vragen die we overslaan, omdat je het antwoord net al gaf
   let klasse = null; // inkomensgroep uit de Snelcheck
+  let aangepast = false; // aangepaste woning, aangevinkt bij de huurtoeslaghulp
 
   const radio = (naam) => form.querySelector(`[name=${naam}]:checked`)?.value ?? null;
   const vinkjes = (naam) => alle(`[name=${naam}]:checked`, form).map((x) => x.value);
@@ -59,7 +60,7 @@ if (app) {
     const krijgt = vinkjes('krijgt');
     const wonen = radio('wonen');
     return schoonAntwoorden({
-      partner: jn(radio('partner')), leeftijd: bedrag('leeftijd'), wonen,
+      partner: jn(radio('partner')), leeftijd: bedrag('leeftijd'), wonen, aangepast: aangepast && wonen === 'huur',
       kaleHuur: wonen === 'huur' ? bedrag('kaleHuur') : null, medebewoners: wonen === 'huur' ? bedrag('medebewoners') : 0, inkomenMedebewoners: wonen === 'huur' ? bedrag('inkomenMedebewoners') : null,
       kinderen: alle('[data-leeftijden] input').map((x) => getal(x.value) ?? 8), geschat: alle('[data-leeftijden] input').flatMap((x, i) => (getal(x.value) === null ? [i] : [])), aantal: bedragVan(radio('aantal')), opvang: jn(radio('opvang')), opvangUren: bedrag('opvangUren'),
       inkomen: perJaar(), spaargeld: radio('spaargeld'), speelt: vinkjes('speelt'), krijgt: krijgt.length ? krijgt.filter((x) => x !== 'geen') : null, gemeente,
@@ -377,6 +378,7 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
   function vul(a) {
     const kies = (naam, w) => { const x = w === null || w === undefined ? null : form.querySelector(`[name=${naam}][value="${w}"]`); if (x) x.checked = true; };
     const zet = (naam, w) => { if (w !== null && w !== undefined && w !== 0) form.elements[naam].value = String(w).replace('.', ','); };
+    aangepast = a.aangepast;
     kies('partner', a.partner === null ? null : a.partner ? 'ja' : 'nee');
     zet('leeftijd', a.leeftijd); kies('wonen', a.wonen); zet('kaleHuur', a.kaleHuur); zet('medebewoners', a.medebewoners); zet('inkomenMedebewoners', a.inkomenMedebewoners);
     kies('aantal', a.kinderen.length ? Math.min(8, a.kinderen.length) : a.aantal);
