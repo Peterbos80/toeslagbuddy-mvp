@@ -1,5 +1,6 @@
 // Snelcheck "Kan ik recht hebben?" op de startpagina. Werkt live bij elke keuze;
-// "Reken precies uit" vult de volledige check alvast in en springt ernaartoe.
+// Daarna gaat de ToeslagenRadar verder met je antwoorden; wie alleen de bedragen wil, springt
+// naar de rekenhulp op dezelfde pagina, die dan ook alvast is ingevuld.
 import { snelcheck } from './snelcheck-motor.js';
 import { teksten, paginaTaal } from './i18n.js';
 
@@ -41,11 +42,12 @@ if (blok) {
     }
     const lijst = snelcheck({ ...a, partner: a.partner === 'ja', klasse: Number(a.klasse) });
     window.tbMeet?.('snelcheck-klaar');
+    if (!route && !widget && paginaTaal() === 'nl') { route = import('./radar-route.js'); route.catch(() => {}); }
     uit.innerHTML = `<h3>${T.uitkomstKop}</h3>
 <ul class="sc-lijst">${lijst.map((r) => `<li class="sc-${r.kans}"><a href="${naar(T.urls[r.id])}"${doel}><span class="sc-naam">${T.namen[r.id]}</span><span class="sc-kans">${T.kans[r.kans]}</span>${nieuw}</a></li>`).join('')}</ul>
-${paginaTaal() === 'nl' ? `<p><a class="knop" href="${naar('/toeslagenradar/')}"${doel} data-sc-radar>Zoek alles op waar je recht op hebt →${nieuw}</a></p>
-<p class="sc-radar"><a href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>Of reken alleen je toeslagen uit${nieuw}</a></p>` : `<p><a class="knop" href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>${T.verder} →${nieuw}</a></p>`}
-<p class="sc-voet">${T.voet}</p>`;
+${paginaTaal() === 'nl' ? `<p><a class="knop" href="${naar('/toeslagenradar/')}"${doel} data-sc-radar>${T.radarKnop} →${nieuw}</a></p>
+<p class="sc-radar"><a href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>${T.alleenBedrag}${nieuw}</a></p>` : `<p><a class="knop" href="${widget ? naar('/#check') : '#check'}"${doel} data-sc-verder>${T.verder} →${nieuw}</a></p>`}
+<p class="sc-voet">${paginaTaal() === 'nl' ? (widget ? T.voetWidget : T.voetRadar) : T.voet}</p>`;
   };
 
   // De volledige check alvast invullen met wat we al weten
@@ -71,11 +73,14 @@ ${paginaTaal() === 'nl' ? `<p><a class="knop" href="${naar('/toeslagenradar/')}"
   };
 
   form.addEventListener('change', toon);
-  uit.addEventListener('click', (e) => {
+  let route = null; // pas laden als er een uitkomst staat
+  uit.addEventListener('click', async (e) => {
     if (e.target.closest('[data-sc-verder]')) vulIn();
     if (e.target.closest('[data-sc-radar]') && !widget) {
+      e.preventDefault();
       const a = antwoorden();
-      try { sessionStorage.setItem('tb-radar-mee', JSON.stringify({ partner: a.partner === 'ja', wonen: a.huurt ? 'huur' : null, kinderen: a.kinderen ? [8] : [], opvang: a.opvang || null })); } catch { /* opslag uit */ }
+      try { sessionStorage.setItem('tb-radar-mee', JSON.stringify((await (route || import('./radar-route.js'))).uitSnelcheck(a))); } catch { /* opslag uit */ }
+      location.href = '/toeslagenradar/';
     }
   });
   toon();

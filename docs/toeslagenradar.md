@@ -33,12 +33,26 @@ Mist iemand er één, dan mist hij er vaak meer. De onderzoekers raden aan om me
 
 De Radar belooft nooit dat je recht hebt. In de Radar staan geen partnerlinks; partners hebben geen invloed op de uitslag. Er is geen BSN nodig en er gaat niets naar een server.
 
+## 2b. Eén route langs vier checks (29 december 2026)
+
+| Check | Wat vul je in | Wat krijg je | Daarna |
+|---|---|---|---|
+| Snelcheck (startpagina) | drie vragen, niets typen | of je kans maakt op een toeslag | de Radar gaat verder met je antwoorden |
+| **ToeslagenRadar** | zes korte stappen, wat al bekend is wordt overgeslagen | alles wat bij je past, met bedrag, uitleg en waar je aanvraagt | aanvragen, of precies narekenen |
+| Toeslagen narekenen (`/#check` en de losse rekenhulpen) | precieze bedragen | het bedrag per toeslag, ook voor vorig jaar | aanvragen, of verder in de Radar |
+| Kansencheck (`/kansen/`) | alleen aanvinken | een lijst zonder bedragen | de Radar neemt je keuzes over |
+
+- Wat er meegaat, staat op één plek: `src/calc/radar-route.js`. Alleen in dit tabblad, alleen na een klik, nooit in het adres.
+- Wat een rekenhulp niet vroeg, vult de Radar niet stil in. Zo is het inkomen bij de huurtoeslag van het hele huishouden; met twee volwassenen vraagt de Radar dan opnieuw naar partner en inkomen.
+- `test/radar-matrix.test.js` legt 34 situaties vast waarin Radar, Snelcheck, Kansencheck en rekenhulpen hetzelfde moeten zeggen.
+- Elke regel zegt: waarom jij, wat we nog niet weten of de voorwaarde, hoe je het regelt, wat je nodig hebt, wanneer je opnieuw kijkt en de officiële aanvraagpagina.
+
 ## 3. Uitvoeringsplan
 
 | Fase | Wat | Klaar als | Stand |
 |---|---|---|---|
 | 1 | Controle van alles wat er al is | geen dubbele functie | ✅ |
-| 2 | Eén intake met zes vragen, zelfde rekenmotor | uitkomst gelijk aan de losse rekenhulpen (`test/radar.test.js`) | ✅ live |
+| 2 | Eén intake in zes korte stappen, zelfde rekenmotor | uitkomst gelijk aan de losse rekenhulpen (`test/radar.test.js`) | ✅ live |
 | 3 | Uitslag met bedrag, zekerheid, volgende stap en officiële link | elke regel heeft een volgende stap | ✅ live |
 | 3b | Bedrag en inkomensgrens van je gemeente | uit de officiële regel gelezen, twijfel wordt weggelaten | ✅ live |
 | 4 | Pagina's per zoekvraag die naar de Radar leiden | zie hieronder | ✅ live |

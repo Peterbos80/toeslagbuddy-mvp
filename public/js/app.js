@@ -18,9 +18,9 @@ const kotVan = (jaar) => kinderopvangParams(jaar) || KINDEROPVANGTOESLAG;
 import { zzpCheck, herinneringIcs } from './zzp.js';
 import { uitlegBijResultaat } from './persona.js';
 import { CONFIG } from './config.js';
-import { valideer } from './validatie.js';
+import { valideer, leesGetal } from './validatie.js';
 import { jaarstrook } from './jaarstrook.js';
-import { grenzen } from './vermogenscheck.js';
+import { AANVRAAG } from './aanvraag.js';
 import { teksten, paginaTaal } from './i18n.js';
 
 // Taal uit <html lang>; alle teksten van de uitkomst komen uit src/i18n (app)
@@ -30,14 +30,7 @@ const euro = (n, d = 0) => euroTaal(n, d, TAAL);
 // Partnerlinks zijn Nederlandse aanbieders: alleen op Nederlandse pagina's
 const PARTNERS = TAAL === 'nl' ? CONFIG.partners || {} : {};
 
-const getal = (v) => {
-  if (v === null || v === undefined) return 0;
-  const s = String(v).trim().replace(/\s|€/g, '');
-  // "25.000" en "25000,50" en "25,000" allemaal goed lezen
-  const schoon = /,\d{1,2}$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(/[.,](?=\d{3}(\D|$))/g, '');
-  const n = Number(schoon);
-  return Number.isFinite(n) ? n : 0;
-};
+const getal = (v) => leesGetal(v) || 0; // de invoercontrole heeft onleesbare bedragen er dan al uit gehaald
 
 function lees(form) {
   const fd = new FormData(form);
@@ -64,7 +57,7 @@ function lees(form) {
     personen: getal(d.personen) || 1,
     volwassenen: getal(d.volwassenen) || 1,
     leeftijd: d.leeftijd ? getal(d.leeftijd) : undefined,
-    aow: ja('aow'),
+    aow: ja('aow') || getal(d.leeftijd) >= 67, // vinkje vergeten? De leeftijd zegt het ook
     aangepasteWoning: ja('aangepasteWoning'),
     huurt: ja('huurt'),
     medebewoners: getal(d.medebewoners),
@@ -138,24 +131,9 @@ const NAAR_RADAR = ['zorgtoeslag', 'huurtoeslag', 'kindgebondenBudget', 'kindero
 function radarBlok(calc) {
   if (TAAL !== 'nl' || !NAAR_RADAR.includes(calc)) return '';
   return `<section class="naar-radar" aria-labelledby="nr-kop"><h3 id="nr-kop">Er kan nog meer bij je passen</h3>
-<p>De ToeslagenRadar zoekt verder met wat je net invulde: hulp bij je energierekening, geld van je gemeente en subsidies.</p>
+<p>De ToeslagenRadar gaat verder met wat je net invulde. Hij zoekt ook je andere toeslagen, hulp bij je energierekening en geld van je gemeente.</p>
 <p><a class="knop" href="/toeslagenradar/" data-naar-radar>Zoek verder in de Radar</a></p></section>`;
 }
-function voorRadar(calc, d) {
-  const v = Number(d.vermogen) || 0;
-  const x = grenzen();
-  const g = [x.huurtoeslag, x.zorgtoeslag].map((y) => y[d.partner ? 'partner' : 'alleen']);
-  return {
-    partner: typeof d.partner === 'boolean' && calc !== 'huurtoeslag' ? d.partner : null,
-    leeftijd: d.leeftijd || (d.aow ? 67 : null),
-    wonen: d.huurt || calc === 'huurtoeslag' ? 'huur' : null,
-    kaleHuur: d.kaleHuur || null, medebewoners: d.medebewoners || 0, inkomenMedebewoners: d.inkomenMedebewoners || null,
-    kinderen: d.kinderen || [], opvang: d.gebruiktOpvang ?? (calc === 'kinderopvangtoeslag' ? true : null), opvangUren: d.opvang?.[0]?.uren || null,
-    inkomen: d.inkomen ?? null, spaargeld: d.vermogen === undefined ? null : v <= g[0] ? 'laag' : v <= g[1] ? 'midden' : 'hoog',
-    krijgt: d.voorschot > 0 && NAAR_RADAR.slice(0, 4).includes(calc) ? [calc] : null,
-  };
-}
-
 // Bij een uitkomst komt vaak de volgende vraag; Helder begint daar meteen mee
 function helderBlok() {
   return `<div class="helder-verder"><img src="/img/helder.svg" alt="" width="44" height="44"><div><p><strong>Nog een vraag bij deze uitkomst?</strong> Helder rekent met je mee.</p>
@@ -231,7 +209,9 @@ const RUW = {
   toetsingsinkomen: () => ({}),
 };
 
+// De knop gaat naar de officiële pagina van precies deze toeslag
 const aanvragen = T.aanvragen;
+const aanvragenBij = (calc) => (TAAL === 'nl' && AANVRAAG[calc] ? aanvragen.replace('https://www.toeslagen.nl', AANVRAAG[calc][1]).replace('Vraag aan in Mijn toeslagen', AANVRAAG[calc][0]) : aanvragen);
 
 // Voorschotcheck: wat je nu krijgt tegenover wat je volgens de berekening krijgt.
 // Te hoog voorschot = later terugbetalen; te laag = geld laten liggen.
@@ -339,7 +319,7 @@ ${balk(T.voorschotNu, d.voorschot, 'nu')}${balk(T.voorschotVerwacht, verwacht, '
 const reken = {
   zorgtoeslag(d) {
     const r = zorgtoeslag(d);
-    return kaart(NAMEN.zorgtoeslag[0], r, r.recht ? aanvragen : '');
+    return kaart(NAMEN.zorgtoeslag[0], r, r.recht ? aanvragenBij('zorgtoeslag') : '');
   },
   huurtoeslag(d) {
     const r = huurtoeslag(huurInvoer(d));
@@ -348,14 +328,14 @@ const reken = {
       extra = `<ul class="uitleg"><li>${T.rekenhuur}: ${euro(r.rekenhuur, 2)}${r.huurBovenGrens ? T.bovenGrens : ''}</li>
 <li>${T.basishuur}: ${euro(r.basishuur, 2)}</li>
 <li>${T.maxHuur}: ${euro(r.maximaalPerMaand, 2)}</li>
-<li>${T.minderInkomen}: ${euro(r.verminderingPerMaand, 2)}</li></ul>${aanvragen}`;
+<li>${T.minderInkomen}: ${euro(r.verminderingPerMaand, 2)}</li></ul>${aanvragenBij('huurtoeslag')}`;
     }
     return kaart(NAMEN.huurtoeslag[0], r, extra);
   },
   kindgebondenBudget(d) {
     const r = kindgebondenBudget(d);
     const extra = r.recht
-      ? `<p class="subtiel">${T.kgbUitleg(euro(r.maximum), euro(r.vermindering))}</p>`
+      ? `<p class="subtiel">${T.kgbUitleg(euro(r.maximum), euro(r.vermindering))}</p>${TAAL === 'nl' ? aanvragenBij('kindgebondenBudget') : ''}`
       : '';
     return kaart(NAMEN.kindgebondenBudget[0], r, extra);
   },
@@ -368,7 +348,7 @@ const reken = {
           (k, i) =>
             `<li>${T.kotRegel(i + 1, T.soortNaam[k.soort], Math.round(k.percentage * 1000) / 10, euro(k.vergoedbaar, 2), k.uren, euro(k.toeslagPerMaand, 2))}${k.uurprijs > k.vergoedbaar ? T.kotBoven(euro(kotVan(r.jaar).maxUurprijs[k.soort], 2)) : ''}</li>`,
         )
-        .join('')}</ul><p>${T.kotEigen(euro(r.eigenBijdragePerMaand, 2))}</p>${aanvragen}`;
+        .join('')}</ul><p>${T.kotEigen(euro(r.eigenBijdragePerMaand, 2))}</p>${aanvragenBij('kinderopvangtoeslag')}`;
     }
     return kaart(NAMEN.kinderopvangtoeslag[0], r, extra);
   },
@@ -499,9 +479,17 @@ function render(form, { focus = false } = {}) {
   }
   uit.innerHTML = reken[calc](d) + voorschotBlok(calc, d) + meerOverhouden(calc, d, perMaandVan(calc, d)) + radarBlok(calc) + jaarstrookBlok(calc, d) + (TAAL === 'nl' ? helderBlok() : '') + partnerBlokken(calc) + (calc === 'toetsingsinkomen' ? '' : deelBlok());
   // Persoonlijke uitleg door een persona, direct onder de eerste uitkomst
-  uit.querySelector('[data-naar-radar]')?.addEventListener('click', () => {
-    try { sessionStorage.setItem('tb-radar-mee', JSON.stringify(voorRadar(calc, d))); } catch { /* opslag uit: dan begint de Radar leeg */ }
-  });
+  // Pas geladen als de knop er staat: de Engelse pagina's hebben dit niet nodig
+  const naarRadar = uit.querySelector('[data-naar-radar]');
+  if (naarRadar) {
+    const route = import('./radar-route.js');
+    route.catch(() => {});
+    naarRadar.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try { sessionStorage.setItem('tb-radar-mee', JSON.stringify((await route).uitRekenhulp(calc, d))); } catch { /* opslag uit: dan begint de Radar leeg */ }
+      location.href = naarRadar.href;
+    });
+  }
   const eerste = uit.querySelector('.resultaat');
   if (eerste && RUW[calc]) {
     const blok = document.createElement('div');
@@ -648,7 +636,16 @@ document.querySelectorAll('form[data-calc]').forEach((form) => {
   form.querySelectorAll('[data-opvang]').forEach(opvangWidget);
   toonBij(form);
   // Inkomen meenemen vanuit de toetsingsinkomen-hulp
-  const vooraf = new URLSearchParams(location.search).get('inkomen');
+  // Dat gaat via dit tabblad, niet via het adres: je inkomen hoort niet in je browsergeschiedenis
+  let vooraf = null;
+  try { vooraf = sessionStorage.getItem('tb-inkomen'); } catch { /* opslag uit */ }
+  const zoek = new URLSearchParams(location.search);
+  if (zoek.has('inkomen')) { // een oude link
+    vooraf = vooraf || zoek.get('inkomen').replace(/[^\d.,]/g, '');
+    zoek.delete('inkomen');
+    history.replaceState(history.state, '', `${location.pathname}${zoek.toString() ? `?${zoek}` : ''}${location.hash}`);
+  }
+  try { sessionStorage.removeItem('tb-inkomen'); } catch { /* opslag uit */ }
   const inkomenVeld = form.querySelector('[name=inkomen]');
   if (vooraf && inkomenVeld) inkomenVeld.value = vooraf;
 
@@ -676,6 +673,7 @@ document.querySelectorAll('form[data-calc]').forEach((form) => {
           for (const el of form.querySelectorAll(`[name="${CSS.escape(naam)}"]`)) {
             if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === waarde;
             else el.value = waarde;
+            el.dispatchEvent(new Event('input', { bubbles: true })); // aantal kinderen luistert naar 'input'
             el.dispatchEvent(new Event('change', { bubbles: true }));
           }
         }
@@ -720,6 +718,7 @@ document.addEventListener('click', (e) => {
   const naarCheck = e.target.closest('[data-inkomen]');
   if (naarCheck) {
     e.preventDefault();
-    location.href = `${teksten(TAAL).home}?inkomen=${naarCheck.dataset.inkomen}#check`;
+    try { sessionStorage.setItem('tb-inkomen', naarCheck.dataset.inkomen); } catch { /* opslag uit: dan vul je het zelf in */ }
+    location.href = `${teksten(TAAL).home}#check`;
   }
 });

@@ -9,6 +9,7 @@
 // Alle bedragen komen uit src/calc/*.js, met de officiële bron erbij.
 import { icoon, partnerBlok } from './layout.js';
 import { tabel } from './tabellen.js';
+import { welkeCheck } from './radar-pages.js';
 import { euro } from '../calc/toeslagen.js';
 import { impact } from '../calc/impact.js';
 import { SITUATIES, KANSEN } from '../calc/kansen.js';
@@ -55,16 +56,19 @@ export const kansenPaginas = [
     title: 'Waar heb ik recht op? Toeslagen, energie en gemeente',
     description: 'Vink je situatie aan en zie waar je misschien recht op hebt: toeslagen, Noodfonds Energie, subsidie en regelingen van je gemeente. Gratis, zonder account.',
     h1: 'Waar maak jij kans op?',
-    intro: 'Vink aan wat bij jou past. Je ziet meteen je persoonlijke lijst: toeslagen, hulp bij energie, geld van je gemeente en subsidies. Met de datum en wat je moet doen.',
+    intro: 'Vink aan wat bij jou past. Je ziet meteen een lijst met regelingen om na te kijken, zonder dat je een bedrag invult.',
     script: ['kansen-app.js'],
+    css: 'radar',
     body: ({ nu = new Date() } = {}) => `
 <section class="helder-blok" data-kansen aria-labelledby="kan-kop">
 <h2 id="kan-kop">Wat past bij jou?</h2>
-<p>Kies er zoveel als je wilt. ${PRIVE} Wil je ook de bedragen zien? Doe dan de <a href="/toeslagenradar/">ToeslagenRadar</a>.</p>
+<p>Kies er zoveel als je wilt. ${PRIVE} Wil je ook de bedragen zien? Ga daarna verder in de <a href="/toeslagenradar/">ToeslagenRadar</a>.</p>
 <div class="filter-chips" role="group" aria-label="Kies je situatie">${Object.entries(SITUATIES).map(([k, t]) => `<button type="button" class="chip" data-situatie="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
 <p class="kan-teller" data-kansen-teller role="status">Kies hierboven wat bij jou past.</p>
 <div data-kansen-uit></div>
 </section>
+<!--na-hulp-->
+${welkeCheck('kansen')}
 <h2>Alle kansen op een rij</h2>
 <h3>Geld erbij</h3>
 <ul>${kansLijst(KANSEN.filter((k) => k.soort === 'erbij' && (!k.tot || k.tot >= nu.toISOString().slice(0, 10))))}</ul>

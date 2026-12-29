@@ -1,6 +1,7 @@
 // Kansencheck: situatie aanvinken → persoonlijke lijst. Niets wordt bewaard of verstuurd.
 import { kansenVoor } from './kansen.js';
 import { esc, tel, kopieer } from './hulp-gedeeld.js';
+import { kansenNaarRadar } from './radar-route.js';
 
 const app = document.querySelector('[data-kansen]');
 if (app) {
@@ -18,6 +19,7 @@ if (app) {
     const lijst = kansenVoor(gekozen);
     teller.innerHTML = `<strong>${lijst.length} ${lijst.length === 1 ? 'kans' : 'kansen'}</strong> voor jouw situatie`;
     uit.innerHTML = `${Object.entries(KOP).map(([s, kop]) => { const l = lijst.filter((k) => k.soort === s); return l.length ? `<h3>${kop}</h3><ul class="kansen-raster">${l.map(kaart).join('')}</ul>` : ''; }).join('')}
+<div class="naar-radar"><h3>Wil je weten hoeveel het is?</h3><p>De ToeslagenRadar gaat verder met je keuzes, rekent je toeslagen uit en laat zien waar je alles aanvraagt.</p><p><a class="knop" href="${kansenNaarRadar(gekozen)}">Zie de bedragen in de Radar</a></p></div>
 <p class="bh-acties"><button type="button" class="knop-licht" data-lijst>Kopieer mijn lijst</button></p>`;
     kopieer(uit.querySelector('[data-lijst]'), () => `Mijn kansen volgens ToeslagBuddy\n\n${lijst.map((k) => `- ${k.naam}: ${k.wat}${wanneer(k) ? ` (${wanneer(k)})` : ''}\n  https://www.toeslagbuddy.nl${k.url}`).join('\n')}\n`);
     if (!geteld) { geteld = true; tel('kansencheck', 'Kansencheck'); }
