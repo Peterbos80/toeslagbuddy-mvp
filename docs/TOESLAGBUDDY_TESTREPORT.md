@@ -4,6 +4,17 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 
 Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand of met een los script), **productie (alleen lezen)** en **extern** (bij een officiële bron of dienst nagekeken).
 
+## inhoud: bedragen, grenzen en rekenregels
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests, inclusief behoud | automatisch | `node --test --test-concurrency=2 test/*.test.js` | geslaagd | 665 van 665 |
+| Alle unittests met de klok op 1 januari 2027 | automatisch | `TB_KLOK=2027-01-01T08:00:00Z node --import ./scripts/klok.mjs --test test/*.test.js` | geslaagd | 665 van 665, op de gewone bouw |
+| Bouwen met de klok op 1 januari 2027 en zoeken naar verouderde zinnen | lokaal | `TB_KLOK=2027-01-01T08:00:00Z node --import ./scripts/klok.mjs build.js` | geslaagd | Toeslagpagina's kloppen; zie INH-14 voor overstappen |
+| Browsertests huurtoeslag, vermogenscheck, Engels, Radar en site | automatisch | `node --test --test-concurrency=1 test/e2e/{huurtoeslag-vermogen,vermogenscheck,en,radar,site}.e2e.js` | geslaagd | 49 van 49 |
+| Browsertests inkomensschuif en momenten | automatisch | `node --test test/e2e/{inkomensschuif,momenten-toeslag}.e2e.js` | geslaagd | 5 van 5, gedraaid voor de laatste kleine wijziging in app.js |
+| Overige browsertests en de live site | automatisch | – | niet uitgevoerd | Buiten dit onderdeel |
+
 ## Planning van de masterprompt
 
 | Wat | Soort | Opdracht | Uitkomst | Toelichting |

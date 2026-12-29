@@ -6,3 +6,5 @@ Open zwakke plekken in de beveiliging staan hier bewust niet: de repository is o
 
 | Risico | Kans | Gevolg | Maatregel | Status | Onderdeel |
 |---|---|---|---|---|---|
+| Kinderbijslag 2027 verschijnt en wordt niet overgenomen | middel | laag | Bij de uitkomst staat welk jaar is gebruikt | open | inhoud: bedragen, grenzen en rekenregels |
+| Los huurtoeslagformulier vraagt niet naar een toeslagpartner | middel | middel | Melding bij de uitkomst zodra het verschil maakt | beheerst | inhoud: bedragen, grenzen en rekenregels |

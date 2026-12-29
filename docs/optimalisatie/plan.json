@@ -119,9 +119,10 @@
    "afhankelijkheden": "",
    "risico": "hoog",
    "acceptatie": "Tabel met bron en datum per bedrag; rekenhulpen kloppen met de officiële tabellen; de site klopt ook op 1 januari 2027",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/feiten-toeslagen.test.js, test/e2e/huurtoeslag-vermogen.e2e.js",
+   "status": "TESTING",
+   "reden": "Nagekeken en verbeterd (zie INH-punten); wat nog wacht op een bron staat daar apart. Volledige browsertest volgt",
+   "commit": "ca928e1"
   },
   {
    "id": "PLAN-01b",
@@ -135,8 +136,8 @@
    "risico": "hoog",
    "acceptatie": "Tabel met bewering, soort, bron en datum; wat te stellig is, is aangepast",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 2"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-02",

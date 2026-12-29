@@ -267,18 +267,17 @@
    "batch": 1,
    "onderdeel": "overstappen",
    "probleem": "/zorgverzekering-overstappen/ en /besparen/ zeggen na 1 januari 2027 nog ‘Overstappen kan tot en met 31 december 2026’.",
-   "oplossing": "Datumafhankelijk maken; de regel voor zelf opzeggen (tot en met 31 januari) laten staan.",
+   "oplossing": "Het jaartal komt uit de datum van de dagelijkse bouw",
    "bestanden": [
-    "src/site/pages.js"
+    "src/site/pages.js",
+    "src/site/stappen.js"
    ],
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Klopt met de klok op 1 januari 2027.",
    "tests": "",
-   "status": "OPEN",
-   "bewijs": "",
-   "reden": "Hoort niet bij de toeslagbedragen; niet aangeraakt.",
-   "voor": "aanvullend"
+   "status": "DONE",
+   "bewijs": "Site gebouwd met de klok op 2 januari 2027: overal 31 december 2027"
   },
   {
    "id": "INH-15",
@@ -311,7 +310,7 @@
    ],
    "afhankelijkheden": "",
    "risico": "laag",
-   "acceptatie": "",
+   "acceptatie": "Vraag naar de toeslagpartner staat in het losse formulier, of een bewuste keuze om dat niet te doen",
    "tests": "",
    "status": "DEFERRED",
    "bewijs": "",

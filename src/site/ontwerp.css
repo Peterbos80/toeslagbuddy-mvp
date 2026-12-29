@@ -1767,49 +1767,6 @@ table.overzicht tr.nee .ico { color: var(--zacht); }
 .grenzen.een { grid-template-columns: 1fr; margin-bottom: 28px; } .grenzen.een ul { margin: 0; } .gr-naam { font-weight: 600; }
 .bu-luister:has([hidden]) { display: none; }
 
-/* ── Startpagina: twee ingangen boven de Snelcheck, en daaronder te zien hoe het werkt ── */
-.ingangen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ingangen a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 16px; font-family: var(--font-kop); font-size: 1.25rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; color: var(--merk-donker); background: var(--merk-licht); border: 1px solid var(--lijn); border-bottom: 0; border-radius: var(--radius-l) var(--radius-l) 0 0; }
-.ingangen a.nu { color: var(--tekst); background: var(--vlak); }
-.ingangen a:not(.nu):hover { text-decoration: underline; }
-.ingangen + .snelcheck { border-top: 0; border-radius: 0 0 var(--radius-l) var(--radius-l); }
-.zo-werkt { margin: clamp(56px, 7vw, 88px) 0 0; }
-.zo-werkt h2 { margin: 0 0 24px; }
-.zo-werkt ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; counter-reset: zw; }
-.zo-werkt li { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 16px; align-items: center; counter-increment: zw; }
-.zo-werkt h3 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.25; }
-.zo-werkt h3::before { content: counter(zw) '. '; color: var(--merk-donker); }
-.zo-werkt li p { margin: 0; color: var(--zacht); }
-.zw-beeld { display: grid; align-content: center; gap: 6px; height: 128px; padding: 10px; overflow: hidden; border-radius: var(--radius); background: var(--lucht); font-size: .8rem; line-height: 1.25; }
-.zw-beeld > b { font-size: .875rem; }
-.zw-keuze { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.zw-keuze span { padding: 6px 10px; border-radius: var(--radius-s); border: 1px solid var(--lijn-sterk); background: var(--vlak); font-weight: 600; }
-.zw-keuze .aan { border: 2px solid var(--merk); background: var(--merk-licht); color: var(--merk-donker); }
-.zw-kans, .zw-doen { display: flex; align-items: center; padding: 6px 8px; border-radius: var(--radius-s); background: var(--vlak); }
-.zw-kans { justify-content: space-between; gap: 8px; }
-.zw-kans i { font-style: normal; font-weight: 600; color: var(--zacht); }
-.zw-kans .zw-groot { color: var(--goed); }
-.zw-doen { gap: 6px; font-weight: 600; }
-.zw-doen .ico { flex: none; color: var(--merk-donker); }
-@media (max-width: 899px) { .zw-kans i { display: none; } .zw-kans b::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--merk-vast); } .zw-kans:has(.zw-misschien) b::before { background: var(--goud); } }
-@media (min-width: 900px) {
-  .zo-werkt ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .zo-werkt li { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .zw-beeld { height: 188px; padding: 22px 26px; gap: 8px; font-size: 1rem; }
-  .zw-beeld > b { font-size: 1rem; }
-  .zw-kans, .zw-doen { padding: 9px 14px; }
-  .zw-keuze span { padding: 10px 14px; }
-}
-@media (min-width: 701px) { .hero-thuis:has(.ingangen) .tafel + .hero-check { margin-top: -184px; } }
-@media (min-width: 701px) and (max-width: 899px) { .hero-thuis:has(.ingangen) .tafel + .hero-check { margin-top: -120px; } }
-@media (max-width: 700px) {
-  .ingangen a { min-height: 48px; padding: 6px; font-size: .875rem; }
-  .ingangen + .snelcheck .sc-vragen { padding-top: 14px; }
-  .ingangen + .snelcheck h2 { display: inline; margin-right: 8px; font-size: 1.125rem; }
-  .ingangen + .snelcheck .sc-sub { display: inline; font-size: .875rem; }
-  .ingangen + .snelcheck fieldset:first-of-type { margin-top: 12px; }
-}
-
 /* Menu: op de telefoon staat onder elke naam wat je er doet; hulpverleners staan apart */
 nav.hoofd small { display: none; }
 @media (max-width: 1199px) {

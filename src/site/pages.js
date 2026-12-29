@@ -93,6 +93,8 @@ export const laatsteKans = (nu = new Date()) => (nu.getMonth() === 11 ? `<div cl
 const e2 = (n) => euro(n, 2);
 const pct = (n) => `${(n * 100).toLocaleString('nl-NL', { maximumFractionDigits: 3 })}%`;
 const VOLGEND = JAAR + 1;
+// Overstappen kan elk jaar tot en met 31 december: de site wordt elke dag gebouwd, dus dit jaartal loopt vanzelf mee
+const OVERSTAP = new Date().getFullYear();
 const pctKot = (p) => `${(p * 100).toLocaleString('nl-NL', { maximumFractionDigits: 1 })}%`;
 
 const kaartenAlle = `<div class="kaarten">
@@ -115,6 +117,7 @@ export const pages = [
     title: `Toeslagen berekenen ${NIEUWSTE_JAAR} én regelen | ToeslagBuddy`,
     description: `Bereken gratis al je toeslagen voor ${NIEUWSTE_JAAR} en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.`,
     h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
+    css: 'thuis',
     intro: 'Ontdek waar je recht op hebt, zie wat je moet doen en laat geen geld liggen.',
     calc: 'alles',
     anker: 'check',
@@ -972,7 +975,7 @@ ${alleCheckLink}`,
 ${partnerBlok('zorgverzekering')}
 <h2>In het kort</h2>
 <ul>
-<li><strong>Wanneer?</strong> Zorgverzekeraars maken hun premies voor ${VOLGEND} uiterlijk 12 november bekend. Overstappen kan tot en met 31 december ${JAAR}.</li>
+<li><strong>Wanneer?</strong> Zorgverzekeraars maken hun premies voor ${OVERSTAP + 1} uiterlijk 12 november ${OVERSTAP} bekend. Overstappen kan tot en met 31 december ${OVERSTAP}.</li>
 <li><strong>Opzeggen?</strong> Hoeft meestal niet. Sluit je vóór 1 januari een nieuwe verzekering af, dan zegt je nieuwe verzekeraar je oude verzekering voor je op (de overstapservice).</li>
 <li><strong>Zorgtoeslag?</strong> Blijft gewoon doorlopen. Je zorgtoeslag hangt af van je inkomen, niet van je verzekeraar. Geef alleen een nieuw inkomen door als dat verandert.</li>
 <li><strong>Kinderen</strong> tot 18 jaar zijn gratis verzekerd. Zet ze bij je nieuwe verzekeraar op je polis.</li>
@@ -1007,7 +1010,7 @@ ${partnerBlok('zorgverzekering')}
 ${partnerBlok('zorgverzekering')}
 ${alleCheckLink}`,
     faq: [
-      [`Tot wanneer kan ik overstappen van zorgverzekering?`, `Tot en met 31 december ${JAAR}. Je nieuwe verzekering gaat dan in op 1 januari ${VOLGEND}. Heb je je oude verzekering zelf vóór 1 januari opgezegd, dan heb je tot 1 februari om een nieuwe af te sluiten.`],
+      [`Tot wanneer kan ik overstappen van zorgverzekering?`, `Tot en met 31 december ${OVERSTAP}. Je nieuwe verzekering gaat dan in op 1 januari ${OVERSTAP + 1}. Heb je je oude verzekering zelf vóór 1 januari opgezegd, dan heb je tot 1 februari om een nieuwe af te sluiten.`],
       ['Hoe hoog is het eigen risico in 2027?', `€ 400 per jaar, € 15 meer dan in 2026. Je kunt het bij de meeste verzekeraars in termijnen betalen.`],
       ['Wat kost een zorgverzekering in 2027?', `Gemiddeld ongeveer € 173 per maand voor de basisverzekering. De goedkoopste en de duurste schelen ruim € 600 per jaar.`],
       ['Moet ik mijn oude zorgverzekering zelf opzeggen?', 'Meestal niet. Als je vóór 1 januari overstapt, zegt je nieuwe verzekeraar je oude basisverzekering voor je op.'],
