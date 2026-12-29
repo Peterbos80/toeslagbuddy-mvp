@@ -2,7 +2,8 @@
 // Antwoorden komen uit de gecontroleerde teksten van de site (vraagbaak-index.json)
 // en uit de rekenmotor. Niets wordt opgeslagen of verstuurd; alleen bij inspreken
 // zet de browser zelf spraak om in tekst (in Chrome gebeurt dat via Google).
-import { maakZoeker, beantwoord, lijktBsn } from './vraagbaak.js';
+import { maakZoeker, beantwoord, lijktBsn, zonderBsn, normaliseer } from './vraagbaak.js';
+import { noodIn } from './helder-nood.js';
 import { euro } from './toeslagen.js';
 import { datumTekst, googleAgendaUrl } from './buddy.js';
 import { leesBrief } from './brieflezer.js';
@@ -10,7 +11,7 @@ import { onderwerpenIn } from './onderwerpen.js';
 import { gemeenteIn, themasIn, voorGemeente, postcodeGemeente, vindGemeente } from './lokaal.js';
 import { postcodes, lokaal, feiten } from './gemeente-data.js';
 import { bedragVoor } from './gemeentefeiten.js';
-import { herkenDoel, uitZin } from './helder-gids.js';
+import { herkenDoel, uitZin, doelVan } from './helder-gids.js';
 import { maakGids, doelenHtml } from './gids-ui.js';
 import { leesVoor, voorleesKnop } from './stem.js';
 
@@ -45,6 +46,7 @@ function berekeningHtml(b, s) {
   if (s.vermogen !== undefined) aannames.push(`vermogen ${euro(s.vermogen)}`);
   if (s.leeftijd !== undefined) aannames.push(`leeftijd ${s.leeftijd}`);
   const noten = [];
+  if (s.medebewoner) noten.push('Je bent geen toeslagpartner, dus ik reken alleen met jouw eigen inkomen. Noemde je jullie inkomen samen? Zeg dan wat je zelf verdient. Voor huurtoeslag telt het inkomen van je huisgenoot wel mee: <a href="/huurtoeslag-berekenen/">reken dat hier uit</a>.');
   if (s.netto) noten.push('Toeslagen rekenen met je <strong>bruto</strong> inkomen. Je noemde een netto bedrag; je bruto inkomen is hoger, dus je toeslag is waarschijnlijk lager.');
   if (s.inkomenPerMaand) noten.push('Krijg je vakantiegeld of een 13e maand? Dan is je jaarinkomen hoger.');
   return `<div class="hb-reken"><p class="hb-reken-kop">Uitgerekend voor jouw situatie <span class="subtiel">(indicatie ${b[0].jaar})</span></p>
@@ -138,16 +140,40 @@ function briefUitlegHtml(r, { geplakt, bsn }) {
   return delen.join('\n');
 }
 
+// In nood gaat hulp van mensen voor: één boodschap, één belknop, dan pas de rest
+function noodHtml(n, bsn) {
+  const li = (n.stappen || []).map((s) => `<li>${s}</li>`).join('');
+  const bron = n.bron ? `<p class="hb-bron">Officiële bron: <a href="${esc(n.bron[1])}" rel="noopener">${esc(n.bron[0])}</a></p>` : '';
+  return `<div class="hb-nood" data-nood="${n.id}"><p class="hb-kop">${n.kop}</p><p>${n.tekst}</p>
+<p class="hb-nood-bel">${n.bellen.map(([t, nr], i) => `<a class="${i ? 'knop-licht' : 'knop'}" href="tel:${nr}">${t}</a>`).join(' ')}</p>
+${li ? `<${n.stappen.length > 2 ? 'ol' : 'ul'}>${li}</${n.stappen.length > 2 ? 'ol' : 'ul'}>` : ''}
+${n.links ? `<p>${n.links.map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>` : ''}${n.slot ? `<p>${n.slot}</p>` : ''}
+${n.doel ? `<p><button type="button" class="knop-licht" data-hg-doel="${n.doel[0]}">${n.doel[1]}</button></p>` : ''}
+<p class="subtiel">Ik ben een automatische hulp, geen mens.${bsn ? ' In je bericht stond een nummer dat op een BSN lijkt. Ik heb het niet gebruikt.' : ''}</p>${bron}</div>`;
+}
+
+const PRAATJES = {
+  groet: '<p>Hoi! Ik ben Helder. Stel je vraag of vertel je situatie, dan zoek ik het antwoord op of reken ik het voor je uit.</p>',
+  dank: '<p>Graag gedaan! Nog een vraag? Typ of zeg hem gewoon.</p>',
+  wie: '<p>Ik ben Helder, een <strong>automatische vraagbaak</strong> en geen mens. Ik hoor bij ToeslagBuddy, niet bij de overheid. Mijn antwoorden komen uit de gecontroleerde teksten van deze site, met de officiële bron erbij, en ik reken met dezelfde rekenmotor als de rekenhulpen. Ik verzin niets en bewaar niets.</p>',
+  kan: '<p>Ik reken je toeslagen uit, leg een brief uit en zoek hulp als je iets niet kunt betalen. Kies een onderwerp of stel je vraag.</p>',
+  bellen: '<p>Ik ben een automatische hulp, geen mens. Deze mensen kun je wel spreken:</p><ul><li>Over je toeslag: de BelastingTelefoon, gratis. <a href="tel:08000543">0800 0543</a></li><li>Over geldzorgen: Geldfit, gratis. <a href="tel:08008115">0800 8115</a></li><li>Over iets anders bij de Rijksoverheid: <a href="tel:1400">1400</a></li></ul>',
+  gratis: '<p>Ja, alles op ToeslagBuddy is gratis voor jou. Je hebt geen account nodig.</p>',
+  privacy: '<p>Nee. Wat je hier typt, blijft op je apparaat. Sluit je de pagina, dan is het weg. <a href="/vraag/#zo-werkt-helder">Zo werkt Helder</a></p>',
+  engels: '<p lang="en">Sorry, I only understand Dutch. Our main pages are also in English: <a href="/en/" hreflang="en">ToeslagBuddy in English</a>.</p>',
+  boos: '<p>Ik snap dat je boos bent. Vertel me wat er speelt, dan kijk ik wat je kunt doen. Of kies hieronder.</p>',
+};
+const keuzes = (ids = ['recht', 'brief', 'betalen']) => `<p class="hb-keuzes">${ids.map((id) => doelVan(id)).map((d) => `<button type="button" class="knop-licht" data-hg-doel="${d.id}">${esc(d.naam)}</button>`).join(' ')}</p>`;
+
 function antwoordHtml(r) {
-  if (r.soort === 'bsn') return '<p><strong>Let op: typ nooit je BSN in.</strong> Ik heb je vraag niet gebruikt. Je hebt je BSN hier niet nodig.</p>';
-  if (r.soort === 'praat') {
-    if (r.praat === 'groet') return '<p>Hoi! Ik ben Helder. Stel je vraag of vertel je situatie, dan zoek ik het antwoord op of reken ik het voor je uit.</p>';
-    if (r.praat === 'dank') return '<p>Graag gedaan! Nog een vraag? Typ of zeg hem gewoon.</p>';
-    return '<p>Ik ben Helder, een <strong>automatische vraagbaak</strong> en geen mens. Mijn antwoorden komen uit de gecontroleerde teksten van ToeslagBuddy, met de officiële bron erbij, en ik reken met dezelfde rekenmotor als de rekenhulpen. Ik verzin niets en bewaar niets.</p>';
-  }
-  const delen = [briefHtml(r.brief), berekeningHtml(r.berekening, r.situatie)];
+  if (r.soort === 'nood') return noodHtml(r.nood);
+  if (r.soort === 'bsn') return '<p><strong>Let op: typ nooit je BSN in.</strong> Ik heb het nummer weggehaald en niets bewaard. Je vraag staat zonder nummer weer in het veld: druk op Vraag om hem te stellen.</p>';
+  if (r.soort === 'praat') return `${PRAATJES[r.praat] || PRAATJES.wie}${['kan', 'boos'].includes(r.praat) ? keuzes() : ''}`;
+  const delen = [];
+  if (r.gelezen?.length) delen.push(`<p class="subtiel">Ik lees: ${r.gelezen.map(([, goed]) => `‘${esc(goed)}’`).join(' en ')}.</p>`);
+  delen.push(briefHtml(r.brief), berekeningHtml(r.berekening, r.situatie));
   // Alleen een situatie verteld en uitgerekend: geen los tekstantwoord erachter, wel verder lezen
-  const alleenSom = r.berekening.length && !r.vraagt;
+  const alleenSom = (r.berekening.length || r.vraagNaar?.includes('partner')) && !r.vraagt;
   const meer = alleenSom && r.beste ? [r.beste, ...(r.meer || [])].slice(0, 3) : r.meer;
   if (r.beste && r.soort !== 'onbekend' && !alleenSom) {
     const d = r.beste;
@@ -156,10 +182,11 @@ function antwoordHtml(r) {
     else delen.push(`<p class="hb-kop">${esc(d.t)}</p><p>${esc(d.p)}</p>`);
     delen.push(bronHtml(d));
   }
+  if (r.vraagNaar?.includes('partner')) delen.push('<div class="hb-reken"><p class="hb-reken-kop">Zijn jullie toeslagpartners?</p><p>Samenwonen alleen is niet genoeg. Je bent het wel als je getrouwd bent, of samenwoont én een samenlevingscontract, een kind, een koophuis of partnerpensioen samen hebt.</p><p class="hb-keuzes"><button type="button" class="knop-licht" data-hb-zeg="Ja, we zijn toeslagpartners">Ja</button> <button type="button" class="knop-licht" data-hb-zeg="Nee, geen toeslagpartner">Nee</button> <a href="/toeslagpartner/">Weet ik niet</a></p></div>');
   if (r.vraagNaar?.includes('inkomen')) delen.push('<p>Wil je dat ik het uitreken? Vertel me je <strong>inkomen</strong> (per maand of per jaar), of je <strong>samenwoont</strong>, je <strong>huur</strong> en of je <strong>kinderen</strong> hebt.</p>');
   else if (r.vraagNaar?.includes('huur')) delen.push('<p>Voor huurtoeslag heb ik ook je <strong>kale huur</strong> nodig, bijvoorbeeld “huur 750”.</p>');
   if (r.soort === 'onbekend' && !r.berekening.length) {
-    delen.push('<p>Daar heb ik geen goed antwoord op. Probeer het anders te zeggen, of kies hieronder een onderwerp.</p><p>Liever iemand spreken? Bel gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>. Hulp bij geldzorgen: Geldfit, <a href="tel:08008115">0800 8115</a>.</p>');
+    delen.push(`<p><strong>Dat weet ik niet.</strong> Ik verzin geen antwoord. Ik help alleen met toeslagen, brieven en rondkomen. Zeg het in andere woorden, of kies:</p>${keuzes()}<p class="subtiel">Liever een mens? Over toeslagen: BelastingTelefoon, gratis <a href="tel:08000543">0800 0543</a>. Over andere zaken van de Rijksoverheid: <a href="tel:1400">1400</a>. Geldzorgen: Geldfit, gratis <a href="tel:08008115">0800 8115</a>.</p>`);
   }
   if (meer?.length && (r.soort !== 'onbekend' || alleenSom)) delen.push(`<p class="hb-meer">Meer hierover: ${meer.map((d) => `<a href="${esc(d.u)}">${esc(d.s === 'faq' ? d.v : d.t)}</a>`).join(' · ')}</p>`);
   return delen.join('\n');
@@ -208,7 +235,9 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     el.className = `hb-bericht hb-${wie}`;
     el.innerHTML = html;
     gesprek.append(el);
-    el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Een lang antwoord begint bovenaan, zodat je de eerste zin (en de belknop) ziet
+    const ruimte = root.closest('.chat-paneel')?.querySelector('.chat-inhoud')?.clientHeight || window.innerHeight;
+    requestAnimationFrame(() => el.scrollIntoView({ block: el.offsetHeight > ruimte * 0.7 ? 'start' : 'nearest', behavior: 'smooth' }));
     return el;
   };
 
@@ -227,6 +256,8 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
   });
   // Een doel kiezen: op de startkaarten, onder een antwoord of na een resultaat
   root.addEventListener('click', (e) => {
+    const zeg = e.target.closest('[data-hb-zeg]');
+    if (zeg) { vraag(zeg.dataset.hbZeg); return; }
     const k = e.target.closest('[data-hg-doel]');
     if (!k) return;
     if (!k.matches('.hg-aanvullen')) voegToe('jij', `<p>${esc(k.querySelector('.hg-doel-naam')?.textContent || k.textContent)}</p>`);
@@ -243,9 +274,20 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     tekst = tekst.trim();
     if (!tekst) return invoer.focus();
     const geplakt = lijktBrief(tekst);
-    voegToe('jij', geplakt ? `<p><em>Je plakte een brief (${tekst.length} tekens).</em> Die blijft op je apparaat.</p>` : `<p>${esc(tekst)}</p>`);
-    invoer.value = '';
+    const nood = geplakt ? null : noodIn(normaliseer(tekst));
+    const bsn = !geplakt && lijktBsn(tekst);
+    voegToe('jij', geplakt ? `<p><em>Je plakte een brief (${tekst.length} tekens).</em> Die blijft op je apparaat.</p>` : `<p>${esc(bsn ? zonderBsn(tekst) : tekst)}</p>`);
+    invoer.value = bsn && !nood ? zonderBsn(tekst, '').replace(/\s+/g, ' ').trim() : '';
     passHoogte();
+    // Nood gaat voor een lopend gesprek, een berekening of een zoekresultaat
+    if (nood) {
+      gids.stop();
+      const el = voegToe('helder', `${noodHtml(nood, bsn)}${acties()}`);
+      bindActies(el);
+      if (voorlezen) leesVoor(voorleesTekst(el));
+      tel('helder-hulplijn');
+      return;
+    }
     // Midden in een begeleid gesprek: eerst kijken of dit het antwoord op de vraag is
     const inGesprek = gids.actief();
     if (inGesprek && !geplakt && !lijktBsn(tekst)) {

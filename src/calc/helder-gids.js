@@ -71,7 +71,7 @@ export const SLOTS = {
   wonen: {
     label: 'Alleen of samen', soort: 'keuze',
     vraag: () => 'Woon je alleen of samen met een partner?',
-    hulp: 'Met partner bedoel ik iemand met wie je getrouwd bent, een samenlevingscontract of een kind hebt.',
+    hulp: 'Partner is iemand met wie je getrouwd bent, of met wie je samenwoont en een samenlevingscontract, een kind, een koophuis of partnerpensioen hebt. Woon je gewoon samen? Kies dan Zonder partner.',
     keuzes: () => [
       ['alleen', 'Zonder partner', /alleen|single|zonder partner|geen partner|gescheiden|nee/],
       ['samen', 'Met partner', /samen|partner|getrouwd|vriend|vriendin|\bman\b|vrouw|\bja\b/],

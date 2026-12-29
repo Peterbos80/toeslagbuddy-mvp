@@ -193,7 +193,7 @@ export const SITUATIES = [
   ['krijg ik zorgtoeslag bij 25000 euro', { inkomen: 25000 }, ['zorgtoeslag']],
   ['AOW en pensioen samen 2100 per maand, huur 900', { inkomen: 25200, huur: 900, aow: true }, ['zorgtoeslag', 'huurtoeslag']],
   ['Ik betaal 1.050 huur en verdien 2.400 bruto per maand', { inkomen: 28800, huur: 1050 }, ['zorgtoeslag', 'huurtoeslag']],
-  ['we wonen samen en verdienen 3000 per maand', { inkomen: 36000, partner: true }, ['zorgtoeslag']],
+  ['we zijn getrouwd en verdienen 3000 per maand', { inkomen: 36000, partner: true }, ['zorgtoeslag']],
   ['ik heb 3 kinderen', { kinderen: [8, 8, 8], kinderenOnbekend: true }, ['kinderbijslag']],
   ['Mijn vrouw en ik verdienen 52.000 per jaar en we hebben een kind van 2', { inkomen: 52000, partner: true, kinderen: [2] }, ['zorgtoeslag', 'kindgebondenBudget', 'kinderbijslag']],
   ['salaris 1950 per maand', { inkomen: 23400 }, ['zorgtoeslag']],
