@@ -226,7 +226,7 @@ ${inklap(tabel(['Je situatie', 'Wat je doet'], [
 <li>Waarom je het er niet mee eens bent, met kopieën die dat laten zien (zoals je jaaropgaaf). Zet op elke bladzijde het beschikkingsnummer.</li>
 <li>De datum en je handtekening.</li>
 </ul>
-<p>Stuur je bezwaar per post naar <strong>${ADRES.join(', ').replace(/\s+/g, ' ')}</strong>. Mailen kan niet. Je brief moet binnen 6 weken na de datum op de beschikking binnen zijn. Stuur hem daarom een paar dagen eerder, het liefst aangetekend.</p>
+<p>Stuur je bezwaar per post naar <strong>${ADRES.join(', ').replace(/\s+/g, ' ')}</strong>. Mailen kan niet. Verstuur je brief binnen 6 weken na de datum op de beschikking, het liefst een paar dagen eerder en aangetekend. Dan kun je bewijzen dat je op tijd was.</p>
 
 <h2>Na je bezwaar</h2>
 <details class="alle-bedragen"><summary>Wanneer krijg je antwoord, en moet je intussen betalen?</summary>

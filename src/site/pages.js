@@ -539,7 +539,7 @@ ${kgbTabel('nl', KJ)}
     body: () => `
 <p class="let-op"><strong>Wat heeft jouw gemeente?</strong> <a href="/regelingen-gemeente/">Zoek op je postcode</a> en zie de regels van je eigen gemeente. Wil je alles in één lijst, met bedragen? Doe de <a href="/toeslagenradar/">ToeslagenRadar</a>.</p>
 <h2 id="kwijtschelding">Kwijtschelding gemeentelijke belastingen</h2>
-<p>Met een laag inkomen en weinig vermogen hoef je gemeentelijke belastingen (zoals afvalstoffenheffing en rioolheffing) en waterschapsbelasting soms niet te betalen. Vraag kwijtschelding aan bij je gemeente of via de belastingsamenwerking in je regio, meestal binnen 3 maanden na de aanslag.</p>
+<p>Met een laag inkomen en weinig vermogen hoef je gemeentelijke belastingen (zoals afvalstoffenheffing en rioolheffing) en waterschapsbelasting soms niet te betalen. Vraag kwijtschelding aan bij je gemeente of via de belastingsamenwerking in je regio. Doe dat meteen als je de aanslag krijgt. Op de aanslag of de site van je gemeente staat tot wanneer het kan.</p>
 <h2 id="bijzondere-bijstand">Bijzondere bijstand</h2>
 <p>Heb je onverwachte, noodzakelijke kosten die je niet zelf kunt betalen? Denk aan een kapotte koelkast, het eigen risico van je zorgverzekering of kosten van een bewindvoerder. Dan kun je bijzondere bijstand aanvragen bij je gemeente, ook als je werkt.</p>
 <h2 id="individuele-inkomenstoeslag">Individuele inkomenstoeslag</h2>

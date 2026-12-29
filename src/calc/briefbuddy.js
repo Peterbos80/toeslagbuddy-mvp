@@ -2,17 +2,21 @@
 // brieven in brieven.js (eigen eisen en formulieren); hier staan alle andere afzenders.
 // Regels volgens Rijksoverheid.nl (bezwaar, te laat beslissen) en de ACM (rekeningen,
 // incasso, energie en warmte), gecontroleerd 24 december 2026. Niets wordt verstuurd.
-import { plusDagen, BEZWAAR_DAGEN } from './terugbetalen.js';
-import { datumTekst, dagenTot } from './buddy.js';
+import { plusDagen, laatsteDag, BEZWAAR_DAGEN } from './terugbetalen.js';
+import { datumTekst } from './buddy.js';
 
 const RO = 'https://www.rijksoverheid.nl/themas';
+const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/nl';
 const VA = `${RO}/overheid-en-democratie/bezwaar-en-beroep/vraag-en-antwoord`;
 const ACM = 'https://consument.acm.nl';
 export const BRON = {
   bezwaar: [`${VA}/bezwaar-en-beroep/bezwaar-tegen-beslissing-overheid`, 'Rijksoverheid: bezwaar maken'],
   gemeente: [`${VA}/gemeenten/kan-ik-bezwaar-maken-tegen-de-gemeentelijke-belastingaanslag`, 'Rijksoverheid: bezwaar tegen gemeentelijke belastingen'],
   traag: [`${VA}/bezwaar-en-beroep/beslissing-aanvraag-bezwaar-te-laat`, 'Rijksoverheid: de overheid beslist te laat'],
-  belasting: [`${RO}/belastingen-uitkeringen-en-toeslagen/belasting-betalen`, 'Rijksoverheid: belasting betalen'],
+  belasting: [`${BD}/betalenenontvangen/content/betalingsregeling-aanvragen-particulier`, 'Belastingdienst: betalingsregeling aanvragen'],
+  aanslag: [`${BD}/bezwaar-en-beroep/content/eisen-bezwaar`, 'Belastingdienst: hoe maak ik bezwaar'],
+  aanslagLaat: [`${BD}/bezwaar-en-beroep/content/te-laat-voor-bezwaar-wat-nu`, 'Belastingdienst: te laat voor bezwaar'],
+  cak: ['https://www.hetcak.nl/zelf-regelen/bezwaar-maken/', 'CAK: bezwaar maken'],
   cjib: ['https://www.rijksoverheid.nl/service/contact/contactgids/c/centraal-justitieel-incasso-bureau-cjib', 'Contact met het CJIB'],
   rekening: [`${ACM}/rekeningen-en-incassoprocedures/niet-eens-met-de-rekening-wat-nu`, 'ACM: niet eens met de rekening'],
   energie: [`${ACM}/elektriciteit-en-gas/ik-heb-een-probleem/kan-energierekening-niet-betalen`, 'ACM: energierekening niet betalen'],
@@ -81,7 +85,7 @@ export function routeVoor(van, wat) {
     return { geen: true, kop: 'Gebruik het formulier van de Rijksoverheid', tekst: 'Beslist de overheid te laat op je aanvraag of bezwaar? Dan stel je de organisatie in gebreke met het formulier ingebrekestelling van de Rijksoverheid. Ze krijgen dan nog 2 weken. Daarna heb je vaak recht op een dwangsom. De meeste bezwaren moeten binnen 6 weken zijn beslist, of binnen 12 weken met een adviescommissie. Verlengen met 6 weken mag.', bron: BRON.traag };
   }
   if (wat === 'betalen' && van === 'belastingdienst') {
-    return { geen: true, kop: 'Vraag de betalingsregeling aan bij de Belastingdienst', tekst: 'Voor belasting vraag je uitstel of een betalingsregeling aan bij de Belastingdienst zelf, vóór de uiterste betaaldatum. Een eigen brief is niet nodig.', bron: BRON.belasting };
+    return { geen: true, kop: 'Vraag de betalingsregeling aan bij de Belastingdienst', tekst: 'Dat kan online met je DigiD of met het formulier, het liefst vóór de uiterste betaaldatum. Je betaalt dan meestal in hoogstens 12 maanden. Heb je alleen wat meer tijd nodig? Bel 0800 0543 en vraag om kort uitstel, hoogstens 4 maanden. Voor een voorlopige aanslag van dit jaar krijg je geen betalingsregeling: klopt de schatting niet meer, wijzig hem dan in Mijn Belastingdienst.', bron: BRON.belasting };
   }
   if (wat === 'betalen' && van === 'cjib') {
     return { geen: true, kop: 'Regel betalen in delen bij het CJIB', tekst: 'Of je een boete in delen mag betalen, regel je rechtstreeks met het CJIB. Doe dat vóór de datum in de brief, want te laat betalen maakt de boete hoger. Een eigen brief is niet nodig.', bron: BRON.cjib };
@@ -89,15 +93,33 @@ export function routeVoor(van, wat) {
   if (wat === 'tijd' && van === 'cjib') {
     return { geen: true, kop: 'Regel het met het CJIB, vóór de datum in de brief', tekst: 'Meer tijd om te betalen vraag je rechtstreeks aan het CJIB. Doe dat vóór de datum in de brief, want te laat betalen maakt de boete hoger. Ben je het niet eens met de boete? Dan loopt de termijn van 6 weken voor beroep gewoon door.', bron: BRON.cjib };
   }
-  const bron = wat === 'tijd' && isOverheid(van) ? BRON.bezwaar : wat === 'schuldhulp' ? (AFSLUITEN[van] ? BRON[van] : BRON.schulden)
-    : isOverheid(van) ? (wat === 'betalen' ? BRON.schulden : wat === 'situatie' ? BRON.bezwaar : van === 'gemeente' ? BRON.gemeente : van === 'cjib' ? BRON.cjib : BRON.bezwaar)
+  const bezwaarBron = { belastingdienst: BRON.aanslag, cak: BRON.cak, gemeente: BRON.gemeente }[van] || BRON.bezwaar;
+  const bron = wat === 'tijd' && isOverheid(van) ? bezwaarBron : wat === 'schuldhulp' ? (AFSLUITEN[van] ? BRON[van] : BRON.schulden)
+    : isOverheid(van) ? (wat === 'betalen' ? BRON.schulden : wat === 'situatie' ? BRON.bezwaar : van === 'cjib' ? BRON.cjib : bezwaarBron)
       : BRON[van] || BRON.rekening;
   const titel = wat === 'tijd' ? (isOverheid(van) ? 'Voorlopig bezwaar' : 'Verzoek om uitstel') : wat === 'situatie' ? 'Uitleg over je situatie'
     : wat === 'betalen' ? 'Verzoek om een betalingsregeling' : wat === 'schuldhulp' ? 'Melding: schuldhulp aangevraagd'
     : van === 'cjib' ? 'Beroep tegen een verkeersboete' : isOverheid(van) ? 'Bezwaar tegen een beslissing' : van === 'pensioen' ? 'Vraag om uitleg of correctie' : 'Ik ben het niet eens met de rekening';
   // 'doel' stuurt het AI-model: waar gaat de alinea over
   const doel = wat === 'klopt' ? (isOverheid(van) ? 'bezwaar' : 'betwist') : wat === 'tijd' || wat === 'situatie' ? wat : 'betalen';
-  return { brief: true, titel, doel, termijn: (wat === 'klopt' || wat === 'tijd') && isOverheid(van), bron };
+  const letOp = LET_OP[`${van}/${wat === 'tijd' ? 'klopt' : wat}`];
+  return { brief: true, titel, doel, termijn: (wat === 'klopt' || wat === 'tijd') && isOverheid(van), bron, ...(letOp ? { letOp } : {}) };
+}
+
+// Wanneer deze brief juist níét de goede weg is: staat boven de brief
+const LET_OP = {
+  'belastingdienst/klopt': 'Tegen een voorlopige aanslag inkomstenbelasting kun je geen bezwaar maken. Klopt die niet? Wijzig hem in Mijn Belastingdienst. Deze brief is voor een definitieve aanslag.',
+  'uwv/klopt': 'Stopt je Ziektewet-uitkering omdat je weer kunt werken? Dan heb je vaak maar 2 weken voor bezwaar, geen 6. Kijk op de brief.',
+  'cak/klopt': 'Betaal je de hogere zorgpremie aan het CAK? Tegen je aanmelding kun je geen bezwaar maken bij het CAK. Klopt de achterstand niet, neem dan contact op met je zorgverzekeraar.',
+  'cak/betalen': 'Betaal je de hogere zorgpremie aan het CAK? Vraag de betalingsregeling dan aan bij je zorgverzekeraar. Alleen die kan je afmelden bij het CAK.',
+  'cjib/klopt': 'Staat er ‘strafbeschikking’ op je brief? Dan is deze brief niet goed. Je gaat dan in verzet bij het Openbaar Ministerie, meestal binnen 14 dagen, en je betaalt nog niet. Bel Het Juridisch Loket voor gratis advies.',
+  'overheid/klopt': 'Kijk op de brief hoe lang je de tijd hebt. Meestal is dat 6 weken, maar soms korter.',
+};
+
+/** Te laat voor bezwaar of beroep: wat kan er dan nog? [uitleg, bron] */
+export function teLaatVoor(van) {
+  if (van === 'belastingdienst') return ['Je kunt nog wel vragen om je aanslag te verlagen. Dat heet een verzoek om vermindering. De Belastingdienst moet dat verzoek binnen hebben binnen 5 jaar na het jaar waar de aanslag over gaat.', BRON.aanslagLaat];
+  return ['Een brief die te laat is, telt meestal niet mee. Kon je er niets aan doen, bijvoorbeeld omdat je in het ziekenhuis lag? Stuur hem dan toch zo snel mogelijk en leg dat uit. Bel ook de afzender en vraag wat er nog kan. Gratis hulp krijg je bij sociaal raadslieden in je gemeente of Het Juridisch Loket.', null];
 }
 
 const isDatum = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !Number.isNaN(Date.parse(`${s}T12:00:00Z`));
@@ -116,12 +138,10 @@ export function alsZin(s) {
   return /[.!?]$/.test(z) ? z : `${z}.`;
 }
 
-/** Tot wanneer kan het? Alleen bij bezwaar en beroep: 6 weken na de datum van de brief. */
-export function termijnVoor(route, briefdatum, nu = new Date()) {
+/** Tot wanneer kan het? Alleen bij bezwaar en beroep: 6 weken na de datum van de brief, of korter als de brief dat zegt. */
+export function termijnVoor(route, briefdatum, nu = new Date(), dagen = BEZWAAR_DAGEN) {
   if (!route?.termijn || !isDatum(briefdatum)) return {};
-  const uiterlijk = plusDagen(briefdatum, BEZWAAR_DAGEN);
-  const dagenOver = dagenTot(uiterlijk, nu);
-  return { uiterlijk, dagenOver, verlopen: dagenOver < 0 };
+  return laatsteDag(plusDagen(briefdatum, dagen > 0 && dagen < BEZWAAR_DAGEN ? dagen : BEZWAAR_DAGEN), nu);
 }
 
 /** De brief als platte tekst, voor elke ontvanger behalve Dienst Toeslagen. */
@@ -255,10 +275,18 @@ const STAP_TEKST = {
   klopt: 'Maak je brief: ik ben het er niet mee eens', betalen: 'Regel het betalen', tijd: 'Vraag om meer tijd', situatie: 'Leg je situatie uit',
 };
 const EERSTE_BRIEF = 'De 6 weken tellen vanaf de datum van de beslissing zelf, niet vanaf een herinnering of aanmaning. Pak die eerste brief erbij.';
-// Brieven waarbij een eigen brief niet de goede weg is: [soort, doel] → uitleg
+const NAAR_VERZEKERAAR = { url: '/brief-maken/?van=zorgverzekeraar&wat=betalen', tekst: 'Vraag je zorgverzekeraar om een betalingsregeling', uitleg: 'De achterstand regel je met je zorgverzekeraar, niet met het CAK. Heb je een betalingsregeling, dan meldt je verzekeraar je af en betaal je weer de gewone premie.' };
+const STRAF = 'Bij een strafbeschikking ga je in verzet bij het Openbaar Ministerie. Dat kan meestal maar 14 dagen. Hoe het moet, staat op de brief. Betaal nog niet: wie betaalt, gaat akkoord. Bel vandaag Het Juridisch Loket voor gratis advies.';
+// Brieven waarbij een eigen brief niet de goede weg is: [soort, doel] → uitleg, of een andere stap
 const ANDERS = {
   'toeslagen-informatie/klopt': 'Dienst Toeslagen heeft nog niets beslist en vraagt eerst om gegevens. Stuur die vóór de datum in de brief op.',
-  'ib-voorlopig/klopt': 'Een voorlopige aanslag pas je aan in Mijn Belastingdienst. Een brief is niet nodig.',
+  'ib-voorlopig/klopt': 'Tegen een voorlopige aanslag kun je geen bezwaar maken. Je wijzigt hem in Mijn Belastingdienst. Een brief is niet nodig.',
+  'ib-voorlopig/betalen': 'Kijk eerst of je inkomen nog klopt. Zo niet, wijzig de voorlopige aanslag dan in Mijn Belastingdienst: het bedrag kan omlaag. Voor een voorlopige aanslag van dit jaar krijg je geen betalingsregeling. Lukt betalen niet? Bel de BelastingTelefoon: 0800 0543.',
+  'cak-wanbetaler/klopt': 'Tegen je aanmelding kun je bij het CAK geen bezwaar maken. Klopt de achterstand niet? Neem contact op met je zorgverzekeraar. Alleen die kan je afmelden.',
+  'cak-wanbetaler/betalen': NAAR_VERZEKERAAR,
+  'cak-wanbetaler/tijd': NAAR_VERZEKERAAR,
+  'cjib-strafbeschikking/klopt': STRAF,
+  'cjib-strafbeschikking/tijd': STRAF,
   'ib-aangifte/klopt': 'In deze brief staat nog geen beslissing. De Belastingdienst vraagt je om aangifte te doen.',
   'ib-aangifte/betalen': 'In deze brief gaat het om je aangifte, nog niet om betalen.',
   'ib-aangifte/tijd': 'Vraag vóór de datum in de brief uitstel aan bij de Belastingdienst.',
@@ -271,7 +299,7 @@ export function stapVoor(doel, { van = '', soort = null } = {}) {
   if (!STAP_TEKST[doel]) return null;
   if (!OP_ID[van]) return { url: `/brief-maken/?van=kies&wat=${doel}`, tekst: STAP_TEKST[doel], uitleg: '' };
   const anders = soort && ANDERS[`${soort.id}/${doel}`];
-  if (anders) return { url: '', tekst: '', uitleg: anders };
+  if (anders) return typeof anders === 'string' ? { url: '', tekst: '', uitleg: anders } : anders;
   const naar = (wat, tekst, rest = {}) => ({ url: `/brief-maken/?van=${van}&wat=${wat}`, tekst, uitleg: '', ...rest });
   if (van === 'toeslagen') {
     const besluit = /^toeslagen-(definitief|terugbetalen|voorschot)$/.test(soort?.id || '');
@@ -293,11 +321,12 @@ const GEEN_BETALEN = ['ib-aangifte'];
 /** De antwoorden die bij een herkende brief horen: [[url, tekst], …], hoogstens twee. */
 export function antwoordenBij(afzender, soort) {
   if (!afzender || !soort || afzender === 'toeslagen' || GEEN_BETALEN.includes(soort.id)) return [];
+  if (soort.id === 'cak-wanbetaler') return [[NAAR_VERZEKERAAR.url, NAAR_VERZEKERAAR.tekst]];
   const uit = [];
   const naar = (wat, tekst) => { if (routeVoor(afzender, wat)?.brief) uit.push([`/brief-maken/?van=${afzender}&wat=${wat}`, tekst]); };
   if (isOverheid(afzender)) {
     if (soort.termijn === 'bezwaar') naar('klopt', afzender === 'cjib' ? 'Niet mee eens? Maak je beroepschrift' : 'Niet mee eens? Maak je bezwaarbrief');
-    if (soort.betaaltermijn || /achterstand|aflossen|bijdrage|wanbetaler/.test(soort.id)) naar('betalen', 'Kun je niet betalen? Vraag een betalingsregeling');
+    if (soort.betaaltermijn || /achterstand|aflossen|bijdrage/.test(soort.id)) naar('betalen', 'Kun je niet betalen? Vraag een betalingsregeling');
   } else if (soort.termijn === 'betalen') {
     naar('betalen', 'Kun je niet betalen? Vraag een betalingsregeling');
     naar('klopt', 'Klopt de rekening niet? Maak je brief');

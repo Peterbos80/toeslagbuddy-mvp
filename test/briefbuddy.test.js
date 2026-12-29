@@ -21,7 +21,7 @@ test('elke keuze geeft een brief of een duidelijke andere weg, met een officiël
   for (const o of ONTVANGERS.filter((x) => x.id !== 'toeslagen')) for (const [wat] of wensen(o.id)) {
     const r = routeVoor(o.id, wat);
     assert.ok(r?.brief || (r?.geen && r.kop && r.tekst.length > 60), `${o.id}/${wat}`);
-    assert.match(r.bron[0], /^https:\/\/(www\.rijksoverheid\.nl|consument\.acm\.nl)\//);
+    assert.match(r.bron[0], /^https:\/\/(www\.(rijksoverheid|belastingdienst|hetcak)\.nl|consument\.acm\.nl)\//);
     if (!r.brief) continue;
     assert.ok(DOEL[r.doel], `${o.id}/${wat}: doel ${r.doel}`);
     for (const g of [{}, VOL]) {
@@ -98,9 +98,11 @@ test('beginnen vanuit je situatie: elke keuze komt bij elke brief ergens op uit'
       assert.ok(s.url || s.uitleg.length > 40, `${van}/${soort?.id}/${doel}`);
       if (!s.url) continue;
       const q = new URLSearchParams(s.url.split('?')[1]);
-      assert.equal(q.get('van'), van);
-      assert.ok(wensen(van).some(([w]) => w === q.get('wat')), s.url);
-      assert.ok(van === 'toeslagen' || routeVoor(van, q.get('wat')), s.url);
+      // Een achterstand bij het CAK regel je met je zorgverzekeraar; verder schrijf je altijd de afzender zelf
+      const naar = soort?.id === 'cak-wanbetaler' && doel !== 'situatie' ? 'zorgverzekeraar' : van;
+      assert.equal(q.get('van'), naar);
+      assert.ok(wensen(naar).some(([w]) => w === q.get('wat')), s.url);
+      assert.ok(naar === 'toeslagen' || routeVoor(naar, q.get('wat')), s.url);
     }
   }
 });
