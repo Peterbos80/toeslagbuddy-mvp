@@ -2,7 +2,6 @@
 // Plain English (B1), British spelling. Dutch terms stay visible in brackets
 // the first time, because that is what people see on toeslagen.nl and in letters.
 // A native speaker still has to review this file (docs/i18n.md).
-import { JAAR } from '../calc/params.js';
 
 export default {
   code: 'en',

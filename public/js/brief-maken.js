@@ -5,7 +5,7 @@
 import { CONFIG } from './config.js';
 import { beoordeelBlok } from './beoordelen.js';
 import { tel } from './hulp-gedeeld.js';
-import { SOORTEN, REDENEN, TOESLAGEN, VOORSCHOT_BEZWAAR, BRONNEN, ADRES, termijn, maakBrief, redenVoorFormulier, agendaMoment } from './brieven.js';
+import { REDENEN, TOESLAGEN, VOORSCHOT_BEZWAAR, BRONNEN, ADRES, termijn, maakBrief, redenVoorFormulier, agendaMoment } from './brieven.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 import { DOELEN, ONTVANGERS, isOverheid, ontvanger, wensen, routeVoor, termijnVoor, teLaatVoor, maakAntwoord } from './briefbuddy.js';
 import { zetAi } from './brief-ai-app.js';

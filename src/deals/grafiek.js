@@ -62,7 +62,7 @@ export function grafiekData(record, nu) {
     })
     .filter((w) => w.punten.length);
   const huidig = winkels
-    .map((w) => ({ winkel: w.winkel, ...w.punten.at(-1) }))
+    .map((w) => ({ winkel: w.winkel, ...w.punten[w.punten.length - 1] }))
     .filter((p) => p.datum === vandaag || nu - t(p.datum) <= 2 * DAG)
     .sort((a, b) => a.totaal - b.totaal)[0] || null;
   return { vandaag, gangbaar: gangbarePrijs(totaal, nu), laagste30: laagste30(totaal, nu), beste: huidig, winkels, demo: !!record.demo };

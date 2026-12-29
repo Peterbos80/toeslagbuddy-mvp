@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kinderopvangtoeslag, kotPercentage, allesCheck } from '../src/calc/toeslagen.js';
 import { KINDEROPVANGTOESLAG, MAX_INKOMEN_ZORGTOESLAG } from '../src/calc/params.js';
 import { zzpCheck, zzpJaar } from '../src/calc/zzp.js';
-import { snelcheck } from '../src/calc/snelcheck-motor.js';
 import { teksten } from '../src/i18n/i18n.js';
 
 const alleen = { kaleHuur: 700, personen: 1, volwassenen: 1, leeftijd: 40, partner: false };

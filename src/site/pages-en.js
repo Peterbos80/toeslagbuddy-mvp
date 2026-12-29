@@ -11,7 +11,7 @@ import {
   KINDEROPVANGTOESLAG as O,
   KINDERBIJSLAG as B,
 } from '../calc/params.js';
-import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage, euro as euroTaal } from '../calc/toeslagen.js';
+import { zorgtoeslag, huurtoeslag, kotPercentage, euro as euroTaal } from '../calc/toeslagen.js';
 import { zorgSchuif, huurSchuif, kgbSchuif, inklap } from './inkomensschuif.js';
 import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen, maxInkomenZorg } from './tabellen.js';
 import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbParams, KGB_JAAR as KJ } from '../calc/params-officieel.js';

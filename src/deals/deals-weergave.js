@@ -48,10 +48,10 @@ export function sparklineSvg(punten, { gangbaar = null, breedte = 120, hoogte = 
   const y = (v) => (max === min ? hoogte / 2 : 3 + (hoogte - 6) * (1 - (v - min) / (max - min)));
   const x = (i) => (i * (breedte - 6)) / (p.length - 1) + 3;
   const lijn = p.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  const label = `Prijsverloop: laagste ${euroTekst(Math.min(...p))}, hoogste ${euroTekst(Math.max(...p))}, nu ${euroTekst(p.at(-1))}`;
+  const label = `Prijsverloop: laagste ${euroTekst(Math.min(...p))}, hoogste ${euroTekst(Math.max(...p))}, nu ${euroTekst(p[p.length - 1])}`;
   return `<svg class="spark" viewBox="0 0 ${breedte} ${hoogte}" width="${breedte}" height="${hoogte}" role="img" aria-label="${esc(label)}">${
     gangbaar ? `<line class="spark-gangbaar" x1="0" x2="${breedte}" y1="${y(gangbaar).toFixed(1)}" y2="${y(gangbaar).toFixed(1)}"/>` : ''
-  }<polyline class="spark-lijn" points="${lijn}"/><circle class="spark-nu" cx="${x(p.length - 1).toFixed(1)}" cy="${y(p.at(-1)).toFixed(1)}" r="3"/></svg>`;
+  }<polyline class="spark-lijn" points="${lijn}"/><circle class="spark-nu" cx="${x(p.length - 1).toFixed(1)}" cy="${y(p[p.length - 1]).toFixed(1)}" r="3"/></svg>`;
 }
 
 // Grote prijsgrafiek (90 dagen): vlak + lijn, gangbare prijs (stippel),
@@ -72,7 +72,7 @@ export function grafiekSvg(reeks, { nu, gangbaar = null, laagste30 = null, huidi
   const x = (t) => L + ((t - begin) / (eind - begin)) * (B - L - R);
   const y = (v) => T + (1 - (v - min) / (max - min)) * (H - T - O);
   const lijn = p.map((q, i) => `${i ? 'L' : 'M'}${x(q.t).toFixed(1)} ${y(q.v).toFixed(1)}`).join(' ');
-  const vlak = `${lijn} L${x(p.at(-1).t).toFixed(1)} ${H - O} L${x(p[0].t).toFixed(1)} ${H - O} Z`;
+  const vlak = `${lijn} L${x(p[p.length - 1].t).toFixed(1)} ${H - O} L${x(p[0].t).toFixed(1)} ${H - O} Z`;
   const stappen = 4;
   const raster = Array.from({ length: stappen + 1 }, (_, i) => min + ((max - min) * i) / stappen)
     .map((v) => `<line class="gr-raster" x1="${L}" x2="${B - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="gr-as" x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${esc(euroTekst(v, 0))}</text>`)
@@ -87,7 +87,7 @@ export function grafiekSvg(reeks, { nu, gangbaar = null, laagste30 = null, huidi
   const l30 = laagste30
     ? `<line class="gr-l30" x1="${x(eind - 30 * 864e5).toFixed(1)}" x2="${x(eind).toFixed(1)}" y1="${y(laagste30).toFixed(1)}" y2="${y(laagste30).toFixed(1)}"/><text class="gr-label gr-label-l30" x="${x(eind - 30 * 864e5).toFixed(1)}" y="${(y(laagste30) + 16).toFixed(1)}">laagste 30 dagen ${esc(euroTekst(laagste30))}</text>`
     : '';
-  const laatste = p.at(-1);
+  const laatste = p[p.length - 1];
   const beschrijving = `Laagste totaalprijs per dag over ${dagen} dagen. ${gangbaar ? `Gangbare prijs ${euroTekst(gangbaar)}. ` : ''}${laagste30 ? `Laagste prijs in 30 dagen ${euroTekst(laagste30)}. ` : ''}Nu ${euroTekst(laatste.v)}.`;
   return `<svg class="grafiek" viewBox="0 0 ${B} ${H}" role="img" aria-labelledby="${id}-t ${id}-d" preserveAspectRatio="xMidYMid meet">
 <title id="${id}-t">${esc(titel)}</title><desc id="${id}-d">${esc(beschrijving)}</desc>

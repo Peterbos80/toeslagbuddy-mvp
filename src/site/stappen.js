@@ -6,7 +6,7 @@
 // hulpverleners doet stap 1 en 2 voor een hele cliëntenlijst tegelijk.
 // Elke pagina die bij een stap hoort, toont de stappenbalk, zodat een
 // bezoeker ziet waarom een onderdeel op de site staat.
-import { icoon, partnerBlok, vergelijkerBlok, formulier, interesseBlok } from './layout.js';
+import { icoon, partnerBlok, vergelijkerBlok, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
 import { hulpverlenersPagina } from './hulpverleners.js';
 import { JAAR } from '../calc/params.js';

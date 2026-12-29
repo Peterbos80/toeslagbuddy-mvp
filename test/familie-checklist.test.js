@@ -34,18 +34,6 @@ test('logboek: alleen toevoegen, keten met hashes, correcties en maandoverzicht'
   assert.deepEqual(reeks([], '2026-11', 3).map((r) => r.maand), ['2026-09', '2026-10', '2026-11']);
 });
 
-const CSV_ING = `"Datum";"Naam / Omschrijving";"Rekening";"Tegenrekening";"Code";"Af Bij";"Bedrag (EUR)";"Mutatiesoort";"Mededelingen"
-"20260901";"ZIGGO SERVICES BV";"NL00VOOR0000000001";"NL00VOOR0000000002";"IC";"Af";"52,50";"Incasso";"Factuur sept"
-"20261001";"ZIGGO SERVICES BV";"NL00VOOR0000000001";"NL00VOOR0000000002";"IC";"Af";"52,50";"Incasso";"Factuur okt"
-"20261101";"ZIGGO SERVICES BV";"NL00VOOR0000000001";"NL00VOOR0000000002";"IC";"Af";"52,50";"Incasso";"Factuur nov"
-"20260905";"Zilveren Kruis Zorgverzekeringen";"NL00VOOR0000000001";"";"IC";"Af";"158,95";"Incasso";"Premie"
-"20261005";"Zilveren Kruis Zorgverzekeringen";"NL00VOOR0000000001";"";"IC";"Af";"158,95";"Incasso";"Premie"
-"20261105";"Zilveren Kruis Zorgverzekeringen";"NL00VOOR0000000001";"";"IC";"Af";"158,95";"Incasso";"Premie"
-"20260910";"Bakkerij De Hoek";"NL00VOOR0000000001";"";"BA";"Af";"7,20";"Betaalautomaat";""
-"20260923";"SVB AOW";"NL00VOOR0000000001";"";"OV";"Bij";"1.450,00";"Overschrijving";"AOW september"
-"20251115";"Nationale Postcode Loterij";"NL00VOOR0000000001";"";"IC";"Af";"15,00";"Incasso";""
-"20261115";"Nationale Postcode Loterij";"NL00VOOR0000000001";"";"IC";"Af";"15,00";"Incasso";""`;
-
 test('checklist: elke stap met een bron verwijst naar een bestaande bron', () => {
   assert.equal(FASES.length, 4);
   const bronIds = new Set(JSON.parse(readFileSync(new URL('../data/familie/bronnen.json', import.meta.url), 'utf8')).bronnen.map((b) => b.id));
