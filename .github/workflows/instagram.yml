@@ -13,6 +13,9 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
 jobs:
   post:
     runs-on: ubuntu-24.04
@@ -30,11 +33,14 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FACEBOOK_DIRECT: ${{ vars.FACEBOOK_DIRECT }}
           IG_FORMAT: ${{ vars.IG_FORMAT || 'carrousel' }}
-        run: node social/post.js ${{ inputs.controle && '--controle' || '' }} ${{ github.event.inputs.datum && format('--datum {0}', github.event.inputs.datum) || '' }}
+          CONTROLE: ${{ inputs.controle && '--controle' || '' }}
+          DATUM: ${{ inputs.datum }}
+        run: node social/post.js $CONTROLE ${DATUM:+--datum "$DATUM"}
       - name: TikTok-concept klaarzetten (je plaatst zelf in de TikTok-app)
         if: ${{ !inputs.controle }}
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-        run: node social/tiktok.js ${{ github.event.inputs.datum && format('--datum {0}', github.event.inputs.datum) || '' }}
+          DATUM: ${{ inputs.datum }}
+        run: node social/tiktok.js ${DATUM:+--datum "$DATUM"}
