@@ -255,11 +255,11 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "‘Ik woon samen’ geeft geen stille aanname.",
-   "tests": "",
-   "status": "OPEN",
-   "bewijs": "",
-   "reden": "Bestand van een andere agent. Het antwoord noemt de aanname wel (‘met toeslagpartner’).",
-   "voor": "buddy"
+   "tests": "test/helder-nood.test.js, test/helder-gids.test.js, test/e2e/helder.e2e.js",
+   "status": "DONE",
+   "bewijs": "geslaagd; zie BUD-14",
+   "voor": "buddy",
+   "commit": "217c15e"
   },
   {
    "id": "INH-14",

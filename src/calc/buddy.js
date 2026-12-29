@@ -34,7 +34,8 @@ const CONTRACT = {
 // Alle momenten voor één kalenderjaar
 function vanJaar(j, p) {
   const m = [];
-  const voeg = (id, datum, stap, titel, tekst, url, knop) => m.push({ id, datum, stap, titel, tekst, url, knop });
+  // tot: de uiterste dag. Is de herinnering al geweest maar kan het nog, dan blijft het moment staan tot die dag
+  const voeg = (id, datum, stap, titel, tekst, url, knop, tot = null) => m.push({ id, datum, stap, titel, tekst, url, knop, ...(tot ? { tot } : {}) });
   const toeslag = p.toeslag !== false;
   voeg('voorschot-januari', ymd(j, 1, 5), toeslag ? 2 : 1,
     toeslag ? 'Nieuwe bedragen: klopt je voorschot nog?' : 'Nieuw jaar: heb je nu recht op toeslag?',
@@ -44,7 +45,7 @@ function vanJaar(j, p) {
     '/toeslagenradar/', 'Doe de jaarlijkse check');
   voeg('aangifte', ymd(j, 3, 1), 2, `Belastingaangifte over ${j - 1}: kan nu, uiterlijk 1 mei`,
     'Het inkomen op je aangifte is het toetsingsinkomen voor je toeslag. Wijkt het af van wat je aan Dienst Toeslagen doorgaf, pas je toeslag dan aan.',
-    '/toetsingsinkomen/', 'Bereken je toetsingsinkomen');
+    '/toetsingsinkomen/', 'Bereken je toetsingsinkomen', ymd(j, 5, 1));
   if (toeslag) {
     voeg('definitief', ymd(j, 7, 1), 2, `Definitieve berekening over ${j - 1} komt eraan: controleer hem binnen 6 weken`,
       `Vanaf 1 juli krijg je de definitieve berekening van je toeslag over ${j - 1}. Klopt er iets niet, maak dan bezwaar binnen 6 weken na de datum op de brief.`,
@@ -53,13 +54,13 @@ function vanJaar(j, p) {
   // In 2026 stond hier te lang de oude uiterste datum (1 september); daarom dat jaar eind december nog een seintje
   voeg('aanvragen-vorig-jaar', j === 2026 ? ymd(j, 12, 27) : ymd(j, 12, 1), 1, `Toeslag over ${j - 1} nog niet aangevraagd? Dat kan tot en met 31 december`,
     `Had je in ${j - 1} recht op zorgtoeslag, huurtoeslag of kindgebonden budget, maar heb je het niet aangevraagd? Dat kan nog tot en met ${aanvraagTot(j - 1)}.`,
-    '/toeslagen-aanvragen/#terug', 'Zo vraag je aan');
+    '/toeslagen-aanvragen/#terug', 'Zo vraag je aan', ymd(j, 12, 31));
   voeg('zorgpremies', ymd(j, 11, 12), 3, 'Nieuwe zorgpremies bekend: vergelijk je zorgverzekering',
     'Zorgverzekeraars maken uiterlijk half november hun premies voor volgend jaar bekend. Vergelijk ze: voor dezelfde basisdekking scheelt het al snel € 50 per maand.',
     '/zorgverzekering-overstappen/', 'Vergelijk en stap over');
   voeg('zorg-overstappen', ymd(j, 12, 20), 3, 'Laatste dagen: overstappen van zorgverzekering kan tot en met 31 december',
     'Sluit je vóór 1 januari een nieuwe verzekering af, dan zegt je nieuwe verzekeraar je oude voor je op. Je zorgtoeslag loopt gewoon door.',
-    '/zorgverzekering-overstappen/', 'Zo stap je over');
+    '/zorgverzekering-overstappen/', 'Zo stap je over', ymd(j, 12, 31));
   if (p.huurt) {
     voeg('huur-juli', ymd(j, 7, 1), 1, 'Huur veranderd per 1 juli? Geef het door voor je huurtoeslag',
       'Verhuurders verhogen de huur meestal per 1 juli. Krijg je huurtoeslag, geef de nieuwe huur dan door in Mijn toeslagen. Krijg je nog geen huurtoeslag, reken dan uit of je er nu recht op hebt.',
@@ -109,13 +110,27 @@ function contractMomenten(p, vandaag) {
 // persoonlijke gegevens (voor de herinneringsmails)
 export const vasteMomenten = (j) => vanJaar(j, { ...PROFIEL_LEEG, toeslag: true });
 
+// Eigen datums, bijvoorbeeld de uiterste datum uit een brief. Alleen vaste onderdelen; hoogstens 40.
+export function schoonEigen(lijst) {
+  const uit = new Map();
+  for (const x of Array.isArray(lijst) ? lijst : []) {
+    if (!x || !geldigeDatum(x.datum) || typeof x.titel !== 'string' || !x.titel.trim()) continue;
+    const id = String(x.id || `eigen-${x.datum}`).replace(/[^\w-]/g, '-').slice(0, 60);
+    // Alleen een adres op deze site: een bewaard bestand kan geen link naar buiten meebrengen
+    const url = /^\/[a-z0-9][a-z0-9/-]*\/(\?[\w=&-]*)?$/.test(x.url || '') ? x.url : '/mijn-buddy/';
+    uit.set(id, { id, datum: x.datum, titel: x.titel.trim().slice(0, 140), tekst: String(x.tekst || '').slice(0, 240), url, knop: String(x.knop || 'Bekijk').slice(0, 40), stap: [1, 2, 3].includes(x.stap) ? x.stap : 2 });
+  }
+  return [...uit.values()].slice(-40);
+}
+
 // De momenten van vandaag tot en met 12 maanden later, op datum
-export function momenten(profiel = PROFIEL_LEEG, nu = new Date()) {
+export function momenten(profiel = PROFIEL_LEEG, nu = new Date(), eigen = []) {
   const p = { ...PROFIEL_LEEG, ...profiel, contracten: { ...PROFIEL_LEEG.contracten, ...(profiel?.contracten || {}) } };
   const vandaag = datumVan(nu);
   const tot = plusDagen(vandaag, 365);
   const j = nu.getFullYear();
-  return [...vanJaar(j, p), ...vanJaar(j + 1, p), ...contractMomenten(p, vandaag)]
+  return [...vanJaar(j, p), ...vanJaar(j + 1, p), ...contractMomenten(p, vandaag), ...schoonEigen(eigen).map((x) => ({ ...x, eigen: true }))]
+    .map((x) => (x.tot && x.datum < vandaag && x.tot >= vandaag ? { ...x, datum: x.tot } : x))
     .filter((x) => x.datum >= vandaag && x.datum <= tot)
     .sort((a, b) => a.datum.localeCompare(b.datum) || a.stap - b.stap)
     .map((x) => ({ ...x, sleutel: `${x.id}@${x.datum.slice(0, 4)}` }));

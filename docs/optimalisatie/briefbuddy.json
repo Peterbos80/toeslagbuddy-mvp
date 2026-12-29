@@ -305,10 +305,11 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "De datum staat na één tik in Mijn Buddy en is daar te wissen.",
-   "tests": "niet uitgevoerd",
-   "status": "OPEN",
-   "reden": "raakt opslag van Mijn Buddy; valt buiten P0 en P1",
-   "voor": "buddy"
+   "tests": "test/e2e/mijn-buddy.e2e.js",
+   "status": "DONE",
+   "voor": "buddy",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd; zie BUD-15"
   },
   {
    "id": "BRF-18",

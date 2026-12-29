@@ -400,11 +400,10 @@
    "afhankelijkheden": "",
    "risico": "middel",
    "acceptatie": "Bewaarde Radar vult Mijn Buddy in na een klik.",
-   "tests": "nog te maken",
-   "status": "OPEN",
-   "commit": "",
-   "bewijs": "",
-   "reden": "Hoort bij batch 6 (Mijn Buddy).",
+   "tests": "test/e2e/mijn-buddy.e2e.js",
+   "status": "DONE",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd; zie BUD-16",
    "voor": "buddy"
   },
   {

@@ -96,7 +96,7 @@ function uitkomst(r) {
   for (const b of r.bedragen.filter((x) => x.label || !totaal)) feiten.push([b.label ? b.label[0].toUpperCase() + b.label.slice(1) : 'Bedrag', bedrag(b.bedrag)]);
   for (const k of r.kenmerken) feiten.push([k.soort[0].toUpperCase() + k.soort.slice(1), k.waarde]);
   const termijnen = r.termijnen.map((t) => `<div class="bh-datum${t.dagenOver <= 3 ? ' dringend' : ''}"><p>${esc(t.label)} <strong>${datumTekst(t.datum)}</strong>. ${wanneer(t.dagenOver)}</p>
-${t.dagenOver >= 0 ? `<p class="mb-knoppen"><a class="knop-licht" href="${esc(googleAgendaUrl(moment(r, t), location.origin))}" target="_blank" rel="noopener">In Google Agenda<span class="skip"> (opent nieuw venster)</span></a> <button type="button" class="knop-licht" data-bu-ics="${esc(t.datum)}">Agenda-bestand (.ics)</button></p>` : ''}</div>`).join('');
+${t.dagenOver >= 0 ? `<p class="mb-knoppen"><a class="knop-licht" href="${esc(googleAgendaUrl(moment(r, t), location.origin))}" target="_blank" rel="noopener">In Google Agenda<span class="skip"> (opent nieuw venster)</span></a> <button type="button" class="knop-licht" data-bu-ics="${esc(t.datum)}">Agenda-bestand (.ics)</button> <button type="button" class="knop-licht" data-bu-buddy="${esc(t.datum)}">Zet in Mijn Buddy</button></p>` : ''}</div>`).join('');
   return `<div class="bu-uitkomst${r.soort?.spoed ? ' spoed' : ''}">
 <h2 tabindex="-1" data-bu-kop>${titel}</h2>
 ${twijfelHtml(r)}
@@ -228,5 +228,20 @@ if (app) {
     if (!knop || !laatste) return;
     const t = laatste.termijnen.find((x) => x.datum === knop.dataset.buIcs);
     if (t) download(`brief-${t.datum}.ics`, ics([moment(laatste, t)], { basis: location.origin }), 'text/calendar;charset=utf-8');
+  });
+  // De datum naar Mijn Buddy: alleen soort brief, afzender en datum, op dit apparaat (BRF-17)
+  uit.addEventListener('click', async (e) => {
+    const knop = e.target.closest('[data-bu-buddy]');
+    const t = knop && laatste?.termijnen.find((x) => x.datum === knop.dataset.buBuddy);
+    if (!t) return;
+    const brief = laatste; // tijdens het laden kan er een andere brief komen
+    const { voegDatumToe } = await import('./buddy-opslag.js').catch(() => ({ voegDatumToe: () => 'dicht' }));
+    const uitslag = voegDatumToe({ ...moment(brief, t), tekst: `Datum uit je brief${brief.afzender ? ` van ${brief.afzender.naam}` : ''}. Verstuur je reactie een paar dagen eerder.`, url: '/brief-uitleggen/', knop: 'Naar BriefBuddy' });
+    const gelukt = uitslag === 'goed' || uitslag === 'staat-er-al';
+    const el = document.createElement('p');
+    el.setAttribute('role', 'status');
+    el.innerHTML = gelukt ? 'Deze datum staat in <a href="/mijn-buddy/">Mijn Buddy</a>.' : 'Bewaren lukte niet: je browser laat geen opslag toe of is vol. Zet de datum in je agenda.';
+    if (gelukt) knop.replaceWith(el);
+    else if (!knop.parentElement.querySelector('[role=status]')) knop.after(el);
   });
 }

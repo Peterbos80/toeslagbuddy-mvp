@@ -8,13 +8,15 @@
 // Werkt in Node (tests, bouwen) en in de browser (plat in /js/).
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kinderbijslag, REKENJAREN } from './toeslagen.js';
 import { termijn, leesDatum } from './brieven.js';
+import { noodIn } from './helder-nood.js';
+import { ONDERWERPEN } from './onderwerpen.js';
 
 // ── Tekst ─────────────────────────────────────────────────────────────────
 
 const STOP = new Set(('ik je jij jou u uw mijn me mij we wij ons onze de het een en of op in voor met van aan bij naar om uit tot over door is ben bent zijn was heb hebt heeft hebben ' +
   'wat hoe wanneer waar welke welk wie waarom kan kun kunt kunnen moet moeten mag mogen wil wilt willen zal zou als dan dat die dit deze er nog al ook wel maar ' +
   'te zo heel erg even graag eigenlijk precies toch dus want omdat hier daar iets niks niets alles iemand krijgen krijg krijgt ga gaat gaan doe doen doet word wordt worden ' +
-  'per jaar maand euro eur ongeveer veel weinig meer minder hallo hoi beste vraag vragen weet weten iets lees zie zien welkom svp aub alsjeblieft weer morgen vandaag gisteren nu straks dag wordt geef schrijf').split(' '));
+  'per jaar maand euro eur ongeveer veel weinig meer minder hallo hoi beste vraag vragen weet weten iets lees zie zien welkom krieg kriege kriegen mien gin noe geet svp aub alsjeblieft weer morgen vandaag gisteren nu straks dag wordt geef schrijf').split(' '));
 
 // Stukken van samengestelde woorden: 'zorgtoeslag' telt ook als 'zorg' en 'toeslag'.
 const DELEN = ['kinderopvang', 'opvang', 'toeslag', 'zorg', 'huur', 'kind', 'budget', 'bijslag', 'vermogen', 'inkomen', 'terug', 'betaal', 'risico',
@@ -22,6 +24,7 @@ const DELEN = ['kinderopvang', 'opvang', 'toeslag', 'zorg', 'huur', 'kind', 'bud
 
 // Woorden die mensen gebruiken → woorden die in de teksten staan
 const SYNONIEMEN = {
+  zorgpremie: 'premie zorgverzekering', hoevol: 'hoeveel berekenen', huursubsidie: 'huurtoeslag huur', zorgtoelage: 'zorgtoeslag', kgb: 'kindgebonden budget', kot: 'kinderopvangtoeslag', trug: 'terug terugbetalen', wnr: 'wanneer uitbetaald', sportschool: 'abonnement abonnementen', vakantiegeld: 'vakantiegeld toetsingsinkomen', bijverdienen: 'verdienen inkomensgrens',
   snap: 'betekent', snapt: 'betekent', snappen: 'betekent', begrijp: 'betekent', begrijpen: 'betekent', bezwaarbrief: 'bezwaar brief maken', voorbeeldbrief: 'brief maken', herziening: 'herzien', ingebrekestelling: 'ingebrekestelling gebreke',
   bezwaarschrift: 'bezwaar', toeslagenschandaal: 'toeslagenaffaire', kinderopvangtoeslagaffaire: 'toeslagenaffaire', slachtoffer: 'gedupeerd', studeer: 'student studiefinanciering', studeren: 'student', kamers: 'huur huurtoeslag kamer',
   bijstand: 'bijstand uitkering laag inkomen', bijstandsuitkering: 'bijstand uitkering laag inkomen', uitkering: 'uitkering laag inkomen',
@@ -69,14 +72,19 @@ const UITDRUKKINGEN = [
   [/\bvaste lasten\b/, 'besparen vaste lasten'],
   [/\bmet pensioen\b/, 'aow aow aow'],
   [/\bhuur\b.{0,30}\b(omhoog|hoger|stijgt|verhoogd)\b/, 'huur huurtoeslag huurverhoging doorgeven'],
-  [/\b(wanneer|hoe laat|welke dag)\b.{0,30}\b(geld|uitbetaald|betaald|gestort|binnen|rekening)\b/, 'uitbetaald uitbetaald betaaldag'],
+  [/\b(wanneer|hoe laat|welke dag)\b.{0,45}\b(geld|uitbetaald|betaald|gestort|binnen|rekening)\b/, 'uitbetaald uitbetaald betaaldag'],
+  [/\bwaar blijf(t|en)\b/, 'uitbetaald uitbetaald betaaldag'],
+  [/\bte veel\b.{0,12}\b(toeslag\w*|geld)\b.{0,12}\b(gekregen|gehad|ontvangen)\b/, 'terugbetalen terugbetalen terug'],
+  [/\b(loon|salaris|inkomen)\b.{0,20}\b(verhoog\w*|omhoog|hoger|gestegen|stijgt)\b|\b(meer|hoger) (loon|salaris)\b/, 'hoger inkomen doorgeven stijgt'],
+  [/\babonnement\w*\b.{0,20}\b(op|opzeggen|stoppen)\b|\bsportschool\b/, 'abonnementen abonnementen opzegtermijn opzeggen'],
+  [/\bagenda\b/, 'buddy buddy momenten'],
   [/\b(geen|minder)\b.{0,12}\b(toeslag|geld)\b.{0,12}\b(gekregen|gehad|ontvangen|binnen)\b/, 'uitbetaald minder toeslag gekregen maand'],
   [/\bpensioen\b.{0,30}\b(omhoog|hoger|stijgt|erbij|verhoogd|geindexeerd)\b|\b(hoger|meer)\b.{0,12}\bpensioen\b/, 'pensioen omhoog hoger inkomen doorgeven terugbetalen'],
   [/\b(rekening|warmte|energie|gas|stroom)\b.{0,40}\bniet\b.{0,20}\bbetalen\b/, 'betalingsregeling afgesloten energie rekening betalen noodfonds'],
   [/\bstroom\b.{0,30}\b(beschikbaar|piek|piekuren)\b/, 'piekuren vergoeding laadpaal'],
   [/\bmag ik (sparen|hebben)\b/, 'vermogensgrens vermogen'],
   // Los geschreven: 'kinder bijslag', 'zorg toeslag'
-  [/\bkinder bijslag\b/, 'kinderbijslag kinderbijslag'],
+  [/\bkinder bijslag\b/, 'kinderbijslag kinderbijslagbedrag svb'],
   [/\bzorg toeslag\b/, 'zorgtoeslag'],
   [/\bhuur toeslag\b/, 'huurtoeslag'],
   [/\bkinder ?opvang toeslag\b/, 'kinderopvangtoeslag'],
@@ -117,6 +125,29 @@ function woorden(t, { synoniemen = false } = {}) {
   return uit;
 }
 
+// Woorden zonder onderwerp: ze zeggen niets over of een antwoord past
+const VULWOORD = new Set('hoeveel berekenen niet geen telt tellen mee zomaar mezelf zelf eigen man echt gewoon ook kost kosten geld goed grote kleine eerste tweede week dagen maanden jaren tijd huis staat komt kom zit zitten maak maken steeds altijd soms nooit anders betekent zonder tussen tijdens sinds kwijt heten heet keer legt gewonnen vertel zet blijft wilt woon wonen'.split(' '));
+
+// Aantal tikfouten tussen twee woorden (ook twee omgewisselde letters tellen als één)
+function verschil(a, b, max) {
+  let voor2 = [];
+  let voor = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nu = [i];
+    let laagst = i;
+    for (let j = 1; j <= b.length; j++) {
+      const k = a[i - 1] === b[j - 1] ? 0 : 1;
+      nu[j] = Math.min(voor[j] + 1, nu[j - 1] + 1, voor[j - 1] + k);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) nu[j] = Math.min(nu[j], voor2[j - 2] + 1);
+      laagst = Math.min(laagst, nu[j]);
+    }
+    if (laagst > max) return max + 1;
+    voor2 = voor;
+    voor = nu;
+  }
+  return voor[b.length];
+}
+
 // ── Zoeken (BM25) ─────────────────────────────────────────────────────────
 
 /** Zoekindex klaarmaken uit de documenten van de bouw (vraagbaak-index.json). */
@@ -136,8 +167,56 @@ export function maakZoeker(index) {
   const gem = docs.reduce((s, d) => s + d.lengte, 0) / Math.max(1, docs.length);
   const N = docs.length;
   const idf = (w) => Math.log(1 + (N - (df.get(w) || 0) + 0.5) / ((df.get(w) || 0) + 0.5));
+  // Bekende woorden, om typefouten te herstellen ('huurtoelsag' → 'huurtoeslag')
+  const bekend = new Map();
+  for (const w of [...ONDERWERPEN, ...Object.keys(SYNONIEMEN)]) bekend.set(w, 1);
+  for (const d of index.docs) for (const w of normaliseer(`${d.v || ''} ${d.t || ''}`).split(' ')) if (w.length > 5 && !/\d/.test(w)) bekend.set(w, (bekend.get(w) || 0) + 1);
+  const goedGespeld = (w) => /^(kinder|gebonden|opvang|regering)$/.test(w) || bekend.has(w) || STOP.has(w) || df.has(stam(w));
+  function herstel(w) {
+    if (w.length < 6 || /\d/.test(w) || goedGespeld(w)) return null;
+    const mag = w.length >= 8 ? 2 : 1;
+    let beste = null;
+    for (const [k, keer] of bekend) {
+      if (k[0] !== w[0] || Math.abs(k.length - w.length) > mag) continue;
+      const afstand = verschil(w, k, mag);
+      if (afstand <= mag && (!beste || afstand < beste.afstand || (afstand === beste.afstand && keer > beste.keer))) beste = { k, afstand, keer };
+    }
+    return beste?.k || null;
+  }
   return {
     docs,
+    /** Herstelt typefouten in woorden die Helder kent. Geeft ook terug wat er is veranderd. */
+    verbeter(vraag) {
+      const gelezen = [];
+      const tekst = String(vraag || '').slice(0, 600).replace(/[A-Za-zÀ-ÿ]{6,}/g, (w) => {
+        const goed = herstel(normaliseer(w));
+        if (goed) gelezen.push([w, goed]);
+        return goed || w;
+      });
+      return { tekst, gelezen };
+    },
+    /** Welk deel van wat iemand vroeg, komt echt in dit antwoord voor? Zeldzame woorden tellen zwaarder. */
+    raakt(vraag, d) {
+      const n = normaliseer(vraag);
+      // Uitdrukkingen ('uit elkaar', 'terug geven') tellen als geheel
+      const gedekt = new Set();
+      for (const [re, extra] of UITDRUKKINGEN) {
+        const m = n.match(re);
+        if (m && extra.split(' ').some((x) => d.tf.has(stam(x)))) m[0].split(' ').forEach((w, i, l) => { if (i === 0 || i === l.length - 1 || SYNONIEMEN[w] || df.has(stam(w))) gedekt.add(w); });
+      }
+      let raak = 0;
+      let totaal = 0;
+      for (const w of new Set(n.split(' '))) {
+        if (!w || STOP.has(w) || VULWOORD.has(w) || w.length < 2 || /^\d{1,3}$/.test(w)) continue;
+        const heel = [stam(w), ...(SYNONIEMEN[w] || '').split(' ').filter(Boolean).map(stam)];
+        const vol = gedekt.has(w) || heel.some((x) => d.tf.has(x));
+        const deel = !vol && woorden(w).some((x) => d.tf.has(x));
+        const gewicht = Math.min(3.5, Math.max(ONDERWERPEN.has(w) || gedekt.has(w) ? 2.5 : 1, idf(stam(w))));
+        totaal += gewicht;
+        raak += vol ? gewicht : deel ? gewicht * 0.4 : 0;
+      }
+      return totaal ? raak / totaal : 0;
+    },
     zoek(vraag, n = 5) {
       const q = [...new Set(woorden(vraag, { synoniemen: true }))];
       const watIs = /^(wat (is|zijn|betekent|houdt)|wat is een|uitleg)\b/.test(normaliseer(vraag));
@@ -190,28 +269,48 @@ function leesGetal(tekst) {
   return Number.isFinite(n) ? n * maal : NaN;
 }
 
-/** BSN-controle (elfproef): zo waarschuwen we als iemand per ongeluk een BSN typt. */
-export function lijktBsn(tekst) {
-  for (const m of String(tekst).match(/\b\d{9}\b/g) || []) {
-    const c = m.split('').map(Number);
-    const som = c.slice(0, 8).reduce((s, x, i) => s + x * (9 - i), 0) - c[8];
-    if (som % 11 === 0 && !/^0+$/.test(m)) return true;
+// Negen cijfers, ook met punten, streepjes of spaties ertussen (111.222.333)
+const NEGEN = /\d(?:[ .-]?\d){8}/g;
+const elfproef = (m) => {
+  const c = m.split('').map(Number);
+  return !/^0+$/.test(m) && (c.slice(0, 8).reduce((s, x, i) => s + x * (9 - i), 0) - c[8]) % 11 === 0;
+};
+function bsnPlekken(tekst) {
+  const t = String(tekst);
+  const genoemd = /\b(bsn|burger ?service ?(nummer|nr)|sofi ?(nummer|nr)?)\b/i.test(t);
+  const uit = [];
+  // Reeksen cijfers los bekijken, zodat een langer nummer (telefoon, IBAN) niet meetelt
+  for (const reeks of t.matchAll(/\d(?:[ .-]?\d)*/g)) {
+    const cijfers = reeks[0].replace(/\D/g, '');
+    if (genoemd ? cijfers.length === 8 || cijfers.length === 9 : cijfers.length === 9 && elfproef(cijfers) && /^(\d{9}|\d{3}([ .-])\d{3}\2\d{3}|\d{4}([ .-])\d{2}\3\d{3}|\d{2}([ .-])\d{3}\4\d{4})$/.test(reeks[0])) uit.push([reeks.index, reeks[0].length]);
+    else if (genoemd && cijfers.length > 9) for (const m of reeks[0].matchAll(NEGEN)) if (elfproef(m[0].replace(/\D/g, ''))) uit.push([reeks.index + m.index, m[0].length]);
   }
-  return false;
+  return uit;
+}
+/** BSN-controle (elfproef): zo waarschuwen we als iemand per ongeluk een BSN typt. */
+export const lijktBsn = (tekst) => bsnPlekken(tekst).length > 0;
+/** Dezelfde tekst, met het nummer eruit: zo komt een BSN nergens in beeld. */
+export function zonderBsn(tekst, teken = '•••••••••') {
+  let uit = String(tekst);
+  for (const [i, n] of bsnPlekken(tekst).reverse()) uit = uit.slice(0, i) + teken + uit.slice(i + n);
+  return uit;
 }
 
 /**
  * Haal uit de vraag wat we kunnen gebruiken om te rekenen.
  * @returns {{inkomen?:number, inkomenPerMaand?:boolean, netto?:boolean, huur?:number, vermogen?:number,
- *   partner?:boolean, kinderen?:number[], kinderenOnbekend?:boolean, leeftijd?:number, aow?:boolean, jaar?:number}}
+ *   partner?:boolean, samen?:boolean, kinderen?:number[], kinderenOnbekend?:boolean, leeftijd?:number, aow?:boolean, jaar?:number}}
  */
 export function herkenSituatie(vraag) {
   const ruw = String(vraag || '');
   const t = ruw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const s = {};
 
-  if (/\b(samen ?wonen|wonen samen|woon samen|samenwonend|getrouwd|geregistreerd partner|toeslagpartner|met (mijn|m'n) (partner|vrouw|man|vriend|vriendin)|wij |we |ons inkomen|verdienen samen|samen verdienen|mijn (vrouw|man|partner) en ik)/.test(t)) s.partner = true;
-  if (/\b(alleen ?staand|alleenstaande|alleen wonend|woon alleen|ik ben alleen|single|gescheiden|zonder partner)\b/.test(t)) s.partner = false;
+  // Samenwonen of 'wij' maakt iemand nog geen toeslagpartner. Alleen zeker bij trouwen,
+  // geregistreerd partnerschap, een samenlevingscontract of als iemand het zelf zegt.
+  if (/\b(getrouwd|gehuwd|geregistreerd partner\w*|toeslagpartners?|samenlevingscontract|met (mijn|m'?n) (vrouw|man|echtgenoot|echtgenote)|mijn (vrouw|man) en ik)\b/.test(t)) s.partner = true;
+  else if (/\b(samen ?wonen|wonen samen|woon samen|samenwonend|met (mijn|m'?n) (partner|vriend|vriendin)|wij|we|ons inkomen|verdienen samen|samen verdienen|mijn (partner|vriend|vriendin) en ik)\b/.test(t)) s.samen = true;
+  if (/\b(alleen ?staand|alleenstaande|alleen wonend|woon alleen|ik ben alleen|single|gescheiden)\b/.test(t) || /\b(geen|zonder|niet getrouwd en geen) (elkaars )?(toeslag)?partners?\b/.test(t)) { if (s.samen) s.medebewoner = true; s.partner = false; delete s.samen; }
   if (/\b(aow|gepensioneerd|met pensioen)\b/.test(t)) s.aow = true;
   const jaar = t.match(/\b(202[6-9])\b/);
   if (jaar && REKENJAREN.includes(Number(jaar[1]))) s.jaar = Number(jaar[1]);
@@ -278,6 +377,8 @@ export function herkenSituatie(vraag) {
       if (/netto/.test(ctx)) s.netto = true;
     }
   }
+  // Samen met een kind op één adres: dan ben je toeslagpartner (/toeslagpartner/)
+  if (s.samen && s.kinderen?.length) { s.partner = true; delete s.samen; }
   return s;
 }
 
@@ -285,6 +386,10 @@ export function herkenSituatie(vraag) {
 export function voegSamen(oud = {}, nieuw = {}) {
   const uit = { ...oud };
   for (const [k, v] of Object.entries(nieuw)) if (v !== undefined) uit[k] = v;
+  if (oud.samen && nieuw.partner === false) uit.medebewoner = true;
+  if (uit.partner !== false) delete uit.medebewoner;
+  if (uit.partner !== undefined) delete uit.samen; // al bekend: niet opnieuw vragen
+  if (uit.samen && uit.kinderen?.length) { uit.partner = true; delete uit.samen; }
   return uit;
 }
 
@@ -298,7 +403,8 @@ export function bereken(s) {
   const uit = [];
   if (s.inkomen !== undefined) {
     uit.push({ soort: 'zorgtoeslag', url: '/zorgtoeslag-berekenen/', r: zorgtoeslag({ inkomen: s.inkomen, partner, vermogen: s.vermogen, leeftijd: s.leeftijd, jaar }) });
-    if (s.huur !== undefined) {
+    // Woont er iemand mee die geen toeslagpartner is? Zijn inkomen telt voor huurtoeslag mee en dat kennen we niet
+    if (s.huur !== undefined && !s.medebewoner) {
       const personen = 1 + (partner ? 1 : 0) + kinderen.length;
       uit.push({ soort: 'huurtoeslag', url: '/huurtoeslag-berekenen/', r: huurtoeslag({ partner, kaleHuur: s.huur, inkomen: s.inkomen, vermogen: s.vermogen, personen, volwassenen: 1 + (partner ? 1 : 0), leeftijd: s.leeftijd ?? 30, aow: !!s.aow, jaar }) });
     }
@@ -313,14 +419,22 @@ export function bereken(s) {
 const PRAAT = [
   [/^(hallo|hoi|hey|hee|goedemorgen|goedemiddag|goedenavond|dag)\b[\s!.]*$/, 'groet'],
   [/^(dank|bedankt|dankjewel|dank je|thanks|top|super|fijn)\b/, 'dank'],
-  [/\b(ben je een (mens|robot|bot|ai)|wie ben (jij|je)|wat ben (jij|je)|ben jij echt|praat ik met)\b/, 'wie'],
+  [/\b(ben (je|jij) (echt )?(een )?(mens|robot|bot|ai|echt|persoon|chatgpt|chatbot|computer|van de (belastingdienst|overheid|toeslagen|gemeente))|wie ben (jij|je)|wat ben (jij|je)|ben jij echt|praat ik met|chatgpt|wie zit (hier|er) ?achter)\b/, 'wie'],
+  [/^(wat kan (jij|je)|wat kun (jij|je)|wat doe (jij|je)|hoe werk(t)? (jij|je|dit|helder)|waarmee kan (jij|je) helpen)\b.{0,20}$/, 'kan'],
+  [/\b(medewerker|echt (persoon|mens)|iemand) (spreken|bellen|aan de lijn)\b|^(kan ik (jullie|iemand|toeslagen) bellen|telefoonnummer|klantenservice)\b|\btelefoonnummer\b.{0,20}\b(toeslagen|belastingdienst)\b/, 'bellen'],
+  [/^(is (dit|het|helder|deze site) gratis|kost (dit|het) (iets|geld|wat)|wat kost dit)$/, 'gratis'],
+  [/^(bewaar|onthoud|sla) (je|jij|jullie) (dit|dat|mijn|alles|iets|wat)\b/, 'privacy'],
 ];
+const SCHELD = /\b(kut\w*|klote\w*|fuck\w*|kanker\w*|tering\w*|tyfus\w*|godver\w*|oplichters?|dieven|stomme?|idioot|idioten|sukkels?|eikels?|lul|shit|hoer\w*)\b/g;
+const ENGELS = new Set('the my you your do does can how much what when where which get have got cannot cant pay am are for and english benefit allowance housing rent letter from tax office help me please need money'.split(' '));
+const lijktEngels = (t) => /\bspeak english\b|^english$/.test(t) || t.split(' ').filter((w) => ENGELS.has(w)).length >= 3;
 
 export const ZEKER = 6; // score waarboven Helder het antwoord stellig geeft
+export const RAAK = { zeker: 0.55, twijfel: 0.34 }; // deel van de vraag dat in het antwoord terugkomt
 
 /**
  * Het antwoord op een vraag.
- * @returns {{soort:'praat'|'antwoord'|'twijfel'|'onbekend'|'bsn', praat?:string, beste?:object, meer?:object[],
+ * @returns {{soort:'nood'|'praat'|'antwoord'|'twijfel'|'onbekend'|'bsn', praat?:string, beste?:object, meer?:object[],
  *   situatie:object, berekening:object[], vraagNaar?:string[]}}
  */
 // Brief aan Dienst Toeslagen: bezwaar, herziening of in gebreke stellen.
@@ -339,15 +453,26 @@ export function briefActie(vraag, nu = new Date()) {
   return uit;
 }
 
-export function beantwoord(vraag, zoeker, eerder = {}, nu = new Date()) {
+export function beantwoord(gevraagd, zoeker, eerder = {}, nu = new Date()) {
+  const praat = (soort) => ({ soort: 'praat', praat: soort, situatie: eerder, berekening: [] });
+  // Nood gaat voor alles, ook als er een BSN in de zin staat
+  const nood = noodIn(normaliseer(gevraagd));
+  if (nood) return { soort: 'nood', nood, situatie: eerder, berekening: [] };
+  if (lijktBsn(gevraagd)) return { soort: 'bsn', situatie: eerder, berekening: [] };
+  for (const [re, soort] of PRAAT) if (re.test(normaliseer(gevraagd))) return praat(soort);
+  if (lijktEngels(normaliseer(gevraagd))) return praat('engels');
+  // Schelden mag: is er verder een vraag, dan gaat het antwoord daarover
+  const kalm = normaliseer(gevraagd).replace(SCHELD, ' ').trim();
+  if (kalm !== normaliseer(gevraagd) && kalm.split(/\s+/).filter((w) => w && !STOP.has(w)).length < 2) return praat('boos');
+  const { tekst: vraag, gelezen } = zoeker.verbeter ? zoeker.verbeter(gevraagd) : { tekst: gevraagd, gelezen: [] };
   const tekst = normaliseer(vraag);
-  if (lijktBsn(vraag)) return { soort: 'bsn', situatie: eerder, berekening: [] };
-  for (const [re, soort] of PRAAT) if (re.test(tekst)) return { soort: 'praat', praat: soort, situatie: eerder, berekening: [] };
 
   const nieuw = herkenSituatie(vraag);
   const situatie = /\b(opnieuw|wis alles|begin opnieuw|reset)\b/.test(tekst) ? nieuw : voegSamen(eerder, nieuw);
   const heeftGetallen = Object.keys(nieuw).length > 0;
   const berekening = heeftGetallen || /\b(hoeveel|reken|uitrekenen|krijg ik)\b/.test(tekst) ? bereken(situatie) : [];
+  // Samenwonen zonder dat bekend is of jullie toeslagpartners zijn: eerst vragen, niet stil aannemen
+  const partnerOnbekend = !!situatie.samen && situatie.partner === undefined && berekening.some((x) => x.soort !== 'kinderbijslag');
 
   const treffers = zoeker.zoek(vraag, 6);
   // Zelfde pagina niet twee keer bovenaan
@@ -363,13 +488,20 @@ export function beantwoord(vraag, zoeker, eerder = {}, nu = new Date()) {
   // Inkomen genoemd maar geen huur: vraag ernaar, dan rekent Helder ook huurtoeslag uit
   if ((/\bhuurtoeslag|huur\b/.test(tekst) || nieuw.inkomen !== undefined) && situatie.huur === undefined && situatie.inkomen !== undefined) vraagNaar.push('huur');
 
+  if (partnerOnbekend) vraagNaar.push('partner');
+
   let soort = 'onbekend';
   if (beste && ((beste.s >= ZEKER && beste.dekking >= 0.34) || (beste.dekking === 1 && beste.inKop === 1 && beste.s >= 1))) soort = 'antwoord';
   else if (beste && beste.s >= ZEKER / 2) soort = 'twijfel';
+  // Gaat het antwoord maar over een klein deel van de vraag? Dan niet stellig zijn, of eerlijk zeggen dat het er niet is
+  const letterlijk = beste?.d.v && normaliseer(beste.d.v) === tekst;
+  const raakt = beste && zoeker.raakt && !letterlijk ? zoeker.raakt(vraag, beste.d) : 1;
+  if (soort === 'antwoord' && raakt < RAAK.zeker) soort = 'twijfel';
+  if (raakt < RAAK.twijfel) soort = 'onbekend';
   if (berekening.length && soort === 'onbekend') soort = 'antwoord';
   const brief = briefActie(vraag, nu);
   if (brief && soort === 'onbekend') soort = 'antwoord';
   // Een echte vraag, of alleen een situatie ("ik verdien 2000 en huur 800")?
   const vraagt = /\?|^(wat|hoe|wanneer|waar|waarom|welke|welk|wie|moet|moeten|kan|kun|kunnen|mag|krijg|heb|is|zijn|telt|tellen|geldt)\b/.test(tekst);
-  return { soort, beste: beste?.d, score: beste?.s || 0, meer, situatie, berekening, vraagNaar, vraagt, brief };
+  return { soort, beste: beste?.d, score: beste?.s || 0, meer, situatie, berekening: partnerOnbekend ? [] : berekening, vraagNaar, vraagt, brief, gelezen, raakt };
 }
