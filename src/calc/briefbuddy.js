@@ -116,10 +116,10 @@ const LET_OP = {
   'overheid/klopt': 'Kijk op de brief hoe lang je de tijd hebt. Meestal is dat 6 weken, maar soms korter.',
 };
 
-/** Te laat voor bezwaar of beroep: wat kan er dan nog? [uitleg, bron] */
+/** Te laat voor bezwaar of beroep: wat kan er dan nog? */
 export function teLaatVoor(van) {
-  if (van === 'belastingdienst') return ['Je kunt nog wel vragen om je aanslag te verlagen. Dat heet een verzoek om vermindering. De Belastingdienst moet dat verzoek binnen hebben binnen 5 jaar na het jaar waar de aanslag over gaat.', BRON.aanslagLaat];
-  return ['Een brief die te laat is, telt meestal niet mee. Kon je er niets aan doen, bijvoorbeeld omdat je in het ziekenhuis lag? Stuur hem dan toch zo snel mogelijk en leg dat uit. Bel ook de afzender en vraag wat er nog kan. Gratis hulp krijg je bij sociaal raadslieden in je gemeente of Het Juridisch Loket.', null];
+  if (van === 'belastingdienst') return 'Je kunt nog wel vragen om je aanslag te verlagen. Dat heet een verzoek om vermindering. Hieronder staat de brief. Je verzoek moet bij de Belastingdienst zijn binnen 5 jaar na het jaar waar de aanslag over gaat.';
+  return 'Een brief die te laat is, telt meestal niet mee. Kon je er niets aan doen, bijvoorbeeld omdat je in het ziekenhuis lag? Stuur hem dan toch zo snel mogelijk en leg dat uit. Bel ook de afzender en vraag wat er nog kan. Gratis hulp krijg je bij sociaal raadslieden in je gemeente of Het Juridisch Loket.';
 }
 
 const isDatum = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !Number.isNaN(Date.parse(`${s}T12:00:00Z`));
@@ -160,8 +160,18 @@ export function maakAntwoord(van, wat, g = {}, nu = new Date()) {
   const aan = kort(g.organisatie) || o.aan || (van === 'belastingdienst' ? 'Belastingdienst' : `[${(o.vraagNaam || 'naam van de organisatie').toLowerCase()}]`);
   const naam = kort(g.naam, 80) || '[je naam]';
 
+  // Te laat voor bezwaar bij de Belastingdienst: dan is een verzoek om vermindering de goede brief
+  const vermindering = van === 'belastingdienst' && (wat === 'klopt' || wat === 'tijd') && !!termijnVoor(route, g.briefdatum, nu).verlopen;
+
   let betreft; let romp;
-  if (wat === 'klopt' && overheid) {
+  if (vermindering) {
+    betreft = 'verzoek om ambtshalve vermindering';
+    romp = [
+      `Hierbij vraag ik u om de belastingaanslag van ${datum} te verlagen. Dit is een verzoek om ambtshalve vermindering, omdat de termijn voor bezwaar voorbij is.`,
+      `Ik vind de aanslag te hoog. ${verhaal || '[Leg in je eigen woorden uit waarom, en noem het juiste bedrag als je dat weet.]'}`,
+      'Een kopie van de aanslag stuur ik mee.',
+    ];
+  } else if (wat === 'klopt' && overheid) {
     const beroep = van === 'cjib';
     betreft = beroep ? 'beroep tegen een verkeersboete' : 'bezwaar tegen uw beslissing';
     romp = [
@@ -234,7 +244,12 @@ export function maakAntwoord(van, wat, g = {}, nu = new Date()) {
     'Met vriendelijke groet,', '', '', ...((wat === 'klopt' || wat === 'tijd') && overheid ? ['[handtekening]'] : []), naam,
   ].join('\n');
 
-  const checklist = wat === 'tijd' && overheid ? [
+  const checklist = vermindering ? [
+    'Zet je handtekening onder de brief. Stuur een kopie mee van de aanslag en van je bewijs.',
+    'Je verzoek moet bij de Belastingdienst zijn binnen 5 jaar na het jaar waar de aanslag over gaat. Stuur het aangetekend.',
+    'Moet je nog betalen? Die datum loopt door. Vraag apart om uitstel van betaling.',
+    'Vind je het lastig? Bel de BelastingTelefoon: 0800 0543. Of vraag gratis hulp bij sociaal raadslieden in je gemeente.',
+  ] : wat === 'tijd' && overheid ? [
     'Verstuur dit voorlopige bezwaar binnen de 6 weken. Meer tijd krijg je alleen voor je redenen, niet voor het bezwaar zelf.',
     'Meestal krijg je een brief met een datum waarvóór je je redenen moet opsturen. Zet die in je agenda: ben je te laat, dan telt je bezwaar meestal niet mee.',
     'Zet je handtekening onder de brief en stuur een kopie van de beslissing mee.',
@@ -259,7 +274,7 @@ export function maakAntwoord(van, wat, g = {}, nu = new Date()) {
     ...(wat === 'klopt' && van !== 'pensioen' ? ['Betaal het deel waar je het wél mee eens bent op tijd.'] : []),
     ...(van === 'incasso' ? ['Krijg je een dagvaarding? Reageer altijd en bel Het Juridisch Loket of je gemeente voor gratis hulp.'] : []),
   ];
-  return { titel: route.titel, tekst, checklist, bron: route.bron };
+  return { titel: vermindering ? 'Verzoek om vermindering van je aanslag' : route.titel, tekst, checklist, bron: vermindering ? BRON.aanslagLaat : route.bron };
 }
 
 // ── Van brief lezen naar antwoord maken ──

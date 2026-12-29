@@ -158,17 +158,15 @@ const briefVak = (tekst) => `${letOp()}<h4>Je brief</h4>
 <h4>Voordat je hem opstuurt</h4>`;
 
 function andereUitkomst(a) {
-  const link = ([u, naam]) => `<a href="${u}" rel="noopener">${esc(naam)}</a>`;
-  const bron = `<p class="bron">Bron: ${link(a.bron)}.</p>`;
-  if (a.geen) return `<div class="bm-advies"><h3>${esc(a.kop)}</h3><p>${esc(a.tekst)}</p>${bron}</div>`;
+  const bron = ([u, naam]) => `<p class="bron">Bron: <a href="${u}" rel="noopener">${esc(naam)}</a>.</p>`;
+  if (a.geen) return `<div class="bm-advies"><h3>${esc(a.kop)}</h3><p>${esc(a.tekst)}</p>${bron(a.bron)}</div>`;
   const g = gegevens();
   const b = maakAntwoord(keuze.van, keuze.wat, g, nu);
   const t = termijnVoor(a, g.briefdatum, nu, over?.velden.briefdatum === g.briefdatum ? over.dagen : undefined);
   let termijnBlok = '';
   if (a.termijn && !t.uiterlijk) termijnBlok = '<p class="bh-termijn">Vul de datum op de brief in, dan zie je tot wanneer het kan.</p>';
   else if (t.verlopen) {
-    const [uitleg, waar] = teLaatVoor(keuze.van);
-    termijnBlok = `<div class="bh-datum dringend" data-bm-telaat><p>De termijn was op <strong>${datumTekst(t.uiterlijk)}</strong> voorbij. ${esc(uitleg)}</p>${waar ? `<p>${link(waar)}</p>` : ''}</div>`;
+    termijnBlok = `<div class="bh-datum dringend" data-bm-telaat><p>De termijn was op <strong>${datumTekst(t.uiterlijk)}</strong> voorbij. ${esc(teLaatVoor(keuze.van))}</p></div>`;
   }
   else if (t.uiterlijk) {
     const m = { id: `brief-maken-${keuze.van}`, datum: t.uiterlijk, stap: 2, titel: `Laatste dag: ${b.titel.toLowerCase()}`, tekst: 'Stuur je brief een paar dagen eerder op, het liefst aangetekend.', url: '/brief-maken/' };
@@ -180,7 +178,7 @@ ${a.letOp ? `<p class="let-op" data-bm-weg>${esc(a.letOp)}</p>` : ''}
 ${termijnBlok}
 ${briefVak(b.tekst)}
 <ul class="vinkjes">${b.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-${bron}</div>`;
+${bron(b.bron)}</div>`;
 }
 
 // 'Hielp dit je?' hoort bij elke brief die klaarstaat, naar wie hij ook gaat
