@@ -90,7 +90,7 @@ export const stappenPaginas = [
     intro: 'Een toeslag is geld erbij. Wat je overhoudt, hangt ook af van wat er elke maand afgaat. Drie vaste lasten kun je zelf verlagen.',
     body: () => `
 <div class="vl-raster" id="vaste-lasten">
-${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'De goedkoopste en duurste basisverzekering schelen ruim € 50 per maand, voor dezelfde basisdekking.', `Overstappen kan tot en met 31 december ${JAAR}`)}
+${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'De goedkoopste en duurste basisverzekering schelen ruim € 50 per maand, voor dezelfde basisdekking.', `Overstappen kan tot en met 31 december ${new Date().getFullYear()}`)}
 ${tegel('/energie-besparen/', 'bliksem', 'Energie', 'Vergelijk je contract, zet je maandbedrag goed en kijk of je gemeente helpt bij een laag inkomen.', 'Variabel contract: altijd. Vast contract: aan het einde.')}
 ${tegel('/noodfonds-energie/', 'hand', 'Noodfonds Energie', 'Steun van € 120 tot € 1.800 als je veel van je inkomen kwijt bent aan energie. Doe de check in een minuut.', 'Aanvragen van 4 januari tot en met 7 mei 2027')}
 ${tegel('/warmterekening-niet-betalen/', 'waarschuwing', 'Stadsverwarming te duur?', 'Zie wat warmte in 2027 hoogstens mag kosten, wat je rechten zijn en maak een brief voor een betalingsregeling.', 'Hogere prijzen vanaf 1 januari 2027')}
@@ -107,7 +107,7 @@ ${partnerBlok('verzekeringen', 'besparen')}
 <p>ToeslagBuddy helpt je in drie stappen meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
 <h2>Wanneer kun je overstappen?</h2>
 ${tabel(['Vaste last', 'Wanneer overstappen', 'Let op'], [
-  ['Zorgverzekering', `Tot en met 31 december ${JAAR}; daarna per 1 januari volgend jaar`, 'Je zorgtoeslag verandert niet als je overstapt. De nieuwe verzekeraar zegt je oude verzekering voor je op.'],
+  ['Zorgverzekering', `Tot en met 31 december ${new Date().getFullYear()}; je nieuwe verzekering gaat in op 1 januari`, 'Je zorgtoeslag verandert niet als je overstapt. De nieuwe verzekeraar zegt je oude verzekering voor je op.'],
   ['Energie, variabel contract', 'Altijd, met een opzegtermijn van hoogstens 30 dagen', 'Je nieuwe leverancier regelt de opzegging.'],
   ['Energie, vast contract', 'Kosteloos aan het einde van je contract', 'Tussentijds opzeggen kan een opzegvergoeding kosten. Kijk in je contract.'],
   ['Internet en mobiel', 'Na de eerste contractperiode elke maand, met een opzegtermijn van hoogstens 1 maand', 'Met nummerbehoud houd je je telefoonnummer.'],
