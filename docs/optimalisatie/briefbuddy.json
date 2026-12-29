@@ -1,0 +1,501 @@
+{
+ "onderdeel": "briefbuddy",
+ "items": [
+  {
+   "id": "BRF-01",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Brief begrijpen, eerste scherm",
+   "probleem": "Op de telefoon stonden vijf keuzes (‘Wat wil je?’) vóór de cameraknop. De knop was wit en het plakveld begon pas onder het eerste scherm (843 px). Wie een brief niet snapt, kan die keuze nog niet maken.",
+   "oplossing": "De kop zegt het doel, drie stappen met beeld laten zien hoe het werkt, de groene cameraknop staat bovenaan. De vijf keuzes komen na de uitleg (‘Wat wil je nu doen?’), of onder het formulier voor wie geen brief bij de hand heeft.",
+   "bestanden": [
+    "src/site/hulpmiddelen.js",
+    "public/js/brief-uitleggen.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Op 390×844 staan de cameraknop (tot 567 px) en het begin van het plakveld (720 px) in beeld; op 1366×768 ook de knop ‘Leg mijn brief uit’. Alle vijf keuzes bestaan nog.",
+   "tests": "test/e2e/brief-uitleggen.e2e.js, test/e2e/brief-foto.e2e.js",
+   "status": "DONE",
+   "bewijs": "schermbeeld voor en na; metingen in de browsertest",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-02",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Brief begrijpen, uitleg",
+   "probleem": "De uiterste datum stond onder de lijst met acties, en losse bedragen zonder naam stonden tussen de belangrijke gegevens.",
+   "oplossing": "Eerst betekenis en gegevens, dan de datum, dan wat je doet, dan je keuze. Losse bedragen vallen weg als het te betalen bedrag bekend is. Op de telefoon één compact lijstje.",
+   "bestanden": [
+    "public/js/brief-uitleggen.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De datum staat vóór de acties; bij een boete zie je alleen het te betalen bedrag.",
+   "tests": "test/e2e/brief-uitleggen.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-03",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Onbekende brief",
+   "probleem": "Bij een onbekende brief stond alleen ‘Niet zeker’ met algemene tips, zonder weg naar een antwoord.",
+   "oplossing": "BriefBuddy zegt dat hij het niet zeker weet en de brief daarom niet uitlegt, noemt veilige stappen en laat je daarna een antwoord maken.",
+   "bestanden": [
+    "public/js/brief-uitleggen.js",
+    "src/calc/brieflezer.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Onbekende brief toont ‘weet niet zeker’, ‘Dit kun je veilig doen’ en de vijf keuzes.",
+   "tests": "test/e2e/brief-uitleggen.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-04",
+   "prioriteit": "P0",
+   "batch": 5,
+   "onderdeel": "Onbekende brief met eigen termijn",
+   "probleem": "Een brief met ‘binnen vier weken bezwaar’ van een onbekende afzender kreeg de tip dat het meestal 6 weken is.",
+   "oplossing": "De termijn uit de brief wordt overgenomen, met datum. De tip over 6 weken verdwijnt dan.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Brief van 10 december met 4 weken geeft 7 januari en noemt nergens 6 weken.",
+   "tests": "test/brieflezer.test.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-05",
+   "prioriteit": "P0",
+   "batch": 5,
+   "onderdeel": "Tegenstrijdige datums en twee brieven",
+   "probleem": "Bij twee briefdatums of twee uiterste datums nam BriefBuddy zonder iets te zeggen de eerste, ook als die later was.",
+   "oplossing": "De vroegste telt, met een melding welke datums er staan en de vraag om brieven één voor één te doen. Een oude datum in een aanmaning telt niet.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "public/js/brief-uitleggen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Twee uiterste datums: de vroegste vanaf de briefdatum wordt getoond, met melding.",
+   "tests": "test/brieflezer.test.js, test/e2e/brief-uitleggen.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-06",
+   "prioriteit": "P0",
+   "batch": 5,
+   "onderdeel": "Dagvaarding",
+   "probleem": "De dag van de zitting werd getoond als datum van de brief en niet als datum om op te letten.",
+   "oplossing": "Een losse datum in de toekomst is geen briefdatum. De zitting staat apart, met de agendaknop.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Dagvaarding geeft ‘Zitting bij de rechter op …’ en geen briefdatum.",
+   "tests": "test/brieflezer.test.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-07",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Dreigen met een deurwaarder",
+   "probleem": "Een verhuurder, winkel of incassobureau dat met een deurwaarder dreigde, kreeg de uitleg ‘Brief van een deurwaarder’. Een winkel die incassokosten noemde, heette incassobureau.",
+   "oplossing": "Dreigende zinsdelen tellen niet mee bij het herkennen van de afzender.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Drie proefbrieven krijgen de juiste afzender.",
+   "tests": "test/brieflezer.test.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-08",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Brief van een verhuurder (REC-20)",
+   "probleem": "Huurachterstand en huurverhoging werden niet herkend; een huurverhoging toonde de bedragen als ‘boete’.",
+   "oplossing": "Afzender en ontvanger ‘verhuurder’ toegevoegd, met twee soorten die herkennen en doorverwijzen (Huurcommissie, Juridisch Loket, gemeente). Geen eigen uitspraken over de huurregels.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js",
+    "src/calc/brief-ai.js",
+    "supabase/functions/brief-ai/brief-ai.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Beide brieven worden herkend, geen bedrag heet boete, en je kunt een antwoord maken.",
+   "tests": "test/brieflezer.test.js, test/briefbuddy.test.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-09",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Onzin, Engels, reclame en nepbericht",
+   "probleem": "Onzin en reclame kregen tips over bezwaar en betalen. Een nepbericht met een betaallink werd uitgelegd als echte boete.",
+   "oplossing": "Eigen meldingen met een veilige stap. Onzin telt niet mee als brief.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "public/js/brief-uitleggen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elk van de vier gevallen geeft zijn eigen melding; een gewone brief geeft er geen.",
+   "tests": "test/brieflezer.test.js, test/e2e/brief-uitleggen.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-10",
+   "prioriteit": "P0",
+   "batch": 5,
+   "onderdeel": "Afscherming vóór het AI-model",
+   "probleem": "Niet afgeschermd werden: een naam na Mevrouw of Mijn naam is met hoofdletter, een naam van partner of kind, een straat met kleine letters of zonder ‘straat’, een BSN met punten, geboortedatum en kenteken.",
+   "oplossing": "Patronen verbreed in beide kopieën. De vraag vóór verzending zegt eerlijk dat we niet elke naam of elk adres herkennen.",
+   "bestanden": [
+    "src/calc/brief-ai.js",
+    "supabase/functions/brief-ai/brief-ai.js",
+    "public/js/brief-ai-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "De nieuwe lastige gevallen zijn uit de tekst en komen precies terug; bedragen en gewone datums blijven staan.",
+   "tests": "test/brief-ai.test.js, test/e2e/brief-maken.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-11",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "AI-model valt uit of weigert",
+   "probleem": "Bleef de server stil, dan bleef ‘schrijft je verhaal’ staan. Weigerde de server een nummer, dan stond er ‘werkt nu even niet’.",
+   "oplossing": "Na 60 seconden stopt het wachten met een melding. Een geweigerd nummer krijgt een eigen uitleg. De eigen tekst blijft altijd staan.",
+   "bestanden": [
+    "public/js/brief-ai-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bij 400 en 429 een duidelijke melding en een ongewijzigde tekst.",
+   "tests": "test/e2e/brief-maken.e2e.js",
+   "status": "DONE",
+   "bewijs": "400, 429 en verzonnen bedrag getest; het afbreken na 60 seconden is niet met een test nagespeeld",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-12",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Antwoord als concept",
+   "probleem": "Boven het antwoord stond ‘Je brief’, zonder dat duidelijk was dat er nog gaten in zaten.",
+   "oplossing": "‘Dit is een concept’, het aantal plekken om in te vullen, die plekken gemarkeerd, en ‘Wij versturen niets’.",
+   "bestanden": [
+    "public/js/brief-maken.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke eigen brief toont de regel met het aantal open plekken.",
+   "tests": "test/e2e/brief-maken.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-13",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Brief maken, afzender",
+   "probleem": "Dienst Toeslagen stond vooraf gekozen. Wie een andere brief had, kon zo aan de verkeerde schrijven.",
+   "oplossing": "Zonder link met keuze staat er ‘Kies…’ met een aanwijzing. Bestaande links werken als voorheen. De inleiding is korter.",
+   "bestanden": [
+    "public/js/brief-maken.js",
+    "src/site/hulpmiddelen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Op /brief-maken/ is niemand gekozen; ?wat=klopt kiest nog Dienst Toeslagen.",
+   "tests": "test/e2e/brief-maken.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-14",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Privacytekst en code",
+   "probleem": "De datum van een toeslagbrief kwam in het webadres van ‘Brief maken’, terwijl we zeggen dat gegevens in het tabblad blijven. De tekst beloofde ook dat naam en adres er altijd uitgaan.",
+   "oplossing": "De datum gaat niet meer in het adres. De teksten zeggen dat een naam of adres gemist kan worden en dat je daarom eerst ziet wat we versturen.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/site/juridisch.js",
+    "src/site/briefbuddy-blok.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen datum, bedrag of kenmerk in een link; tellers sturen alleen vaste namen.",
+   "tests": "test/brieflezer.test.js, test/e2e/brief-uitleggen.e2e.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-15",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Opdracht of code in een brief",
+   "probleem": "Controle: kan tekst in een brief de uitleg of het AI-model sturen?",
+   "oplossing": "De brief gaat niet naar het model en wordt als platte tekst getoond. Voor het eigen verhaal bestond de bescherming al. Nieuwe test voor de brief.",
+   "bestanden": [
+    "test/e2e/brief-uitleggen.e2e.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een opdracht en HTML in een brief veranderen niets.",
+   "tests": "test/e2e/brief-uitleggen.e2e.js, test/brief-ai.test.js",
+   "status": "DONE",
+   "commit": "aef3e62"
+  },
+  {
+   "id": "BRF-16",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Nieuwe afscherming op de server",
+   "probleem": "De server gebruikt de oude, smallere controle tot de functie opnieuw is geïnstalleerd. De browser schermt al wel met de nieuwe regels af.",
+   "oplossing": "Na samenvoegen de functie brief-ai opnieuw installeren.",
+   "bestanden": [
+    "supabase/functions/brief-ai/brief-ai.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De functie draait met hetzelfde bestand als de site.",
+   "tests": "niet uitgevoerd",
+   "status": "BLOCKED",
+   "reden": "live zetten mag niet zonder de eigenaar",
+   "voor": "eigenaar"
+  },
+  {
+   "id": "BRF-17",
+   "prioriteit": "P2",
+   "batch": 5,
+   "onderdeel": "Datum in Mijn Buddy",
+   "probleem": "Een datum uit een brief kan naar Google Agenda of een agendabestand, niet naar Mijn Buddy.",
+   "oplossing": "Knop ‘Zet in Mijn Buddy’ die alleen soort brief en datum op het apparaat bewaart.",
+   "bestanden": [
+    "public/js/brief-uitleggen.js",
+    "public/js/mijn-buddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De datum staat na één tik in Mijn Buddy en is daar te wissen.",
+   "tests": "niet uitgevoerd",
+   "status": "OPEN",
+   "reden": "raakt opslag van Mijn Buddy; valt buiten P0 en P1",
+   "voor": "buddy"
+  },
+  {
+   "id": "BRF-18",
+   "prioriteit": "P2",
+   "batch": 5,
+   "onderdeel": "Zijbalk op de laptop",
+   "probleem": "Naast een brief over schulden staat ‘Stap 3: Vaste lasten omlaag’ en een lijst rekenhulpen. Dat leidt af van de brief.",
+   "oplossing": "Op de drie briefpagina’s in de zijbalk hulp tonen die bij een brief past, zoals gratis hulp in de buurt.",
+   "bestanden": [
+    "src/site/layout.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Zijbalk op briefpagina’s gaat over brieven.",
+   "tests": "niet uitgevoerd",
+   "status": "OPEN",
+   "reden": "bestand van een ander deel",
+   "voor": "start"
+  },
+  {
+   "id": "BRF-19",
+   "prioriteit": "P2",
+   "batch": 5,
+   "onderdeel": "Luisterknop bij verhuurder",
+   "probleem": "De twee nieuwe soorten zijn nog niet ingesproken, dus de luisterknop is daar weg (zelfde als REC-19).",
+   "oplossing": "Zinnen laten inspreken met de vaste stem.",
+   "bestanden": [
+    "public/stem"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De knop staat bij alle soorten.",
+   "tests": "niet uitgevoerd",
+   "status": "BLOCKED",
+   "reden": "inspreken gebeurt in een aparte workflow"
+  },
+  {
+   "id": "BRF-20",
+   "prioriteit": "P2",
+   "batch": 5,
+   "onderdeel": "Echte foto’s",
+   "probleem": "De fotolezer is getest met nagemaakte foto’s, niet met echte brieven op echte telefoons.",
+   "oplossing": "Proef met tien eigen brieven op een iPhone en een Android.",
+   "bestanden": [
+    "public/js/brief-foto.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Minstens zeven van de tien goed gelezen, geen verkeerde datum zonder waarschuwing.",
+   "tests": "niet uitgevoerd",
+   "status": "BLOCKED",
+   "reden": "kan alleen met een echte telefoon",
+   "voor": "eigenaar"
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Eerst foto of tekst, dan uitleg, dan keuze",
+   "waarom": "Iemand met een lastige brief ziet meteen wat hij moet doen",
+   "bestanden": [
+    "src/site/hulpmiddelen.js",
+    "public/js/brief-uitleggen.js",
+    "src/site/ontwerp.css"
+   ],
+   "commit": "aef3e62"
+  },
+  {
+   "wat": "Twijfel eerlijk melden",
+   "waarom": "Geen stellige uitleg bij onbekend, nep, reclame, Engels of twee brieven",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "public/js/brief-uitleggen.js"
+   ],
+   "commit": "aef3e62"
+  },
+  {
+   "wat": "Herkenning van verhuurder, dagvaarding en dreigbrieven",
+   "waarom": "Verkeerde uitleg over een deurwaarder maakt mensen onnodig bang",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "commit": "aef3e62"
+  },
+  {
+   "wat": "Afscherming voor het AI-model verbreed",
+   "waarom": "Namen en adressen konden door de afscherming glippen",
+   "bestanden": [
+    "src/calc/brief-ai.js",
+    "supabase/functions/brief-ai/brief-ai.js"
+   ],
+   "commit": "aef3e62"
+  },
+  {
+   "wat": "Antwoord heet een concept, met open plekken gemarkeerd",
+   "waarom": "Voorkomt dat iemand een brief met gaten verstuurt",
+   "bestanden": [
+    "public/js/brief-maken.js"
+   ],
+   "commit": "aef3e62"
+  },
+  {
+   "wat": "Geen datum uit een brief in het webadres",
+   "waarom": "De privacytekst klopt nu met de code",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "commit": "aef3e62"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests",
+   "soort": "automatisch",
+   "commando": "TB_ZONDER_SUPABASE=1 node --test test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "680 geslaagd; daarna alleen kleur en een woord in een knop gewijzigd en de brieftests opnieuw gedraaid (73 geslaagd)"
+  },
+  {
+   "wat": "Browsertests BriefBuddy: uitleggen, maken, foto",
+   "soort": "automatisch",
+   "commando": "node --test test/e2e/brief-{uitleggen,maken,foto}.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "17 geslaagd, met toegankelijkheid licht en donker"
+  },
+  {
+   "wat": "Browsertests briefsoorten, rainy, gewicht, Helder, kansen",
+   "soort": "automatisch",
+   "commando": "node --test test/e2e/{brief-soorten,rainy,gewicht,helder,kansen}.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "geslaagd vóór de laatste kleurcorrectie"
+  },
+  {
+   "wat": "46 verzonnen teksten door de herkenning: 27 gewone brieven van ruim 20 afzenders en 19 lastige gevallen",
+   "soort": "lokaal",
+   "commando": "eenmalig script, niet bewaard",
+   "uitkomst": "geslaagd",
+   "toelichting": "de gevonden fouten staan als vaste test in test/brieflezer.test.js"
+  },
+  {
+   "wat": "AI-model en server in productie",
+   "soort": "extern",
+   "commando": "-",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "er is niets naar buiten gestuurd; antwoorden zijn nagebootst"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "Een naam of adres wordt niet herkend en gaat mee naar het AI-model",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "bezoeker ziet de tekst eerst en kiest zelf; de tekst zegt dat we iets kunnen missen",
+   "status": "open"
+  },
+  {
+   "risico": "Een echt bericht krijgt de melding ‘mogelijk nep’, of een nepbericht niet",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "melding vraagt alleen om zelf de afzender op te zoeken; de uitleg blijft staan",
+   "status": "open"
+  },
+  {
+   "risico": "Foto wordt verkeerd gelezen",
+   "kans": "middel",
+   "gevolg": "hoog",
+   "maatregel": "onder zekerheid 60 niets overnemen, en altijd vragen om te vergelijken",
+   "status": "open"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "BriefBuddy, eerste scherm",
+   "voor": 6,
+   "na": 8,
+   "onderbouwing": "doel, werking en cameraknop in beeld; nog niet met echte bezoekers getest"
+  },
+  {
+   "onderdeel": "BriefBuddy, betrouwbaarheid",
+   "voor": 6,
+   "na": 8,
+   "onderbouwing": "twijfel en tegenstrijdigheid worden gemeld; herkenning blijft op vaste woorden werken"
+  },
+  {
+   "onderdeel": "BriefBuddy, privacy",
+   "voor": 7,
+   "na": 8,
+   "onderbouwing": "bredere afscherming en eerlijke tekst; server volgt na installatie"
+  }
+ ]
+}

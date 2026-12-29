@@ -18,7 +18,7 @@ const JAREN = [nu.getFullYear() + 1, nu.getFullYear(), nu.getFullYear() - 1, nu.
 const BEL = '<a href="tel:08000543">0800 0543</a>';
 
 // Wat iemand kiest; teksten uit de velden lezen we pas bij het maken van de brief
-const keuze = { van: 'toeslagen', wat: '', brief: '', waarop: 'bezwaar' };
+const keuze = { van: '', wat: '', brief: '', waarop: 'bezwaar' };
 // Uit je brief overgenomen (stap 1 van BriefBuddy); blijft in dit tabblad
 const OVER = 'tb-brief';
 let over = null;
@@ -34,7 +34,7 @@ function vraagWat() {
 ${vast ? '' : `<div class="mb-veld bm-van"><label for="bm-van">Van wie is de brief?</label><select id="bm-van" name="van">${keuze.van ? '' : '<option value="" selected>Kies…</option>'}${groepen.map((g) => `<optgroup label="${g}">${ONTVANGERS.filter((o) => o.groep === g).map((o) => `<option value="${o.id}"${o.id === keuze.van ? ' selected' : ''}>${esc(o.naam)}</option>`).join('')}</optgroup>`).join('')}</select></div>`}
 <div class="bh-raster" role="radiogroup" aria-label="Wat wil je regelen?">
 ${(keuze.van ? wensen(keuze.van) : DOELEN.slice(1)).map(([w, t, u]) => radio('wat', w, t, u)).join('\n')}
-</div></fieldset>`;
+</div>${!keuze.van && keuze.wat ? '<p class="let-op" data-kies-eerst>Kies hierboven eerst van wie de brief is. Dan staat je brief klaar.</p>' : ''}</fieldset>`;
 }
 
 function vraagBrief() {
@@ -151,8 +151,13 @@ function termijnHtml(soort, g) {
 }
 
 const letOp = () => { const v = tegenspraak(waarde('toelichting'), nu); return v.length ? `<div class="let-op" data-bm-letop><p><strong>Kijk dit nog even na</strong></p><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; };
-const briefVak = (tekst) => `${letOp()}<h4>Je brief</h4>
-<div class="bm-brief" data-bm-tekst tabindex="0" role="region" aria-label="Voorbeeld van je brief">${esc(tekst)}</div>
+// Altijd een concept: we laten zien wat er nog leeg is, want daar gaat het vaak mis
+const LEEG = /\[[^\]\n]{3,60}\]/g;
+const metPlekken = (tekst) => esc(tekst).replace(LEEG, '<mark>$&</mark>');
+const conceptNoot = (tekst) => { const n = new Set(tekst.match(LEEG) || []).size; return `<p class="bm-concept" data-bm-concept><strong>Dit is een concept.</strong> Lees het na en verander wat niet klopt.${n ? ` Er ${n === 1 ? 'is nog <strong>1 plek</strong>' : `zijn nog <strong>${n} plekken</strong>`} om in te vullen.` : ''} Wij versturen niets.</p>`; };
+const briefVak = (tekst) => `${letOp()}<h4>Je brief (concept)</h4>
+${conceptNoot(tekst)}
+<div class="bm-brief" data-bm-tekst tabindex="0" role="region" aria-label="Concept van je brief">${metPlekken(tekst)}</div>
 <p class="bh-acties"><button class="knop" type="button" data-bm-print>Afdrukken</button> <button class="knop-licht" type="button" data-bm-kopieer>Kopieer</button> <button class="knop-licht" type="button" data-bm-download>Download (.txt)</button></p>
 <p class="bm-melding" data-bm-melding role="status" aria-live="polite"></p>
 <h4>Voordat je hem opstuurt</h4>`;
@@ -339,7 +344,8 @@ if (app) {
   const q = new URLSearchParams(app.dataset.van ? '' : location.search);
   const van = app.dataset.van || q.get('van');
   if (ontvanger(van)) keuze.van = van;
-  if (van === 'kies') keuze.van = '';
+  // Een link zonder afzender (?wat=klopt) komt van een pagina over toeslagen. Kom je zonder keuze binnen, dan kies je zelf.
+  else if (!van && q.get('wat')) keuze.van = 'toeslagen';
   const wat = app.dataset.wat || q.get('wat');
   if ((keuze.van ? wensen(keuze.van) : DOELEN).some(([w]) => w === wat)) keuze.wat = wat;
   if (keuze.van === 'toeslagen' && ['terugbetalen', 'definitief', 'voorschot', 'anders'].includes(q.get('brief'))) keuze.brief = q.get('brief');
