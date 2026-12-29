@@ -42,7 +42,7 @@ test('pro: voorbeeldbestand en export', () => {
 });
 
 test('zzp: winst tot nu toe wordt doorgetrokken naar een jaar', () => {
-  const r = zzpCheck({ winstTotNu: 18000, maand: 6, urencriterium: true, ander: 0, opgegevenInkomen: 20000 });
+  const r = zzpCheck({ winstTotNu: 18000, maand: 6, urencriterium: true, ander: 0, opgegevenInkomen: 20000, jaar: 2026 });
   assert.equal(r.jaarwinst, 36000);
   // (36.000 - 1.200) × 0,873
   assert.equal(r.belastbareWinst, Math.round(34800 * 0.873));

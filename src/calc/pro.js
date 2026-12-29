@@ -162,6 +162,7 @@ export function checkClient(rij, { jaar = BASISJAAR } = {}) {
     huurtoeslag: c.huurt
       ? huurtoeslag({
           jaar,
+          partner: !!c.partner,
           kaleHuur: c.kaleHuur,
           inkomen: c.inkomen + c.inkomenMedebewoners,
           vermogen: c.vermogen,
@@ -235,7 +236,7 @@ export function checkClient(rij, { jaar = BASISJAAR } = {}) {
   const kv = jaar > BASISJAAR ? kgbVermogen(jaar) : null;
   const grenzen = [
     ['zorgtoeslag', c.partner ? zt.vermogensgrensPartner : zt.vermogensgrensAlleen],
-    ...(c.huurt ? [['huurtoeslag', ht.vermogensgrensPerPersoon * c.volwassenen]] : []),
+    ...(c.huurt ? [['huurtoeslag', ht.vermogensgrensPerPersoon * (c.partner ? 2 : 1)]] : []),
     ...(c.kinderen.length ? [['kindgebonden budget', kv ? (c.partner ? kv.partner : kv.alleen) : c.partner ? KINDGEBONDEN_BUDGET.vermogensgrensPartner : KINDGEBONDEN_BUDGET.vermogensgrensAlleen]] : []),
   ];
   for (const [naam, grens] of grenzen) {

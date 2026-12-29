@@ -2,24 +2,31 @@
 // winst tot nu toe en vergelijkt dat met het inkomen dat bij Dienst
 // Toeslagen is opgegeven. Zo zie je op tijd of je gaat terugbetalen.
 import { allesCheck } from './toeslagen.js';
-import { ZZP } from './params.js';
+import { ZZP, ZELFSTANDIGENAFTREK } from './params.js';
+import { BASISJAAR, NIEUWSTE_JAAR } from './params-officieel.js';
+
+/** Het jaar waarover iemand nu winst maakt, voor zover we daarvan de officiële bedragen hebben. */
+export const zzpJaar = (nu = new Date()) => Math.min(NIEUWSTE_JAAR, Math.max(BASISJAAR, nu.getFullYear()));
+export const zelfstandigenaftrek = (jaar) => ZELFSTANDIGENAFTREK[jaar] ?? ZZP.zelfstandigenaftrek;
 
 /**
  * @param {{
  *   winstTotNu: number, maand: number, verwachteJaarwinst?: number,
  *   urencriterium?: boolean, ander: number, partnerInkomen?: number,
  *   opgegevenInkomen: number, partner?: boolean, huurt?: boolean, kaleHuur?: number,
- *   personen?: number, volwassenen?: number, kinderen?: number[], vermogen?: number, leeftijd?: number
+ *   personen?: number, volwassenen?: number, kinderen?: number[], vermogen?: number, leeftijd?: number, jaar?: number
  * }} i
  */
 export function zzpCheck(i) {
+  const jaar = i.jaar || zzpJaar();
   const maand = Math.min(12, Math.max(1, Math.round(i.maand || 1)));
   const jaarwinst = i.verwachteJaarwinst > 0 ? i.verwachteJaarwinst : ((i.winstTotNu || 0) / maand) * 12;
-  const naAftrek = Math.max(0, jaarwinst - (i.urencriterium ? ZZP.zelfstandigenaftrek : 0));
+  const naAftrek = Math.max(0, jaarwinst - (i.urencriterium ? zelfstandigenaftrek(jaar) : 0));
   const belastbareWinst = naAftrek * (1 - ZZP.mkbWinstvrijstelling);
   const verwachtInkomen = Math.round(belastbareWinst + (i.ander || 0) + (i.partner ? i.partnerInkomen || 0 : 0));
 
   const basis = {
+    jaar,
     partner: !!i.partner,
     huurt: !!i.huurt,
     kaleHuur: i.kaleHuur,
@@ -44,6 +51,7 @@ export function zzpCheck(i) {
   // Advies: veiligheidsmarge van 5% bovenop de schatting, afgerond op € 500
   const advies = Math.ceil((verwachtInkomen * 1.05) / 500) * 500;
   return {
+    jaar,
     jaarwinst: Math.round(jaarwinst),
     belastbareWinst: Math.round(belastbareWinst),
     verwachtInkomen,

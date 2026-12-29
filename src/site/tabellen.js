@@ -3,7 +3,7 @@
 // Elke tabel heeft een taal ('nl' of 'en'); de koppen staan in src/i18n (tabellen).
 import { KGB_JAAR } from '../calc/params-officieel.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, euro as euroNl } from '../calc/toeslagen.js';
-import { HUURTOESLAG } from '../calc/params.js';
+import { HUURTOESLAG, MAX_INKOMEN_ZORGTOESLAG } from '../calc/params.js';
 import { huurtoeslagParams } from '../calc/params-officieel.js';
 import { teksten } from '../i18n/i18n.js';
 
@@ -24,6 +24,9 @@ export function maxInkomen(fn, invoer) {
   }
   return lo;
 }
+
+// Maximaal inkomen voor zorgtoeslag: het officiële bedrag, of (nog niet overgenomen) onze berekening op € 100.
+export const maxInkomenZorg = (jaar, partner = false) => MAX_INKOMEN_ZORGTOESLAG[jaar]?.[partner ? 1 : 0] ?? Math.round(maxInkomen(zorgtoeslag, { partner, jaar }) / 100) * 100;
 
 // Opmaak per taal: bedrag, een maandbedrag uit de rekenmotor en de koppen
 const opmaak = (taal) => {

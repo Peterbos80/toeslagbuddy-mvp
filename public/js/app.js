@@ -186,6 +186,9 @@ ${kopie.innerHTML}
   w.addEventListener('load', () => w.print());
 }
 
+// Het huurtoeslagformulier vraagt niet naar een toeslagpartner. ‘Onbekend’ is iets anders dan ‘nee’:
+// de rekenmotor zegt er dan bij wanneer het antwoord anders is.
+const huurInvoer = (d) => ({ ...d, partner: undefined });
 // Bedragen van het gekozen jaar nog niet gepubliceerd? Dan zeggen we dat.
 const bedragenNoot = (r, naam = '') => (r && r.bedragenVan && r.jaar && r.jaar !== r.bedragenVan ? `<p class="subtiel">${T.bedragenVan(r.jaar, r.bedragenVan, naam)}</p>` : '');
 function kaart(naam, r, extra = '') {
@@ -195,7 +198,7 @@ function kaart(naam, r, extra = '') {
   }
   return `<div class="resultaat"><h3>${naam}</h3>
 <p class="bedrag"><span data-telop="${r.perMaand}" data-dec="${Number.isInteger(r.perMaand) ? 0 : 2}">${euro(r.perMaand, Number.isInteger(r.perMaand) ? 0 : 2)}</span> <small>${T.perMaand}</small></p>
-<p class="subtiel">${T.perJaarIndicatie(euro(r.perMaand * 12), r.jaar || REKENJAAR)}</p>${bedragenNoot(r)}${extra}</div>`;
+<p class="subtiel">${T.perJaarIndicatie(euro(r.perMaand * 12), r.jaar || REKENJAAR)}</p>${bedragenNoot(r)}${(r.letOp || []).map((z) => `<p class="let-op">${esc(z)}</p>`).join('')}${extra}</div>`;
 }
 
 // Bedragen laten oplopen (niet bij 'minder beweging')
@@ -219,7 +222,7 @@ function telOp(root) {
 // Ruwe uitkomst per rekenhulp, voor de persoonlijke uitleg
 const RUW = {
   zorgtoeslag: (d) => zorgtoeslag(d),
-  huurtoeslag: (d) => huurtoeslag(d),
+  huurtoeslag: (d) => huurtoeslag(huurInvoer(d)),
   kindgebondenBudget: (d) => kindgebondenBudget(d),
   kinderopvangtoeslag: (d) => kinderopvangtoeslag({ inkomen: d.inkomen, kinderen: d.opvang, taal: TAAL, jaar: d.jaar }),
   kinderbijslag: (d) => kinderbijslag(d),
@@ -339,7 +342,7 @@ const reken = {
     return kaart(NAMEN.zorgtoeslag[0], r, r.recht ? aanvragen : '');
   },
   huurtoeslag(d) {
-    const r = huurtoeslag(d);
+    const r = huurtoeslag(huurInvoer(d));
     let extra = '';
     if (r.recht) {
       extra = `<ul class="uitleg"><li>${T.rekenhuur}: ${euro(r.rekenhuur, 2)}${r.huurBovenGrens ? T.bovenGrens : ''}</li>

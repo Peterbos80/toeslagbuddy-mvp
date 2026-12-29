@@ -4,6 +4,7 @@
 // toetsen door een jurist (docs/compliance-checklist.md).
 import { metAi, metFotoLezer } from './briefbuddy-blok.js';
 import { JAAR } from '../calc/params.js';
+import { NIEUWSTE_JAAR } from '../calc/params-officieel.js';
 import { videoMakers, stemModellen } from './layout.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -225,7 +226,7 @@ ${gegevensLijst(config)}
 <h2>Onafhankelijk</h2>
 <p>ToeslagBuddy hoort <strong>niet</strong> bij de overheid, de Belastingdienst, Dienst Toeslagen, de SVB of een gemeente. We gebruiken bewust geen huisstijl die op de overheid lijkt.</p>
 <h2>Hoe we rekenen</h2>
-<p>De berekeningen zijn gebaseerd op de officiële rekenregels en bedragen voor ${JAAR}. Bij elk bedrag bewaren we de bron en de datum van controle; zie <a href="/bronnen/">bronnen en rekenregels</a>. Automatische tests vergelijken onze uitkomsten met officiële voorbeelden. Een monitor kijkt elke dag of bronnen veranderen. De kinderopvangtoeslag is een benadering van de officiële tabel. Zie je een fout? <a href="/contact/">Laat het ons weten</a>.</p>
+<p>De berekeningen zijn gebaseerd op de officiële rekenregels en bedragen voor ${JAAR}${NIEUWSTE_JAAR > JAAR ? ` en ${NIEUWSTE_JAAR}` : ''}. Bij elk bedrag bewaren we de bron en de datum van controle; zie <a href="/bronnen/">bronnen en rekenregels</a>. Automatische tests vergelijken onze uitkomsten met officiële voorbeelden. Een monitor kijkt elke dag of bronnen veranderen. De kinderopvangtoeslag is een benadering van de officiële tabel. Zie je een fout? <a href="/contact/">Laat het ons weten</a>.</p>
 <h2>Hoe we AI gebruiken</h2>
 <ul>
 <li>De persona’s die je uitkomst uitleggen, zijn <strong>fictief</strong>. De getekende persona wordt op je eigen apparaat gemaakt.</li>
