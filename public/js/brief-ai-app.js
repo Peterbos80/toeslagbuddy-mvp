@@ -38,11 +38,12 @@ export async function zetAi(plek, { url, vak, gegevens, klaar }) {
     const { van, doel } = gegevens();
     plek.innerHTML = '<p class="ai-bezig" role="status">Het AI-model schrijft je verhaal netjes op. Dit duurt een paar seconden…</p>';
     let code = 'storing';
+    // 'verhuurder' kent de server pas na de volgende installatie van de functie; 'bedrijf' geeft dezelfde alinea
     // Geen antwoord? Dan niet blijven wachten: je eigen tekst staat er gewoon nog
     const stop = new AbortController();
     const klok = setTimeout(() => stop.abort(), WACHT);
     try {
-      const r = await fetch(adres, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verhaal: af.tekst, van, doel, gestart_op: gestart, website: '' }), signal: stop.signal }).finally(() => clearTimeout(klok));
+      const r = await fetch(adres, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verhaal: af.tekst, van: van === 'verhuurder' ? 'bedrijf' : van, doel, gestart_op: gestart, website: '' }), signal: stop.signal }).finally(() => clearTimeout(klok));
       const d = await r.json().catch(() => ({}));
       if (r.ok) {
         // Dezelfde controle nog een keer hier: wat we tonen, is altijd getoetst aan het verhaal
