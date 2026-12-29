@@ -152,7 +152,7 @@ export const VRAGEN = [
   ['zorgkosten aftrekken', ['/familie/rekenhulp/zorgkosten/']],
   ['Wat moet ik regelen na een overlijden?', ['/familie/checklist/na-overlijden/', '/familie/gids/toeslagen-na-overlijden-partner/']],
   // Mijn Buddy, hulpverleners, overig
-  ['herinneringen deadlines toeslagen', ['/mijn-buddy/', '/toeslagen-aanvragen/']],
+  ['herinneringen deadlines toeslagen', ['/herinneringen/', '/mijn-buddy/', '/toeslagen-aanvragen/']],
   ['Ik ben budgetcoach', ['/hulpverleners/']],
   ['Is deze berekening officieel?', ['/']],
   ['Wat gebeurt er met mijn gegevens?', ['/', '/privacy/', '/vraag/']],
