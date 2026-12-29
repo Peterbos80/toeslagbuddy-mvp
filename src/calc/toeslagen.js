@@ -266,6 +266,7 @@ export function allesCheck(i) {
           personen,
           volwassenen,
           leeftijd: i.leeftijd,
+          aangepasteWoning: i.aangepasteWoning,
           aow,
           taal,
           jaar,
@@ -280,7 +281,8 @@ export function allesCheck(i) {
   return {
     ...res,
     totaalPerJaar: Math.round(totaalJaar),
-    totaalPerMaand: Math.round(totaalJaar / 12),
+    // De som van de regels die je ziet: Dienst Toeslagen betaalt per toeslag hele euro's uit
+    totaalPerMaand: Math.round(Object.values(res).reduce((s, r) => s + (r && r.recht ? r.perMaand : 0), 0)),
     jaar,
     tips: tips({ ...i, partner, kinderen, aow }),
   };
@@ -296,7 +298,9 @@ export function laagInkomen(inkomen, partner) {
 }
 
 function tips(i) {
-  const laag = laagInkomen(i.inkomen, i.partner);
+  // Met veel spaargeld is hulp van de gemeente niet aan de orde (zelfde regel als in de Radar)
+  const p = isNieuw(i) ? huurtoeslagParams(jaarVan(i)) : HUURTOESLAG;
+  const laag = laagInkomen(i.inkomen, i.partner) && num(i.vermogen) <= p.vermogensgrensPerPersoon * (i.partner ? 2 : 1);
   const t = [];
   if (laag) {
     t.push('kwijtschelding', 'bijzondere-bijstand');

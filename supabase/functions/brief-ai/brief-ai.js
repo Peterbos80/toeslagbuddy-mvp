@@ -20,21 +20,37 @@ export const ONTBREEKT = {
 };
 
 // ── Afschermen: persoonsgegevens gaan er op het apparaat af en komen later terug ──
+const WEG = '(?:straat|laan|weg|plein|kade|gracht|dijk|singel|hof|pad|steeg|markt|plantsoen|dreef)';
+const HUISNR = '[ ]\\d{1,5}(?:[ ]?-?[a-zA-Z])?(?![\\p{L}\\d])';
+const TUSSEN = "(?:van|de|der|den|het|ten|ter|'t)";
 const PATRONEN = [
   ['mail', /[^\s@,;()]+@[^\s@,;()]+\.[a-z]{2,}/gi],
   ['rekening', /\b[A-Z]{2}\d{2}[ ]?[A-Z]{4}(?:[ ]?\d){9,12}\b/gi],
-  ['adres', /\b[A-Z][\p{L}'.-]*(?:[ ][A-Z]?[\p{L}'.-]+){0,3}(?:straat|laan|weg|plein|kade|gracht|dijk|singel|hof|pad|steeg|markt|plantsoen|dreef)[ ]\d{1,5}[ ]?[a-zA-Z]?\b/gu],
-  ['adres', /\b[\p{Lu}][\p{L}'.-]*(?:straat|laan|weg|plein|kade|gracht|dijk|singel|hof|pad|steeg|markt|plantsoen|dreef)[ ]\d{1,5}[ ]?[a-zA-Z]?\b/gu],
   ['postcode', /\b[1-9]\d{3}[ ]?[A-Z]{2}\b(?:[ ]+[A-Z][\p{L}-]+)?/gu],
+  // Zonder spatie mag het ook met kleine letters: 1234ab. Met spatie niet, want '1200 is' is geen postcode
+  ['postcode', /\b[1-9]\d{3}[a-z]{2}\b/g],
+  // Kerkstraat 12, dorpsstraat 5b, Burgemeester van de Laarstraat 3
+  ['adres', new RegExp(`(?:\\b\\p{Lu}[\\p{L}'.-]*[ ](?:${TUSSEN}[ ]){0,2}){0,3}[\\p{L}][\\p{L}'.-]*${WEG}${HUISNR}`, 'gu')],
+  // Laan van Meerdervoort 100, Plein 1944 12
+  ['adres', new RegExp(`\\b(?:Laan|Plein|Weg|Kade|Hof|Markt|Dijk|Straat)(?:[ ](?:${TUSSEN}|\\p{Lu}[\\p{L}'-]+)){0,4}${HUISNR}`, 'gu')],
+  // 'Ik woon op Lange Voorhout 9': ook als de straat niet op 'straat' of 'weg' eindigt
+  ['adres', /(\b(?:[Ww]oon(?:de)?|[Ww]onen|[Vv]erhuisd|[Aa]dres)(?:[ ](?:op|aan|naar|is|nu|in|de|het)|:){0,3}[ ])(\p{Lu}[\p{L}'-]*(?:[ ](?:van|de|der|den|het|\p{Lu}[\p{L}'-]+)){0,3}[ ]\d{1,4}(?:[ ]?[a-zA-Z])?(?![\p{L}\d]))/gu],
   ['telefoon', /(?:(?:\+31|0031)(?:[ ]?\(0\))?|\b0)(?:[ -]?\d){9}\b/g],
   // Zeven of meer cijfers achter elkaar: BSN, kenmerk, klantnummer. Bedragen als 12.500 vallen er niet onder.
   ['nummer', /\b(?:[A-Z]{1,4}[ .-]?)?\d(?:[ .-]?\d){6,}(?:[ .-]?[A-Z]{1,2}[ .-]?\d*)?\b/g],
+  ['kenteken', /\b(?:[A-Z]{1,3}-\d{1,3}-[A-Z]{1,3}|\d{1,3}-[A-Z]{1,3}-\d{1,3}|[A-Z]{2}-[A-Z]{2}-\d{2}|[A-Z]{2}-\d{2}-\d{2}|\d{2}-[A-Z]{2,3}-[A-Z\d]{1,2})\b/g],
+  ['geboren', /(\b(?:[Gg]eboren(?:[ ]op)?|[Gg]eboortedatum(?:[ ]is)?:?)[ ])(\d{1,2}[-./ ](?:\d{1,2}|\p{L}{3,9})[-./ ]\d{2,4})/gu],
   // Groep 1 (de aanspreekvorm) blijft staan. Geen lookbehind: die kent Safari pas vanaf iOS 16.4
-  ['naam', /(\b(?:meneer|mevrouw|dhr\.?|mevr\.?|mw\.?|heer|ik heet|mijn naam is|genaamd|heet)\s)([A-Z][\p{L}'-]+(?:[ ](?:van|de|der|den|ten|ter|el|al|[A-Z][\p{L}'-]+)){0,4})/gu],
+  ['naam', /(\b(?:[Mm]eneer|[Mm]evrouw|[Dd]hr\.?|[Mm]evr\.?|[Mm]w\.?|[Hh]eer|[Ii]k heet|[Nn]aam is|[Gg]enaamd|[Hh]eet|[Mm]an|[Vv]rouw|[Pp]artner|[Zz]oon|[Dd]ochter|[Kk]ind|[Bb]uurman|[Bb]uurvrouw|[Mm]oeder|[Vv]ader|[Bb]roer|[Zz]us|[Ee]x|[Mm]edewerker|[Gg]roetjes,?|[Gg]roet,?)\s)(\p{Lu}(?:\.|[\p{L}'-]+)(?:[ ](?:van|de|der|den|ten|ter|el|al|\p{Lu}[\p{L}'-]+)){0,4})/gu],
+  // Wie zijn naam met kleine letters typt: alleen na 'ik heet' of 'mijn naam is'
+  ['naam', /(\b(?:[Ii]k heet|[Mm]ijn naam is)\s)(\p{Ll}[\p{L}'-]+(?:[ ](?!(?:en|ik|ben|woon|heb|was|met|uit)(?![\p{L}]))[\p{L}'-]+){0,3})/gu],
 ];
+// Deze patronen hebben een woord ervoor dat moet blijven staan ('ik woon op', 'mevrouw')
+const metVoorvoegsel = (re) => /^\(\\b/.test(re.source);
 
-// Datums, jaren (2025-2026) en grote bedragen zijn geen persoonsnummers
-const GEWOON = /^(?:\d{1,2}[-./ ]\d{1,2}[-./ ]\d{2,4}|\d{4}[-/ ]\d{1,2}[-/ ]\d{1,2}|(?:19|20)\d{2} ?- ?(?:19|20)\d{2}|\d{1,3}(?:\.\d{3}){2,})$/;
+// Datums, jaren (2025-2026) en grote bedragen zijn geen persoonsnummers. Een bedrag telt tot en met
+// 99.999.999: 123.456.782 heeft negen cijfers, net als een BSN.
+const GEWOON = /^(?:\d{1,2}[-./ ]\d{1,2}[-./ ]\d{2,4}|\d{4}[-/ ]\d{1,2}[-/ ]\d{1,2}|(?:19|20)\d{2} ?- ?(?:19|20)\d{2}|\d{1,2}(?:\.\d{3}){2})$/;
 
 const ontsnap = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -55,12 +71,13 @@ export function schermAf(tekst, eigen = []) {
   const buitenCodes = (f) => { t = t.split(/(⟦[a-z]+\d+⟧)/).map((d, i) => (i % 2 ? d : f(d))).join(''); };
   // Eerst herkenbare patronen (een mailadres kan je naam bevatten), dan wat iemand zelf als
   // naam of adres invulde, en als laatste namen na 'mevrouw' of 'ik heet'
-  for (const [soort, re] of PATRONEN) if (soort !== 'naam') buitenCodes((d) => d.replace(re, (w) => (soort === 'nummer' && GEWOON.test(w) ? w : vervang(soort)(w))));
+  const pas = (soort, re) => buitenCodes((d) => (metVoorvoegsel(re) ? d.replace(re, (_, voor, w) => voor + vervang(soort)(w)) : d.replace(re, (w) => (soort === 'nummer' && GEWOON.test(w) ? w : vervang(soort)(w)))));
+  for (const [soort, re] of PATRONEN) if (soort !== 'naam') pas(soort, re);
   for (const w of eigen.flatMap((x) => [x, ...String(x || '').split(/\s+/)]).filter((x) => String(x || '').trim().length >= 3 && !/^(van|der|den|ten|ter)$/i.test(x))) {
     const re = new RegExp(`(^|[^\\p{L}\\d])(${ontsnap(String(w).trim())})(?![\\p{L}\\d])`, 'giu');
     buitenCodes((d) => d.replace(re, (_, voor, eigenWoord) => voor + vervang('naam')(eigenWoord)));
   }
-  for (const [soort, re] of PATRONEN) if (soort === 'naam') buitenCodes((d) => d.replace(re, (_, voor, naam) => voor + vervang('naam')(naam)));
+  for (const [soort, re] of PATRONEN) if (soort === 'naam') pas(soort, re);
   return { tekst: t, terug };
 }
 
@@ -76,7 +93,7 @@ export function nietAfgeschermd(tekst) {
 export const WIE = {
   toeslagen: 'Dienst Toeslagen', belastingdienst: 'de Belastingdienst', cak: 'het CAK', cjib: 'het CJIB', svb: 'de SVB', duo: 'DUO', uwv: 'UWV',
   gemeente: 'de gemeente of het waterschap', zorgverzekeraar: 'een zorgverzekeraar', energie: 'een energieleverancier', warmte: 'een warmtebedrijf',
-  incasso: 'een incassobureau of deurwaarder', pensioen: 'een pensioenfonds', overheid: 'een overheidsorganisatie', bedrijf: 'een bedrijf',
+  incasso: 'een incassobureau of deurwaarder', pensioen: 'een pensioenfonds', verhuurder: 'een verhuurder', overheid: 'een overheidsorganisatie', bedrijf: 'een bedrijf',
 };
 export const DOEL = {
   bezwaar: 'uitleggen waarom de beslissing volgens de schrijver niet klopt',

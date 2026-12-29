@@ -1,0 +1,69 @@
+# Testrapport van de optimalisatie van 2027
+
+_Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de lijsten aan, niet dit bestand._
+
+Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand of met een los script), **productie (alleen lezen)** en **extern** (bij een officiële bron of dienst nagekeken).
+
+## briefbuddy
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests | automatisch | `TB_ZONDER_SUPABASE=1 node --test test/*.test.js` | geslaagd | 680 geslaagd; daarna alleen kleur en een woord in een knop gewijzigd en de brieftests opnieuw gedraaid (73 geslaagd) |
+| Browsertests BriefBuddy: uitleggen, maken, foto | automatisch | `node --test test/e2e/brief-{uitleggen,maken,foto}.e2e.js` | geslaagd | 17 geslaagd, met toegankelijkheid licht en donker |
+| Browsertests briefsoorten, rainy, gewicht, Helder, kansen | automatisch | `node --test test/e2e/{brief-soorten,rainy,gewicht,helder,kansen}.e2e.js` | geslaagd | geslaagd vóór de laatste kleurcorrectie |
+| 46 verzonnen teksten door de herkenning: 27 gewone brieven van ruim 20 afzenders en 19 lastige gevallen | lokaal | `eenmalig script, niet bewaard` | geslaagd | de gevonden fouten staan als vaste test in test/brieflezer.test.js |
+| AI-model en server in productie | extern | `-` | niet uitgevoerd | er is niets naar buiten gestuurd; antwoorden zijn nagebootst |
+
+## Mijn Buddy en Helder
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests | automatisch | `node --test --test-concurrency=2 test/*.test.js` | geslaagd | 700 geslaagd op de eindstand |
+| Helder: ruim 120 vragen over nood, BSN, onbekend en spreektaal | automatisch | `node --test test/helder-nood.test.js` | geslaagd | zonder browser |
+| Vraagbaak: 160 veelgestelde vragen | automatisch | `node --test test/vraagbaak.test.js` | geslaagd | 157 van 160, lat is 156. Eén rekenvoorbeeld is aangepast van samenwonen naar getrouwd (INH-13) |
+| Browser: mijn-buddy, helder, brief-uitleggen, gewicht | lokaal | `node --test --test-concurrency=1 test/e2e/<bestand>.e2e.js` | geslaagd | 22 geslaagd op de eindstand |
+| Browser: gids, chat, site, rainy, radar | lokaal | `idem` | geslaagd | gids en chat na de Helder-wijziging; site, rainy en radar vlak voor de laatste kleine wijziging in brief-uitleggen.js |
+| Browser: kluis, abonnementen, herinneringen, momenten-toeslag | lokaal | `idem` | niet uitgevoerd | bestanden niet geraakt, behalve gedeelde stijl en buddy.js |
+| Echte telefoon, Safari en schermlezer | lokaal | – | niet uitgevoerd | alleen Chromium |
+
+## inhoud: bedragen, grenzen en rekenregels
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests, inclusief behoud | automatisch | `node --test --test-concurrency=2 test/*.test.js` | geslaagd | 665 van 665 |
+| Alle unittests met de klok op 1 januari 2027 | automatisch | `TB_KLOK=2027-01-01T08:00:00Z node --import ./scripts/klok.mjs --test test/*.test.js` | geslaagd | 665 van 665, op de gewone bouw |
+| Bouwen met de klok op 1 januari 2027 en zoeken naar verouderde zinnen | lokaal | `TB_KLOK=2027-01-01T08:00:00Z node --import ./scripts/klok.mjs build.js` | geslaagd | Toeslagpagina's kloppen; zie INH-14 voor overstappen |
+| Browsertests huurtoeslag, vermogenscheck, Engels, Radar en site | automatisch | `node --test --test-concurrency=1 test/e2e/{huurtoeslag-vermogen,vermogenscheck,en,radar,site}.e2e.js` | geslaagd | 49 van 49 |
+| Browsertests inkomensschuif en momenten | automatisch | `node --test test/e2e/{inkomensschuif,momenten-toeslag}.e2e.js` | geslaagd | 5 van 5, gedraaid voor de laatste kleine wijziging in app.js |
+| Overige browsertests en de live site | automatisch | – | niet uitgevoerd | Buiten dit onderdeel |
+
+## Planning van de masterprompt
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Gewone tests na de nieuwe startpagina en het menu | automatisch | `npm test (zonder test/db)` | geslaagd | 652 van 652 |
+| Browsertests startpagina, menu en drie manieren | automatisch | `node --test test/e2e/site.e2e.js (gefilterd)` | geslaagd | 7 van 7, op 360 tot 1366 pixels breed |
+| Volledige browsertest en databasetests op deze branch | automatisch | `npm run test:e2e` | niet uitgevoerd | Volgt bij PLAN-12a |
+
+## ToeslagenRadar, Snelcheck, Kansencheck en uitslagen van de rekenhulpen
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests | automatisch | `TB_ZONDER_SUPABASE=1 node --test test/*.test.js` | geslaagd | UNIT |
+| Radar, van begin tot uitslag, op 360, 390 en 1366 breed, met toegankelijkheidsmeting | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/radar.e2e.js` | geslaagd | 13 van 13 |
+| Startpagina, menu en rekenhulpen | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/site.e2e.js` | geslaagd | 30 van 30 |
+| Kansencheck en energiepagina’s | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/kansen.e2e.js` | geslaagd | 8 van 8 |
+| recht-vinden, gids, inkomensschuif, momenten-toeslag, widget, en, gewicht | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/<naam>.e2e.js` | geslaagd | 23 van 23 |
+| Officiële aanvraagpagina’s openen | extern | `curl` | geslaagd | Dienst Toeslagen (4), Overheid.nl, RVO en Noodfonds; niet SVB, UWV en toeslagen.nl |
+| Safari en Firefox | automatisch | `apparaten-workflow` | niet uitgevoerd | Alleen Chromium lokaal |
+
+## recht
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests, met negen nieuwe over middel en termijn | automatisch | `TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js` | geslaagd | 674 geslaagd, 0 mislukt |
+| Browsertests brief maken, uitleggen, soorten en kansen | lokaal | `CHROMIUM_PATH=/opt/pw-browsers/chromium TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/{brief-maken,brief-uitleggen,brief-soorten,kansen}.e2e.js` | geslaagd | 24 geslaagd, 0 mislukt |
+| Browsertest gewicht van de pagina’s | lokaal | `CHROMIUM_PATH=/opt/pw-browsers/chromium TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/gewicht.e2e.js` | geslaagd | gedraaid na de eerste commit, niet opnieuw na de tweede |
+| Briefmaker op 390 pixels breed bekeken: beroep en te laat bij de Belastingdienst | lokaal | `los script met een schermafbeelding` | geslaagd | geen fouten, niets buiten beeld; vóór de tweede commit |
+| Overige browsertests, Safari en Firefox | lokaal | – | niet uitgevoerd | zuinige ronde |
+

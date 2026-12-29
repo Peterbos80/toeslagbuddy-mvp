@@ -1,0 +1,605 @@
+{
+ "onderdeel": "ToeslagenRadar, Snelcheck, Kansencheck en uitslagen van de rekenhulpen",
+ "items": [
+  {
+   "id": "RAD-01",
+   "prioriteit": "P0",
+   "batch": 4,
+   "onderdeel": "Rekenhulp naar Radar",
+   "probleem": "Wie van een losse rekenhulp doorging, kreeg stil aannames mee: bij de huurtoeslag telde het inkomen van het hele huishouden als dat van één persoon, bij kinderbijslag stond er een inkomen van € 0, en vragen over wonen en kinderen werden overgeslagen. De Radar gaf dan een ander bedrag dan de rekenhulp.",
+   "oplossing": "Eén bestand bepaalt wat vaststaat. Alleen dat gaat mee; de rest vraagt de Radar.",
+   "bestanden": [
+    "src/calc/radar-route.js",
+    "public/js/app.js",
+    "public/js/radar-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Zelfde situatie, zelfde bedrag; onbekende antwoorden blijven een vraag.",
+   "tests": "test/radar-matrix.test.js, test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "34 situaties, elk in beide richtingen vergeleken"
+  },
+  {
+   "id": "RAD-02",
+   "prioriteit": "P0",
+   "batch": 4,
+   "onderdeel": "Radar en rekenhulpen: bedragen lezen",
+   "probleem": "‘25,000’ werd in de Radar € 25 en in de rekenhulp € 25.000. ‘680,-’ gaf een foutmelding.",
+   "oplossing": "Overal dezelfde leesregels.",
+   "bestanden": [
+    "public/js/hulp-gedeeld.js",
+    "src/calc/validatie.js",
+    "public/js/app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Tien schrijfwijzen geven in beide hetzelfde getal.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "Test met komma, punt, spatie, euroteken en streepje"
+  },
+  {
+   "id": "RAD-03",
+   "prioriteit": "P0",
+   "batch": 4,
+   "onderdeel": "Radar: spaargeld",
+   "probleem": "De knoppen ‘Minder dan € 39.480’ en ‘€ 39.480 tot …’ stuurden iemand die precies op de grens zit naar de verkeerde keuze: geen huurtoeslag, terwijl de grens nog meetelt.",
+   "oplossing": "‘€ 39.480 of minder’, ‘Meer dan … tot en met …’, ‘Meer dan …’.",
+   "bestanden": [
+    "src/calc/radar.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Precies op de grens geeft hetzelfde als de rekenhulp.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "Vergeleken met feiten-toeslagen.md"
+  },
+  {
+   "id": "RAD-04",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Checks: totaalbedrag",
+   "probleem": "‘Toeslagen narekenen’ telde ongeronde bedragen op, de Radar de bedragen per maand. Het totaal scheelde soms een paar euro met de regels erboven en met de Radar.",
+   "oplossing": "Het totaal is de som van de regels die je ziet. Tips over hulp van de gemeente niet bij veel spaargeld, net als in de Radar.",
+   "bestanden": [
+    "src/calc/toeslagen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Totaal gelijk in alle situaties; met opvang hoogstens € 1 verschil door centen.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "34 situaties"
+  },
+  {
+   "id": "RAD-05",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Rekenhulp: AOW",
+   "probleem": "Wie 70 invulde en het AOW-vinkje vergat, kreeg in de rekenhulp minder huurtoeslag dan in de Radar.",
+   "oplossing": "Vanaf 67 jaar telt de AOW-leeftijd vanzelf. In de Radar staat bij een partner dat de oudste leeftijd telt.",
+   "bestanden": [
+    "public/js/app.js",
+    "src/site/radar-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Leeftijd 67 of ouder geeft met en zonder vinkje hetzelfde.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Situaties met 67, 69, 71 en 74 jaar"
+  },
+  {
+   "id": "RAD-06",
+   "prioriteit": "P0",
+   "batch": 4,
+   "onderdeel": "Rekenhulp naar Radar: aangepaste woning",
+   "probleem": "Een aangevinkte aangepaste woning ging niet mee; de Radar gaf dan minder huurtoeslag.",
+   "oplossing": "Het vinkje telt mee in de Radar en weer terug.",
+   "bestanden": [
+    "src/calc/radar.js",
+    "src/calc/radar-route.js",
+    "public/js/radar-app.js",
+    "src/calc/toeslagen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Zelfde bedrag in beide.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "d060949",
+   "bewijs": "Test met € 900 huur en een aangepaste woning"
+  },
+  {
+   "id": "RAD-07",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Vier checks, één route",
+   "probleem": "Snelcheck, Radar, toeslagen-check en Kansencheck leken op elkaar. Het verschil en de volgende stap stonden nergens.",
+   "oplossing": "Snelcheck is het begin, de Radar gaat verder, daarna precies narekenen. Op elke plek één zin wat de check doet en wat de volgende stap is, met een overzicht ‘Welke check past bij jou?’ op de Radar en de Kansencheck. Niets verwijderd.",
+   "bestanden": [
+    "src/site/radar-pages.js",
+    "src/site/kansen-pages.js",
+    "src/i18n/nl.js",
+    "public/js/snelcheck.js",
+    "public/js/kansen-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke check noemt wat je krijgt en leidt met je antwoorden naar de volgende.",
+   "tests": "test/e2e/radar.e2e.js, test/e2e/kansen.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Schermafbeeldingen 390 en 1366 breed bekeken"
+  },
+  {
+   "id": "RAD-08",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: dubbele vragen",
+   "probleem": "Na de Snelcheck vroeg de Radar hetzelfde opnieuw en stond er een verzonnen leeftijd van 8 jaar ingevuld.",
+   "oplossing": "Bekende vragen worden overgeslagen, met bovenaan ‘Dit weten we al’ en een knop Aanpassen. Samenwonen is nog geen toeslagpartner, dus die vraag blijft staan, alvast ingevuld. De inkomensgroep staat als hint bij het inkomen.",
+   "bestanden": [
+    "src/calc/radar-route.js",
+    "public/js/radar-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Snelcheck: partner nee, huur, geen kinderen geeft stap 1 van 5 zonder die vragen.",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Browsertest van Snelcheck tot rekenhulp en terug"
+  },
+  {
+   "id": "RAD-09",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: eerste scherm",
+   "probleem": "Op de telefoon stonden kop, tekst, fotokaart en een lege radar vóór de eerste vraag; op de laptop ook.",
+   "oplossing": "Eerst de vraag. De foto staat eronder, de lege radar bij stap 1 ook.",
+   "bestanden": [
+    "src/site/radar-pages.js",
+    "src/site/css/radar.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Eerste vraag met beide antwoorden in beeld op 390×844 en 1366×768; foto blijft op de pagina.",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Browsertest meet de plek van het tweede antwoord"
+  },
+  {
+   "id": "RAD-10",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: uitslag per regeling",
+   "probleem": "Er stond niet waarom iets bij je past, wat er nog ontbreekt en wanneer je opnieuw moet kijken. De aanvraagknop ging naar een algemene startpagina; bij gemeentelijke regelingen was er geen.",
+   "oplossing": "Elke regel: waarom jij, voorwaarde of wat we niet weten, stappen, papieren, wanneer je opnieuw kijkt, en de officiële pagina van precies deze toeslag of de gemeentezoeker van Overheid.nl. Ook in de losse rekenhulpen.",
+   "bestanden": [
+    "src/calc/radar.js",
+    "src/calc/aanvraag.js",
+    "public/js/radar-app.js",
+    "public/js/app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke regeling in 34 situaties heeft al deze delen.",
+   "tests": "test/radar-matrix.test.js, test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "Vier aanvraagpagina’s en de gemeentezoeker geopend op 29 december 2026"
+  },
+  {
+   "id": "RAD-11",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: onvolledige invoer",
+   "probleem": "Zonder huur, wonen of leeftijd van een kind rekende de Radar stil met aannames.",
+   "oplossing": "‘Dit weten we nog niet’ boven de uitslag, met een knop die alleen de ontbrekende stappen vraagt. Elke aanname staat in de lijst onderaan.",
+   "bestanden": [
+    "src/calc/radar.js",
+    "public/js/radar-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elk leeg antwoord dat het bedrag kan veranderen, staat erbij.",
+   "tests": "test/radar-matrix.test.js, test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "Test met leeg formulier en vier halve formulieren"
+  },
+  {
+   "id": "RAD-12",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: indicatie",
+   "probleem": "‘Je kunt … per maand krijgen’ klonk als een toezegging; dat het een indicatie is, stond pas onderaan.",
+   "oplossing": "‘Je kunt misschien …’ met direct eronder: indicatie, geen toezegging. Ook de deeltekst, de Snelcheck-knop en een kop op /uit-elkaar-toeslagen/ aangepast.",
+   "bestanden": [
+    "public/js/radar-app.js",
+    "src/i18n/nl.js",
+    "src/site/belasting-pages.js",
+    "src/site/radar-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen zin in de uitslag die recht belooft.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Test zoekt in elke regel naar beloftes"
+  },
+  {
+   "id": "RAD-13",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: terugbetalen voorkomen",
+   "probleem": "Wie nu toeslag krijgt die niet bij zijn antwoorden past, zag dat alleen in een dichtgeklapt lijstje.",
+   "oplossing": "Waarschuwing bovenaan de uitslag, met de reden en de weg naar Mijn toeslagen.",
+   "bestanden": [
+    "src/calc/radar.js",
+    "public/js/radar-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alleen een waarschuwing als het antwoord bekend is.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "Drie situaties getest"
+  },
+  {
+   "id": "RAD-14",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: weggaan en terugkomen",
+   "probleem": "De terugknop van de telefoon ging van de pagina af en herladen wiste alles.",
+   "oplossing": "Elke stap is een plek in de geschiedenis. Antwoorden blijven in dit tabblad tot het sluit; ‘Begin opnieuw’ wist ze. Langer bewaren nog steeds alleen na een klik.",
+   "bestanden": [
+    "public/js/radar-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Terug, vooruit en herladen houden de antwoorden.",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Browsertest"
+  },
+  {
+   "id": "RAD-15",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Radar: lijst op elk scherm",
+   "probleem": "De naam van een regeling stond over het bedrag heen, door een stijl van de startpagina met dezelfde naam.",
+   "oplossing": "Stijl beperkt tot de startpagina. Uitleg krijgt op de telefoon de volle breedte.",
+   "bestanden": [
+    "src/site/ontwerp.css",
+    "src/site/css/radar.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Naam eindigt boven het bedrag.",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Schermafbeelding voor en na, en een test die de plek meet"
+  },
+  {
+   "id": "RAD-16",
+   "prioriteit": "P2",
+   "batch": 4,
+   "onderdeel": "Radar: foute invoer",
+   "probleem": "De melding stond onder aan de stap, soms buiten beeld. Letters in een getalveld werden stil genegeerd. Maand en jaar waren makkelijk te verwisselen.",
+   "oplossing": "Melding bij het veld zelf en gekoppeld voor schermlezers. Het bedrag wordt meteen omgerekend, met een vraag als het vreemd is.",
+   "bestanden": [
+    "public/js/radar-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Fout staat bij het veld; € 2.100 per jaar geeft een vraag.",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Browsertest"
+  },
+  {
+   "id": "RAD-17",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Rekenhulp toetsingsinkomen",
+   "probleem": "Het inkomen ging via het webadres naar de volgende rekenhulp.",
+   "oplossing": "Het gaat nu alleen via dit tabblad. Een oude link werkt nog, en het bedrag wordt meteen uit het adres gehaald.",
+   "bestanden": [
+    "public/js/app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen bedrag in het adres.",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Browsertest met nieuwe knop en oude link"
+  },
+  {
+   "id": "RAD-18",
+   "prioriteit": "P2",
+   "batch": 4,
+   "onderdeel": "Radar naar rekenhulp",
+   "probleem": "‘Reken het precies na’ opende een leeg formulier. Leeftijden van kinderen kwamen na herladen niet terug.",
+   "oplossing": "Je antwoorden staan klaar in de rekenhulp.",
+   "bestanden": [
+    "src/calc/radar-route.js",
+    "public/js/radar-app.js",
+    "public/js/app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Zelfde bedrag na één klik op Bereken.",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "Browsertest vergelijkt het bedrag"
+  },
+  {
+   "id": "RAD-19",
+   "prioriteit": "P2",
+   "batch": 4,
+   "onderdeel": "Radar: kinderbijslag",
+   "probleem": "De Radar toonde het bedrag van 2026 als bedrag van 2027.",
+   "oplossing": "Er staat bij dat het bedrag van 2027 nog niet bekend is.",
+   "bestanden": [
+    "src/calc/radar.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Melding zolang het bedrag van een ander jaar is.",
+   "tests": "test/radar-matrix.test.js",
+   "status": "DONE",
+   "commit": "a007da3",
+   "bewijs": "Test"
+  },
+  {
+   "id": "RAD-20",
+   "prioriteit": "P2",
+   "batch": 4,
+   "onderdeel": "Gewicht van pagina’s",
+   "probleem": "Alle pagina’s laadden de stijl van de Radar.",
+   "oplossing": "Eigen stijlbestand, alleen op de Radar en de Kansencheck.",
+   "bestanden": [
+    "src/site/css/radar.css",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alle pagina’s binnen budget.",
+   "tests": "test/e2e/gewicht.e2e.js",
+   "status": "DONE",
+   "commit": "9e2ce70",
+   "bewijs": "/brief-uitleggen/ 169 kB en /en/ 179 kB"
+  },
+  {
+   "id": "RAD-21",
+   "prioriteit": "P2",
+   "batch": 4,
+   "onderdeel": "Radar naar Mijn Buddy",
+   "probleem": "Mijn Buddy toont alleen hoeveel punten er openstaan. Huur, kinderen en lopende toeslagen vul je opnieuw in.",
+   "oplossing": "Met één klik overnemen, alleen na toestemming en alleen op het apparaat.",
+   "bestanden": [
+    "public/js/mijn-buddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Bewaarde Radar vult Mijn Buddy in na een klik.",
+   "tests": "test/e2e/mijn-buddy.e2e.js",
+   "status": "DONE",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd; zie BUD-16",
+   "voor": "buddy"
+  },
+  {
+   "id": "RAD-22",
+   "prioriteit": "P3",
+   "batch": 4,
+   "onderdeel": "Snelcheck op andere sites",
+   "probleem": "Vanuit de ingebouwde Snelcheck opent de Radar leeg.",
+   "oplossing": "Antwoorden achter # meegeven.",
+   "bestanden": [
+    "public/js/snelcheck.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Partner, huur en kinderen staan klaar.",
+   "tests": "nog te maken",
+   "status": "DEFERRED",
+   "commit": "",
+   "bewijs": "",
+   "reden": "Eerst afwegen of antwoorden in een adres op een andere website gewenst zijn; ze blijven daar in de browsergeschiedenis."
+  },
+  {
+   "id": "RAD-23",
+   "prioriteit": "P2",
+   "batch": 4,
+   "onderdeel": "Officiële links SVB, UWV en Mijn toeslagen",
+   "probleem": "Deze drie waren vanuit de werkomgeving niet te openen.",
+   "oplossing": "In een gewone browser nakijken of ze op de juiste pagina uitkomen.",
+   "bestanden": [
+    "src/calc/aanvraag.js",
+    "src/calc/radar.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alle links openen de bedoelde pagina.",
+   "tests": "handmatig",
+   "status": "BLOCKED",
+   "commit": "",
+   "bewijs": "",
+   "reden": "svb.nl gaf 403 (niet omzeild); uwv.nl en toeslagen.nl zijn hier niet toegestaan. De adressen zelf zijn niet gewijzigd."
+  },
+  {
+   "id": "RAD-24",
+   "prioriteit": "P2",
+   "batch": 4,
+   "onderdeel": "Radar met echte mensen",
+   "probleem": "Of iemand het in vijf seconden snapt, is alleen op eigen schermafbeeldingen beoordeeld.",
+   "oplossing": "Vijf mensen de Radar laten doen, zonder uitleg.",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Vier van de vijf zeggen zonder hulp wat ze krijgen en wat de volgende stap is.",
+   "tests": "handmatig",
+   "status": "DEFERRED",
+   "commit": "",
+   "bewijs": "",
+   "reden": "Kan alleen de eigenaar regelen."
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Eén route: Snelcheck, Radar, precies narekenen; Kansencheck sluit aan",
+   "waarom": "Vier checks leken op elkaar en vroegen hetzelfde opnieuw",
+   "bestanden": [
+    "src/calc/radar-route.js",
+    "public/js/radar-app.js",
+    "public/js/app.js",
+    "public/js/snelcheck.js",
+    "public/js/kansen-app.js",
+    "src/site/radar-pages.js",
+    "src/site/kansen-pages.js"
+   ],
+   "commit": "9e2ce70"
+  },
+  {
+   "wat": "Eerste vraag van de Radar in het eerste scherm; foto eronder",
+   "waarom": "Op de telefoon moest je eerst scrollen",
+   "bestanden": [
+    "src/site/radar-pages.js",
+    "src/site/css/radar.css"
+   ],
+   "commit": "9e2ce70"
+  },
+  {
+   "wat": "Uitslag met waarom, wat ontbreekt, volgende stap, officiële aanvraagpagina en wanneer opnieuw",
+   "waarom": "Dan weet je wat je moet doen en blijft het een indicatie",
+   "bestanden": [
+    "src/calc/radar.js",
+    "src/calc/aanvraag.js",
+    "public/js/radar-app.js"
+   ],
+   "commit": "a007da3"
+  },
+  {
+   "wat": "34 situaties vastgelegd waarin alle checks hetzelfde zeggen",
+   "waarom": "Tegenspraak kost vertrouwen en geld",
+   "bestanden": [
+    "test/radar-matrix.test.js"
+   ],
+   "commit": "a007da3"
+  },
+  {
+   "wat": "Terugknop, herladen en foute invoer kosten geen antwoorden",
+   "waarom": "Wie per ongeluk wegging, moest opnieuw beginnen",
+   "bestanden": [
+    "public/js/radar-app.js"
+   ],
+   "commit": "9e2ce70"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests",
+   "soort": "automatisch",
+   "commando": "TB_ZONDER_SUPABASE=1 node --test test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "UNIT"
+  },
+  {
+   "wat": "Radar, van begin tot uitslag, op 360, 390 en 1366 breed, met toegankelijkheidsmeting",
+   "soort": "automatisch",
+   "commando": "CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/radar.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "13 van 13"
+  },
+  {
+   "wat": "Startpagina, menu en rekenhulpen",
+   "soort": "automatisch",
+   "commando": "CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/site.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "30 van 30"
+  },
+  {
+   "wat": "Kansencheck en energiepagina’s",
+   "soort": "automatisch",
+   "commando": "CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/kansen.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "8 van 8"
+  },
+  {
+   "wat": "recht-vinden, gids, inkomensschuif, momenten-toeslag, widget, en, gewicht",
+   "soort": "automatisch",
+   "commando": "CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/<naam>.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "23 van 23"
+  },
+  {
+   "wat": "Officiële aanvraagpagina’s openen",
+   "soort": "extern",
+   "commando": "curl",
+   "uitkomst": "geslaagd",
+   "toelichting": "Dienst Toeslagen (4), Overheid.nl, RVO en Noodfonds; niet SVB, UWV en toeslagen.nl"
+  },
+  {
+   "wat": "Safari en Firefox",
+   "soort": "automatisch",
+   "commando": "apparaten-workflow",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "Alleen Chromium lokaal"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "Een bezoeker leest het bedrag als toezegging",
+   "kans": "middel",
+   "gevolg": "hoog",
+   "maatregel": "‘Misschien’ in de kop, indicatie direct eronder, en een test op beloftes",
+   "status": "beheerst"
+  },
+  {
+   "risico": "Op een gedeelde computer blijven antwoorden in het open tabblad staan",
+   "kans": "laag",
+   "gevolg": "middel",
+   "maatregel": "Weg bij sluiten van het tabblad, knop ‘Begin opnieuw’, en het staat onder de vragen",
+   "status": "beheerst"
+  },
+  {
+   "risico": "De adressen van de aanvraagpagina’s bij Dienst Toeslagen veranderen",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "Staan op één plek: src/calc/aanvraag.js",
+   "status": "open"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "ToeslagenRadar",
+   "voor": 7,
+   "na": 8,
+   "onderbouwing": "Eerste vraag direct in beeld, geen dubbele vragen, volledige uitslag per regeling en gelijke bedragen in 34 situaties. Nog niet met echte mensen getest."
+  },
+  {
+   "onderdeel": "Samenhang van de vier checks",
+   "voor": 5,
+   "na": 8,
+   "onderbouwing": "Antwoorden gaan mee en elke check zegt wat hij doet en wat daarna komt."
+  }
+ ]
+}

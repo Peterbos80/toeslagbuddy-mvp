@@ -121,3 +121,26 @@ test('voorlezen: Helder leest alleen voor met een Nederlandse stem, ook bij Brie
     await ctx.close();
   }
 });
+
+test('helder: nood geeft een belknop, een BSN verdwijnt uit beeld en samenwonen vraagt naar de toeslagpartner', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', bypassCSP: true });
+  const p = await open(ctx, s.basis + '/vraag/', fouten);
+  const W = '#helder-vraag';
+  assert.match(await vraag(p, W, 'ik wil niet meer leven'), /Bel dan 113/);
+  const laatste = () => p.locator(`${W} .hb-helder`).last();
+  assert.equal(await laatste().locator('a.knop').getAttribute('href'), 'tel:113');
+  assert.ok(await laatste().locator('a[href="tel:08000113"]').count());
+  // Ook midden in een begeleid gesprek
+  await p.locator(`${W} .hg-doel`).first().click();
+  assert.match(await vraag(p, W, 'ik heb geen geld voor eten'), /voedselbank/);
+  assert.match(await vraag(p, W, 'mijn bsn is 111.222.333 krijg ik zorgtoeslag'), /BSN/);
+  assert.doesNotMatch(await tekst(p.locator(`${W} .hb-gesprek`)), /111.?222/, 'het nummer staat nergens in beeld');
+  assert.equal(await p.locator(`${W} textarea`).inputValue(), 'mijn bsn is krijg ik zorgtoeslag');
+  assert.match(await vraag(p, W, 'hoeveel kost een paspoort'), /Dat weet ik niet/);
+  assert.ok(await laatste().locator('[data-hg-doel]').count(), 'een vervolgstap');
+  assert.match(await vraag(p, W, 'we wonen samen en verdienen 3000 per maand'), /Zijn jullie toeslagpartners\?/);
+  await laatste().locator('[data-hb-zeg^="Ja"]').click();
+  await laatste().locator('.hb-reken li').first().waitFor();
+  assert.match(await tekst(laatste()), /met toeslagpartner/);
+  await ctx.close();
+});

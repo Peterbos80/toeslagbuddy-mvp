@@ -1,0 +1,3609 @@
+{
+ "gemaakt": "2026-12-29",
+ "commit": "4b3eec1",
+ "paginas": {
+  "/abonnementen-overzicht/": {
+   "titel": "Abonnementen op een rij: totaal per maand en opzegdata",
+   "omschrijving": "Zet je abonnementen op een rij en zie wat ze per maand en per jaar kosten en wanneer je uiterlijk moet opzeggen. Met herinneringen, gratis en zonder account.",
+   "canonical": "https://www.toeslagbuddy.nl/abonnementen-overzicht/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/achterstand-zorgverzekering/": {
+   "titel": "Zorgpremie niet betaald? Voorkom de hogere premie",
+   "omschrijving": "Loop je achter met je zorgpremie? Na 6 maanden betaal je een veel hogere premie aan het CAK. Zie wat je nu kunt doen en vraag een regeling aan.",
+   "canonical": "https://www.toeslagbuddy.nl/achterstand-zorgverzekering/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/afmelden/": {
+   "titel": "Afmelden voor e-mail aan organisaties | ToeslagBuddy",
+   "omschrijving": "Stop de e-mails over je aanvraag voor een rekenhulp of controle.",
+   "canonical": "https://www.toeslagbuddy.nl/afmelden/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/alle-regelingen/": {
+   "titel": "Alle toeslagen en regelingen 2027 – compleet overzicht",
+   "omschrijving": "Overzicht van 39 toeslagen, uitkeringen, kortingen en regelingen van Dienst Toeslagen, SVB, UWV, DUO, Belastingdienst en gemeenten. Filter op jouw situatie.",
+   "canonical": "https://www.toeslagbuddy.nl/alle-regelingen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/arbeidskorting/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/arbeidskorting/",
+   "robots": "noindex",
+   "naar": "/combinatiekorting-berekenen/#arbeidskorting",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/beheer/": {
+   "titel": "Beheer – ToeslagBuddy",
+   "omschrijving": "Beheeromgeving van ToeslagBuddy: proeven, abonnementen en berichten.",
+   "canonical": "https://www.toeslagbuddy.nl/beheer/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/belasting-terugvragen/": {
+   "titel": "Belasting terugvragen over 2021 tot 2025: zo doe je het",
+   "omschrijving": "Nooit aangifte gedaan? Je kunt tot 5 jaar terug belasting terugkrijgen. Over 2021 kan dat tot en met 31 december 2026. Zie of je kans maakt en wat je nodig hebt.",
+   "canonical": "https://www.toeslagbuddy.nl/belasting-terugvragen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/beoordelingen/": {
+   "titel": "Beoordelingen van ToeslagBuddy: ervaringen van bezoekers",
+   "omschrijving": "Wat vinden bezoekers van ToeslagBuddy? Lees de beoordelingen, hoog en laag, en geef zelf je mening.",
+   "canonical": "https://www.toeslagbuddy.nl/beoordelingen/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "Offer",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/besparen/": {
+   "titel": "Vaste lasten verlagen: zorgverzekering, energie en internet",
+   "omschrijving": "Verlaag je vaste lasten: wanneer je kunt overstappen van zorgverzekering, energie, internet en mobiel, en waar je op let. Onafhankelijk uitgelegd.",
+   "canonical": "https://www.toeslagbuddy.nl/besparen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/bezwaar-woz-waarde/": {
+   "titel": "WOZ-waarde te hoog? Maak zelf gratis bezwaar | ToeslagBuddy",
+   "omschrijving": "Is je WOZ-waarde te hoog? Controleer hem gratis, zie tot wanneer je bezwaar kunt maken en zet je bezwaarbrief aan de gemeente meteen klaar.",
+   "canonical": "https://www.toeslagbuddy.nl/bezwaar-woz-waarde/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/blog/2025/08/laatste-week-toeslagen-2024-deadline-1-september/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/blog/2025/08/laatste-week-toeslagen-2024-deadline-1-september/",
+   "robots": "noindex",
+   "naar": "/toeslagen-aanvragen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/blog/2025/08/studiefinanciering-bedragen-2025-hbo---complete/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/blog/2025/08/studiefinanciering-bedragen-2025-hbo---complete/",
+   "robots": "noindex",
+   "naar": "/toeslagen-student/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/blog/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/blog/",
+   "robots": "noindex",
+   "naar": "/nieuws/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/brief-deurwaarder/": {
+   "titel": "Brief van een deurwaarder? Dit doe je nu | ToeslagBuddy",
+   "omschrijving": "Dagvaarding, dwangbevel of beslag? Zie wat de brief van de deurwaarder betekent, wat je vandaag doet en hoeveel geld je altijd overhoudt.",
+   "canonical": "https://www.toeslagbuddy.nl/brief-deurwaarder/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/brief-incassobureau/": {
+   "titel": "Brief van een incassobureau? Controleer dit eerst",
+   "omschrijving": "Kloppen de incassokosten en is het bureau geregistreerd? Reken het na, zie wat een incassobureau niet mag en maak gratis je antwoord.",
+   "canonical": "https://www.toeslagbuddy.nl/brief-incassobureau/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/brief-maken/": {
+   "titel": "BriefBuddy: bezwaarbrief of betalingsregeling maken (gratis)",
+   "omschrijving": "Bezwaar maken of een betalingsregeling vragen? BriefBuddy maakt je brief aan Toeslagen, gemeente, energiebedrijf of incassobureau, met de juiste termijn.",
+   "canonical": "https://www.toeslagbuddy.nl/brief-maken/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/brief-uitleggen/": {
+   "titel": "BriefBuddy: snap je brief en zie wat je moet doen (gratis)",
+   "omschrijving": "Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.",
+   "canonical": "https://www.toeslagbuddy.nl/brief-uitleggen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/brief-van-toeslagen/": {
+   "titel": "Brief van Toeslagen gekregen? Dit betekent het",
+   "omschrijving": "Voorschot, definitieve berekening, terugbetalen of aanmaning? Zie wat je brief van Dienst Toeslagen betekent, wat je moet doen en vóór welke datum.",
+   "canonical": "https://www.toeslagbuddy.nl/brief-van-toeslagen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/briefbuddy/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/briefbuddy/",
+   "robots": "noindex",
+   "naar": "/brief-uitleggen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/brievenmaker/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/brievenmaker/",
+   "robots": "noindex",
+   "naar": "/brief-maken/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/bronnen/": {
+   "titel": "Bronnen en rekenregels | ToeslagBuddy",
+   "omschrijving": "Welke bronnen en bedragen gebruikt ToeslagBuddy? Alle rekenregels voor 2027 en 2026 met links naar Dienst Toeslagen, Rijksoverheid en SVB.",
+   "canonical": "https://www.toeslagbuddy.nl/bronnen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/colofon/": {
+   "titel": "Colofon en verantwoording | ToeslagBuddy",
+   "omschrijving": "Bedrijfsgegevens van ToeslagBuddy, hoe we rekenen, hoe we AI gebruiken en hoe je een beveiligingsprobleem meldt.",
+   "canonical": "https://www.toeslagbuddy.nl/colofon/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/combinatiekorting-berekenen/": {
+   "titel": "Combinatiekorting (IACK) 2027 berekenen: wat hou je over?",
+   "omschrijving": "Werk je en heb je een kind jonger dan 12? Bereken je combinatiekorting voor 2027 en 2026, en zie hoeveel je er echt van overhoudt. Met de tabel en de afbouw.",
+   "canonical": "https://www.toeslagbuddy.nl/combinatiekorting-berekenen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/contact/": {
+   "titel": "Contact | ToeslagBuddy",
+   "omschrijving": "Stel een vraag, geef een tip of meld een fout aan ToeslagBuddy. We antwoorden meestal binnen één werkdag. Liever meteen antwoord? Vraag het Helder.",
+   "canonical": "https://www.toeslagbuddy.nl/contact/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/deals/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/deals/",
+   "robots": "noindex",
+   "naar": "/besparen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/deals/jagers/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/deals/jagers/",
+   "robots": "noindex",
+   "naar": "/mijn-buddy/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/deals/over/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/deals/over/",
+   "robots": "noindex",
+   "naar": "/besparen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/deals/vluchten/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/deals/vluchten/",
+   "robots": "noindex",
+   "naar": "/besparen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/deals/volglijst/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/deals/volglijst/",
+   "robots": "noindex",
+   "naar": "/mijn-buddy/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/disclaimer/": {
+   "titel": "Disclaimer | ToeslagBuddy",
+   "omschrijving": "Disclaimer van ToeslagBuddy: de berekeningen zijn een indicatie, je kunt er geen rechten aan ontlenen.",
+   "canonical": "https://www.toeslagbuddy.nl/disclaimer/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/documentenkluis/": {
+   "titel": "Documentenkluis: je papieren versleuteld op je telefoon",
+   "omschrijving": "Bewaar je berekeningen, jaaropgaven, huurcontract en zorgpolis versleuteld op je eigen apparaat. Gratis, zonder account, met bewaartermijnen.",
+   "canonical": "https://www.toeslagbuddy.nl/documentenkluis/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/eigen-risico-berekenen/": {
+   "titel": "Vrijwillig eigen risico 2027: loont het? Reken het uit",
+   "omschrijving": "Verplicht eigen risico 2027: € 400. Met vrijwillig eigen risico krijg je korting op je premie, maar betaal je meer als je zorg nodig hebt. Reken uit wat loont.",
+   "canonical": "https://www.toeslagbuddy.nl/eigen-risico-berekenen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/einde-salderen-thuisbatterij/": {
+   "titel": "Einde salderen 2027: loont een thuisbatterij? | ToeslagBuddy",
+   "omschrijving": "Op 1 januari 2027 stopt salderen. Reken uit wat dat jou kost en wanneer een thuisbatterij of zelf meer stroom gebruiken loont. Met de officiële regels.",
+   "canonical": "https://www.toeslagbuddy.nl/einde-salderen-thuisbatterij/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/en/assessment-income/": {
+   "titel": "Assessment income (toetsingsinkomen) calculator 2027",
+   "omschrijving": "What is your assessment income (toetsingsinkomen) and how do you work it out? Convert your gross monthly salary into the annual income Dienst Toeslagen uses.",
+   "canonical": "https://www.toeslagbuddy.nl/en/assessment-income/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/en/child-benefit/": {
+   "titel": "Child benefit 2026 (kinderbijslag): amounts per quarter",
+   "omschrijving": "Dutch child benefit (kinderbijslag) 2026: €298.40 (age 0–5), €362.35 (age 6–11) and €426.29 (age 12–17) per quarter. Calculate how much you get.",
+   "canonical": "https://www.toeslagbuddy.nl/en/child-benefit/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/en/child-budget/": {
+   "titel": "Child budget 2027 (kindgebonden budget) calculator",
+   "omschrijving": "Dutch child budget (kindgebonden budget) 2027: up to €2,716 per child per year, and €3,505 extra for single parents. Calculate yours.",
+   "canonical": "https://www.toeslagbuddy.nl/en/child-budget/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/en/childcare-allowance/": {
+   "titel": "Childcare allowance 2027 (kinderopvangtoeslag)",
+   "omschrijving": "Dutch childcare allowance (kinderopvangtoeslag) 2027: work out your net costs per month. Up to 96% back, day care up to €11.60 per hour.",
+   "canonical": "https://www.toeslagbuddy.nl/en/childcare-allowance/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/en/contact/": {
+   "titel": "Contact ToeslagBuddy (in English)",
+   "omschrijving": "Ask a question, give a tip or report a mistake to ToeslagBuddy, in English or Dutch.",
+   "canonical": "https://www.toeslagbuddy.nl/en/contact/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/en/healthcare-allowance/": {
+   "titel": "Healthcare allowance 2027 (zorgtoeslag) calculator",
+   "omschrijving": "Dutch healthcare allowance (zorgtoeslag) 2027: up to €140 per month (single) or €270 (couple). Calculate yours. With the rules for international students.",
+   "canonical": "https://www.toeslagbuddy.nl/en/healthcare-allowance/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/en/": {
+   "titel": "Dutch benefits calculator 2027 | ToeslagBuddy",
+   "omschrijving": "Free calculator for Dutch allowances (toeslagen) in 2027: healthcare, rent, child budget, childcare and child benefit. In English, no account needed.",
+   "canonical": "https://www.toeslagbuddy.nl/en/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "FAQPage",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/en/payment-dates/": {
+   "titel": "When are Dutch allowances paid? Dates for 2027",
+   "omschrijving": "All payment dates for zorgtoeslag, huurtoeslag, child budget and childcare allowance, and what to do if your money is late or less than expected.",
+   "canonical": "https://www.toeslagbuddy.nl/en/payment-dates/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/en/privacy/": {
+   "titel": "Privacy statement and cookies | ToeslagBuddy",
+   "omschrijving": "Privacy at ToeslagBuddy: calculations stay on your device and there are no tracking cookies. Which data we do process, why, for how long, and your rights.",
+   "canonical": "https://www.toeslagbuddy.nl/en/privacy/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/en/pro/": {
+   "titel": "This page has moved | ToeslagBuddy",
+   "omschrijving": "This page has moved to a new address on ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/en/pro/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/en/rent-allowance/": {
+   "titel": "Dutch rent allowance (huurtoeslag) calculator 2027",
+   "omschrijving": "Dutch rent allowance (huurtoeslag) 2027: no maximum rent any more, service charges no longer count, full allowance from age 21. With tables by rent.",
+   "canonical": "https://www.toeslagbuddy.nl/en/rent-allowance/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/en/repaying-allowances/": {
+   "titel": "Paying back Dutch allowances? How to avoid it | ToeslagBuddy",
+   "omschrijving": "Why people have to pay back Dutch allowances (toeslagen) and how to avoid it: set your advance correctly, report changes, and what to do when you leave.",
+   "canonical": "https://www.toeslagbuddy.nl/en/repaying-allowances/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/en/terms/": {
+   "titel": "This page has moved | ToeslagBuddy",
+   "omschrijving": "This page has moved to a new address on ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/en/terms/",
+   "robots": "noindex",
+   "naar": "/en/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/energie-besparen/": {
+   "titel": "Energie goedkoper in 2027: overstappen, maandbedrag en hulp",
+   "omschrijving": "Zo verlaag je je energierekening: contract vergelijken, maandbedrag goed zetten, het einde van salderen en hulp van je gemeente bij een laag inkomen.",
+   "canonical": "https://www.toeslagbuddy.nl/energie-besparen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/energiesubsidie/": {
+   "titel": "Subsidie isolatie en warmtepomp 2027: wat krijg je?",
+   "omschrijving": "De ISDE-subsidie gaat op 5 januari 2027 weer open. Bekijk wat er verandert voor isolatie en warmtepompen, en of je gemeente ook subsidie geeft.",
+   "canonical": "https://www.toeslagbuddy.nl/energiesubsidie/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/energietoeslag/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/energietoeslag/",
+   "robots": "noindex",
+   "naar": "/noodfonds-energie/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/app/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/app/",
+   "robots": "noindex",
+   "naar": "/familie/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/bronnen/": {
+   "titel": "Bronnen en controles: ouders en zorg | ToeslagBuddy",
+   "omschrijving": "Alle officiële bronnen achter de regels en bedragen voor ouders en zorg, en wanneer ze voor het laatst zijn gecontroleerd.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/bronnen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/checklist/na-overlijden/": {
+   "titel": "Checklist na een overlijden: wat moet je regelen?",
+   "omschrijving": "Wat moet je regelen na een overlijden, in welke volgorde en vóór wanneer? Checklist met termijnen voor erfbelasting, belastingaangifte en toeslagen.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/checklist/na-overlijden/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Article",
+    "BreadcrumbList",
+    "HowTo",
+    "HowToStep",
+    "ListItem",
+    "Organization",
+    "VideoObject",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/administratie-ouders-regelen/": {
+   "titel": "De administratie van je ouders regelen: zo begin je",
+   "omschrijving": "De administratie van je vader of moeder overnemen: toestemming, overzicht, vaste lasten, post en afspraken met broers en zussen. Stap voor stap.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/administratie-ouders-regelen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Article",
+    "BreadcrumbList",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/erfenis-aanvaarden-of-verwerpen/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/erfenis-aanvaarden-of-verwerpen/",
+   "robots": "noindex",
+   "naar": "/familie/checklist/na-overlijden/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/geld-van-je-ouders-verantwoorden/": {
+   "titel": "Het geld van je ouders beheren zonder ruzie | ToeslagBuddy",
+   "omschrijving": "Regel je de bankzaken van je vader of moeder? Voorkom wantrouwen: maak vooraf afspraken, leg alles vast en deel elke maand een overzicht.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/geld-van-je-ouders-verantwoorden/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Article",
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/": {
+   "titel": "Gidsen: regelzaken voor je ouders, in gewone taal",
+   "omschrijving": "Korte gidsen over de administratie van je ouders, de kosten van een verpleeghuis, erven, toeslagen na een overlijden en meer. Elke gids met officiële bronnen.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/toeslagen-na-overlijden-partner/": {
+   "titel": "Toeslagen na het overlijden van je partner | ToeslagBuddy",
+   "omschrijving": "Wat gebeurt er met je zorgtoeslag en huurtoeslag als je partner overlijdt? Welke brieven je krijgt en hoe de 10%-regeling terugbetalen kan voorkomen.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/toeslagen-na-overlijden-partner/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Article",
+    "BreadcrumbList",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/wat-kost-een-verpleeghuis/": {
+   "titel": "Wat kost een verpleeghuis? De eigen bijdrage uitgelegd",
+   "omschrijving": "De eigen bijdrage voor het verpleeghuis (Wlz) in gewone taal: lage en hoge bijdrage, wat spaargeld doet en wat er gebeurt als het huis wordt verkocht.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/wat-kost-een-verpleeghuis/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Article",
+    "BreadcrumbList",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/wie-erft-zonder-testament/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/wie-erft-zonder-testament/",
+   "robots": "noindex",
+   "naar": "/familie/checklist/na-overlijden/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/gids/zonnepanelen-ouders-2027/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/gids/zonnepanelen-ouders-2027/",
+   "robots": "noindex",
+   "naar": "/energie-besparen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/": {
+   "titel": "Ouders en zorg: eigen bijdrage, zorgkosten en regelingen",
+   "omschrijving": "Gratis rekenhulpen voor ouderen en mantelzorgers: eigen bijdrage Wmo en verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "CollectionPage",
+    "FAQPage",
+    "ImageObject",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/familie/partner/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/partner/",
+   "robots": "noindex",
+   "naar": "/familie/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/prijzen/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/prijzen/",
+   "robots": "noindex",
+   "naar": "/familie/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/privacy/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/privacy/",
+   "robots": "noindex",
+   "naar": "/privacy/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/rekenhulp/erfbelasting/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/rekenhulp/erfbelasting/",
+   "robots": "noindex",
+   "naar": "/familie/checklist/na-overlijden/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/rekenhulp/verpleeghuis/": {
+   "titel": "Eigen bijdrage verpleeghuis berekenen (2026) | ToeslagBuddy",
+   "omschrijving": "Bereken de lage en hoge eigen bijdrage voor het verpleeghuis (Wlz) in 2026, volgens het CAK. Met uitleg over vermogen en de verkoop van het huis.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/rekenhulp/verpleeghuis/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "VideoObject",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/familie/rekenhulp/wmo/": {
+   "titel": "Eigen bijdrage Wmo 2026: wat betaal je en wat verandert er?",
+   "omschrijving": "De eigen bijdrage voor hulp via de gemeente (Wmo) is in 2026 maximaal € 21,80 per maand, in 2027 € 22,40. Zie of je ouder betaalt en wat er verandert.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/rekenhulp/wmo/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/familie/rekenhulp/zonnepanelen-2027/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/rekenhulp/zonnepanelen-2027/",
+   "robots": "noindex",
+   "naar": "/energie-besparen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/familie/rekenhulp/zorgkosten/": {
+   "titel": "Aftrek zorgkosten 2026 berekenen: haal je de drempel?",
+   "omschrijving": "Bereken de aftrek specifieke zorgkosten voor 2026: de drempel bij jouw inkomen en de verhoging van 40% of 113%. Met de bedragen van de Belastingdienst.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/rekenhulp/zorgkosten/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Offer",
+    "Question",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/familie/voorwaarden/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/familie/voorwaarden/",
+   "robots": "noindex",
+   "naar": "/disclaimer/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/gemeente/alkmaar/": {
+   "titel": "Individuele inkomenstoeslag Alkmaar 2027: bedrag en regels",
+   "omschrijving": "In Alkmaar krijg je € 247 tot € 347 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/alkmaar/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/almere/": {
+   "titel": "Individuele inkomenstoeslag Almere 2027: bedrag en regels",
+   "omschrijving": "In Almere krijg je € 396 tot € 563 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/almere/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/amersfoort/": {
+   "titel": "Individuele inkomenstoeslag Amersfoort 2027: bedrag en regels",
+   "omschrijving": "In Amersfoort krijg je € 420 tot € 602 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/amersfoort/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/barendrecht/": {
+   "titel": "Individuele inkomenstoeslag Barendrecht 2027: bedrag en regels",
+   "omschrijving": "In Barendrecht krijg je € 410 tot € 621 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/barendrecht/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/beverwijk/": {
+   "titel": "Individuele inkomenstoeslag Beverwijk 2027: bedrag en regels",
+   "omschrijving": "In Beverwijk krijg je € 400 tot € 550 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/beverwijk/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/breda/": {
+   "titel": "Individuele inkomenstoeslag Breda 2027: bedrag en regels",
+   "omschrijving": "In Breda krijg je € 150 tot € 250 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/breda/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/coevorden/": {
+   "titel": "Individuele inkomenstoeslag Coevorden 2027: bedrag en regels",
+   "omschrijving": "In Coevorden krijg je € 380 tot € 544 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/coevorden/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/delft/": {
+   "titel": "Individuele inkomenstoeslag Delft 2027: bedrag en regels",
+   "omschrijving": "In Delft krijg je € 360 tot € 635 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/delft/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/den-bosch/": {
+   "titel": "Individuele inkomenstoeslag Den Bosch 2027: bedrag en regels",
+   "omschrijving": "In Den Bosch krijg je € 443 tot € 631 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/den-bosch/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/den-haag/": {
+   "titel": "Individuele inkomenstoeslag Den Haag 2027: bedrag en regels",
+   "omschrijving": "In Den Haag krijg je € 360 tot € 800 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/den-haag/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/den-helder/": {
+   "titel": "Individuele inkomenstoeslag Den Helder 2027: bedrag en regels",
+   "omschrijving": "In Den Helder krijg je ongeveer € 557 tot € 796 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/den-helder/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/deventer/": {
+   "titel": "Individuele inkomenstoeslag Deventer 2027: bedrag en regels",
+   "omschrijving": "In Deventer krijg je € 428 tot € 607 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/deventer/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/dijk-en-waard/": {
+   "titel": "Inkomenstoeslag Dijk en Waard 2027: bedrag en regels",
+   "omschrijving": "In Dijk en Waard krijg je € 458 tot € 644 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/dijk-en-waard/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/doetinchem/": {
+   "titel": "Individuele inkomenstoeslag Doetinchem 2027: bedrag en regels",
+   "omschrijving": "In Doetinchem krijg je € 465 tot € 661 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/doetinchem/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/emmen/": {
+   "titel": "Individuele inkomenstoeslag Emmen 2027: bedrag en regels",
+   "omschrijving": "In Emmen krijg je ongeveer € 579 tot € 827 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/emmen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/enschede/": {
+   "titel": "Individuele inkomenstoeslag Enschede 2027: bedrag en regels",
+   "omschrijving": "In Enschede krijg je € 120 tot € 170 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/enschede/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/etten-leur/": {
+   "titel": "Individuele inkomenstoeslag Etten-Leur 2027: bedrag en regels",
+   "omschrijving": "In Etten-Leur krijg je € 506 tot € 720 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/etten-leur/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/goeree-overflakkee/": {
+   "titel": "Inkomenstoeslag Goeree-Overflakkee 2027: bedrag en regels",
+   "omschrijving": "In Goeree-Overflakkee krijg je ongeveer € 579 tot € 827 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/goeree-overflakkee/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/haarlem/": {
+   "titel": "Individuele inkomenstoeslag Haarlem 2027: bedrag en regels",
+   "omschrijving": "In Haarlem krijg je € 350 tot € 500 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/haarlem/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/hardenberg/": {
+   "titel": "Individuele inkomenstoeslag Hardenberg 2027: bedrag en regels",
+   "omschrijving": "In Hardenberg krijg je € 370 tot € 529 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/hardenberg/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/heemskerk/": {
+   "titel": "Individuele inkomenstoeslag Heemskerk 2027: bedrag en regels",
+   "omschrijving": "In Heemskerk krijg je € 400 tot € 550 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/heemskerk/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/heerenveen/": {
+   "titel": "Individuele inkomenstoeslag Heerenveen 2027: bedrag en regels",
+   "omschrijving": "In Heerenveen krijg je € 400 tot € 550 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/heerenveen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/hellendoorn/": {
+   "titel": "Individuele inkomenstoeslag Hellendoorn 2027: bedrag en regels",
+   "omschrijving": "In Hellendoorn krijg je € 560 tot € 740 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/hellendoorn/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/helmond/": {
+   "titel": "Individuele inkomenstoeslag Helmond 2027: bedrag en regels",
+   "omschrijving": "In Helmond krijg je € 510 tot € 730 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/helmond/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/hoorn/": {
+   "titel": "Individuele inkomenstoeslag Hoorn 2027: bedrag en regels",
+   "omschrijving": "In Hoorn krijg je € 400 tot € 550 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/hoorn/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/houten/": {
+   "titel": "Individuele inkomenstoeslag Houten 2027: bedrag en regels",
+   "omschrijving": "In Houten krijg je ongeveer € 579 tot € 827 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/houten/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/",
+   "robots": "noindex",
+   "naar": "/individuele-inkomenstoeslag/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/gemeente/katwijk/": {
+   "titel": "Individuele inkomenstoeslag Katwijk 2027: bedrag en regels",
+   "omschrijving": "In Katwijk krijg je ongeveer € 579 tot € 827 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/katwijk/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/kerkrade/": {
+   "titel": "Individuele inkomenstoeslag Kerkrade 2027: bedrag en regels",
+   "omschrijving": "In Kerkrade krijg je € 425 tot € 600 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/kerkrade/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/leiden/": {
+   "titel": "Individuele inkomenstoeslag Leiden 2027: bedrag en regels",
+   "omschrijving": "In Leiden krijg je € 400 tot € 550 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/leiden/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/leidschendam-voorburg/": {
+   "titel": "Inkomenstoeslag Leidschendam-Voorburg 2027: bedrag en regels",
+   "omschrijving": "In Leidschendam-Voorburg krijg je € 450 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/leidschendam-voorburg/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/medemblik/": {
+   "titel": "Individuele inkomenstoeslag Medemblik 2027: bedrag en regels",
+   "omschrijving": "In Medemblik krijg je € 381 tot € 543 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/medemblik/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/middelburg/": {
+   "titel": "Individuele inkomenstoeslag Middelburg 2027: bedrag en regels",
+   "omschrijving": "In Middelburg krijg je € 369 tot € 527 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/middelburg/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/midden-groningen/": {
+   "titel": "Inkomenstoeslag Midden-Groningen 2027: bedrag en regels",
+   "omschrijving": "In Midden-Groningen krijg je ongeveer € 373 tot € 756 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/midden-groningen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/nieuwegein/": {
+   "titel": "Individuele inkomenstoeslag Nieuwegein 2027: bedrag en regels",
+   "omschrijving": "In Nieuwegein krijg je ongeveer € 579 tot € 827 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/nieuwegein/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/noordoostpolder/": {
+   "titel": "Inkomenstoeslag Noordoostpolder 2027: bedrag en regels",
+   "omschrijving": "In Noordoostpolder krijg je ongeveer € 552 tot € 788 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/noordoostpolder/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/oldambt/": {
+   "titel": "Individuele inkomenstoeslag Oldambt 2027: bedrag en regels",
+   "omschrijving": "In Oldambt krijg je ongeveer € 552 tot € 788 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/oldambt/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/oosterhout/": {
+   "titel": "Individuele inkomenstoeslag Oosterhout 2027: bedrag en regels",
+   "omschrijving": "In Oosterhout krijg je ongeveer € 550 tot € 786 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/oosterhout/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/oss/": {
+   "titel": "Individuele inkomenstoeslag Oss 2027: bedrag en regels",
+   "omschrijving": "In Oss krijg je € 385 tot € 550 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/oss/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/ridderkerk/": {
+   "titel": "Individuele inkomenstoeslag Ridderkerk 2027: bedrag en regels",
+   "omschrijving": "In Ridderkerk krijg je € 410 tot € 621 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/ridderkerk/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/roermond/": {
+   "titel": "Individuele inkomenstoeslag Roermond 2027: bedrag en regels",
+   "omschrijving": "In Roermond krijg je € 378 tot € 540 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/roermond/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/roosendaal/": {
+   "titel": "Individuele inkomenstoeslag Roosendaal 2027: bedrag en regels",
+   "omschrijving": "In Roosendaal krijg je € 506 tot € 720 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/roosendaal/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/rotterdam/": {
+   "titel": "Individuele inkomenstoeslag Rotterdam 2027: bedrag en regels",
+   "omschrijving": "In Rotterdam krijg je € 200 tot € 450 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/rotterdam/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/schiedam/": {
+   "titel": "Individuele inkomenstoeslag Schiedam 2027: bedrag en regels",
+   "omschrijving": "In Schiedam krijg je € 270 tot € 478 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/schiedam/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/sittard-geleen/": {
+   "titel": "Inkomenstoeslag Sittard-Geleen 2027: bedrag en regels",
+   "omschrijving": "In Sittard-Geleen krijg je ongeveer € 560 tot € 798 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/sittard-geleen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/stadskanaal/": {
+   "titel": "Individuele inkomenstoeslag Stadskanaal 2027: bedrag en regels",
+   "omschrijving": "In Stadskanaal krijg je ongeveer € 552 tot € 788 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/stadskanaal/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/steenwijkerland/": {
+   "titel": "Inkomenstoeslag Steenwijkerland 2027: bedrag en regels",
+   "omschrijving": "In Steenwijkerland krijg je € 376 tot € 536 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/steenwijkerland/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/sudwest-fryslan/": {
+   "titel": "Inkomenstoeslag Súdwest-Fryslân 2027: bedrag en regels",
+   "omschrijving": "In Súdwest-Fryslân krijg je € 400 tot € 600 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/sudwest-fryslan/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/tiel/": {
+   "titel": "Individuele inkomenstoeslag Tiel 2027: bedrag en regels",
+   "omschrijving": "In Tiel krijg je ongeveer € 579 tot € 827 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/tiel/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/utrecht/": {
+   "titel": "Individuele inkomenstoeslag Utrecht 2027: bedrag en regels",
+   "omschrijving": "In Utrecht krijg je € 250 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/utrecht/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/velsen/": {
+   "titel": "Individuele inkomenstoeslag Velsen 2027: bedrag en regels",
+   "omschrijving": "In Velsen krijg je € 498 tot € 648 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/velsen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/venlo/": {
+   "titel": "Individuele inkomenstoeslag Venlo 2027: bedrag en regels",
+   "omschrijving": "In Venlo krijg je € 500 tot € 710 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/venlo/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/vlaardingen/": {
+   "titel": "Individuele inkomenstoeslag Vlaardingen 2027: bedrag en regels",
+   "omschrijving": "In Vlaardingen krijg je € 270 tot € 478 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/vlaardingen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/vlissingen/": {
+   "titel": "Individuele inkomenstoeslag Vlissingen 2027: bedrag en regels",
+   "omschrijving": "In Vlissingen krijg je € 495 tot € 707 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/vlissingen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/weert/": {
+   "titel": "Individuele inkomenstoeslag Weert 2027: bedrag en regels",
+   "omschrijving": "In Weert krijg je € 393 tot € 568 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/weert/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/wijchen/": {
+   "titel": "Individuele inkomenstoeslag Wijchen 2027: bedrag en regels",
+   "omschrijving": "In Wijchen krijg je € 457 tot € 652 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/wijchen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/zoetermeer/": {
+   "titel": "Individuele inkomenstoeslag Zoetermeer 2027: bedrag en regels",
+   "omschrijving": "In Zoetermeer krijg je € 408 tot € 611 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/zoetermeer/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/gemeente/zwolle/": {
+   "titel": "Individuele inkomenstoeslag Zwolle 2027: bedrag en regels",
+   "omschrijving": "In Zwolle krijg je € 350 tot € 500 per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.",
+   "canonical": "https://www.toeslagbuddy.nl/gemeente/zwolle/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/herinneringen/bevestigd/": {
+   "titel": "Je aanmelding is bevestigd | ToeslagBuddy",
+   "omschrijving": "Je aanmelding voor herinneringen per e-mail van ToeslagBuddy is bevestigd.",
+   "canonical": "https://www.toeslagbuddy.nl/herinneringen/bevestigd/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/herinneringen/": {
+   "titel": "Herinneringen per e-mail voor toeslagen en vaste lasten",
+   "omschrijving": "Gratis een mail op de momenten die ertoe doen: nieuwe toeslagbedragen, de definitieve berekening en overstappen van zorgverzekering. Afmelden met één klik.",
+   "canonical": "https://www.toeslagbuddy.nl/herinneringen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/hoger-inkomen-toeslag/": {
+   "titel": "Hoger pensioen of inkomen: wat betekent dat voor je toeslag?",
+   "omschrijving": "Gaat je pensioen, AOW of loon omhoog? Reken in 1 minuut uit wat dat met je zorgtoeslag en huurtoeslag doet, en voorkom dat je in 2027 moet terugbetalen.",
+   "canonical": "https://www.toeslagbuddy.nl/hoger-inkomen-toeslag/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/hulpverleners/": {
+   "titel": "Toeslagen van je cliënten controleren, gratis | ToeslagBuddy",
+   "omschrijving": "Mist je cliënt een toeslag, of dreigt een terugbetaling? Zie in een minuut wat klopt en wat je moet doen. Voor bewindvoerders en budgetcoaches.",
+   "canonical": "https://www.toeslagbuddy.nl/hulpverleners/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "VideoObject",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/huurtoeslag/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/huurtoeslag/",
+   "robots": "noindex",
+   "naar": "/huurtoeslag-berekenen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/huurtoeslag-berekenen/": {
+   "titel": "Huurtoeslag berekenen 2027: bedragen en voorwaarden",
+   "omschrijving": "Bereken je huurtoeslag 2027 met de officiële bedragen: geen maximale huur, alleen de kale huur telt, volledige toeslag vanaf 21 jaar. Met tabellen.",
+   "canonical": "https://www.toeslagbuddy.nl/huurtoeslag-berekenen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/iack/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/iack/",
+   "robots": "noindex",
+   "naar": "/combinatiekorting-berekenen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/": {
+   "titel": "Toeslagen berekenen 2027 én regelen | ToeslagBuddy",
+   "omschrijving": "Bereken gratis al je toeslagen voor 2027 en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.",
+   "canonical": "https://www.toeslagbuddy.nl/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "FAQPage",
+    "Offer",
+    "Organization",
+    "Question",
+    "VideoObject",
+    "WebApplication",
+    "WebSite"
+   ]
+  },
+  "/individuele-inkomenstoeslag/": {
+   "titel": "Individuele inkomenstoeslag 2027: bedrag per gemeente",
+   "omschrijving": "Al jaren een laag inkomen? Dan krijg je van je gemeente elk jaar een bedrag. Vergelijk 205 gemeenten en zie of je onder de inkomensgrens zit.",
+   "canonical": "https://www.toeslagbuddy.nl/individuele-inkomenstoeslag/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "DataDownload",
+    "Dataset",
+    "FAQPage",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/inkomensgrenzen-toeslagen/": {
+   "titel": "Inkomensgrenzen toeslagen 2027 – overzicht per toeslag",
+   "omschrijving": "Alle inkomensgrenzen voor toeslagen in 2027. Zorgtoeslag: € 43.000 alleen, € 54.300 samen. Ook huurtoeslag, kindgebonden budget en kinderopvang.",
+   "canonical": "https://www.toeslagbuddy.nl/inkomensgrenzen-toeslagen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/instagram/": {
+   "titel": "ToeslagBuddy op Instagram – snel naar je berekening",
+   "omschrijving": "Vanaf Instagram direct naar de juiste rekenhulp: alle toeslagen, zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag.",
+   "canonical": "https://www.toeslagbuddy.nl/instagram/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/internet-en-mobiel-besparen/": {
+   "titel": "Internet en mobiel goedkoper: wanneer en hoe je overstapt",
+   "omschrijving": "Na je eerste contractperiode kun je internet en mobiel elke maand opzeggen. Zo stap je over, houd je je nummer en betaal je niet te veel.",
+   "canonical": "https://www.toeslagbuddy.nl/internet-en-mobiel-besparen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/kansen/": {
+   "titel": "Waar heb ik recht op? Toeslagen, energie en gemeente",
+   "omschrijving": "Vink je situatie aan en zie waar je misschien recht op hebt: toeslagen, Noodfonds Energie, subsidie en regelingen van je gemeente. Gratis, zonder account.",
+   "canonical": "https://www.toeslagbuddy.nl/kansen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/kinderbijslag/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/kinderbijslag/",
+   "robots": "noindex",
+   "naar": "/kinderbijslag-berekenen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/kinderbijslag-berekenen/": {
+   "titel": "Kinderbijslag 2026 berekenen – bedragen per kwartaal",
+   "omschrijving": "Kinderbijslag 2026: € 298,40 (0–5 jaar), € 362,35 (6–11 jaar) en € 426,29 (12–17 jaar) per kwartaal. Bereken hoeveel je krijgt.",
+   "canonical": "https://www.toeslagbuddy.nl/kinderbijslag-berekenen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/kinderopvangtoeslag/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/kinderopvangtoeslag/",
+   "robots": "noindex",
+   "naar": "/kinderopvangtoeslag-berekenen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/kinderopvangtoeslag-berekenen/": {
+   "titel": "Kinderopvangtoeslag berekenen 2027 – wat betaal je netto?",
+   "omschrijving": "Bereken je kinderopvangtoeslag 2027 en je netto kosten per maand. Maximale uurprijs dagopvang € 11,60, BSO € 10,31, gastouder € 8,77. Tot 96% vergoed.",
+   "canonical": "https://www.toeslagbuddy.nl/kinderopvangtoeslag-berekenen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/kindgebonden-budget/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/kindgebonden-budget/",
+   "robots": "noindex",
+   "naar": "/kindgebonden-budget-berekenen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/kindgebonden-budget-berekenen/": {
+   "titel": "Kindgebonden budget berekenen 2027: bedragen en grens",
+   "omschrijving": "Bereken je kindgebonden budget 2027. Tot € 2.716 per kind per jaar, extra voor kinderen vanaf 12 jaar en € 3.505 extra voor alleenstaande ouders.",
+   "canonical": "https://www.toeslagbuddy.nl/kindgebonden-budget-berekenen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/laadpaal-vergoeding/": {
+   "titel": "Vergoeding thuisladen 2027: wat levert je laadpaal op?",
+   "omschrijving": "Laad je je auto thuis? Dan kun je geld krijgen voor die stroom (ERE). Bereken je vergoeding, check de voorwaarden en lees waar je op let.",
+   "canonical": "https://www.toeslagbuddy.nl/laadpaal-vergoeding/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/mijn-buddy/": {
+   "titel": "Mijn Buddy: je deadlines voor toeslagen en vaste lasten",
+   "omschrijving": "Al je geldmomenten op één rij: toeslag aanvragen, voorschot, aangifte, zorgverzekering en aflopende contracten. In je eigen agenda, gratis en zonder account.",
+   "canonical": "https://www.toeslagbuddy.nl/mijn-buddy/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/nieuws/": {
+   "titel": "Nieuws over toeslagen, energie en geld: wat betekent het?",
+   "omschrijving": "Elke dag het nieuws over toeslagen, energie en regelingen, met bij elk onderwerp de vraag die telt: geldt dit voor mij, en wat moet ik nu doen?",
+   "canonical": "https://www.toeslagbuddy.nl/nieuws/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/noodfonds-energie/": {
+   "titel": "Noodfonds Energie 2027: doe de check en vraag aan",
+   "omschrijving": "Van 4 januari tot en met 7 mei 2027 kun je € 120 tot € 1.800 steun aanvragen bij het Noodfonds Energie. Check of je kans maakt en wat je nodig hebt.",
+   "canonical": "https://www.toeslagbuddy.nl/noodfonds-energie/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/over/": {
+   "titel": "Over ToeslagBuddy: wie erachter zit en hoe we geld verdienen",
+   "omschrijving": "ToeslagBuddy is gratis en onafhankelijk. Lees wie erachter zit, hoe de site geld verdient, hoe we de bedragen controleren en waar je terechtkunt met een klacht.",
+   "canonical": "https://www.toeslagbuddy.nl/over/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/privacy/": {
+   "titel": "Privacyverklaring en cookies | ToeslagBuddy",
+   "omschrijving": "Privacy bij ToeslagBuddy: berekeningen blijven op je apparaat, geen trackingcookies. Welke gegevens we wel verwerken, hoe lang, en wat je rechten zijn.",
+   "canonical": "https://www.toeslagbuddy.nl/privacy/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/pro/aanmelden/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/pro/aanmelden/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/pro/app/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/pro/app/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/pro/beveiliging/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/pro/beveiliging/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/pro/check/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/pro/check/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/#check",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/pro/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/pro/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/pro/inloggen/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/pro/inloggen/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/pro/voorwaarden/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/pro/voorwaarden/",
+   "robots": "noindex",
+   "naar": "/hulpverleners/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/regelingen-gemeente/": {
+   "titel": "Regelingen van je gemeente: zoek hulp op postcode",
+   "omschrijving": "Vul je postcode in en zie de regelingen van jouw gemeente: isolatiesubsidie, inkomenstoeslag, bijzondere bijstand, stadspas en kwijtschelding.",
+   "canonical": "https://www.toeslagbuddy.nl/regelingen-gemeente/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/regelingen-laag-inkomen/": {
+   "titel": "Regelingen bij een laag inkomen 2027 – gemeente, UWV en SVB",
+   "omschrijving": "Meer dan toeslagen bij een laag inkomen: kwijtschelding, bijzondere bijstand, individuele inkomenstoeslag, Toeslagenwet, AIO en hulp voor kinderen.",
+   "canonical": "https://www.toeslagbuddy.nl/regelingen-laag-inkomen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/samenwonen-toeslagen/": {
+   "titel": "Samenwonen of trouwen: wat doet het met je toeslag?",
+   "omschrijving": "Reken uit hoeveel toeslag jullie samen krijgen en hoeveel apart, met de regels van 2027. Met de datum waarop het ingaat en wat je moet doorgeven.",
+   "canonical": "https://www.toeslagbuddy.nl/samenwonen-toeslagen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/stijl/": {
+   "titel": "Stijl: het ontwerpsysteem | ToeslagBuddy",
+   "omschrijving": "Het ontwerpsysteem van ToeslagBuddy: kleuren, letters, iconen en onderdelen.",
+   "canonical": "https://www.toeslagbuddy.nl/stijl/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": [
+    "WebSite"
+   ]
+  },
+  "/studiefinanciering/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/studiefinanciering/",
+   "robots": "noindex",
+   "naar": "/toeslagen-student/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/toegankelijkheid/": {
+   "titel": "Toegankelijkheidsverklaring | ToeslagBuddy",
+   "omschrijving": "Hoe toegankelijk is ToeslagBuddy? Ons doel is WCAG 2.1 niveau AA. Lees wat we doen, wat nog niet goed gaat en hoe je een probleem meldt.",
+   "canonical": "https://www.toeslagbuddy.nl/toegankelijkheid/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/toeslag-terugbetalen/": {
+   "titel": "Toeslag terugbetalen? Zo voorkom je het | ToeslagBuddy",
+   "omschrijving": "Waarom moet je toeslag terugbetalen en hoe voorkom je het? Tips om je voorschot goed in te stellen, en wat je kunt doen als je moet terugbetalen.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslag-terugbetalen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-2027/": {
+   "titel": "Toeslagen 2027: de nieuwe bedragen en wat er verandert",
+   "omschrijving": "Toeslagen 2027: zorgtoeslag maximaal € 140 (alleen) of € 270 (samen) per maand, huurtoeslag tot een huur van € 959,71. Alle bedragen en wat er verandert.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-2027/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-aanvragen/": {
+   "titel": "Toeslagen aanvragen 2027 – stappenplan | ToeslagBuddy",
+   "omschrijving": "Zo vraag je zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag aan in 2027. Stappenplan, wat je nodig hebt en wanneer je het geld krijgt.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-aanvragen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-alleenstaande-ouder/": {
+   "titel": "Toeslagen voor alleenstaande ouders – alles op een rij",
+   "omschrijving": "Alleenstaande ouder? Bereken je kindgebonden budget met alleenstaande-ouderkop (€ 3.505 extra), huurtoeslag, zorgtoeslag, kinderopvangtoeslag en kinderbijslag.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-alleenstaande-ouder/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-aow/": {
+   "titel": "Toeslagen met AOW 2027 – zorgtoeslag, huurtoeslag en AIO",
+   "omschrijving": "Heb je AOW? Check je recht op zorgtoeslag, huurtoeslag (extra vergoeding boven de aftoppingsgrens) en de AIO-aanvulling in 2027.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-aow/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-met-kinderen/": {
+   "titel": "Welke toeslagen krijg je met kinderen in 2027?",
+   "omschrijving": "Van kinderbijslag tot kindgebonden budget en opvang: alles wat je met kinderen kunt krijgen in 2027. Met voorbeelden per gezin, en of het vanzelf gaat of niet.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-met-kinderen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-mislopen/": {
+   "titel": "Welke toeslagen mis ik? 1 op de 8 mist zorgtoeslag",
+   "omschrijving": "Er blijft € 1,4 miljard aan toeslagen per jaar liggen. Zie wie het vaakst iets mist, hoeveel het gemiddeld is en hoe je het alsnog krijgt, ook over vorig jaar.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-mislopen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-per-inkomen/": {
+   "titel": "Hoeveel toeslag krijg ik bij mijn inkomen? Tabel 2027",
+   "omschrijving": "Zoek je inkomen op en zie hoeveel zorgtoeslag, huurtoeslag en kindgebonden budget je in 2027 per maand krijgt. Voor alleenstaanden, stellen en gezinnen.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-per-inkomen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagen-student/": {
+   "titel": "Toeslagen voor studenten 2027: zorg, huur en meer",
+   "omschrijving": "Op welke toeslagen heb je als student recht in 2027? Zorgtoeslag, huurtoeslag voor een studio en wat je moet weten over je bijbaan en studieschuld.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagen-student/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagenradar/": {
+   "titel": "Waar heb ik recht op? Doe de ToeslagenRadar 2027",
+   "omschrijving": "Zes korte vragen en je ziet welke toeslagen en regelingen bij je passen in 2027: met bedragen, papieren en stappen. Gratis, zonder account of DigiD.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagenradar/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toeslagpartner/": {
+   "titel": "Wie is mijn toeslagpartner? De nieuwe regels van 2027",
+   "omschrijving": "Vanaf 1 januari 2027 ben je minder snel toeslagpartner. Lees wanneer iemand meetelt, wat er is veranderd en wat dat met je toeslag doet.",
+   "canonical": "https://www.toeslagbuddy.nl/toeslagpartner/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/toetsingsinkomen/": {
+   "titel": "Toetsingsinkomen berekenen voor toeslagen 2027",
+   "omschrijving": "Wat is je toetsingsinkomen en hoe bereken je het? Reken je bruto maandloon om naar het jaarinkomen dat Dienst Toeslagen gebruikt.",
+   "canonical": "https://www.toeslagbuddy.nl/toetsingsinkomen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/uit-elkaar-toeslagen/": {
+   "titel": "Uit elkaar of scheiden: toeslagen regelen in 4 stappen",
+   "omschrijving": "Ga je scheiden of uit elkaar? Zie wat je nu moet doorgeven, vanaf wanneer je ex niet meer meetelt en hoeveel toeslag je straks alleen krijgt.",
+   "canonical": "https://www.toeslagbuddy.nl/uit-elkaar-toeslagen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/uitbetaaldatum-toeslagen/": {
+   "titel": "Wanneer wordt toeslag uitbetaald? Alle data van 2027",
+   "omschrijving": "Alle betaaldagen van zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag. Zet ze in je agenda, en zie wat je doet als je geld er niet is.",
+   "canonical": "https://www.toeslagbuddy.nl/uitbetaaldatum-toeslagen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/vergelijker/boekhouden/": {
+   "titel": "Vergelijk boekhoudprogramma’s | ToeslagBuddy",
+   "omschrijving": "",
+   "canonical": "",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": []
+  },
+  "/vergelijker/energie/": {
+   "titel": "Vergelijk energie op jouw adres | ToeslagBuddy",
+   "omschrijving": "",
+   "canonical": "",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": []
+  },
+  "/vergelijker/internet/": {
+   "titel": "Vergelijk internet en tv op jouw adres | ToeslagBuddy",
+   "omschrijving": "",
+   "canonical": "",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": []
+  },
+  "/vergelijker/mobiel/": {
+   "titel": "Vergelijk sim only | ToeslagBuddy",
+   "omschrijving": "",
+   "canonical": "",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": []
+  },
+  "/verhuizen-checklist/": {
+   "titel": "Verhuischecklist: gemeente, toeslagen, energie en internet",
+   "omschrijving": "Vul je verhuisdatum in en zie wanneer je wat moet regelen: gemeente, huurtoeslag, energie, internet en meterstanden. Met agendalinks en een afvinklijst. Gratis.",
+   "canonical": "https://www.toeslagbuddy.nl/verhuizen-checklist/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/vermogensgrens-toeslagen/": {
+   "titel": "Vermogensgrens toeslagen 2027: hoeveel spaargeld mag?",
+   "omschrijving": "Hoeveel spaargeld mag je hebben voor toeslagen in 2027? Zorgtoeslag € 119.122 (samen € 158.748), huurtoeslag € 39.480 per persoon. Met de verschillen met 2026.",
+   "canonical": "https://www.toeslagbuddy.nl/vermogensgrens-toeslagen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/voor-organisaties/": {
+   "titel": "Gratis toeslagen-rekentool voor je eigen website",
+   "omschrijving": "Gratis rekenhulpen voor toeslagen op de website van je gemeente, woningcorporatie, school, werkgever of kinderopvang. Eén regel code, geen cookies.",
+   "canonical": "https://www.toeslagbuddy.nl/voor-organisaties/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/voor-organisaties/kinderopvang/": {
+   "titel": "Rekentool kinderopvangtoeslag voor je eigen website (gratis)",
+   "omschrijving": "Laat ouders op je eigen website uitrekenen wat jullie kinderopvang netto kost, met jullie uurtarief en de officiële bedragen. Gratis en zonder cookies.",
+   "canonical": "https://www.toeslagbuddy.nl/voor-organisaties/kinderopvang/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/vraag/": {
+   "titel": "Vraag het Helder: antwoord op je vraag over toeslagen",
+   "omschrijving": "Stel je vraag over toeslagen, terugbetalen, brieven of vaste lasten. Helder antwoordt direct in gewone taal, met de officiële bron, en rekent je toeslag uit.",
+   "canonical": "https://www.toeslagbuddy.nl/vraag/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/warmterekening-niet-betalen/": {
+   "titel": "Warmterekening niet betalen: je rechten in 2027",
+   "omschrijving": "Stadsverwarming wordt in 2027 fors duurder. Bereken wat je hoogstens betaalt, wanneer je niet mag worden afgesloten en vraag een betalingsregeling.",
+   "canonical": "https://www.toeslagbuddy.nl/warmterekening-niet-betalen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/widget/": {
+   "titel": "Gratis toeslagen-snelcheck voor je eigen website (widget)",
+   "omschrijving": "Zet de gratis toeslagen-snelcheck van ToeslagBuddy op de website van je organisatie. Eén regel code, geen cookies, geen tracking, niets opgeslagen.",
+   "canonical": "https://www.toeslagbuddy.nl/widget/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ListItem",
+    "Question",
+    "WebSite"
+   ]
+  },
+  "/widget/kinderopvang/": {
+   "titel": "Rekenhulp kinderopvangtoeslag | ToeslagBuddy",
+   "omschrijving": "",
+   "canonical": "https://www.toeslagbuddy.nl/voor-organisaties/kinderopvang/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": []
+  },
+  "/widget/snelcheck/": {
+   "titel": "Toeslagen-snelcheck | ToeslagBuddy",
+   "omschrijving": "",
+   "canonical": "https://www.toeslagbuddy.nl/widget/",
+   "robots": "noindex",
+   "naar": "",
+   "gegevens": []
+  },
+  "/wizard/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/wizard/",
+   "robots": "noindex",
+   "naar": "/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/wizard/zorgtoeslag/1/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/wizard/zorgtoeslag/1/",
+   "robots": "noindex",
+   "naar": "/zorgtoeslag-berekenen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/zorgtoeslag/": {
+   "titel": "Deze pagina is verhuisd | ToeslagBuddy",
+   "omschrijving": "Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.",
+   "canonical": "https://www.toeslagbuddy.nl/zorgtoeslag/",
+   "robots": "noindex",
+   "naar": "/zorgtoeslag-berekenen/",
+   "gegevens": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ]
+  },
+  "/zorgtoeslag-berekenen/": {
+   "titel": "Zorgtoeslag berekenen 2027 – rekenhulp en officiële tabel",
+   "omschrijving": "Bereken je zorgtoeslag 2027 in 1 minuut met de officiële bedragen. Maximaal € 140 per maand alleen of € 270 samen. Ook over 2026.",
+   "canonical": "https://www.toeslagbuddy.nl/zorgtoeslag-berekenen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "VideoObject",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/zorgverzekering-overstappen/": {
+   "titel": "Zorgverzekering overstappen 2027: zo bespaar je",
+   "omschrijving": "Zorgverzekering 2027: gemiddeld € 173 per maand, eigen risico € 400. Overstappen kan tot en met 31 december. Zo bespaar je en houd je je zorgtoeslag.",
+   "canonical": "https://www.toeslagbuddy.nl/zorgverzekering-overstappen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Organization",
+    "Question",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  "/zzp-toeslagen/": {
+   "titel": "Toeslagen voor zzp'ers – voorkom terugbetalen | ToeslagBuddy",
+   "omschrijving": "Wisselende winst? Check in 2 minuten of je toeslagvoorschot nog klopt, hoeveel je gaat terugbetalen of bijkrijgen, en welk inkomen je moet opgeven.",
+   "canonical": "https://www.toeslagbuddy.nl/zzp-toeslagen/",
+   "robots": "max-image-preview:large",
+   "naar": "",
+   "gegevens": [
+    "Answer",
+    "BreadcrumbList",
+    "FAQPage",
+    "ImageObject",
+    "ListItem",
+    "Offer",
+    "Organization",
+    "Question",
+    "VideoObject",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+   ]
+  }
+ },
+ "media": {
+  "data/video/beelden/besparen-1.mp4": "f8588c9458f6",
+  "data/video/beelden/besparen-2.mp4": "9565c75700c2",
+  "data/video/beelden/besparen-4.mp4": "3672716ad1fe",
+  "data/video/beelden/familie-1.mp4": "87bcff759f8b",
+  "data/video/beelden/familie-2.mp4": "06eb9926efef",
+  "data/video/beelden/familie-3.mp4": "371660090e20",
+  "data/video/beelden/familie-4.mp4": "52e603a3e9e6",
+  "data/video/beelden/familie-5.mp4": "7c7f02e16834",
+  "data/video/beelden/na-overlijden-1.mp4": "85fa856523ee",
+  "data/video/beelden/na-overlijden-2.mp4": "efd46facb651",
+  "data/video/beelden/pro-1.mp4": "794c40a4e34c",
+  "data/video/beelden/pro-2.mp4": "2bdccfa5cb49",
+  "data/video/beelden/pro-3.mp4": "e0e7413b5bde",
+  "data/video/beelden/toeslagen-1.mp4": "642958968376",
+  "data/video/beelden/toeslagen-3.mp4": "ce0a73b7539b",
+  "data/video/beelden/toeslagen-4.mp4": "0f1425eecfd1",
+  "data/video/beelden/verpleeghuis-1.mp4": "737baa745eff",
+  "data/video/beelden/verpleeghuis-2.mp4": "59ad216f88c4",
+  "data/video/beelden/zorgtoeslag-1.mp4": "508c3b6ff490",
+  "data/video/beelden/zorgtoeslag-2.mp4": "856f55bcf13d",
+  "data/video/beelden/zzp-1.mp4": "887cafeffbb7",
+  "data/video/beelden/zzp-2.mp4": "ecae70dd3dfb",
+  "data/video/stem/brief-02a0529582.mp3": "c4409c9d326f",
+  "data/video/stem/brief-04a29edb9c.mp3": "89db33beec32",
+  "data/video/stem/brief-06100497aa.mp3": "6770f413a318",
+  "data/video/stem/brief-0994a3b08f.mp3": "4edaff6ff4f7",
+  "data/video/stem/brief-0a12c1b6d4.mp3": "e7887f8ae346",
+  "data/video/stem/brief-0ced3819ba.mp3": "15d4cc4f9efd",
+  "data/video/stem/brief-0d76f7e701.mp3": "00ab84194034",
+  "data/video/stem/brief-1270e15e56.mp3": "607e0555763d",
+  "data/video/stem/brief-1272590cb4.mp3": "0f4ddc307d2c",
+  "data/video/stem/brief-16bccc69f6.mp3": "71efe0f46a04",
+  "data/video/stem/brief-1905a30580.mp3": "997cb7aaffbb",
+  "data/video/stem/brief-1a8cb2f144.mp3": "e27ec73f12c2",
+  "data/video/stem/brief-1cc2545d33.mp3": "a085bff1e708",
+  "data/video/stem/brief-1cd2258553.mp3": "c5b1b1545fef",
+  "data/video/stem/brief-1ecde49b9a.mp3": "c90161ca138d",
+  "data/video/stem/brief-23d5589ad7.mp3": "52c4c2b39ac4",
+  "data/video/stem/brief-248cccc098.mp3": "d1c8b5e1528c",
+  "data/video/stem/brief-27d3fc3365.mp3": "4ef4d0b94187",
+  "data/video/stem/brief-297d8ccf6b.mp3": "23985447004d",
+  "data/video/stem/brief-2a917e1b62.mp3": "0d5097823adf",
+  "data/video/stem/brief-2ad1c8ebf0.mp3": "e8b8397d427d",
+  "data/video/stem/brief-2af1cddb68.mp3": "68536261537f",
+  "data/video/stem/brief-2c1403e3df.mp3": "c9c4c31ea181",
+  "data/video/stem/brief-2c8d03e4b9.mp3": "722cbefbb937",
+  "data/video/stem/brief-2cb772e360.mp3": "5bc6f25cb664",
+  "data/video/stem/brief-2ef39f5390.mp3": "851609d3c8f2",
+  "data/video/stem/brief-2f211a1a69.mp3": "3edcca132a8a",
+  "data/video/stem/brief-2f2b0f6c09.mp3": "10dd699eb467",
+  "data/video/stem/brief-302425b2db.mp3": "6a8820dffca5",
+  "data/video/stem/brief-325dbb8579.mp3": "524179f310ce",
+  "data/video/stem/brief-33002e4247.mp3": "2c77c7fb1e9a",
+  "data/video/stem/brief-35285daab9.mp3": "30c0f97afa6b",
+  "data/video/stem/brief-37a8b1de57.mp3": "3ff992ccd7fe",
+  "data/video/stem/brief-39b78d5b74.mp3": "60afadec2a75",
+  "data/video/stem/brief-3d7536f1ce.mp3": "1cc676bd2799",
+  "data/video/stem/brief-3d75cefdaa.mp3": "7eb096e80312",
+  "data/video/stem/brief-3da9c6559f.mp3": "35cdb064d750",
+  "data/video/stem/brief-3e501562a1.mp3": "b50723651d66",
+  "data/video/stem/brief-40a65b0336.mp3": "d408c9e7059e",
+  "data/video/stem/brief-42db0bccaf.mp3": "a82678271422",
+  "data/video/stem/brief-494a667ac6.mp3": "7b7830acf21e",
+  "data/video/stem/brief-4a4c6854ee.mp3": "5b8aa6bac8dd",
+  "data/video/stem/brief-4bac2df1fb.mp3": "0f459138dcf4",
+  "data/video/stem/brief-4c77fb44c8.mp3": "8cda0a3e9741",
+  "data/video/stem/brief-4f3c85fb12.mp3": "b42076653b7c",
+  "data/video/stem/brief-52ad7a2bc5.mp3": "11f9b1a90421",
+  "data/video/stem/brief-530d669455.mp3": "4b2a04e50dad",
+  "data/video/stem/brief-5349b780f5.mp3": "a9f07d68f95a",
+  "data/video/stem/brief-53baca22c5.mp3": "67a9bee4d895",
+  "data/video/stem/brief-54303902aa.mp3": "9a44c5552480",
+  "data/video/stem/brief-54fa299534.mp3": "a2cdb8841a19",
+  "data/video/stem/brief-557f19d384.mp3": "a2c3af241a36",
+  "data/video/stem/brief-575aef2e46.mp3": "b0b044b5ebfc",
+  "data/video/stem/brief-5a6a929c80.mp3": "f9de2307072b",
+  "data/video/stem/brief-5c9dbec56e.mp3": "00fcf21121cb",
+  "data/video/stem/brief-603828d5de.mp3": "a0bbd6d9aa99",
+  "data/video/stem/brief-64371e1a91.mp3": "380d4af21f9b",
+  "data/video/stem/brief-67e135a051.mp3": "8948a2572d58",
+  "data/video/stem/brief-6d543b7adc.mp3": "cb0025237666",
+  "data/video/stem/brief-705682b243.mp3": "d551ff4f0066",
+  "data/video/stem/brief-7075f271c1.mp3": "362d540e5cbb",
+  "data/video/stem/brief-719c4d2162.mp3": "36ef704a227e",
+  "data/video/stem/brief-720a13ce6e.mp3": "cfc061616f3b",
+  "data/video/stem/brief-73a038ace1.mp3": "289d9111a754",
+  "data/video/stem/brief-73fd642665.mp3": "b5819aed59e3",
+  "data/video/stem/brief-74c41de8c2.mp3": "63481251a845",
+  "data/video/stem/brief-7563c99ef1.mp3": "db70c0c8332d",
+  "data/video/stem/brief-75a650a174.mp3": "10558fea1336",
+  "data/video/stem/brief-77d4f58436.mp3": "7342ac505702",
+  "data/video/stem/brief-78abb7d40b.mp3": "4ad500b4a813",
+  "data/video/stem/brief-7bbaea2b43.mp3": "e70ab89fc7d6",
+  "data/video/stem/brief-7cdcf0eafa.mp3": "952ed45953d0",
+  "data/video/stem/brief-816a99542f.mp3": "2109f1d8d6c0",
+  "data/video/stem/brief-86699a675b.mp3": "0c254ca06a13",
+  "data/video/stem/brief-867cafa035.mp3": "aa7496e8fdc1",
+  "data/video/stem/brief-86a9e18c8a.mp3": "0ccd3e7e2c0f",
+  "data/video/stem/brief-8ef8cbc9e1.mp3": "947970b710aa",
+  "data/video/stem/brief-8f5729aabd.mp3": "0b6fbfb9705d",
+  "data/video/stem/brief-92caf5973e.mp3": "6c7c811dc119",
+  "data/video/stem/brief-9489db2fbd.mp3": "5ddcfe4103f7",
+  "data/video/stem/brief-982a4635be.mp3": "7a0012180368",
+  "data/video/stem/brief-98f067fc98.mp3": "8bebc3c6c258",
+  "data/video/stem/brief-99d548a9f0.mp3": "edc62f7593df",
+  "data/video/stem/brief-9cb4055588.mp3": "7f3fd1ae0669",
+  "data/video/stem/brief-a0ba4d6de9.mp3": "5416f18f90de",
+  "data/video/stem/brief-a2d020c790.mp3": "82211673648d",
+  "data/video/stem/brief-a40d21e472.mp3": "7049f3d21f99",
+  "data/video/stem/brief-a418c12232.mp3": "6579c1a68a14",
+  "data/video/stem/brief-aa3376421d.mp3": "cb1288b473c8",
+  "data/video/stem/brief-ab5c95e2c7.mp3": "c99c8529c722",
+  "data/video/stem/brief-ac1ba2422b.mp3": "2597d82769ab",
+  "data/video/stem/brief-b180d85729.mp3": "94be10500c57",
+  "data/video/stem/brief-b3f47ce969.mp3": "0caa90788bdd",
+  "data/video/stem/brief-b903bf8f92.mp3": "c33d69115ee3",
+  "data/video/stem/brief-bb28916d36.mp3": "3fc90c65cfec",
+  "data/video/stem/brief-bcd06bebed.mp3": "36e2cd7654c1",
+  "data/video/stem/brief-bcede36d41.mp3": "98e7c810df8e",
+  "data/video/stem/brief-bd8288e840.mp3": "6dd0bff54957",
+  "data/video/stem/brief-bdad2fbcbb.mp3": "4ec63f240f75",
+  "data/video/stem/brief-be085e89c3.mp3": "c5b103bdc205",
+  "data/video/stem/brief-c0e18d8ab5.mp3": "f90eaafecabf",
+  "data/video/stem/brief-c296269494.mp3": "da36e8fc54ef",
+  "data/video/stem/brief-c4db1cdf91.mp3": "2d0ca5e41af3",
+  "data/video/stem/brief-c4f64606e3.mp3": "f485e866bbf4",
+  "data/video/stem/brief-c659d7bb70.mp3": "3b9f24dd52cc",
+  "data/video/stem/brief-c721584e17.mp3": "829a5e699dcc",
+  "data/video/stem/brief-c97633c12a.mp3": "4a0ab65ab0c1",
+  "data/video/stem/brief-c97f3c095c.mp3": "d4d32b841b3e",
+  "data/video/stem/brief-c9df0496e4.mp3": "a1217e5fd24a",
+  "data/video/stem/brief-cb941d98da.mp3": "7c4c1117f87f",
+  "data/video/stem/brief-cd7e37a5c3.mp3": "43f36efa7fbf",
+  "data/video/stem/brief-cdd11c9e22.mp3": "436a0becee04",
+  "data/video/stem/brief-ce18d95df7.mp3": "b47174be70ba",
+  "data/video/stem/brief-d03d3dc17c.mp3": "f99695736540",
+  "data/video/stem/brief-d073f9933c.mp3": "351182a6af48",
+  "data/video/stem/brief-d29b900112.mp3": "36075b0c3d3d",
+  "data/video/stem/brief-d3e95f8a49.mp3": "42f182d6148b",
+  "data/video/stem/brief-d4c17c8fa4.mp3": "2ad8610901d0",
+  "data/video/stem/brief-d57de41141.mp3": "c3175857826a",
+  "data/video/stem/brief-d89a06c0f0.mp3": "ea163109ec78",
+  "data/video/stem/brief-d8da3dd59a.mp3": "01ae7f92942d",
+  "data/video/stem/brief-d952fcf8aa.mp3": "1a77b43e2cac",
+  "data/video/stem/brief-d97a0f5263.mp3": "6d7a822a7b43",
+  "data/video/stem/brief-dae346ef08.mp3": "44a463215c4c",
+  "data/video/stem/brief-daf25819cb.mp3": "e2a7ab949b3f",
+  "data/video/stem/brief-db87e4621f.mp3": "3b9a40cb70d7",
+  "data/video/stem/brief-dc4213bf81.mp3": "7ea0a1ba1242",
+  "data/video/stem/brief-dd3e79eb11.mp3": "45249817d5c0",
+  "data/video/stem/brief-dd8002d02b.mp3": "67ffc282a05e",
+  "data/video/stem/brief-dd94e95ead.mp3": "f7904042473b",
+  "data/video/stem/brief-de89bc0ee6.mp3": "afbf0673d63d",
+  "data/video/stem/brief-e31d1bfad0.mp3": "91a5c9a396f5",
+  "data/video/stem/brief-e635fc04c6.mp3": "564347e4c611",
+  "data/video/stem/brief-e7ca4d0c7a.mp3": "321a5533aada",
+  "data/video/stem/brief-e9f7934a86.mp3": "3fb3009e8f72",
+  "data/video/stem/brief-eb8f8ba408.mp3": "db4c0e46f32e",
+  "data/video/stem/brief-ec0bddd9ab.mp3": "be9e3b6aac64",
+  "data/video/stem/brief-ed44236c49.mp3": "275f14b60922",
+  "data/video/stem/brief-f04edcf1eb.mp3": "1965ac88c273",
+  "data/video/stem/brief-f319cf0603.mp3": "c41e4cd3d763",
+  "data/video/stem/brief-f45d3606df.mp3": "55658ab93f76",
+  "data/video/stem/brief-f69caf2444.mp3": "0bcc000ef2d8",
+  "data/video/stem/brief-ff76b9c3d8.mp3": "062668f21b94",
+  "docs/screenshots/beheer-demo.png": "d546b26d10a7",
+  "docs/screenshots/besparen-nieuwe-stijl.png": "f8dff6ffb98c",
+  "docs/screenshots/deals-1280-donker.png": "9c7a7e422432",
+  "docs/screenshots/deals-1280.png": "cb699a6a9529",
+  "docs/screenshots/deals-390.png": "e48992da1568",
+  "docs/screenshots/deals-grafiek-390.png": "17f047bedf92",
+  "docs/screenshots/deals-grafiek-donker.png": "26c721403aa4",
+  "docs/screenshots/deals-grafiek.png": "aa4a7deabeff",
+  "docs/screenshots/deals-product-1280-donker.png": "42fcc1dc0b8a",
+  "docs/screenshots/deals-product-1280.png": "ca82d99eb177",
+  "docs/screenshots/deals-product-390.png": "8864ebd6e22e",
+  "docs/screenshots/deals-vluchten-1280-donker.png": "856befa746f7",
+  "docs/screenshots/deals-vluchten-1280.png": "5c58775e068c",
+  "docs/screenshots/deals-vluchten-390.png": "16c8b3658c3b",
+  "docs/screenshots/en-home.png": "c08368265a95",
+  "docs/screenshots/familie-uitlegvideo.png": "153f500581d7",
+  "docs/screenshots/privacy.png": "6368fb357a39",
+  "docs/screenshots/pro-aanmelden.png": "f817013bcfdd",
+  "docs/screenshots/pro-beveiliging.png": "586e84926a2e",
+  "docs/screenshots/uitlegvideo-familie-scenes.jpg": "badec3bd3781",
+  "docs/video-proef/20260929-1910-henk-intro/A-piper-256/beeld.jpg": "7d3ed6341890",
+  "docs/video-proef/20260929-1910-henk-intro/A-piper-256/contactblad.jpg": "7e8e427e104f",
+  "docs/video-proef/20260929-1910-henk-intro/A-piper-256/video.mp4": "b7c413553e9f",
+  "docs/video-proef/20260929-1910-henk-intro/B-chatterbox-256/beeld.jpg": "907344b2d129",
+  "docs/video-proef/20260929-1910-henk-intro/B-chatterbox-256/contactblad.jpg": "7b9237180546",
+  "docs/video-proef/20260929-1910-henk-intro/B-chatterbox-256/video.mp4": "19e59add1a0d",
+  "docs/video-proef/20260929-1910-henk-intro/C-chatterbox-512/beeld.jpg": "14e51b61828f",
+  "docs/video-proef/20260929-1910-henk-intro/C-chatterbox-512/contactblad.jpg": "956a58babc7b",
+  "docs/video-proef/20260929-1910-henk-intro/C-chatterbox-512/video.mp4": "9fc5fec73649",
+  "docs/video-proef/20260929-1910-henk-intro/D-chatterbox-512-gfpgan/beeld.jpg": "1fd3f2d8bfa3",
+  "docs/video-proef/20260929-1910-henk-intro/D-chatterbox-512-gfpgan/contactblad.jpg": "cf07ca295f16",
+  "docs/video-proef/20260929-1910-henk-intro/D-chatterbox-512-gfpgan/video.mp4": "291a51f5187d",
+  "docs/video-proef/20260929-1910-henk-intro/gezicht/henk.jpg": "489e092fad53",
+  "docs/video-proef/20260929-1910-henk-intro/gezicht/pogingen/henk-1-afgekeurd.jpg": "e633fbacdb9c",
+  "docs/video-proef/20260929-1910-henk-intro/gezicht/pogingen/henk-2-afgekeurd.jpg": "d9845985bc93",
+  "docs/video-proef/20260929-1910-henk-intro/gezicht/pogingen/henk-3-afgekeurd.jpg": "4bbc586519ea",
+  "docs/video-proef/20260929-1910-henk-intro/gezicht/pogingen/henk-4-ok.jpg": "20d39ea45945",
+  "public/beeld/betaaldagen-toeslagen-staand.jpg": "5d290e843bd2",
+  "public/beeld/betaaldagen-toeslagen-staand.webp": "aed2cf0ef261",
+  "public/beeld/betaaldagen-toeslagen.jpg": "4b5721a99397",
+  "public/beeld/betaaldagen-toeslagen.webp": "79a61a23b5fe",
+  "public/beeld/een-op-de-acht-mist-zorgtoeslag-staand.jpg": "af6ae49e264f",
+  "public/beeld/een-op-de-acht-mist-zorgtoeslag-staand.webp": "5eb7abc46ffd",
+  "public/beeld/een-op-de-acht-mist-zorgtoeslag.jpg": "dc168aa83d5e",
+  "public/beeld/een-op-de-acht-mist-zorgtoeslag.webp": "7b1f3cf18f1b",
+  "public/beeld/hoeveel-toeslag-per-inkomen-staand.jpg": "ebc4b08db387",
+  "public/beeld/hoeveel-toeslag-per-inkomen-staand.webp": "87a1747428ee",
+  "public/beeld/hoeveel-toeslag-per-inkomen.jpg": "a45aed31526b",
+  "public/beeld/hoeveel-toeslag-per-inkomen.webp": "652faa28ef05",
+  "public/beeld/toeslagen-gezin-voorbeelden-staand.jpg": "115a9fcda6ca",
+  "public/beeld/toeslagen-gezin-voorbeelden-staand.webp": "dc0878553df8",
+  "public/beeld/toeslagen-gezin-voorbeelden.jpg": "1cc316a875bf",
+  "public/beeld/toeslagen-gezin-voorbeelden.webp": "958b85d95fdb",
+  "public/beeld/wie-mist-het-vaakst-zorgtoeslag-staand.jpg": "77d0a5a66b46",
+  "public/beeld/wie-mist-het-vaakst-zorgtoeslag-staand.webp": "11f81bc63652",
+  "public/beeld/wie-mist-het-vaakst-zorgtoeslag.jpg": "45ec0f225a26",
+  "public/beeld/wie-mist-het-vaakst-zorgtoeslag.webp": "72231313375f",
+  "public/favicon.svg": "d2388ad7124d",
+  "public/fonts/figtree-latin-ext-wght-normal.woff2": "a8a112383ac0",
+  "public/fonts/figtree-latin-wght-normal.woff2": "05ce657de892",
+  "public/fonts/fraunces-latin-ext-soft-normal.woff2": "fdf25c112115",
+  "public/fonts/fraunces-latin-kop.woff2": "64f5062b45d6",
+  "public/fonts/fraunces-latin-soft-normal.woff2": "e6dbcecc0cc4",
+  "public/fonts/nunito-latin-ext-wght-normal.woff2": "14a9f78eebbc",
+  "public/fonts/nunito-latin-wght-normal.woff2": "3e909a160091",
+  "public/foto/alleenstaande-moeder-checkt-toeslagen-delen.jpg": "9e689a9919cc",
+  "public/foto/alleenstaande-moeder-checkt-toeslagen-klein.webp": "e162f076ca2e",
+  "public/foto/alleenstaande-moeder-checkt-toeslagen-midden.webp": "3e72c284e869",
+  "public/foto/alleenstaande-moeder-checkt-toeslagen-staand.jpg": "279a0e4d5163",
+  "public/foto/alleenstaande-moeder-checkt-toeslagen.webp": "cbc603ed1b42",
+  "public/foto/aow-stel-checkt-toeslagen-delen.jpg": "c44792b92792",
+  "public/foto/aow-stel-checkt-toeslagen-klein.webp": "4554b86aedde",
+  "public/foto/aow-stel-checkt-toeslagen-midden.webp": "8203b32340fa",
+  "public/foto/aow-stel-checkt-toeslagen-staand.jpg": "7b042a05355b",
+  "public/foto/aow-stel-checkt-toeslagen.webp": "f9890c7ae6a9",
+  "public/foto/bibliotheek-helpt-bezoeker-met-toeslagen-delen.jpg": "edd6173f9b24",
+  "public/foto/bibliotheek-helpt-bezoeker-met-toeslagen-klein.webp": "71dacd47f33e",
+  "public/foto/bibliotheek-helpt-bezoeker-met-toeslagen-midden.webp": "d267095bb9c8",
+  "public/foto/bibliotheek-helpt-bezoeker-met-toeslagen-staand.jpg": "f6d97dde8fe5",
+  "public/foto/bibliotheek-helpt-bezoeker-met-toeslagen.webp": "5f5a2c60a6be",
+  "public/foto/broers-delen-huis-toeslagpartner-delen.jpg": "2b1b0611abe1",
+  "public/foto/broers-delen-huis-toeslagpartner-klein.webp": "d73f664800fb",
+  "public/foto/broers-delen-huis-toeslagpartner-midden.webp": "97ea56290abe",
+  "public/foto/broers-delen-huis-toeslagpartner-staand.jpg": "829f89d5b872",
+  "public/foto/broers-delen-huis-toeslagpartner.webp": "bac1e0c378c9",
+  "public/foto/dochter-helpt-vader-ouders-en-zorg-delen.jpg": "800d50a9c536",
+  "public/foto/dochter-helpt-vader-ouders-en-zorg-klein.webp": "53bdce0254f1",
+  "public/foto/dochter-helpt-vader-ouders-en-zorg-midden.webp": "e0fd12da3976",
+  "public/foto/dochter-helpt-vader-ouders-en-zorg-staand.jpg": "5f9f623370cf",
+  "public/foto/dochter-helpt-vader-ouders-en-zorg.webp": "7f115f87f848",
+  "public/foto/dochter-op-bezoek-verpleeghuis-delen.jpg": "f2324c257c5d",
+  "public/foto/dochter-op-bezoek-verpleeghuis-klein.webp": "66788e4f8b49",
+  "public/foto/dochter-op-bezoek-verpleeghuis-midden.webp": "3532c568fa7f",
+  "public/foto/dochter-op-bezoek-verpleeghuis-staand.jpg": "c84d64c1c732",
+  "public/foto/dochter-op-bezoek-verpleeghuis.webp": "1ad7c3433966",
+  "public/foto/gezin-aan-tafel-startpagina-breed-klein.webp": "0b1a07dd30ea",
+  "public/foto/gezin-aan-tafel-startpagina-breed.webp": "e7e0590b764b",
+  "public/foto/gezin-aan-tafel-startpagina-delen.jpg": "21b789f0bbe4",
+  "public/foto/gezin-aan-tafel-startpagina-klein.webp": "6d83dff6bcae",
+  "public/foto/gezin-aan-tafel-startpagina-midden.webp": "eeed51ee4559",
+  "public/foto/gezin-aan-tafel-startpagina-staand.jpg": "c3a6c872c1bd",
+  "public/foto/gezin-aan-tafel-startpagina.webp": "851f6a781a6f",
+  "public/foto/gezin-bekijkt-toeslagen-aan-keukentafel-delen.jpg": "f8db61db75cc",
+  "public/foto/gezin-bekijkt-toeslagen-aan-keukentafel-klein.webp": "40ae277a5abf",
+  "public/foto/gezin-bekijkt-toeslagen-aan-keukentafel-midden.webp": "1d8b4803d868",
+  "public/foto/gezin-bekijkt-toeslagen-aan-keukentafel-staand.jpg": "8756df21df32",
+  "public/foto/gezin-bekijkt-toeslagen-aan-keukentafel.webp": "b59c2bd4f302",
+  "public/foto/gezin-online-internet-besparen-delen.jpg": "2d704e03d34f",
+  "public/foto/gezin-online-internet-besparen-klein.webp": "f50e648a17f1",
+  "public/foto/gezin-online-internet-besparen-midden.webp": "4ea8d57c3aec",
+  "public/foto/gezin-online-internet-besparen-staand.jpg": "91d31e721312",
+  "public/foto/gezin-online-internet-besparen.webp": "cd5c9dcc1666",
+  "public/foto/hulp-bij-hoge-energierekening-delen.jpg": "92c3f965eafe",
+  "public/foto/hulp-bij-hoge-energierekening-klein.webp": "481cf0df44e6",
+  "public/foto/hulp-bij-hoge-energierekening-midden.webp": "67d0c7aa90e6",
+  "public/foto/hulp-bij-hoge-energierekening-staand.jpg": "30a74d000f37",
+  "public/foto/hulp-bij-hoge-energierekening.webp": "3723211bfc0a",
+  "public/foto/hulpverlener-controleert-toeslagen-client-delen.jpg": "64fc2f2af38c",
+  "public/foto/hulpverlener-controleert-toeslagen-client-klein.webp": "c83845017b9a",
+  "public/foto/hulpverlener-controleert-toeslagen-client-midden.webp": "b51af09cdf7e",
+  "public/foto/hulpverlener-controleert-toeslagen-client-staand.jpg": "c0d09664c814",
+  "public/foto/hulpverlener-controleert-toeslagen-client.webp": "f4f27afdf7df",
+  "public/foto/huurder-zoekt-huurtoeslag-op-delen.jpg": "0537b76da6af",
+  "public/foto/huurder-zoekt-huurtoeslag-op-klein.webp": "df8a7a0cbf56",
+  "public/foto/huurder-zoekt-huurtoeslag-op-midden.webp": "bd06cd789db2",
+  "public/foto/huurder-zoekt-huurtoeslag-op-staand.jpg": "1e9745756321",
+  "public/foto/huurder-zoekt-huurtoeslag-op.webp": "c67fde78fc7e",
+  "public/foto/isolatie-zolder-subsidie-aanvragen-delen.jpg": "f801789f4926",
+  "public/foto/isolatie-zolder-subsidie-aanvragen-klein.webp": "05f9f7728077",
+  "public/foto/isolatie-zolder-subsidie-aanvragen-midden.webp": "1cfe486990c4",
+  "public/foto/isolatie-zolder-subsidie-aanvragen-staand.jpg": "7669b872e21d",
+  "public/foto/isolatie-zolder-subsidie-aanvragen.webp": "1e4034fe81e7",
+  "public/foto/jongeman-vraagt-belasting-terug-delen.jpg": "204c4fc5248d",
+  "public/foto/jongeman-vraagt-belasting-terug-klein.webp": "ba1608d8764b",
+  "public/foto/jongeman-vraagt-belasting-terug-midden.webp": "bb835156da15",
+  "public/foto/jongeman-vraagt-belasting-terug-staand.jpg": "eec96c3414f7",
+  "public/foto/jongeman-vraagt-belasting-terug.webp": "0c35de164539",
+  "public/foto/kleindochter-helpt-opa-toeslag-aanvragen-delen.jpg": "09f9d1b78c87",
+  "public/foto/kleindochter-helpt-opa-toeslag-aanvragen-klein.webp": "8ee2810b853c",
+  "public/foto/kleindochter-helpt-opa-toeslag-aanvragen-midden.webp": "70345b6cb43e",
+  "public/foto/kleindochter-helpt-opa-toeslag-aanvragen-staand.jpg": "8c3ad43f23aa",
+  "public/foto/kleindochter-helpt-opa-toeslag-aanvragen.webp": "f7d47684ae46",
+  "public/foto/man-berekent-zorgtoeslag-aan-ontbijt-delen.jpg": "60822151f157",
+  "public/foto/man-berekent-zorgtoeslag-aan-ontbijt-klein.webp": "ec9f55cbb6fa",
+  "public/foto/man-berekent-zorgtoeslag-aan-ontbijt-midden.webp": "20032c54a8c6",
+  "public/foto/man-berekent-zorgtoeslag-aan-ontbijt-staand.jpg": "afa772fd9525",
+  "public/foto/man-berekent-zorgtoeslag-aan-ontbijt.webp": "3d85a511d471",
+  "public/foto/man-leest-brief-van-toeslagen-delen.jpg": "97628f790fcd",
+  "public/foto/man-leest-brief-van-toeslagen-klein.webp": "da1c57549632",
+  "public/foto/man-leest-brief-van-toeslagen-midden.webp": "abcd04dc9b14",
+  "public/foto/man-leest-brief-van-toeslagen-staand.jpg": "4c074712faba",
+  "public/foto/man-leest-brief-van-toeslagen.webp": "a62222835eea",
+  "public/foto/man-vergelijkt-zorgverzekering-delen.jpg": "4fc8b2c33a1c",
+  "public/foto/man-vergelijkt-zorgverzekering-klein.webp": "014b493a6aca",
+  "public/foto/man-vergelijkt-zorgverzekering-midden.webp": "7ab689c5a790",
+  "public/foto/man-vergelijkt-zorgverzekering-staand.jpg": "e253f48e526b",
+  "public/foto/man-vergelijkt-zorgverzekering.webp": "e7bef99602be",
+  "public/foto/moeder-berekent-kindgebonden-budget-delen.jpg": "c9688c73e834",
+  "public/foto/moeder-berekent-kindgebonden-budget-klein.webp": "33126c0bac3f",
+  "public/foto/moeder-berekent-kindgebonden-budget-midden.webp": "b6a70441264c",
+  "public/foto/moeder-berekent-kindgebonden-budget-staand.jpg": "e634234879fe",
+  "public/foto/moeder-berekent-kindgebonden-budget.webp": "b3ce06e97ce6",
+  "public/foto/moeder-en-dochter-na-overlijden-partner-delen.jpg": "ed90d21b22e3",
+  "public/foto/moeder-en-dochter-na-overlijden-partner-klein.webp": "a9c957f054dc",
+  "public/foto/moeder-en-dochter-na-overlijden-partner-midden.webp": "f1dcfe615973",
+  "public/foto/moeder-en-dochter-na-overlijden-partner-staand.jpg": "a65c4a376acc",
+  "public/foto/moeder-en-dochter-na-overlijden-partner.webp": "3b8b30b51aed",
+  "public/foto/moeder-en-dochter-voetbal-gemeente-regeling-delen.jpg": "dbd16c53c54b",
+  "public/foto/moeder-en-dochter-voetbal-gemeente-regeling-klein.webp": "b5a2c929b46d",
+  "public/foto/moeder-en-dochter-voetbal-gemeente-regeling-midden.webp": "58c6cab66705",
+  "public/foto/moeder-en-dochter-voetbal-gemeente-regeling-staand.jpg": "39c392b9d8a3",
+  "public/foto/moeder-en-dochter-voetbal-gemeente-regeling.webp": "a7e973e875c0",
+  "public/foto/ouders-met-baby-kinderbijslag-delen.jpg": "3b2091743a5f",
+  "public/foto/ouders-met-baby-kinderbijslag-klein.webp": "78f986d0ebb4",
+  "public/foto/ouders-met-baby-kinderbijslag-midden.webp": "e3e39594f37d",
+  "public/foto/ouders-met-baby-kinderbijslag-staand.jpg": "9419e0a7799a",
+  "public/foto/ouders-met-baby-kinderbijslag.webp": "369d37b7ce15",
+  "public/foto/stel-controleert-warmterekening-delen.jpg": "510cd10d264a",
+  "public/foto/stel-controleert-warmterekening-klein.webp": "c9cace6cca18",
+  "public/foto/stel-controleert-warmterekening-midden.webp": "e8bb9f8201aa",
+  "public/foto/stel-controleert-warmterekening-staand.jpg": "3ff56b488c0d",
+  "public/foto/stel-controleert-warmterekening.webp": "150a3e8fcb9e",
+  "public/foto/stel-gaat-samenwonen-toeslagen-delen.jpg": "bfcdc95b16b8",
+  "public/foto/stel-gaat-samenwonen-toeslagen-klein.webp": "86cffd6de439",
+  "public/foto/stel-gaat-samenwonen-toeslagen-midden.webp": "ab544a9cad7d",
+  "public/foto/stel-gaat-samenwonen-toeslagen-staand.jpg": "72089f0b19d7",
+  "public/foto/stel-gaat-samenwonen-toeslagen.webp": "aa348af3346d",
+  "public/foto/stel-met-zonnepanelen-einde-salderen-delen.jpg": "c50bcf85b1b8",
+  "public/foto/stel-met-zonnepanelen-einde-salderen-klein.webp": "530d07d728cc",
+  "public/foto/stel-met-zonnepanelen-einde-salderen-midden.webp": "824b30682fbd",
+  "public/foto/stel-met-zonnepanelen-einde-salderen-staand.jpg": "90338c2f064d",
+  "public/foto/stel-met-zonnepanelen-einde-salderen.webp": "c7469f2f884b",
+  "public/foto/stel-vergelijkt-vaste-lasten-delen.jpg": "cc469df82ec7",
+  "public/foto/stel-vergelijkt-vaste-lasten-klein.webp": "9a510a2c5bf7",
+  "public/foto/stel-vergelijkt-vaste-lasten-midden.webp": "e62e548f4af5",
+  "public/foto/stel-vergelijkt-vaste-lasten-staand.jpg": "a912610860cb",
+  "public/foto/stel-vergelijkt-vaste-lasten.webp": "5da214707d96",
+  "public/foto/student-regelt-zorgtoeslag-delen.jpg": "7e7bda9ac70f",
+  "public/foto/student-regelt-zorgtoeslag-klein.webp": "7379f2cbd689",
+  "public/foto/student-regelt-zorgtoeslag-midden.webp": "ccf58d27fd6f",
+  "public/foto/student-regelt-zorgtoeslag-staand.jpg": "2e1c63e4da46",
+  "public/foto/student-regelt-zorgtoeslag.webp": "c0de3fda465a",
+  "public/foto/thuishulp-wmo-eigen-bijdrage-delen.jpg": "2193dff0164b",
+  "public/foto/thuishulp-wmo-eigen-bijdrage-klein.webp": "456920d271ea",
+  "public/foto/thuishulp-wmo-eigen-bijdrage-midden.webp": "2fc0c36ea289",
+  "public/foto/thuishulp-wmo-eigen-bijdrage-staand.jpg": "f10980ee6852",
+  "public/foto/thuishulp-wmo-eigen-bijdrage.webp": "2e2d6e42d5aa",
+  "public/foto/vader-brengt-kind-naar-opvang-delen.jpg": "027ba91687a4",
+  "public/foto/vader-brengt-kind-naar-opvang-klein.webp": "442151661856",
+  "public/foto/vader-brengt-kind-naar-opvang-midden.webp": "a7a8ddf2b42d",
+  "public/foto/vader-brengt-kind-naar-opvang-staand.jpg": "58b12a0bb20d",
+  "public/foto/vader-brengt-kind-naar-opvang.webp": "d86c8210cfc9",
+  "public/foto/vader-en-dochter-na-uit-elkaar-gaan-delen.jpg": "a7b556b73625",
+  "public/foto/vader-en-dochter-na-uit-elkaar-gaan-klein.webp": "cc204c61f6e3",
+  "public/foto/vader-en-dochter-na-uit-elkaar-gaan-midden.webp": "e79965d8f721",
+  "public/foto/vader-en-dochter-na-uit-elkaar-gaan-staand.jpg": "eededbe9e274",
+  "public/foto/vader-en-dochter-na-uit-elkaar-gaan.webp": "90ed11cb5ade",
+  "public/foto/vrienden-dragen-verhuisdoos-delen.jpg": "5e76cdd09a47",
+  "public/foto/vrienden-dragen-verhuisdoos-klein.webp": "ed798dd82da1",
+  "public/foto/vrienden-dragen-verhuisdoos-midden.webp": "58ccc39bc493",
+  "public/foto/vrienden-dragen-verhuisdoos-staand.jpg": "70ae673f2e94",
+  "public/foto/vrienden-dragen-verhuisdoos.webp": "1dd8c6f156d2",
+  "public/foto/vrouw-bekijkt-post-toeslagen-mislopen-delen.jpg": "512631bf793b",
+  "public/foto/vrouw-bekijkt-post-toeslagen-mislopen-klein.webp": "42328d6c5e19",
+  "public/foto/vrouw-bekijkt-post-toeslagen-mislopen-midden.webp": "4a6c991c0c72",
+  "public/foto/vrouw-bekijkt-post-toeslagen-mislopen-staand.jpg": "b768effec68d",
+  "public/foto/vrouw-bekijkt-post-toeslagen-mislopen.webp": "0512cad62c7b",
+  "public/foto/vrouw-laadt-auto-thuis-vergoeding-delen.jpg": "8c39b82ed247",
+  "public/foto/vrouw-laadt-auto-thuis-vergoeding-klein.webp": "d63e6665e9b0",
+  "public/foto/vrouw-laadt-auto-thuis-vergoeding-midden.webp": "2b78b1aac19e",
+  "public/foto/vrouw-laadt-auto-thuis-vergoeding-staand.jpg": "b0d289a9edfa",
+  "public/foto/vrouw-laadt-auto-thuis-vergoeding.webp": "4e1761384a2b",
+  "public/foto/vrouw-ontdekt-toeslagen-op-telefoon-delen.jpg": "b7709b928756",
+  "public/foto/vrouw-ontdekt-toeslagen-op-telefoon-klein.webp": "770704960006",
+  "public/foto/vrouw-ontdekt-toeslagen-op-telefoon-midden.webp": "06b66d478325",
+  "public/foto/vrouw-ontdekt-toeslagen-op-telefoon-staand.jpg": "9f4d5b2d7d51",
+  "public/foto/vrouw-ontdekt-toeslagen-op-telefoon.webp": "9d3181cec461",
+  "public/foto/vrouw-plakt-tochtstrip-energie-besparen-delen.jpg": "2522b054a4d2",
+  "public/foto/vrouw-plakt-tochtstrip-energie-besparen-klein.webp": "7c7b30bb75c4",
+  "public/foto/vrouw-plakt-tochtstrip-energie-besparen-midden.webp": "10e0d82bff14",
+  "public/foto/vrouw-plakt-tochtstrip-energie-besparen-staand.jpg": "93a05fdebc69",
+  "public/foto/vrouw-plakt-tochtstrip-energie-besparen.webp": "602b32cd6829",
+  "public/foto/vrouw-voorkomt-toeslag-terugbetalen-delen.jpg": "11d1290049bc",
+  "public/foto/vrouw-voorkomt-toeslag-terugbetalen-klein.webp": "29fb93ed0703",
+  "public/foto/vrouw-voorkomt-toeslag-terugbetalen-midden.webp": "b689ea1e1736",
+  "public/foto/vrouw-voorkomt-toeslag-terugbetalen-staand.jpg": "dea256ce6723",
+  "public/foto/vrouw-voorkomt-toeslag-terugbetalen.webp": "52a94249cfa4",
+  "public/foto/werkende-moeder-fiets-combinatiekorting-delen.jpg": "af6c8e76befb",
+  "public/foto/werkende-moeder-fiets-combinatiekorting-klein.webp": "f1612f715e51",
+  "public/foto/werkende-moeder-fiets-combinatiekorting-midden.webp": "31255ed97352",
+  "public/foto/werkende-moeder-fiets-combinatiekorting-staand.jpg": "57b7fd73a89b",
+  "public/foto/werkende-moeder-fiets-combinatiekorting.webp": "4a1ca73150d0",
+  "public/foto/werkende-ouder-bekijkt-loonstrook-delen.jpg": "000b4190c11b",
+  "public/foto/werkende-ouder-bekijkt-loonstrook-klein.webp": "4b8357acfc8f",
+  "public/foto/werkende-ouder-bekijkt-loonstrook-midden.webp": "d8bc913dc92f",
+  "public/foto/werkende-ouder-bekijkt-loonstrook-staand.jpg": "ceae22f99475",
+  "public/foto/werkende-ouder-bekijkt-loonstrook.webp": "22a537dfaa06",
+  "public/foto/wisselende-uren-toeslag-checken-delen.jpg": "e70346b7417f",
+  "public/foto/wisselende-uren-toeslag-checken-klein.webp": "dc1eb8d4e54b",
+  "public/foto/wisselende-uren-toeslag-checken-midden.webp": "652379e3079e",
+  "public/foto/wisselende-uren-toeslag-checken-staand.jpg": "b258bebb9929",
+  "public/foto/wisselende-uren-toeslag-checken.webp": "72416dc793a1",
+  "public/foto/zoon-helpt-moeder-met-brief-toeslagen-delen.jpg": "a3455e11ea3f",
+  "public/foto/zoon-helpt-moeder-met-brief-toeslagen-klein.webp": "df04d21f9a58",
+  "public/foto/zoon-helpt-moeder-met-brief-toeslagen-midden.webp": "dcb6221ff8dc",
+  "public/foto/zoon-helpt-moeder-met-brief-toeslagen-staand.jpg": "5f9a35ff9a2b",
+  "public/foto/zoon-helpt-moeder-met-brief-toeslagen.webp": "c3762d741d06",
+  "public/foto/zoon-regelt-administratie-van-moeder-delen.jpg": "f514961d4126",
+  "public/foto/zoon-regelt-administratie-van-moeder-klein.webp": "a8f18c6c8484",
+  "public/foto/zoon-regelt-administratie-van-moeder-midden.webp": "349f5bb6b1d5",
+  "public/foto/zoon-regelt-administratie-van-moeder-staand.jpg": "d4e4b4bc92ab",
+  "public/foto/zoon-regelt-administratie-van-moeder.webp": "d80b8c18eaf1",
+  "public/foto/zzp-er-doet-administratie-delen.jpg": "2837b8068305",
+  "public/foto/zzp-er-doet-administratie-klein.webp": "7edb50d8c88a",
+  "public/foto/zzp-er-doet-administratie-midden.webp": "bdeb1a8fd2d4",
+  "public/foto/zzp-er-doet-administratie-staand.jpg": "a1831c426fb1",
+  "public/foto/zzp-er-doet-administratie.webp": "eabb185ccc86",
+  "public/img/helder.svg": "be7fc1cffab2",
+  "public/img/iconen.svg": "12683f207625",
+  "public/og-besparen.png": "b4eb40f48021",
+  "public/og-familie.png": "9235c387ce8a",
+  "public/og-pro.png": "62d31f144983",
+  "public/og.png": "f3cafce42522",
+  "public/stem/0105874dd66d.mp3": "c4409c9d326f",
+  "public/stem/012fddbc87c2.mp3": "607e0555763d",
+  "public/stem/033744aeb760.mp3": "e70ab89fc7d6",
+  "public/stem/036be9a5a513.mp3": "11f9b1a90421",
+  "public/stem/04931b412524.mp3": "67ffc282a05e",
+  "public/stem/088770cd3fd7.mp3": "36e2cd7654c1",
+  "public/stem/0f40fb1bb8b6.mp3": "0ccd3e7e2c0f",
+  "public/stem/1124519b8c5d.mp3": "01ae7f92942d",
+  "public/stem/13cfa7d40f15.mp3": "0f4ddc307d2c",
+  "public/stem/1596eadd35a1.mp3": "4b2a04e50dad",
+  "public/stem/169a92666562.mp3": "be9e3b6aac64",
+  "public/stem/16a9a4370b61.mp3": "362d540e5cbb",
+  "public/stem/1715caeb90f7.mp3": "db4c0e46f32e",
+  "public/stem/1a326b664ef0.mp3": "829a5e699dcc",
+  "public/stem/1c002a995515.mp3": "5ddcfe4103f7",
+  "public/stem/1cecd11fbb40.mp3": "edc62f7593df",
+  "public/stem/1d51b9fa8885.mp3": "35cdb064d750",
+  "public/stem/233062a0738e.mp3": "b5819aed59e3",
+  "public/stem/249be81dd05a.mp3": "91a5c9a396f5",
+  "public/stem/2615a257d307.mp3": "4edaff6ff4f7",
+  "public/stem/2693cff47ca4.mp3": "1a77b43e2cac",
+  "public/stem/269febe24d54.mp3": "f485e866bbf4",
+  "public/stem/26cdf527d7f9.mp3": "f9de2307072b",
+  "public/stem/27afcadea943.mp3": "6579c1a68a14",
+  "public/stem/29829b080a82.mp3": "b42076653b7c",
+  "public/stem/2a761e87223a.mp3": "8948a2572d58",
+  "public/stem/2b562c20c771.mp3": "4ad500b4a813",
+  "public/stem/2f575fb68ba0.mp3": "60afadec2a75",
+  "public/stem/2f8f103f28c7.mp3": "7a0012180368",
+  "public/stem/3268390d682b.mp3": "7b7830acf21e",
+  "public/stem/34cb5e3c5d58.mp3": "cb1288b473c8",
+  "public/stem/3552a8d12012.mp3": "e8b8397d427d",
+  "public/stem/3679d8eb1dd3.mp3": "10dd699eb467",
+  "public/stem/37a368224cdd.mp3": "db70c0c8332d",
+  "public/stem/37e810924dcb.mp3": "289d9111a754",
+  "public/stem/389d3139cf8d.mp3": "7342ac505702",
+  "public/stem/3941445055dd.mp3": "d408c9e7059e",
+  "public/stem/3ad58a157e66.mp3": "0bcc000ef2d8",
+  "public/stem/3b9cd9e90444.mp3": "a82678271422",
+  "public/stem/3f4863532a82.mp3": "2c77c7fb1e9a",
+  "public/stem/43383e28f459.mp3": "10558fea1336",
+  "public/stem/436a16155ad6.mp3": "cfc061616f3b",
+  "public/stem/45fa4c15bc22.mp3": "52c4c2b39ac4",
+  "public/stem/46b77ddde268.mp3": "275f14b60922",
+  "public/stem/47aa1fce04da.mp3": "4ec63f240f75",
+  "public/stem/4c8c34e92815.mp3": "c41e4cd3d763",
+  "public/stem/5148f3ee33c6.mp3": "35cc984b19fa",
+  "public/stem/514fa45339a7.mp3": "a1217e5fd24a",
+  "public/stem/5170bd4f0a42.mp3": "062668f21b94",
+  "public/stem/52052e15bdd1.mp3": "c99c8529c722",
+  "public/stem/52b4acf4e424.mp3": "7ea0a1ba1242",
+  "public/stem/5f623e363fcd.mp3": "4ef4d0b94187",
+  "public/stem/5f91913f4474.mp3": "6770f413a318",
+  "public/stem/626d00836c46.mp3": "2109f1d8d6c0",
+  "public/stem/647cae8b4199.mp3": "6dd0bff54957",
+  "public/stem/65d5fa56f170.mp3": "c5b1b1545fef",
+  "public/stem/680b6215cbf1.mp3": "524179f310ce",
+  "public/stem/6b5e62addeb9.mp3": "8bebc3c6c258",
+  "public/stem/6bc0a6e12208.mp3": "a2cdb8841a19",
+  "public/stem/6c11bd7b4472.mp3": "e2a7ab949b3f",
+  "public/stem/6d338a477a05.mp3": "b0b044b5ebfc",
+  "public/stem/6f60a4895950.mp3": "564347e4c611",
+  "public/stem/7196ccb4fd36.mp3": "a085bff1e708",
+  "public/stem/720534da17ed.mp3": "947970b710aa",
+  "public/stem/72667b1bddd4.mp3": "afbf0673d63d",
+  "public/stem/745565351a6d.mp3": "ea163109ec78",
+  "public/stem/7788d49b8561.mp3": "de5397065d96",
+  "public/stem/786351e56e30.mp3": "3fc90c65cfec",
+  "public/stem/7ee1d6bf902b.mp3": "351182a6af48",
+  "public/stem/7eef06901744.mp3": "63481251a845",
+  "public/stem/80adab3b5e1d.mp3": "0f459138dcf4",
+  "public/stem/81d5ab48cfac.mp3": "d4d32b841b3e",
+  "public/stem/8337543eeebf.mp3": "997cb7aaffbb",
+  "public/stem/86739f51bed0.mp3": "a9f07d68f95a",
+  "public/stem/8a622794edb1.mp3": "f90eaafecabf",
+  "public/stem/8b17fa504fba.mp3": "43f36efa7fbf",
+  "public/stem/8c20be0b918b.mp3": "00fcf21121cb",
+  "public/stem/8d49fe0919f2.mp3": "9a44c5552480",
+  "public/stem/8dd2a453d614.mp3": "42f182d6148b",
+  "public/stem/8e3a3b19bd6a.mp3": "0b6fbfb9705d",
+  "public/stem/90d01ffdfbcb.mp3": "7c4c1117f87f",
+  "public/stem/92c3bf7b2cac.mp3": "00ab84194034",
+  "public/stem/92ff7dcda1f7.mp3": "c33d69115ee3",
+  "public/stem/98273fe7709c.mp3": "55658ab93f76",
+  "public/stem/98bb3444ad45.mp3": "39459406a883",
+  "public/stem/9c5a3ab157bb.mp3": "5416f18f90de",
+  "public/stem/9daad1a8c764.mp3": "8cda0a3e9741",
+  "public/stem/a2281e4bb5ba.mp3": "68536261537f",
+  "public/stem/a6f5edcfa481.mp3": "3b9a40cb70d7",
+  "public/stem/a8129fe0f10c.mp3": "36ef704a227e",
+  "public/stem/ac27db606452.mp3": "0c254ca06a13",
+  "public/stem/ad75ac168a73.mp3": "30c0f97afa6b",
+  "public/stem/add5318e57fd.mp3": "e27ec73f12c2",
+  "public/stem/aeefd2558944.mp3": "23985447004d",
+  "public/stem/b0951a6d9ea6.mp3": "e7887f8ae346",
+  "public/stem/b0bd829b901e.mp3": "f7904042473b",
+  "public/stem/b11970e2d5b3.mp3": "c3175857826a",
+  "public/stem/b3609b9184f9.mp3": "722cbefbb937",
+  "public/stem/b3f0431db3bf.mp3": "b47174be70ba",
+  "public/stem/b703a9f5f35e.mp3": "7f3fd1ae0669",
+  "public/stem/b7accd93dff7.mp3": "380d4af21f9b",
+  "public/stem/ba2f60ea66d8.mp3": "45249817d5c0",
+  "public/stem/ba8af23e4ac8.mp3": "71efe0f46a04",
+  "public/stem/bd9ba3c6d215.mp3": "3ff992ccd7fe",
+  "public/stem/be750f24c8f1.mp3": "1cc676bd2799",
+  "public/stem/be77094b038d.mp3": "3b9f24dd52cc",
+  "public/stem/bed4978b56c4.mp3": "436a0becee04",
+  "public/stem/bed557f83052.mp3": "cb0025237666",
+  "public/stem/c165bb15d94a.mp3": "5bc6f25cb664",
+  "public/stem/c1c6d9804293.mp3": "0caa90788bdd",
+  "public/stem/c3be7bae107c.mp3": "98e7c810df8e",
+  "public/stem/c49990da2341.mp3": "eb4a15489841",
+  "public/stem/c532765403d8.mp3": "a2c3af241a36",
+  "public/stem/c61532c03549.mp3": "aa7496e8fdc1",
+  "public/stem/c94871bf9681.mp3": "5b8aa6bac8dd",
+  "public/stem/cb0bd9b714f6.mp3": "c90161ca138d",
+  "public/stem/cec3c9e1bac0.mp3": "d551ff4f0066",
+  "public/stem/d160e350a418.mp3": "c5b103bdc205",
+  "public/stem/d65271e29ce0.mp3": "36075b0c3d3d",
+  "public/stem/d997affb0914.mp3": "c9c4c31ea181",
+  "public/stem/dae44bb416e4.mp3": "7049f3d21f99",
+  "public/stem/dc26ee4699d0.mp3": "d1c8b5e1528c",
+  "public/stem/dfc14b08bfad.mp3": "82211673648d",
+  "public/stem/e008d79cab1c.mp3": "a0bbd6d9aa99",
+  "public/stem/e040075747b2.mp3": "321a5533aada",
+  "public/stem/e2aeae200eb2.mp3": "15d4cc4f9efd",
+  "public/stem/e329c756cdd0.mp3": "44a463215c4c",
+  "public/stem/e4d78f3e9c58.mp3": "94be10500c57",
+  "public/stem/e5af04e31305.mp3": "67a9bee4d895",
+  "public/stem/e5b836fb214b.mp3": "2597d82769ab",
+  "public/stem/e6771f7b0542.mp3": "6c7c811dc119",
+  "public/stem/e74fa539e450.mp3": "f99695736540",
+  "public/stem/e7d3d233d088.mp3": "4a0ab65ab0c1",
+  "public/stem/e8f192c6a7c8.mp3": "6d7a822a7b43",
+  "public/stem/e9a7267d0dc3.mp3": "3fb3009e8f72",
+  "public/stem/ea1bc77adade.mp3": "da36e8fc54ef",
+  "public/stem/ee0cd7277917.mp3": "b50723651d66",
+  "public/stem/f0d78aa752d7.mp3": "2d0ca5e41af3",
+  "public/stem/f3d8a52ac10b.mp3": "2ad8610901d0",
+  "public/stem/f57b393c597f.mp3": "3edcca132a8a",
+  "public/stem/f7ce918ff46f.mp3": "0d5097823adf",
+  "public/stem/f80dbcc58c8e.mp3": "952ed45953d0",
+  "public/stem/f90d4ee83595.mp3": "851609d3c8f2",
+  "public/stem/f9a693fabb2c.mp3": "1965ac88c273",
+  "public/stem/f9b1a52156a4.mp3": "6a8820dffca5",
+  "public/stem/f9e5a1ef1760.mp3": "7eb096e80312",
+  "public/stem/fe0a7e6fe02c.mp3": "89db33beec32",
+  "public/video/gezichten/henk.jpg": "44c0ca495638",
+  "public/video/gezichten/sanne.jpg": "8d0eddd8cbea",
+  "public/video/henk/aanvragen.mp4": "3b20d0822a09",
+  "public/video/henk/huurtoeslag.mp4": "26c5cbd744ee",
+  "public/video/henk/intro.mp4": "a8b5072aa3b0",
+  "public/video/henk/ja.mp4": "9e64647d8e86",
+  "public/video/henk/kinderbijslag.mp4": "f923aba26a7d",
+  "public/video/henk/kinderopvangtoeslag.mp4": "200226db7c3f",
+  "public/video/henk/kindgebondenBudget.mp4": "40e30de8ebe1",
+  "public/video/henk/nee.mp4": "de246a481c5a",
+  "public/video/henk/tip.mp4": "726c10ca8fa9",
+  "public/video/henk/zorgtoeslag.mp4": "5df1e25685a1",
+  "public/video/henk/zzpBij.mp4": "bc1b7a19b00b",
+  "public/video/henk/zzpGoed.mp4": "a007856ff6a4",
+  "public/video/henk/zzpTerug.mp4": "4f10e9c172c2",
+  "public/video/sanne/aanvragen.mp4": "a78d1139bc71",
+  "public/video/sanne/huurtoeslag.mp4": "4cecb623e0a7",
+  "public/video/sanne/intro.mp4": "ee6c12d05a83",
+  "public/video/sanne/ja.mp4": "300d0fc05921",
+  "public/video/sanne/kinderbijslag.mp4": "c0969509633a",
+  "public/video/sanne/kinderopvangtoeslag.mp4": "1f6f22a07ed1",
+  "public/video/sanne/kindgebondenBudget.mp4": "f9c244031d6b",
+  "public/video/sanne/nee.mp4": "3f9a6fa1c0c6",
+  "public/video/sanne/tip.mp4": "89e4ebde106d",
+  "public/video/sanne/zorgtoeslag.mp4": "9d5021150c52",
+  "public/video/sanne/zzpBij.mp4": "ea4608c50743",
+  "public/video/sanne/zzpGoed.mp4": "586e82c68ca8",
+  "public/video/sanne/zzpTerug.mp4": "32f826f44480",
+  "public/video/uitleg/na-overlijden-verticaal.jpg": "c38e0826628a",
+  "public/video/uitleg/na-overlijden-verticaal.mp4": "2bca339dfdce",
+  "public/video/uitleg/na-overlijden.jpg": "68cd7bc79e05",
+  "public/video/uitleg/na-overlijden.mp4": "ca4994840f39",
+  "public/video/uitleg/na-overlijden.vtt": "b0f1c0fc98d7",
+  "public/video/uitleg/na-overlijden.webp": "3d480e0d753f",
+  "public/video/uitleg/pro-verticaal.jpg": "006b2d83490d",
+  "public/video/uitleg/pro-verticaal.mp4": "07406165c6e9",
+  "public/video/uitleg/pro.jpg": "eec5d7c4ad02",
+  "public/video/uitleg/pro.mp4": "9ba1dad5318a",
+  "public/video/uitleg/pro.vtt": "77d8ddbba8c1",
+  "public/video/uitleg/pro.webp": "bd375f2ea636",
+  "public/video/uitleg/toeslagen-verticaal.jpg": "4b3278f56abd",
+  "public/video/uitleg/toeslagen-verticaal.mp4": "4fed34cabf7c",
+  "public/video/uitleg/toeslagen.jpg": "fca558e1f7c6",
+  "public/video/uitleg/toeslagen.mp4": "fd3368ed54e6",
+  "public/video/uitleg/toeslagen.vtt": "4d1ad0adbd36",
+  "public/video/uitleg/toeslagen.webp": "eebe9fc245aa",
+  "public/video/uitleg/verpleeghuis-verticaal.jpg": "17a95157ee5c",
+  "public/video/uitleg/verpleeghuis-verticaal.mp4": "e206a12bc90b",
+  "public/video/uitleg/verpleeghuis.jpg": "9d01be548dd7",
+  "public/video/uitleg/verpleeghuis.mp4": "f289b433ba77",
+  "public/video/uitleg/verpleeghuis.vtt": "0a2048abc7a3",
+  "public/video/uitleg/verpleeghuis.webp": "d2757beca7c9",
+  "public/video/uitleg/zorgtoeslag-verticaal.jpg": "c4353a85972f",
+  "public/video/uitleg/zorgtoeslag-verticaal.mp4": "b74e2aff222b",
+  "public/video/uitleg/zorgtoeslag.jpg": "bc788fe37c6b",
+  "public/video/uitleg/zorgtoeslag.mp4": "2050acf03228",
+  "public/video/uitleg/zorgtoeslag.vtt": "9933cb89ab87",
+  "public/video/uitleg/zorgtoeslag.webp": "23de9daa0997",
+  "public/video/uitleg/zzp-verticaal.jpg": "3634bdd7e6c8",
+  "public/video/uitleg/zzp-verticaal.mp4": "15d780f73407",
+  "public/video/uitleg/zzp.jpg": "27beb7c92cf6",
+  "public/video/uitleg/zzp.mp4": "39bb99ea20fc",
+  "public/video/uitleg/zzp.vtt": "1dd9f32c1638",
+  "public/video/uitleg/zzp.webp": "81f88f58dd19",
+  "test/fixtures/brieffotos/foto-cjib-gewoon.jpg": "90b4c5adef64",
+  "test/fixtures/brieffotos/foto-cjib-slecht.jpg": "5a0694f138c7",
+  "test/fixtures/brieffotos/foto-gemeente-gewoon.jpg": "df612ac53b0d",
+  "test/fixtures/clip.webm": "6fc6aae3419c"
+ }
+}

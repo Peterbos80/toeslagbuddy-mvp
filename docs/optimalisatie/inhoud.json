@@ -1,0 +1,440 @@
+{
+ "onderdeel": "inhoud: bedragen, grenzen en rekenregels",
+ "items": [
+  {
+   "id": "INH-01",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "huurtoeslag",
+   "probleem": "De vermogensgrens werd met het aantal volwassenen vermenigvuldigd. Met € 60.000 en een huisgenoot zei de rekenhulp ten onrechte dat je huurtoeslag krijgt.",
+   "oplossing": "Grens per persoon; alleen toeslagpartners tellen op. Waarschuwing bij een huisgenoot. Weten we niet of er een toeslagpartner is, dan staat bij de uitkomst wanneer die anders is.",
+   "bestanden": [
+    "src/calc/toeslagen.js",
+    "public/js/app.js",
+    "src/calc/pro.js",
+    "src/calc/radar.js",
+    "src/calc/samen.js",
+    "src/calc/vraagbaak.js",
+    "src/i18n/nl.js",
+    "src/i18n/en.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Alleen met huisgenoot en € 60.000 geeft geen recht; partners samen tot het dubbele wel.",
+   "tests": "test/feiten-toeslagen.test.js, test/e2e/huurtoeslag-vermogen.e2e.js",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-02",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "toeslagpartner",
+   "probleem": "Twee formulieren zeiden dat samenwonen op een adres genoeg is om toeslagpartner te zijn. Dat klopt niet en sprak /toeslagpartner/ tegen.",
+   "oplossing": "Hint noemt nu wat er bij moet komen: samenlevingscontract, kind of koopwoning samen, of partnerpensioen.",
+   "bestanden": [
+    "src/i18n/nl.js",
+    "src/i18n/en.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Hints in beide talen gelijk aan de officiële regel.",
+   "tests": "test/feiten-toeslagen.test.js",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-03",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "kinderopvangtoeslag",
+   "probleem": "2026 werd benaderd met 5 punten uit de tabel.",
+   "oplossing": "Volledige officiële tabel van 69 klassen.",
+   "bestanden": [
+    "src/calc/params.js",
+    "src/calc/toeslagen.js",
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Percentages gelijk aan de tabel.",
+   "tests": "test/feiten-toeslagen.test.js",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-04",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "zzp en snelcheck",
+   "probleem": "Toeslagbewaker en snelcheck rekenden altijd met 2026, ook in 2027.",
+   "oplossing": "Toeslagbewaker rekent met het lopende jaar en de zelfstandigenaftrek van dat jaar; snelcheck met het nieuwste jaar.",
+   "bestanden": [
+    "src/calc/zzp.js",
+    "src/calc/snelcheck-motor.js",
+    "src/calc/params.js",
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Uitkomst volgt het jaar.",
+   "tests": "test/feiten-toeslagen.test.js, test/pro-zzp.test.js, test/snelcheck.test.js",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-05",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "zorgtoeslag",
+   "probleem": "Hoogste inkomen 2027 stond op drie manieren op de site (€ 43.000, € 54.000, € 54.300).",
+   "oplossing": "Overal het officiële bedrag: € 43.017 en € 54.290.",
+   "bestanden": [
+    "src/calc/params.js",
+    "src/site/tabellen.js",
+    "src/site/pages.js",
+    "src/site/pages-en.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een bedrag op alle pagina's.",
+   "tests": "test/feiten-toeslagen.test.js",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-06",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "huurtoeslag",
+   "probleem": "Site zei dat jouw leeftijd (onder 21) telt; officieel telt de oudste bewoner. Ook ontbraken de eis van een eigen douche of bad en de regel voor vluchtelingen uit Oekraïne vanaf 2027.",
+   "oplossing": "Teksten aangepast; melding bij de uitkomst als er meer volwassenen zijn.",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/pages-en.js",
+    "src/i18n/nl.js",
+    "src/i18n/en.js",
+    "src/calc/toeslagen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Teksten volgen de bron.",
+   "tests": "test/feiten-toeslagen.test.js",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-07",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "vermogensgrenzen",
+   "probleem": "/vermogensgrens-toeslagen/ zei ‘plus € 39.480 per medebewoner’, alsof je mag optellen.",
+   "oplossing": "Aparte uitleg: elke medebewoner heeft een eigen grens; vermogen van kinderen onder 18 telt bij jou.",
+   "bestanden": [
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Pagina spreekt de rekenhulp niet tegen.",
+   "tests": "gebouwde pagina gelezen",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-08",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "kindgebonden budget en kinderbijslag",
+   "probleem": "Automatisch zou alleen met zorgtoeslag gelden; het extra bedrag bij 12 en 16 had geen ingangsdatum; een kind van 16 of 17 zou niet te veel mogen verdienen.",
+   "oplossing": "Teksten verbeterd in Nederlands en Engels (ingangsdatum bij 12 en 16 alleen in het Nederlands).",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/pages-en.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Teksten volgen de bron.",
+   "tests": "gebouwde pagina gelezen",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-09",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "jaarovergang",
+   "probleem": "Zinnen die op 1 januari 2027 niet meer klopten: ‘geef dat vóór 1 januari door’, ‘gaat omlaag’, vaste controledatum, Engelse termijn over 2025, disclaimer met alleen 2026.",
+   "oplossing": "Teksten die ook in 2027 kloppen; de Engelse zin over 2025 verdwijnt vanzelf.",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/pages-en.js",
+    "src/site/juridisch.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Site gebouwd met klok op 1 januari 2027 klopt voor de toeslagpagina's.",
+   "tests": "bouw en 665 tests met de klok op 2027-01-01",
+   "status": "DONE",
+   "commit": "ca928e1",
+   "bewijs": "docs/optimalisatie/feiten-toeslagen.md"
+  },
+  {
+   "id": "INH-10",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "kinderbijslag 2027",
+   "probleem": "Bedragen voor 2027 zijn nog niet gepubliceerd.",
+   "oplossing": "Overnemen zodra de SVB ze publiceert.",
+   "bestanden": [
+    "src/calc/params.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Officieel bedrag met bron.",
+   "tests": "",
+   "status": "BLOCKED",
+   "bewijs": "",
+   "reden": "Wacht op publicatie. svb.nl weigerde onze lezer (403), niet omzeild. De site zegt dat er met juli 2026 wordt gerekend."
+  },
+  {
+   "id": "INH-11",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "combinatiekorting en AOW-bedragen",
+   "probleem": "Tabellen 2027 konden niet opnieuw worden gelezen (404).",
+   "oplossing": "Opnieuw vergelijken als de pagina er weer is.",
+   "bestanden": [
+    "src/calc/iack.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Tabel gelijk aan de bron.",
+   "tests": "",
+   "status": "OPEN",
+   "bewijs": "",
+   "reden": "Bron niet te openen; laatste controle volgens de code op 27 december 2026."
+  },
+  {
+   "id": "INH-12",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "zzp",
+   "probleem": "Mkb-winstvrijstelling 2027 heeft nog geen officiële bron; we rekenen door met 12,7%.",
+   "oplossing": "Nakijken zodra de pagina 2027 van de Belastingdienst er is.",
+   "bestanden": [
+    "src/calc/params.js",
+    "src/calc/zzp.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Percentage met bron.",
+   "tests": "",
+   "status": "OPEN",
+   "bewijs": "",
+   "reden": "Pagina 2027 bestond nog niet op 29 december 2026.",
+   "voor": "aanvullend"
+  },
+  {
+   "id": "INH-13",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "buddy",
+   "probleem": "herkenSituatie zet ‘samenwonen’ en ‘wij’ om in toeslagpartner = ja. Dat klopt niet zonder samenlevingscontract, kind, koopwoning of partnerpensioen.",
+   "oplossing": "Alleen bij getrouwd, geregistreerd partner of toeslagpartner op ja; anders ernaar vragen of beide uitkomsten noemen.",
+   "bestanden": [
+    "src/calc/vraagbaak.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "‘Ik woon samen’ geeft geen stille aanname.",
+   "tests": "test/helder-nood.test.js, test/helder-gids.test.js, test/e2e/helder.e2e.js",
+   "status": "DONE",
+   "bewijs": "geslaagd; zie BUD-14",
+   "voor": "buddy",
+   "commit": "217c15e"
+  },
+  {
+   "id": "INH-14",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "overstappen",
+   "probleem": "/zorgverzekering-overstappen/ en /besparen/ zeggen na 1 januari 2027 nog ‘Overstappen kan tot en met 31 december 2026’.",
+   "oplossing": "Het jaartal komt uit de datum van de dagelijkse bouw",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/stappen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Klopt met de klok op 1 januari 2027.",
+   "tests": "",
+   "status": "DONE",
+   "bewijs": "Site gebouwd met de klok op 2 januari 2027: overal 31 december 2027"
+  },
+  {
+   "id": "INH-15",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "terugbetalen",
+   "probleem": "Invorderingsrente 4,3% staat er met ‘sinds 1 januari 2026’. Niet gecontroleerd of die in 2027 gelijk blijft.",
+   "oplossing": "Controleren bij de Belastingdienst.",
+   "bestanden": [
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Percentage 2027 met bron.",
+   "tests": "",
+   "status": "OPEN",
+   "bewijs": "",
+   "reden": "Onderdeel van een andere agent.",
+   "voor": "recht"
+  },
+  {
+   "id": "INH-16",
+   "prioriteit": "P2",
+   "batch": 1,
+   "onderdeel": "formulieren",
+   "probleem": "P2 en P3 zijn overgeslagen, zoals een vraag naar de toeslagpartner in het losse huurtoeslagformulier.",
+   "oplossing": "Later bekijken.",
+   "bestanden": [
+    "src/site/forms.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Vraag naar de toeslagpartner staat in het losse formulier, of een bewuste keuze om dat niet te doen",
+   "tests": "",
+   "status": "DEFERRED",
+   "bewijs": "",
+   "reden": "Opdracht: alleen P0 en P1."
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Vermogensgrens huurtoeslag geldt per persoon; meldingen bij de uitkomst.",
+   "waarom": "Mensen met een huisgenoot kregen ten onrechte te horen dat ze recht hebben.",
+   "bestanden": [
+    "src/calc/toeslagen.js",
+    "public/js/app.js",
+    "src/i18n/nl.js",
+    "src/i18n/en.js"
+   ],
+   "commit": "ca928e1"
+  },
+  {
+   "wat": "Uitleg toeslagpartner in formulieren verbeterd.",
+   "waarom": "Verkeerd invullen leidt tot terugbetalen of te weinig toeslag.",
+   "bestanden": [
+    "src/i18n/nl.js",
+    "src/i18n/en.js"
+   ],
+   "commit": "ca928e1"
+  },
+  {
+   "wat": "Volledige tabel kinderopvangtoeslag 2026, officiële inkomensgrenzen zorgtoeslag 2027, rekenjaar voor zzp en snelcheck.",
+   "waarom": "Uitkomsten gelijk aan de bron.",
+   "bestanden": [
+    "src/calc/params.js",
+    "src/calc/zzp.js",
+    "src/calc/snelcheck-motor.js",
+    "src/site/tabellen.js"
+   ],
+   "commit": "ca928e1"
+  },
+  {
+   "wat": "Teksten in Nederlands en Engels verbeterd en klaar voor 1 januari 2027.",
+   "waarom": "Tegenspraak en verouderde zinnen.",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/pages-en.js",
+    "src/site/juridisch.js"
+   ],
+   "commit": "ca928e1"
+  },
+  {
+   "wat": "Feitentabel en een zzp-test die niet meer van de datum afhangt.",
+   "waarom": "Naslag; de test zou op 1 januari 2027 zijn mislukt.",
+   "bestanden": [
+    "docs/optimalisatie/feiten-toeslagen.md",
+    "test/pro-zzp.test.js"
+   ],
+   "commit": "9b40abf"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests, inclusief behoud",
+   "soort": "automatisch",
+   "commando": "node --test --test-concurrency=2 test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "665 van 665"
+  },
+  {
+   "wat": "Alle unittests met de klok op 1 januari 2027",
+   "soort": "automatisch",
+   "commando": "TB_KLOK=2027-01-01T08:00:00Z node --import ./scripts/klok.mjs --test test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "665 van 665, op de gewone bouw"
+  },
+  {
+   "wat": "Bouwen met de klok op 1 januari 2027 en zoeken naar verouderde zinnen",
+   "soort": "lokaal",
+   "commando": "TB_KLOK=2027-01-01T08:00:00Z node --import ./scripts/klok.mjs build.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "Toeslagpagina's kloppen; zie INH-14 voor overstappen"
+  },
+  {
+   "wat": "Browsertests huurtoeslag, vermogenscheck, Engels, Radar en site",
+   "soort": "automatisch",
+   "commando": "node --test --test-concurrency=1 test/e2e/{huurtoeslag-vermogen,vermogenscheck,en,radar,site}.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "49 van 49"
+  },
+  {
+   "wat": "Browsertests inkomensschuif en momenten",
+   "soort": "automatisch",
+   "commando": "node --test test/e2e/{inkomensschuif,momenten-toeslag}.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "5 van 5, gedraaid voor de laatste kleine wijziging in app.js"
+  },
+  {
+   "wat": "Overige browsertests en de live site",
+   "soort": "automatisch",
+   "commando": "",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "Buiten dit onderdeel"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "Kinderbijslag 2027 verschijnt en wordt niet overgenomen",
+   "kans": "middel",
+   "gevolg": "laag",
+   "maatregel": "Bij de uitkomst staat welk jaar is gebruikt",
+   "status": "open"
+  },
+  {
+   "risico": "Los huurtoeslagformulier vraagt niet naar een toeslagpartner",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "Melding bij de uitkomst zodra het verschil maakt",
+   "status": "beheerst"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "Juistheid bedragen en regels",
+   "voor": 7,
+   "na": 9,
+   "onderbouwing": "Eigen inschatting: de bedragen klopten, twee P0-regels niet; kinderbijslag 2027 wacht nog."
+  }
+ ]
+}

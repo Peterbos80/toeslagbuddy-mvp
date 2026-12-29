@@ -50,7 +50,8 @@ test('de drie stappen staan op elke BriefBuddy-pagina, met de juiste stap', () =
     assert.ok(balk, url);
     assert.equal((html.match(/class="stappenbalk/g) || []).length, 1, `${url}: één stappenbalk`);
     assert.match(balk, new RegExp(`class="sb-stap nu"><a href="[^"]+" aria-current="step"><span class="sb-nr">${stap}<`), url);
-    assert.match(html, />BriefBuddy<\/a>/, 'in het menu');
+    assert.match(html, /<a href="\/brief-uitleggen\/"[^>]*>Brief gekregen<small>BriefBuddy /, 'in het menu');
+    assert.doesNotMatch(html, /blok-omlaag/, `${url}: naast een brief geen blok over vaste lasten`);
   }
   assert.match(paginas.find((p) => p.url === '/brief-maken/').html, /id="versturen"/);
   assert.ok(existsSync(join(DIST, 'briefbuddy/index.html')), '/briefbuddy/ werkt ook');

@@ -27,8 +27,10 @@ export const AFZENDERS = [
   { id: 'zorgverzekeraar', naam: 'je zorgverzekeraar', overheid: false, woorden: [/zorgverzeker/, /basisverzekering/, /aanvullende verzekering/, /eigen risico/, /polis/, /zilveren kruis|\bvgz\b|menzis|\bdsw\b|\bcz\b|ohra|zekur|\bonvz\b|a\.s\.r\. zorg|\bfbto\b|\bunive\b|interpolis|anderzorg|zorg en zekerheid|ditzo/] },
   { id: 'warmte', naam: 'je warmtebedrijf', overheid: false, woorden: [/stadsverwarming|stadswarmte|warmtenet|blokverwarming/, /warmtebedrijf|warmteleverancier|levering van warmte/, /\bgj\b|gigajoule/, /afleverset/, /vattenfall warmte|eneco warmte|ennatuurlijk|\bhvc\b|warmterekening|warmtetarie/] },
   { id: 'energie', naam: 'je energieleverancier', overheid: false, woorden: [/\b(eneco|vattenfall|essent|greenchoice|budget energie|energiedirect|vandebron|engie|oxxio|innova energie|pure energie|frank energie|tibber|anwb energie|delta energie|coolblue energie|unitedconsumers)\b(?!.{0,3}warmte)/, /energie(rekening|nota|contract|levering)|(uw|je) energie\b/, /energieleverancier/, /jaarafrekening|eindafrekening/, /\bkwh\b/, /termijnbedrag|voorschotbedrag/, /stroom|elektriciteit/, /\bgas\b|\bm3\b/, /netbeheerder/] },
-  { id: 'incasso', naam: 'een incassobureau of deurwaarder', overheid: false, woorden: [/incassobureau|incassokosten/, /gerechtsdeurwaarder|deurwaarder/, /ambtsedict|exploot/, /dagvaarding/, /beslag/, /buitengerechtelijke kosten/] },
+  { id: 'incasso', naam: 'een incassobureau of deurwaarder', overheid: false, alleenAls: (t) => echteIncasso(t), woorden: [/incassobureau|incassokosten/, /gerechtsdeurwaarder|deurwaarder/, /ambtsedict|exploot/, /dagvaarding|gedagvaard/, /beslag/, /buitengerechtelijke kosten/] },
   { id: 'pensioen', naam: 'je pensioenfonds', overheid: false, woorden: [/pensioenfonds|pensioenuitvoerder/, /uniform pensioenoverzicht|\bupo\b/, /opgebouwd pensioen/] },
+  // Zwakkere woorden dan bij een deurwaarder of gemeente: die winnen bij gelijke stand
+  { id: 'verhuurder', naam: 'je verhuurder', overheid: false, woorden: [/verhuurder|woningcorporatie|woningstichting|woonstichting|woningbouwvereniging/, /huurverhoging/, /huurachterstand|achterstand in (de|uw) huur|huur .{0,30}(niet|nog niet) (betaald|ontvangen)/, /huurovereenkomst|huurcontract|huurprijs|kale huur|servicekosten/, /huurcommissie/] },
 ];
 
 // Soorten brieven. 'woorden': minstens één moet voorkomen. 'termijn':
@@ -36,11 +38,13 @@ export const AFZENDERS = [
 // of null. Toeslagbrieven komen uit terugbetalen.js (dezelfde teksten als op
 // /brief-van-toeslagen/).
 // Een incassobureau dreigt vaak met een deurwaarder. Dan is de brief zelf nog niet van een deurwaarder.
-function echteDeurwaarder(t) {
-  if (!/incassobureau/.test(t)) return true;
-  const zonderDreiging = t.replace(/\b(aan|door|naar|via|bij)( (een|de|onze|uw))? (gerechts)?deurwaarder\S*/g, ' ');
-  return /deurwaarder|exploot|ambtsedict|kantonrechter op|zitting op/.test(zonderDreiging);
-}
+// Ook een verhuurder of winkel doet dat ('dan schakelen wij een deurwaarder in'). Zulke zinsdelen halen we eerst weg.
+const DW = '(?:een |de |onze |uw )?(?:gerechts)?deurwaarders?';
+const DREIGING = new RegExp(`\\b(?:aan|door|naar|via|bij|schakelen|schakelt|komt)(?: wij| we)? ${DW}\\b(?! te )|${DW} (?:in te schakelen|inschakelen|inzetten)|(?:volgt|ontvangt u|krijgt u|ontvang je|krijg je|sturen wij u) (?:er )?een dagvaarding|beslag te voorkomen`, 'g');
+const zonderDreiging = (t) => t.replace(DREIGING, ' ');
+const echteDeurwaarder = (t) => /deurwaarder|exploot|ambtsedict|dagvaarding|gedagvaard|vonnis|kantonrechter op|zitting op/.test(zonderDreiging(t));
+// Een bedrijf dat zelf waarschuwt voor incassokosten, is nog geen incassobureau
+const echteIncasso = (t) => /incassobureau|deurwaarder|exploot|ambtsedict|dagvaarding|gedagvaard|beslag|buitengerechtelijke kosten|(^|[^a-z])incasso([^a-z]|$)/.test(zonderDreiging(t).replace(/automatische incasso/g, ' '));
 
 export const SOORTEN = [
   // ── Belastingdienst ──
@@ -136,7 +140,7 @@ export const SOORTEN = [
     doen: ['Controleer de meterstanden op de afrekening.', 'Moet je bijbetalen en lukt dat niet in één keer? Vraag je leverancier om een betalingsregeling.', 'Vergelijk je tarief: overstappen kan vaak veel schelen.'],
     termijn: 'betalen', links: [['/energie-besparen/', 'Energie vergelijken en besparen']] },
   // ── Incasso en deurwaarder ──
-  { id: 'deurwaarder', afzender: 'incasso', naam: 'Brief van een deurwaarder', alleenAls: (t) => echteDeurwaarder(t), woorden: [/deurwaarder|dagvaarding|beslag|exploot|ambtsedict/],
+  { id: 'deurwaarder', afzender: 'incasso', naam: 'Brief van een deurwaarder', alleenAls: (t) => echteDeurwaarder(t), woorden: [/deurwaarder|dagvaarding|gedagvaard|beslag|exploot|ambtsedict/],
     betekenis: 'Een gerechtsdeurwaarder probeert een schuld te innen, of je wordt gedagvaard voor de rechter. Dit is ernstig: als je niets doet, kan er beslag worden gelegd op je loon, uitkering of spullen.',
     doen: ['Reageer vóór de datum in de brief. Bij een dagvaarding: ga naar de zitting of reageer schriftelijk, ook als je het eens bent.', 'Bel vandaag nog je gemeente voor gratis schuldhulp, of Het Juridisch Loket voor gratis juridisch advies.', 'Klopt de schuld niet? Laat dat schriftelijk weten en vraag om een specificatie.'],
     termijn: 'betalen', spoed: true, links: [['/brief-deurwaarder/', 'Wat mag een deurwaarder?'], [`${RO}/themas/recht-veiligheid-en-defensie/hulp-bij-juridisch-probleem/gerechtsdeurwaarder`, 'Rijksoverheid: gerechtsdeurwaarder'], ['https://www.juridischloket.nl/', 'Het Juridisch Loket']] },
@@ -144,6 +148,15 @@ export const SOORTEN = [
     betekenis: 'Een incassobureau vraagt namens een bedrijf om een rekening te betalen. Voor consumenten geldt: incassokosten mogen pas als je eerst een brief kreeg waarin je 14 dagen de tijd kreeg om zonder extra kosten te betalen.',
     doen: ['Controleer of de rekening klopt en van wie hij is. Ken je hem niet? Betaal niet zomaar, en vraag om een specificatie.', 'Reken na of de kosten niet te hoog zijn en kijk of het bureau in het Register incassodienstverlening staat. Staat het er niet in, dan hoef je geen incassokosten te betalen.', 'Klopt alles? Betaal vóór de datum, of vraag een betalingsregeling.', 'Meer schulden? Vraag gratis hulp bij je gemeente.'],
     termijn: 'betalen', spoed: true, links: [['/brief-incassobureau/', 'Kloppen de incassokosten?'], [`${RO}/themas/recht-veiligheid-en-defensie/schulden/schulden-aanpakken`, 'Rijksoverheid: schulden aanpakken']] },
+  // ── Verhuurder ── (alleen herkennen en doorverwijzen; de regels staan bij de Huurcommissie)
+  { id: 'huur-achterstand', afzender: 'verhuurder', naam: 'Brief over een huurachterstand', woorden: [/huurachterstand|achterstand in (de|uw) huur|huur .{0,30}(niet|nog niet) (betaald|ontvangen)/],
+    betekenis: 'Volgens je verhuurder is er huur niet betaald. Wacht niet: hoe eerder je contact opneemt, hoe meer er nog te regelen is.',
+    doen: ['Controleer of het bedrag klopt met wat je hebt betaald.', 'Kun je het niet in één keer betalen? Bel je verhuurder vandaag en vraag om een betalingsregeling. Laat de afspraak op papier zetten.', 'Heb je meer schulden? Vraag gratis hulp bij je gemeente (schuldhulp).', 'Krijg je een brief van een deurwaarder of de rechter? Bel dan meteen Het Juridisch Loket voor gratis advies.'],
+    termijn: 'betalen', spoed: true, links: [['/huurtoeslag-berekenen/', 'Heb je recht op huurtoeslag?'], ['https://www.juridischloket.nl/', 'Het Juridisch Loket']] },
+  { id: 'huur-verhoging', afzender: 'verhuurder', naam: 'Brief over een huurverhoging', woorden: [/huurverhoging|nieuwe huur(prijs)?|huur (gaat|wordt|stijgt)/],
+    betekenis: 'Je verhuurder wil dat je meer huur gaat betalen. In de brief staat het nieuwe bedrag en vanaf wanneer dat geldt.',
+    doen: ['Vergelijk de nieuwe huur met wat je nu betaalt.', 'Ben je het er niet mee eens? Kijk in de brief hoe en vóór welke datum je dat laat weten. Welke regels gelden, lees je bij de Huurcommissie.', 'Krijg je huurtoeslag? Kijk in Mijn toeslagen of je nieuwe huur daar goed staat.'],
+    termijn: 'betalen', termijnLabel: 'Datum in de brief', termijnTekst: 'Kijk in de brief vóór welke datum je moet reageren als je het er niet mee eens bent.', links: [['https://www.huurcommissie.nl/', 'De Huurcommissie'], ['/huurtoeslag-berekenen/', 'Huurtoeslag met je nieuwe huur']] },
   // ── Pensioen ──
   { id: 'pensioen-verhoging', afzender: 'pensioen', naam: 'Je pensioen verandert', woorden: [/verhog|verhoogd|omhoog|indexatie|geindexeerd|nieuw (pensioen)?bedrag|per 1 januari/],
     betekenis: 'Je pensioenfonds laat weten dat je maandbedrag verandert. Een hoger pensioen telt mee als inkomen voor je toeslagen.',
@@ -209,7 +222,7 @@ export function bedragenIn(tekst) {
     const ervoor = t.slice(Math.max(0, m.index - 60), m.index).toLowerCase().split(/[.\n]\s/).pop();
     const label = /totaal|te betalen|openstaand|nog betalen|terug te betalen|terugbetalen|bijbetalen/.test(ervoor) ? 'te betalen'
       : /terug ?ontvangt|krijgt u terug|uitbetal|wij betalen|ontvangt u/.test(ervoor) ? 'je krijgt'
-      : /woz/.test(ervoor) ? 'WOZ-waarde' : /eigen risico/.test(ervoor) ? 'eigen risico' : /boete|verhoging/.test(ervoor) ? 'boete' : /per maand|maandbedrag|termijn/.test(ervoor) ? 'per maand' : '';
+      : /woz/.test(ervoor) ? 'WOZ-waarde' : /eigen risico/.test(ervoor) ? 'eigen risico' : /\bboete|\bverhoging/.test(ervoor) ? 'boete' : /per maand|maandbedrag|termijn/.test(ervoor) || /^( bruto| netto)? per maand/i.test(t.slice(m.index + m[0].length)) ? 'per maand' : '';
     uit.push({ bedrag: n, label, pos: m.index });
   }
   return uit;
@@ -237,9 +250,11 @@ export function herkenAfzender(tekst) {
   const t = normaal(tekst);
   let best = null;
   for (const a of AFZENDERS) {
-    const score = telTreffers(t, a.woorden);
+    const score = a.alleenAls && !a.alleenAls(t) ? 0 : telTreffers(t, a.woorden);
     if (score && (!best || score > best.score)) best = { ...a, score };
   }
+  // Een echte dagvaarding komt van de deurwaarder, ook als het om huur of een rekening gaat
+  if (best && !best.overheid && best.id !== 'incasso' && /exploot|ambtsedict|dagvaarding|gedagvaard/.test(zonderDreiging(t))) best = { ...AFZENDERS.find((a) => a.id === 'incasso'), score: best.score };
   // 'Belastingdienst' staat ook op toeslagbrieven: toeslagwoorden winnen
   if (best?.id === 'belastingdienst' && telTreffers(t, AFZENDERS[0].woorden)) best = { ...AFZENDERS[0], score: best.score };
   return best;
@@ -253,17 +268,17 @@ const BRIEFDATUM = /(^|[^a-z])((brief|factuur|nota)?datum|dagtekening|verzonden 
 const ANDERE_DATUM = /([a-z]+datum|(geboorte|uiterste|verval|ingangs|betaal)[ -]?datum|geboren( op)?|vóór|voor|uiterlijk|vervalt|vanaf|sinds|per|periode|van|tot|met|t\/m|binnen|ingang|op)\s*(de datum van|de|het|op|van)?\s*:?\s*$/;
 const isBriefdatum = (t, d) => BRIEFDATUM.test(vlakVoor(t, d)) && !/(geboorte|uiterste|verval|ingangs|betaal)[ -]?datum\s*:?\s*$/.test(vlakVoor(t, d));
 
-// De uiterste datum: een datum vlak na 'vóór', 'uiterlijk', 'vervaldatum' enz.
-function betaaldatum(tekst, datums) {
-  const t = normaal(tekst);
-  for (const d of datums) {
+// De uiterste datums: een datum vlak na 'vóór', 'uiterlijk', 'vervaldatum' enz.
+function betaaldatums(t, datums) {
+  return datums.filter((d) => {
     const ervoor = vlakVoor(t, d);
-    if (isBriefdatum(t, d)) continue;
-    if (/(vóór|voor|uiterlijk|uiterste|vervaldatum|vervalt op|betalen op|betaaldatum|binnen op)\s*(de datum van|de|het)?\s*:?\s*$/.test(ervoor)
-      || (/(vóór|voor|uiterlijk|vervaldatum)\b.{0,25}$/.test(ervoor) && !/(vanaf|sinds|per|periode|geboren|geboortedatum|ingangsdatum)\s*:?\s*$/.test(ervoor))) return d;
-  }
-  return null;
+    if (isBriefdatum(t, d)) return false;
+    return /(vóór|voor|uiterlijk|uiterste|vervaldatum|vervalt op|betalen op|betaaldatum|binnen op)\s*(de datum van|de|het)?\s*:?\s*$/.test(ervoor)
+      || (/(vóór|voor|uiterlijk|vervaldatum)\b.{0,25}$/.test(ervoor) && !/(vanaf|sinds|per|periode|geboren|geboortedatum|ingangsdatum)\s*:?\s*$/.test(ervoor));
+  });
 }
+const vroegste = (l) => l.reduce((a, b) => (b.iso < a.iso ? b : a));
+const uniek = (l) => [...new Set(l.map((d) => d.iso))].sort();
 
 // 'Betaal binnen 14 dagen': geen datum, wel een termijn. Werkdagen rekenen we niet uit.
 const TELWOORD = { zeven: 7, acht: 8, tien: 10, veertien: 14, twee: 2, drie: 3, vier: 4, zes: 6 };
@@ -275,10 +290,35 @@ export function binnenTermijn(tekst) {
   return n > 0 ? { tekst: `${n} ${soort}`, dagen: soort === 'weken' ? n * 7 : n } : null;
 }
 
-// De datum van de brief: na 'datum'/'dagtekening', anders de eerste datum die nergens anders bij hoort
-function dagtekening(tekst, datums) {
+// De datum van de brief: na 'datum' of 'dagtekening' (staan er meer, dan de vroegste: zo zijn we nooit te laat),
+// anders de eerste datum die nergens anders bij hoort. Zo'n losse datum in de toekomst is iets anders, zoals een zitting.
+function dagtekening(t, datums, echt, nu) {
+  if (echt.length) return vroegste(echt).iso;
+  return datums.find((d) => dagenTot(d.iso, nu) <= 7 && !ANDERE_DATUM.test(vlakVoor(t, d)) && !isZitting(t, d))?.iso || null;
+}
+// 'om op 19 januari 2027 om 9.30 uur te verschijnen', 'zitting op 19 januari 2027'
+const isZitting = (t, d) => /(zitting|verschijnen|kantonrechter)( vindt plaats)?( op)?( (maan|dins|woens|donder|vrij)dag)?( op)? $/.test(vlakVoor(t, d, 60)) || /^.{8,40}(te verschijnen|ter zitting|terechtzitting)/.test(t.slice(d.pos, d.pos + 60));
+
+// ── Twijfel: waar moet iemand zelf even naar kijken? ──
+const telWoorden = (t, re) => (t.match(re) || []).length;
+const NL = /(^|[^a-z])(de|het|een|en|van|u|uw|je|voor|niet|wij|dit|dat|met|op|is|te)(?![a-z])/g;
+const EN = /(^|[^a-z])(the|you|your|and|of|to|we|this|for|have|with|from|not|by|if|are)(?![a-z])/g;
+const RECLAME = [/korting|welkomst(bonus|cadeau)|cashback|gratis proberen|voordeel!|aanbieding/, /actievoorwaarden|actie (is )?geldig|zolang de voorraad|alleen geldig/, /bestel nu|stap nu over|koop nu|win (een|kans)|kom naar de winkel/, /folder|nieuwsbrief|afmelden/];
+const EIGEN_SITE = /(^|\.)(belastingdienst|toeslagen|cjib|hetcak|svb|duo|uwv|rijksoverheid|overheid|digid|om|rechtspraak|ind)\.nl$/;
+/** Codes voor wat er mogelijk mis is met de tekst. De zinnen staan in brief-uitleggen.js. */
+export function twijfels(tekst, afzender = null) {
   const t = normaal(tekst);
-  return (datums.find((d) => isBriefdatum(t, d)) || datums.find((d) => !ANDERE_DATUM.test(vlakVoor(t, d))))?.iso || null;
+  const uit = [];
+  const nl = telWoorden(t, NL), en = telWoorden(t, EN);
+  if (!afzender && nl + en < 2) return ['geen-brief'];
+  if (en >= 5 && en > nl) uit.push('engels');
+  const officieel = /beschikking|aanslag|besluit|te betalen|openstaand|kenmerk|klantnummer|factuur|herinnering|achterstand/.test(t);
+  if (!officieel && telTreffers(t, RECLAME) >= 2) uit.push('reclame');
+  // Een link om te betalen of in te loggen: echte brieven doen dat zelden, nepberichten bijna altijd
+  const links = [...t.matchAll(/https?:\/\/([^\s/]+)/g)].map((m) => m[1]);
+  const lok = /klik (op|hier)|(onderstaande|deze|de|bijgevoegde) link|binnen (24|48) uur|per (sms|whatsapp)/.test(t);
+  if ((lok || (afzender?.overheid && links.some((h) => !EIGEN_SITE.test(h) && !/^www\.[a-z]+\.nl$/.test(h)))) && /betaal|betal|log in|inloggen|rekeningnummer|gegevens/.test(t)) uit.push('nep');
+  return uit;
 }
 
 const toeslagSoort = (b) => ({
@@ -327,8 +367,13 @@ export function leesBrief(tekst, nu = new Date()) {
   if (t.replace(/[^a-z]/g, '').length < 20) return { leeg: true };
   const afzender = herkenAfzender(t);
   const datums = datumsIn(t); // in dezelfde tekst zoeken als waarin we de woorden ervoor lezen
-  const dag = dagtekening(tekst, datums);
-  const laatst = betaaldatum(tekst, datums);
+  const briefdatums = datums.filter((d) => isBriefdatum(t, d));
+  const dag = dagtekening(t, datums, briefdatums, nu);
+  // Een aanmaning noemt vaak ook de oude datum: kijk eerst naar datums vanaf de briefdatum, en neem daarvan de vroegste
+  const allemaal = betaaldatums(t, datums);
+  const nieuw = dag ? allemaal.filter((d) => d.iso >= dag) : [];
+  const telt = nieuw.length ? nieuw : allemaal;
+  const laatst = telt.length ? vroegste(telt) : null;
   const uiterst = laatst?.iso || null;
   // Staat er bij de uiterste datum iets over betalen, dan hoort die er ook bij een besluit bij
   const betalen = !!laatst && /betal|overmak|overgemaakt|onze rekening/.test(t.slice(Math.max(0, laatst.pos - 120), laatst.pos + 80));
@@ -350,10 +395,15 @@ export function leesBrief(tekst, nu = new Date()) {
     soort = beste ? beste.s : null;
   }
 
-  return bouwUitleg({ afzender, soort, dag, uiterst, betalen, bedragen, kenmerken, binnen: uiterst ? null : binnenTermijn(tekst), bezwaarDagen: kortereBezwaartermijn(tekst) || (soort?.korter?.als.test(t) ? soort.korter.dagen : BEZWAAR_DAGEN) }, nu);
+  const zitting = /dagvaard|zitting|kantonrechter|rechtbank/.test(t) ? datums.find((d) => isZitting(t, d) && (!dag || d.iso > dag))?.iso : null;
+  const twijfel = twijfels(tekst, afzender);
+  if (uniek(briefdatums).length > 1) twijfel.push('briefdatums');
+  if (uniek(telt).length > 1) twijfel.push('uiterste-datums');
+
+  return bouwUitleg({ twijfel, datums: { brief: uniek(briefdatums), uiterst: uniek(telt) }, zitting, afzender, soort, dag, uiterst, betalen, bedragen, kenmerken, binnen: uiterst ? null : binnenTermijn(tekst), bezwaarDagen: kortereBezwaartermijn(tekst) || (soort?.korter?.als.test(t) ? soort.korter.dagen : BEZWAAR_DAGEN) }, nu);
 }
 
-function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen = [], kenmerken = [], binnen = null, bezwaarDagen = BEZWAAR_DAGEN }, nu) {
+function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen = [], kenmerken = [], binnen = null, bezwaarDagen = BEZWAAR_DAGEN, zitting = null, twijfel = [], datums = { brief: [], uiterst: [] } }, nu) {
   // Termijnen
   const termijnen = [];
   const voeg = (label, iso) => { if (iso) termijnen.push({ label, datum: iso, dagenOver: dagenTot(iso, nu) }); };
@@ -361,6 +411,8 @@ function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen =
   if (soort?.vasteTermijn && dag) voeg(soort.vasteTermijn.label, plusDagen(dag, soort.vasteTermijn.dagen));
   if ((soort?.termijn === 'betalen' || soort?.betaaltermijn || (soort && betalen)) && uiterst) voeg(soort.termijn === 'betalen' && soort.termijnLabel ? soort.termijnLabel : 'Betalen of reageren vóór', uiterst);
   if (!soort && uiterst) voeg('Datum in de brief', uiterst);
+  if (!soort && bezwaarDagen < BEZWAAR_DAGEN && dag) voeg('Bezwaar maken uiterlijk (volgens je brief)', plusDagen(dag, bezwaarDagen));
+  if (zitting) voeg('Zitting bij de rechter op', zitting);
   // Alleen een aantal dagen in de brief: tellen vanaf de briefdatum, dan ben je zeker op tijd
   if (soort?.termijn === 'betalen' && binnen && dag) voeg(`Reageren binnen ${binnen.tekst}, geteld vanaf de datum op de brief:`, plusDagen(dag, binnen.dagen));
   termijnen.sort((a, b) => a.datum.localeCompare(b.datum));
@@ -369,7 +421,7 @@ function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen =
   const acties = [];
   if (afzender?.id === 'toeslagen' && soort && ['toeslagen-definitief', 'toeslagen-terugbetalen', 'toeslagen-voorschot'].includes(soort.id)) {
     const brief = soort.id.replace('toeslagen-', '');
-    acties.push([`/brief-maken/?wat=klopt&brief=${brief}${dag ? `&datum=${dag}` : ''}`, 'Klopt het niet? Maak je bezwaarbrief']);
+    acties.push([`/brief-maken/?wat=klopt&brief=${brief}`, 'Klopt het niet? Maak je bezwaarbrief']);
   }
   if (afzender?.id === 'toeslagen' && /terugbetalen|aanmaning|herinnering|dwangbevel/.test(soort?.id || '')) acties.push(['/toeslag-terugbetalen/', 'Terugbetalen: zo voorkom je het en zo regel je het']);
 
@@ -387,16 +439,19 @@ function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen =
     bezwaarDagen,
     bedragen: bedragen.slice(0, 4),
     kenmerken,
+    twijfel,
+    datums,
     termijnen,
     acties,
-    algemeen: !soort ? algemeneTips(afzender) : null,
+    algemeen: !soort ? algemeneTips(afzender, bezwaarDagen) : null,
   };
 }
 
 // Als we de brief niet herkennen: wat geldt bijna altijd
-export function algemeneTips(afzender) {
+export function algemeneTips(afzender, bezwaarDagen = BEZWAAR_DAGEN) {
   const tips = ['Zoek de datum bovenaan de brief en een datum waarvóór je iets moet doen. Zet die in je agenda.'];
-  if (!afzender || afzender.overheid) tips.push('Komt de brief van de overheid (Belastingdienst, gemeente, SVB, UWV, DUO, CAK)? Dan kun je meestal binnen 6 weken na de datum op de brief bezwaar maken.');
+  if (bezwaarDagen < BEZWAAR_DAGEN) tips.push(`In je brief staat dat je maar ${bezwaarDagen % 7 ? `${bezwaarDagen} dagen` : `${bezwaarDagen / 7} weken`} hebt om te reageren als je het er niet mee eens bent. Wacht dus niet.`);
+  else if (!afzender || afzender.overheid) tips.push('Komt de brief van de overheid (Belastingdienst, gemeente, SVB, UWV, DUO, CAK)? Dan kun je meestal binnen 6 weken na de datum op de brief bezwaar maken.');
   tips.push(NIET_BETALEN, 'Snap je de brief niet? Bel de afzender; het telefoonnummer staat op de brief. Of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek.');
   return tips;
 }

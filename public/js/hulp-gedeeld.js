@@ -1,13 +1,12 @@
 // Kleine hulpjes voor de kansen- en energiepagina's
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const eur = (x, c = 0) => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', minimumFractionDigits: c, maximumFractionDigits: c }).format(x);
-/** '1.250,50' of '€ 1250' → 1250.5; leeg of onleesbaar → null */
+/** '1.250,50', '€ 1250', '25,000' en '680,-': zelfde uitkomst als leesGetal in validatie.js; leeg of onleesbaar → null */
 export function getal(s) {
-  let t = String(s ?? '').replace(/[€\s]/g, '');
+  let t = String(s ?? '').replace(/[€\s]/g, '').replace(/[.,][-–—]+$/, '');
   if (!t) return null;
   if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
-  else t = t.replace(',', '.');
+  else t = t.replace(/[.,](?=\d{3}(\D|$))/g, '');
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }

@@ -21,11 +21,12 @@ De drie stappen staan op elke BriefBuddy-pagina. Het invulscherm staat voorop: o
 
 | Onderdeel | Waar |
 |---|---|
-| Begrijpen, 13 afzenders | `/brief-uitleggen/`, `src/calc/brieflezer.js` |
-| Beginnen vanuit je situatie, 5 keuzes | `DOELEN` en `stapVoor` in `src/calc/briefbuddy.js`; een aanmaning telt niet als begin van de 6 weken |
+| Begrijpen, 14 afzenders | `/brief-uitleggen/`, `src/calc/brieflezer.js`. Volgorde op het scherm: foto of tekst, dan de uitleg met datum, dan pas ‘Wat wil je nu doen?’ |
+| Twijfel eerlijk zeggen | `twijfels()` in `src/calc/brieflezer.js`: geen brief, Engels, reclame, mogelijk nep, twee briefdatums, meer uiterste datums (dan telt de vroegste). De zinnen staan in `public/js/brief-uitleggen.js` |
+| Beginnen vanuit je situatie, 5 keuzes (na de uitleg, of zonder brief onder het formulier) | `DOELEN` en `stapVoor` in `src/calc/briefbuddy.js`; een aanmaning telt niet als begin van de 6 weken |
 | Foto van een brief lezen | `public/js/brief-foto.js` met Tesseract van onze eigen site (`dist/lezer/`, uit `node_modules`). Zekerheid onder 60: niets overnemen |
 | Geen code van een advertentiebedrijf waar een brief staat | `zonderAdvertenties` in `src/site/layout.js` |
-| Antwoord maken, 15 ontvangers | `/brief-maken/`, `src/calc/briefbuddy.js` (Dienst Toeslagen: `src/calc/brieven.js`) |
+| Antwoord maken, 16 ontvangers | `/brief-maken/`, `src/calc/briefbuddy.js` (Dienst Toeslagen: `src/calc/brieven.js`) |
 | Dezelfde BriefBuddy op een andere pagina | `<section data-brief-maken data-van="warmte" data-wat="betalen">` |
 | Verwijzing op andere pagina's | `briefBuddyBlok()` in `src/site/briefbuddy-blok.js` |
 | Overnemen van datum, kenmerk en bedrag | `sessionStorage` `tb-brief`; nooit in het webadres |

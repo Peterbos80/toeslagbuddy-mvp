@@ -124,7 +124,7 @@ ${tabel(['Belasting over', 'Aangifte uiterlijk binnen op'], r.map((x) => [String
 <p>Er is gratis hulp, bijvoorbeeld bij de sociaal raadslieden in je gemeente of in de bibliotheek. Ben je lid van een vakbond of ouderenbond? Vraag het daar ook. Of bel de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>. Vraagt iemand een deel van je teruggave als betaling? Kijk dan eerst zelf: de aangifte invullen kost niets.</p>
 <h2 id="toeslagen">Ook toeslag kun je nog over vorig jaar krijgen</h2>
 <p>Toeslag over ${r[0].tot - 1} vraag je aan tot en met 31 december ${r[0].tot}. <a href="/toeslagen-aanvragen/">Zo werkt dat</a>. Aftrekposten verlagen je <a href="/toetsingsinkomen/">toetsingsinkomen</a>, en dat telt weer mee voor je toeslag.</p>
-<p><a class="knop-licht" href="/toeslagenradar/">Zoek alles op waar je recht op hebt</a></p>
+<p><a class="knop-licht" href="/toeslagenradar/">Zoek ook je toeslagen en regelingen</a></p>
 ${bron([['Belastingdienst, tot 5 jaar terug', `${IB}/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen`], ['Belastingdienst, wanneer terugvragen', `${IB}/belasting_betalen_terugvragen/check_of_u_belasting_terugkrijgt/wanneer_belasting_terug`], ['Belastingdienst, moet ik aangifte doen', `${BD}/nl/belastingaangifte/content/moet_ik_aangifte_doen`], ['Belastingdienst, bijbaan', `${BD}/nl/jongeren/content/ik-heb-een-bijbaantje-of-vakantiebaantje-gehad-krijg-ik-geld-terug`]])}`;
     },
     get faq() {

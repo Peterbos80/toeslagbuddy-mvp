@@ -39,6 +39,7 @@ export const ONTVANGERS = [
   { id: 'warmte', naam: 'Warmtebedrijf (stadsverwarming)', groep: 'Bedrijven', kenmerk: 'Klantnummer', vraagNaam: 'Naam van je warmtebedrijf' },
   { id: 'zorgverzekeraar', naam: 'Zorgverzekeraar', groep: 'Bedrijven', kenmerk: 'Relatienummer of kenmerk', vraagNaam: 'Naam van je zorgverzekeraar' },
   { id: 'incasso', naam: 'Incassobureau of deurwaarder', groep: 'Bedrijven', kenmerk: 'Dossiernummer', vraagNaam: 'Naam van het incassobureau' },
+  { id: 'verhuurder', naam: 'Verhuurder', groep: 'Bedrijven', vraagNaam: 'Naam van je verhuurder' },
   { id: 'pensioen', naam: 'Pensioenfonds', groep: 'Bedrijven', vraagNaam: 'Naam van je pensioenfonds' },
   { id: 'bedrijf', naam: 'Ander bedrijf', groep: 'Bedrijven', vraagNaam: 'Naam van het bedrijf' },
 ];
@@ -187,7 +188,7 @@ export function maakAntwoord(van, wat, g = {}, nu = new Date()) {
       ...(levering ? ['Wilt u mij een duidelijke berekening sturen, met de meterstanden, de tarieven en de vaste kosten?'] : []),
       ...(van === 'warmte' ? ['Wilt u daarbij ook laten zien dat uw tarieven niet hoger zijn dan de maximumtarieven van de Autoriteit Consument en Markt (ACM)?'] : []),
       ...(van === 'incasso' ? ['Wilt u mij schriftelijk laten weten namens wie u dit bedrag vraagt, waarop het is gebaseerd en hoe het is opgebouwd, met de incassokosten apart?'] : []),
-      ...(['zorgverzekeraar', 'pensioen', 'bedrijf'].includes(van) ? ['Wilt u dit opnieuw bekijken en mij schriftelijk uitleggen hoe u hieraan komt?'] : []),
+      ...(['zorgverzekeraar', 'pensioen', 'verhuurder', 'bedrijf'].includes(van) ? ['Wilt u dit opnieuw bekijken en mij schriftelijk uitleggen hoe u hieraan komt?'] : []),
       ...(van === 'pensioen' ? [] : [levering ? `Zolang u mijn klacht behandelt, vraag ik u om geen extra kosten te rekenen en mijn ${levering} niet af te sluiten.` : 'Zolang ik geen duidelijk antwoord heb, betaal ik het deel waar ik het niet mee eens ben nog niet. Wilt u in die tijd geen extra kosten rekenen?']),
     ];
   } else if (wat === 'tijd' && overheid) {

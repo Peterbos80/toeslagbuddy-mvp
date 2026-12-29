@@ -17,12 +17,18 @@ const isoDagenGeleden = (n) => { const d = new Date(); d.setDate(d.getDate() - n
 test('bezwaar tegen terugbetalen: termijn en brief, op een telefoon', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
   const p = await open(ctx, `${s.basis}/brief-maken/`, fouten);
+  // Niemand is vooraf gekozen: zo schrijf je nooit per ongeluk aan Dienst Toeslagen
+  assert.equal(await p.inputValue('#bm-van'), '');
   await p.check('input[name=wat][value=klopt]');
+  assert.ok(await p.locator('[data-kies-eerst]').isVisible());
+  assert.equal(await p.locator('[data-bm-tekst]').count(), 0);
+  await p.selectOption('#bm-van', 'toeslagen');
   await p.check('input[name=brief][value=terugbetalen]');
   await p.fill('[name=briefdatum]', isoDagenGeleden(10));
   await p.selectOption('[name=toeslag]', 'huurtoeslag');
   await p.fill('[name=nummer]', 'B-123');
   await p.selectOption('[name=reden]', 'inkomen');
+  assert.match(await p.locator('[data-bm-concept]').innerText(), /Dit is een concept.*plekken om in te vullen.*Wij versturen niets/s);
   await p.fill('[name=toelichting]', 'Mijn inkomen was lager');
   assert.match(await p.locator('.bh-datum').first().innerText(), /Nog 32 dagen/);
   const brief = await p.locator('[data-bm-tekst]').innerText();
@@ -139,19 +145,26 @@ test('AI-hulp: afschermen, eerst laten zien, controleren en terugzetten', async 
   await p.locator('[data-ai-kwijt]').waitFor();
   assert.match(await p.locator('[data-ai-kwijt]').innerText(), /780 euro/);
   await p.getByRole('button', { name: 'Zet mijn eigen tekst terug' }).click();
+  // Vond de server toch nog een nummer? Dan zeggen we dat eerlijk en blijft de eigen tekst staan
+  antwoord = [400, { fout: 'persoonsgegevens' }];
+  await p.getByRole('button', { name: 'Laat AI dit netjes opschrijven' }).click();
+  await p.getByRole('button', { name: 'Ja, verstuur' }).click();
+  await p.getByText(/stond nog een nummer of adres in je verhaal/).waitFor();
+  assert.equal(await p.inputValue('[name=toelichting]'), verhaal);
   // Gratis ruimte op: duidelijke melding, de brief blijft werken
   antwoord = [429, { fout: 'op' }];
   await p.getByRole('button', { name: 'Laat AI dit netjes opschrijven' }).click();
   await p.getByRole('button', { name: 'Ja, verstuur' }).click();
   await p.getByText(/AI-hulp van vandaag is op/).waitFor();
   assert.ok(await p.locator('[data-bm-print]').isVisible());
-  assert.deepEqual(eigen.filter((f) => !/status of 429/.test(f)), [], 'geen andere fouten');
+  assert.deepEqual(eigen.filter((f) => !/status of 4(00|29)/.test(f)), [], 'geen andere fouten');
   await ctx.close();
 });
 
 test('toegankelijk (WCAG 2.1 AA), licht en donker, met een brief in beeld', async () => {
   const ctx = await s.browser.newContext({ reducedMotion: 'reduce', bypassCSP: true });
   const p = await open(ctx, `${s.basis}/brief-maken/`, fouten);
+  await p.selectOption('#bm-van', 'toeslagen');
   await p.check('input[name=wat][value=klopt]');
   await p.check('input[name=brief][value=terugbetalen]');
   await p.fill('[name=briefdatum]', isoDagenGeleden(3));

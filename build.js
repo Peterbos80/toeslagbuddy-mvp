@@ -27,7 +27,7 @@ import { STAP_OP, stappenbalk } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { naarRadar } from './src/site/radar-pages.js';
 import { FOTOS, fotoKop, fotoRij } from './src/site/fotos.js';
-import { tafelFoto, stappenHome } from './src/site/thuis.js';
+import { ingangen, tafelFoto, stappenHome, zoWerktHet } from './src/site/thuis.js';
 import { beeldVoorPagina, bestandVan } from './src/site/beelden.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
@@ -114,7 +114,8 @@ const zijbalk = (slug, S) => {
   // Op de pagina's over vaste lasten hoeft de zijbalk niet naar die pagina's te wijzen
   // Bij schulden wijzen we niet naar overstappen: met een achterstand kan dat vaak niet, en hulp gaat voor
   const bijSchuld = ['/brief-incassobureau/', '/brief-deurwaarder/', '/achterstand-zorgverzekering/'].includes(slug);
-  const metBesparen = z.besparenKop && STAP_OP[slug] !== 3 && !bijSchuld;
+  // Bij een brief ook niet: daar leidt het alleen af van wat je moet doen
+  const metBesparen = z.besparenKop && STAP_OP[slug] !== 3 && !bijSchuld && !(slug in BB_PAGINAS);
   const links = z.links.filter(([u]) => u !== slug);
   return `<aside class="zij">
 ${metBesparen ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}
@@ -343,7 +344,7 @@ const heroThuis = (page, S) => `<div class="hero hero-thuis">
 <div class="hero-tekst"><h1>${esc(page.h1)}</h1>
 <p class="intro">${esc(page.intro)}</p></div>
 ${tafelFoto(page.taal)}
-<div class="hero-check">${snelcheckHtml(page.taal)}</div>
+<div class="hero-check">${page.taal === 'nl' ? ingangen() : ''}${snelcheckHtml(page.taal)}</div>
 <div class="hero-meer">${vertrouwenHtml(page, S)}
 <p class="hero-knoppen"><a href="#check">${S.startCheck}</a></p>
 ${page.taal === 'nl' ? '' : snelHtml(S)}${voorlees(S)}</div>
@@ -377,7 +378,7 @@ ${voorlees(S)}
 </div>${foto}
 </div>
 </div>`}
-${home && page.taal === 'nl' ? `${fotoRij(snelHtml(S))}${stappenHome()}` : ''}
+${home && page.taal === 'nl' ? `${zoWerktHet(S.snelcheck)}${fotoRij(snelHtml(S))}${stappenHome()}` : ''}
 <div class="raster${page.zonderZij ? ' raster-breed' : ''}${home && page.zonderZij ? ' raster-thuis' : ''}">
 <div class="inhoud">
 ${home ? `<div class="check-band"><h2>${S.checkKop}</h2><p>${S.checkTekst}</p>` : ''}
@@ -385,9 +386,9 @@ ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" ari
 ${home ? '</div>' : ''}
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
 ${advertentie('slotInhoud', page)}
-${hulpEerst ? '' : balk}
+${hulpEerst || page.slug === '/mijn-buddy/' ? '' : balk}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
-${hulpEerst ? body.replace(NA_HULP, `${balk}\n${kopFoto.replace('class="foto', 'class="foto foto-naast')}`) : body}
+${hulpEerst ? body.replace(NA_HULP, `${balk}\n${kopFoto.replace('class="foto', 'class="foto foto-naast')}`) : page.slug === '/mijn-buddy/' ? body.replace('<h2>Waarom Mijn Buddy?</h2>', `${balk}\n<h2>Waarom Mijn Buddy?</h2>`) : body}
 ${page.taal === 'nl' ? naarRadar(page.slug, body) : ''}
 ${leesOok(page)}
 ${verdienHtml(page, body)}

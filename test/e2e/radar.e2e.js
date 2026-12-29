@@ -1,4 +1,4 @@
-// Browsertest ToeslagenRadar: zes vragen, uitslag, gemeente, bewaren en
+// Browsertest ToeslagenRadar: zes korte stappen, uitslag, gemeente, bewaren en
 // terugkomen, wissen, antwoorden meenemen vanaf de rekenhulp en Helder.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -52,7 +52,12 @@ test('zes vragen geven één lijst met bedrag, zekerheid en volgende stap', asyn
   assert.match(t, /gemeente Utrecht/);
   assert.ok(await p.locator('.rd-eerst').count() <= 3);
   assert.ok(await p.locator('.rd-rij a[href*="lokaleregelgeving.overheid.nl/CVDR"]').count() > 0, 'regels van Utrecht');
-  await p.locator('.rd-rij summary').first().click();
+  // De naam van een regeling mag nooit over het bedrag heen staan
+  const vakken = await p.locator('[data-rij=huurtoeslag] summary').evaluate((e) => ['.rd-naam', '.rd-bedrag'].map((k) => { const b = e.querySelector(k).getBoundingClientRect(); return [b.top, b.bottom]; }));
+  assert.ok(vakken[0][1] <= vakken[1][0], `naam eindigt op ${vakken[0][1]}, bedrag begint op ${vakken[1][0]}`);
+  await p.locator('[data-rij=huurtoeslag] summary').click();
+  const uitleg = await tekst(p.locator('[data-rij=huurtoeslag] .rd-meer'));
+  for (const deel of [/Waarom jij:/, /Voorwaarde:/, /Zo regel je het/, /Dit heb je nodig/, /Kijk opnieuw:/, /Huurtoeslag aanvragen bij Dienst Toeslagen/]) assert.match(uitleg, deel);
   await toets(p, 'uitslag');
   await p.close();
 });
@@ -104,7 +109,7 @@ test('is er iets veranderd? Alleen die vraag opnieuw, met het verschil erbij', a
   await p.locator('.rd-welkom').waitFor();
   // Alles aanpassen begint weer gewoon bij vraag 1
   await p.locator('[data-wijzig]').first().click();
-  assert.match(await tekst(p.locator('[data-voortgang]')), /Vraag 1 van 6/);
+  assert.match(await tekst(p.locator('[data-voortgang]')), /Stap 1 van 6/);
   await toets(p, 'na hercontrole');
   await p.close();
 });
@@ -121,11 +126,11 @@ test('vanaf een andere pagina: de situatie staat alvast ingevuld en blijft in de
   assert.equal(new URL(p.url()).search, '', 'niets in het deel dat naar de server gaat');
   assert.equal(await p.locator('[name=partner][value=nee]').isChecked(), true);
   assert.equal(await p.locator('[name=aantal][value="1"]').isChecked(), true);
-  await p.goto('about:blank');
-  await p.goto(`${s.basis}/toeslagenradar/#partner=%3Cb%3E&kinderen=99&speelt=onzin`);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
-  assert.equal(await p.locator('[name=partner]:checked, [name=aantal]:checked, [name=speelt]:checked').count(), 0, 'vreemde waarden doen niets');
   await p.close();
+  const q = await open(await mobiel(), `${s.basis}/toeslagenradar/#partner=%3Cb%3E&kinderen=99&speelt=onzin`, fouten);
+  await q.waitForSelector('[data-voortgang]:not([hidden])');
+  assert.equal(await q.locator('[name=partner]:checked, [name=aantal]:checked, [name=speelt]:checked').count(), 0, 'vreemde waarden doen niets');
+  await q.close();
 });
 
 test('snelle check op de startpagina: eerst de Radar, met je antwoorden mee', async () => {
@@ -172,5 +177,114 @@ test('zonder JavaScript staan de vragen en uitleg er gewoon', async () => {
   await p.goto(`${s.basis}/toeslagenradar/`);
   assert.match(await tekst(p.locator('main')), /Hoe zeker is de uitslag/);
   assert.ok(await p.locator('noscript').count() > 0 || await p.locator('main a[href="/alle-regelingen/"]').count() > 0);
+  await p.close();
+});
+
+test('de eerste vraag met de antwoorden staat meteen in beeld, op telefoon en laptop', async () => {
+  for (const [width, height] of [[390, 844], [1366, 768]]) {
+    const ctx = await s.browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+    const p = await open(ctx, `${s.basis}/toeslagenradar/`, fouten);
+    await p.waitForSelector('[data-voortgang]:not([hidden])');
+    const b = await p.locator('[name=partner][value=ja] + span').boundingBox();
+    assert.ok(b.y + b.height <= height, `${width}×${height}: het tweede antwoord eindigt op ${Math.round(b.y + b.height)}`);
+    assert.equal(await p.locator('main img[src*="/foto/"]').count() > 0, true, 'de foto staat nog op de pagina');
+    await ctx.close();
+  }
+});
+
+test('van de Snelcheck naar de Radar: wat je al zei, vraagt hij niet nog eens', async () => {
+  const p = await open(await mobiel(), `${s.basis}/`, fouten);
+  const sc = p.locator('[data-snelcheck]');
+  await sc.locator('input[name=partner][value=nee]').check();
+  await sc.locator('label', { hasText: 'Tot € 25.000' }).click();
+  await sc.locator('input[name=huurt]').check();
+  await sc.locator('[data-sc-radar]').click();
+  await p.waitForURL('**/toeslagenradar/');
+  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  assert.match(await tekst(p.locator('[data-weet]')), /Dit weten we al: geen toeslagpartner, huurwoning, geen kinderen onder de 18/);
+  assert.match(await tekst(p.locator('[data-voortgang]')), /Stap 1 van 5/, 'kinderen overgeslagen');
+  assert.equal(await p.locator('[name=partner]').first().isVisible(), false);
+  await toets(p, 'verder vanaf de Snelcheck');
+  await p.fill('#rd-leeftijd', '40'); await verder(p);
+  assert.equal(await p.locator('[name=wonen]').first().isVisible(), false);
+  await p.fill('#rd-huur', '680,-'); await verder(p);
+  assert.match(await tekst(p.locator('[data-klasse]')), /Snelcheck koos je tot € 25\.000 per jaar/);
+  await p.fill('#rd-inkomen', '22,000'); await verder(p); await verder(p);
+  assert.equal(await p.locator('[data-verder]').innerText(), 'Bekijk mijn uitslag');
+  await verder(p);
+  const t = await tekst(p.locator('.rd-uitslag'));
+  assert.match(t, /indicatie, geen toezegging/);
+  assert.match(t, /Dit weten we nog niet: je spaargeld en welke toeslagen je al krijgt/);
+  // Aanvullen: alleen de stappen waar iets mist, daarna meteen de uitslag
+  await p.locator('[data-aanvul]').click();
+  await kies(p, 'spaargeld', 'laag'); await verder(p);
+  await kies(p, 'krijgt', 'geen'); await verder(p);
+  await p.locator('.rd-uitslag').waitFor();
+  assert.equal(await p.locator('[data-aanvul]').count(), 0);
+  // Door naar de losse rekenhulp: die staat klaar, en zegt hetzelfde
+  const bedrag = (await p.locator('[data-rij=huurtoeslag] .rd-bedrag').innerText()).match(/[\d.]+/)[0];
+  await p.locator('[data-rij=huurtoeslag] summary').click();
+  await p.locator('[data-rij=huurtoeslag] [data-verder-id]').click();
+  await p.waitForURL('**/huurtoeslag-berekenen/');
+  assert.equal(await p.inputValue('form[data-calc] [name=kaleHuur]'), '680');
+  await p.click('form[data-calc] button[type=submit]');
+  await p.locator('.resultaat .bedrag').first().waitFor();
+  assert.equal((await p.locator('.resultaat .bedrag').first().innerText()).match(/[\d.]+/)[0], bedrag);
+  assert.match(await p.locator('.resultaat .volgende a.knop').first().getAttribute('href'), /^https:\/\/www\.belastingdienst\.nl\/.*huurtoeslag-aanvragen$/);
+  // En terug: de uitslag staat er nog
+  await p.goto(`${s.basis}/toeslagenradar/`);
+  await p.locator('.rd-uitslag').waitFor();
+  await p.close();
+});
+
+test('terugknop van de browser, herladen en foute invoer kosten geen antwoorden', async () => {
+  const p = await open(await mobiel(), `${s.basis}/toeslagenradar/`, fouten);
+  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await kies(p, 'partner', 'nee'); await p.fill('#rd-leeftijd', '200'); await verder(p);
+  assert.match(await tekst(p.locator('.rd-veld:has(#rd-leeftijd) [data-fout]')), /tussen 16 en 110/, 'de melding staat bij het veld');
+  assert.match(await p.getAttribute('#rd-leeftijd', 'aria-describedby'), /rd-fout/);
+  await p.fill('#rd-leeftijd', '34'); await verder(p);
+  await kies(p, 'wonen', 'huur'); await p.fill('#rd-huur', 'veel'); await verder(p);
+  assert.match(await tekst(p.locator('[data-fout]')), /Vul alleen een bedrag in/);
+  await p.fill('#rd-huur', '1.050,50'); await verder(p);
+  await kies(p, 'aantal', '1'); await p.fill('#rd-k1', '7');
+  await p.goBack();
+  assert.match(await tekst(p.locator('[data-voortgang]')), /Stap 2 van 6/, 'één stap terug, niet van de pagina af');
+  assert.equal(await p.inputValue('#rd-huur'), '1.050,50');
+  await p.goForward();
+  await p.reload();
+  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  assert.match(await tekst(p.locator('[data-voortgang]')), /Stap 3 van 6/);
+  assert.equal(await p.inputValue('#rd-k1'), '7');
+  await verder(p); await p.fill('#rd-inkomen', '2100');
+  assert.match(await tekst(p.locator('[data-omgerekend]')), /Bedoel je misschien per maand\?/);
+  assert.equal(await p.evaluate(() => localStorage.getItem('toeslagbuddy-radar-v1')), null, 'langer bewaren alleen na een klik');
+  assert.equal(new URL(p.url()).search + new URL(p.url()).hash, '', 'niets in het adres');
+  await p.close();
+});
+
+test('je inkomen gaat niet via het adres naar de rekenhulp', async () => {
+  const p = await open(await mobiel(), `${s.basis}/toetsingsinkomen/`, fouten);
+  await p.fill('form[data-calc] [name=brutoMaand]', '2000');
+  await p.click('form[data-calc] button[type=submit]');
+  await p.locator('[data-inkomen]').click();
+  await p.waitForURL(`${s.basis}/#check`);
+  assert.equal(await p.inputValue('form[data-calc=alles] [name=inkomen]'), '25920');
+  await p.goto('about:blank');
+  await p.goto(`${s.basis}/?inkomen=31000#check`); // een oude link of bladwijzer
+  assert.equal(await p.inputValue('form[data-calc=alles] [name=inkomen]'), '31000');
+  assert.equal(new URL(p.url()).search, '');
+  await p.close();
+});
+
+test('van de Kansencheck naar de Radar, met je keuzes', async () => {
+  const p = await open(await mobiel(), `${s.basis}/kansen/`, fouten);
+  await p.click('[data-situatie=huur]'); await p.click('[data-situatie=energie]');
+  await p.evaluate(() => scrollTo(0, 0)); // anders ligt de vaste kop over een knop en meet axe hem te klein
+  await toets(p, 'kansencheck met keuzes');
+  await p.locator('[data-kansen-uit] a.knop[href^="/toeslagenradar/"]').click();
+  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  assert.equal(await p.locator('[name=wonen][value=huur]').isChecked(), true);
+  assert.equal(await p.locator('[name=speelt][value=energie]').isChecked(), true);
   await p.close();
 });

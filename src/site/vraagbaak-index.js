@@ -73,7 +73,9 @@ export function maakIndex(dist) {
     const h1 = tekst((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1]);
     const omschrijving = ((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     // 'Dit speelt nu' wisselt elke dag: niet in de antwoorden van Helder
-    const main = ((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '').replace(/<section class="speelt-nu"[\s\S]*?<\/section>/, '');
+    const main = ((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '').replace(/<section class="speelt-nu"[\s\S]*?<\/section>/, '')
+      // Vragen en velden van een rekenhulp zijn geen antwoord; eruit vóór het knippen op kopjes
+      .replace(/<form\b[\s\S]*?<\/form>/gi, ' ');
     const paginaBronnen = bronlinks(main);
     // Rekenhulpen zonder bron in de tekst: de officiële bron van dat onderwerp uit /bronnen/
     if (!paginaBronnen.length) {
@@ -92,7 +94,7 @@ export function maakIndex(dist) {
           for (const q of d.mainEntity || []) {
             const v = tekst(q.name);
             const a = tekst(q.acceptedAnswer && q.acceptedAnswer.text);
-            if (v && a) docs.push({ s: 'faq', v, a, t: kop, u: slug, ...(paginaBronnen.length ? { b: paginaBronnen.slice(0, 2) } : {}) });
+            if (v && a && !/^waarom staat dit op/i.test(v)) docs.push({ s: 'faq', v, a, t: kop, u: slug, ...(paginaBronnen.length ? { b: paginaBronnen.slice(0, 2) } : {}) });
           }
         }
       }
@@ -105,7 +107,7 @@ export function maakIndex(dist) {
       const km = deel.match(/^<h([23])\b([^>]*)>([\s\S]*?)<\/h\1>/i);
       if (!km) continue;
       const t = tekst(km[3]);
-      if (!t || /^(veelgestelde vragen|stap \d|\d+\.?\s|bronnen|meer weten|lees ook|ook handig|ook je|check ook|jouw situatie|uitkomst|resultaat|deel deze|bekijk ook|verder lezen)/i.test(t)) continue;
+      if (!t || /^(veelgestelde vragen|stap \d|\d+\.?\s|bronnen|meer weten|lees ook|ook handig|ook je|check ook|jouw situatie|uitkomst|resultaat|deel deze|bekijk ook|verder lezen|waarom staat dit op)/i.test(t)) continue;
       const id = (km[2].match(/\bid="([^"]+)"/) || [])[1];
       const p = kort(tekst(deel.slice(km[0].length)), 700);
       if (p.length < 40) continue;

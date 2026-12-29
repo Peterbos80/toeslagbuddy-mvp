@@ -114,10 +114,12 @@ test('gewone zinnen starten het juiste gesprek, gewone vragen niet', () => {
 });
 
 test('wat je al vertelde, vraagt Helder niet nog eens', () => {
-  const a = uitZin('Ik woon samen, we verdienen 3000 per maand en betalen 850 huur');
+  const a = uitZin('Ik ben getrouwd, we verdienen 3000 per maand en betalen 850 huur');
   assert.equal(a.wonen, 'samen');
   assert.deepEqual(a.inkomen, { bedrag: 3000, per: 'maand' });
   assert.equal(a.huur, 850);
+  // Samenwonen is nog geen toeslagpartner: dan vraagt Helder het (INH-13)
+  assert.equal(uitZin('Ik woon samen, we verdienen 3000 per maand').wonen, undefined);
   assert.deepEqual(nodig('recht', a).filter((id) => a[id] === undefined), ['kinderen', 'leeftijd', 'vermogen']);
   assert.deepEqual(Object.keys(hergebruik({ ...a, schuld: 'huur' })).sort(), ['huur', 'inkomen', 'wonen', 'woning']);
 });

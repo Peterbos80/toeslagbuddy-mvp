@@ -65,11 +65,11 @@ export const STAP_OP = {
 
 export function stappenbalk(huidig) {
   const uitleg = huidig
-    ? `Je bent bij stap ${huidig} van 3.`
-    : 'Dit onderdeel helpt bij alle drie de stappen.';
-  return `<nav class="stappenbalk" aria-label="Meer overhouden in drie stappen">
-<p class="sb-kop"><strong>Meer overhouden in 3 stappen.</strong> ${uitleg} <a href="/#stappen">Waarom deze stappen?</a></p>
-<ol>${STAPPEN.map((s) => `<li class="sb-stap${s.nr === huidig ? ' nu' : ''}"><a href="${s.url}"${s.nr === huidig ? ' aria-current="step"' : ''}><span class="sb-nr" aria-hidden="true">${s.nr}</span><span><strong>${s.kop}</strong><small>${s.sub}</small></span></a></li>`).join('')}</ol>
+    ? `Je bent nu bij de ${['eerste', 'tweede', 'derde'][huidig - 1]}.`
+    : 'Dit onderdeel helpt bij alle drie.';
+  return `<nav class="stappenbalk" aria-label="Drie manieren om meer over te houden">
+<p class="sb-kop"><strong>Meer overhouden kan op drie manieren.</strong> ${uitleg} <a href="/#stappen">Hoe zit dat?</a></p>
+<ol>${STAPPEN.map((s) => `<li class="sb-stap${s.nr === huidig ? ' nu' : ''}"><a href="${s.url}"${s.nr === huidig ? ' aria-current="true"' : ''}><span class="sb-nr" aria-hidden="true">${icoon(s.ico)}</span><span><strong>${s.kop}</strong><small>${s.sub}</small></span></a></li>`).join('')}</ol>
 </nav>`;
 }
 
@@ -104,7 +104,7 @@ ${partnerBlok('internet', 'besparen')}
 ${partnerBlok('mobiel', 'besparen')}
 ${partnerBlok('verzekeringen', 'besparen')}
 <h2>Waarom staat dit op ToeslagBuddy?</h2>
-<p>ToeslagBuddy helpt je in drie stappen meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
+<p>ToeslagBuddy helpt je op drie manieren meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
 <h2>Wanneer kun je overstappen?</h2>
 ${tabel(['Vaste last', 'Wanneer overstappen', 'Let op'], [
   ['Zorgverzekering', `Tot en met 31 december ${new Date().getFullYear()}; je nieuwe verzekering gaat in op 1 januari`, 'Je zorgtoeslag verandert niet als je overstapt. De nieuwe verzekeraar zegt je oude verzekering voor je op.'],
@@ -381,7 +381,7 @@ ${eerlijk}`,
     title: 'Mijn Buddy: je deadlines voor toeslagen en vaste lasten',
     description: 'Al je geldmomenten op één rij: toeslag aanvragen, voorschot, aangifte, zorgverzekering en aflopende contracten. In je eigen agenda, gratis en zonder account.',
     h1: 'Mijn Buddy',
-    intro: 'Al je geldmomenten op één rij, in je eigen agenda. Zonder account: alles blijft op dit apparaat.',
+    intro: 'Mis geen datum die je geld kost. Mijn Buddy zet je toeslagen, brieven en contracten op een rij en in je agenda. Gratis, zonder account.',
     script: ['mijn-buddy.js'],
     body: () => `
 <div class="buddy-app" data-mijn-buddy>
@@ -392,11 +392,11 @@ ${eerlijk}`,
 <h2>Hoe werkt het?</h2>
 <ol>
 <li>Vertel in een paar klikken wat bij je past. Overslaan mag altijd.</li>
-<li>Je ziet meteen je momenten voor de komende 12 maanden, met wat je moet doen.</li>
+<li>Je ziet meteen je datums voor de komende 12 maanden, met wat je moet doen. Een datum uit een brief zet je er met één klik bij vanuit <a href="/brief-uitleggen/">BriefBuddy</a>.</li>
 <li>Zet ze met één knop in je agenda: Google Agenda, Outlook of de agenda op je iPhone. Die herinnert je op tijd.</li>
 </ol>`,
     faq: [
-      ['Waar worden mijn gegevens bewaard?', 'Alleen in de browser op dit apparaat. Wij ontvangen niets. Maak je de browsergegevens leeg, dan is het weg. Met “Bewaar als bestand” kun je een kopie maken en die later terugzetten.'],
+      ['Waar worden mijn gegevens bewaard?', 'Alleen in de browser op dit apparaat. Wij ontvangen niets. Maak je de browsergegevens leeg, dan is het weg. Met “Bewaar als bestand” kun je een kopie maken en die later terugzetten. In een privévenster bewaart je browser niets; Mijn Buddy zegt dat dan.'],
       ['Krijg ik een e-mail of melding van jullie?', 'Alleen als je dat wilt. Je kunt je aanmelden voor herinneringen per e-mail op de vaste momenten van het jaar. Je persoonlijke momenten, zoals het einde van je contracten, zet je in je eigen agenda; die herinnert je, ook als je ToeslagBuddy niet opent.'],
       ['Kan ik Mijn Buddy op een ander apparaat gebruiken?', 'Ja. Kies “Bewaar als bestand” en open dat bestand op het andere apparaat met “Zet bestand terug”.'],
     ],

@@ -37,7 +37,7 @@ test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, asyn
       await p.goto(s.basis + pad);
       for (const [width, height] of MATEN) {
         await p.setViewportSize({ width, height });
-        const over = await p.evaluate(() => new Promise((r) => { requestAnimationFrame(() => {
+        const over = await p.evaluate(() => new Promise((r) => { const meet = () => {
           const W = document.documentElement.clientWidth, d = document.documentElement.scrollWidth - W;
           // Een keuzelijst mag zelf nooit buiten beeld vallen, ook niet als iets eromheen de rest afsnijdt
           const lijst = [...document.querySelectorAll('select')].find((x) => { const b = x.getBoundingClientRect(); return b.width && b.right > W + 1; });
@@ -46,7 +46,7 @@ test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, asyn
           const uit = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && Math.max(b.right, b.left + e.scrollWidth) > W + 1; });
           const e = uit.filter((x) => !uit.some((y) => y !== x && x.contains(y))).pop();
           return r(`${d} px te breed door ${e ? `<${e.tagName.toLowerCase()} class="${e.getAttribute('class') || ''}"> ${e.textContent.trim().slice(0, 40)}` : '?'}`);
-        }); }));
+        }; requestAnimationFrame(meet); setTimeout(meet, 2000); })); // tekent de browser even niets, dan meten we toch
         if (over) mis.push(`${pad} op ${width} px: ${over}`);
       }
     }

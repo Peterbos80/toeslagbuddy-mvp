@@ -108,7 +108,7 @@ const kaartenAlle = `<div class="kaarten">
 
 // Het Pro-hulpmiddel: volledig (in de afgeschermde omgeving) of als demo
 
-const alleCheckLink = `<p class="let-op"><strong>Laat geen geld liggen:</strong> de <a href="/toeslagenradar/">ToeslagenRadar</a> zoekt in zes vragen alles op wat bij je past, ook energiehulp en regelingen van je gemeente.</p>`;
+const alleCheckLink = `<p class="let-op"><strong>Laat geen geld liggen:</strong> de <a href="/toeslagenradar/">ToeslagenRadar</a> zoekt in zes korte stappen alles op wat bij je past, ook energiehulp en regelingen van je gemeente.</p>`;
 
 export const pages = [
   // ───────────────────────────── HOME ─────────────────────────────
@@ -117,7 +117,8 @@ export const pages = [
     title: `Toeslagen berekenen ${NIEUWSTE_JAAR} én regelen | ToeslagBuddy`,
     description: `Bereken gratis al je toeslagen voor ${NIEUWSTE_JAAR} en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.`,
     h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
-    intro: 'Drie vragen, en je ziet meteen waar je kans op maakt. Daarna helpen we met aanvragen, brieven en bezwaar.',
+    css: 'thuis',
+    intro: 'Ontdek waar je recht op hebt, zie wat je moet doen en laat geen geld liggen.',
     calc: 'alles',
     anker: 'check',
     script: ['snelcheck.js', 'helder-laden.js'],

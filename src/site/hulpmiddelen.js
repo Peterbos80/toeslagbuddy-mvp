@@ -116,31 +116,41 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
     kort: 'Brief begrijpen',
     title: 'BriefBuddy: snap je brief en zie wat je moet doen (gratis)',
     description: 'Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.',
-    h1: 'Brief gekregen? Zo pak je het aan',
-    intro: 'BriefBuddy legt hem uit en maakt je antwoord. Je brief blijft op je eigen apparaat.',
+    h1: 'Brief gekregen? Wij leggen hem uit',
+    intro: 'Maak een foto of plak de tekst. Gratis, en je brief blijft op je eigen apparaat.',
     script: ['brief-uitleggen.js', 'interesse.js'],
     body: () => `
 <section class="rekenkaart bu-app" data-brief-uitleggen aria-label="BriefBuddy: brief begrijpen">
+<ol class="bu-weg" aria-label="Zo werkt het">
+<li>${icoon(metFotoLezer() ? 'camera' : 'brief')}<span>${metFotoLezer() ? 'Foto of tekst' : 'Tekst van je brief'}</span></li>
+<li>${icoon('kalender')}<span>Je ziet wat je moet doen, en wanneer</span></li>
+<li>${icoon('potlood')}<span>Je maakt je antwoord</span></li>
+</ol>
 <form novalidate>
-<fieldset class="bu-doel"><legend>Wat wil je?</legend><div class="bu-keuzes">
-${DOELEN.map(([id, t], i) => `<label class="bh-keuze"><input type="radio" name="doel" value="${id}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('\n')}
-</div></fieldset>
+<div class="bu-invoer">
 ${metFotoLezer() ? `<div class="bu-foto" data-bu-foto hidden>
-<p class="mb-knoppen"><label class="knop-licht bu-camera">${icoon('camera')} Maak een foto van je brief<input type="file" accept="image/*" capture="environment"></label>
-<label class="knop-licht">${icoon('upload')} Kies een foto<input type="file" accept="image/*" multiple></label></p>
+<p class="mb-knoppen"><label class="knop bu-camera">${icoon('camera')} Maak een foto van je brief<input type="file" accept="image/*" capture="environment"></label>
+<label class="knop-licht bu-kies">${icoon('upload')} Kies een foto<span class="bu-lang">&nbsp;van je brief</span><input type="file" accept="image/*" multiple></label></p>
 <p class="subtiel">We lezen je foto op je eigen apparaat. Hij wordt niet verstuurd en niet bewaard.</p>
 <p class="bu-foto-melding" data-bu-foto-melding role="status" aria-live="polite"></p>
 </div>
 ` : ''}<div class="mb-veld"><label for="bu-tekst">${metFotoLezer() ? 'Of plak de tekst van je brief' : 'Tekst van je brief'}</label>
-<textarea id="bu-tekst" rows="9" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld: Belastingdienst. Datum 4 november 2026. Aanslag inkomstenbelasting 2025. Te betalen € 340,00 vóór 4 januari 2027."></textarea></div>
+<textarea id="bu-tekst" rows="5" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld: Belastingdienst. Datum 4 november 2026. Te betalen € 340,00 vóór 4 januari 2027."></textarea></div>
+</div>
+<p class="mb-knoppen"><button type="submit" class="knop">Leg mijn brief uit</button> <button type="button" class="knop-licht" data-bu-wis>Wissen</button></p>
 <details class="bu-tip"><summary>${metFotoLezer() ? 'Lukt de foto niet? Kopieer de tekst met je telefoon' : 'Brief op papier? Zo kopieer je de tekst met je telefoon'}</summary>
 <ul>
 <li><strong>iPhone:</strong> open de Camera en richt op de brief. Tik op het tekst-icoon rechtsonder en daarna op <em>Kopieer alles</em>. Plak het hierboven.</li>
 <li><strong>Android:</strong> open de Camera of Google Lens, kies <em>Tekst</em>, selecteer alles en tik op <em>Kopiëren</em>. Plak het hierboven.</li>
 <li>Je burgerservicenummer (BSN) is niet nodig. Laat het gerust weg.</li>
 </ul></details>
-<p class="mb-knoppen"><button type="submit" class="knop">Leg mijn brief uit</button> <button type="button" class="knop-licht" data-bu-wis>Wissen</button></p>
-<p data-bu-direct hidden>Heb je de brief niet bij de hand? <a href="/brief-maken/">Maak direct je antwoord →</a></p>
+<details class="bu-tip bu-zonder"><summary>Heb je de brief niet bij de hand? Begin met wat je wilt</summary>
+<div>
+<fieldset class="bu-doel"><legend>Wat wil je?</legend><div class="bu-keuzes">
+${DOELEN.map(([id, t], i) => `<label class="bh-keuze"><input type="radio" name="doel" value="${id}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('\n')}
+</div></fieldset>
+<p data-bu-direct hidden><a class="knop-licht" href="/brief-maken/">Maak direct je antwoord →</a></p>
+</div></details>
 </form>
 <div data-bu-uitkomst aria-live="polite"></div>
 </section>
@@ -166,7 +176,7 @@ ${interesseBlok('briefbuddy-overzicht', 'Zou je betalen voor BriefBuddy met al j
     faq: [
       ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst en de foto van je brief worden op je eigen apparaat gelezen en gaan nergens naartoe, ook niet naar een AI-model. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
       ...(metFotoLezer() ? [['Waar moet een foto van mijn brief aan voldoen?', 'Leg de brief plat op tafel, zorg voor veel licht en houd je telefoon er recht boven. De hele bladzijde moet in beeld zijn. Is de foto niet scherp genoeg, dan zegt BriefBuddy dat en nemen we niets over. Vergelijk de datum en de bedragen altijd met je brief.']] : []),
-      ['Welke brieven kan BriefBuddy uitleggen?', 'Brieven van Dienst Toeslagen, de Belastingdienst (voorlopige aanslag, aanslag, aangifte), het CJIB, het CAK, de SVB, DUO, UWV, je gemeente of waterschap, je zorgverzekeraar, je energieleverancier, incassobureaus, deurwaarders en pensioenfondsen.'],
+      ['Welke brieven kan BriefBuddy uitleggen?', 'Brieven van Dienst Toeslagen, de Belastingdienst (voorlopige aanslag, aanslag, aangifte), het CJIB, het CAK, de SVB, DUO, UWV, je gemeente of waterschap, je zorgverzekeraar, je energieleverancier, je verhuurder, incassobureaus, deurwaarders en pensioenfondsen. Herkent BriefBuddy je brief niet zeker, dan zegt hij dat en zie je wat je veilig kunt doen.'],
       ['Hoe lang heb ik om bezwaar te maken?', 'Tegen een besluit van de overheid maak je bezwaar binnen 6 weken na de datum op de brief. Tegen een verkeersboete stel je binnen 6 weken beroep in bij de officier van justitie. Bij een zorgverzekeraar of bedrijf is er geen bezwaar; je dient dan een klacht in.'],
       ['Wat als ik een brief van een deurwaarder krijg?', 'Reageer altijd vóór de datum in de brief, ook als je het eens bent met de schuld. Bel je gemeente voor gratis schuldhulp of Het Juridisch Loket voor gratis juridisch advies.'],
       ['Kan BriefBuddy ook een brief terugschrijven?', 'Ja. Na de uitleg kun je meteen je antwoord maken: bezwaar, een verzoek om een betalingsregeling, of een brief dat de rekening niet klopt. Voor de overheid, energie- en warmtebedrijven, zorgverzekeraars en incassobureaus.'],
@@ -179,7 +189,7 @@ ${interesseBlok('briefbuddy-overzicht', 'Zou je betalen voor BriefBuddy met al j
     title: 'BriefBuddy: bezwaarbrief of betalingsregeling maken (gratis)',
     description: 'Bezwaar maken of een betalingsregeling vragen? BriefBuddy maakt je brief aan Toeslagen, gemeente, energiebedrijf of incassobureau, met de juiste termijn.',
     h1: 'Maak je antwoord op een brief',
-    intro: `Klopt er iets niet, of kun je niet betalen? ${metAi() ? 'Vertel het in je eigen woorden. BriefBuddy schrijft het netjes op en zet je brief klaar' : 'BriefBuddy zet je brief klaar'}, met de juiste regels en de datum waarop hij binnen moet zijn. Jij leest hem na en verstuurt hem.`,
+    intro: 'Kies van wie de brief is en wat je wilt. BriefBuddy zet een concept klaar, met de uiterste datum erbij. Jij leest het na en verstuurt het zelf.',
     script: ['brief-maken.js'],
     body: () => `
 <section class="rekenkaart bh-app bm-app" data-brief-maken aria-label="BriefBuddy: brief maken">

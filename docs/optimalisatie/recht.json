@@ -1,0 +1,594 @@
+{
+ "onderdeel": "recht",
+ "items": [
+  {
+   "id": "REC-01",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "BriefBuddy, CJIB",
+   "probleem": "Een strafbeschikking werd als verkeersboete gelezen: 6 weken en een beroepschrift. In het echt is het verzet bij het OM, meestal 14 dagen, en betalen is akkoord gaan.",
+   "oplossing": "Eigen soort met 14 dagen, eerst gratis advies, geen brief van ons; waarschuwing bij het beroepschrift.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een brief met ‘strafbeschikking’ geeft verzet binnen 14 dagen en geen knop naar een beroepschrift.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-02",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "BriefBuddy, CAK",
+   "probleem": "Bij de hogere zorgpremie stond ‘maak binnen 6 weken bezwaar’ en ging de betalingsregeling naar het CAK. Beide kan niet.",
+   "oplossing": "Verwijzing en knop naar de zorgverzekeraar, geen bezwaartermijn meer.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js",
+    "src/site/brief-soorten.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Soort cak-wanbetaler heeft geen bezwaartermijn en de knop opent een brief aan de zorgverzekeraar.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-03",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "BriefBuddy, UWV",
+   "probleem": "Stopt de Ziektewet omdat je weer kunt werken, dan is de termijn vaak 2 weken; de site zei 6.",
+   "oplossing": "Extra zin, kortere datum bij zo’n brief en waarschuwing in de briefmaker.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een Ziektewet-brief met ‘hersteld’ geeft een datum 14 dagen na de brief, een WW-brief 42 dagen.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-04",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "BriefBuddy, termijn",
+   "probleem": "Noemt een brief zelf een kortere termijn, dan toonde de site toch 6 weken.",
+   "oplossing": "De kortere termijn uit de brief gaat voor, ook in de briefmaker. Nooit een latere datum dan 6 weken.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js",
+    "public/js/brief-maken.js",
+    "public/js/brief-uitleggen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "‘Binnen 4 weken bezwaar’ geeft 28 dagen; zinnen over betalen of beslissen tellen niet mee.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-05",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "BriefBuddy, CJIB",
+   "probleem": "De verhoging bij de tweede aanmaning stond te laag: een boete van € 100 wordt € 300, niet € 200.",
+   "oplossing": "Zin verbeterd met voorbeeld.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De uitleg noemt 100 euro die 300 euro wordt.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-06",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "Briefmaker, Belastingdienst",
+   "probleem": "Na de 6 weken maakte de briefmaker een bezwaarbrief die te laat was.",
+   "oplossing": "Dan komt er een verzoek om ambtshalve vermindering, met de termijn van 5 jaar.",
+   "bestanden": [
+    "src/calc/briefbuddy.js",
+    "public/js/brief-maken.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een aanslag van meer dan 6 weken oud geeft een verzoek om vermindering, een nieuwe aanslag een bezwaar.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "ec14bf4",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-07",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Briefmaker, voorlopige aanslag",
+   "probleem": "Geen waarschuwing dat bezwaar en een betalingsregeling niet kunnen bij een voorlopige aanslag van dit jaar.",
+   "oplossing": "Waarschuwing boven de brief en uitleg over wijzigen.",
+   "bestanden": [
+    "src/calc/briefbuddy.js",
+    "public/js/brief-maken.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bij Belastingdienst en ‘ik ben het er niet mee eens’ staat de waarschuwing boven de brief.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-08",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Briefmaker, laatste dag",
+   "probleem": "Een termijn die in het weekend of op een feestdag eindigt, heette een of meer dagen te vroeg voorbij.",
+   "oplossing": "De eerstvolgende werkdag telt nog; eerst tonen we de strengste datum.",
+   "bestanden": [
+    "src/calc/terugbetalen.js",
+    "src/calc/brieven.js",
+    "src/calc/briefbuddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Zes weken die op zaterdag 2 januari 2027 eindigen, heten op zondag nog niet voorbij.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-09",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Briefmaker, versturen",
+   "probleem": "‘Moet uiterlijk X binnen zijn’ was strenger dan de regel en kon iemand laten afhaken.",
+   "oplossing": "‘Verstuur je brief uiterlijk X’, met het advies eerder en aangetekend. Bij herziening blijft ‘binnen zijn’ staan.",
+   "bestanden": [
+    "public/js/brief-maken.js",
+    "src/site/hulpmiddelen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bij bezwaar staat ‘verstuur uiterlijk’, bij herziening ‘binnen zijn’.",
+   "tests": "test/e2e/brief-maken.e2e.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-10",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "BriefBuddy, eigen bijdrage",
+   "probleem": "De Wmo-bijdrage heette afhankelijk van inkomen en vermogen. Het is meestal een vast bedrag.",
+   "oplossing": "Wmo en Wlz uit elkaar gehaald.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De uitleg noemt voor de Wmo een vast bedrag en alleen voor de Wlz inkomen en vermogen.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-11",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Belastingdienst, betalen",
+   "probleem": "Er stond niet hoe lang een regeling duurt en dat kort uitstel bestaat.",
+   "oplossing": "12 maanden, 4 maanden uitstel, telefoonnummer en de juiste pagina als bron.",
+   "bestanden": [
+    "src/calc/briefbuddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De uitleg noemt 12 maanden en 4 maanden.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-12",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Incasso",
+   "probleem": "Verjaring van oude rekeningen ontbrak op de pagina over incasso.",
+   "oplossing": "2 jaar en 5 jaar genoemd, met de uitzondering en Het Juridisch Loket.",
+   "bestanden": [
+    "src/site/brief-soorten.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De pagina noemt beide termijnen en wat ze opnieuw laat lopen.",
+   "tests": "test/brief-soorten.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-13",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Gemeente",
+   "probleem": "Brieven over bijstand werden niet herkend en een parkeernaheffing kreeg de uitleg van de gewone aanslag.",
+   "oplossing": "Twee eigen soorten met bezwaartermijn en verwijzing naar gratis hulp.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Beide brieven krijgen hun eigen uitleg; de gewone aanslag verandert niet.",
+   "tests": "test/recht.test.js",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-14",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Gemeente, energie",
+   "probleem": "Kwijtschelding ‘meestal binnen 3 maanden’ was niet te bevestigen; bij WOZ en energie ontbrak een voorwaarde.",
+   "oplossing": "Teksten genuanceerd en aangevuld uit de officiële bron.",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/brief-soorten.js",
+    "src/site/kansen-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen vaste termijn meer voor kwijtschelding; WOZ noemt de laatste 6 weken; energie noemt het nakomen van afspraken.",
+   "tests": "alle unittests",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-15",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Invorderingsrente",
+   "probleem": "Vraag INH-15: geldt 4,3% ook in 2027?",
+   "oplossing": "Nagekeken: het voorbeeld van de Belastingdienst rekent met 4,3% tot en met 30 september 2027. Geen wijziging nodig.",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bron en geldigheid staan in feiten-recht.md.",
+   "tests": "",
+   "status": "DONE",
+   "commit": "4139b20",
+   "bewijs": "docs/optimalisatie/feiten-recht.md"
+  },
+  {
+   "id": "REC-16",
+   "prioriteit": "P2",
+   "batch": 2,
+   "onderdeel": "Toeslagen, verrekenen",
+   "probleem": "De uitleg noemt niet dat je de beslagvrije voet kunt laten herberekenen en dat een persoonlijke regeling het verrekenen stopt.",
+   "oplossing": "Eén zin toevoegen en meteen inspreken.",
+   "bestanden": [
+    "src/calc/terugbetalen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De uitleg bij verrekenen noemt beide.",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "P2, en een nieuwe zin verbergt de knop Luister tot hij is ingesproken."
+  },
+  {
+   "id": "REC-17",
+   "prioriteit": "P2",
+   "batch": 2,
+   "onderdeel": "Energie",
+   "probleem": "Of er nog een aparte winterregel is, is niet bevestigd.",
+   "oplossing": "Energieregeling lezen en zo nodig aanvullen.",
+   "bestanden": [
+    "src/site/kansen-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De regel staat met bron in feiten-recht.md.",
+   "tests": "",
+   "status": "BLOCKED",
+   "reden": "wetten.overheid.nl is vanaf deze werkplek niet te openen. De site beweert er niets stelligs over."
+  },
+  {
+   "id": "REC-18",
+   "prioriteit": "P2",
+   "batch": 2,
+   "onderdeel": "Toeslagen, hardheid",
+   "probleem": "Matiging van een terugvordering staat niet op de site en is niet onderzocht.",
+   "oplossing": "Officiële voorwaarden opzoeken en kort uitleggen, met verwijzing naar sociaal raadslieden.",
+   "bestanden": [
+    "src/calc/terugbetalen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Uitleg met bron, zonder belofte.",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "P2; buiten deze zuinige ronde gehouden."
+  },
+  {
+   "id": "REC-19",
+   "prioriteit": "P1",
+   "batch": 2,
+   "onderdeel": "Stem",
+   "probleem": "Door gewijzigde of nieuwe zinnen is de knop Luister weg bij zeven soorten: cak-wanbetaler, cak-eigen-bijdrage, cjib-aanmaning, uwv-besluit, cjib-strafbeschikking, gemeente-parkeren en gemeente-besluit.",
+   "oplossing": "De nieuwe zinnen inspreken met de bestaande stem.",
+   "bestanden": [
+    "public/stem/opnames.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alle soorten hebben weer een knop Luister.",
+   "tests": "",
+   "status": "BLOCKED",
+   "reden": "Gebeurt vanzelf na publicatie: de bestaande workflow spreekt gewijzigde zinnen opnieuw in met de vaste stem"
+  },
+  {
+   "id": "REC-20",
+   "prioriteit": "P2",
+   "batch": 2,
+   "onderdeel": "BriefBuddy, verhuurder",
+   "probleem": "Brieven van een verhuurder, zoals huurverhoging, worden niet herkend.",
+   "oplossing": "Afzender ‘verhuurder’ met uitleg over huurverhoging en Huurcommissie.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een brief over huurverhoging krijgt uitleg met bron.",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Nieuwe afzender en huurregels vragen eigen bronnenonderzoek.",
+   "voor": "briefbuddy"
+  },
+  {
+   "id": "REC-21",
+   "prioriteit": "P2",
+   "batch": 2,
+   "onderdeel": "Zorgverzekeraar",
+   "probleem": "‘Bij 2 maanden achterstand biedt je verzekeraar een regeling aan’ is niet bevestigd in de wet.",
+   "oplossing": "Artikel 18a Zorgverzekeringswet lezen.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/site/brief-soorten.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bron staat in feiten-recht.md of de zin is afgezwakt.",
+   "tests": "",
+   "status": "BLOCKED",
+   "reden": "wetten.overheid.nl is niet te openen; Rijksoverheid zegt ‘kan’."
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Eigen soort met 14 dagen, eerst gratis advies, geen brief van ons; waarschuwing bij het beroepschrift.",
+   "waarom": "Een strafbeschikking werd als verkeersboete gelezen: 6 weken en een beroepschrift. In het echt is het verzet bij het OM, meestal 14 dagen, en betalen is akkoord gaan.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "Verwijzing en knop naar de zorgverzekeraar, geen bezwaartermijn meer.",
+   "waarom": "Bij de hogere zorgpremie stond ‘maak binnen 6 weken bezwaar’ en ging de betalingsregeling naar het CAK. Beide kan niet.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js",
+    "src/site/brief-soorten.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "Extra zin, kortere datum bij zo’n brief en waarschuwing in de briefmaker.",
+   "waarom": "Stopt de Ziektewet omdat je weer kunt werken, dan is de termijn vaak 2 weken; de site zei 6.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "De kortere termijn uit de brief gaat voor, ook in de briefmaker. Nooit een latere datum dan 6 weken.",
+   "waarom": "Noemt een brief zelf een kortere termijn, dan toonde de site toch 6 weken.",
+   "bestanden": [
+    "src/calc/brieflezer.js",
+    "src/calc/briefbuddy.js",
+    "public/js/brief-maken.js",
+    "public/js/brief-uitleggen.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "Zin verbeterd met voorbeeld.",
+   "waarom": "De verhoging bij de tweede aanmaning stond te laag: een boete van € 100 wordt € 300, niet € 200.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "Dan komt er een verzoek om ambtshalve vermindering, met de termijn van 5 jaar.",
+   "waarom": "Na de 6 weken maakte de briefmaker een bezwaarbrief die te laat was.",
+   "bestanden": [
+    "src/calc/briefbuddy.js",
+    "public/js/brief-maken.js"
+   ],
+   "commit": "ec14bf4"
+  },
+  {
+   "wat": "Waarschuwing boven de brief en uitleg over wijzigen.",
+   "waarom": "Geen waarschuwing dat bezwaar en een betalingsregeling niet kunnen bij een voorlopige aanslag van dit jaar.",
+   "bestanden": [
+    "src/calc/briefbuddy.js",
+    "public/js/brief-maken.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "De eerstvolgende werkdag telt nog; eerst tonen we de strengste datum.",
+   "waarom": "Een termijn die in het weekend of op een feestdag eindigt, heette een of meer dagen te vroeg voorbij.",
+   "bestanden": [
+    "src/calc/terugbetalen.js",
+    "src/calc/brieven.js",
+    "src/calc/briefbuddy.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "‘Verstuur je brief uiterlijk X’, met het advies eerder en aangetekend. Bij herziening blijft ‘binnen zijn’ staan.",
+   "waarom": "‘Moet uiterlijk X binnen zijn’ was strenger dan de regel en kon iemand laten afhaken.",
+   "bestanden": [
+    "public/js/brief-maken.js",
+    "src/site/hulpmiddelen.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "Wmo en Wlz uit elkaar gehaald.",
+   "waarom": "De Wmo-bijdrage heette afhankelijk van inkomen en vermogen. Het is meestal een vast bedrag.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "12 maanden, 4 maanden uitstel, telefoonnummer en de juiste pagina als bron.",
+   "waarom": "Er stond niet hoe lang een regeling duurt en dat kort uitstel bestaat.",
+   "bestanden": [
+    "src/calc/briefbuddy.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "2 jaar en 5 jaar genoemd, met de uitzondering en Het Juridisch Loket.",
+   "waarom": "Verjaring van oude rekeningen ontbrak op de pagina over incasso.",
+   "bestanden": [
+    "src/site/brief-soorten.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "Twee eigen soorten met bezwaartermijn en verwijzing naar gratis hulp.",
+   "waarom": "Brieven over bijstand werden niet herkend en een parkeernaheffing kreeg de uitleg van de gewone aanslag.",
+   "bestanden": [
+    "src/calc/brieflezer.js"
+   ],
+   "commit": "4139b20"
+  },
+  {
+   "wat": "Teksten genuanceerd en aangevuld uit de officiële bron.",
+   "waarom": "Kwijtschelding ‘meestal binnen 3 maanden’ was niet te bevestigen; bij WOZ en energie ontbrak een voorwaarde.",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/brief-soorten.js",
+    "src/site/kansen-pages.js"
+   ],
+   "commit": "4139b20"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests, met negen nieuwe over middel en termijn",
+   "soort": "automatisch",
+   "commando": "TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "674 geslaagd, 0 mislukt"
+  },
+  {
+   "wat": "Browsertests brief maken, uitleggen, soorten en kansen",
+   "soort": "lokaal",
+   "commando": "CHROMIUM_PATH=/opt/pw-browsers/chromium TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/{brief-maken,brief-uitleggen,brief-soorten,kansen}.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "24 geslaagd, 0 mislukt"
+  },
+  {
+   "wat": "Browsertest gewicht van de pagina’s",
+   "soort": "lokaal",
+   "commando": "CHROMIUM_PATH=/opt/pw-browsers/chromium TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/gewicht.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "gedraaid na de eerste commit, niet opnieuw na de tweede"
+  },
+  {
+   "wat": "Briefmaker op 390 pixels breed bekeken: beroep en te laat bij de Belastingdienst",
+   "soort": "lokaal",
+   "commando": "los script met een schermafbeelding",
+   "uitkomst": "geslaagd",
+   "toelichting": "geen fouten, niets buiten beeld; vóór de tweede commit"
+  },
+  {
+   "wat": "Overige browsertests, Safari en Firefox",
+   "soort": "lokaal",
+   "commando": "",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "zuinige ronde"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "De datum in de brief of de soort wordt verkeerd gelezen, waardoor de termijn niet klopt.",
+   "kans": "middel",
+   "gevolg": "hoog",
+   "maatregel": "Een kortere termijn uit de brief gaat voor, de strengste datum staat eerst en de uitleg zegt dat je op de brief kijkt.",
+   "status": "beheerst"
+  },
+  {
+   "risico": "Regels over strafbeschikking en Ziektewet zijn alleen via zoekresultaten van officiële sites gelezen.",
+   "kans": "laag",
+   "gevolg": "hoog",
+   "maatregel": "Tekst zegt ‘meestal’ en ‘vaak’, wijst naar de brief en Het Juridisch Loket. Pagina’s een keer zelf openen.",
+   "status": "open"
+  },
+  {
+   "risico": "De invorderingsrente verandert in 2027.",
+   "kans": "laag",
+   "gevolg": "middel",
+   "maatregel": "Begin 2027 en in het najaar opnieuw kijken.",
+   "status": "open"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "Juiste termijn en middel per brief",
+   "voor": 6,
+   "na": 8.5,
+   "onderbouwing": "Zes fouten die een termijn of geld kosten zijn weg en getest; drie officiële bronnen konden niet rechtstreeks worden gelezen."
+  },
+  {
+   "onderdeel": "Onderbouwing van juridische teksten",
+   "voor": 5,
+   "na": 8,
+   "onderbouwing": "Per bewering bron, soort en oordeel in feiten-recht.md; vier punten blijven onzeker."
+  }
+ ]
+}
