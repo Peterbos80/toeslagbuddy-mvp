@@ -9,10 +9,12 @@ const ids = (lijst) => lijst.map((x) => x.id);
 test('zonder profiel: de vaste momenten van alle drie de stappen, binnen 12 maanden en op datum', () => {
   const m = momenten(PROFIEL_LEEG, NU);
   // 27 december 2026: eenmalig seintje over de uiterste dag voor 2025
-  assert.deepEqual(ids(m), ['aanvragen-vorig-jaar', 'voorschot-januari', 'aangifte', 'definitief', 'zorgpremies', 'aanvragen-vorig-jaar', 'zorg-overstappen']);
+  // Overstappen kan nog tot en met 31 december, ook al was het seintje op 20 december
+  assert.deepEqual(ids(m), ['aanvragen-vorig-jaar', 'zorg-overstappen', 'voorschot-januari', 'aangifte', 'definitief', 'zorgpremies', 'aanvragen-vorig-jaar', 'zorg-overstappen']);
   assert.equal(m[0].datum, '2026-12-27');
   assert.match(m[0].titel, /2025.*31 december/);
-  assert.equal(m[1].datum, '2027-01-05');
+  assert.equal(m[1].datum, '2026-12-31');
+  assert.equal(m[2].datum, '2027-01-05');
   assert.equal(m.at(-1).datum, '2027-12-20');
   assert.deepEqual([...new Set(m.map((x) => x.stap))].sort(), [1, 2, 3]);
   for (const x of m) {
@@ -70,7 +72,7 @@ test('agendabestand: geldig iCalendar met hele dagen, herinnering en gevouwen re
 });
 
 test('Google Agenda-link en het opschonen van een bewaard of geïmporteerd profiel', () => {
-  const x = momenten(PROFIEL_LEEG, NU)[1];
+  const x = momenten(PROFIEL_LEEG, NU)[2];
   const u = new URL(googleAgendaUrl(x));
   assert.equal(u.origin, 'https://calendar.google.com');
   assert.equal(u.searchParams.get('dates'), '20270105/20270106');
@@ -79,4 +81,27 @@ test('Google Agenda-link en het opschonen van een bewaard of geïmporteerd profi
   assert.deepEqual(p, { huurt: null, toeslag: true, wisselend: null, kinderen: [{ geboren: '2015-05', naam: 'x'.repeat(30) }, { geboren: '', naam: '' }], contracten: { energie: '2027-03-01', internet: '', mobiel: '' } });
   assert.deepEqual(schoonProfiel(null), schoonProfiel(PROFIEL_LEEG));
   assert.equal(dagenTot('2027-01-05', NU), 13);
+});
+
+test('een uiterste datum blijft staan tot het echt niet meer kan', async () => {
+  const { momenten } = await import('../src/calc/buddy.js');
+  const eind = momenten({}, new Date(2026, 11, 29));
+  assert.deepEqual(eind.filter((x) => x.datum === '2026-12-31').map((x) => x.id), ['aanvragen-vorig-jaar', 'zorg-overstappen']);
+  assert.ok(!momenten({}, new Date(2027, 0, 2)).some((x) => x.datum < '2027-01-02'));
+  assert.equal(momenten({}, new Date(2027, 3, 20)).find((x) => x.id === 'aangifte').datum, '2027-05-01');
+});
+
+test('eigen datums: netjes, zonder links naar buiten en zonder dubbele', async () => {
+  const { momenten, schoonEigen, ics } = await import('../src/calc/buddy.js');
+  const lijst = schoonEigen([
+    { id: 'brief-boete-2027-02-10', datum: '2027-02-10', titel: 'Betalen vóór: boete', tekst: 'x', url: '/brief-uitleggen/', knop: 'Naar BriefBuddy' },
+    { id: 'brief-boete-2027-02-10', datum: '2027-02-10', titel: 'dubbel', url: 'https://kwaad.example/' },
+    { datum: 'morgen', titel: 'geen datum' }, null, { datum: '2027-01-01' }, { datum: '2027-03-03', titel: 'x', url: 'javascript:alert(1)' },
+  ]);
+  assert.equal(lijst.length, 2);
+  assert.ok(lijst.every((x) => x.url === '/mijn-buddy/'));
+  assert.deepEqual(schoonEigen('kapot'), []);
+  const m = momenten({}, new Date(2027, 0, 10), lijst);
+  assert.ok(m.find((x) => x.eigen && x.datum === '2027-02-10'));
+  assert.match(ics(m), /20270210/);
 });

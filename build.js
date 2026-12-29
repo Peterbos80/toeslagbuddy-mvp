@@ -386,9 +386,9 @@ ${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" ari
 ${home ? '</div>' : ''}
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
 ${advertentie('slotInhoud', page)}
-${hulpEerst ? '' : balk}
+${hulpEerst || page.slug === '/mijn-buddy/' ? '' : balk}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
-${hulpEerst ? body.replace(NA_HULP, `${balk}\n${kopFoto.replace('class="foto', 'class="foto foto-naast')}`) : body}
+${hulpEerst ? body.replace(NA_HULP, `${balk}\n${kopFoto.replace('class="foto', 'class="foto foto-naast')}`) : page.slug === '/mijn-buddy/' ? body.replace('<h2>Waarom Mijn Buddy?</h2>', `${balk}\n<h2>Waarom Mijn Buddy?</h2>`) : body}
 ${page.taal === 'nl' ? naarRadar(page.slug, body) : ''}
 ${leesOok(page)}
 ${verdienHtml(page, body)}
