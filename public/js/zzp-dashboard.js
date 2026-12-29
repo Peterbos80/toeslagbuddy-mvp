@@ -1,6 +1,7 @@
 // Mijn toeslagbewaker: maandelijkse checks bewaren op dit apparaat (localStorage).
 // Geen account nodig; exporteren/importeren om naar een ander apparaat te verhuizen.
 import { euro } from './toeslagen.js';
+import { schoneChecks } from './zzp.js';
 
 const SLEUTEL = 'toeslagbuddy-zzp-v1';
 const sectie = document.getElementById('mijn-overzicht');
@@ -8,8 +9,7 @@ let laatste = null;
 
 function lees() {
   try {
-    const d = JSON.parse(localStorage.getItem(SLEUTEL) || '[]');
-    return Array.isArray(d) ? d : [];
+    return schoneChecks(JSON.parse(localStorage.getItem(SLEUTEL) || '[]'));
   } catch {
     return [];
   }
@@ -103,10 +103,11 @@ document.querySelector('[data-import]')?.addEventListener('change', async (e) =>
   const f = e.target.files[0];
   if (!f) return;
   try {
-    const nieuw = JSON.parse(await f.text());
-    if (!Array.isArray(nieuw)) throw new Error();
+    const ruw = JSON.parse(await f.text());
+    if (!Array.isArray(ruw)) throw new Error();
+    const nieuw = schoneChecks(ruw);
     const gezien = new Set(lees().map((x) => x.datum));
-    schrijf([...lees(), ...nieuw.filter((x) => x && x.datum && !gezien.has(x.datum))].sort((a, b) => a.datum.localeCompare(b.datum)));
+    schrijf([...lees(), ...nieuw.filter((x) => !gezien.has(x.datum))].sort((a, b) => a.datum.localeCompare(b.datum)));
     toon();
   } catch {
     alert('Dit bestand kan niet worden ingelezen.');

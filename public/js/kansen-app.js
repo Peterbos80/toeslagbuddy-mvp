@@ -26,7 +26,7 @@ if (app) {
   }
   chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); toon(); }));
   // Vanaf een andere pagina: /kansen/#huur,laag
-  const vooraf = decodeURIComponent(location.hash.slice(1)).split(',');
+  const vooraf = location.hash.slice(1).replace(/%2C/gi, ',').split(',');
   chips.filter((c) => vooraf.includes(c.dataset.situatie)).forEach((c) => c.setAttribute('aria-pressed', 'true'));
   toon();
 }
