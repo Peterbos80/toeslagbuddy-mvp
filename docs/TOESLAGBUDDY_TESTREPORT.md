@@ -23,3 +23,13 @@ Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand o
 | Browsertests startpagina, menu en drie manieren | automatisch | `node --test test/e2e/site.e2e.js (gefilterd)` | geslaagd | 7 van 7, op 360 tot 1366 pixels breed |
 | Volledige browsertest en databasetests op deze branch | automatisch | `npm run test:e2e` | niet uitgevoerd | Volgt bij PLAN-12a |
 
+## recht
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests, met negen nieuwe over middel en termijn | automatisch | `TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js` | geslaagd | 674 geslaagd, 0 mislukt |
+| Browsertests brief maken, uitleggen, soorten en kansen | lokaal | `CHROMIUM_PATH=/opt/pw-browsers/chromium TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/{brief-maken,brief-uitleggen,brief-soorten,kansen}.e2e.js` | geslaagd | 24 geslaagd, 0 mislukt |
+| Browsertest gewicht van de pagina’s | lokaal | `CHROMIUM_PATH=/opt/pw-browsers/chromium TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/gewicht.e2e.js` | geslaagd | gedraaid na de eerste commit, niet opnieuw na de tweede |
+| Briefmaker op 390 pixels breed bekeken: beroep en te laat bij de Belastingdienst | lokaal | `los script met een schermafbeelding` | geslaagd | geen fouten, niets buiten beeld; vóór de tweede commit |
+| Overige browsertests, Safari en Firefox | lokaal | – | niet uitgevoerd | zuinige ronde |
+

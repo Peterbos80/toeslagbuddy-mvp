@@ -135,9 +135,10 @@
    "afhankelijkheden": "",
    "risico": "hoog",
    "acceptatie": "Tabel met bewering, soort, bron en datum; wat te stellig is, is aangepast",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/recht.test.js",
+   "status": "TESTING",
+   "reden": "Nagekeken en verbeterd (zie REC-punten). Volledige browsertest volgt",
+   "commit": "4139b20"
   },
   {
    "id": "PLAN-02",
@@ -206,8 +207,8 @@
    "risico": "middel",
    "acceptatie": "Onzekerheid is zichtbaar, een antwoord is altijd een concept, persoonsgegevens gaan niet mee, uitval geeft een bruikbare melding",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 3"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-06a",

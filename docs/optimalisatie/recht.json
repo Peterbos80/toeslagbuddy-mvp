@@ -348,9 +348,8 @@
    "risico": "laag",
    "acceptatie": "Alle soorten hebben weer een knop Luister.",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Inspreken vraagt een dienst buiten de repository en akkoord van de eigenaar.",
-   "voor": "de eigenaar"
+   "status": "BLOCKED",
+   "reden": "Gebeurt vanzelf na publicatie: de bestaande workflow spreekt gewijzigde zinnen opnieuw in met de vaste stem"
   },
   {
    "id": "REC-20",

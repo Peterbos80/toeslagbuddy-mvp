@@ -21,3 +21,22 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 | Drie stappen heten nu drie manieren om meer over te houden | Het zijn soorten hulp, geen volgorde | src/site/stappen.js, src/site/thuis.js, src/site/familie-pages.js | f66058e |
 | Nulmeting en test op behoud | Niets mag stil verdwijnen | scripts/nulmeting.js, test/behoud.test.js | c9a500a |
 
+## recht
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Eigen soort met 14 dagen, eerst gratis advies, geen brief van ons; waarschuwing bij het beroepschrift. | Een strafbeschikking werd als verkeersboete gelezen: 6 weken en een beroepschrift. In het echt is het verzet bij het OM, meestal 14 dagen, en betalen is akkoord gaan. | src/calc/brieflezer.js, src/calc/briefbuddy.js | 4139b20 |
+| Verwijzing en knop naar de zorgverzekeraar, geen bezwaartermijn meer. | Bij de hogere zorgpremie stond ‘maak binnen 6 weken bezwaar’ en ging de betalingsregeling naar het CAK. Beide kan niet. | src/calc/brieflezer.js, src/calc/briefbuddy.js, src/site/brief-soorten.js | 4139b20 |
+| Extra zin, kortere datum bij zo’n brief en waarschuwing in de briefmaker. | Stopt de Ziektewet omdat je weer kunt werken, dan is de termijn vaak 2 weken; de site zei 6. | src/calc/brieflezer.js, src/calc/briefbuddy.js | 4139b20 |
+| De kortere termijn uit de brief gaat voor, ook in de briefmaker. Nooit een latere datum dan 6 weken. | Noemt een brief zelf een kortere termijn, dan toonde de site toch 6 weken. | src/calc/brieflezer.js, src/calc/briefbuddy.js, public/js/brief-maken.js, public/js/brief-uitleggen.js | 4139b20 |
+| Zin verbeterd met voorbeeld. | De verhoging bij de tweede aanmaning stond te laag: een boete van € 100 wordt € 300, niet € 200. | src/calc/brieflezer.js | 4139b20 |
+| Dan komt er een verzoek om ambtshalve vermindering, met de termijn van 5 jaar. | Na de 6 weken maakte de briefmaker een bezwaarbrief die te laat was. | src/calc/briefbuddy.js, public/js/brief-maken.js | ec14bf4 |
+| Waarschuwing boven de brief en uitleg over wijzigen. | Geen waarschuwing dat bezwaar en een betalingsregeling niet kunnen bij een voorlopige aanslag van dit jaar. | src/calc/briefbuddy.js, public/js/brief-maken.js | 4139b20 |
+| De eerstvolgende werkdag telt nog; eerst tonen we de strengste datum. | Een termijn die in het weekend of op een feestdag eindigt, heette een of meer dagen te vroeg voorbij. | src/calc/terugbetalen.js, src/calc/brieven.js, src/calc/briefbuddy.js | 4139b20 |
+| ‘Verstuur je brief uiterlijk X’, met het advies eerder en aangetekend. Bij herziening blijft ‘binnen zijn’ staan. | ‘Moet uiterlijk X binnen zijn’ was strenger dan de regel en kon iemand laten afhaken. | public/js/brief-maken.js, src/site/hulpmiddelen.js | 4139b20 |
+| Wmo en Wlz uit elkaar gehaald. | De Wmo-bijdrage heette afhankelijk van inkomen en vermogen. Het is meestal een vast bedrag. | src/calc/brieflezer.js | 4139b20 |
+| 12 maanden, 4 maanden uitstel, telefoonnummer en de juiste pagina als bron. | Er stond niet hoe lang een regeling duurt en dat kort uitstel bestaat. | src/calc/briefbuddy.js | 4139b20 |
+| 2 jaar en 5 jaar genoemd, met de uitzondering en Het Juridisch Loket. | Verjaring van oude rekeningen ontbrak op de pagina over incasso. | src/site/brief-soorten.js | 4139b20 |
+| Twee eigen soorten met bezwaartermijn en verwijzing naar gratis hulp. | Brieven over bijstand werden niet herkend en een parkeernaheffing kreeg de uitleg van de gewone aanslag. | src/calc/brieflezer.js | 4139b20 |
+| Teksten genuanceerd en aangevuld uit de officiële bron. | Kwijtschelding ‘meestal binnen 3 maanden’ was niet te bevestigen; bij WOZ en energie ontbrak een voorwaarde. | src/site/pages.js, src/site/brief-soorten.js, src/site/kansen-pages.js | 4139b20 |
+
