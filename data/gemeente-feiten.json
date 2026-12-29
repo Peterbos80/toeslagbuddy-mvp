@@ -1,4 +1,4 @@
-{"bijgewerkt":"2026-12-27","norm":{"vanaf":"2027-01-01","alleen":1448.05,"samen":2068.63,"bron":"https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering"},
+{"bijgewerkt":"2026-12-29","norm":{"vanaf":"2027-01-01","alleen":1448.05,"samen":2068.63,"bron":"https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering"},
 "gemeenten":{
 "Aa en Hunze":{"s":"euro","b":[349,447,498],"n":"697163","d":"2023-06-15","j":3},
 "Aalsmeer":{"s":"eigen norm","b":[40,50,40],"n":"352258","d":"2015-01-01","g":110,"j":3},
@@ -151,7 +151,7 @@
 "Pijnacker-Nootdorp":{"s":"euro","b":[443,594,672],"n":"757048","d":"2026-02-18","i":1,"g":100,"j":3},
 "Raalte":{"g":100,"gn":"767303"},
 "Reimerswaal":{"s":"eigen norm","b":[38,38,38],"n":"347169","d":"2015-01-01","g":110,"j":3},
-"Renkum":{"s":"eigen norm","b":[39,null,39],"n":"130735","d":"2015-01-01","g":105,"j":3},
+"Renkum":{"s":"eigen norm","b":[39,null,39],"n":"776690","d":"2026-12-29","g":105,"j":3},
 "Renswoude":{"s":"euro","b":[378,485,540],"n":"684489","d":"2022-11-26","i":1,"g":105,"j":3},
 "Rhenen":{"s":"euro","b":[378,485,540],"n":"673757","d":"2022-01-01","i":1,"g":105,"j":3},
 "Ridderkerk":{"s":"euro","b":[410,525,621],"n":"690550","d":"2023-01-01","i":1,"p":2022,"g":110,"j":3},
@@ -233,7 +233,6 @@
 "regels":{
 "28611":{"d":"2015-01-01","soort":"euro","bedragen":{"alleen":370,"ouder":475,"samen":530},"stijgt":true,"grens":120,"jaren":3},
 "128599":{"d":"2016-10-06","soort":"eigen norm","bedragen":{"alle":40},"zonderVakantiegeld":true,"grens":110,"jaren":3},
-"130735":{"d":"2015-01-01","soort":"eigen norm","bedragen":{"samen":39,"alleen":39},"grens":105,"jaren":3},
 "339665":{"d":"2015-01-01","soort":"euro","bedragen":{"alleen":390,"ouder":500,"samen":555},"stijgt":true,"grens":110,"jaren":3},
 "340028":{"d":"2015-01-01","soort":"euro","bedragen":{"alleen":370,"ouder":470,"samen":525},"stijgt":true,"grens":110,"jaren":3},
 "340517":{"d":"2015-01-01","soort":"euro","bedragen":{"alleen":370,"ouder":473,"samen":529},"stijgt":true,"grens":100},
@@ -591,5 +590,6 @@
 "769945":{"d":"2026-11-25"},
 "770629":{"d":"2026-12-01","soort":"euro","bedragen":{"alleen":428,"ouder":542,"samen":607},"stijgt":true,"grens":100,"jaren":3},
 "770722":{"d":"2026-12-01","soort":"euro","bedragen":{"alleen":250,"samen":250},"meerMetKind":true},
-"774448":{"d":"2026-12-22"}
+"774448":{"d":"2026-12-22"},
+"776690":{"d":"2026-12-29","soort":"eigen norm","bedragen":{"samen":39,"alleen":39},"grens":105,"jaren":3}
 }}
