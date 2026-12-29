@@ -59,21 +59,26 @@ export const SOORTEN = [
   // ── CAK ──
   { id: 'cak-wanbetaler', afzender: 'cak', naam: 'Bestuursrechtelijke premie (wanbetalersregeling)', woorden: [/bestuursrechtelijke premie|wanbetal/],
     betekenis: 'Je zorgverzekeraar heeft je bij het CAK aangemeld omdat er 6 maanden of meer premie niet is betaald. Je betaalt nu een hogere premie aan het CAK, vaak ingehouden op je loon of uitkering.',
-    doen: ['Los de schuld bij je zorgverzekeraar af of maak er een betalingsregeling voor. Daarna kun je uit de regeling.', 'Vraag gratis hulp bij schulden bij je gemeente (schuldhulpverlening).', BEZWAAR_OVERHEID],
-    termijn: 'bezwaar', spoed: true, links: [['https://www.hetcak.nl/', 'Het CAK'], [`${RO}/themas/recht-veiligheid-en-defensie/schulden/schulden-aanpakken`, 'Rijksoverheid: schulden aanpakken']] },
+    doen: ['Los de schuld bij je zorgverzekeraar af of maak er een betalingsregeling voor. Daarna kun je uit de regeling.', 'Vraag gratis hulp bij schulden bij je gemeente (schuldhulpverlening).', 'Klopt de achterstand niet? Neem contact op met je zorgverzekeraar. Tegen je aanmelding kun je bij het CAK geen bezwaar maken.'],
+    termijn: null, termijnTekst: 'Er is geen vaste datum. Hoe eerder je een betalingsregeling hebt met je zorgverzekeraar, hoe eerder je weer de gewone premie betaalt.', spoed: true, links: [['/achterstand-zorgverzekering/', 'Zo kom je weer bij het CAK weg'], ['https://www.hetcak.nl/betalingsachterstand-zorgpremie/afmelden/', 'CAK: afgemeld worden'], [`${RO}/themas/recht-veiligheid-en-defensie/schulden/schulden-aanpakken`, 'Rijksoverheid: schulden aanpakken']] },
   { id: 'cak-eigen-bijdrage', afzender: 'cak', naam: 'Eigen bijdrage Wmo of Wlz', woorden: [/eigen bijdrage/, /\bwmo\b|\bwlz\b|zorg in natura|huishoudelijke hulp|verpleeghuis/],
-    betekenis: 'Het CAK rekent je eigen bijdrage uit voor zorg of ondersteuning via de Wmo of de Wlz, op basis van je inkomen en vermogen van twee jaar terug.',
-    doen: ['Controleer of de zorg en het inkomen in de brief kloppen.', 'Is je inkomen nu veel lager dan twee jaar geleden? Vraag het CAK om met een recenter jaar te rekenen (peiljaarverlegging).', BEZWAAR_OVERHEID],
+    betekenis: 'Het CAK laat weten hoeveel je zelf betaalt voor zorg of ondersteuning. Voor hulp via de Wmo is dat meestal een vast bedrag per maand, wat je ook verdient. Voor zorg via de Wlz telt je inkomen en vermogen van twee jaar terug.',
+    doen: ['Controleer of de zorg en het inkomen in de brief kloppen.', 'Krijg je zorg via de Wlz en is je inkomen nu veel lager dan twee jaar geleden? Vraag het CAK om je eigen bijdrage aan te passen.', BEZWAAR_OVERHEID],
     termijn: 'bezwaar', links: [['/familie/rekenhulp/wmo/', 'Reken je eigen bijdrage na'], ['https://www.hetcak.nl/', 'Het CAK']] },
   // ── CJIB ──
   { id: 'cjib-aanmaning', afzender: 'cjib', naam: 'Aanmaning van het CJIB', woorden: [/aanmaning/, /verhoging/],
-    betekenis: 'Je hebt een boete niet op tijd betaald. Bij een verkeersboete komt er bij de eerste aanmaning 50% bij, bij de tweede aanmaning 100% van het oorspronkelijke bedrag.',
+    betekenis: 'Je hebt een boete niet op tijd betaald. Bij een verkeersboete komt er bij de eerste aanmaning 50% bij. Bij de tweede aanmaning wordt dat bedrag nog eens verdubbeld. Een boete van 100 euro wordt zo 300 euro.',
     doen: ['Betaal vóór de datum in de brief, dan komt er niets meer bij.', 'Kun je niet in één keer betalen? Kijk bij het CJIB of je in termijnen mag betalen.'],
     termijn: 'betalen', spoed: true, links: [['https://www.cjib.nl/', 'CJIB'], [`${RO}/service/contact/contactgids/c/centraal-justitieel-incasso-bureau-cjib`, 'Contact met het CJIB']] },
-  { id: 'cjib-boete', afzender: 'cjib', naam: 'Boete van het CJIB', woorden: [/boete|beschikking|sanctie/], uitsluiten: /aanmaning/,
+  { id: 'cjib-boete', afzender: 'cjib', naam: 'Boete van het CJIB', woorden: [/boete|beschikking|sanctie/], uitsluiten: /aanmaning|strafbeschikking/,
     betekenis: 'Je hebt een boete gekregen, bijvoorbeeld voor een verkeersovertreding. Het CJIB int die boete.',
     doen: ['Controleer kenteken, datum en plaats. Klopt het niet, of ben je het er niet mee eens? Stel binnen 6 weken na de datum van de beschikking beroep in bij de officier van justitie. Dat staat op de brief.', 'Betaal anders vóór de datum in de brief. Te laat betalen maakt de boete hoger.'],
     termijn: 'bezwaar', termijnLabel: 'Beroep instellen uiterlijk', betaaltermijn: true, links: [['https://www.cjib.nl/', 'CJIB']] },
+  // Een strafbeschikking is geen verkeersboete: verzet bij het OM, 14 dagen (artikel 257e Wetboek van Strafvordering)
+  { id: 'cjib-strafbeschikking', afzender: 'cjib', naam: 'Strafbeschikking', woorden: [/strafbeschikking/], uitsluiten: /aanmaning/,
+    betekenis: 'Het Openbaar Ministerie geeft je een straf zonder dat je eerst naar de rechter gaat. Vaak is dat een boete. Betaal je, dan ga je akkoord met de straf.',
+    doen: ['Ben je het er niet mee eens? Betaal dan nog niet, maar ga in verzet bij het Openbaar Ministerie. Dat kan meestal maar 14 dagen. Hoe het moet, staat op de brief.', 'Bel eerst Het Juridisch Loket voor gratis advies. Een strafbeschikking kan gevolgen hebben voor je strafblad.', 'Ben je het er wel mee eens? Betaal vóór de datum in de brief. Lukt dat niet in één keer, vraag het CJIB dan of je in termijnen mag betalen.'],
+    termijn: null, vasteTermijn: { label: 'Verzet instellen uiterlijk', dagen: 14 }, termijnTekst: 'Verzet instellen kan meestal maar tot 14 dagen nadat je de strafbeschikking kreeg. Wacht dus niet.', spoed: true, links: [['https://www.om.nl/onderwerpen/s/strafbeschikking/verzet', 'Openbaar Ministerie: niet eens met de strafbeschikking'], ['https://www.juridischloket.nl/', 'Het Juridisch Loket']] },
   // ── SVB, DUO, UWV ──
   { id: 'svb-kinderbijslag', afzender: 'svb', naam: 'Brief over kinderbijslag', woorden: [/kinderbijslag/],
     betekenis: 'De SVB schrijft over je kinderbijslag: bijvoorbeeld het bedrag per kwartaal, een wijziging of een vraag om gegevens.',
@@ -89,13 +94,21 @@ export const SOORTEN = [
     termijn: 'bezwaar', links: [['https://duo.nl/', 'DUO']] },
   { id: 'uwv-besluit', afzender: 'uwv', naam: 'Besluit van UWV', woorden: [/besluit|beschikking|uitkering/],
     betekenis: 'UWV laat weten wat er besloten is over je uitkering: bijvoorbeeld of je die krijgt, hoe hoog die is of dat die stopt.',
-    doen: ['Controleer de datum, het bedrag en de reden.', BEZWAAR_OVERHEID, 'Je uitkering verandert? Geef dat ook door aan Dienst Toeslagen, want je toeslagen kunnen veranderen.'],
-    termijn: 'bezwaar', links: [['https://www.uwv.nl/', 'UWV'], ['/#check', 'Check je toeslagen opnieuw']] },
+    doen: ['Controleer de datum, het bedrag en de reden.', BEZWAAR_OVERHEID, 'Stopt je Ziektewet-uitkering omdat je weer kunt werken? Dan heb je vaak maar 2 weken voor bezwaar. Kijk op de brief.', 'Je uitkering verandert? Geef dat ook door aan Dienst Toeslagen, want je toeslagen kunnen veranderen.'],
+    termijn: 'bezwaar', korter: { als: /ziektewet.*(hersteld|arbeidsgeschikt|weer (kunt|kan|aan het) werk|geschikt voor)|(hersteld|arbeidsgeschikt|weer (kunt|kan) werken).*ziektewet/, dagen: 14 }, links: [['https://www.uwv.nl/', 'UWV'], ['/#check', 'Check je toeslagen opnieuw']] },
   // ── Gemeente en waterschap ──
-  { id: 'gemeente-aanslag', afzender: 'gemeente', naam: 'Aanslag gemeentelijke belastingen of waterschapsbelasting', woorden: [/aanslag|aanslagbiljet|ozb|afvalstoffenheffing|rioolheffing|waterschapsbelasting|zuiveringsheffing|\bwoz\b/],
+  { id: 'gemeente-aanslag', afzender: 'gemeente', naam: 'Aanslag gemeentelijke belastingen of waterschapsbelasting', woorden: [/aanslag|aanslagbiljet|ozb|afvalstoffenheffing|rioolheffing|waterschapsbelasting|zuiveringsheffing|\bwoz\b/], uitsluiten: /parkeerbelasting|naheffingsaanslag parkeren/,
     betekenis: 'Je gemeente of waterschap vraagt belasting voor bijvoorbeeld afval, riool of je woning (OZB). Op de brief staat ook de WOZ-waarde van je huis.',
     doen: ['Betaal vóór de datum op de brief, of kies betalen in termijnen met automatische incasso.', 'Laag inkomen en weinig spaargeld? Vraag kwijtschelding aan: dan hoef je alles of een deel niet te betalen. Kijk op de brief of op de site van je gemeente tot wanneer dat kan.', 'Klopt de WOZ-waarde niet? ' + BEZWAAR_OVERHEID],
     termijn: 'bezwaar', betaaltermijn: true, links: [['/bezwaar-woz-waarde/', 'WOZ-waarde te hoog?'], ['/regelingen-laag-inkomen/', 'Regelingen bij een laag inkomen'], [`${RO}/themas/overheid-en-democratie/financien-gemeenten-en-provincies/belastinginkomsten-en-specifieke-uitkeringen-gemeenten-en-provincies/gemeentelijke-belastingen`, 'Rijksoverheid: gemeentelijke belastingen']] },
+  { id: 'gemeente-parkeren', afzender: 'gemeente', naam: 'Naheffingsaanslag parkeerbelasting', woorden: [/parkeerbelasting|naheffingsaanslag parkeren/],
+    betekenis: 'Volgens je gemeente heb je geen of te weinig parkeergeld betaald. Je betaalt het parkeergeld alsnog, met extra kosten.',
+    doen: ['Controleer kenteken, plaats en tijd. Had je wel betaald? Zoek dan je bewijs, bijvoorbeeld in je parkeerapp.', BEZWAAR_OVERHEID, 'Betaal vóór de datum op de brief, of vraag bij je bezwaar ook om uitstel van betaling.'],
+    termijn: 'bezwaar', betaaltermijn: true, links: [[`${RO}/themas/overheid-en-democratie/bezwaar-en-beroep/vraag-en-antwoord/gemeenten/kan-ik-bezwaar-maken-tegen-de-gemeentelijke-belastingaanslag`, 'Rijksoverheid: bezwaar tegen gemeentelijke belastingen']] },
+  { id: 'gemeente-besluit', afzender: 'gemeente', naam: 'Besluit van je gemeente over bijstand of een andere regeling', woorden: [/bijstand|participatiewet|inkomenstoeslag|studietoeslag|inkomstenverklaring/],
+    betekenis: 'Je gemeente laat weten wat er besloten is over je bijstand of een andere regeling. Bijvoorbeeld of je die krijgt, hoe hoog die is of dat die stopt.',
+    doen: ['Controleer de datum, het bedrag en de reden.', BEZWAAR_OVERHEID, 'Heb je nu te weinig geld om van te leven? Bel je gemeente vandaag en vraag om hulp.', 'Hulp nodig bij je bezwaar? Dat is gratis bij sociaal raadslieden in je gemeente of bij Het Juridisch Loket.'],
+    termijn: 'bezwaar', links: [[`${RO}/themas/overheid-en-democratie/bezwaar-en-beroep/vraag-en-antwoord/bezwaar-en-beroep/bezwaar-tegen-beslissing-overheid`, 'Rijksoverheid: bezwaar maken'], ['/regelingen-gemeente/', 'Regelingen van jouw gemeente']] },
   // ── Zorgverzekeraar ──
   { id: 'zorg-achterstand', afzender: 'zorgverzekeraar', naam: 'Betalingsachterstand zorgverzekering', woorden: [/achterstand|aanmaning|herinnering|niet (op tijd )?betaald|openstaand/],
     betekenis: 'Je hebt premie of een rekening van je zorgverzekeraar niet betaald. Bij 2 maanden achterstand moet je verzekeraar je een betalingsregeling aanbieden. Bij 6 maanden achterstand meldt hij je aan bij het CAK, en dan betaal je een hogere premie.',
@@ -275,6 +288,27 @@ const toeslagSoort = (b) => ({
   links: [[`/brief-van-toeslagen/#${b.id}`, 'Meer over deze brief'], ...b.links.map(([u, l]) => [u.startsWith('#') ? `/brief-van-toeslagen/${u}` : u, l])],
 });
 
+/**
+ * Noemt de brief zelf een kortere termijn voor bezwaar, beroep of verzet dan 6 weken ('binnen 4 weken
+ * bezwaar maken', 'binnen 14 dagen in verzet')? Dan geldt die. Alleen korter: zo is de datum die we
+ * tonen nooit te laat. Zinnen over betalen of over wanneer zíj beslissen, tellen niet.
+ */
+export function kortereBezwaartermijn(tekst) {
+  const N = '(\\d{1,2}|een|zeven|acht|tien|veertien|twee|drie|vier|vijf) (dagen|weken|week)';
+  const NIET = /betal|voldoe|beslis|besluit (nemen|van ons)|reactie|antwoord|ontvangstbevestiging/;
+  const WAT = '(bezwaar|beroep|verzet)';
+  let kortst = null;
+  for (const zin of normaal(tekst).split(/[.!?](?:\s|$)/)) {
+    if (NIET.test(zin)) continue;
+    const m = zin.match(new RegExp(`\\bbinnen ${N}\\b.{0,80}\\b${WAT}`)) || zin.match(new RegExp(`\\b${WAT}.{0,80}\\bbinnen ${N}\\b`));
+    if (!m) continue;
+    const [aantal, soort] = /^(bezwaar|beroep|verzet)$/.test(m[1]) ? [m[2], m[3]] : [m[1], m[2]];
+    const dagen = Number({ ...TELWOORD, een: 1, vijf: 5 }[aantal] || aantal) * (soort === 'dagen' ? 1 : 7);
+    if (dagen > 0 && dagen < BEZWAAR_DAGEN && (!kortst || dagen < kortst)) kortst = dagen;
+  }
+  return kortst;
+}
+
 /** Alle soorten brieven van één afzender, voor als iemand zelf kiest. */
 export const soortenVan = (afzender) => (afzender === 'toeslagen' ? TOESLAGBRIEVEN.map(toeslagSoort) : SOORTEN.filter((s) => s.afzender === afzender));
 
@@ -316,14 +350,15 @@ export function leesBrief(tekst, nu = new Date()) {
     soort = beste ? beste.s : null;
   }
 
-  return bouwUitleg({ afzender, soort, dag, uiterst, betalen, bedragen, kenmerken, binnen: uiterst ? null : binnenTermijn(tekst) }, nu);
+  return bouwUitleg({ afzender, soort, dag, uiterst, betalen, bedragen, kenmerken, binnen: uiterst ? null : binnenTermijn(tekst), bezwaarDagen: kortereBezwaartermijn(tekst) || (soort?.korter?.als.test(t) ? soort.korter.dagen : BEZWAAR_DAGEN) }, nu);
 }
 
-function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen = [], kenmerken = [], binnen = null }, nu) {
+function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen = [], kenmerken = [], binnen = null, bezwaarDagen = BEZWAAR_DAGEN }, nu) {
   // Termijnen
   const termijnen = [];
   const voeg = (label, iso) => { if (iso) termijnen.push({ label, datum: iso, dagenOver: dagenTot(iso, nu) }); };
-  if (soort?.termijn === 'bezwaar' && dag) voeg(soort.termijnLabel || 'Bezwaar maken uiterlijk', plusDagen(dag, BEZWAAR_DAGEN));
+  if (soort?.termijn === 'bezwaar' && dag) voeg(soort.termijnLabel || 'Bezwaar maken uiterlijk', plusDagen(dag, bezwaarDagen));
+  if (soort?.vasteTermijn && dag) voeg(soort.vasteTermijn.label, plusDagen(dag, soort.vasteTermijn.dagen));
   if ((soort?.termijn === 'betalen' || soort?.betaaltermijn || (soort && betalen)) && uiterst) voeg(soort.termijn === 'betalen' && soort.termijnLabel ? soort.termijnLabel : 'Betalen of reageren vóór', uiterst);
   if (!soort && uiterst) voeg('Datum in de brief', uiterst);
   // Alleen een aantal dagen in de brief: tellen vanaf de briefdatum, dan ben je zeker op tijd
@@ -349,6 +384,7 @@ function bouwUitleg({ afzender, soort, dag, uiterst, betalen = false, bedragen =
     uiterst,
     // Bezwaar kan, maar de datum van de brief staat niet in de tekst: dan rekenen we niets uit
     zoekBriefdatum: soort?.termijn === 'bezwaar' && !dag,
+    bezwaarDagen,
     bedragen: bedragen.slice(0, 4),
     kenmerken,
     termijnen,

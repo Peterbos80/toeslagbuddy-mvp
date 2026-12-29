@@ -7,7 +7,7 @@ import { beoordeelBlok } from './beoordelen.js';
 import { tel } from './hulp-gedeeld.js';
 import { SOORTEN, REDENEN, TOESLAGEN, VOORSCHOT_BEZWAAR, BRONNEN, ADRES, termijn, maakBrief, redenVoorFormulier, agendaMoment } from './brieven.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
-import { DOELEN, ONTVANGERS, isOverheid, ontvanger, wensen, routeVoor, termijnVoor, maakAntwoord } from './briefbuddy.js';
+import { DOELEN, ONTVANGERS, isOverheid, ontvanger, wensen, routeVoor, termijnVoor, teLaatVoor, maakAntwoord } from './briefbuddy.js';
 import { zetAi } from './brief-ai-app.js';
 import { tegenspraak } from './verhaal-check.js';
 
@@ -132,6 +132,9 @@ ${soort === 'bezwaar-definitief' ? '' : afzenderVelden()}
 
 const gegevens = () => ({ organisatie: waarde('organisatie'), bedrag: waarde('bedrag'), perMaand: waarde('perMaand'), uitstelTot: waarde('uitstelTot'), toeslag: waarde('toeslag'), jaar: waarde('jaar'), nummer: waarde('nummer'), briefdatum: waarde('briefdatum'), reden: waarde('reden') || 'anders', toelichting: waarde('toelichting'), uitstel: waarde('uitstel'), ingediend: waarde('ingediend'), waarop: keuze.waarop, naam: waarde('naam'), adres: waarde('adres'), postcode: waarde('postcode'), telefoon: waarde('telefoon'), plaats: waarde('plaats') });
 
+// Per post telt de dag waarop je verstuurt, als je brief binnen een week daarna aankomt (Belastingdienst)
+const verstuurVoor = (dag, wanneer) => `Verstuur je brief uiterlijk <strong>${datumTekst(dag)}</strong>. ${wanneer} Stuur hem liever een paar dagen eerder en aangetekend. Dan kun je bewijzen dat je op tijd was.`;
+
 function termijnHtml(soort, g) {
   const t = termijn(soort, { briefdatum: g.briefdatum, jaar: g.jaar, verlengd: waarde('verlengd'), waarop: keuze.waarop }, nu);
   if (soort === 'ingebrekestelling') {
@@ -143,7 +146,7 @@ function termijnHtml(soort, g) {
   if (!t.uiterlijk) return soort === 'herziening' ? '<p class="bh-termijn">Een verzoek om herziening kan tot 5 jaar na het einde van het jaar waarover de beslissing gaat.</p>' : '<p class="bh-termijn">Vul de datum op de brief in, dan zie je tot wanneer je bezwaar kunt maken.</p>';
   const m = agendaMoment(soort, t.uiterlijk);
   const wanneer = t.dagenOver === 0 ? '<strong>Dat is vandaag.</strong>' : t.dagenOver === 1 ? 'Dat is morgen.' : `Nog ${t.dagenOver} dagen.`;
-  return `<div class="bh-datum${t.dagenOver <= 7 ? ' dringend' : ''}"><p>Je brief moet uiterlijk <strong>${datumTekst(t.uiterlijk)}</strong> binnen zijn. ${wanneer} Verstuur hem een paar dagen eerder.</p>
+  return `<div class="bh-datum${t.dagenOver <= 7 ? ' dringend' : ''}"><p>${soort === 'herziening' ? `Je brief moet uiterlijk <strong>${datumTekst(t.uiterlijk)}</strong> binnen zijn. ${wanneer} Verstuur hem een paar dagen eerder.` : verstuurVoor(t.uiterlijk, wanneer)}</p>
 <p class="bh-acties"><button class="knop-licht" type="button" data-bm-ics="${esc(JSON.stringify(m))}">Zet in je agenda (.ics)</button> <a class="knop-licht" href="${esc(googleAgendaUrl(m))}" target="_blank" rel="noopener">Google Agenda</a></p></div>`;
 }
 
@@ -155,20 +158,25 @@ const briefVak = (tekst) => `${letOp()}<h4>Je brief</h4>
 <h4>Voordat je hem opstuurt</h4>`;
 
 function andereUitkomst(a) {
-  const bron = `<p class="bron">Bron: <a href="${a.bron[0]}" rel="noopener">${esc(a.bron[1])}</a>.</p>`;
+  const link = ([u, naam]) => `<a href="${u}" rel="noopener">${esc(naam)}</a>`;
+  const bron = `<p class="bron">Bron: ${link(a.bron)}.</p>`;
   if (a.geen) return `<div class="bm-advies"><h3>${esc(a.kop)}</h3><p>${esc(a.tekst)}</p>${bron}</div>`;
   const g = gegevens();
   const b = maakAntwoord(keuze.van, keuze.wat, g, nu);
-  const t = termijnVoor(a, g.briefdatum, nu);
+  const t = termijnVoor(a, g.briefdatum, nu, over?.velden.briefdatum === g.briefdatum ? over.dagen : undefined);
   let termijnBlok = '';
   if (a.termijn && !t.uiterlijk) termijnBlok = '<p class="bh-termijn">Vul de datum op de brief in, dan zie je tot wanneer het kan.</p>';
-  else if (t.verlopen) termijnBlok = `<div class="bh-datum dringend"><p>De 6 weken waren op <strong>${datumTekst(t.uiterlijk)}</strong> voorbij. Bel de afzender en vraag wat er nog kan. Stuur je toch een brief, leg dan uit waarom je te laat bent.</p></div>`;
+  else if (t.verlopen) {
+    const [uitleg, waar] = teLaatVoor(keuze.van);
+    termijnBlok = `<div class="bh-datum dringend" data-bm-telaat><p>De termijn was op <strong>${datumTekst(t.uiterlijk)}</strong> voorbij. ${esc(uitleg)}</p>${waar ? `<p>${link(waar)}</p>` : ''}</div>`;
+  }
   else if (t.uiterlijk) {
     const m = { id: `brief-maken-${keuze.van}`, datum: t.uiterlijk, stap: 2, titel: `Laatste dag: ${b.titel.toLowerCase()}`, tekst: 'Stuur je brief een paar dagen eerder op, het liefst aangetekend.', url: '/brief-maken/' };
-    termijnBlok = `<div class="bh-datum${t.dagenOver <= 7 ? ' dringend' : ''}"><p>Je brief moet uiterlijk <strong>${datumTekst(t.uiterlijk)}</strong> binnen zijn. ${t.dagenOver === 0 ? '<strong>Dat is vandaag.</strong>' : t.dagenOver === 1 ? 'Dat is morgen.' : `Nog ${t.dagenOver} dagen.`} Verstuur hem een paar dagen eerder.</p>
+    termijnBlok = `<div class="bh-datum${t.dagenOver <= 7 ? ' dringend' : ''}"><p>${verstuurVoor(t.uiterlijk, t.dagenOver === 0 ? '<strong>Dat is vandaag.</strong>' : t.dagenOver === 1 ? 'Dat is morgen.' : `Nog ${t.dagenOver} dagen.`)}</p>
 <p class="bh-acties"><button class="knop-licht" type="button" data-bm-ics="${esc(JSON.stringify(m))}">Zet in je agenda (.ics)</button> <a class="knop-licht" href="${esc(googleAgendaUrl(m))}" target="_blank" rel="noopener">Google Agenda</a></p></div>`;
   }
   return `<div class="bm-advies"><h3>${esc(b.titel)}</h3>
+${a.letOp ? `<p class="let-op" data-bm-weg>${esc(a.letOp)}</p>` : ''}
 ${termijnBlok}
 ${briefVak(b.tekst)}
 <ul class="vinkjes">${b.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -345,7 +353,7 @@ if (app) {
         const metBedrag = keuze.van !== 'toeslagen' && !routeVoor(keuze.van, keuze.wat)?.termijn;
         const velden = Object.fromEntries(Object.entries({ briefdatum: o.datum, nummer: o.nummer, bedrag: metBedrag && o.bedrag }).filter(([, v]) => v));
         const namen = { briefdatum: 'de datum', nummer: 'het kenmerk', bedrag: 'het bedrag' };
-        if (Object.keys(velden).length) over = { velden, wat: Object.keys(velden).map((k) => namen[k]) };
+        if (Object.keys(velden).length) over = { velden, dagen: Number(o.dagen) || undefined, wat: Object.keys(velden).map((k) => namen[k]) };
       }
     } catch { /* zonder opslag vult iemand het zelf in */ }
   }

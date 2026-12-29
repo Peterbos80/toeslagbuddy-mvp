@@ -87,7 +87,7 @@ ${stapHtml()}
 <h3>Wat moet je doen?</h3>
 <ol>${(r.soort ? r.soort.doen : r.algemeen).map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
 <h3>Vóór welke datum?</h3>
-${r.zoekBriefdatum ? '<p class="let-op" data-zoek-datum><strong>Bezwaar maken kan tot 6 weken na de datum van de brief.</strong> Die datum vonden we niet in je tekst. Kijk bovenaan je brief en plak dat stuk erbij, dan rekenen we de laatste dag uit.</p>' : ''}
+${r.zoekBriefdatum ? '<p class="let-op" data-zoek-datum><strong>Bezwaar maken kan tot ${r.bezwaarDagen % 7 ? `${r.bezwaarDagen} dagen` : `${r.bezwaarDagen / 7} weken`} na de datum van de brief.</strong> Die datum vonden we niet in je tekst. Kijk bovenaan je brief en plak dat stuk erbij, dan rekenen we de laatste dag uit.</p>' : ''}
 ${termijnen || (r.zoekBriefdatum ? '' : `<p>${esc(r.soort?.termijnTekst || 'We vonden geen datum in de tekst. Kijk op de brief of er staat "vóór" of "uiterlijk", en zet die datum in je agenda.')}</p>`)}
 ${acties.length || r.soort?.links.length ? `<p class="mb-knoppen">${[...acties, ...(r.soort?.links || [])].map(([u, t], i) => `<a class="${i === 0 && acties.length && !stap?.url ? 'knop' : 'knop-licht'}" href="${esc(u)}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)} →</a>`).join(' ')}</p>` : ''}
 <p class="mb-knoppen"><button type="button" class="knop-licht" data-bu-print>Druk deze uitleg af</button></p>
@@ -176,7 +176,7 @@ if (app) {
     const teBetalen = laatste.bedragen.find((b) => b.label === 'te betalen') || laatste.bedragen[0];
     try {
       sessionStorage.setItem('tb-brief', JSON.stringify({
-        van: laatste.afzender?.id, datum: stap?.zonderDatum && e.target.closest('.bu-stap') ? '' : laatste.dagtekening || '', nummer: laatste.kenmerken[0]?.waarde || '', bedrag: teBetalen ? String(teBetalen.bedrag).replace('.', ',') : '',
+        van: laatste.afzender?.id, datum: stap?.zonderDatum && e.target.closest('.bu-stap') ? '' : laatste.dagtekening || '', nummer: laatste.kenmerken[0]?.waarde || '', bedrag: teBetalen ? String(teBetalen.bedrag).replace('.', ',') : '', dagen: laatste.bezwaarDagen,
       }));
     } catch { /* zonder opslag vult iemand het zelf in */ }
   });

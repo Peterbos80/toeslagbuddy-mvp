@@ -223,7 +223,7 @@ ${tabel(['Hoogste prijs, inclusief btw', '2026', '2027'], [
 <h2>Klacht over je warmtebedrijf</h2>
 <p>Dien je klacht eerst schriftelijk in bij het bedrijf. Kom je er samen niet uit, dan kun je naar de Geschillencommissie Energie en Water. Krijg je later nog een extra rekening (naheffing)? Die moet je warmtebedrijf binnen 2 jaar sturen. Daarna hoef je hem niet meer te betalen.</p>
 <h2>Gas of stroom niet kunnen betalen?</h2>
-<p>De regels lijken op die voor warmte. Je leverancier moet je een betalingsregeling aanbieden en je drie herinneringen sturen. Je mag niet worden afgesloten zolang je in overleg bent, schuldhulp hebt aangevraagd of schriftelijk een klacht over de rekening hebt ingediend. Bij stroom en gas kun je wel <a href="/energie-besparen/">overstappen</a>.</p>
+<p>De regels lijken op die voor warmte. Je leverancier moet je een passende betalingsregeling aanbieden en je drie herinneringen sturen. Je mag niet worden afgesloten zolang je in overleg bent en daarna de afspraken nakomt, schuldhulp hebt aangevraagd of schriftelijk een klacht over de rekening hebt ingediend. Stuur het bewijs van je aanvraag voor schuldhulp binnen 4 weken op. Bij stroom en gas kun je wel <a href="/energie-besparen/">overstappen</a>.</p>
 <p class="let-op"><strong>Pas op voor oplichters.</strong> Het Noodfonds Energie en je warmtebedrijf vragen nooit om je pincode. Klik niet op een betaallink in een sms, maar log zelf in bij je warmtebedrijf.</p>
 ${bron([['ACM: warmtetarieven', WARMTE_BRON.tarieven], ['ACM: problemen met betalen', WARMTE_BRON.betalen], ['ACM: je warmterekening', WARMTE_BRON.rekening], ['ACM: energierekening niet betalen', 'https://consument.acm.nl/elektriciteit-en-gas/ik-heb-een-probleem/kan-energierekening-niet-betalen']])}`;
     },
