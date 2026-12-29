@@ -96,7 +96,7 @@ ${fotoKop('/familie/')}
 <section class="f-sectie" aria-labelledby="waarom">
 <p class="f-etiket">Waarom staat dit op ToeslagBuddy?</p>
 <h2 id="waarom">Meer overhouden begint bij weten wat je moet betalen</h2>
-<p class="f-lead">ToeslagBuddy helpt in drie stappen: <strong>krijg wat je toekomt</strong>, <strong>betaal niets terug</strong> en <strong>verlaag je vaste lasten</strong>. Bij ouderen en mantelzorgers gaat het geld vaak naar zorg. Een te hoge eigen bijdrage, gemiste aftrek van zorgkosten of een toeslag die na een overlijden verandert: daar zit veel geld in.</p>
+<p class="f-lead">ToeslagBuddy helpt op drie manieren: <strong>krijg wat je toekomt</strong>, <strong>betaal niets terug</strong> en <strong>verlaag je vaste lasten</strong>. Bij ouderen en mantelzorgers gaat het geld vaak naar zorg. Een te hoge eigen bijdrage, gemiste aftrek van zorgkosten of een toeslag die na een overlijden verandert: daar zit veel geld in.</p>
 </section>
 
 <section class="f-sectie" id="rekenhulpen" aria-labelledby="rekenhulpen-kop">

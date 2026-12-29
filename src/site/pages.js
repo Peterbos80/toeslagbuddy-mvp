@@ -126,7 +126,7 @@ export const pages = [
     title: `Toeslagen berekenen ${NIEUWSTE_JAAR} én regelen | ToeslagBuddy`,
     description: `Bereken gratis al je toeslagen voor ${NIEUWSTE_JAAR} en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.`,
     h1: `Op welke toeslagen heb jij recht in ${NIEUWSTE_JAAR}?`,
-    intro: 'Drie vragen, en je ziet meteen waar je kans op maakt. Daarna helpen we met aanvragen, brieven en bezwaar.',
+    intro: 'Ontdek waar je recht op hebt, zie wat je moet doen en laat geen geld liggen.',
     calc: 'alles',
     anker: 'check',
     script: ['snelcheck.js', 'helder-laden.js'],

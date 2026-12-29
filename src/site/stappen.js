@@ -65,11 +65,11 @@ export const STAP_OP = {
 
 export function stappenbalk(huidig) {
   const uitleg = huidig
-    ? `Je bent bij stap ${huidig} van 3.`
-    : 'Dit onderdeel helpt bij alle drie de stappen.';
-  return `<nav class="stappenbalk" aria-label="Meer overhouden in drie stappen">
-<p class="sb-kop"><strong>Meer overhouden in 3 stappen.</strong> ${uitleg} <a href="/#stappen">Waarom deze stappen?</a></p>
-<ol>${STAPPEN.map((s) => `<li class="sb-stap${s.nr === huidig ? ' nu' : ''}"><a href="${s.url}"${s.nr === huidig ? ' aria-current="step"' : ''}><span class="sb-nr" aria-hidden="true">${s.nr}</span><span><strong>${s.kop}</strong><small>${s.sub}</small></span></a></li>`).join('')}</ol>
+    ? `Je bent nu bij de ${['eerste', 'tweede', 'derde'][huidig - 1]}.`
+    : 'Dit onderdeel helpt bij alle drie.';
+  return `<nav class="stappenbalk" aria-label="Drie manieren om meer over te houden">
+<p class="sb-kop"><strong>Meer overhouden kan op drie manieren.</strong> ${uitleg} <a href="/#stappen">Hoe zit dat?</a></p>
+<ol>${STAPPEN.map((s) => `<li class="sb-stap${s.nr === huidig ? ' nu' : ''}"><a href="${s.url}"${s.nr === huidig ? ' aria-current="true"' : ''}><span class="sb-nr" aria-hidden="true">${icoon(s.ico)}</span><span><strong>${s.kop}</strong><small>${s.sub}</small></span></a></li>`).join('')}</ol>
 </nav>`;
 }
 
@@ -104,7 +104,7 @@ ${partnerBlok('internet', 'besparen')}
 ${partnerBlok('mobiel', 'besparen')}
 ${partnerBlok('verzekeringen', 'besparen')}
 <h2>Waarom staat dit op ToeslagBuddy?</h2>
-<p>ToeslagBuddy helpt je in drie stappen meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
+<p>ToeslagBuddy helpt je op drie manieren meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
 <h2>Wanneer kun je overstappen?</h2>
 ${tabel(['Vaste last', 'Wanneer overstappen', 'Let op'], [
   ['Zorgverzekering', `Tot en met 31 december ${JAAR}; daarna per 1 januari volgend jaar`, 'Je zorgtoeslag verandert niet als je overstapt. De nieuwe verzekeraar zegt je oude verzekering voor je op.'],

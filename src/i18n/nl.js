@@ -24,13 +24,14 @@ export default {
     rss: 'Nieuws over toeslagen',
     // Hoofdmenu: de onderdelen van de site. [sleutel, url, tekst]
     secties: [
-      ['toeslagen', '/', 'Toeslagen'],
-      ['brieven', '/brief-uitleggen/', 'BriefBuddy'],
-      ['deals', '/besparen/', 'Vaste lasten'],
-      ['familie', '/familie/', 'Ouders en zorg'],
-      ['buddy', '/mijn-buddy/', 'Mijn Buddy'],
-      ['vraag', '/vraag/', 'Vraag het Helder'],
-      ['pro', '/hulpverleners/', 'Hulpverleners'],
+      // [sectie, adres, naam in het menu, uitleg in het telefoonmenu]: de naam zegt wat je er doet, de productnaam staat in de uitleg
+      ['toeslagen', '/', 'Toeslagen', 'Zie waar je recht op hebt'],
+      ['brieven', '/brief-uitleggen/', 'Brief gekregen', 'BriefBuddy legt uit en maakt je antwoord'],
+      ['deals', '/besparen/', 'Vaste lasten', 'Energie, internet en zorgverzekering'],
+      ['familie', '/familie/', 'Ouders en zorg', 'Eigen bijdrage, verpleeghuis en mantelzorg'],
+      ['buddy', '/mijn-buddy/', 'Mijn Buddy', 'Al je datums en herinneringen, zonder account'],
+      ['vraag', '/vraag/', 'Stel een vraag', 'Helder, onze chatassistent, antwoordt meteen'],
+      ['pro', '/hulpverleners/', 'Hulpverleners', 'Voor bewindvoerders en budgetcoaches'],
     ],
     sectiemenu: 'Menu van dit onderdeel',
     groterLezen: 'Groter lezen',

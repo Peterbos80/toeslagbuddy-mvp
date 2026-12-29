@@ -462,6 +462,31 @@ test('startpagina: de vragen van de Snelcheck staan in het eerste scherm, met de
   }
 });
 
+test('startpagina: de twee ingangen staan in het eerste scherm, en daaronder zie je hoe het werkt', async () => {
+  for (const [width, height] of [[1366, 768], [768, 1024], [390, 844], [360, 740]]) {
+    const ctx = await s.browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+    const p = await open(ctx, s.basis + '/', fouten);
+    await p.evaluate(() => document.fonts.ready);
+    const in1 = await p.locator('.ingangen a').evaluateAll((l) => l.map((e) => ({ t: e.textContent, u: e.getAttribute('href'), onder: e.getBoundingClientRect().bottom, past: e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight + 1 })));
+    assert.deepEqual(in1.map((x) => [x.t, x.u]), [['Waar heb ik recht op?', '#sc-kop'], ['Ik heb een brief gekregen', '/brief-uitleggen/']]);
+    assert.ok(in1.every((x) => x.onder < height && x.past), `${width}x${height}: ${JSON.stringify(in1)}`);
+    assert.deepEqual(await p.locator('.zo-werkt h3').allTextContents(), ['Beantwoord een paar vragen', 'Zie waar je kans op maakt', 'Regel het met onze hulp']);
+    // Het voorbeeld in elk plaatje past erin
+    assert.ok(await p.locator('.zw-beeld').evaluateAll((l) => l.every((e) => e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth + 1)), `${width}: plaatje loopt over`);
+    await ctx.close();
+  }
+});
+
+test('menu: elke naam zegt op de telefoon wat je er doet', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/', fouten);
+  await p.locator('.menu-knop').click();
+  const punten = p.locator('#hoofdmenu > a');
+  assert.deepEqual(await punten.evaluateAll((l) => l.map((e) => e.getAttribute('href'))), ['/', '/brief-uitleggen/', '/besparen/', '/familie/', '/mijn-buddy/', '/vraag/', '/hulpverleners/']);
+  assert.ok(await punten.locator('small').evaluateAll((l) => l.length === 7 && l.every((e) => e.offsetHeight > 0 && e.textContent.length > 10)));
+  await ctx.close();
+});
+
 test('startpagina: laat meteen zien wat er na het bedrag komt', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/', fouten);
@@ -471,10 +496,10 @@ test('startpagina: laat meteen zien wat er na het bedrag komt', async () => {
   await ctx.close();
 });
 
-test('drie stappen: home, stappenbalk op de onderdelen en het menu vertellen hetzelfde verhaal', async () => {
+test('drie manieren: home, de balk op de onderdelen en het menu vertellen hetzelfde verhaal', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const p = await open(ctx, s.basis + '/', fouten);
-  // Elke stap heeft precies één groene knop; de rest zijn gewone links
+  // Elke manier heeft precies één groene knop; de rest zijn gewone links
   const delen = p.locator('#stappen .stap-deel');
   assert.deepEqual(await delen.locator('h3').allTextContents(), ['Krijg wat je toekomt', 'Betaal niets terug', 'Verlaag je vaste lasten']);
   assert.deepEqual(await delen.locator('.knop').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['/toeslagenradar/', '/brief-uitleggen/', '/besparen/']);

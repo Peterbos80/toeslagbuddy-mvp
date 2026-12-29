@@ -27,7 +27,7 @@ import { STAP_OP, stappenbalk } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { naarRadar } from './src/site/radar-pages.js';
 import { FOTOS, fotoKop, fotoRij } from './src/site/fotos.js';
-import { tafelFoto, stappenHome } from './src/site/thuis.js';
+import { ingangen, tafelFoto, stappenHome, zoWerktHet } from './src/site/thuis.js';
 import { beeldVoorPagina, bestandVan } from './src/site/beelden.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
@@ -343,7 +343,7 @@ const heroThuis = (page, S) => `<div class="hero hero-thuis">
 <div class="hero-tekst"><h1>${esc(page.h1)}</h1>
 <p class="intro">${esc(page.intro)}</p></div>
 ${tafelFoto(page.taal)}
-<div class="hero-check">${snelcheckHtml(page.taal)}</div>
+<div class="hero-check">${page.taal === 'nl' ? ingangen() : ''}${snelcheckHtml(page.taal)}</div>
 <div class="hero-meer">${vertrouwenHtml(page, S)}
 <p class="hero-knoppen"><a href="#check">${S.startCheck}</a></p>
 ${page.taal === 'nl' ? '' : snelHtml(S)}${voorlees(S)}</div>
@@ -377,7 +377,7 @@ ${voorlees(S)}
 </div>${foto}
 </div>
 </div>`}
-${home && page.taal === 'nl' ? `${fotoRij(snelHtml(S))}${stappenHome()}` : ''}
+${home && page.taal === 'nl' ? `${zoWerktHet(S.snelcheck)}${fotoRij(snelHtml(S))}${stappenHome()}` : ''}
 <div class="raster${page.zonderZij ? ' raster-breed' : ''}${home && page.zonderZij ? ' raster-thuis' : ''}">
 <div class="inhoud">
 ${home ? `<div class="check-band"><h2>${S.checkKop}</h2><p>${S.checkTekst}</p>` : ''}
