@@ -21,7 +21,7 @@ const TABELLEN = ['pro_profielen', 'organisaties', 'leden', 'uitnodigingen', 'co
 test('RLS staat aan op elke tabel', async () => {
   const rijen = await db.sql(
     `select c.relname, c.relrowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace
-     where n.nspname in ('public', 'private') and c.relkind = 'r'`,
+     where n.nspname in ('public', 'private', 'agents') and c.relkind in ('r', 'p')`,
   );
   assert.ok(rijen.length >= TABELLEN.length + 1);
   for (const r of rijen) assert.equal(r.relrowsecurity, true, r.relname);
@@ -127,4 +127,35 @@ test('een gebruiker zonder account (JWT nog geldig) kan niets', async () => {
   const spook = { id: crypto.randomUUID(), email: 'spook@x.nl' };
   assert.match(await db.fout(db.rpc(spook, 'mijn_omgeving')), /niet_ingelogd/);
   assert.match(await db.fout(db.rpc(spook, 'organisatie_aanmaken', { naam: 'x' })), /niet_ingelogd/);
+});
+
+// Bewaakt nieuwe migraties: Supabase geeft anon en authenticated standaard alle rechten op een
+// nieuwe tabel. Vergeet een migratie die in te trekken, dan faalt dit, ook voor een tabel die
+// hierboven niet in de lijst staat.
+test('anon heeft op geen enkele tabel een recht, ook niet per kolom', async () => {
+  const rijen = await db.sql(
+    `select n.nspname || '.' || c.relname as t, r.recht from pg_class c join pg_namespace n on n.oid = c.relnamespace,
+       unnest(array['select', 'insert', 'update', 'references']) r(recht)
+     where n.nspname in ('public', 'private', 'agents') and c.relkind in ('r', 'p', 'v', 'm') and (has_table_privilege('anon', c.oid, r.recht) or has_any_column_privilege('anon', c.oid, r.recht))
+     union all select n.nspname || '.' || c.relname, r.recht from pg_class c join pg_namespace n on n.oid = c.relnamespace, unnest(array['delete', 'truncate', 'trigger']) r(recht)
+     where n.nspname in ('public', 'private', 'agents') and c.relkind in ('r', 'p', 'v', 'm') and has_table_privilege('anon', c.oid, r.recht)`,
+  );
+  assert.deepEqual(rijen, []);
+});
+
+test('ingelogd: nooit een hele tabel schrijven, en private en agents blijven dicht', async () => {
+  const rijen = await db.sql(
+    `select n.nspname || '.' || c.relname as t, r.recht from pg_class c join pg_namespace n on n.oid = c.relnamespace,
+       unnest(array['insert', 'update', 'truncate', 'references', 'trigger']) r(recht)
+     where n.nspname in ('public', 'private', 'agents') and c.relkind in ('r', 'p') and has_table_privilege('authenticated', c.oid, r.recht)`,
+  );
+  assert.deepEqual(rijen, []);
+  const dicht = await db.sql(
+    `select n.nspname || '.' || c.relname as t from pg_class c join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname in ('private', 'agents') and c.relkind in ('r', 'p', 'v', 'm') and has_any_column_privilege('authenticated', c.oid, 'select')`,
+  );
+  assert.deepEqual(dicht, []);
+  // Elke regel van een ingelogde bezoeker hangt aan die bezoeker of zijn eigen dossier
+  const open = await db.sql(`select tablename, policyname from pg_policies where schemaname = 'public' and cmd <> 'INSERT' and coalesce(qual, 'true') = 'true'`);
+  assert.deepEqual(open, []);
 });
