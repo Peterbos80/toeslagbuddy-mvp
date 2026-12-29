@@ -108,7 +108,7 @@ const kaartenAlle = `<div class="kaarten">
 
 // Het Pro-hulpmiddel: volledig (in de afgeschermde omgeving) of als demo
 
-const alleCheckLink = `<p class="let-op"><strong>Laat geen geld liggen:</strong> de <a href="/toeslagenradar/">ToeslagenRadar</a> zoekt in zes vragen alles op wat bij je past, ook energiehulp en regelingen van je gemeente.</p>`;
+const alleCheckLink = `<p class="let-op"><strong>Laat geen geld liggen:</strong> de <a href="/toeslagenradar/">ToeslagenRadar</a> zoekt in zes korte stappen alles op wat bij je past, ook energiehulp en regelingen van je gemeente.</p>`;
 
 export const pages = [
   // ───────────────────────────── HOME ─────────────────────────────

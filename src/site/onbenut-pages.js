@@ -26,7 +26,7 @@ const radarBlok = (kop, tekst) => `<section class="helder-blok">
 <h2>${kop}</h2>
 <p>${tekst}</p>
 <p><a class="knop" href="/toeslagenradar/">Start de ToeslagenRadar</a></p>
-<p class="subtiel">Zes vragen, gratis en zonder account. Je antwoorden blijven op je apparaat.</p>
+<p class="subtiel">Zes korte stappen, gratis en zonder account. Je antwoorden blijven op je apparaat.</p>
 </section>`;
 
 // Over vorig jaar en dit jaar kun je nog aanvragen; schuift na de jaarwisseling vanzelf mee

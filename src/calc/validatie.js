@@ -6,7 +6,7 @@ import { teksten } from '../i18n/i18n.js';
 // Leeg geeft null, onleesbaar geeft NaN.
 export function leesGetal(v) {
   if (v === null || v === undefined) return null;
-  const s = String(v).trim().replace(/\s|€/g, '');
+  const s = String(v).trim().replace(/\s|€/g, '').replace(/[.,][-–—]+$/, ''); // '680,-' is 680
   if (!s) return null;
   if (!/^[-+]?[\d.,]*\d[\d.,]*$/.test(s) && !/^[-+]?\d+(\.\d+)?e[-+]?\d+$/i.test(s)) return NaN;
   const schoon = /,\d{1,2}$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(/[.,](?=\d{3}(\D|$))/g, '');

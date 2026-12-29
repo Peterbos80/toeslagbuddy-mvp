@@ -60,7 +60,7 @@ function contractenHtml() {
 function radarHtml() {
   let d = null;
   try { d = JSON.parse(localStorage.getItem('toeslagbuddy-radar-v1') || 'null'); } catch { /* opslag uit */ }
-  if (!d?.antwoorden || !Array.isArray(d.ids)) return `<section class="naar-radar"><h2>Weet je al alles waar je recht op hebt?</h2><p>De ToeslagenRadar zoekt het in zes vragen op. Bewaar je lijst, dan zie je hem hier terug.</p><p><a class="knop-licht" href="/toeslagenradar/">Start de ToeslagenRadar</a></p></section>`;
+  if (!d?.antwoorden || !Array.isArray(d.ids)) return `<section class="naar-radar"><h2>Weet je al alles waar je recht op hebt?</h2><p>De ToeslagenRadar zoekt het in zes korte stappen op. Bewaar je lijst, dan zie je hem hier terug.</p><p><a class="knop-licht" href="/toeslagenradar/">Start de ToeslagenRadar</a></p></section>`;
   const klaar = Array.isArray(d.gedaan) ? d.gedaan : [];
   const open = d.ids.filter((x) => !klaar.includes(x)).length;
   const datum = /^\d{4}-\d{2}-\d{2}/.test(d.datum) ? datumTekst(d.datum.slice(0, 10)) : '';
