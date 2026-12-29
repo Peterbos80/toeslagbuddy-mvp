@@ -79,7 +79,7 @@
    "bewijs": "geslaagd"
   },
   {
-   "id": "INH-13",
+   "id": "BUD-14",
    "prioriteit": "P1",
    "batch": 6,
    "onderdeel": "Samenwonen is niet meteen toeslagpartner",
@@ -90,7 +90,7 @@
     "src/calc/helder-gids.js",
     "public/js/helder.js"
    ],
-   "afhankelijkheden": "",
+   "afhankelijkheden": "INH-13",
    "risico": "laag",
    "acceptatie": "‘Ik woon samen’ geeft geen stille aanname",
    "tests": "test/helder-nood.test.js, test/helder-gids.test.js, test/e2e/helder.e2e.js",
@@ -194,7 +194,7 @@
    "bewijs": "geslaagd, met nagebootste opslagfouten"
   },
   {
-   "id": "BRF-17",
+   "id": "BUD-15",
    "prioriteit": "P2",
    "batch": 6,
    "onderdeel": "Datum uit een brief naar Mijn Buddy",
@@ -205,7 +205,7 @@
     "public/js/buddy-opslag.js",
     "src/calc/buddy.js"
    ],
-   "afhankelijkheden": "",
+   "afhankelijkheden": "BRF-17",
    "risico": "laag",
    "acceptatie": "De datum staat na één klik in Mijn Buddy en is daar te wissen",
    "tests": "test/e2e/mijn-buddy.e2e.js",
@@ -214,7 +214,7 @@
    "bewijs": "geslaagd"
   },
   {
-   "id": "RAD-21",
+   "id": "BUD-16",
    "prioriteit": "P2",
    "batch": 6,
    "onderdeel": "Radar naar Mijn Buddy",
@@ -223,7 +223,7 @@
    "bestanden": [
     "public/js/mijn-buddy.js"
    ],
-   "afhankelijkheden": "",
+   "afhankelijkheden": "RAD-21",
    "risico": "laag",
    "acceptatie": "Bewaarde Radar vult Mijn Buddy in na een klik",
    "tests": "test/e2e/mijn-buddy.e2e.js",
@@ -359,7 +359,7 @@
    "soort": "automatisch",
    "commando": "node --test --test-concurrency=2 test/*.test.js",
    "uitkomst": "geslaagd",
-   "toelichting": "700 geslaagd; daarna is alleen het laden van buddy-opslag.js in brief-uitleggen.js nog gewijzigd"
+   "toelichting": "700 geslaagd op de eindstand"
   },
   {
    "wat": "Helder: ruim 120 vragen over nood, BSN, onbekend en spreektaal",
