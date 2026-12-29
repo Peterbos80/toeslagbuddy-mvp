@@ -18,6 +18,7 @@ import { KINDEROPVANGTOESLAG } from './params.js';
 import { aanvraagTot } from './jaarstrook.js';
 import { LOKALE_THEMAS, lokaalUrl } from './lokaal.js';
 import { bedragVoor, grensVoor, isOud } from './gemeentefeiten.js';
+import { AANVRAAG } from './aanvraag.js';
 
 export const AOW_LEEFTIJD = 67;
 export const ZEKERHEID = {
@@ -50,33 +51,32 @@ export const KRIJGT = {
   kinderopvangtoeslag: 'Kinderopvangtoeslag',
 };
 
-const MIJN_TOESLAGEN = ['Aanvragen bij Mijn toeslagen', 'https://www.toeslagen.nl'];
 const GEMEENTE_PAPIEREN = ['Je legitimatiebewijs', 'Je laatste loonstrook of uitkeringsspecificatie', 'Bankafschriften van de laatste maanden'];
 const lijst = (...x) => x;
 
 // Per kans: hoe zeker, welke papieren, welke stappen en waar je het officieel regelt.
 // De naam, de uitleg en de link naar de rekenhulp komen uit kansen.js.
 const REGELEN = {
-  zorgtoeslag: { toeslag: 'zorgtoeslag', papieren: lijst('Je DigiD', 'Je geschatte inkomen over het hele jaar', 'Je zorgverzekering'), stappen: lijst('Schat je jaarinkomen, liever iets te hoog dan te laag.', 'Vraag de toeslag aan met je DigiD.', 'Geef het door als je inkomen of je situatie verandert.'), aanvraag: MIJN_TOESLAGEN },
-  huurtoeslag: { toeslag: 'huurtoeslag', papieren: lijst('Je DigiD', 'Je huurcontract of de laatste huurbrief', 'De inkomens van iedereen die bij je woont'), stappen: lijst('Zoek je kale huur op, zonder servicekosten.', 'Controleer dat iedereen in huis op jullie adres staat ingeschreven.', 'Vraag de toeslag aan met je DigiD.'), aanvraag: MIJN_TOESLAGEN },
-  kgb: { toeslag: 'kindgebondenBudget', papieren: lijst('Je DigiD', 'Je geschatte inkomen over het hele jaar'), stappen: lijst('Kijk in Mijn toeslagen of je het al krijgt. Vaak gaat het vanzelf als je al een andere toeslag hebt.', 'Krijg je het niet? Vraag het dan zelf aan.'), aanvraag: MIJN_TOESLAGEN },
-  opvang: { toeslag: 'kinderopvangtoeslag', papieren: lijst('Je DigiD', 'Het contract met de opvang', 'Het registratienummer van de opvang (LRK)'), stappen: lijst('Controleer dat jij en je partner werken, studeren of een traject volgen.', 'Zoek het uurtarief en het aantal uren op in je contract.', 'Vraag de toeslag aan binnen drie maanden na de eerste opvangdag.'), aanvraag: MIJN_TOESLAGEN },
-  kinderbijslag: { toeslag: 'kinderbijslag', papieren: lijst('Je DigiD'), stappen: lijst('Na de geboorte krijg je vanzelf een brief van de SVB.', 'Niets ontvangen? Meld je kind dan aan in Mijn SVB.'), aanvraag: ['Naar de SVB', 'https://www.svb.nl/nl/kinderbijslag'] },
+  zorgtoeslag: { toeslag: 'zorgtoeslag', papieren: lijst('Je DigiD', 'Je geschatte inkomen over het hele jaar', 'Je zorgverzekering'), stappen: lijst('Schat je jaarinkomen, liever iets te hoog dan te laag.', 'Vraag de toeslag aan met je DigiD.', 'Geef het door als je inkomen of je situatie verandert.'), aanvraag: AANVRAAG.zorgtoeslag },
+  huurtoeslag: { toeslag: 'huurtoeslag', papieren: lijst('Je DigiD', 'Je huurcontract of de laatste huurbrief', 'De inkomens van iedereen die bij je woont'), stappen: lijst('Zoek je kale huur op, zonder servicekosten.', 'Controleer dat iedereen in huis op jullie adres staat ingeschreven.', 'Vraag de toeslag aan met je DigiD.'), aanvraag: AANVRAAG.huurtoeslag },
+  kgb: { toeslag: 'kindgebondenBudget', papieren: lijst('Je DigiD', 'Je geschatte inkomen over het hele jaar'), stappen: lijst('Kijk in Mijn toeslagen of je het al krijgt. Vaak gaat het vanzelf als je al een andere toeslag hebt.', 'Krijg je het niet? Vraag het dan zelf aan.'), aanvraag: AANVRAAG.kindgebondenBudget },
+  opvang: { toeslag: 'kinderopvangtoeslag', papieren: lijst('Je DigiD', 'Het contract met de opvang', 'Het registratienummer van de opvang (LRK)'), stappen: lijst('Controleer dat jij en je partner werken, studeren of een traject volgen.', 'Zoek het uurtarief en het aantal uren op in je contract.', 'Vraag de toeslag aan binnen drie maanden na de eerste opvangdag.'), aanvraag: AANVRAAG.kinderopvangtoeslag },
+  kinderbijslag: { toeslag: 'kinderbijslag', papieren: lijst('Je DigiD'), stappen: lijst('Na de geboorte krijg je vanzelf een brief van de SVB.', 'Niets ontvangen? Meld je kind dan aan in Mijn SVB.'), aanvraag: AANVRAAG.kinderbijslag },
   noodfonds: { zeker: 'nodig', papieren: lijst('Je laatste energierekening', 'De DigiD van iedereen die meetelt', 'Een e-mailadres en telefoonnummer'), stappen: lijst('Zoek op wat je per maand aan energie betaalt.', 'Doe de check met je eigen bedragen.', 'Vraag de steun aan op de site van het Noodfonds.'), aanvraag: ['Naar het Noodfonds Energie', 'https://www.noodfondsenergie.nl/'] },
   aio: { zeker: 'nodig', nodig: 'Is je AOW niet volledig, bijvoorbeeld omdat je een tijd in het buitenland woonde? Dan maak je kans.', papieren: lijst('Je AOW-specificatie', 'Je inkomen en spaargeld'), stappen: lijst('Kijk op je AOW-specificatie of je de volledige AOW krijgt.', 'Vraag de aanvulling aan bij de SVB.'), aanvraag: ['Naar de SVB', 'https://www.svb.nl'] },
-  inkomenstoeslag: { zeker: 'kans', thema: 'inkomenstoeslag', papieren: GEMEENTE_PAPIEREN, stappen: lijst('Controleer de inkomensgrens van je gemeente.', 'Vraag de toeslag aan bij je gemeente. Doe dat elk jaar opnieuw.'), aanvraag: null },
-  bijzonder: { zeker: 'beslist', thema: 'bijzonder', papieren: lijst(...GEMEENTE_PAPIEREN, 'Een offerte of rekening van de kosten'), stappen: lijst('Vraag het aan vóórdat je de kosten maakt.', 'Leg uit waarom je de kosten niet zelf kunt betalen.', 'Afgewezen? Je kunt binnen zes weken bezwaar maken.'), aanvraag: null, brief: true },
+  inkomenstoeslag: { zeker: 'kans', thema: 'inkomenstoeslag', papieren: GEMEENTE_PAPIEREN, stappen: lijst('Controleer de inkomensgrens van je gemeente.', 'Vraag de toeslag aan bij je gemeente. Doe dat elk jaar opnieuw.'), aanvraag: AANVRAAG.gemeente },
+  bijzonder: { zeker: 'beslist', thema: 'bijzonder', papieren: lijst(...GEMEENTE_PAPIEREN, 'Een offerte of rekening van de kosten'), stappen: lijst('Vraag het aan vóórdat je de kosten maakt.', 'Leg uit waarom je de kosten niet zelf kunt betalen.', 'Afgewezen? Je kunt binnen zes weken bezwaar maken.'), aanvraag: AANVRAAG.gemeente, brief: true },
   kindregelingen: { zeker: 'kans', thema: 'minima', papieren: lijst(...GEMEENTE_PAPIEREN), stappen: lijst('Vraag je gemeente naar het kindpakket of de stadspas.', 'Vraag school of het wijkteam om een aanvraag bij Leergeld of het Jeugdfonds.'), aanvraag: ['Zoek Leergeld in je buurt', 'https://www.leergeld.nl'] },
-  studietoeslag: { zeker: 'beslist', thema: 'studietoeslag', papieren: lijst('Je bewijs van studiefinanciering', 'Een verklaring over je beperking'), stappen: lijst('Vraag de toeslag aan bij je gemeente.', 'De gemeente laat soms een arts meekijken.'), aanvraag: null },
+  studietoeslag: { zeker: 'beslist', thema: 'studietoeslag', papieren: lijst('Je bewijs van studiefinanciering', 'Een verklaring over je beperking'), stappen: lijst('Vraag de toeslag aan bij je gemeente.', 'De gemeente laat soms een arts meekijken.'), aanvraag: AANVRAAG.gemeente },
   toeslagenwet: { zeker: 'beslist', papieren: lijst('Je uitkeringsspecificatie', 'Het inkomen van je partner'), stappen: lijst('Tel jouw uitkering en het inkomen van je partner bij elkaar op.', 'Is dat samen minder dan het sociaal minimum? Vraag de toeslag dan meteen aan bij het UWV.'), aanvraag: ['Naar het UWV', 'https://www.uwv.nl/'] },
   laadpaal: { zeker: 'nodig', nodig: 'Je laadpaal moet een goedgekeurde meter hebben, en het hangt af van hoeveel je laadt.', papieren: lijst('Merk en type van je laadpaal', 'Hoeveel kWh je per jaar laadt'), stappen: lijst('Bereken eerst wat het oplevert.', 'Kies daarna een tussenpersoon.'), aanvraag: null },
   piek: { zeker: 'nodig', nodig: 'Dit kan nu in Flevoland, Gelderland en Utrecht, via je energieleverancier.', papieren: lijst('Je energiecontract'), stappen: lijst('Vraag je leverancier of hij meedoet.'), aanvraag: null },
   isde: { zeker: 'nodig', nodig: 'Het bedrag hangt af van wat je laat doen en hoeveel vierkante meter het is.', papieren: lijst('De factuur en het betaalbewijs', 'Een foto van het werk op jouw adres'), stappen: lijst('Kijk welke maatregel meetelt en hoeveel je krijgt.', 'Laat het werk doen door een bedrijf. Doe je het zelf, dan krijg je niets.', 'Vraag de subsidie daarna aan bij de RVO, binnen 24 maanden.'), aanvraag: ['Naar de RVO', 'https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren'] },
-  'gemeente-woning': { zeker: 'nodig', nodig: 'De voorwaarden en de pot verschillen per gemeente.', thema: 'woning', papieren: lijst('Een offerte', 'De WOZ-waarde van je huis'), stappen: lijst('Vraag de subsidie aan vóórdat de klus begint.'), aanvraag: null },
-  iack: { zeker: 'nodig', nodig: 'Je werkt, je kind is jonger dan 12, en je bent alleen of verdient minder dan je partner.', papieren: lijst('Je jaaropgaaf', 'Je DigiD'), stappen: lijst('Bereken wat je er echt van overhoudt.', 'Doe aangifte, of vraag een voorlopige aanslag aan. Dan krijg je het elke maand.'), aanvraag: null },
+  'gemeente-woning': { zeker: 'nodig', nodig: 'De voorwaarden en de pot verschillen per gemeente.', thema: 'woning', papieren: lijst('Een offerte', 'De WOZ-waarde van je huis'), stappen: lijst('Vraag de subsidie aan vóórdat de klus begint.'), aanvraag: AANVRAAG.gemeente },
+  iack: { zeker: 'nodig', nodig: 'Je werkt, je kind is jonger dan 12, en je bent alleen of verdient minder dan je partner.', papieren: lijst('Je jaaropgaaf', 'Je DigiD'), stappen: lijst('Bereken wat je er echt van overhoudt.', 'Doe aangifte, of vraag een voorlopige aanslag aan. Dan krijg je het elke maand.'), aanvraag: ['Naar Mijn Belastingdienst', 'https://mijn.belastingdienst.nl'] },
   belasting: { zeker: 'nodig', nodig: 'Je hebt gewerkt, en over dat jaar nog geen aangifte gedaan.', papieren: lijst('Je jaaropgaven', 'Je DigiD', 'Je rekeningnummer'), stappen: lijst('Begin met het oudste jaar. Dat vervalt op 31 december.', 'Vul de aangifte in en kijk naar het bedrag.', 'Krijg je geld terug? Verstuur hem dan.'), aanvraag: ['Naar Mijn Belastingdienst', 'https://mijn.belastingdienst.nl'] },
-  zorgkosten: { zeker: 'nodig', nodig: 'Alleen kosten die niet vergoed zijn en boven een drempel uitkomen, tellen mee.', papieren: lijst('Rekeningen van zorgkosten die je zelf betaalde', 'Je aangifte'), stappen: lijst('Tel op wat je zelf hebt betaald. Je eigen risico telt niet mee.', 'Reken uit of je boven de drempel komt.', 'Vul de kosten in bij je belastingaangifte.'), aanvraag: null },
-  kwijtschelding: { zeker: 'kans', thema: 'kwijtschelding', papieren: lijst(...GEMEENTE_PAPIEREN, 'Je aanslag van de gemeente'), stappen: lijst('Kijk op de aanslag van je gemeente wie de afzender is.', 'Vraag daar kwijtschelding aan, het liefst meteen na de aanslag.', 'Vraag ook het waterschap om kwijtschelding.'), aanvraag: null },
+  zorgkosten: { zeker: 'nodig', nodig: 'Alleen kosten die niet vergoed zijn en boven een drempel uitkomen, tellen mee.', papieren: lijst('Rekeningen van zorgkosten die je zelf betaalde', 'Je aangifte'), stappen: lijst('Tel op wat je zelf hebt betaald. Je eigen risico telt niet mee.', 'Reken uit of je boven de drempel komt.', 'Vul de kosten in bij je belastingaangifte.'), aanvraag: ['Naar Mijn Belastingdienst', 'https://mijn.belastingdienst.nl'] },
+  kwijtschelding: { zeker: 'kans', thema: 'kwijtschelding', papieren: lijst(...GEMEENTE_PAPIEREN, 'Je aanslag van de gemeente'), stappen: lijst('Kijk op de aanslag van je gemeente wie de afzender is.', 'Vraag daar kwijtschelding aan, het liefst meteen na de aanslag.', 'Vraag ook het waterschap om kwijtschelding.'), aanvraag: AANVRAAG.gemeente },
   schulden: { zeker: 'beslist', thema: 'schulden', papieren: lijst('Een lijst met je schulden, zo goed als het gaat'), stappen: lijst('Bel je gemeente en vraag naar schuldhulp.', 'Liever eerst anoniem? Bel Geldfit: 0800 8115.'), aanvraag: ['Naar Geldfit', 'https://www.geldfit.nl'], brief: true },
   warmte: { zeker: 'nodig', nodig: 'Je warmterekening laat zien of je te veel betaalt.' },
   energie: { zeker: 'nodig', nodig: 'Je verbruik en je contract bepalen wat je kunt besparen.' },
@@ -86,6 +86,23 @@ const REGELEN = {
   zzp: { zeker: 'nodig', nodig: 'Je winst tot nu toe.' },
   vermogen: { zeker: 'nodig', nodig: 'Je spaargeld op 1 januari.' },
 };
+// Wanneer je hier opnieuw naar moet kijken
+const OPNIEUW = {
+  zorgtoeslag: 'Als je inkomen, je spaargeld of je partner verandert. En elk jaar in januari.',
+  huurtoeslag: 'Als je huur of inkomen verandert, of als er iemand bij je komt wonen of weggaat.',
+  kgb: 'Als je inkomen verandert, of als je kind 12, 16 of 18 wordt.',
+  opvang: 'Als je uren, het uurtarief, je werk of je inkomen verandert.',
+  kinderbijslag: 'Elk halfjaar kan het bedrag veranderen. Het stopt als je kind 18 wordt.',
+  noodfonds: 'Als de aanvraag opengaat, en bij een hogere energierekening.',
+  aio: 'Als je inkomen of spaargeld verandert, of als je gaat samenwonen.',
+  inkomenstoeslag: 'Elk jaar. Je moet hem elk jaar zelf opnieuw aanvragen.',
+  bijzonder: 'Zodra je hoge kosten ziet aankomen, dus vóór je betaalt.',
+  kindregelingen: 'Elk schooljaar, en als je inkomen verandert.',
+  kwijtschelding: 'Elk jaar als de aanslag van je gemeente komt.',
+  belasting: 'Elk jaar vóór 31 december. Dan vervalt het oudste jaar.',
+  zorgverzekering: 'Elk jaar in november en december.',
+};
+const OPNIEUW_ANDERS = 'Als je inkomen, je huis of je gezin verandert. En elk jaar in januari.';
 const NIET_IN_RADAR = new Set(['student']); // zit al in de uitgerekende toeslagen
 
 const n = (x) => (x === null || x === undefined || x === '' || !Number.isFinite(Number(x)) ? null : Math.max(0, Number(x)));
@@ -97,7 +114,7 @@ export function spaarKeuzes(partner = false, jaar = NIEUWSTE_JAAR) {
   const wie = partner ? 'partner' : 'alleen';
   const laag = g.huurtoeslag[wie];
   const hoog = Math.min(g.zorgtoeslag[wie], g.kindgebondenBudget[wie]);
-  return { laag, hoog, waarde: { laag: 0, midden: laag + 1, hoog: hoog + 1 }, tekst: { laag: `Minder dan ${euro(laag)}`, midden: `${euro(laag)} tot ${euro(hoog)}`, hoog: `Meer dan ${euro(hoog)}` } };
+  return { laag, hoog, waarde: { laag: 0, midden: laag + 1, hoog: hoog + 1 }, tekst: { laag: `${euro(laag)} of minder`, midden: `Meer dan ${euro(laag)}, tot en met ${euro(hoog)}`, hoog: `Meer dan ${euro(hoog)}` } };
 }
 
 /** Antwoorden netjes maken: alleen bekende waarden, ook na openen van bewaarde gegevens. */
@@ -113,6 +130,8 @@ export function schoonAntwoorden(a = {}) {
     medebewoners: Math.min(10, Math.round(n(a.medebewoners) || 0)),
     inkomenMedebewoners: n(a.inkomenMedebewoners),
     kinderen: (Array.isArray(a.kinderen) ? a.kinderen : []).map(n).filter((x) => x !== null && x < 18).map(Math.round).slice(0, 12),
+    aantal: Array.isArray(a.kinderen) && a.kinderen.length ? null : n(a.aantal) === null ? null : Math.min(12, Math.round(n(a.aantal))),
+    geschat: (Array.isArray(a.geschat) ? a.geschat : []).map(Number).filter((x) => Number.isInteger(x) && x >= 0 && x < 12), // kinderen zonder leeftijd: we rekenen met 8 jaar
     opvang: jn(a.opvang),
     opvangUren: n(a.opvangUren),
     inkomen: n(a.inkomen),
@@ -132,6 +151,53 @@ function reken(a, jaar) {
     huurt: a.wonen === 'huur' && a.kaleHuur > 0, kaleHuur: a.kaleHuur || 0, medebewoners: a.medebewoners, inkomenMedebewoners: a.inkomenMedebewoners || 0,
     kinderen: a.kinderen, opvang, jaar,
   });
+}
+
+/** Waarom dit bij je past, in jouw eigen antwoorden. */
+function waaromPast(k, a, { laag, aow }) {
+  const eigen = a.inkomen === null ? null : `${a.partner ? 'Jullie inkomen' : 'Je inkomen'} van ${euro(a.inkomen)} per jaar`;
+  const kind = a.kinderen.length === 1 ? '1 kind' : `${a.kinderen.length} kinderen`;
+  const koos = (x) => `Je koos ‘${SPEELT[x]}’.`;
+  const LAAG = eigen && laag ? `${eigen} is laag genoeg om dit na te vragen.` : a.speelt.includes('lang') ? koos('lang') : a.speelt.includes('uitkering') ? koos('uitkering') : a.speelt.includes('schulden') ? koos('schulden') : null;
+  const vast = {
+    zorgtoeslag: eigen ? `${eigen} ligt onder de grens${a.spaargeld ? ', en je spaargeld ook' : ''}.` : 'Dit is er voor iedereen vanaf 18 jaar met een inkomen onder de grens.',
+    huurtoeslag: eigen && a.kaleHuur ? `Bij een kale huur van ${euro(a.kaleHuur)} is ${eigen[0].toLowerCase()}${eigen.slice(1)} niet te hoog.` : 'Je woont in een huurwoning.',
+    kgb: `Je hebt ${kind} onder de 18${eigen ? ', en je inkomen ligt onder de grens' : ''}.`,
+    opvang: 'Je kind gaat naar de opvang.',
+    kinderbijslag: `Je hebt ${kind} onder de 18.`,
+    noodfonds: eigen ? `${eigen} ligt onder de grens van het Noodfonds.` : a.speelt.includes('energie') ? koos('energie') : LAAG,
+    aio: 'Je hebt de AOW-leeftijd en een laag inkomen.',
+    kindregelingen: `Je hebt ${kind} en een laag inkomen.`,
+    iack: 'Je hebt een kind jonger dan 12.',
+    toeslagenwet: koos('uitkering'),
+    zorgverzekering: 'Iedereen met een zorgverzekering kan overstappen.',
+  };
+  if (vast[k.id]) return vast[k.id];
+  const x = (k.als || []).find((y) => a.speelt.includes(y));
+  if (x) return koos(x);
+  if (LAAG && (k.als || []).includes('laag')) return LAAG;
+  if (a.wonen === 'koop' && (k.als || []).includes('koop')) return 'Je hebt een koopwoning.';
+  if (aow && (k.als || []).includes('aow')) return 'Je hebt de AOW-leeftijd.';
+  if (a.kinderen.length && (k.als || []).includes('kinderen')) return `Je hebt ${kind} onder de 18.`;
+  return LAAG || 'Dit past bij wat je hebt ingevuld.';
+}
+
+/** Welke antwoorden missen nog, en bij welke stap vul je ze in? */
+function watOntbreekt(a) {
+  const l = [];
+  const mis = (id, stap, tekst) => l.push({ id, stap, tekst });
+  if (a.partner === null) mis('partner', 1, 'of je een toeslagpartner hebt');
+  if (a.leeftijd === null) mis('leeftijd', 1, 'je leeftijd');
+  if (a.wonen === null) mis('wonen', 2, 'hoe je woont');
+  if (a.wonen === 'huur' && !a.kaleHuur) mis('huur', 2, 'je kale huur');
+  if (a.wonen === 'huur' && a.medebewoners > 0 && a.inkomenMedebewoners === null) mis('mede', 2, 'wat de anderen in huis verdienen');
+  if (!a.kinderen.length && a.aantal === null) mis('aantal', 3, 'of je kinderen hebt');
+  if (a.geschat.length) mis('leeftijden', 3, a.kinderen.length === 1 ? 'hoe oud je kind is' : 'hoe oud je kinderen zijn');
+  if (a.opvang && a.kinderen.length && !a.opvangUren) mis('opvang', 3, 'hoeveel uur opvang je hebt');
+  if (a.inkomen === null) mis('inkomen', 4, a.partner ? 'jullie inkomen' : 'je inkomen');
+  if (a.spaargeld === null) mis('spaargeld', 4, 'je spaargeld');
+  if (a.krijgt === null) mis('krijgt', 6, 'welke toeslagen je al krijgt');
+  return l;
 }
 
 /** Vanaf welke energierekening maakt dit huishouden kans op het Noodfonds? null = inkomen te hoog */
@@ -175,17 +241,18 @@ export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaa
 
   for (const k of gekozen) {
     const g = REGELEN[k.id] || { zeker: 'nodig' };
-    const it = { id: k.id, soort: k.soort, naam: k.naam, wat: k.wat, waarde: k.waarde, url: k.url, knop: k.knop, zeker: g.zeker, nodig: g.nodig || null, papieren: g.papieren || [], stappen: g.stappen || [], aanvraag: g.aanvraag || null, brief: !!g.brief, perMaand: 0, krijgt: false, wanneer: k.wanneer || null, tot: k.tot || null, van: k.van && k.van > vandaag ? k.van : null };
+    const it = { id: k.id, soort: k.soort, naam: k.naam, wat: k.wat, waarde: k.waarde, url: k.url, knop: k.knop, zeker: g.zeker, nodig: g.nodig || null, papieren: g.papieren || [], stappen: g.stappen || [], aanvraag: g.aanvraag || null, brief: !!g.brief, perMaand: 0, krijgt: false, waarom: waaromPast(k, a, { laag, aow }), opnieuw: OPNIEUW[k.id] || OPNIEUW_ANDERS, noot: null, wanneer: k.wanneer || null, tot: k.tot || null, van: k.van && k.van > vandaag ? k.van : null };
     if (g.toeslag) {
       it.krijgt = !!a.krijgt?.includes(g.toeslag);
       const u = r?.[g.toeslag];
       if (!weetInkomen && g.toeslag !== 'kinderbijslag') { it.zeker = 'nodig'; it.nodig = 'Vul je jaarinkomen in, dan rekenen we het bedrag uit.'; } else if (g.toeslag === 'huurtoeslag' && !a.kaleHuur) { it.zeker = 'nodig'; it.nodig = 'Vul je kale huur in, dan rekenen we het bedrag uit.'; } else if (g.toeslag === 'kinderopvangtoeslag' && !a.opvangUren) { it.zeker = 'nodig'; it.nodig = 'Het aantal uren opvang per maand en het uurtarief.'; } else {
         const x = u || (g.toeslag === 'kinderbijslag' ? allesCheck({ kinderen: a.kinderen, inkomen: 0, jaar }).kinderbijslag : null);
-        if (!x || !x.recht) { af.push({ id: k.id, naam: k.naam, reden: x?.reden || 'Bij deze gegevens krijg je dit niet.' }); continue; }
+        if (!x || !x.recht) { af.push({ id: k.id, naam: k.naam, reden: x?.reden || 'Bij deze gegevens krijg je dit waarschijnlijk niet.' }); continue; }
         it.zeker = g.toeslag === 'kinderopvangtoeslag' ? 'kans' : 'uitgerekend';
         it.perMaand = Math.round(x.perMaand);
         it.perJaar = Math.round(x.perJaar);
-        if (g.toeslag === 'kinderopvangtoeslag') it.nodig = `${a.partner ? 'Jij en je partner werken, studeren of volgen allebei een traject' : 'Je werkt, studeert of volgt een traject'}. We rekenen met het hoogste uurtarief dat meetelt.`;
+        if (x.bedragenVan && x.bedragenVan !== jaar) it.noot = `Het bedrag voor ${jaar} is nog niet bekend. Dit is het bedrag van ${x.bedragenVan}.`;
+        if (g.toeslag === 'kinderopvangtoeslag') it.nodig = `${a.partner ? 'Jij en je partner werken, studeren of volgen allebei een traject naar werk' : 'Je werkt, studeert of volgt een traject naar werk'}. We rekenen met het hoogste uurtarief dat meetelt.`;
         if (g.toeslag === 'huurtoeslag') it.nodig = ['Je woning heeft een eigen voordeur, keuken, wc en douche of bad.', ...(x.letOp || [])].join(' ');
         const v = vorig?.[g.toeslag];
         if (v?.recht && ['zorgtoeslag', 'huurtoeslag', 'kindgebondenBudget'].includes(g.toeslag)) it.vorig = { jaar: jaar - 1, perJaar: Math.round(v.perJaar), tot: aanvraagTot(jaar - 1) };
@@ -213,6 +280,11 @@ export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaa
   }
   if (a.wonen === 'kamer') af.push({ id: 'huurtoeslag', naam: 'Huurtoeslag', reden: 'Voor een kamer krijg je meestal geen huurtoeslag. Er zijn uitzonderingen, bijvoorbeeld voor sommige woongroepen en studentenhuizen.' });
 
+  // Krijg je iets wat bij deze antwoorden niet (meer) past? Dan dreigt terugbetalen: dat zeggen we als eerste.
+  const ID_VAN = { zorgtoeslag: 'zorgtoeslag', huurtoeslag: 'huurtoeslag', kindgebondenBudget: 'kgb', kinderopvangtoeslag: 'opvang' };
+  const eigenReden = { huurtoeslag: a.wonen && a.wonen !== 'huur' && a.wonen !== 'kamer' ? 'Je vulde in dat je niet huurt.' : null, kindgebondenBudget: a.aantal === 0 ? 'Je vulde in dat je geen kinderen onder de 18 hebt.' : null, kinderopvangtoeslag: a.opvang === false || a.aantal === 0 ? 'Je vulde in dat je geen kinderopvang gebruikt.' : null };
+  const klopt = (a.krijgt || []).filter((t) => !items.some((x) => x.id === ID_VAN[t])).map((t) => ({ id: ID_VAN[t], naam: KRIJGT[t], reden: af.find((x) => x.id === ID_VAN[t])?.reden || eigenReden[t] })).filter((x) => x.reden);
+
   // Kinderopvangtoeslag staat apart: dat geld gaat naar je opvangkosten en is hier een schatting
   const uitgerekend = items.filter((x) => x.zeker === 'uitgerekend' && x.perMaand > 0);
   const opvang = items.find((x) => x.id === 'opvang' && x.perMaand > 0) || null;
@@ -226,11 +298,15 @@ export function radar(antwoorden, { nu = new Date(), jaar = NIEUWSTE_JAAR, lokaa
   if (a.leeftijd === null) aannames.push('Je leeftijd is niet ingevuld. We rekenen alsof je tussen de 21 en de AOW-leeftijd bent.');
   if (a.spaargeld === null) aannames.push('Je spaargeld is niet ingevuld. We rekenen alsof je onder de grens zit.');
   if (a.partner === null) aannames.push('We rekenen alsof je geen toeslagpartner hebt.');
+  if (a.wonen === null) aannames.push('We weten niet hoe je woont. Daarom staat huurtoeslag niet in je lijst.');
+  if (a.wonen === 'huur' && a.medebewoners > 0 && a.inkomenMedebewoners === null) aannames.push('Het inkomen van de anderen in huis is niet ingevuld. We rekenen met € 0. Verdienen zij iets, dan is je huurtoeslag lager.');
+  if (!a.kinderen.length && a.aantal === null) aannames.push('We rekenen alsof je geen kinderen onder de 18 hebt.');
+  if (a.geschat.length) aannames.push(`De leeftijd van ${a.geschat.length === 1 ? 'een kind' : `${a.geschat.length} kinderen`} is niet ingevuld. We rekenen met 8 jaar.`);
   if (!weetInkomen) aannames.push('Zonder inkomen kunnen we geen bedragen uitrekenen.');
   if (r) aannames.push(`We rekenen met de officiële bedragen van ${jaar} en met een inkomen van ${euro(a.inkomen)} over het hele jaar.`);
 
   return {
-    jaar, items, af, eerst, aannames, laag, antwoorden: a,
+    jaar, items, af, eerst, klopt, ontbreekt: watOntbreekt(a), aannames, laag, antwoorden: a,
     totaal: { perMaand: som(uitgerekend), perJaar: uitgerekend.reduce((t, x) => t + (x.perJaar || 0), 0) },
     gemist: { perMaand: som(gemist), ids: gemist.map((x) => x.id) },
     opvang: opvang ? { perMaand: opvang.perMaand, krijgt: opvang.krijgt } : null,
@@ -250,11 +326,13 @@ export function verschil(vorige, nu) {
 /** De uitslag als gewone tekst, om te kopiëren of mee te nemen. */
 export function alsTekst(u, { gedaan = [] } = {}) {
   const r = [`Mijn ToeslagenRadar ${u.jaar}`, ''];
-  if (u.totaal.perMaand) r.push(`Uitgerekend: ongeveer ${euro(u.totaal.perMaand)} per maand.`, '');
+  if (u.totaal.perMaand) r.push(`Uitgerekend: ongeveer ${euro(u.totaal.perMaand)} per maand. Dit is een indicatie, geen toezegging.`, '');
   for (const x of u.items) {
     r.push(`${gedaan.includes(x.id) ? '[x]' : '[ ]'} ${x.naam}${x.perMaand ? `: ongeveer ${euro(x.perMaand)} per maand` : ''} (${ZEKERHEID[x.zeker].naam.toLowerCase()})`);
     if (x.nodig) r.push(`    Let op: ${x.nodig}`);
-    r.push(`    https://www.toeslagbuddy.nl${x.url}`);
+    if (x.noot) r.push(`    ${x.noot}`);
+    if (x.aanvraag) r.push(`    ${x.aanvraag[0]}: ${x.aanvraag[1]}`);
+    r.push(`    Uitleg: https://www.toeslagbuddy.nl${x.url}`);
   }
   r.push('', 'Dit is een indicatie. De instantie die het geld uitkeert, beslist.', 'Gemaakt met https://www.toeslagbuddy.nl/toeslagenradar/');
   return r.join('\n');
