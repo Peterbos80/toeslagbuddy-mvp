@@ -3,6 +3,8 @@
 // (toeslag terugbetalen, betalingsregeling, niet op tijd betaald, mijn toeslag
 // klopt niet), gecontroleerd op 23 december 2026.
 
+import { dagenTot } from './buddy.js';
+
 export const RENTE = 0.043; // invorderingsrente, sinds 1 januari 2026
 export const MAX_MAANDEN = 24; // standaard betalingsregeling
 export const BEZWAAR_DAGEN = 42; // 6 weken na de datum op de brief
@@ -13,6 +15,31 @@ export function plusDagen(iso, n) {
   const d = new Date(`${iso}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return `${d.getUTCFullYear()}-${twee(d.getUTCMonth() + 1)}-${twee(d.getUTCDate())}`;
+}
+
+// Eindigt een wettelijke termijn in het weekend of op een feestdag, dan loopt hij door tot en met de
+// eerstvolgende werkdag (Algemene termijnenwet, artikel 1 en 3; Goede Vrijdag is gelijkgesteld).
+function feestdagen(jaar) {
+  const [a, b, c] = [jaar % 19, Math.floor(jaar / 100), jaar % 100];
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  const pasen = `${jaar}-${twee(Math.floor(n / 31))}-${twee((n % 31) + 1)}`;
+  const koning = new Date(Date.UTC(jaar, 3, 27)).getUTCDay() === 0 ? 26 : 27;
+  return [`${jaar}-01-01`, plusDagen(pasen, -2), plusDagen(pasen, 1), `${jaar}-04-${koning}`, `${jaar}-05-05`, plusDagen(pasen, 39), plusDagen(pasen, 50), `${jaar}-12-25`, `${jaar}-12-26`];
+}
+export function eersteWerkdag(iso) {
+  let d = iso;
+  while ([0, 6].includes(new Date(`${d}T12:00:00Z`).getUTCDay()) || feestdagen(Number(d.slice(0, 4))).includes(d)) d = plusDagen(d, 1);
+  return d;
+}
+
+/** { uiterlijk, dagenOver, verlopen } bij een bezwaartermijn, met weekend en feestdagen meegerekend. */
+export function laatsteDag(streng, nu = new Date()) {
+  const uiterlijk = dagenTot(streng, nu) < 0 ? eersteWerkdag(streng) : streng;
+  const dagenOver = dagenTot(uiterlijk, nu);
+  return { uiterlijk, dagenOver, verlopen: dagenOver < 0 };
 }
 
 // Betalingsregeling: in maximaal 24 gelijke delen. De rente is een schatting:

@@ -1,7 +1,7 @@
 // BriefBuddy, stap 2: brieven aan Dienst Toeslagen volgens de officiële eisen
 // (belastingdienst.nl, gecontroleerd 23 december 2026) en de Algemene wet
 // bestuursrecht. Werkt in de browser én in Node; niets wordt verstuurd.
-import { plusDagen, BEZWAAR_DAGEN } from './terugbetalen.js';
+import { plusDagen, laatsteDag, BEZWAAR_DAGEN } from './terugbetalen.js';
 import { datumTekst, dagenTot, ymd } from './buddy.js';
 
 export const ADRES = ['Dienst Toeslagen', 'Postbus 4510', '6401 JA  Heerlen'];
@@ -52,7 +52,8 @@ const vandaagIso = (nu) => ymd(nu.getFullYear(), nu.getMonth() + 1, nu.getDate()
 /**
  * Termijn voor een brief (datums als 'jjjj-mm-dd').
  * - bezwaar: 6 weken na de datum van de brief (Awb 6:7). We tonen bewust de
- *   strengste datum; wie eerder verstuurt, zit altijd goed.
+ *   strengste datum. Pas na de eerstvolgende werkdag heet de termijn voorbij:
+ *   wie op maandag nog mag, sturen we niet weg.
  * - herziening: 5 jaar na het einde van het toeslagjaar; is er bij een late
  *   definitieve berekening minder dan 1 jaar over, dan 1 jaar na die berekening.
  * - beslissen: Dienst Toeslagen beslist op een bezwaar binnen 12 weken na de
@@ -81,8 +82,7 @@ export function termijn(soort, { briefdatum, jaar, verlengd = false, waarop = 'b
     if (datum && dagenTot(uiterlijk, new Date(`${datum}T12:00:00`)) < 365) uiterlijk = plusDagen(datum, 365);
   }
   if (!uiterlijk) return {};
-  const dagenOver = dagenTot(uiterlijk, nu);
-  return { uiterlijk, dagenOver, verlopen: dagenOver < 0 };
+  return s.termijn === 'bezwaar' ? laatsteDag(uiterlijk, nu) : { uiterlijk, dagenOver: dagenTot(uiterlijk, nu), verlopen: dagenTot(uiterlijk, nu) < 0 };
 }
 
 const regel = (s) => String(s ?? '').trim();

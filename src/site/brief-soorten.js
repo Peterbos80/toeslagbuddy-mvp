@@ -42,6 +42,7 @@ ${veld('ic-kosten', 'kosten', 'Incassokosten in de brief (€)', 'bijvoorbeeld 4
 <h2>Controleer dit voordat je betaalt</h2>
 <ol>
 <li><strong>Ken je de rekening?</strong> Zo niet, betaal dan niet zomaar. Vraag van welk bedrijf de rekening is en waarvoor.</li>
+<li><strong>Is de rekening oud?</strong> Bij een product en bij gas, stroom of warmte hoef je na 2 jaar meestal niet meer te betalen. Bij een dienst is dat 5 jaar. Kreeg je in die tijd een aanmaning of betaalde je een deel? Dan kan de termijn opnieuw zijn begonnen. Vraag het gratis na bij <a href="https://www.juridischloket.nl/" rel="noopener">Het Juridisch Loket</a> vóór je iets betaalt.</li>
 <li><strong>Kreeg je eerst 14 dagen de tijd?</strong> Het bedrijf moet je minstens één herinnering sturen. Daarin staat dat je 14 dagen hebt om zonder extra kosten te betalen, en hoe hoog de kosten daarna zijn.</li>
 <li><strong>Staat het bureau in het register?</strong> Sinds 1 oktober 2026 moet een incassobureau ingeschreven staan in het Register incassodienstverlening. Staat het er niet in? Dan hoef je niet te reageren op de aanmaning en geen incassokosten te betalen. De rekening zelf blijft wel bestaan. Deurwaarders en advocaten staan in een eigen register.</li>
 </ol>
@@ -62,7 +63,8 @@ ${briefBuddy('incasso', 'brief aan een incassobureau')}
 ${inklap(tabel(['Deel van de rekening', 'Hoogstens'], STAFFEL.map(([b, p], i) => [i ? `De volgende ${e0(b)}` : `De eerste ${e0(b)}`, `${p}%`])), 'nl', 'Bekijk de percentages')}
 <p>Heb je meer rekeningen bij hetzelfde bedrijf? Dan worden de kosten berekend over het totaal van de rekeningen waarvoor je een aanmaning kreeg.</p>
 ${HULP}
-${bron([['incassokosten', BRON_INCASSO], ['wanneer een incassobureau', `${SCHULD}/wanneer-incassobureau`], ['klacht over een incassobureau', `${SCHULD}/klacht-incassobureau`]])}`,
+${bron([['incassokosten', BRON_INCASSO], ['wanneer een incassobureau', `${SCHULD}/wanneer-incassobureau`], ['klacht over een incassobureau', `${SCHULD}/klacht-incassobureau`]])}
+<p class="bron">Oude rekeningen: <a href="https://consument.acm.nl/rekeningen-en-incassoprocedures/niet-eens-met-de-rekening-wat-nu" rel="noopener">ACM ConsuWijzer, rekening vervalt na verjaring</a>. Gecontroleerd op 29 december 2026.</p>`,
     faq: [
       ['Hoeveel incassokosten mag een incassobureau vragen?', `Over de eerste ${e0(2500)} van de rekening hoogstens 15%, met een minimum van ${e0(MINIMUM)}. Bij een rekening van ${e0(250)} mag het dus ${e0(maxIncassokosten(250))} zijn. Bij hogere rekeningen wordt het percentage lager.`],
       ['Mag een incassobureau beslag leggen op mijn loon?', 'Nee. Alleen een gerechtsdeurwaarder mag beslag leggen, en daarvoor is een vonnis van de rechter of een dwangbevel nodig.'],
@@ -136,7 +138,7 @@ ${briefBuddy('gemeente', 'bezwaar tegen de WOZ-waarde', 'klopt')}
 <p>De gemeente kijkt naar verkoopprijzen rond 1 januari van het jaar ervoor. Een aanslag over 2027 gaat dus over de waarde op 1 januari 2026. Vergelijk daarom met huizen die rond die datum zijn verkocht of met de WOZ-waarde van je buren.</p>
 
 <h2>Wat gebeurt er na je bezwaar?</h2>
-<p>De gemeente moet beslissen in hetzelfde kalenderjaar als waarin je bezwaar maakt. Ben je het daar niet mee eens, dan kun je in beroep gaan bij de rechtbank. In de brief staat welke rechtbank dat is.</p>
+<p>De gemeente moet beslissen in hetzelfde kalenderjaar als waarin je bezwaar maakt. Stuur je je bezwaar in de laatste 6 weken van het jaar, dan mag het iets langer duren. Ben je het daar niet mee eens, dan kun je in beroep gaan bij de rechtbank. In de brief staat welke rechtbank dat is.</p>
 
 <h2>Kun je de aanslag niet betalen?</h2>
 <p>Dat is iets anders dan bezwaar. Met een laag inkomen en weinig spaargeld hoef je de gemeentelijke belastingen soms niet of maar deels te betalen. Dat heet kwijtschelding. <a href="/regelingen-gemeente/">Bekijk de regels van jouw gemeente</a>.</p>
@@ -178,6 +180,7 @@ ${tabel(['Wanneer', 'Wat er gebeurt'], [
 <li>Je hebt een regeling via schuldhulp.</li>
 </ul>
 <p>Heb je bijstand? Vraag je gemeente of je eerder weer de gewone premie kunt betalen.</p>
+<p><strong>Klopt de achterstand niet?</strong> Neem contact op met je zorgverzekeraar. Bij het CAK kun je geen bezwaar maken tegen je aanmelding. Alleen je verzekeraar kan je afmelden.</p>
 
 <h2>Kun je overstappen met een schuld?</h2>
 <p>Bij een achterstand op je premie niet. Gaat het alleen om je eigen risico, dan mag je wel overstappen. Het eigen risico moet je dan nog wel betalen.</p>
@@ -185,7 +188,8 @@ ${tabel(['Wanneer', 'Wat er gebeurt'], [
 <h2>Krijg je wel zorgtoeslag?</h2>
 <p>Met een laag inkomen krijg je een deel van je premie terug. <a href="/zorgtoeslag-berekenen/">Bereken je zorgtoeslag</a>. Je kunt het over vorig jaar vaak nog aanvragen.</p>
 ${HULP}
-${bron([['premie niet betaald', PREMIE]])}`,
+${bron([['premie niet betaald', PREMIE]])}
+<p class="bron">Bezwaar en afmelden: <a href="https://www.hetcak.nl/zelf-regelen/bezwaar-maken/" rel="noopener">CAK</a>. Gecontroleerd op 29 december 2026.</p>`,
     faq: [
       ['Wat gebeurt er als ik mijn zorgverzekering 6 maanden niet betaal?', 'Je verzekeraar meldt je aan bij het CAK. Je betaalt dan een veel hogere premie, die meestal van je loon, uitkering of pensioen wordt ingehouden.'],
       ['Ben ik nog verzekerd als ik de premie niet betaal?', 'Ja, voor de basisverzekering blijf je verzekerd. Een aanvullende verzekering kan wel stoppen.'],
