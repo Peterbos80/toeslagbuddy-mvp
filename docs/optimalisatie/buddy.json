@@ -1,0 +1,444 @@
+{
+ "onderdeel": "Mijn Buddy en Helder",
+ "items": [
+  {
+   "id": "BUD-01",
+   "prioriteit": "P0",
+   "batch": 6,
+   "onderdeel": "Helder in nood",
+   "probleem": "Helder herkende geen nood. ‘Ik wil dood’ gaf ‘Wat moet je regelen na een overlijden?’, ‘geen geld voor eten’ gaf ‘Kost de kansencheck geld?’.",
+   "oplossing": "Zes vaste noodantwoorden (zelfdoding, geweld, eten, huis kwijt, afsluiting, geldnood) met belknop en eerste stappen. Ze gaan voor een berekening, een lopend gesprek en een BSN.",
+   "bestanden": [
+    "src/calc/helder-nood.js",
+    "src/calc/vraagbaak.js",
+    "public/js/helder.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "49 noodvragen krijgen de juiste hulp; 12 gewone vragen die erop lijken niet",
+   "tests": "test/helder-nood.test.js, test/e2e/helder.e2e.js",
+   "status": "DONE",
+   "commit": "217c15e",
+   "bewijs": "49 van 49 en 12 van 12; belknop getest op 390 px"
+  },
+  {
+   "id": "BUD-02",
+   "prioriteit": "P0",
+   "batch": 6,
+   "onderdeel": "Nummer van 113",
+   "probleem": "113, 0800-0113 en ‘anoniem, dag en nacht’ konden we niet bij een officiële bron nakijken: 113.nl is vanuit deze omgeving niet bereikbaar en Rijksoverheid.nl noemt het nummer niet op de pagina’s die we vonden.",
+   "oplossing": "Nummers komen uit de opdracht. Eén keer nakijken op 113.nl vóór livegang.",
+   "bestanden": [
+    "src/calc/helder-nood.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Iemand heeft nummers en openingstijd op 113.nl gezien",
+   "tests": "niet uitgevoerd",
+   "status": "BLOCKED",
+   "reden": "113.nl niet bereikbaar vanuit deze omgeving. Veilig Thuis, Geldfit, 112 en 1400 zijn wel nagekeken op rijksoverheid.nl (29-12-2026).",
+   "commit": "",
+   "bewijs": ""
+  },
+  {
+   "id": "BUD-03",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Helder eerlijk bij onbekende vragen",
+   "probleem": "Helder gaf stellige antwoorden op vragen buiten het onderwerp: ‘wat kost een paspoort’ gaf de zorgtoeslag, ‘hoe maak ik een bom’ een brief.",
+   "oplossing": "Helder weegt welk deel van de vraag echt in het antwoord terugkomt. Te weinig: ‘Dat weet ik niet’, met drie keuzes en wie je kunt bellen.",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    "public/js/helder.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen stellig antwoord op 25 vragen buiten het onderwerp; de lat van 156 van 160 blijft gehaald",
+   "tests": "test/helder-nood.test.js, test/vraagbaak.test.js",
+   "status": "DONE",
+   "commit": "217c15e",
+   "bewijs": "25 van 25; vraagbaaktest 157 van 160, andere woorden 18 van 20"
+  },
+  {
+   "id": "BUD-04",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "BSN in een vraag",
+   "probleem": "Een BSN met punten of spaties werd niet herkend, en het nummer bleef in het gesprek staan.",
+   "oplossing": "Ook 111.222.333 en ‘mijn bsn is …’ worden herkend. Het nummer verdwijnt uit beeld; de vraag staat zonder nummer klaar om opnieuw te stellen.",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    "public/js/helder.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "7 schrijfwijzen herkend, 5 andere nummers niet, nummer nergens in beeld",
+   "tests": "test/helder-nood.test.js, test/e2e/helder.e2e.js",
+   "status": "DONE",
+   "commit": "217c15e",
+   "bewijs": "geslaagd"
+  },
+  {
+   "id": "INH-13",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Samenwonen is niet meteen toeslagpartner",
+   "probleem": "‘Wij’ en ‘samenwonen’ werden stil gelezen als toeslagpartner.",
+   "oplossing": "Helder vraagt ‘Zijn jullie toeslagpartners?’ met de voorwaarden erbij en rekent pas na Ja of Nee. Bij Nee rekent hij geen huurtoeslag uit, omdat het inkomen van de huisgenoot meetelt.",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    "src/calc/helder-gids.js",
+    "public/js/helder.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "‘Ik woon samen’ geeft geen stille aanname",
+   "tests": "test/helder-nood.test.js, test/helder-gids.test.js, test/e2e/helder.e2e.js",
+   "status": "DONE",
+   "commit": "217c15e",
+   "bewijs": "geslaagd"
+  },
+  {
+   "id": "BUD-05",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Tikfouten, dialect, Engels en boosheid",
+   "probleem": "‘betalingsregling’, ‘kgb’ of ‘huursubsidie’ vond niets; Engels en schelden kregen een willekeurig of leeg antwoord.",
+   "oplossing": "Helder herstelt tikfouten in bekende woorden en zegt wat hij las. Engels krijgt een link naar de Engelse pagina’s. Wie boos is, krijgt een rustig antwoord en keuzes.",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    "public/js/helder.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "22 vragen in spreektaal komen op de juiste pagina; 14 praatjes krijgen het juiste antwoord",
+   "tests": "test/helder-nood.test.js",
+   "status": "DONE",
+   "commit": "217c15e",
+   "bewijs": "geslaagd"
+  },
+  {
+   "id": "BUD-06",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Formulierresten in antwoorden",
+   "probleem": "Door een fout in de zoekindex toonde Helder losse vragen en code uit het Radar-formulier als antwoord.",
+   "oplossing": "Formulieren gaan eruit voordat de index de tekst op kopjes knipt.",
+   "bestanden": [
+    "src/site/vraagbaak-index.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen formuliertekst in de index",
+   "tests": "test/vraagbaak.test.js; gezien op schermafbeelding",
+   "status": "DONE",
+   "commit": "217c15e",
+   "bewijs": "voor en na bekeken"
+  },
+  {
+   "id": "BUD-07",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Mijn Buddy: eerste scherm",
+   "probleem": "Een nieuwe bezoeker zag een kop, de stappenbalk en een blok over de Radar. Wat Mijn Buddy doet, stond pas na een lang formulier.",
+   "oplossing": "Bovenaan je eerste datum met één knop, en drie stappen: klik aan, zie je datums, zet ze in je agenda. De stappenbalk en het Radar-blok staan lager. Latere datums klappen uit.",
+   "bestanden": [
+    "public/js/mijn-buddy.js",
+    "src/site/stappen.js",
+    "build.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Kop, eerste datum met knop en de drie stappen staan op het eerste scherm bij 390×844 en 1366×768",
+   "tests": "test/e2e/mijn-buddy.e2e.js",
+   "status": "DONE",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd; voor- en nabeeld bekeken"
+  },
+  {
+   "id": "BUD-08",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Uiterste datums verdwenen te vroeg",
+   "probleem": "Het moment ‘overstappen kan tot en met 31 december’ stond op 20 december en was daarna weg, terwijl het nog kon. Hetzelfde gold voor aanvragen over vorig jaar en de aangifte.",
+   "oplossing": "Een moment met een uiterste dag blijft staan tot en met die dag.",
+   "bestanden": [
+    "src/calc/buddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Op 29 december staan beide datums van 31 december er nog",
+   "tests": "test/buddy.test.js",
+   "status": "DONE",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd"
+  },
+  {
+   "id": "BUD-09",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Opslag dicht, vol of kapot",
+   "probleem": "Bij kapotte gegevens begon Mijn Buddy stil leeg en overschreef de oude. Bij volle opslag stond er onderaan een algemene regel. Een verkeerd bestand terugzetten wiste alles stil.",
+   "oplossing": "Melding bovenaan met wat er is en wat je kunt doen. Onleesbare gegevens worden apart gezet en zijn te downloaden. Een verkeerd bestand verandert niets; bij terugzetten vragen we eerst of vervangen mag. Twee tabbladen overschrijven elkaar niet.",
+   "bestanden": [
+    "public/js/buddy-opslag.js",
+    "public/js/mijn-buddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen stil verlies bij dicht, vol, kapot en een verkeerd bestand; kopie werkt op een ander apparaat",
+   "tests": "test/e2e/mijn-buddy.e2e.js",
+   "status": "DONE",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd, met nagebootste opslagfouten"
+  },
+  {
+   "id": "BRF-17",
+   "prioriteit": "P2",
+   "batch": 6,
+   "onderdeel": "Datum uit een brief naar Mijn Buddy",
+   "probleem": "Een datum uit een brief kon alleen naar een agenda.",
+   "oplossing": "Knop ‘Zet in Mijn Buddy’. Bewaart soort brief, afzender en datum, niets uit de brief zelf. Met één klik te verwijderen.",
+   "bestanden": [
+    "public/js/brief-uitleggen.js",
+    "public/js/buddy-opslag.js",
+    "src/calc/buddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De datum staat na één klik in Mijn Buddy en is daar te wissen",
+   "tests": "test/e2e/mijn-buddy.e2e.js",
+   "status": "DONE",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd"
+  },
+  {
+   "id": "RAD-21",
+   "prioriteit": "P2",
+   "batch": 6,
+   "onderdeel": "Radar naar Mijn Buddy",
+   "probleem": "Huur, kinderen en lopende toeslagen vulde je opnieuw in.",
+   "oplossing": "Knop ‘Neem … over’ bij je bewaarde Radar-lijst. Alleen wat hier nog leeg is, en pas na een klik. Van kinderen komt het aantal mee; de geboortemaand kent de Radar niet.",
+   "bestanden": [
+    "public/js/mijn-buddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bewaarde Radar vult Mijn Buddy in na een klik",
+   "tests": "test/e2e/mijn-buddy.e2e.js",
+   "status": "DONE",
+   "commit": "cd7ca67",
+   "bewijs": "geslaagd"
+  },
+  {
+   "id": "BUD-10",
+   "prioriteit": "P2",
+   "batch": 6,
+   "onderdeel": "Abonnementen naar Mijn Buddy",
+   "probleem": "Een uiterste opzegdatum uit het abonnementenoverzicht gaat alleen naar Google Agenda.",
+   "oplossing": "Dezelfde knop als bij BriefBuddy: voegDatumToe() uit buddy-opslag.js is er klaar voor.",
+   "bestanden": [
+    "public/js/abonnementen-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Opzegdatum staat na één klik in Mijn Buddy",
+   "tests": "nog te maken",
+   "status": "OPEN",
+   "reden": "P2; deze ronde alleen P0 en P1",
+   "commit": "",
+   "bewijs": ""
+  },
+  {
+   "id": "BUD-11",
+   "prioriteit": "P2",
+   "batch": 6,
+   "onderdeel": "Herinneringen, abonnementen en documentenkluis",
+   "probleem": "Niet opnieuw beoordeeld op doel en dubbeling.",
+   "oplossing": "Eerste scherm van de drie pagina’s bekijken zoals bij Mijn Buddy.",
+   "bestanden": [
+    "src/site/stappen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Doel en werking op het eerste scherm",
+   "tests": "nog te doen",
+   "status": "DEFERRED",
+   "reden": "Buiten de afgesproken volgorde P0 en P1; geen fout gezien",
+   "commit": "",
+   "bewijs": ""
+  },
+  {
+   "id": "BUD-12",
+   "prioriteit": "P2",
+   "batch": 6,
+   "onderdeel": "Mijn Buddy is lang op de telefoon",
+   "probleem": "De pagina is 10.200 pixels hoog op 390 px (was 11.400), vooral door de gewone blokken onder de tool.",
+   "oplossing": "Blokken onder de tool inklappen of combineren.",
+   "bestanden": [
+    "build.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Kortere pagina zonder iets te verwijderen",
+   "tests": "nog te doen",
+   "status": "OPEN",
+   "reden": "raakt de opbouw van alle pagina’s",
+   "commit": "",
+   "bewijs": ""
+  },
+  {
+   "id": "BUD-13",
+   "prioriteit": "P3",
+   "batch": 6,
+   "onderdeel": "Helder: vragen zonder tekst op de site",
+   "probleem": "Er is geen goede tekst voor ‘toeslag stopzetten’ en ‘zorgtoeslag in het buitenland’. Helder zegt dan dat hij het niet weet of twijfelt.",
+   "oplossing": "Korte vraag en antwoord met officiële bron op de aanvraagpagina.",
+   "bestanden": [
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Beide vragen krijgen een zeker antwoord",
+   "tests": "nog te maken",
+   "status": "OPEN",
+   "reden": "inhoud met bron nodig",
+   "commit": "",
+   "bewijs": "",
+   "voor": "inhoud"
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Helder geeft in nood eerst hulp van mensen, zegt eerlijk dat hij iets niet weet en haalt een BSN uit beeld",
+   "waarom": "Een bezoeker in nood kreeg een antwoord over toeslagen of overlijden",
+   "bestanden": [
+    "src/calc/helder-nood.js",
+    "src/calc/vraagbaak.js",
+    "public/js/helder.js",
+    "src/site/vraagbaak-index.js"
+   ],
+   "commit": "217c15e"
+  },
+  {
+   "wat": "Helder vraagt bij samenwonen of jullie toeslagpartners zijn",
+   "waarom": "De stille aanname gaf een verkeerd bedrag",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    "src/calc/helder-gids.js"
+   ],
+   "commit": "217c15e"
+  },
+  {
+   "wat": "Mijn Buddy begint met je eerste datum en drie stappen; uiterste datums blijven staan",
+   "waarom": "Een nieuwe bezoeker zag niet wat het was, en datums verdwenen terwijl het nog kon",
+   "bestanden": [
+    "public/js/mijn-buddy.js",
+    "src/calc/buddy.js",
+    "build.js",
+    "src/site/stappen.js",
+    "src/site/ontwerp.css"
+   ],
+   "commit": "cd7ca67"
+  },
+  {
+   "wat": "Datum uit BriefBuddy en antwoorden uit de Radar met één klik in Mijn Buddy; geen stil verlies van gegevens",
+   "waarom": "Opnieuw invullen en stil overschrijven",
+   "bestanden": [
+    "public/js/buddy-opslag.js",
+    "public/js/brief-uitleggen.js",
+    "public/js/mijn-buddy.js"
+   ],
+   "commit": "cd7ca67"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests",
+   "soort": "automatisch",
+   "commando": "node --test --test-concurrency=2 test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "700 geslaagd; daarna is alleen het laden van buddy-opslag.js in brief-uitleggen.js nog gewijzigd"
+  },
+  {
+   "wat": "Helder: ruim 120 vragen over nood, BSN, onbekend en spreektaal",
+   "soort": "automatisch",
+   "commando": "node --test test/helder-nood.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "zonder browser"
+  },
+  {
+   "wat": "Vraagbaak: 160 veelgestelde vragen",
+   "soort": "automatisch",
+   "commando": "node --test test/vraagbaak.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "157 van 160, lat is 156. Eén rekenvoorbeeld is aangepast van samenwonen naar getrouwd (INH-13)"
+  },
+  {
+   "wat": "Browser: mijn-buddy, helder, brief-uitleggen, gewicht",
+   "soort": "lokaal",
+   "commando": "node --test --test-concurrency=1 test/e2e/<bestand>.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "22 geslaagd op de eindstand"
+  },
+  {
+   "wat": "Browser: gids, chat, site, rainy, radar",
+   "soort": "lokaal",
+   "commando": "idem",
+   "uitkomst": "geslaagd",
+   "toelichting": "gids en chat na de Helder-wijziging; site, rainy en radar vlak voor de laatste kleine wijziging in brief-uitleggen.js"
+  },
+  {
+   "wat": "Browser: kluis, abonnementen, herinneringen, momenten-toeslag",
+   "soort": "lokaal",
+   "commando": "idem",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "bestanden niet geraakt, behalve gedeelde stijl en buddy.js"
+  },
+  {
+   "wat": "Echte telefoon, Safari en schermlezer",
+   "soort": "lokaal",
+   "commando": "",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "alleen Chromium"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "Een noodzin in woorden die Helder niet kent, wordt gemist",
+   "kans": "middel",
+   "gevolg": "hoog",
+   "maatregel": "Nieuwe zinnen toevoegen aan test/fixtures/helder-nood.js; bij twijfel zegt Helder dat hij het niet weet en noemt hij wie je kunt bellen",
+   "status": "open"
+  },
+  {
+   "risico": "Nummer of openingstijd van 113 klopt niet meer",
+   "kans": "laag",
+   "gevolg": "hoog",
+   "maatregel": "Nakijken op 113.nl vóór livegang (BUD-02)",
+   "status": "open"
+  },
+  {
+   "risico": "Mijn Buddy staat alleen in één browser",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "Kopie maken en terugzetten, datums in de eigen agenda, meldingen bij opslagproblemen",
+   "status": "beheerst"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "Helder",
+   "voor": 5,
+   "na": 8,
+   "onderbouwing": "Nood, eerlijkheid en BSN opgelost en getest; vaste zinnen herkennen nooit alles, en 113 moet nog worden nagekeken"
+  },
+  {
+   "onderdeel": "Mijn Buddy",
+   "voor": 6,
+   "na": 8,
+   "onderbouwing": "Doel en werking op het eerste scherm, verbonden met Radar en BriefBuddy, geen stil verlies; pagina is op de telefoon nog lang"
+  }
+ ]
+}
