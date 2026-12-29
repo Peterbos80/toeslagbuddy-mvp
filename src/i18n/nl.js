@@ -253,7 +253,7 @@ export default {
     faqKop: 'Veelgestelde vragen',
     faqHelder: 'Staat je vraag er niet bij? <strong>Vraag het Helder</strong>',
     zijbalk: {
-      besparenKop: 'Stap 3: vaste lasten omlaag',
+      besparenKop: 'Ook je vaste lasten omlaag?',
       besparenTekst: 'Toeslag is geld erbij. Met een goedkopere zorgverzekering, energie of telefoon hou je nog meer over.',
       besparenKnop: 'Verlaag je vaste lasten',
       meer: 'Meer rekenhulpen',

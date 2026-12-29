@@ -2,6 +2,17 @@
 
 _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de lijsten aan, niet dit bestand._
 
+## briefbuddy
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Eerst foto of tekst, dan uitleg, dan keuze | Iemand met een lastige brief ziet meteen wat hij moet doen | src/site/hulpmiddelen.js, public/js/brief-uitleggen.js, src/site/ontwerp.css | aef3e62 |
+| Twijfel eerlijk melden | Geen stellige uitleg bij onbekend, nep, reclame, Engels of twee brieven | src/calc/brieflezer.js, public/js/brief-uitleggen.js | aef3e62 |
+| Herkenning van verhuurder, dagvaarding en dreigbrieven | Verkeerde uitleg over een deurwaarder maakt mensen onnodig bang | src/calc/brieflezer.js | aef3e62 |
+| Afscherming voor het AI-model verbreed | Namen en adressen konden door de afscherming glippen | src/calc/brief-ai.js, supabase/functions/brief-ai/brief-ai.js | aef3e62 |
+| Antwoord heet een concept, met open plekken gemarkeerd | Voorkomt dat iemand een brief met gaten verstuurt | public/js/brief-maken.js | aef3e62 |
+| Geen datum uit een brief in het webadres | De privacytekst klopt nu met de code | src/calc/brieflezer.js | aef3e62 |
+
 ## inhoud: bedragen, grenzen en rekenregels
 
 | Wat | Waarom | Bestanden | Commit |

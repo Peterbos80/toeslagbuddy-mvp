@@ -114,7 +114,8 @@ const zijbalk = (slug, S) => {
   // Op de pagina's over vaste lasten hoeft de zijbalk niet naar die pagina's te wijzen
   // Bij schulden wijzen we niet naar overstappen: met een achterstand kan dat vaak niet, en hulp gaat voor
   const bijSchuld = ['/brief-incassobureau/', '/brief-deurwaarder/', '/achterstand-zorgverzekering/'].includes(slug);
-  const metBesparen = z.besparenKop && STAP_OP[slug] !== 3 && !bijSchuld;
+  // Bij een brief ook niet: daar leidt het alleen af van wat je moet doen
+  const metBesparen = z.besparenKop && STAP_OP[slug] !== 3 && !bijSchuld && !(slug in BB_PAGINAS);
   const links = z.links.filter(([u]) => u !== slug);
   return `<aside class="zij">
 ${metBesparen ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}

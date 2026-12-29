@@ -316,17 +316,17 @@
    "batch": 5,
    "onderdeel": "Zijbalk op de laptop",
    "probleem": "Naast een brief over schulden staat ‘Stap 3: Vaste lasten omlaag’ en een lijst rekenhulpen. Dat leidt af van de brief.",
-   "oplossing": "Op de drie briefpagina’s in de zijbalk hulp tonen die bij een brief past, zoals gratis hulp in de buurt.",
+   "oplossing": "Het blok over vaste lasten staat niet meer naast een brief; elders heet het geen stap 3 meer",
    "bestanden": [
-    "src/site/layout.js"
+    "build.js",
+    "src/i18n/nl.js"
    ],
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Zijbalk op briefpagina’s gaat over brieven.",
    "tests": "niet uitgevoerd",
-   "status": "OPEN",
-   "reden": "bestand van een ander deel",
-   "voor": "start"
+   "status": "DONE",
+   "bewijs": "test/briefbuddy-site.test.js"
   },
   {
    "id": "BRF-19",

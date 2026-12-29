@@ -4,6 +4,16 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 
 Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand of met een los script), **productie (alleen lezen)** en **extern** (bij een officiële bron of dienst nagekeken).
 
+## briefbuddy
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests | automatisch | `TB_ZONDER_SUPABASE=1 node --test test/*.test.js` | geslaagd | 680 geslaagd; daarna alleen kleur en een woord in een knop gewijzigd en de brieftests opnieuw gedraaid (73 geslaagd) |
+| Browsertests BriefBuddy: uitleggen, maken, foto | automatisch | `node --test test/e2e/brief-{uitleggen,maken,foto}.e2e.js` | geslaagd | 17 geslaagd, met toegankelijkheid licht en donker |
+| Browsertests briefsoorten, rainy, gewicht, Helder, kansen | automatisch | `node --test test/e2e/{brief-soorten,rainy,gewicht,helder,kansen}.e2e.js` | geslaagd | geslaagd vóór de laatste kleurcorrectie |
+| 46 verzonnen teksten door de herkenning: 27 gewone brieven van ruim 20 afzenders en 19 lastige gevallen | lokaal | `eenmalig script, niet bewaard` | geslaagd | de gevonden fouten staan als vaste test in test/brieflezer.test.js |
+| AI-model en server in productie | extern | `-` | niet uitgevoerd | er is niets naar buiten gestuurd; antwoorden zijn nagebootst |
+
 ## inhoud: bedragen, grenzen en rekenregels
 
 | Wat | Soort | Opdracht | Uitkomst | Toelichting |

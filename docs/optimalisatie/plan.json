@@ -206,9 +206,10 @@
    "afhankelijkheden": "PLAN-01b",
    "risico": "middel",
    "acceptatie": "Onzekerheid is zichtbaar, een antwoord is altijd een concept, persoonsgegevens gaan niet mee, uitval geeft een bruikbare melding",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/e2e/brief-*.e2e.js",
+   "status": "TESTING",
+   "reden": "Gebouwd en getest (zie BRF-punten). Volledige browsertest volgt; het echte AI-model en echte foto’s zijn niet getest",
+   "commit": "aef3e62"
   },
   {
    "id": "PLAN-06a",
