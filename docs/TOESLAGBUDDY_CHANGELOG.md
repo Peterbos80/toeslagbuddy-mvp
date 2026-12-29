@@ -32,6 +32,16 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 | Drie stappen heten nu drie manieren om meer over te houden | Het zijn soorten hulp, geen volgorde | src/site/stappen.js, src/site/thuis.js, src/site/familie-pages.js | f66058e |
 | Nulmeting en test op behoud | Niets mag stil verdwijnen | scripts/nulmeting.js, test/behoud.test.js | c9a500a |
 
+## ToeslagenRadar, Snelcheck, Kansencheck en uitslagen van de rekenhulpen
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Eén route: Snelcheck, Radar, precies narekenen; Kansencheck sluit aan | Vier checks leken op elkaar en vroegen hetzelfde opnieuw | src/calc/radar-route.js, public/js/radar-app.js, public/js/app.js, public/js/snelcheck.js, public/js/kansen-app.js, src/site/radar-pages.js, src/site/kansen-pages.js | 9e2ce70 |
+| Eerste vraag van de Radar in het eerste scherm; foto eronder | Op de telefoon moest je eerst scrollen | src/site/radar-pages.js, src/site/css/radar.css | 9e2ce70 |
+| Uitslag met waarom, wat ontbreekt, volgende stap, officiële aanvraagpagina en wanneer opnieuw | Dan weet je wat je moet doen en blijft het een indicatie | src/calc/radar.js, src/calc/aanvraag.js, public/js/radar-app.js | a007da3 |
+| 34 situaties vastgelegd waarin alle checks hetzelfde zeggen | Tegenspraak kost vertrouwen en geld | test/radar-matrix.test.js | a007da3 |
+| Terugknop, herladen en foute invoer kosten geen antwoorden | Wie per ongeluk wegging, moest opnieuw beginnen | public/js/radar-app.js | 9e2ce70 |
+
 ## recht
 
 | Wat | Waarom | Bestanden | Commit |

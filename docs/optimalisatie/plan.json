@@ -191,9 +191,10 @@
    "afhankelijkheden": "PLAN-01a",
    "risico": "middel",
    "acceptatie": "De Radar spreekt de rekenhulpen nergens tegen; elke uitslag toont waarom, wat ontbreekt, de volgende stap en de officiële aanvraag",
-   "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 4"
+   "tests": "test/radar-matrix.test.js, test/e2e/radar.e2e.js",
+   "status": "TESTING",
+   "reden": "Gebouwd en getest (zie RAD-punten). Volledige browsertest volgt; niet met echte bezoekers getest",
+   "commit": "a007da3"
   },
   {
    "id": "PLAN-05",
@@ -223,8 +224,8 @@
    "risico": "laag",
    "acceptatie": "Werkt zonder account; niets raakt stil kwijt; duidelijk wat waar bewaard wordt",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 5"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-06b",
@@ -238,8 +239,8 @@
    "risico": "laag",
    "acceptatie": "Bestaande lat van 156 van 160 blijft gehaald; geen verzonnen antwoorden; nood leidt naar de juiste hulp",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 5"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-07a",

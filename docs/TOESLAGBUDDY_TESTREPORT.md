@@ -33,6 +33,18 @@ Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand o
 | Browsertests startpagina, menu en drie manieren | automatisch | `node --test test/e2e/site.e2e.js (gefilterd)` | geslaagd | 7 van 7, op 360 tot 1366 pixels breed |
 | Volledige browsertest en databasetests op deze branch | automatisch | `npm run test:e2e` | niet uitgevoerd | Volgt bij PLAN-12a |
 
+## ToeslagenRadar, Snelcheck, Kansencheck en uitslagen van de rekenhulpen
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests | automatisch | `TB_ZONDER_SUPABASE=1 node --test test/*.test.js` | geslaagd | UNIT |
+| Radar, van begin tot uitslag, op 360, 390 en 1366 breed, met toegankelijkheidsmeting | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/radar.e2e.js` | geslaagd | 13 van 13 |
+| Startpagina, menu en rekenhulpen | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/site.e2e.js` | geslaagd | 30 van 30 |
+| Kansencheck en energiepagina’s | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/kansen.e2e.js` | geslaagd | 8 van 8 |
+| recht-vinden, gids, inkomensschuif, momenten-toeslag, widget, en, gewicht | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/<naam>.e2e.js` | geslaagd | 23 van 23 |
+| Officiële aanvraagpagina’s openen | extern | `curl` | geslaagd | Dienst Toeslagen (4), Overheid.nl, RVO en Noodfonds; niet SVB, UWV en toeslagen.nl |
+| Safari en Firefox | automatisch | `apparaten-workflow` | niet uitgevoerd | Alleen Chromium lokaal |
+
 ## recht
 
 | Wat | Soort | Opdracht | Uitkomst | Toelichting |
