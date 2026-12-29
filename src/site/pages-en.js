@@ -13,7 +13,7 @@ import {
 } from '../calc/params.js';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kotPercentage, euro as euroTaal } from '../calc/toeslagen.js';
 import { zorgSchuif, huurSchuif, kgbSchuif, inklap } from './inkomensschuif.js';
-import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen } from './tabellen.js';
+import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen, maxInkomenZorg } from './tabellen.js';
 import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbParams, KGB_JAAR as KJ } from '../calc/params-officieel.js';
 import { formulier } from './layout.js';
 import { BETAALDATA, betaaldataBlok } from './moment-pages.js';
@@ -30,8 +30,8 @@ const HN = huurtoeslagParams(HJ) || H;
 const ON = kinderopvangParams(HJ) || O;
 const ZV = zorgtoeslagParams(HJ) || Z;
 const KN = kgbParams(KJ) || K;
-const KOT_LAAGST = ON.tabel ? [ON.tabel.at(-1)[1], ON.tabel.at(-1)[2]] : [O.tabelEersteKind.at(-1)[1], O.tabelVolgendKind.at(-1)[1]];
-const zorgGrens = (partner) => Math.round(maxInkomen(zorgtoeslag, { partner, jaar: HJ }) / 100) * 100;
+const KOT_LAAGST = [ON.tabel.at(-1)[1], ON.tabel.at(-1)[2]];
+const zorgGrens = (partner) => maxInkomenZorg(HJ, partner);
 const zorgMax = Math.floor(zorgtoeslag({ inkomen: 0, jaar: HJ }).perJaar / 12);
 const zorgMaxPartner = Math.floor(zorgtoeslag({ inkomen: 0, partner: true, jaar: HJ }).perJaar / 12);
 
@@ -73,7 +73,7 @@ export const pagesEn = [
 <li><strong>You are registered at your address</strong> in the Personal Records Database (BRP) of your municipality. That is how you get a <strong>citizen service number (BSN)</strong>. Without a BSN you cannot apply.</li>
 <li><strong>You have DigiD.</strong> You need DigiD (the Dutch government login) to apply online. You can request it on <a href="https://www.digid.nl/en" rel="noopener">digid.nl</a> once you have a BSN and a Dutch address.</li>
 <li><strong>For healthcare allowance you need Dutch health insurance.</strong> If you work in the Netherlands, even part-time, you must take out Dutch basic health insurance, and then you can often get healthcare allowance. See <a href="/en/healthcare-allowance/#students">the rules for international students</a>.</li>
-<li><strong>For rent allowance you need a self-contained home</strong> (your own front door, kitchen and toilet) and you must be registered there. A room with shared facilities, as in most shared and agency housing, usually does not count.</li>
+<li><strong>For rent allowance you need a self-contained home</strong> (your own front door, kitchen, toilet and shower or bath) and you must be registered there. A room with shared facilities, as in most shared and agency housing, usually does not count.</li>
 </ul>
 <p class="let-op"><strong>Labour migrants:</strong> is your health insurance arranged by your employment agency? Then you usually have Dutch basic insurance and may be able to get healthcare allowance. Check your payslip or ask the agency. When you leave the Netherlands, <strong>stop your allowances and report your departure</strong>, otherwise you will have to pay money back later. If you live outside the Netherlands but work here, other rules apply; check <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a>.</p>
 
@@ -94,7 +94,7 @@ export const pagesEn = [
 <li>You receive a decision letter (beschikking) with your advance payment (voorschot). After that it is paid every month, usually around the 20th.</li>
 <li>After the year ends, Dienst Toeslagen calculates the final amount. If you received too little, you get the rest. If you received too much, you <a href="/en/repaying-allowances/">pay it back</a>.</li>
 </ol>
-<p><strong>Deadlines:</strong> healthcare allowance, rent allowance and child budget for ${JAAR} can be requested up to and including 31 December ${VOLGEND}. For ${JAAR - 1} the last day is 31 December ${JAAR}. Childcare allowance must be requested within 3 months after childcare starts.</p>
+<p><strong>Deadlines:</strong> healthcare allowance, rent allowance and child budget for ${JAAR} can be requested up to and including 31 December ${VOLGEND}.${new Date().getFullYear() > JAAR ? '' : ` For ${JAAR - 1} the last day is 31 December ${JAAR}.`} Childcare allowance must be requested within 3 months after childcare starts.</p>
 <p><strong>No DigiD?</strong> You can authorise someone else, such as a family member or a support worker, or get free help at an Informatiepunt Digitale Overheid in a public library. Questions about your own file: call the BelastingTelefoon on <a href="tel:08000543">0800 0543</a> (free from a Dutch phone) or ${BUITENLAND} from abroad. Please check the current number and opening hours on <a href="https://www.belastingdienst.nl" rel="noopener">belastingdienst.nl</a>.</p>
 
 <h2 id="in-dutch">Pages only in Dutch: short summaries</h2>
@@ -216,10 +216,10 @@ ${checkLink}`,
     body: () => `
 <h2>Who can get rent allowance?</h2>
 <ul>
-<li>You rent a <strong>self-contained home</strong>: with your own front door, kitchen and toilet. For a room with shared facilities you usually get no rent allowance. This includes most student rooms and most housing arranged by employment agencies.</li>
+<li>You rent a <strong>self-contained home</strong>: with your own front door, kitchen, toilet and shower or bath. For a room with shared facilities you usually get no rent allowance. This includes most student rooms and most housing arranged by employment agencies.</li>
 <li>You live in the home and are <strong>registered at the address</strong> with your municipality. If your landlord does not allow you to register, you cannot get rent allowance.</li>
 <li>As a rule you are 18 or older, and you live in the Netherlands legally.</li>
-<li>Your assets are not above ${euro(HN.vermogensgrensPerPersoon)} per person (${euro(HN.vermogensgrensPerPersoon * 2)} with an allowance partner).</li>
+<li>Your assets are not above ${euro(HN.vermogensgrensPerPersoon)} per person (${euro(HN.vermogensgrensPerPersoon * 2)} with an allowance partner). This also applies to each housemate.</li>
 <li>Your income is not too high. There is no fixed income limit any more: it depends on your rent (see the table below).</li>
 </ul>
 
@@ -227,7 +227,7 @@ ${checkLink}`,
 <ul>
 <li><strong>No maximum rent any more.</strong> Is your basic rent above ${e2(HN.maximaleHuurgrens)}? You can still get rent allowance; it is calculated as if your rent were ${e2(HN.maximaleHuurgrens)}.</li>
 <li><strong>Service charges no longer count.</strong> Only your basic rent (kale huur) counts.</li>
-<li><strong>Full rent allowance from age 21</strong> (was 23). If you are 18, 19 or 20, rent up to ${e2(HN.maximaleHuurgrensJong)} counts.</li>
+<li><strong>Full rent allowance from age 21</strong> (was 23). The oldest person in the home counts. Is everyone under 21? Then rent up to ${e2(HN.maximaleHuurgrensJong)} counts.</li>
 <li><strong>Gradual reduction.</strong> If you earn more, your rent allowance goes down by ${Math.round(HN.afbouwpercentageEen * 100)} cents for every extra euro for single people, and ${Math.round(HN.afbouwpercentageMeer * 100)} cents for larger households.</li>
 </ul>
 
@@ -243,18 +243,18 @@ ${huurtoeslagGrensTabel('en', HJ)}
 
 <h2>How rent allowance is calculated</h2>
 <ol>
-<li><strong>Rent used:</strong> your basic rent, up to ${e2(HN.maximaleHuurgrens)} (${e2(HN.maximaleHuurgrensJong)} if you are under 21).</li>
+<li><strong>Rent used:</strong> your basic rent, up to ${e2(HN.maximaleHuurgrens)} (${e2(HN.maximaleHuurgrensJong)} if everyone in the home is under 21).</li>
 <li><strong>Base rent:</strong> you always pay this part yourself: ${e2(HN.basishuurEen)} for a single person and ${e2(HN.basishuurMeer)} for larger households.</li>
 <li><strong>Contribution per part of the rent:</strong> 100% of the rent between the base rent and ${e2(HN.kwaliteitskortingsgrens)}, 65% between ${e2(HN.kwaliteitskortingsgrens)} and the capping limit (${e2(HN.aftoppingsgrensKlein)} for 1–2 people, ${e2(HN.aftoppingsgrensGroot)} for 3 or more). Above the capping limit you get 40% if someone in the home has reached state pension age or if the home is adapted for a disability.</li>
 <li><strong>Income reduction:</strong> if you earn more than ${euro(HN.inkomensijkpuntEen)} (single) or ${euro(HN.inkomensijkpuntMeer)} (larger household), ${Math.round(HN.afbouwpercentageEen * 100)}% or ${Math.round(HN.afbouwpercentageMeer * 100)}% of the difference per year is deducted.</li>
 </ol>
 <p>Example: you live alone, pay ${euro(710)} basic rent and earn ${euro(29000)} a year. Maximum rent allowance: ${e2(HN.kwaliteitskortingsgrens - HN.basishuurEen)} + 65% × ${e2(710 - HN.kwaliteitskortingsgrens)} = ${e2(HN.kwaliteitskortingsgrens - HN.basishuurEen + 0.65 * (710 - HN.kwaliteitskortingsgrens))}. Because of your income, ${e2((0.27 * (29000 - HN.inkomensijkpuntEen)) / 12)} per month is deducted. You get about <strong>${euro(307)} per month</strong>.</p>
-<p class="let-op"><strong>Housemates:</strong> does an adult child or a housemate live with you? Then their income and assets usually count too. For children under 23 living at home, part of their income is exempt.</p>
+<p class="let-op"><strong>Housemates:</strong> does an adult child or a housemate live with you? Then their income usually counts too. Does that person have more than ${euro(HN.vermogensgrensPerPersoon)} on 1 January? Then you get no rent allowance, even if you have little yourself. For children under 23 living at home, part of their income is exempt. From 1 January 2027 a refugee from Ukraine who lives with you counts as a co-resident.</p>
 ${checkLink}`,
     faq: [
       [`What is the maximum rent for rent allowance in ${HJ}?`, `There is no maximum rent as a condition any more. Since ${JAAR} you can get rent allowance even if your rent is above ${e2(HN.maximaleHuurgrens)}; the calculation then uses ${e2(HN.maximaleHuurgrens)}.`],
       [`What is the income limit for rent allowance in ${HJ}?`, `There is no fixed limit. The higher your rent, the higher the income at which you still get rent allowance. With a rent of ${euro(700)}, the limit for a single person is about ${euro(maxInkomen(huurtoeslag, { kaleHuur: 700, personen: 1, jaar: HJ }))}.`],
-      ['Can I get rent allowance for a room?', 'Usually not. Rent allowance is only for a self-contained home with your own front door, kitchen and toilet. There are exceptions, for example group housing for older people or people with a disability.'],
+      ['Can I get rent allowance for a room?', 'Usually not. Rent allowance is only for a self-contained home with your own front door, kitchen, toilet and shower or bath. There are exceptions, for example group housing for older people or people with a disability.'],
       ['My landlord does not allow me to register at the address. What now?', 'Without registration at the address you cannot get rent allowance. Registering where you live is also a legal obligation. Your municipality or a tenants’ advice service (huurteam) can help.'],
     ],
   },
@@ -294,13 +294,13 @@ ${kgbGrensTabel('en', KJ)}
 <li>Your income and assets are not too high. In ${KJ} your assets may not be above ${euro(KN.vermogensgrensAlleen)} (single) or ${euro(KN.vermogensgrensPartner)} (together).</li>
 <li>You are Dutch, an EU, EEA or Swiss citizen, or you have a valid residence permit.</li>
 </ul>
-<p>Do you already get child benefit and healthcare allowance? Then you usually get the child budget automatically. Otherwise you apply in Mijn toeslagen. Does your child live outside the Netherlands? Then different amounts may apply; check <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a>.</p>
+<p>Do you already get child benefit and healthcare, rent or childcare allowance? Then you usually get the child budget automatically. Otherwise you apply in Mijn toeslagen. Does your child live outside the Netherlands? Then different amounts may apply; check <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a>.</p>
 ${checkLink}`,
     faq: [
       [`How much child budget do I get per child in ${KJ}?`, `Up to ${euro(KN.bedragPerKind)} per year for a child under 12, up to ${euro(KN.bedragPerKind + KN.extra12tot15)} for children aged 12 to 15, and ${euro(KN.bedragPerKind + KN.extra16tot17)} for children aged 16 and 17.`],
       ['What is the single-parent supplement?', `Single parents get up to ${euro(KN.alleenstaandeOuderkop)} a year extra on top of the regular child budget (alleenstaande-ouderkop).`],
       ['Does child maintenance count as income?', 'No, child maintenance you receive does not count. Partner maintenance does.'],
-      ['Do I have to apply for child budget?', 'Often not: if you receive child benefit and healthcare allowance, you usually get it automatically. If you do not receive healthcare allowance, apply yourself in Mijn toeslagen.'],
+      ['Do I have to apply for child budget?', 'Often not: if you receive child benefit and already get healthcare, rent or childcare allowance, you usually get it automatically. If you do not get any allowance yet, apply yourself in Mijn toeslagen.'],
     ],
   },
 
@@ -370,11 +370,11 @@ ${tabel(['Age of child', 'Per quarter (from 1 July)', 'Per quarter (before 1 Jul
   ['6 to 11 years', e2(B.perKwartaal.tot12), e2(B.perKwartaalEersteHelft.tot12)],
   ['12 to 17 years', e2(B.perKwartaal.tot18), e2(B.perKwartaalEersteHelft.tot18)],
 ])}
-<p>The SVB adjusts the amounts twice a year: on 1 January and 1 July. Our calculator uses the amounts from 1 July ${JAAR}.</p>
+<p>The SVB adjusts the amounts twice a year: on 1 January and 1 July. Our calculator uses the amounts from 1 July ${JAAR}.${HJ > JAAR ? ` The amounts for ${HJ} had not been published when we last checked. See svb.nl for the latest amount.` : ''}</p>
 <h2>Who can get child benefit?</h2>
 <ul>
 <li>Your child is under 18 and lives with you, or you contribute substantially to the costs.</li>
-<li>For children aged 16 and 17: they go to school or study, or do not earn too much.</li>
+<li>For children aged 16 and 17: they usually have to go to school or study. How much your child earns does not matter. See the conditions on <a href="https://www.svb.nl/en/child-benefit" rel="noopener">svb.nl</a>.</li>
 <li>You live or work in the Netherlands and are insured under Dutch social security.</li>
 </ul>
 <p class="let-op"><strong>Child living abroad?</strong> You may still get child benefit if you work in the Netherlands, but the amount can depend on the country where your child lives, and for some countries you get none. Check the rules on <a href="https://www.svb.nl/en/child-benefit" rel="noopener">svb.nl</a>.</p>

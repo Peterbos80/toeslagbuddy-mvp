@@ -3,7 +3,7 @@
 // kanten van de gekozen inkomensklasse. Aannames (bewust gunstig, zodat niemand
 // onterecht afhaakt): geen spaargeld boven de grens, kale huur € 750, één kind
 // van 8. De volledige check daaronder rekent het precies uit.
-import { zorgtoeslag, huurtoeslag, kindgebondenBudget } from './toeslagen.js';
+import { zorgtoeslag, huurtoeslag, kindgebondenBudget, REKENJAREN } from './toeslagen.js';
 
 export const KLASSEN = [
   [0, 25_000],
@@ -26,7 +26,7 @@ function kans(reken, [laag, hoog]) {
  */
 export function snelcheck(a) {
   const klasse = KLASSEN[a.klasse] || KLASSEN[0];
-  const basis = { partner: !!a.partner, vermogen: 0, leeftijd: AANNAME.leeftijd };
+  const basis = { jaar: REKENJAREN[0], partner: !!a.partner, vermogen: 0, leeftijd: AANNAME.leeftijd };
   const uit = [{ id: 'zorgtoeslag', kans: kans((inkomen) => zorgtoeslag({ ...basis, inkomen }), klasse) }];
   if (a.huurt) {
     const personen = (a.partner ? 2 : 1) + (a.kinderen ? 1 : 0);

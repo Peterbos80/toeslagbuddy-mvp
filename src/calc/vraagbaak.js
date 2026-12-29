@@ -300,7 +300,7 @@ export function bereken(s) {
     uit.push({ soort: 'zorgtoeslag', url: '/zorgtoeslag-berekenen/', r: zorgtoeslag({ inkomen: s.inkomen, partner, vermogen: s.vermogen, leeftijd: s.leeftijd, jaar }) });
     if (s.huur !== undefined) {
       const personen = 1 + (partner ? 1 : 0) + kinderen.length;
-      uit.push({ soort: 'huurtoeslag', url: '/huurtoeslag-berekenen/', r: huurtoeslag({ kaleHuur: s.huur, inkomen: s.inkomen, vermogen: s.vermogen, personen, volwassenen: 1 + (partner ? 1 : 0), leeftijd: s.leeftijd ?? 30, aow: !!s.aow, jaar }) });
+      uit.push({ soort: 'huurtoeslag', url: '/huurtoeslag-berekenen/', r: huurtoeslag({ partner, kaleHuur: s.huur, inkomen: s.inkomen, vermogen: s.vermogen, personen, volwassenen: 1 + (partner ? 1 : 0), leeftijd: s.leeftijd ?? 30, aow: !!s.aow, jaar }) });
     }
     if (kinderen.length) uit.push({ soort: 'kindgebondenBudget', url: '/kindgebonden-budget-berekenen/', r: kindgebondenBudget({ inkomen: s.inkomen, partner, vermogen: s.vermogen, kinderen, jaar }) });
   }

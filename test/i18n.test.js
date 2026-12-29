@@ -60,7 +60,7 @@ test('rekenmotor: redenen in het Engels met taal: "en", Nederlands als standaard
   assert.equal(zorgtoeslag({ inkomen: 0, vermogen: 500000 }).reden, `Je vermogen is hoger dan de grens van ${euro(146011)}.`);
   assert.equal(huurtoeslag({ kaleHuur: 0, inkomen: 0, taal: 'en' }).reden, 'Enter your basic rent.');
   assert.equal(huurtoeslag({ kaleHuur: 600, inkomen: 0, zelfstandig: false, taal: 'en' }).reden, en.calc.huurZelfstandig);
-  assert.equal(huurtoeslag({ kaleHuur: 600, inkomen: 0, vermogen: 1e6, taal: 'en' }).reden, 'The assets of your household are above €38,479.');
+  assert.equal(huurtoeslag({ kaleHuur: 600, inkomen: 0, vermogen: 1e6, taal: 'en' }).reden, 'Your assets are above the limit of €38,479.');
   assert.equal(kindgebondenBudget({ inkomen: 0, kinderen: [], taal: 'en' }).reden, en.calc.kgbKinderen);
   assert.equal(kinderopvangtoeslag({ inkomen: 0, kinderen: [], taal: 'en' }).reden, en.calc.kotLeeg);
   assert.equal(kinderbijslag({ kinderen: [], taal: 'en' }).reden, en.calc.kbKinderen);

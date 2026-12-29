@@ -47,7 +47,7 @@ export function samenOfApart({ a, b, huurSamen = 0, partners, jaar = REKENJAREN[
   const ikApart = alleen(a, jaar), jijApart = alleen(b, jaar);
   const inkomen = n(a.inkomen) + n(b.inkomen);
   // Huurtoeslag: ook zonder toeslagpartnerschap telt het inkomen van de ander mee, als medebewoner
-  const huur = n(huurSamen) ? maand(huurtoeslag({ inkomen, kaleHuur: n(huurSamen), personen: 2 + kinderen.length, volwassenen: 2, leeftijd: 40, jaar })) : 0;
+  const huur = n(huurSamen) ? maand(huurtoeslag({ partner: !!partners, inkomen, kaleHuur: n(huurSamen), personen: 2 + kinderen.length, volwassenen: 2, leeftijd: 40, jaar })) : 0;
   const samen = partners
     ? { zorgtoeslag: maand(zorgtoeslag({ inkomen, partner: true, jaar })), huurtoeslag: huur, kindgebondenBudget: kinderen.length ? maand(kindgebondenBudget({ inkomen, partner: true, kinderen, jaar })) : 0 }
     : { zorgtoeslag: ikApart.zorgtoeslag + jijApart.zorgtoeslag, huurtoeslag: huur, kindgebondenBudget: ikApart.kindgebondenBudget + jijApart.kindgebondenBudget };
