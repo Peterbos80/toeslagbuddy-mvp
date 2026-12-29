@@ -54,7 +54,7 @@ test('termijnen: bezwaar 6 weken na de datum van de brief, betalen op de datum i
 
 test('toeslagbrieven leiden door naar de brievenmaker en de brieven-uitleg', () => {
   const r = leesBrief(VOORBEELDEN[0][2], NU);
-  assert.ok(r.acties.some(([u]) => u === '/brief-maken/?wat=klopt&brief=definitief&datum=2026-12-02'));
+  assert.ok(r.acties.some(([u]) => u === '/brief-maken/?wat=klopt&brief=definitief'));
   const a = leesBrief(VOORBEELDEN[1][2], NU);
   assert.ok(a.soort.links.every(([u]) => !u.startsWith('#')), 'geen losse ankers buiten de toeslagpagina');
   assert.ok(a.acties.some(([u]) => u === '/toeslag-terugbetalen/'));
@@ -120,4 +120,53 @@ test('binnen een aantal dagen: alleen als het over betalen of reageren gaat, en 
   assert.equal(binnenTermijn('Betaal het bedrag binnen 2 weken.').dagen, 14);
   assert.equal(binnenTermijn('U krijgt binnen 14 dagen een nieuwe pas.'), null);
   assert.equal(binnenTermijn('Betaal binnen 10 werkdagen.'), null);
+});
+
+test('een verhuurder of winkel die met een deurwaarder dreigt, is geen deurwaarder of incassobureau', () => {
+  const huur = leesBrief('Ymere\nDatum 14 december 2026\nBetreft: huurachterstand\nU heeft een huurachterstand van € 1.420,00. Betaal dit bedrag uiterlijk 4 januari 2027. Doet u dit niet, dan schakelen wij een deurwaarder in.', NU);
+  assert.equal(huur.soort.id, 'huur-achterstand');
+  assert.equal(huur.termijnen[0].datum, '2027-01-04');
+  const winkel = leesBrief('Odido\nDatum 18 december 2026\nUw factuur van € 42,50 is nog niet betaald. Betaal binnen 14 dagen, anders komen er incassokosten bij.', NU);
+  assert.equal(winkel.afzender, null);
+  const bureau = leesBrief('Flanderijn Incasso\nDatum 17 december 2026\nHoofdsom € 86,20, incassokosten € 40,00. Betaal binnen 14 dagen. Anders geven wij de zaak uit handen aan de gerechtsdeurwaarder.', NU);
+  assert.equal(bureau.soort.id, 'incasso');
+  const verhoging = leesBrief('Woonstichting De Goede Woning\nDatum 10 december 2026\nHuurverhoging per 1 juli 2027. Uw huur gaat van € 684,12 naar € 712,30 per maand.', NU);
+  assert.equal(verhoging.soort.id, 'huur-verhoging');
+  assert.ok(verhoging.bedragen.every((b) => b.label !== 'boete'), 'een huurverhoging is geen boete');
+});
+
+test('dagvaarding: van de deurwaarder, en de zitting is niet de datum van de brief', () => {
+  const r = leesBrief('Heden heb ik, mr. A. Jansen, gerechtsdeurwaarder te Utrecht, op verzoek van Woningstichting X gedagvaard om op dinsdag 19 januari 2027 om 9.30 uur te verschijnen ter zitting van de kantonrechter. Huurachterstand € 2.310,00.', NU);
+  assert.equal(r.soort.id, 'deurwaarder');
+  assert.equal(r.dagtekening, null);
+  assert.deepEqual(r.termijnen.map((t) => [t.label, t.datum]), [['Zitting bij de rechter op', '2027-01-19']]);
+});
+
+test('meer dan één datum: de vroegste telt en we zeggen het erbij', () => {
+  const r = leesBrief('Belastingdienst\nDagtekening 18 december 2026\nAanslag inkomstenbelasting 2025\nBetaal vóór 29 januari 2027. Let op: betaal uiterlijk 15 januari 2027. Datum brief 10 december 2026. Te betalen € 640,00', NU);
+  assert.equal(r.dagtekening, '2026-12-10');
+  assert.equal(r.uiterst, '2027-01-15');
+  assert.deepEqual(r.twijfel, ['briefdatums', 'uiterste-datums']);
+  // Een aanmaning noemt vaak de oude datum: die is niet de nieuwe uiterste datum
+  const a = leesBrief('CJIB\nDatum 14 december 2026\nEerste aanmaning. U had vóór 1 november 2026 moeten betalen. Betaal € 165,00 nu vóór 11 januari 2027.', NU);
+  assert.equal(a.uiterst, '2027-01-11');
+  assert.deepEqual(a.twijfel, []);
+});
+
+test('onzin, Engels, reclame en nepberichten; en onbekend met een eigen termijn', () => {
+  const t = (tekst) => leesBrief(tekst, NU).twijfel;
+  assert.deepEqual(t('asdf qwer zxcv lkjh poiu mnbv asdfgh qwerty uiop'), ['geen-brief']);
+  assert.deepEqual(t('Dear Sir, You have to pay the amount of € 340.00 before 4 January 2027. If you disagree with this decision you can file an objection.'), ['engels']);
+  assert.deepEqual(t('Stap nu over en krijg € 200 welkomstbonus op uw energie. Alleen geldig tot en met 31 januari 2027. Actievoorwaarden op onze website.'), ['reclame']);
+  assert.deepEqual(t('CJIB. Uw boete van € 188,00 is niet voldaan. Betaal direct via onderstaande link https://cjib-betaal.top/x'), ['nep']);
+  assert.deepEqual(t('Belastingdienst. Dagtekening 4 november 2026. Aanslag inkomstenbelasting. Te betalen € 340,00 vóór 4 januari 2027. Kijk op https://www.belastingdienst.nl/betalen hoe u betaalt.'), []);
+  const ind = leesBrief('IND Immigratie- en Naturalisatiedienst\nDatum 10 december 2026\nUw aanvraag is afgewezen. U kunt binnen vier weken bezwaar maken.', NU);
+  assert.equal(ind.soort, null);
+  assert.equal(ind.termijnen[0].datum, '2027-01-07');
+  assert.ok(ind.algemeen.some((x) => /4 weken/.test(x)) && !ind.algemeen.some((x) => /6 weken/.test(x)));
+});
+
+test('niets uit de brief komt in een webadres', () => {
+  const r = leesBrief('Belastingdienst/Toeslagen\nDatum 2 december 2026\nDefinitieve berekening huurtoeslag 2025. Kenmerk 1234.56.782. U moet € 412 terugbetalen.', NU);
+  for (const [u] of r.acties) assert.doesNotMatch(u, /datum=|412|1234/);
 });

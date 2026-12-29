@@ -18,7 +18,8 @@ test('foto op de telefoon: brief gelezen, uitgelegd en niets verstuurd', async (
   const naar = [];
   ctx.on('request', (r) => naar.push([r.method(), r.url()]));
   const p = await open(ctx, `${s.basis}/brief-uitleggen/`, fouten);
-  assert.ok(await p.locator('.bu-camera').isVisible());
+  const knop = await p.locator('.bu-camera').boundingBox();
+  assert.ok(knop && knop.y + knop.height <= 700, `de cameraknop staat in het eerste scherm (${knop?.y})`);
   assert.ok(!naar.some(([, u]) => /\/lezer\//.test(u)), 'de leeshulp laadt pas bij een foto');
   await p.setInputFiles('.bu-camera input', FOTO('cjib-gewoon'));
   await p.locator('.bu-uitkomst h2').waitFor({ timeout: 60000 });

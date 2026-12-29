@@ -27,6 +27,15 @@ test('persoonsgegevens gaan eruit en komen daarna precies terug', () => {
   assert.equal(zetTerug(eigen.tekst, eigen.terug), 'volgens jansen klopt het niet, Jansen en Jansen');
 });
 
+test('ook lastige gevallen gaan eruit: hoofdletter, partner, kind, straat zonder straat, BSN met punten', () => {
+  const v = 'Mevrouw Pietersen belde. Mijn man Jan de Boer en mijn dochter Sanne wonen hier. Ik woon op Lange Voorhout 9, eerst dorpsstraat 5b, 1234ab. Mijn BSN is 123.456.782, geboren 12-03-1985. Auto AB-123-C. Laan van Meerdervoort 100. Mijn naam is piet jansen. Ik verhuisde naar Ede op 3 november en betaal 12.500 euro.';
+  const { tekst, terug } = schermAf(v);
+  for (const w of ['Pietersen', 'Jan', 'Boer', 'Sanne', 'Voorhout', 'dorpsstraat', '1234ab', '456', '1985', 'AB-123', 'Meerdervoort', 'piet', 'jansen']) assert.ok(!tekst.includes(w), `${w} staat er nog in: ${tekst}`);
+  for (const w of ['Mevrouw ', 'Mijn man ', 'Ik woon op ', 'Ede op 3 november', '12.500 euro']) assert.ok(tekst.includes(w), `${w} hoort te blijven: ${tekst}`);
+  assert.equal(zetTerug(tekst, terug), v);
+  assert.equal(nietAfgeschermd(tekst), false);
+});
+
 test('alle proefverhalen: niets lekt en het verhaal zelf komt door de controle', () => {
   for (const x of VERHALEN) {
     const { tekst, terug } = schermAf(x.verhaal, []);

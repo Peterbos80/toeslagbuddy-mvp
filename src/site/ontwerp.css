@@ -778,6 +778,8 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .bm-advies h3 { margin: 0 0 8px; font-size: 1.25rem; }
 .bm-advies h4 { margin: 18px 0 8px; font-size: 1rem; }
 .bm-brief { white-space: pre-wrap; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; line-height: 1.55; padding: 22px 24px; border-radius: var(--radius-s); background: #fff; color: #1a1a1a; border: 1px solid var(--lijn); box-shadow: 0 1px 2px rgb(0 0 0 / .06); max-height: 520px; overflow: auto; }
+.bm-brief mark { background: #fff5d9; color: #1a1a1a; border-radius: 3px; }
+.bm-concept { margin: 0 0 10px; }
 .bm-brief:focus-visible { outline: 3px solid color-mix(in srgb, var(--merk) 40%, transparent); outline-offset: 2px; }
 .bm-melding { min-height: 1.4em; margin: 4px 0 0; color: var(--merk-vast); font-weight: 600; }
 .bh-acties { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
@@ -811,8 +813,23 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 }
 
 /* ── BriefBuddy en de prijsproef ── */
-.bu-app textarea { width: 100%; min-height: 11rem; font: inherit; line-height: 1.5; padding: 12px 14px; border: 2px solid var(--rand, #cfd8d3); border-radius: var(--radius-s); background: var(--wit, #fff); color: inherit; }
+.bu-app textarea { width: 100%; min-height: 7rem; font: inherit; line-height: 1.5; padding: 12px 14px; border: 2px solid var(--rand, #cfd8d3); border-radius: var(--radius-s); background: var(--wit, #fff); color: inherit; }
 .bu-app textarea:focus { outline: 3px solid var(--focus, #1d6fdc); outline-offset: 2px; }
+/* Zo werkt het: brief erin, uitleg, antwoord. Drie korte stappen met een pijl ertussen */
+.bu-weg { list-style: none; margin: 0 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--lijn); display: flex; gap: 8px 40px; }
+.bu-weg li { position: relative; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.bu-weg svg { width: 26px; height: 26px; flex: none; color: var(--merk); }
+.bu-weg li + li::before { content: '→'; position: absolute; left: -30px; color: var(--zacht); }
+.bu-invoer { display: grid; gap: 14px; }
+.bu-zonder > div { padding-top: 8px; }
+.bu-zonder[hidden] { display: none; }
+[data-bu-keuze] .bu-doel { margin: 22px 0 14px; }
+@media (max-width: 600px) {
+  .bu-weg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 18px; margin-bottom: 14px; padding-bottom: 12px; }
+  .bu-weg li { flex-direction: column; gap: 4px; text-align: center; font-size: .875rem; }
+  .bu-weg li + li::before { left: -15px; top: 2px; }
+}
+@media (min-width: 900px) { .bu-invoer:has(.bu-foto:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px; } }
 .bu-doel { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 .bu-doel legend { font-family: var(--font-kop); font-size: 1.25rem; font-weight: 600; margin-bottom: 10px; padding: 0; }
 .bu-keuzes { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -822,17 +839,23 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
   .bu-keuzes .bh-keuze span { padding: 8px 12px; }
   .bu-keuzes .bh-keuze:last-child { grid-column: 1 / -1; }
 }
-.bu-foto { margin: 0 0 18px; }
+.bu-foto { margin: 0; }
 .bu-foto .mb-knoppen { margin: 0 0 8px; }
 .bu-foto .subtiel { margin: 0; }
 .bu-foto label { position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.bu-foto .bu-lang { margin-left: -8px; }
 .bu-foto input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
 .bu-foto label:focus-within { outline: 3px solid color-mix(in srgb, var(--merk) 40%, transparent); outline-offset: 2px; }
 .bu-foto svg { width: 22px; height: 22px; flex: none; }
+.bu-lang { display: none; }
 .bu-foto.bezig label { opacity: .5; }
 .bu-foto-melding { margin: 8px 0 0; font-weight: 600; }
 .bu-foto-melding:empty { display: none; }
-@media (hover: hover) and (pointer: fine) { .bu-foto .bu-camera { display: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .bu-foto .bu-camera { display: none; }
+  .bu-foto .bu-lang { display: inline; }
+  .bu-foto .bu-kies { background: var(--merk-vast); border-color: var(--merk-vast); color: #fff; }
+}
 @media (max-width: 480px) { .bu-foto .mb-knoppen label { width: 100%; justify-content: center; } }
 .bu-stap { margin: 18px 0; padding: 16px 18px; border: 1px solid var(--lijn); border-radius: var(--radius-s); background: var(--vlak); }
 .bu-stap h3 { margin: 0 0 8px; }
@@ -851,6 +874,14 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .bu-feiten div { background: var(--wit, #fff); border-radius: var(--radius-s); padding: 10px 12px; }
 .bu-feiten dt { font-size: .875rem; color: var(--zacht, #4a5a52); }
 .bu-feiten dd { margin: 2px 0 0; font-weight: 800; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .bu-feiten { gap: 1px; }
+  .bu-feiten div { display: flex; justify-content: space-between; gap: 12px; border-radius: 0; }
+  .bu-feiten div:first-child { border-radius: var(--radius-s) var(--radius-s) 0 0; }
+  .bu-feiten div:last-child { border-radius: 0 0 var(--radius-s) var(--radius-s); }
+  .bu-feiten div:only-child { border-radius: var(--radius-s); }
+  .bu-feiten dd { margin: 0; text-align: right; }
+}
 .interesse { margin: 28px 0; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--lijn); background: var(--wit, #fff); }
 .interesse-kop { margin: 0 0 4px; font-size: 1.125rem; }
 .interesse-knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }

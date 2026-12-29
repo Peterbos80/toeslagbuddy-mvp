@@ -7,6 +7,7 @@ import { schermAf, zetTerug, keur, ONTBREEKT, MIN_VERHAAL, MAX_VERHAAL, weggelat
 import { esc, tel } from './hulp-gedeeld.js';
 
 const eind = (url) => url || (CONFIG.briefAi && CONFIG.supabaseUrl ? `${CONFIG.supabaseUrl.replace(/\/$/, '')}/functions/v1/brief-ai` : '');
+const WACHT = 60000; // de server probeert twee modellen van elk hoogstens 20 seconden
 const beschikbaar = new Map();
 function isAan(url) {
   if (!url) return Promise.resolve(false);
@@ -18,6 +19,7 @@ const FOUT = {
   op: 'De gratis AI-hulp van vandaag is op. Je eigen tekst staat gewoon in de brief. Morgen kan het weer.',
   te_veel: 'Je hebt de AI-hulp het afgelopen uur vaak gebruikt. Je eigen tekst staat gewoon in de brief.',
   keur: 'Het AI-model schreef iets op wat niet precies in jouw verhaal staat. Daarom gebruiken we het niet. Je eigen tekst blijft in de brief staan.',
+  persoonsgegevens: 'Er stond nog een nummer of adres in je verhaal. Daarom is het niet naar het AI-model gegaan en niet bewaard. Haal het weg en probeer het opnieuw.',
   storing: 'De AI-hulp werkt nu even niet. Je eigen tekst staat gewoon in de brief.',
 };
 
@@ -36,8 +38,11 @@ export async function zetAi(plek, { url, vak, gegevens, klaar }) {
     const { van, doel } = gegevens();
     plek.innerHTML = '<p class="ai-bezig" role="status">Het AI-model schrijft je verhaal netjes op. Dit duurt een paar seconden…</p>';
     let code = 'storing';
+    // Geen antwoord? Dan niet blijven wachten: je eigen tekst staat er gewoon nog
+    const stop = new AbortController();
+    const klok = setTimeout(() => stop.abort(), WACHT);
     try {
-      const r = await fetch(adres, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verhaal: af.tekst, van, doel, gestart_op: gestart, website: '' }) });
+      const r = await fetch(adres, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verhaal: af.tekst, van, doel, gestart_op: gestart, website: '' }), signal: stop.signal }).finally(() => clearTimeout(klok));
       const d = await r.json().catch(() => ({}));
       if (r.ok) {
         // Dezelfde controle nog een keer hier: wat we tonen, is altijd getoetst aan het verhaal
@@ -75,7 +80,7 @@ ${uit.ontbreekt.length ? `<p>Je brief wordt sterker als je dit toevoegt:</p><ul>
       const af = schermAf(verhaal, gegevens().eigen);
       plek.innerHTML = `<div class="ai-vraag"><p tabindex="-1" data-ai-kop><strong>Dit sturen we één keer naar het AI-model:</strong></p>
 <blockquote>${esc(af.tekst).replace(/⟦([a-z]+)\d+⟧/g, '<mark>[$1]</mark>')}</blockquote>
-<p>${Object.keys(af.terug).length ? 'De gemarkeerde gegevens hebben we er op je apparaat uitgehaald. Ze komen daarna terug in je brief. ' : ''}Staan er namen of iets over je gezondheid in dat niet nodig is? Haal dat eerst weg. De tekst wordt niet bewaard en niet gebruikt om AI te trainen. <a href="/privacy/#ai">Hoe zit dat?</a></p>
+<p>${Object.keys(af.terug).length ? 'De gemarkeerde gegevens hebben we er op je apparaat uitgehaald. Ze komen daarna terug in je brief. ' : ''}<strong>Kijk het zelf na:</strong> we herkennen niet elke naam of elk adres. Staat er nog iets in wat je niet wilt delen, zoals een naam of iets over je gezondheid? Kies ‘Nee’ en haal het weg. De tekst wordt niet bewaard en niet gebruikt om AI te trainen. <a href="/privacy/#ai">Hoe zit dat?</a></p>
 <p class="mb-knoppen"><button type="button" class="knop" data-ai-stuur>Ja, verstuur</button> <button type="button" class="knop-licht" data-ai-niet>Nee, zonder AI</button></p></div>`;
       plek.querySelector('[data-ai-kop]').focus();
       plek.querySelector('[data-ai-stuur]').addEventListener('click', () => versturen(af), { once: true });

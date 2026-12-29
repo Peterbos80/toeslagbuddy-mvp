@@ -34,6 +34,6 @@ export const aiUitleg = () => (metAi() ? `
 <ul class="vinkjes">
 <li><strong>Alleen jouw feiten.</strong> Schrijft het model iets op wat je niet hebt verteld, zoals een ander bedrag, een datum of een wetsartikel? Dan keuren we het af en blijft je eigen tekst staan.</li>
 <li><strong>De regels komen niet van AI.</strong> De termijnen, adressen en vaste zinnen in je brief zijn door ons gecontroleerd bij de overheid en de ACM.</li>
-<li><strong>Je gegevens gaan er eerst uit.</strong> Je naam, adres, telefoonnummer en nummers halen we op je eigen apparaat weg. Je ziet precies wat we versturen en kiest dan pas.</li>
+<li><strong>Je gegevens gaan er eerst uit.</strong> Je naam, adres, telefoonnummer en nummers halen we op je eigen apparaat weg. Dat lukt bijna altijd. Daarom zie je eerst precies wat we versturen, en kies je dan pas.</li>
 <li><strong>Jij hebt het laatste woord.</strong> Lees de brief na en pas hem aan. Jij ondertekent hem.</li>
 </ul>` : '');
