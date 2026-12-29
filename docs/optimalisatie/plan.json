@@ -1,0 +1,461 @@
+{
+ "onderdeel": "Planning van de masterprompt",
+ "dekking": [
+  [
+   "1, 2, 4 en 20",
+   "Opdracht, richting en inventarisatie",
+   "PLAN-00a, PLAN-00b, PLAN-02, PLAN-03"
+  ],
+  [
+   "3",
+   "Randvoorwaarden: behoud, huisstijl, adressen, koppelingen, kosten, privacy, geen acties naar buiten",
+   "Geldt voor elk punt; bewaakt door test/behoud.test.js en PLAN-12a"
+  ],
+  [
+   "5 en 13",
+   "Centrale backlog en documenten",
+   "Dit bestand, plus changelog, testrapport, risicoregister, PLAN-00a en PLAN-00b"
+  ],
+  [
+   "6",
+   "Batch 0 tot en met 12",
+   "PLAN-00a tot en met PLAN-12c"
+  ],
+  [
+   "7",
+   "Detailopdrachten per product",
+   "PLAN-04, PLAN-05, PLAN-06a, PLAN-06b, PLAN-07a, PLAN-07c"
+  ],
+  [
+   "8",
+   "Inhoudelijke betrouwbaarheid",
+   "PLAN-01a, PLAN-01b"
+  ],
+  [
+   "9",
+   "SEO en organische groei",
+   "PLAN-08"
+  ],
+  [
+   "10",
+   "Conversie en analytics",
+   "PLAN-09"
+  ],
+  [
+   "11",
+   "Toegankelijkheid",
+   "PLAN-10"
+  ],
+  [
+   "12",
+   "Techniek en beveiliging",
+   "PLAN-11"
+  ],
+  [
+   "14 en 17",
+   "Uitvoering en rapport per batch",
+   "Na elk punt: test, bijwerken van deze lijst en een kort verslag aan de eigenaar"
+  ],
+  [
+   "15 en 18",
+   "Acceptatie en voltooiing",
+   "PLAN-12a"
+  ],
+  [
+   "16",
+   "Regels voor zelfstandig beslissen",
+   "Geldt voor elk punt; publiceren vraagt toestemming (PLAN-12c)"
+  ],
+  [
+   "19",
+   "Eindrapport",
+   "PLAN-12b"
+  ]
+ ],
+ "items": [
+  {
+   "id": "PLAN-00a",
+   "prioriteit": "P1",
+   "batch": 0,
+   "onderdeel": "Inventaris van functies en architectuur",
+   "probleem": "Er is geen volledig overzicht van alle functies, koppelingen en tests",
+   "oplossing": "Functie-overzicht en architectuur maken, met per functie de zes statusniveaus uit de opdracht",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "docs/TOESLAGBUDDY_FUNCTIONALITY_INVENTORY.md en _ARCHITECTURE.md bestaan en zijn nagelopen; functies zonder test staan als punt in deze lijst",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 11"
+  },
+  {
+   "id": "PLAN-00b",
+   "prioriteit": "P1",
+   "batch": 0,
+   "onderdeel": "Inventaris van beeld en adressen",
+   "probleem": "Zonder nulmeting kan er ongemerkt iets verdwijnen",
+   "oplossing": "Alle adressen en beelden vastleggen en bij elke publicatie vergelijken",
+   "bestanden": [
+    "scripts/nulmeting.js",
+    "scripts/inventaris.js",
+    "docs/TOESLAGBUDDY_ASSET_INVENTORY.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Test faalt zodra een adres, foto, video of gestructureerd gegeven verdwijnt",
+   "tests": "test/behoud.test.js",
+   "status": "DONE",
+   "bewijs": "4 van 4 tests geslaagd; 199 adressen en 663 mediabestanden vastgelegd",
+   "commit": "c9a500a"
+  },
+  {
+   "id": "PLAN-01a",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "Bedragen, grenzen en jaarovergang",
+   "probleem": "Fouten in inkomens- of vermogensgrenzen, toeslagpartner, huishouden of de overgang van 2026 naar 2027 kosten mensen geld",
+   "oplossing": "Elk kritiek bedrag en elke grens nakijken bij de officiële bron, met controledatum, en narekenen",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "hoog",
+   "acceptatie": "Tabel met bron en datum per bedrag; rekenhulpen kloppen met de officiële tabellen; de site klopt ook op 1 januari 2027",
+   "tests": "",
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
+  },
+  {
+   "id": "PLAN-01b",
+   "prioriteit": "P0",
+   "batch": 1,
+   "onderdeel": "Juridische juistheid",
+   "probleem": "Uitleg over bezwaar, voorlopige aanslag, herziening, betalingsregeling en energieafsluiting moet kloppen",
+   "oplossing": "Elke bewering nakijken bij wet of officiële bron en per soort markeren",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "hoog",
+   "acceptatie": "Tabel met bewering, soort, bron en datum; wat te stellig is, is aangepast",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 2"
+  },
+  {
+   "id": "PLAN-02",
+   "prioriteit": "P1",
+   "batch": 2,
+   "onderdeel": "Navigatie",
+   "probleem": "Het menu gebruikte namen die een nieuwe bezoeker niet kent (BriefBuddy, Helder), en professionals stonden tussen bezoekers",
+   "oplossing": "Menu zegt wat je er doet, uitleg per onderdeel op de telefoon, hulpverleners apart",
+   "bestanden": [
+    "src/i18n/nl.js",
+    "src/site/layout.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alle menulinks bestaan nog; elke naam is te begrijpen zonder uitleg; test op telefoon en laptop",
+   "tests": "test/e2e/site.e2e.js",
+   "status": "TESTING",
+   "reden": "Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen",
+   "commit": "f66058e"
+  },
+  {
+   "id": "PLAN-03",
+   "prioriteit": "P1",
+   "batch": 3,
+   "onderdeel": "Startpagina",
+   "probleem": "De briefroute stond pas halverwege, en nergens was te zien hoe het werkt; de drie stappen waren geen stappen",
+   "oplossing": "Twee ingangen in het eerste scherm, zo werkt het in drie plaatjes, en drie soorten hulp zonder nummers",
+   "bestanden": [
+    "build.js",
+    "src/site/thuis.js",
+    "src/site/stappen.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Beide ingangen staan in het eerste scherm op vier maten; de Snelcheck begint daar ook; alle bestaande blokken en foto’s staan er nog",
+   "tests": "test/e2e/site.e2e.js",
+   "status": "TESTING",
+   "reden": "Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen",
+   "commit": "f66058e"
+  },
+  {
+   "id": "PLAN-04",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "ToeslagenRadar",
+   "probleem": "De Radar, Snelcheck, Kansencheck en volledige check lijken voor een bezoeker op elkaar",
+   "oplossing": "Vragen, uitslag en volgende stap nalopen; verschil duidelijk maken; matrix van minstens 25 situaties",
+   "bestanden": [],
+   "afhankelijkheden": "PLAN-01a",
+   "risico": "middel",
+   "acceptatie": "De Radar spreekt de rekenhulpen nergens tegen; elke uitslag toont waarom, wat ontbreekt, de volgende stap en de officiële aanvraag",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 4"
+  },
+  {
+   "id": "PLAN-05",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "BriefBuddy",
+   "probleem": "De zes stappen uit de opdracht zijn nog niet als geheel getoetst met onbekende, tegenstrijdige en misleidende brieven",
+   "oplossing": "Doorlopen met minstens 15 soorten verzonnen brieven, plus misbruik, persoonsgegevens en uitval van het AI-model",
+   "bestanden": [],
+   "afhankelijkheden": "PLAN-01b",
+   "risico": "middel",
+   "acceptatie": "Onzekerheid is zichtbaar, een antwoord is altijd een concept, persoonsgegevens gaan niet mee, uitval geeft een bruikbare melding",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 3"
+  },
+  {
+   "id": "PLAN-06a",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Mijn Buddy",
+   "probleem": "Niet getoetst of bezoekers snappen wat het is, en wat er gebeurt bij volle of geblokkeerde opslag",
+   "oplossing": "Aanbieden op het juiste moment, lege toestand, bewaren, overzetten en wissen nalopen",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Werkt zonder account; niets raakt stil kwijt; duidelijk wat waar bewaard wordt",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 5"
+  },
+  {
+   "id": "PLAN-06b",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Helder",
+   "probleem": "Helder moet eerlijk zijn als hij iets niet weet, en bij nood naar de juiste hulp verwijzen",
+   "oplossing": "Toetsen met minstens 120 echte vragen, ook met typefouten, buiten het onderwerp en in noodsituaties",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bestaande lat van 156 van 160 blijft gehaald; geen verzonnen antwoorden; nood leidt naar de juiste hulp",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 5"
+  },
+  {
+   "id": "PLAN-07a",
+   "prioriteit": "P2",
+   "batch": 7,
+   "onderdeel": "Vaste lasten",
+   "probleem": "Duidelijk moet zijn wat er wordt vergeleken, door wie en wanneer wij een vergoeding krijgen",
+   "oplossing": "Pagina’s nalopen en verbeteren, met label Partnerlink",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Vergoeding en voorwaarden staan bij elke vergelijking; teksten kloppen ook op 1 januari",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 9"
+  },
+  {
+   "id": "PLAN-07b",
+   "prioriteit": "P2",
+   "batch": 7,
+   "onderdeel": "Gemeente, zzp, ouders en zorg",
+   "probleem": "Nieuwe bezoekers zien niet altijd waarom dit op een toeslagensite staat",
+   "oplossing": "Doel, bron en datum per pagina nalopen",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke pagina zegt in het eerste scherm wat je eraan hebt",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 9"
+  },
+  {
+   "id": "PLAN-07c",
+   "prioriteit": "P2",
+   "batch": 7,
+   "onderdeel": "Hulpverleners en organisaties",
+   "probleem": "Claims moeten precies kloppen met wat de functie doet",
+   "oplossing": "Eigen route, privacy en pilotstatus nalopen",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen claim zonder werkende functie; volgende stap is duidelijk",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 9"
+  },
+  {
+   "id": "PLAN-08",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "SEO en content",
+   "probleem": "Overlap tussen pagina’s, links en gegevens nog niet volledig nagelopen",
+   "oplossing": "Alle vindbare pagina’s controleren; per zoekvraag één hoofdpagina; links herstellen",
+   "bestanden": [
+    "scripts/seo-controle.js",
+    "scripts/seo-extern.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Regels voor titel, omschrijving, h1, canonical, taal, sitemap en links worden bij elke publicatie getest",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 6"
+  },
+  {
+   "id": "PLAN-09",
+   "prioriteit": "P2",
+   "batch": 9,
+   "onderdeel": "Conversie en meten",
+   "probleem": "Niet elke stap uit de opdracht wordt gemeten",
+   "oplossing": "Meetplan met vaste lijst van gebeurtenissen, nooit persoonlijke inhoud",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "docs/TOESLAGBUDDY_MEETPLAN.md bestaat; een test houdt vrije tekst tegen",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 10"
+  },
+  {
+   "id": "PLAN-10",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Toegankelijkheid en vormgeving",
+   "probleem": "Automatische controle dekt toetsenbord, schermlezer, zoom en doelgrootte niet",
+   "oplossing": "Hoofdroutes met toetsenbord, 320 pixels, 200% zoom en schermlezerboom nalopen; vormgeving gelijk trekken",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Hoofdroutes zijn zonder muis te doen; wat niet met echte hulpmiddelen is getest, staat erbij",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 7"
+  },
+  {
+   "id": "PLAN-11",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Techniek en beveiliging",
+   "probleem": "Lint en typecontrole ontbreken; rechten, invoer en limieten zijn niet in één keer nagelopen",
+   "oplossing": "Lint en typecontrole toevoegen, afhankelijkheden, database-rechten, invoer, limieten en workflows nalopen",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Build, lint, typecontrole en alle tests slagen; geen open kritieke bevinding",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 8"
+  },
+  {
+   "id": "PLAN-12a",
+   "prioriteit": "P0",
+   "batch": 12,
+   "onderdeel": "Integrale eindcontrole",
+   "probleem": "Losse delen kunnen elkaar beïnvloeden",
+   "oplossing": "Alle unit-, database- en browsertests, vergelijking met de nulmeting, en de hoofdroutes van begin tot eind",
+   "bestanden": [],
+   "afhankelijkheden": "alle andere punten",
+   "risico": "laag",
+   "acceptatie": "Alle tests slagen; niets van functies, adressen of beeld is verdwenen",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 12"
+  },
+  {
+   "id": "PLAN-12b",
+   "prioriteit": "P1",
+   "batch": 12,
+   "onderdeel": "Eindrapport",
+   "probleem": "De opdracht vraagt aantallen, voor en na, risico’s en scores",
+   "oplossing": "Rapport met de vijftien onderdelen en dertien onderbouwde scores van hoofdstuk 19",
+   "bestanden": [],
+   "afhankelijkheden": "PLAN-12a",
+   "risico": "laag",
+   "acceptatie": "Elk cijfer is terug te vinden in deze lijst of het testrapport; geen verzonnen resultaten",
+   "tests": "",
+   "status": "OPEN",
+   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 13"
+  },
+  {
+   "id": "PLAN-12c",
+   "prioriteit": "P1",
+   "batch": 12,
+   "onderdeel": "Publicatie",
+   "probleem": "De opdracht zegt: publiceer niet automatisch naar productie",
+   "oplossing": "Na het eindrapport beslist de eigenaar of het live gaat",
+   "bestanden": [],
+   "afhankelijkheden": "PLAN-12b",
+   "risico": "laag",
+   "acceptatie": "Toestemming van de eigenaar",
+   "tests": "",
+   "status": "BLOCKED",
+   "reden": "Wacht op het eindrapport en toestemming van de eigenaar"
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Twee ingangen boven de Snelcheck en een blok Zo werkt het",
+   "waarom": "Een nieuwe bezoeker ziet meteen het doel, waar hij moet zijn en hoe het werkt",
+   "bestanden": [
+    "build.js",
+    "src/site/thuis.js",
+    "src/site/ontwerp.css",
+    "src/site/pages.js"
+   ],
+   "commit": "f66058e"
+  },
+  {
+   "wat": "Menu met namen die zeggen wat je er doet, hulpverleners apart",
+   "waarom": "Productnamen zeggen een nieuwe bezoeker niets",
+   "bestanden": [
+    "src/i18n/nl.js",
+    "src/site/layout.js"
+   ],
+   "commit": "f66058e"
+  },
+  {
+   "wat": "Drie stappen heten nu drie manieren om meer over te houden",
+   "waarom": "Het zijn soorten hulp, geen volgorde",
+   "bestanden": [
+    "src/site/stappen.js",
+    "src/site/thuis.js",
+    "src/site/familie-pages.js"
+   ],
+   "commit": "f66058e"
+  },
+  {
+   "wat": "Nulmeting en test op behoud",
+   "waarom": "Niets mag stil verdwijnen",
+   "bestanden": [
+    "scripts/nulmeting.js",
+    "test/behoud.test.js"
+   ],
+   "commit": "c9a500a"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Gewone tests na de nieuwe startpagina en het menu",
+   "soort": "automatisch",
+   "commando": "npm test (zonder test/db)",
+   "uitkomst": "geslaagd",
+   "toelichting": "652 van 652"
+  },
+  {
+   "wat": "Browsertests startpagina, menu en drie manieren",
+   "soort": "automatisch",
+   "commando": "node --test test/e2e/site.e2e.js (gefilterd)",
+   "uitkomst": "geslaagd",
+   "toelichting": "7 van 7, op 360 tot 1366 pixels breed"
+  },
+  {
+   "wat": "Volledige browsertest en databasetests op deze branch",
+   "soort": "automatisch",
+   "commando": "npm run test:e2e",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "Volgt bij PLAN-12a"
+  }
+ ],
+ "risicos": [],
+ "scores": []
+}

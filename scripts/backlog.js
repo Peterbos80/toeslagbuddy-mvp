@@ -50,6 +50,10 @@ export function documenten(d) {
 
 ${overzicht}
 
+## Waar elk hoofdstuk van de opdracht is gepland
+
+${tabel(['Hoofdstuk', 'Onderwerp', 'Punten'], d.lijsten.flatMap((l) => l.dekking || []))}
+
 ## Nog niet klaar
 
 ${nog.length ? tabel(['ID', 'Prio', 'Batch', 'Onderdeel', 'Probleem', 'Oplossing', 'Status', 'Reden'], nog.map((i) => [i.id, i.prioriteit, i.batch, i.onderdeel, i.probleem, i.oplossing, i.status, i.reden])) : 'Niets.'}
