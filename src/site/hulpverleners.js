@@ -115,6 +115,7 @@ const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastin
 
 export const hulpverlenersPagina = {
   slug: '/hulpverleners/',
+  css: 'hulpverleners',
   kort: 'Voor hulpverleners',
   afgeschermd: true,
   zonderZij: true, // de zijbalk gaat over de bezoeker zelf, niet over cliënten

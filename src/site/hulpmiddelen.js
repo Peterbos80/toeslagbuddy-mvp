@@ -192,6 +192,7 @@ ${interesseBlok('briefbuddy-overzicht', 'Zou je betalen voor BriefBuddy met al j
     intro: 'Kies van wie de brief is en wat je wilt. BriefBuddy zet een concept klaar, met de uiterste datum erbij. Jij leest het na en verstuurt het zelf.',
     script: ['brief-maken.js'],
     body: () => `
+<h2 class="skip">Maak je brief</h2>
 <section class="rekenkaart bh-app bm-app" data-brief-maken aria-label="BriefBuddy: brief maken">
 <p class="subtiel">BriefBuddy wordt geladen… Werkt hij niet? Hieronder staat alles wat in je brief moet.</p>
 </section>

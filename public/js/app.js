@@ -685,7 +685,7 @@ document.querySelectorAll('form[data-calc]').forEach((form) => {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (render(form, { focus: true })) form.nextElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (render(form, { focus: true })) form.nextElementSibling.scrollIntoView({ block: 'start' });
   });
   let t;
   form.addEventListener('input', () => {

@@ -78,3 +78,13 @@ Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand o
 | npm audit | extern | `npm audit` | geslaagd | 0 kwetsbaarheden |
 | Edge Functions en database in productie | productie (alleen lezen) | `–` | niet uitgevoerd | Alleen de code en de nagebootste database zijn getest |
 
+## Toegankelijkheid en bediening op de telefoon (doel WCAG 2.2 AA, geen claim van volledige conformiteit)
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Hoofdroutes met toetsenbord, focus, knop van Helder, raakvlakken, 320 px, hoog contrast, koppen, axe licht en donker (11 tests) | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test test/e2e/toegankelijk.e2e.js` | geslaagd | – |
+| Bestaande routes: site, radar, brief-maken, brief-soorten, en, gewicht | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test test/e2e/<bestand>.e2e.js` | geslaagd | – |
+| Bestaande routes: chat, helder, brief-uitleggen, verhuizen, mijn-buddy, gids, inkomensschuif, apparaten, familie | automatisch | `CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test test/e2e/<bestand>.e2e.js` | geslaagd | Gedraaid voor de laatste kleine wijziging aan de koppen. |
+| Alle unittests (705) | automatisch | `TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js` | geslaagd | – |
+| Schermlezer, spraakbediening, zoom in een echte browser, contrastthema van Windows, Safari en Firefox | extern | `met de hand` | niet uitgevoerd | Zie TOE-14. |
+

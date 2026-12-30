@@ -82,8 +82,8 @@ function vervolgHtml(r) {
 }
 
 function uitkomst(r) {
-  if (r.leeg) return '<p class="melding" role="alert">Maak een foto of plak eerst de tekst van je brief (minstens een paar zinnen).</p>';
-  if (geenBrief(r)) return '<p class="melding" role="alert">Dit lijkt geen brief. Maak een foto van je brief, of plak de hele tekst: van de naam bovenaan tot de groet.</p>';
+  if (r.leeg) return '<p class="melding" id="bu-fout" role="alert">Maak een foto of plak eerst de tekst van je brief (minstens een paar zinnen).</p>';
+  if (geenBrief(r)) return '<p class="melding" id="bu-fout" role="alert">Dit lijkt geen brief. Maak een foto van je brief, of plak de hele tekst: van de naam bovenaan tot de groet.</p>';
   const titel = r.soort ? `${esc(r.soort.naam)}${r.afzender && !/ van /i.test(r.soort.naam) ? ` <span class="bu-van">van ${esc(r.afzender.naam)}</span>` : ''}`
     : r.twijfel.includes('reclame') ? 'Dit lijkt geen brief waar je iets mee moet' : r.afzender ? `Brief van ${esc(r.afzender.naam)}` : 'We herkennen deze brief niet';
   const twijfel = r.zekerheid === 'hoog' ? '' : r.soort
@@ -142,12 +142,20 @@ if (app) {
     const knop = uit.querySelector('[data-bu-luister]');
     if (knop) opnamesVoor(voorleesZinnen(laatste.soort)).then((urls) => { if (urls && knop.isConnected) stil = speelKnop(knop, urls, () => tel('briefbuddy-stap-beluisterd')); });
   };
+  // De melding hoort bij het tekstvak: de schermlezer leest hem voor en je kunt meteen verder typen
+  const hint = vak.getAttribute('aria-describedby');
+  const foutBijVak = (fout) => {
+    const bij = [hint, fout && 'bu-fout'].filter(Boolean).join(' ');
+    if (bij) vak.setAttribute('aria-describedby', bij); else vak.removeAttribute('aria-describedby');
+    if (fout) vak.setAttribute('aria-invalid', 'true'); else vak.removeAttribute('aria-invalid');
+  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     laatste = leesBrief(vak.value);
     toon();
-    uit.querySelector('[data-bu-kop]')?.focus();
     const goed = !laatste.leeg && !geenBrief(laatste);
+    foutBijVak(!goed);
+    (uit.querySelector('[data-bu-kop]') || vak).focus();
     const beoordeel = goed && beoordeelBlok('brief-uitleggen');
     if (beoordeel) uit.after(beoordeel);
     if (goed) tel(`briefbuddy-${laatste.afzender?.id || 'onbekend'}-${laatste.soort?.id || 'onbekend'}`);
@@ -203,6 +211,7 @@ if (app) {
     zetDoelVak(null);
     uit.innerHTML = '';
     laatste = null;
+    foutBijVak(false);
     vak.focus();
   });
   // Naar 'Brief maken': datum, kenmerk en bedrag gaan mee, alleen in dit tabblad (niet in het webadres)
