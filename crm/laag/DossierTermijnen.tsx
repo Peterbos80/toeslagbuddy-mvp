@@ -3,12 +3,12 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { Deel } from "./Dossier";
-import { datumTekst, getal, MAATREGELEN, teLaat, termijnen, toestemming, type Termijn } from "./dossier";
+import { datumTekst, getal, startlijst, MAATREGELEN, teLaat, termijnen, toestemming, type Termijn } from "./dossier";
 import { Bron, formulier, Kies, Kop, Melding, Veld, Zacht } from "./onderdelen";
 
 const wanneer = (t: Termijn) => (t.klaar ? "Klaar" : teLaat(t) ? `Was ${datumTekst(t.datum)}` : t.vanaf ? (t.dagen <= 0 ? "Kan nu" : `Kan vanaf ${datumTekst(t.datum)}`) : `Uiterlijk ${datumTekst(t.datum)}`);
 
-export function Termijnen({ d, bewaar, bezig, taak }: Deel) {
+export function Termijnen({ d, bewaar, bezig, taak, taken }: Deel) {
   const alle = termijnen(d), lijst = [...alle.filter((t) => !t.klaar), ...alle.filter((t) => t.klaar)], [open, setOpen] = useState(!d.start), [vraag, setVraag] = useState({ bedrag: "", soort: "aankoop", wilsbekwaam: "nee" });
   const opslaan = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); bewaar(formulier(e.currentTarget), "Opgeslagen. De termijnen zijn bijgewerkt."); setOpen(false); };
   const antwoord = getal(vraag.bedrag) > 0 || vraag.soort !== "aankoop" ? toestemming({ bedrag: getal(vraag.bedrag), soort: vraag.soort, wilsbekwaam: vraag.wilsbekwaam === "ja" }) : null;
@@ -28,6 +28,7 @@ export function Termijnen({ d, bewaar, bezig, taak }: Deel) {
           <Button type="submit" className="h-10 self-end cursor-pointer" disabled={bezig}>Opslaan</Button>
         </form>
       ) : null}
+      {!d.klaar?.startlijst && d.start && !d.einde && Date.now() - Date.parse(d.start) < 125 * 86400000 ? <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#e3f1fd] p-4 text-[#12283c]"><p className="flex-1 min-w-48"><strong>Net begonnen?</strong> Zet de {startlijst(d).length} eerste stappen in één keer bij je taken, met een datum.</p><Button type="button" size="sm" className="cursor-pointer" disabled={bezig} onClick={() => taken(startlijst(d), { klaar: { ...d.klaar, startlijst: true } })}>Zet de startlijst klaar</Button></div> : null}
       {lijst.length ? <ul>{lijst.map((t) => (
         <li key={t.id} className="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-2 border-t py-3 sm:grid-cols-[auto_1fr_auto]" data-termijn={t.id}>
           <Checkbox className="mt-0.5 size-5 cursor-pointer" aria-label={`Klaar: ${t.titel}`} checked={t.klaar} disabled={bezig} onCheckedChange={(v: boolean) => bewaar({ klaar: { ...d.klaar, [t.id]: v } }, v ? "Afgevinkt." : "Weer open.")} />

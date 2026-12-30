@@ -11,6 +11,7 @@ export const Aandacht = () => {
     const d = c.dossier!, naam = `${c.first_name || ""} ${c.last_name || ""}`.trim() || c.title, uit: { c: Client; naam: string; tekst: string; tab: string; rang: number; erg: boolean }[] = [], b = budget(d.budget), s = schuldTotaal(d.schulden);
     for (const t of nuDoen(termijnen(d))) uit.push({ c, naam, tab: "termijnen", erg: teLaat(t), rang: t.vanaf ? 40 + Math.min(0, t.dagen) / 100 : t.dagen, tekst: `${t.titel}: ${t.vanaf && t.dagen <= 0 ? "kan nu" : `${teLaat(t) ? "was" : t.vanaf ? "kan vanaf" : "uiterlijk"} ${datumTekst(t.datum)}`}` });
     if (b.over < 0) uit.push({ c, naam, tab: "geld", erg: true, rang: 31, tekst: `Tekort van ${euro(-b.over)} per maand` });
+    const klacht = (d.klachten || []).find((k) => !k.klaarOp); if (klacht) uit.push({ c, naam, tab: "klachten", erg: true, rang: 1, tekst: `Klacht van ${datumTekst(klacht.datum)} staat nog open` });
     if (s.opvragen) uit.push({ c, naam, tab: "schulden", erg: false, rang: 35, tekst: s.opvragen === 1 ? "1 schuld nog opvragen" : `${s.opvragen} schulden nog opvragen` });
     return uit;
   }).sort((a, b) => a.rang - b.rang);

@@ -132,6 +132,21 @@ test('stukken: overzicht voor de cliënt in gewone taal, met het adres van het k
   await ctx.close();
 });
 
+test('startlijst zet de eerste stappen bij de taken, en een klacht komt in het register', async () => {
+  const { ctx, p, d } = await open('/contacts/0/show?d=termijnen');
+  await d.getByRole('button', { name: 'Zet de startlijst klaar' }).click(); await p.getByText(/^1\d taken toegevoegd\.$/).waitFor();
+  assert.equal(await d.getByRole('button', { name: 'Zet de startlijst klaar' }).count(), 0, 'één keer is genoeg');
+  assert.match(await tekst(p.locator('main')), /Nakijken of het in het Centraal curatele- en bewindregister staat/);
+  await tab(d, 'Klachten'); await d.getByLabel('Waar gaat de klacht over').fill('Leefgeld kwam een dag te laat'); await d.getByRole('button', { name: 'Voeg klacht toe' }).click();
+  await p.getByText('De klacht staat in het register.').waitFor(); await axe(p, 'klachten');
+  await p.getByRole('link', { name: 'Overzicht' }).click(); await p.locator('[data-aandacht]').getByRole('link', { name: /Klacht van/ }).click();
+  await d.getByRole('button', { name: 'Handel af' }).click(); await d.getByLabel('Wat is er afgesproken').fill('Voortaan op donderdag'); await d.getByRole('button', { name: 'Opslaan', exact: true }).click(); await p.getByText('De klacht is afgehandeld.').waitFor();
+  await d.getByRole('button', { name: `Maak het register van ${new Date().getFullYear()}` }).click();
+  const reg = await d.locator('[data-stuk] textarea').inputValue();
+  assert.match(reg, /Aantal klachten: 1\nNog open: 0/); assert.match(reg, /dossier D-101/); assert.doesNotMatch(reg, /Samira/, 'geen namen in het register');
+  await ctx.close();
+});
+
 test('telefoon: hetzelfde dossier, zonder opzij schuiven', async () => {
   const { ctx, p, d } = await open('/contacts/0/show?tab=details&d=termijnen', { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
   for (const t of ['Termijnen', 'Geld', 'Schulden', 'Brieven', 'Stukken']) {

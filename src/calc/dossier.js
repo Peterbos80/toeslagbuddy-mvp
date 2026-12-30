@@ -121,6 +121,29 @@ export function termijnen({ maatregel = 'bewind', start, einde, schulden = [], k
   if (isDatum(einde)) zet('eind', 'Eindrekening en verantwoording', plusMaanden(einde, 2), 'Binnen twee maanden na het einde van het bewind.', BRON.aanbevelingen);
   return uit.sort((a, b) => a.datum.localeCompare(b.datum) || a.id.localeCompare(b.id));
 }
+/** De eerste stappen na de start, als taken: [tekst, aantal dagen]. Uit de aanbevelingen A10, B2, B8, B9 en B10; de rest is gewoon handig. */
+export function startlijst({ maatregel = 'bewind', schulden = [] } = {}) {
+  const rechter = maatregel !== 'schuldhulp', heeftSchuld = schulden.some((s) => s.status !== 'betaald');
+  return [
+    ...(rechter ? [['Banken informeren, beheerrekening en leefgeldrekening openen', 0], ['Nakijken of het in het Centraal curatele- en bewindregister staat, als dat moet', 7], ['Instanties en bedrijven laten weten dat de post naar jullie komt', 7]] : [['Machtiging laten tekenen', 0]]),
+    ['Kennismaken en afspraken maken over leefgeld', 7],
+    ['Toeslagen nakijken en ontbrekende toeslagen aanvragen', 7],
+    ['Zorgverzekering, aansprakelijkheid en inboedel nakijken', 14],
+    ['Budget maken', 14],
+    ...(heeftSchuld || !rechter ? [['Bij alle schuldeisers een opgave vragen', 14]] : []),
+    ['Regelingen van de gemeente aanvragen, zoals bijzondere bijstand', 21],
+    ...(rechter ? [['Bij een eigen woning: inschrijven in het Kadaster. Bij een eigen bedrijf: in het Handelsregister', 21], ['Is er een kluis? Openen met een getuige en de inhoud opschrijven', 21]] : []),
+  ];
+}
+
+// ── Klachten ──
+/** Alle klachten van een jaar op een rij, voor het register van het kantoor. */
+export function klachtenlijst(clienten, jaar) {
+  const lijst = clienten.flatMap((c) => (c.dossier?.klachten || []).filter((k) => String(k.datum).slice(0, 4) === String(jaar)).map((k) => ({ ...k, dossier: c.title || '–' }))).sort((a, b) => a.datum.localeCompare(b.datum));
+  const open = lijst.filter((k) => !k.klaarOp).length;
+  return { titel: `Klachtenregister ${jaar}`, tekst: [`KLACHTENREGISTER ${jaar}`, '', `Aantal klachten: ${lijst.length}`, `Nog open: ${open}`, ...lijst.flatMap((k, i) => ['', `${i + 1}. Ontvangen op ${datumTekst(k.datum)}, dossier ${k.dossier}`, `Klacht: ${k.wat}`, `Behandeld door: ${k.wie || 'nog niet bekend'}`, k.klaarOp ? `Afgehandeld op ${datumTekst(k.klaarOp)}: ${k.uitkomst || 'geen uitkomst ingevuld'}` : 'Nog open'])].join('\n') };
+}
+
 /** Wat moet er nu, en wat komt eraan? Wat pas later kan, telt niet als te laat. */
 export const nuDoen = (lijst, dagen = 30) => lijst.filter((t) => !t.klaar && t.dagen <= dagen);
 export const teLaat = (t) => !t.klaar && !t.vanaf && t.dagen < 0;

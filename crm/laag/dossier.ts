@@ -11,7 +11,8 @@ import type { Situatie, Uitkomst } from "./controle";
 export type Post = { post: string; bedrag: number; per: string };
 export type Schuld = { wie: string; kenmerk?: string; bedrag?: number; aflossing?: number; status: string };
 export type Jaar = { jaar: number; van: string; tot: string; in: Record<string, number>; uit: Record<string, number>; totaalIn: number; totaalUit: number; eigen: number; begin: number | null; eind: number | null; klopt: boolean | null; aantal: number };
-export type Dossier = { maatregel?: string; bm?: string; start?: string; einde?: string; leefgelddag?: string; bezit?: string; budget?: Post[]; schulden?: Schuld[]; klaar?: Record<string, boolean>; jaren?: Record<string, Jaar>; keuzes?: Record<string, string> };
+export type Klacht = { datum: string; wat: string; wie?: string; klaarOp?: string; uitkomst?: string };
+export type Dossier = { maatregel?: string; bm?: string; start?: string; einde?: string; leefgelddag?: string; bezit?: string; budget?: Post[]; schulden?: Schuld[]; klaar?: Record<string, boolean>; jaren?: Record<string, Jaar>; klachten?: Klacht[]; keuzes?: Record<string, string> };
 export type Client = Contact & { toeslag?: Situatie; dossier?: Dossier };
 export type Termijn = { id: string; titel: string; datum: string; tekst: string; bron: [string, string]; vanaf: boolean; klaar: boolean; dagen: number };
 export type Signaal = { soort: string; tekst: string };
@@ -26,6 +27,7 @@ export const budgetSignalen: (r: Post[] | undefined, u: Uitkomst | null) => Sign
 export const schuldTotaal: (s?: Schuld[]) => { aantal: number; bedrag: number; aflossing: number; opvragen: number; onbekend: number } = D.schuldTotaal;
 export const termijnen: (d: Dossier) => Termijn[] = D.termijnen;
 export const nuDoen: (l: Termijn[], dagen?: number) => Termijn[] = D.nuDoen, teLaat: (t: Termijn) => boolean = D.teLaat;
+export const startlijst: (d: Dossier) => [string, number][] = D.startlijst, klachtenlijst: (c: Client[], jaar: string) => { titel: string; tekst: string } = D.klachtenlijst;
 export const toestemming: (o: { bedrag: number; soort: string; wilsbekwaam: boolean }) => { nodig: boolean; tekst: string } = D.toestemming;
 
 export type Kantoorgegevens = { naam?: string; adres?: string; plaats?: string; telefoon?: string };
