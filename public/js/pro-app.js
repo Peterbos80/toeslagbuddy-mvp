@@ -155,6 +155,8 @@ ${puntenHtml(c)}
 
 // ── Een hele lijst ──
 $('#pro-kies')?.addEventListener('click', () => $('#pro-bestand').click());
+// Een melding in plaats van een lijst: de vorige lijst mag er dan ook niet later nog overheen komen
+function geenLijst(html) { rijen = []; uit.innerHTML = html; }
 const NIET_LEESBAAR = 'We kunnen dit Excel-bestand niet lezen. Kopieer de rijen in Excel en plak ze hierboven, of sla het bestand op als CSV.';
 async function leesBestand(f) {
   if (!/\.xlsx$/i.test(f.name) || f.size > MAX_BYTES) return f.text();
@@ -166,7 +168,7 @@ $('#pro-bestand')?.addEventListener('change', async (e) => {
   if (!f) return;
   e.target.value = ''; // hetzelfde bestand opnieuw kiezen moet ook werken
   try { invoer.value = await leesBestand(f); } catch {
-    uit.innerHTML = `<p class="melding" data-pro-import role="alert">${NIET_LEESBAAR}</p>`;
+    geenLijst(`<p class="melding" data-pro-import role="alert">${NIET_LEESBAAR}</p>`);
     return;
   }
   controleer();
@@ -228,11 +230,11 @@ const isVoorbeeld = () => invoer.value.trim() === VOORBEELD_CSV.trim();
 function controleer() {
   const r = leesCsvVeilig(invoer.value);
   if (r.fout) {
-    uit.innerHTML = `<p class="melding" data-pro-import role="alert">${esc(r.fout)}</p>`;
+    geenLijst(`<p class="melding" data-pro-import role="alert">${esc(r.fout)}</p>`);
     return;
   }
   if (!r.rijen.length) {
-    uit.innerHTML = `${importMeldingen(r)}<p class="melding">Plak eerst je lijst, of bekijk het voorbeeld.</p>`;
+    geenLijst(`${importMeldingen(r)}<p class="melding">Plak eerst je lijst, of bekijk het voorbeeld.</p>`);
     return;
   }
   rijen = r.rijen;
@@ -240,7 +242,8 @@ function controleer() {
   meldingen = importMeldingen(r);
   toonLijst();
   uit.scrollIntoView({ block: 'start' });
-  haalFeiten(rijen).then((nieuw) => { if (nieuw) toonLijst(); }); // eerst de uitkomst, daarna de bedragen van de gemeente erbij
+  const deze = rijen;
+  haalFeiten(deze).then((nieuw) => { if (nieuw && rijen === deze) toonLijst(); }); // eerst de uitkomst, daarna de bedragen van de gemeente erbij
 }
 
 function toonLijst() {

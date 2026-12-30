@@ -217,9 +217,20 @@ test('hulpverleners: knop bovenaan, Excel-bestand kiezen, en er wordt alleen get
   assert.match(await tekst(p.locator('.tegels')), /Cliënten gecontroleerd 6/);
   assert.deepEqual(await p.evaluate(() => window.gemeld), ['lijst', 'voorbeeld'].map((n) => ({ path: `hulpverleners-${n}`, title: 'Hulpverleners', event: true })));
   assert.deepEqual(buiten, [], 'niets verlaat het apparaat');
-  // Geen Excel: een duidelijke melding met een uitweg
-  await p.setInputFiles('#pro-bestand', { name: 'kapot.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('geen excel') });
-  await p.getByText('kunnen dit Excel-bestand niet lezen').waitFor({ timeout: 3000 });
+  // Geen Excel: een duidelijke melding met een uitweg. Die blijft staan, ook als de bedragen van de gemeente pas daarna binnenkomen
+  const q = await ctx.newPage();
+  let door; const wacht = new Promise((r) => { door = r; });
+  await q.route(/gemeente-feiten/, async (r) => { await wacht; await r.continue(); });
+  await q.goto(s.basis + '/hulpverleners/');
+  await q.locator('main a[href="#lijst"]').first().click();
+  const gevraagd = q.waitForRequest(/gemeente-feiten/);
+  await q.click('[data-hv-start=voorbeeld]');
+  await gevraagd;
+  await q.setInputFiles('#pro-bestand', { name: 'kapot.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('geen excel') });
+  await q.getByText('kunnen dit Excel-bestand niet lezen').waitFor({ timeout: 10000 });
+  const binnen = q.waitForResponse(/gemeente-feiten/);
+  door(); await (await binnen).finished(); await q.waitForTimeout(300);
+  assert.equal(await q.getByText('kunnen dit Excel-bestand niet lezen').isVisible(), true, 'de melding blijft staan');
   await ctx.close();
 });
 
