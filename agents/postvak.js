@@ -1,7 +1,7 @@
 // Het eigen postvak van de saleshunter: versturen en antwoorden lezen (Gmail met app-wachtwoord).
 // Apart van Brevo, want Brevo staat geen mail toe naar adressen die van websites komen.
 //   node agents/postvak.js      kan ik inloggen, versturen en lezen? Verstuurt niets.
-// Het log is openbaar: geen adressen, geen onderwerpen en geen inhoud.
+// Het log is openbaar: geen adressen, geen onderwerpen en geen inhoud. Ook niets over het wachtwoord, zoals de lengte.
 export const MAX_PER_DAG = 10;
 
 /** Leest de geheimen. Spaties in het app-wachtwoord mogen; een gewoon wachtwoord herkennen we. */
@@ -11,7 +11,7 @@ export function gegevens(env = process.env) {
   if (!adres) return { fout: 'MAIL_ADRES ontbreekt in GitHub.' };
   if (!wachtwoord) return { fout: 'MAIL_WACHTWOORD ontbreekt in GitHub.' };
   if (!/^[^@\s]+@(gmail|googlemail)\.com$/.test(adres)) return { fout: 'MAIL_ADRES is geen Gmail-adres.' };
-  if (!/^[a-z]{16}$/i.test(wachtwoord)) return { fout: `MAIL_WACHTWOORD is geen app-wachtwoord: dat zijn precies 16 letters, dit zijn ${wachtwoord.length} tekens.` };
+  if (!/^[a-z]{16}$/i.test(wachtwoord)) return { fout: 'MAIL_WACHTWOORD is geen app-wachtwoord van Google: dat zijn precies 16 letters.' };
   return { adres, wachtwoord };
 }
 

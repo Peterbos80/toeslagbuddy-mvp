@@ -6,7 +6,8 @@ import { gegevens, proef, uitleg } from '../agents/postvak.js';
 const GOED = { MAIL_ADRES: ' Voorbeeld.Pers@gmail.com ', MAIL_WACHTWOORD: 'abcd efgh ijkl mnop' };
 test('geheimen: spaties mogen, een gewoon wachtwoord herkennen we', () => {
   assert.deepEqual(gegevens(GOED), { adres: 'voorbeeld.pers@gmail.com', wachtwoord: 'abcdefghijklmnop' });
-  for (const [env, zoek] of [[{}, /staan nog niet/], [{ MAIL_ADRES: 'a@gmail.com' }, /MAIL_WACHTWOORD ontbreekt/], [{ MAIL_WACHTWOORD: 'x' }, /MAIL_ADRES ontbreekt/], [{ ...GOED, MAIL_ADRES: 'info@x.nl' }, /geen Gmail/], [{ ...GOED, MAIL_WACHTWOORD: 'Zomer2026!' }, /precies 16 letters, dit zijn 10 tekens/]]) assert.match(gegevens(env).fout, zoek);
+  for (const [env, zoek] of [[{}, /staan nog niet/], [{ MAIL_ADRES: 'a@gmail.com' }, /MAIL_WACHTWOORD ontbreekt/], [{ MAIL_WACHTWOORD: 'x' }, /MAIL_ADRES ontbreekt/], [{ ...GOED, MAIL_ADRES: 'info@x.nl' }, /geen Gmail/], [{ ...GOED, MAIL_WACHTWOORD: 'Zomer2026!' }, /precies 16 letters/]]) assert.match(gegevens(env).fout, zoek);
+  assert.doesNotMatch(gegevens({ ...GOED, MAIL_WACHTWOORD: 'Zomer2026!' }).fout, /Zomer|10/, 'niets over het wachtwoord zelf in het openbare log');
 });
 test('proef: versturen en lezen los getoetst, zonder iets te versturen', async () => {
   const gedaan = [];
