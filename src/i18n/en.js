@@ -168,7 +168,7 @@ export default {
       bijgewerkt: (jaar) => `Updated for ${jaar}`,
       bronnen: 'Based on the official amounts and rules. <a href="/bronnen/" hreflang="nl">See our sources</a> (in Dutch).',
       nieuw: (jaar) => `New: allowances in ${jaar}`,
-      nieuwTekst: 'What changes next year? <a href="/toeslagen-2027/" hreflang="nl">Read the overview</a> (in Dutch).',
+      nieuwTekst: (jaar) => `What changes in ${jaar}? <a href="/toeslagen-2027/" hreflang="nl">Read the overview</a> (in Dutch).`,
     },
   },
 

@@ -75,7 +75,7 @@ export const momentPaginas = [
   {
     slug: '/uitbetaaldatum-toeslagen/',
     kort: 'Uitbetaaldata',
-    title: `Wanneer wordt toeslag uitbetaald? Alle data van ${jaarVan()}`,
+    title: `Betaaldata toeslagen ${jaarVan()}: wanneer krijg je je geld?`,
     description: 'Alle betaaldagen van zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag. Zet ze in je agenda, en zie wat je doet als je geld er niet is.',
     h1: `Wanneer wordt je toeslag uitbetaald in ${jaarVan()}?`,
     intro: 'Dienst Toeslagen betaalt rond de 20e van de maand, voor de maand erna. Valt de 20e in het weekend, dan komt het geld een of twee dagen later.',

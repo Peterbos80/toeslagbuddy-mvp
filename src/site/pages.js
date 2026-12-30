@@ -86,6 +86,12 @@ const nieuwsKort = (alle, items = alle.filter(vers).slice(0, 3)) => (items.lengt
 import { ZZP, ZELFSTANDIGENAFTREK } from '../calc/params.js';
 
 /** In december bovenaan: de laatste weken om toeslag over vorig jaar aan te vragen. Verdwijnt vanzelf op 1 januari. */
+// "Toeslag over vorig jaar nog aanvragen?": de eerste helft van het jaar zoeken mensen ook nog op het jaar
+// dat net is afgesloten. Dan staat er eerlijk dat het voorbij is, en wie nog wel tijd heeft.
+export const netVoorbij = (nu = new Date()) => {
+  const j = nu.getFullYear() - 2;
+  return nu.getMonth() < 6 ? [[`Kan ik toeslag over ${j} nog aanvragen?`, `Meestal niet meer: dat kon tot en met ${aanvraagTot(j)}. Alleen als jij, je toeslagpartner of (bij huurtoeslag) een medebewoner uitstel heeft voor de belastingaangifte over ${j}, kan het nog tot de datum waarop dat uitstel afloopt. Bel dan de BelastingTelefoon: 0800 0543. Over ${j + 1} kan iedereen het nog wel aanvragen, tot en met ${aanvraagTot(j + 1)}.`]] : [];
+};
 export const laatsteKans = (nu = new Date()) => (nu.getMonth() === 11 ? `<div class="let-op"><p><strong>Nog tot en met 31 december: toeslag over ${nu.getFullYear() - 1}.</strong> Vroeg je toen geen zorgtoeslag, huurtoeslag of kindgebonden budget aan, maar had je er wel recht op? Dan kun je het nu nog aanvragen, voor het hele jaar.</p>
 <p class="mb-knoppen"><a class="knop" href="https://www.toeslagen.nl" rel="noopener">Naar Mijn toeslagen</a> <a href="#terug">Zo werkt het</a></p></div>
 ` : '');
@@ -212,6 +218,7 @@ ${alleCheckLink}`,
       [`Hoeveel zorgtoeslag krijg ik in ${JAAR}?`, `Maximaal ${euro(Math.floor(zorgtoeslag({ inkomen: 0 }).perJaar / 12))} per maand als alleenstaande en ${euro(Math.floor(zorgtoeslag({ inkomen: 0, partner: true }).perJaar / 12))} met een toeslagpartner. Hoe hoger je inkomen boven ${euro(Z.drempelinkomen)}, hoe minder je krijgt.`],
       [`Wat is de inkomensgrens voor zorgtoeslag in ${JAAR + 1}?`, `${euro(maxInkomenZorg(JAAR + 1, false))} per jaar voor alleenstaanden en ${euro(maxInkomenZorg(JAAR + 1, true))} voor jou en je toeslagpartner samen. In ${JAAR} was dat ${euro(Z.maxInkomenAlleen)} en ${euro(Z.maxInkomenPartner)}.`],
       ['Krijgen studenten zorgtoeslag?', 'Ja, vanaf 18 jaar. Studiefinanciering telt niet als inkomen, een bijbaan wel. Let op: verdien je in het jaar dat je afstudeert veel, dan moet je misschien terugbetalen. Geef een nieuw inkomen dus op tijd door.'],
+      [`Kan ik zorgtoeslag over ${new Date().getFullYear() - 1} nog aanvragen?`, `Ja, tot en met ${aanvraagTot(new Date().getFullYear() - 1)}, ook als je nooit eerder zorgtoeslag had. Had je er recht op, dan krijg je het geld van dat jaar alsnog. <a href="/toeslagen-aanvragen/#terug">Zo vraag je het aan</a>.`],
       ['Wanneer wordt zorgtoeslag uitbetaald?', 'Dienst Toeslagen betaalt elke maand een voorschot, meestal rond de 20e, voor de maand erna. De precieze dagen staan op onze pagina met uitbetaaldata.'],
       ['Moet ik zorgtoeslag terugbetalen als mijn inkomen stijgt?', 'Ja, als je inkomen hoger uitvalt dan je hebt doorgegeven. Geef veranderingen daarom meteen door via Mijn toeslagen.'],
     ],
@@ -483,7 +490,7 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
     slug: '/toeslagen-alleenstaande-ouder/',
     kort: 'Toeslagen voor alleenstaande ouders',
     title: `Toeslagen voor alleenstaande ouders – alles op een rij`,
-    description: `Alleenstaande ouder? Bereken je kindgebonden budget met alleenstaande-ouderkop (${euro(KN.alleenstaandeOuderkop)} extra), huurtoeslag, zorgtoeslag, kinderopvangtoeslag en kinderbijslag.`,
+    description: `Alleenstaande ouder? Bereken je kindgebonden budget met de alleenstaande-ouderkop (${euro(KN.alleenstaandeOuderkop)} extra), huurtoeslag, zorgtoeslag en kinderopvangtoeslag.`,
     h1: 'Toeslagen voor alleenstaande ouders',
     intro: 'Als alleenstaande ouder heb je vaak recht op meerdere toeslagen tegelijk. Doe de check en zie in één keer wat je kunt krijgen.',
     calc: 'alles',
@@ -607,7 +614,7 @@ ${alleCheckLink}`,
     kort: `Vermogensgrenzen ${HJ}`,
     script: ['vermogenscheck-app.js'],
     title: `Vermogensgrens toeslagen ${HJ}: hoeveel spaargeld mag?`,
-    description: `Hoeveel spaargeld mag je hebben voor toeslagen in ${HJ}? Zorgtoeslag ${euro(ZV.vermogensgrensAlleen)} (samen ${euro(ZV.vermogensgrensPartner)}), huurtoeslag ${euro(HN.vermogensgrensPerPersoon)} per persoon. Met de verschillen met ${HJ - 1}.`,
+    description: `Hoeveel spaargeld mag je hebben voor toeslagen in ${HJ}? Zorgtoeslag ${euro(ZV.vermogensgrensAlleen)} (samen ${euro(ZV.vermogensgrensPartner)}), huurtoeslag ${euro(HN.vermogensgrensPerPersoon)} per persoon. Ook de grenzen van ${HJ - 1}.`,
     h1: `Vermogensgrenzen toeslagen ${HJ}`,
     intro: `Heb je op 1 januari te veel spaargeld of beleggingen, dan krijg je dat hele jaar geen toeslag. Dit zijn de officiële grenzen voor ${HJ}, met die van ${HJ - 1} ernaast.`,
     body: () => `
@@ -696,8 +703,8 @@ ${alleCheckLink}`,
   {
     slug: '/toeslagen-aanvragen/',
     kort: 'Toeslagen aanvragen',
-    title: `Toeslagen aanvragen ${HJ} – stappenplan`,
-    description: `Zo vraag je zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag aan in ${HJ}. Stappenplan, wat je nodig hebt en wanneer je het geld krijgt.`,
+    get title() { return `Toeslagen aanvragen ${HJ}, of alsnog over ${new Date().getFullYear() - 1}`; },
+    get description() { const j = new Date().getFullYear() - 1; return `Zo vraag je toeslag aan voor ${HJ}, in 5 stappen. Zorgtoeslag of huurtoeslag over ${j} gemist? Dat kun je nog aanvragen tot en met ${aanvraagTot(j)}.`; },
     h1: 'Toeslagen aanvragen: zo werkt het',
     intro: 'Toeslagen vraag je aan bij Dienst Toeslagen, online met je DigiD. Met dit stappenplan ben je in 15 minuten klaar.',
     body: () => `
@@ -715,25 +722,26 @@ ${laatsteKans()}<h2>Wat heb je nodig?</h2>
 <li>Ga naar <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a> en log in bij Mijn toeslagen.</li>
 <li>Kies 'Toeslag aanvragen' en vul je gegevens in.</li>
 <li>Controleer je gegevens en verstuur de aanvraag.</li>
-<li>Je krijgt een brief (beschikking) met de hoogte van je voorschot. Daarna wordt het elke maand uitbetaald.</li>
+<li>Je krijgt een brief (beschikking) met de hoogte van je voorschot. Daarna wordt het elke maand uitbetaald. Snap je de brief niet? <a href="/brief-uitleggen/">Laat hem uitleggen</a>.</li>
 </ol>
 <h2>Wanneer krijg je het geld?</h2>
 <p>Dienst Toeslagen betaalt het voorschot elke maand, meestal rond de 20e van de maand. Na afloop van het jaar, als je inkomen definitief bekend is, wordt je toeslag definitief berekend. Heb je te weinig gekregen, dan krijg je bij. Te veel gekregen? Dan moet je terugbetalen.</p>
 <p>Alle data staan op <a href="/uitbetaaldatum-toeslagen/">wanneer wordt je toeslag uitbetaald</a>.</p>
-<h2 id="terug">Tot wanneer kun je toeslag aanvragen?</h2>
+<h2 id="terug">Toeslag over ${new Date().getFullYear() - 1} alsnog aanvragen: tot wanneer kan dat?</h2>
 <p>Zorgtoeslag, huurtoeslag en kindgebonden budget kun je tot en met 31 december van het jaar erna aanvragen. Je krijgt dan alsnog het hele jaar, ook als je de toeslag nooit eerder had. Zorgtoeslag en huurtoeslag krijg je niet automatisch: je vraagt ze zelf aan.</p>
 ${tabel(['Toeslag over', 'Aanvragen kan tot en met'], [new Date().getFullYear() - 1, new Date().getFullYear()].map((j) => [String(j), aanvraagTot(j)]), 'Uiterste datum voor zorgtoeslag, huurtoeslag en kindgebonden budget')}
 <ul>
 <li><strong>Kinderopvangtoeslag:</strong> binnen 3 maanden na de start van de opvang. Begint de opvang op 1 mei, dan moet je aanvraag er uiterlijk 31 juli zijn.</li>
 <li><strong>Uitstel voor je belastingaangifte?</strong> Dan heb je langer de tijd: tot de datum waarop je uitstel afloopt.</li>
 </ul>
-<p>Over ${new Date().getFullYear() - 1} is je inkomen al bekend. De kans dat je later moet terugbetalen is dan klein. Maak voor dat jaar de <a href="https://www.belastingdienst.nl/rekenhulpen/toeslagen/" rel="noopener">proefberekening van Dienst Toeslagen</a>, en vraag de toeslag aan in <a href="https://www.toeslagen.nl" rel="noopener">Mijn toeslagen</a>.</p>
+<p>Het jaar ${new Date().getFullYear() - 1} is voorbij, dus je weet wat je toen verdiende. De kans dat je later moet terugbetalen is dan klein. Maak voor dat jaar de <a href="https://www.belastingdienst.nl/rekenhulpen/toeslagen/" rel="noopener">proefberekening van Dienst Toeslagen</a>, en vraag de toeslag aan in <a href="https://www.toeslagen.nl" rel="noopener">Mijn toeslagen</a>.</p>
 <p class="bron">Bron: <a href="${AANVRAGEN_BRON}" rel="noopener">Dienst Toeslagen, tot wanneer kan ik een toeslag aanvragen?</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoe-moet-ik-zorgtoeslag-aanvragen" rel="noopener">hoe moet ik zorgtoeslag aanvragen?</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoe-moet-ik-huurtoeslag-aanvragen" rel="noopener">hoe moet ik huurtoeslag aanvragen?</a> (gecontroleerd op 26 december 2026).</p>`,
     faq: [
       ['Kan ik toeslagen aanvragen zonder DigiD?', 'Je kunt een machtiging geven aan iemand anders, bijvoorbeeld een familielid of hulpverlener, of hulp vragen bij een Informatiepunt Digitale Overheid in de bibliotheek.'],
       ['Wordt zorgtoeslag of huurtoeslag automatisch uitbetaald?', 'Nee. Zorgtoeslag en huurtoeslag vraag je zelf aan in Mijn toeslagen. Vraag je niets aan, dan krijg je ook niets, zelfs als je er recht op hebt.'],
       ['Loop ik zorgtoeslag of huurtoeslag mis?', `Doe de toeslagen-check op ToeslagBuddy. Je ziet dan op welke toeslagen je recht hebt. Krijg je er een nog niet? Vraag hem aan in Mijn toeslagen. Over ${new Date().getFullYear() - 1} kan dat nog tot en met ${aanvraagTot(new Date().getFullYear() - 1)}.`],
       ['Kan ik met terugwerkende kracht toeslag aanvragen?', `Ja. Zorgtoeslag, huurtoeslag en kindgebonden budget over ${new Date().getFullYear() - 1} kun je nog aanvragen tot en met ${aanvraagTot(new Date().getFullYear() - 1)}. Over ${new Date().getFullYear()} kan het tot en met ${aanvraagTot(new Date().getFullYear())}.`],
+      ...netVoorbij(),
     ],
   },
   {
@@ -968,7 +976,7 @@ ${alleCheckLink}`,
     slug: '/zorgverzekering-overstappen/',
     kort: `Zorgverzekering ${VOLGEND}`,
     title: `Zorgverzekering overstappen ${VOLGEND}: zo bespaar je`,
-    description: `Zorgverzekering 2027: gemiddeld € 173 per maand, eigen risico € 400. Overstappen kan tot en met 31 december. Zo bespaar je en houd je je zorgtoeslag.`,
+    description: `Zorgverzekering 2027: gemiddeld € 173 per maand, eigen risico € 400. Overstappen kan elk jaar tot en met 31 december. Zo bespaar je en houd je je zorgtoeslag.`,
     h1: `Zorgverzekering ${VOLGEND}: overstappen en besparen`,
     intro: `Elk jaar kun je tot en met 31 december overstappen naar een andere zorgverzekering. Je zorgtoeslag verandert daar niet door, maar je premie wel.`,
     body: ({ config }) => `
@@ -1094,7 +1102,7 @@ ${bronnen}
     slug: '/over/',
     kort: 'Over ToeslagBuddy',
     title: 'Over ToeslagBuddy: wie erachter zit en hoe we geld verdienen',
-    description: 'ToeslagBuddy is gratis en onafhankelijk. Lees wie erachter zit, hoe de site geld verdient, hoe we de bedragen controleren en waar je terechtkunt met een klacht.',
+    description: 'ToeslagBuddy is gratis en onafhankelijk. Lees wie erachter zit, hoe de site geld verdient, hoe we de bedragen controleren en waar je een klacht kwijt kunt.',
     h1: 'Over ToeslagBuddy',
     intro: 'Wij vinden dat niemand geld moet laten liggen of moet terugbetalen omdat de regels te ingewikkeld zijn. Hier lees je eerlijk hoe ToeslagBuddy werkt.',
     body: ({ config }) => `

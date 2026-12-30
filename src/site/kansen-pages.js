@@ -53,8 +53,8 @@ export const kansenPaginas = [
   {
     slug: '/kansen/',
     kort: 'Kansencheck',
-    title: 'Waar heb ik recht op? Toeslagen, energie en gemeente',
-    description: 'Vink je situatie aan en zie waar je misschien recht op hebt: toeslagen, Noodfonds Energie, subsidie en regelingen van je gemeente. Gratis, zonder account.',
+    title: 'Kansencheck: hulp bij energie, zorg en van je gemeente',
+    description: 'Vink je situatie aan en zie welke hulp erbij past: Noodfonds Energie, subsidie, regelingen van je gemeente en toeslagen. Gratis, zonder bedragen in te vullen.',
     h1: 'Waar maak jij kans op?',
     intro: 'Vink aan wat bij jou past. Je ziet meteen een lijst met regelingen om na te kijken, zonder dat je een bedrag invult.',
     script: ['kansen-app.js'],
@@ -346,9 +346,9 @@ ${bron([['Rijksoverheid: geld verdienen met je laadpaal', LAADPAAL_BRON.rijk], [
     slug: '/energiesubsidie/',
     kort: 'Subsidie voor je woning',
     title: 'Subsidie isolatie en warmtepomp 2027: wat krijg je?',
-    description: 'De ISDE-subsidie gaat op 5 januari 2027 weer open. Bekijk wat er verandert voor isolatie en warmtepompen, en of je gemeente ook subsidie geeft.',
+    description: 'Vanaf 5 januari 2027 kun je weer ISDE-subsidie aanvragen. Bekijk wat er verandert voor isolatie en warmtepompen, en of je gemeente ook subsidie geeft.',
     h1: 'Subsidie voor isolatie en je warmtepomp',
-    intro: 'Het geld voor 2026 is op. Op 5 januari 2027 gaat de landelijke subsidie weer open, met andere bedragen. Daarnaast hebben veel gemeenten een eigen subsidie.',
+    intro: 'Het geld voor 2026 is op. Vanaf 5 januari 2027 kun je weer landelijke subsidie aanvragen, met andere bedragen. Daarnaast hebben veel gemeenten een eigen subsidie.',
     body: () => `
 <section class="kansen-band" aria-labelledby="es-gem"><div><h2 id="es-gem">Geeft jouw gemeente ook subsidie?</h2><p>Zoek op je postcode. Je ziet de regels voor isolatie en verduurzamen die in jouw gemeente gelden.</p></div><div class="kansen-band-knoppen"><a class="knop" href="/regelingen-gemeente/#woning">Zoek op je postcode</a></div></section>
 <h2>Wat verandert er in 2027?</h2>

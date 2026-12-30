@@ -91,7 +91,7 @@ ${bron([[`Tabel combinatiekorting ${J}`, `${HK}/inkomensafhankelijke_combikortin
     slug: '/belasting-terugvragen/',
     kort: 'Belasting terugvragen',
     get title() { const j = terugJaren()[0]; return `Belasting terugvragen over ${j.jaar} tot ${j.jaar + 4}: zo doe je het`; },
-    get description() { const j = terugJaren()[0]; return `Nooit aangifte gedaan? Je kunt tot 5 jaar terug belasting terugkrijgen. Over ${j.jaar} kan dat tot en met 31 december ${j.tot}. Zie of je kans maakt en wat je nodig hebt.`; },
+    get description() { const j = terugJaren()[0]; return `Geen aangifte gedaan? Je kunt tot 5 jaar terug geld terugkrijgen. Over ${j.jaar} kan dat tot en met 31 december ${j.tot}. Zie of je kans maakt en wat je nodig hebt.`; },
     h1: 'Belasting terugvragen over de afgelopen 5 jaar',
     get intro() { const j = terugJaren()[0]; return `Kreeg je geen brief van de Belastingdienst? Dan kun je toch geld terugkrijgen. Over ${j.jaar} kan dat alleen nog tot en met 31 december ${j.tot}.`; },
     body: () => {

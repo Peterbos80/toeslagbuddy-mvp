@@ -273,7 +273,7 @@ export default {
       bijgewerkt: (jaar) => `Bijgewerkt voor ${jaar}`,
       bronnen: 'Gebaseerd op de officiële bedragen en rekenregels. <a href="/bronnen/">Bekijk bronnen</a>',
       nieuw: (jaar) => `Nieuw: toeslagen ${jaar}`,
-      nieuwTekst: 'Wat verandert er volgend jaar? <a href="/toeslagen-2027/">Lees het overzicht</a>',
+      nieuwTekst: (jaar) => `Wat verandert er in ${jaar}? <a href="/toeslagen-2027/">Lees het overzicht</a>`,
     },
   },
 

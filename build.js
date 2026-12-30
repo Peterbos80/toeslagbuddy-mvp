@@ -121,7 +121,7 @@ const zijbalk = (slug, S) => {
 ${metBesparen ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}
 <div class="blok"><h2>${z.meer}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
 <div class="zij-stil"><h2>${z.bijgewerkt(NIEUWSTE_JAAR)}</h2><p>${z.bronnen}</p></div>
-<div class="zij-stil"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst}</p></div>
+<div class="zij-stil"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst(params.JAAR + 1)}</p></div>
 </aside>`;
 };
 
@@ -176,7 +176,8 @@ function snelcheckHtml(taal) {
 
 // Oude adressen (eerdere versie van de site, 2025) doorverwijzen naar de nieuwe
 // pagina's. GitHub Pages kan geen serverdoorverwijzing; een direct verversende
-// pagina met canonical behandelt Google als een permanente doorverwijzing.
+// pagina behandelt Google als een permanente doorverwijzing. Daarom wijst de canonical
+// naar het nieuwe adres en staat er geen noindex: anders telt het oude adres niet mee.
 export const DOORVERWIJZINGEN = {
   '/wizard/zorgtoeslag/1/': '/zorgtoeslag-berekenen/',
   '/wizard/': '/',
@@ -230,9 +231,9 @@ function doorverwijzing(van, naar, versie) {
     ? `<section class="hero"><h1>This page has moved</h1><p class="intro">You can find it here: <a href="${naar}"${naar.startsWith('/en/') ? '' : ' hreflang="nl"'}>${config.url}${naar}</a>.</p></section>`
     : `<section class="hero"><h1>Deze pagina is verhuisd</h1><p class="intro">Je vindt het nu hier: <a href="${naar}">${config.url}${naar}</a>.</p></section>`;
   const pagina = layout(en
-    ? { slug: van, taal: 'en', title: 'This page has moved', description: 'This page has moved to a new address on ToeslagBuddy.', h1: 'Moved', versie, noindex: true, zonderHulp: true }
-    : { slug: van, title: 'Deze pagina is verhuisd', description: 'Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.', h1: 'Verhuisd', versie, noindex: true, zonderHulp: true }, html);
-  return pagina.replace(/(<link rel="canonical"[^>]*>)/, `$1\n<meta http-equiv="refresh" content="0; url=${naar}">`);
+    ? { slug: van, taal: 'en', title: 'This page has moved', description: 'This page has moved to a new address on ToeslagBuddy.', h1: 'Moved', versie, zonderAds: true, zonderHulp: true }
+    : { slug: van, title: 'Deze pagina is verhuisd', description: 'Deze pagina is verhuisd naar een nieuw adres op ToeslagBuddy.', h1: 'Verhuisd', versie, zonderAds: true, zonderHulp: true }, html);
+  return pagina.replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${config.url}${naar.replace(/#.*/, '')}">\n<meta http-equiv="refresh" content="0; url=${naar}">`);
 }
 
 // Verdienen, eerlijk: een partnerblok op de informatiepagina waar het bij het
@@ -280,33 +281,35 @@ function verdienHtml(page, body) {
 const LEES_OOK = {
   '/toeslagen-mislopen/': ['/toeslagen-per-inkomen/', '/toeslagen-met-kinderen/', '/toeslagen-aanvragen/'],
   '/toeslagen-met-kinderen/': ['/toeslagen-per-inkomen/', '/combinatiekorting-berekenen/', '/toeslagen-mislopen/'],
-  '/toeslagen-per-inkomen/': ['/inkomensgrenzen-toeslagen/', '/toeslagen-mislopen/', '/hoger-inkomen-toeslag/'],
-  '/inkomensgrenzen-toeslagen/': ['/toeslagen-per-inkomen/', '/toetsingsinkomen/', '/vermogensgrens-toeslagen/'],
-  '/zorgtoeslag-berekenen/': ['/uitbetaaldatum-toeslagen/', '/inkomensgrenzen-toeslagen/', '/samenwonen-toeslagen/'],
-  '/huurtoeslag-berekenen/': ['/uitbetaaldatum-toeslagen/', '/samenwonen-toeslagen/', '/verhuizen-checklist/'],
-  '/kindgebonden-budget-berekenen/': ['/combinatiekorting-berekenen/', '/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/', '/inkomensgrenzen-toeslagen/'],
-  '/kinderopvangtoeslag-berekenen/': ['/combinatiekorting-berekenen/', '/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/'],
-  '/toeslagpartner/': ['/samenwonen-toeslagen/', '/uit-elkaar-toeslagen/'],
+  '/toeslagen-per-inkomen/': ['/inkomensgrenzen-toeslagen/', '/toeslagen-2027/', '/toeslagen-mislopen/', '/hoger-inkomen-toeslag/'],
+  '/inkomensgrenzen-toeslagen/': ['/toeslagen-per-inkomen/', '/toetsingsinkomen/', '/vermogensgrens-toeslagen/', '/toeslagen-2027/'],
+  '/vermogensgrens-toeslagen/': ['/inkomensgrenzen-toeslagen/', '/toeslagen-2027/', '/toeslagen-aanvragen/'],
+  '/toeslagen-aanvragen/': ['/toeslagen-mislopen/', '/uitbetaaldatum-toeslagen/', '/brief-van-toeslagen/', '/toeslagen-2027/'],
+  '/zorgtoeslag-berekenen/': ['/toeslagen-aanvragen/', '/toeslagen-2027/', '/uitbetaaldatum-toeslagen/', '/inkomensgrenzen-toeslagen/', '/samenwonen-toeslagen/'],
+  '/huurtoeslag-berekenen/': ['/toeslagen-aanvragen/', '/toeslagen-2027/', '/uitbetaaldatum-toeslagen/', '/samenwonen-toeslagen/', '/verhuizen-checklist/'],
+  '/kindgebonden-budget-berekenen/': ['/toeslagen-2027/', '/toeslagen-met-kinderen/', '/combinatiekorting-berekenen/', '/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/', '/inkomensgrenzen-toeslagen/'],
+  '/kinderopvangtoeslag-berekenen/': ['/toeslagen-2027/', '/toeslagen-met-kinderen/', '/combinatiekorting-berekenen/', '/uitbetaaldatum-toeslagen/', '/uit-elkaar-toeslagen/'],
+  '/toeslagpartner/': ['/samenwonen-toeslagen/', '/uit-elkaar-toeslagen/', '/toeslagen-2027/'],
   '/toeslagen-alleenstaande-ouder/': ['/uit-elkaar-toeslagen/', '/toeslagen-met-kinderen/', '/alle-regelingen/'],
   '/toeslag-terugbetalen/': ['/brief-van-toeslagen/', '/brief-uitleggen/', '/toetsingsinkomen/'],
   '/toeslagen-aow/': ['/familie/', '/familie/rekenhulp/wmo/', '/familie/rekenhulp/verpleeghuis/'],
-  '/toeslagen-2027/': ['/uitbetaaldatum-toeslagen/', '/toeslagpartner/', '/eigen-risico-berekenen/'],
+  '/toeslagen-2027/': ['/zorgtoeslag-berekenen/', '/huurtoeslag-berekenen/', '/inkomensgrenzen-toeslagen/', '/vermogensgrens-toeslagen/', '/uitbetaaldatum-toeslagen/', '/toeslagpartner/', '/eigen-risico-berekenen/'],
   '/toetsingsinkomen/': ['/belasting-terugvragen/', '/inkomensgrenzen-toeslagen/', '/hoger-inkomen-toeslag/'],
   '/regelingen-laag-inkomen/': ['/toeslagenradar/', '/alle-regelingen/', '/regelingen-gemeente/', '/brief-deurwaarder/', '/brief-uitleggen/'],
   '/combinatiekorting-berekenen/': ['/belasting-terugvragen/', '/kindgebonden-budget-berekenen/', '/kinderopvangtoeslag-berekenen/'],
   '/belasting-terugvragen/': ['/combinatiekorting-berekenen/', '/toeslagen-aanvragen/', '/toetsingsinkomen/'],
   '/individuele-inkomenstoeslag/': ['/regelingen-gemeente/', '/regelingen-laag-inkomen/', '/kansen/'],
-  '/regelingen-gemeente/': ['/individuele-inkomenstoeslag/', '/kansen/', '/energiesubsidie/', '/bezwaar-woz-waarde/'],
+  '/regelingen-gemeente/': ['/individuele-inkomenstoeslag/', '/regelingen-laag-inkomen/', '/kansen/', '/energiesubsidie/', '/bezwaar-woz-waarde/'],
   '/toeslagenradar/': ['/toeslagen-aanvragen/', '/toeslagen-mislopen/', '/kansen/', '/alle-regelingen/'],
   '/kansen/': ['/toeslagenradar/', '/regelingen-gemeente/', '/alle-regelingen/'],
   '/alle-regelingen/': ['/toeslagenradar/', '/regelingen-gemeente/'],
   '/samenwonen-toeslagen/': ['/toeslagpartner/', '/verhuizen-checklist/', '/huurtoeslag-berekenen/'],
   '/uit-elkaar-toeslagen/': ['/toeslagpartner/', '/toeslagen-alleenstaande-ouder/', '/verhuizen-checklist/'],
   '/uitbetaaldatum-toeslagen/': ['/toeslagen-aanvragen/', '/brief-van-toeslagen/', '/herinneringen/'],
-  '/besparen/': ['/abonnementen-overzicht/', '/eigen-risico-berekenen/', '/verhuizen-checklist/'],
+  '/besparen/': ['/einde-salderen-thuisbatterij/', '/abonnementen-overzicht/', '/eigen-risico-berekenen/', '/verhuizen-checklist/'],
   '/zorgverzekering-overstappen/': ['/eigen-risico-berekenen/', '/zorgtoeslag-berekenen/', '/achterstand-zorgverzekering/'],
   '/internet-en-mobiel-besparen/': ['/abonnementen-overzicht/', '/verhuizen-checklist/'],
-  '/brief-uitleggen/': ['/brief-van-toeslagen/', '/brief-incassobureau/', '/brief-deurwaarder/', '/bezwaar-woz-waarde/', '/achterstand-zorgverzekering/', '/documentenkluis/'],
+  '/brief-uitleggen/': ['/brief-van-toeslagen/', '/toeslag-terugbetalen/', '/warmterekening-niet-betalen/', '/brief-incassobureau/', '/brief-deurwaarder/', '/bezwaar-woz-waarde/', '/achterstand-zorgverzekering/', '/documentenkluis/'],
   '/brief-maken/': ['/bezwaar-woz-waarde/', '/brief-incassobureau/', '/brief-deurwaarder/', '/achterstand-zorgverzekering/'],
   '/warmterekening-niet-betalen/': ['/brief-incassobureau/', '/brief-deurwaarder/', '/regelingen-laag-inkomen/'],
   '/brief-incassobureau/': ['/brief-deurwaarder/', '/brief-uitleggen/', '/toeslagen-mislopen/'],
@@ -315,9 +318,13 @@ const LEES_OOK = {
   '/achterstand-zorgverzekering/': ['/zorgtoeslag-berekenen/', '/brief-incassobureau/', '/eigen-risico-berekenen/'],
   '/mijn-buddy/': ['/herinneringen/', '/documentenkluis/', '/abonnementen-overzicht/'],
   '/voor-organisaties/': ['/widget/', '/hulpverleners/'],
+  '/voor-organisaties/kinderopvang/': ['/voor-organisaties/', '/hulpverleners/'],
+  '/hulpverleners/': ['/voor-organisaties/', '/brief-uitleggen/', '/regelingen-gemeente/'],
   '/en/healthcare-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
   '/en/rent-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
   '/en/child-budget/': ['/en/payment-dates/', '/en/child-benefit/'],
+  '/en/payment-dates/': ['/en/healthcare-allowance/', '/en/rent-allowance/', '/en/childcare-allowance/'],
+  '/en/assessment-income/': ['/en/healthcare-allowance/', '/en/rent-allowance/', '/en/child-budget/'],
   '/en/childcare-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
 };
 const koppen = Object.fromEntries([...pages, { slug: '/familie/', h1: 'Zorg voor je ouders: wat betaal je, en waar heb je recht op?' }, { slug: '/familie/rekenhulp/wmo/', h1: 'Eigen bijdrage Wmo' }, { slug: '/familie/rekenhulp/verpleeghuis/', h1: 'Eigen bijdrage verpleeghuis berekenen' }].map((p) => [p.slug, p.h1]));
