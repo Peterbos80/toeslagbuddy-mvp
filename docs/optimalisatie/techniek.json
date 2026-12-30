@@ -331,6 +331,49 @@
    "status": "DONE",
    "commit": "",
    "bewijs": "Slaagt"
+  },
+  {
+   "id": "TEC-19",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Automatische tests",
+   "probleem": "De schermmatentest liep op 30 december op GitHub vast en hield een publicatie drie kwartier op, zonder te zeggen waar.",
+   "oplossing": "Tijdslimiet per meting met één herkansing in een vers tabblad; tijdslimiet per test en per publicatie.",
+   "bestanden": [
+    "test/e2e/apparaten.e2e.js",
+    "package.json",
+    ".github/workflows/pages.yml"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een vastgelopen tabblad geeft een duidelijke fout en houdt de volgende publicatie niet op",
+   "tests": "test/e2e/apparaten.e2e.js",
+   "status": "DONE",
+   "commit": "",
+   "bewijs": "Proef met een tabblad dat echt vastloopt: één keer vast gaat door in een vers tabblad, altijd vast geeft een fout met pagina en maat. Elke test stopt na 7 minuten, de hele controle na 30."
+  },
+  {
+   "id": "TEC-20",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Rustig laden",
+   "probleem": "Op zes pagina’s versprong het beeld tijdens het laden: ToeslagenRadar 0,32, Helder 0,41 en Mijn Buddy 0,52, terwijl boven 0,1 storend is. Gevonden op de echte site bij de eindcontrole.",
+   "oplossing": "Ruimte vrijhouden tot het hulpmiddel er staat; bij de Radar staat meteen alleen de eerste vraag er.",
+   "bestanden": [
+    "src/site/ontwerp.css",
+    "src/site/css/radar.css",
+    "src/site/radar-pages.js",
+    "public/js/radar-app.js",
+    "src/site/stappen.js",
+    "src/site/hulpmiddelen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen enkele pagina boven 0,1",
+   "tests": "test/e2e/rustig.e2e.js",
+   "status": "DONE",
+   "commit": "",
+   "bewijs": "Alle pagina’s op de telefoon en acht hulpmiddelen op de laptop onder 0,1; de test draait bij elke publicatie."
   }
  ],
  "changelog": [

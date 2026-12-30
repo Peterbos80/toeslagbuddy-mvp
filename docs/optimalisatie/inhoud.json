@@ -217,10 +217,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Tabel gelijk aan de bron.",
-   "tests": "",
-   "status": "OPEN",
-   "bewijs": "",
-   "reden": "Bron niet te openen; laatste controle volgens de code op 27 december 2026."
+   "tests": "test/heffingskortingen-2027.test.js",
+   "status": "DONE",
+   "bewijs": "Tabellen van de Belastingdienst op 30 december 2026 opnieuw gelezen: tarieven, algemene heffingskorting, arbeidskorting en combinatiekorting 2027 zijn gelijk."
   },
   {
    "id": "INH-12",

@@ -19,7 +19,9 @@
   .rd-teller { font-size: 1rem; min-height: 3.4em; }
 }
 .rd-voortgang { display: grid; gap: 8px; margin-bottom: 20px; }
-.rd-voortgang[hidden] { display: none; }
+.rd-voortgang[hidden], html:not(.js) .rd-voortgang { display: none; }
+/* Tot het script er is, staat alleen de eerste vraag er al: dan verspringt er niets */
+.js .rd-vak:not([data-klaar]) .rd-stap + .rd-stap { display: none; }
 .rd-voortgang p { margin: 0; font-weight: 600; color: var(--zacht); }
 .rd-balk { height: 6px; border-radius: 6px; background: var(--vlak-2); overflow: hidden; }
 .rd-balk i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--merk-vast); transition: width .35s var(--ease); }

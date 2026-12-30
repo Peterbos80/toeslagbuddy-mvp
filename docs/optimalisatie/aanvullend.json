@@ -96,11 +96,10 @@
    "afhankelijkheden": "",
    "risico": "middel",
    "acceptatie": "Alle vier de vergelijkers (ook boekhouden) blijven langer dan 15 seconden staan.",
-   "tests": "met de hand",
-   "status": "BLOCKED",
+   "tests": "handmatig met de echte vergelijkers",
+   "status": "DONE",
    "commit": "",
-   "bewijs": "",
-   "reden": "Alleen te controleren op de echte site."
+   "bewijs": "Op 30 december 2026 laadden energie, internet, mobiel en boekhouden op telefoonformaat binnen 1,5 seconde, en de nieuwe melding haalde ze niet weg."
   },
   {
    "id": "AAN-06",

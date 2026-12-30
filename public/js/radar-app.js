@@ -172,6 +172,7 @@ if (app) {
     $('[data-terug]').hidden = !vorigeStap(stap) || !!kort;
     $('[data-verder]').textContent = (!kort && !volgende(stap)) || kort?.length === 0 ? 'Bekijk mijn uitslag' : 'Volgende';
     vragen.classList.toggle('is-begin', stap === lijst[0]);
+    vragen.dataset.klaar = ''; // vanaf nu regelt dit script welke vraag je ziet
     fout('');
     toonWeet();
     live();

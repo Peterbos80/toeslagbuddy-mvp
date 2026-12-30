@@ -72,7 +72,7 @@ export const hulpPaginas = [
     script: ['brief-hulp.js'],
     body: () => `
 <section class="rekenkaart bh-app" data-brief-hulp aria-label="Keuzehulp brieven">
-<p class="subtiel" data-bh-laden>De keuzehulp wordt geladen…</p>
+<p class="subtiel" data-bh-laden data-laden>De keuzehulp wordt geladen…</p>
 </section>
 
 <h2 id="regeling">Betalingsregeling uitrekenen</h2>
@@ -195,7 +195,7 @@ ${interesseBlok('briefbuddy-overzicht', 'Zou je betalen voor BriefBuddy met al j
     body: () => `
 <h2 class="skip">Maak je brief</h2>
 <section class="rekenkaart bh-app bm-app" data-brief-maken aria-label="BriefBuddy: brief maken">
-<p class="subtiel">BriefBuddy wordt geladen… Werkt hij niet? Hieronder staat alles wat in je brief moet.</p>
+<p class="subtiel" data-laden>BriefBuddy wordt geladen… Werkt hij niet? Hieronder staat alles wat in je brief moet.</p>
 </section>
 <!--na-hulp-->
 

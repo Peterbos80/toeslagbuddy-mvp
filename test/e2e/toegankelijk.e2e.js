@@ -100,11 +100,11 @@ test('Snelcheck en Radar: alleen met het toetsenbord van de eerste vraag tot de 
   await tabNaar(p, '[data-sc-radar]');
   await p.keyboard.press('Enter');
   await p.waitForURL(/toeslagenradar/);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   await ctx.close();
   const c2 = await ctxVoor();
   const q = await open(c2, `${s.basis}/toeslagenradar/`, fouten);
-  await q.waitForSelector('[data-voortgang]:not([hidden])');
+  await q.waitForSelector('[data-radar-vragen][data-klaar]');
   const verder = async () => { await tabNaar(q, '[data-verder]'); await q.keyboard.press('Enter'); };
   // Fout: de melding hoort bij het veld en de focus gaat erheen
   await kies(q, 'partner');
@@ -314,7 +314,7 @@ test('koppen lopen door tot in de uitslag, zonder een niveau over te slaan', asy
   await p.locator('.bm-advies h3').first().waitFor();
   await volgorde('brief maken');
   await p.goto(`${s.basis}/toeslagenradar/`);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   for (let i = 0; i < 6; i++) await p.click('[data-verder]');
   await p.locator('.rd-uitslag').waitFor();
   await volgorde('uitslag van de Radar');
@@ -324,7 +324,7 @@ test('koppen lopen door tot in de uitslag, zonder een niveau over te slaan', asy
 test('hoog contrast: gemaakte keuze blijft te zien; axe op de stappen zelf, licht en donker', async () => {
   const c = await ctxVoor({ forcedColors: 'active' });
   const h = await open(c, `${s.basis}/toeslagenradar/`, fouten);
-  await h.waitForSelector('[data-voortgang]:not([hidden])');
+  await h.waitForSelector('[data-radar-vragen][data-klaar]');
   const vlak = (w) => h.locator(`[name=partner][value=${w}] + span`).evaluate((e) => getComputedStyle(e).backgroundColor);
   await h.locator('[name=partner][value=nee]').check({ force: true });
   assert.notEqual(await vlak('nee'), await vlak('ja'));
