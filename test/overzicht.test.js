@@ -42,5 +42,7 @@ test('losse rekenhulp en Kansencheck krijgen de antwoorden uit het overzicht', (
 });
 test('het overzicht gaat nergens heen: alleen opslag in de browser', () => {
   const code = readFileSync(new URL('../public/js/overzicht.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(code, /fetch|sendBeacon|\btel\(|setItem/);
+  assert.doesNotMatch(code, /fetch|sendBeacon|\btel\(|localStorage\.setItem/);
+  assert.equal(code.match(/setItem/g).length, 1, 'alleen de gemeente, en alleen in dit tabblad');
+  assert.match(code, /sessionStorage\.setItem\(GEMEENTE/);
 });
