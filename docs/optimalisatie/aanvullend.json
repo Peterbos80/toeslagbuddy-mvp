@@ -221,7 +221,7 @@
    "batch": 7,
    "onderdeel": "Advertenties en partnerlinks bij geldzorgen",
    "probleem": "/toeslag-terugbetalen/ heeft advertenties. /regelingen-laag-inkomen/ en /noodfonds-energie/ hebben advertenties en een partnerlink. Deze pagina's gaan deels over schulden of geldnood, en de vaste wens is: geen reclame bij schulden.",
-   "oplossing": "Advies: advertenties en partnerlink weghalen op deze drie pagina's (zonderAds bij de pagina, en de regel in PARTNER_OP in build.js).",
+   "oplossing": "Voorgelegd aan de eigenaar op 30-12-2026. Keuze: laten zoals het is.",
    "bestanden": [
     "src/site/pages.js",
     "src/site/kansen-pages.js",
@@ -229,12 +229,12 @@
    ],
    "afhankelijkheden": "",
    "risico": "laag",
-   "acceptatie": "Keuze van de eigenaar uitgevoerd.",
+   "acceptatie": "Keuze van de eigenaar vastgelegd en uitgevoerd",
    "tests": "test/monetization.test.js",
-   "status": "OPEN",
+   "status": "DONE",
    "commit": "",
-   "bewijs": "",
-   "reden": "Keuze voor de eigenaar: het kan inkomsten schelen, en het is niet zeker of hij deze pagina's tot schulden rekent."
+   "bewijs": "Nagekeken op de live site op 30-12-2026: twee pagina’s hebben een gelabelde partnerlink voor energie, geen van drie heeft een zichtbaar advertentievak. De pagina’s over deurwaarder, incasso en zorgschuld hebben geen reclame.",
+   "reden": ""
   },
   {
    "id": "AAN-13",

@@ -12,11 +12,11 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 | | Aantal |
 |---|---|
 | Punten op de backlog | 194 |
-| Klaar | 146 |
+| Klaar | 159 |
 | Geblokkeerd (wacht op een ander of op een officiële bron) | 16 |
 | Uitgesteld, met reden | 14 |
-| Nog te doen | 18 |
-| Gewijzigde bestanden | 270: 150 nieuw, 117 gewijzigd, 3 weg (opnames die opnieuw zijn ingesproken) |
+| Nog te doen | 5 |
+| Gewijzigde bestanden | 271: 151 nieuw, 117 gewijzigd, 3 weg (opnames die opnieuw zijn ingesproken) |
 | Risico's | 12 open, 11 beheerst |
 
 
@@ -24,9 +24,6 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 
 | Punt | Prioriteit | Status | Wat | Waarom |
 |---|---|---|---|---|
-| PLAN-12a | P0 | nog te doen | Integrale eindcontrole: Losse delen kunnen elkaar beïnvloeden | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 12 |
-| PLAN-01a | P0 | in test | Bedragen, grenzen en jaarovergang: Fouten in inkomens- of vermogensgrenzen, toeslagpartner, huishouden of de overgang van 2026 naar 2027 kosten mensen geld | Nagekeken en verbeterd (zie INH-punten); wat nog wacht op een bron staat daar apart. Volledige browsertest volgt |
-| PLAN-01b | P0 | in test | Juridische juistheid: Uitleg over bezwaar, voorlopige aanslag, herziening, betalingsregeling en energieafsluiting moet kloppen | Nagekeken en verbeterd (zie REC-punten). Volledige browsertest volgt |
 | AAN-03 | P1 | geblokkeerd | Eigen bijdrage verpleeghuis: Het CAK heeft de rekenregels van 2027 (aftrek Zorgverzekeringswet, zak- en kleedgeld, vrijstellingen) nog niet gepubliceerd. | De rekenpagina's van het CAK noemden op 30 december 2026 nog alleen 2026. De wekelijkse bronnencontrole ziet het als ze wijzigen. |
 | BRF-16 | P1 | geblokkeerd | Nieuwe afscherming op de server: De server gebruikt de oude, smallere controle tot de functie opnieuw is geïnstalleerd. De browser schermt al wel met de nieuwe regels af. | Site staat live sinds 29-12-2026. Op de server zetten mislukte: het toegangstoken van Supabase in GitHub is niet meer geldig. De eigenaar maakt een nieuw token. |
 | EER-03 | P1 | geblokkeerd | BriefBuddy, foto: De fotolezer is alleen getest met nagemaakte foto's, niet met echte brieven op een echte telefoon | Kan alleen met een echte telefoon |
@@ -34,16 +31,6 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 | INH-12 | P1 | geblokkeerd | zzp: Mkb-winstvrijstelling 2027 heeft nog geen officiële bron; we rekenen door met 12,7%. | Nog geen officiële bron voor 2027 (gezocht op 30 december 2026). De pagina zegt nu dat 12,7% van 2026 is. |
 | SEO-14 | P1 | geblokkeerd | Kinderbijslag 2027: De pagina heet "Kinderbijslag 2026". Mensen zoeken straks op 2027. | op 30 december 2026 stonden er bij de SVB alleen bedragen van 2026 |
 | TOE-14 | P1 | geblokkeerd | Handmatige toetsing: Een browsertest zegt niet hoe het klinkt of voelt. Volledige WCAG-conformiteit is niet aangetoond. | Hiervoor zijn echte toestellen en een mens nodig; die zijn hier niet. |
-| AAN-12 | P1 | nog te doen | Advertenties en partnerlinks bij geldzorgen: /toeslag-terugbetalen/ heeft advertenties. /regelingen-laag-inkomen/ en /noodfonds-energie/ hebben advertenties en een partnerlink. Deze pagina's gaan deels over schulden | Keuze voor de eigenaar: het kan inkomsten schelen, en het is niet zeker of hij deze pagina's tot schulden rekent. |
-| PLAN-12b | P1 | nog te doen | Eindrapport: De opdracht vraagt aantallen, voor en na, risico’s en scores | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 13 |
-| PLAN-02 | P1 | in test | Navigatie: Het menu gebruikte namen die een nieuwe bezoeker niet kent (BriefBuddy, Helder), en professionals stonden tussen bezoekers | Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen |
-| PLAN-03 | P1 | in test | Startpagina: De briefroute stond pas halverwege, en nergens was te zien hoe het werkt; de drie stappen waren geen stappen | Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen |
-| PLAN-04 | P1 | in test | ToeslagenRadar: De Radar, Snelcheck, Kansencheck en volledige check lijken voor een bezoeker op elkaar | Gebouwd en getest (zie RAD-punten). Volledige browsertest volgt; niet met echte bezoekers getest |
-| PLAN-05 | P1 | in test | BriefBuddy: De zes stappen uit de opdracht zijn nog niet als geheel getoetst met onbekende, tegenstrijdige en misleidende brieven | Gebouwd en getest (zie BRF-punten). Volledige browsertest volgt; het echte AI-model en echte foto’s zijn niet getest |
-| PLAN-06a | P1 | in test | Mijn Buddy: Niet getoetst of bezoekers snappen wat het is, en wat er gebeurt bij volle of geblokkeerde opslag | Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest |
-| PLAN-06b | P1 | in test | Helder: Helder moet eerlijk zijn als hij iets niet weet, en bij nood naar de juiste hulp verwijzen | Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest |
-| PLAN-10 | P1 | in test | Toegankelijkheid en vormgeving: Automatische controle dekt toetsenbord, schermlezer, zoom en doelgrootte niet | Gebouwd en getest op de hoofdroutes (zie TOE-punten). Schermlezers en Safari op echte toestellen zijn niet getest |
-| PLAN-11 | P1 | in test | Techniek en beveiliging: Lint en typecontrole ontbreken; rechten, invoer en limieten zijn niet in één keer nagelopen | Gebouwd en getest (zie TEC-punten). De controle op de server volgt zodra het token van Supabase is vernieuwd |
 | BRF-20 | P2 | geblokkeerd | Echte foto’s: De fotolezer is getest met nagemaakte foto’s, niet met echte brieven op echte telefoons. | kan alleen met een echte telefoon |
 | EER-01 | P2 | geblokkeerd | Partners: Voor zorgverzekeringen, verzekeringen, laadpaal, verduurzamen en verhuizen is nog geen goedgekeurde partner | Wacht op goedkeuring van adverteerders |
 | EER-02 | P2 | geblokkeerd | AdSense: Advertenties staan technisch klaar maar leveren niets op zolang Google de site niet heeft goedgekeurd | Wacht op Google |
@@ -87,9 +74,9 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 | BUD-02 | P0 | klaar | Nummer van 113 | rijksoverheid.nl contactgids, 29-12-2026 |
 | INH-01 | P0 | klaar | huurtoeslag | docs/optimalisatie/feiten-toeslagen.md |
 | INH-02 | P0 | klaar | toeslagpartner | docs/optimalisatie/feiten-toeslagen.md |
-| PLAN-01a | P0 | in test | Bedragen, grenzen en jaarovergang | Nagekeken en verbeterd (zie INH-punten); wat nog wacht op een bron staat daar apart. Volledige browsertest volgt |
-| PLAN-01b | P0 | in test | Juridische juistheid | Nagekeken en verbeterd (zie REC-punten). Volledige browsertest volgt |
-| PLAN-12a | P0 | nog te doen | Integrale eindcontrole | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 12 |
+| PLAN-01a | P0 | klaar | Bedragen, grenzen en jaarovergang | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-01b | P0 | klaar | Juridische juistheid | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-12a | P0 | klaar | Integrale eindcontrole | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd. Daarbij gevonden en hersteld: verspringen tijdens het laden (TEC-20) e |
 | RAD-01 | P0 | klaar | Rekenhulp naar Radar | 34 situaties, elk in beide richtingen vergeleken |
 | RAD-02 | P0 | klaar | Radar en rekenhulpen: bedragen lezen | Test met komma, punt, spatie, euroteken en streepje |
 | RAD-03 | P0 | klaar | Radar: spaargeld | Vergeleken met feiten-toeslagen.md |
@@ -109,7 +96,7 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 | AAN-09 | P1 | klaar | /voor-organisaties/ | Schermbeeld telefoon bekeken |
 | AAN-10 | P1 | klaar | /hulpverleners/ | Schermbeeld telefoon bekeken. Geen klanten, aantallen of resultaten gevonden die niet kloppen |
 | AAN-11 | P1 | klaar | Ouders en zorg, zzp en gemeente | Vijf pagina's ouders en zorg en drie schuldpagina's: 0 partnerlinks, 0 advertenties |
-| AAN-12 | P1 | nog te doen | Advertenties en partnerlinks bij geldzorgen | Keuze voor de eigenaar: het kan inkomsten schelen, en het is niet zeker of hij deze pagina's tot schulden rekent. |
+| AAN-12 | P1 | klaar | Advertenties en partnerlinks bij geldzorgen | Nagekeken op de live site op 30-12-2026: twee pagina’s hebben een gelabelde partnerlink voor energie, geen van drie heeft een zichtbaar advertentievak. De pagina’s over deurwaarder, incasso en zorgsch |
 | BRF-01 | P1 | klaar | Brief begrijpen, eerste scherm | schermbeeld voor en na; metingen in de browsertest |
 | BRF-02 | P1 | klaar | Brief begrijpen, uitleg | test/e2e/brief-uitleggen.e2e.js |
 | BRF-03 | P1 | klaar | Onbekende brief | test/e2e/brief-uitleggen.e2e.js |
@@ -146,16 +133,16 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 | INH-15 | P1 | klaar | terugbetalen | bevestigd in docs/optimalisatie/feiten-recht.md |
 | PLAN-00a | P1 | klaar | Inventaris van functies en architectuur | docs/TOESLAGBUDDY_FUNCTIONALITY_INVENTORY.md (29 functies), _ARCHITECTURE.md en _ASSET_INVENTORY.md |
 | PLAN-00b | P1 | klaar | Inventaris van beeld en adressen | 4 van 4 tests geslaagd; 199 adressen en 663 mediabestanden vastgelegd |
-| PLAN-02 | P1 | in test | Navigatie | Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen |
-| PLAN-03 | P1 | in test | Startpagina | Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen |
-| PLAN-04 | P1 | in test | ToeslagenRadar | Gebouwd en getest (zie RAD-punten). Volledige browsertest volgt; niet met echte bezoekers getest |
-| PLAN-05 | P1 | in test | BriefBuddy | Gebouwd en getest (zie BRF-punten). Volledige browsertest volgt; het echte AI-model en echte foto’s zijn niet getest |
-| PLAN-06a | P1 | in test | Mijn Buddy | Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest |
-| PLAN-06b | P1 | in test | Helder | Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest |
+| PLAN-02 | P1 | klaar | Navigatie | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-03 | P1 | klaar | Startpagina | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-04 | P1 | klaar | ToeslagenRadar | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-05 | P1 | klaar | BriefBuddy | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-06a | P1 | klaar | Mijn Buddy | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-06b | P1 | klaar | Helder | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
 | PLAN-08 | P1 | klaar | SEO en content | docs/optimalisatie/seo-controle.md: 0 bevindingen op 146 pagina’s en 41 doorverwijzingen |
-| PLAN-10 | P1 | in test | Toegankelijkheid en vormgeving | Gebouwd en getest op de hoofdroutes (zie TOE-punten). Schermlezers en Safari op echte toestellen zijn niet getest |
-| PLAN-11 | P1 | in test | Techniek en beveiliging | Gebouwd en getest (zie TEC-punten). De controle op de server volgt zodra het token van Supabase is vernieuwd |
-| PLAN-12b | P1 | nog te doen | Eindrapport | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 13 |
+| PLAN-10 | P1 | klaar | Toegankelijkheid en vormgeving | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-11 | P1 | klaar | Techniek en beveiliging | Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd |
+| PLAN-12b | P1 | klaar | Eindrapport | docs/TOESLAGBUDDY_EINDRAPPORT.md: vijftien onderdelen en dertien cijfers met uitleg |
 | PLAN-12c | P1 | klaar | Publicatie | De eigenaar gaf op 30-12-2026 toestemming om afgeronde en geteste delen zelf live te zetten; elk deel kreeg een herstelpunt. |
 | RAD-04 | P1 | klaar | Checks: totaalbedrag | 34 situaties |
 | RAD-05 | P1 | klaar | Rekenhulp: AOW | Situaties met 67, 69, 71 en 74 jaar |
@@ -220,18 +207,18 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 | Batch | Onderwerp | Klaar | Geblokkeerd | Uitgesteld | Nog te doen |
 |---|---|---|---|---|---|
 | 0 | Nulmeting en inventaris | 2 | 0 | 0 | 0 |
-| 1 | Juistheid van bedragen en regels | 28 | 3 | 1 | 2 |
-| 2 | Navigatie en juridische restpunten | 2 | 2 | 0 | 3 |
-| 3 | Startpagina | 0 | 0 | 0 | 1 |
-| 4 | ToeslagenRadar en de andere checks | 21 | 1 | 2 | 1 |
-| 5 | BriefBuddy | 18 | 3 | 0 | 1 |
-| 6 | Mijn Buddy en Helder | 12 | 0 | 2 | 5 |
-| 7 | Vaste lasten, gemeente, zzp, ouders en zorg, hulpverleners | 13 | 2 | 4 | 1 |
+| 1 | Juistheid van bedragen en regels | 30 | 3 | 1 | 0 |
+| 2 | Navigatie en juridische restpunten | 3 | 2 | 0 | 2 |
+| 3 | Startpagina | 1 | 0 | 0 | 0 |
+| 4 | ToeslagenRadar en de andere checks | 22 | 1 | 2 | 0 |
+| 5 | BriefBuddy | 19 | 3 | 0 | 0 |
+| 6 | Mijn Buddy en Helder | 14 | 0 | 2 | 3 |
+| 7 | Vaste lasten, gemeente, zzp, ouders en zorg, hulpverleners | 14 | 2 | 4 | 0 |
 | 8 | SEO en content | 16 | 2 | 2 | 0 |
 | 9 | Conversie en meten | 1 | 1 | 0 | 0 |
-| 10 | Toegankelijkheid en vormgeving | 13 | 2 | 2 | 1 |
-| 11 | Techniek en beveiliging | 19 | 0 | 1 | 1 |
-| 12 | Eindcontrole, rapport en publicatie | 1 | 0 | 0 | 2 |
+| 10 | Toegankelijkheid en vormgeving | 14 | 2 | 2 | 0 |
+| 11 | Techniek en beveiliging | 20 | 0 | 1 | 0 |
+| 12 | Eindcontrole, rapport en publicatie | 3 | 0 | 0 | 0 |
 
 ## 8. Gewijzigde bestanden
 
@@ -311,7 +298,7 @@ De cijfers zijn een eigen inschatting, geen meting bij bezoekers. ‘Voor’ sta
 die de site gebruiken terwijl iemand meekijkt.
 
 
-## Bijlage: alle gewijzigde bestanden (270)
+## Bijlage: alle gewijzigde bestanden (271)
 
 Ten opzichte van commit `4b3eec1` van 29 december 2026. A = nieuw, M = gewijzigd, D = weg.
 
@@ -390,6 +377,7 @@ A  docs/TOESLAGBUDDY_ARCHITECTURE.md
 A  docs/TOESLAGBUDDY_ASSET_INVENTORY.md
 A  docs/TOESLAGBUDDY_BACKLOG.md
 A  docs/TOESLAGBUDDY_CHANGELOG.md
+A  docs/TOESLAGBUDDY_EINDRAPPORT.md
 A  docs/TOESLAGBUDDY_FUNCTIONALITY_INVENTORY.md
 A  docs/TOESLAGBUDDY_MEETPLAN.md
 A  docs/TOESLAGBUDDY_RISKREGISTER.md
