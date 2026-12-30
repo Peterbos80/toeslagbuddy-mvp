@@ -30,6 +30,12 @@ const kaal = (t) => plat(String(t).replace(/<[^>]+>/g, '')).replace(/\s+/g, '').
 const pak = (s, r) => plat((s.match(r) || [])[1] || '');
 const alle = (s, r) => [...s.matchAll(r)];
 
+/** Klopt de nieuwsfeed? De adressen zelf tellen niet mee: een link van Google Nieuws is een willekeurige code waar toevallig 'NaN' in kan staan. */
+export function feedGeldig(feed) {
+  const tekst = feed.replace(/<(link|guid)>[^<]*<\/\1>/g, '');
+  return /^<\?xml/.test(feed) && /<rss version="2.0"/.test(feed) && (feed.match(/<item>/g) || []).length === (feed.match(/<\/item>/g) || []).length && !/Invalid Date|\bundefined\b|\bNaN\b/.test(tekst) && !/<(link|guid)>(undefined|null)?<\//.test(feed);
+}
+
 /** Alle gebouwde pagina's: {slug: html} */
 export function leesPaginas(dist = 'dist') {
   const uit = {};
@@ -199,7 +205,7 @@ export function controleer({ dist = 'dist', vandaag = new Date().toISOString().s
   const inLlms = new Set(alle(llms, /\]\((https:[^)]+)\)/g).map((m) => m[1].replace(SITE, '')));
   for (const u of inLlms) if (u !== '/sitemap.xml' && !kaart.has(u)) fouten.push(`llms.txt: ${u} staat niet in de sitemap`);
   const feed = readFileSync(join(dist, 'nieuws/feed.xml'), 'utf8');
-  if (!/^<\?xml/.test(feed) || !/<rss version="2.0"/.test(feed) || (feed.match(/<item>/g) || []).length !== (feed.match(/<\/item>/g) || []).length || /Invalid Date|undefined|NaN/.test(feed)) fouten.push('nieuws/feed.xml is niet geldig');
+  if (!feedGeldig(feed)) fouten.push('nieuws/feed.xml is niet geldig');
 
   // Lijken twee pagina's te veel op elkaar?
   const sch = slugs.filter((s) => p[s]).map((s) => [s, schalen(tekstVan(p[s].inhoud.replace(/<nav class="(?:lees-ook|stappenbalk)"[\s\S]*?<\/nav>/g, ' ')))]);
