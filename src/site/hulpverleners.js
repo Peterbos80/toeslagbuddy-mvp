@@ -69,6 +69,7 @@ function controle() {
 ${kort('leeftijd', 'Leeftijd van je cliënt', '', cijfer)}
 ${janee('partner', 'Is er een toeslagpartner?')}
 ${geld('inkomen', 'Verwacht inkomen dit hele jaar', 'Bruto per jaar, samen met een partner. Tip: kijk op de uitkeringsspecificatie of loonstrook.')}
+${geld('netto_maand', 'Of: netto inkomen per maand', 'Alleen als je het bruto bedrag niet weet. Zonder toeslagen en vakantiegeld, vóór beslag.')}
 ${geld('vermogen', 'Spaargeld en ander vermogen', 'Op 1 januari, samen met een partner.')}
 ${kort('kinderen', 'Leeftijd van kinderen onder 18', 'Bijvoorbeeld: 4 en 9. Geen kinderen? Laat leeg.')}
 ${janee('huurt', 'Huurt je cliënt een zelfstandige woning?', 'Met een eigen voordeur, keuken en wc.')}
@@ -90,6 +91,7 @@ ${geld('voorschot_kgb', 'Kindgebonden budget')}
 <div class="hv-velden">
 ${kort('clientnr', 'Eigen cliëntnummer', 'Voor in je dossier. Geen naam en geen BSN.')}
 ${janee('langdurig_laag_inkomen', 'Is het inkomen al 3 jaar of langer laag?', 'Dan is er vaak een extra bedrag van de gemeente.')}
+${kort('gemeente', 'Gemeente', 'Dan zie je hoeveel deze gemeente geeft, als we het bedrag kennen.')}
 </div></details>
 <div data-hv-fout></div>
 <p><button class="knop" type="submit">Controleer deze cliënt</button></p>
@@ -104,7 +106,7 @@ ${janee('langdurig_laag_inkomen', 'Is het inkomen al 3 jaar of langer laag?', 'D
 <label for="pro-invoer" class="label">Of plak je lijst hier, met de kolomnamen bovenaan</label>
 <textarea id="pro-invoer" spellcheck="false" placeholder="clientnr;inkomen;huurt;kale_huur …"></textarea>
 <p><button type="button" class="knop-licht" id="pro-controleer">Controleer de geplakte lijst</button></p>
-<details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Je hoeft niet alles te vullen. Met alleen <code>clientnr</code>, <code>inkomen</code>, <code>huurt</code> en <code>kale_huur</code> krijg je al een uitkomst. Andere kolommen slaan we over. Een naam die erop lijkt mag ook, zoals ‘Dossiernummer’ of ‘Verzamelinkomen’.</p>${tabel(['Kolom', 'Wat vul je in?'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>
+<details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Je hoeft niet alles te vullen. Met alleen <code>clientnr</code>, <code>inkomen</code>, <code>huurt</code> en <code>kale_huur</code> krijg je al een uitkomst. Weet je alleen wat er per maand netto binnenkomt? Gebruik dan <code>netto_maand</code> in plaats van <code>inkomen</code>. Reken zonder toeslagen en vakantiegeld, en tel een beslag weer mee. Andere kolommen slaan we over. Een naam die erop lijkt mag ook, zoals ‘Dossiernummer’ of ‘Verzamelinkomen’.</p>${tabel(['Kolom', 'Wat vul je in?'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>
 </div>
 <p class="privacy-noot">Alles wordt op je eigen computer berekend. Cliëntgegevens gaan niet naar ons of naar iemand anders.</p>
 </section>
@@ -144,9 +146,10 @@ ${controle()}
 <h2>Het past naast je eigen software</h2>
 <p>Je dossiersoftware houdt betalingen en verslagen bij. Deze controle doet één ding: narekenen of de toeslagen kloppen. Je hoeft niets te koppelen of over te zetten.</p>
 <ol class="kort">
-<li><strong>Maak een export</strong> uit je software, met per cliënt het inkomen, de huur en wat er nu binnenkomt. Namen zijn niet nodig.</li>
+<li><strong>Maak een export</strong> uit je software, met per cliënt het inkomen, de huur en wat er nu binnenkomt. Alleen netto bedragen? Dat kan ook. Namen zijn niet nodig.</li>
 <li><strong>Kies het bestand</strong> hierboven. Kolommen met een naam of BSN laten we meteen weg.</li>
 <li><strong>Download de actielijst</strong> en werk hem af: eerst wie geld mist of te veel krijgt.</li>
+<li><strong>Bewaar de controle</strong> bij je dossiers. Kies dat bestand de volgende keer, dan zie je meteen wat is opgelost, wat nieuw is en wat nog open staat.</li>
 </ol>
 
 <h2>Vier vaste momenten per jaar</h2>
@@ -173,7 +176,7 @@ ${['januari', 'juni', 'november', 'december'].map((m) => controlemomenten(new Da
 <li><strong>Toeslagen horen bij bewind.</strong> De Rechtspraak noemt het een taak van de bewindvoerder om toeslagen aan te vragen als iemand er recht op heeft. Wie dat vergeet, kan de schade moeten vergoeden. <a href="/bewindvoerder-toeslagen/">Lees wat een bewindvoerder moet regelen</a>.</li>
 <li><strong>Veel geld blijft liggen.</strong> Van de mensen met recht op zorgtoeslag vroeg ongeveer 12% die niet aan. Bij huurtoeslag was dat 11% en bij kindgebonden budget 8%. <a href="${RO}" rel="noopener">Bron: Rijksoverheid, over 2021</a>.</li>
 <li><strong>Een wijziging moet snel worden doorgegeven.</strong> Dat moet binnen 4 weken. Gebeurt het niet, dan loopt het te hoge voorschot door en moet je cliënt terugbetalen. <a href="${BD}" rel="noopener">Bron: Belastingdienst</a>.</li>
-<li><strong>Je kunt laten zien wat je hebt gecontroleerd.</strong> De notitie bevat de datum, wat je hebt ingevuld, de uitkomst en de actie.</li>
+<li><strong>Je kunt laten zien wat je hebt gecontroleerd.</strong> De notitie bevat de datum, wat je hebt ingevuld, de uitkomst en de actie. Van een hele lijst druk je een verslag af met alle cliënten, ook die in orde zijn. Handig vlak voor je rekening en verantwoording.</li>
 </ul>
 
 ${uitlegVideo('pro')}
@@ -191,6 +194,7 @@ ${uitlegVideo('pro')}
 <ul>
 <li>De berekening gebeurt in je eigen browser. We krijgen niets te zien van wat je invult.</li>
 <li>Sluit je de pagina, dan is alles weg. Kopieer of download dus eerst je notitie of lijst.</li>
+<li>Een bewaarde controle staat alleen op je eigen computer. Er staan cliëntnummers en bedragen in: bewaar het bestand dus net zo veilig als je dossiers.</li>
 <li>Gebruik een cliëntnummer en geen naam. Kolommen met namen of een burgerservicenummer (BSN) slaan we over.</li>
 </ul>
 
@@ -205,6 +209,8 @@ ${aanmelden()}`,
     ['Kost dit iets?', 'Nee. Je hebt geen account of abonnement nodig.'],
     ['Vervangt dit mijn software voor bewindvoering?', 'Nee. Je dossiers, betalingen en de rekening en verantwoording blijven in je eigen software. Hier reken je alleen na of de toeslagen kloppen.'],
     ['Kan ik een Excel-bestand gebruiken?', 'Ja, een .xlsx- of CSV-bestand. Je computer leest het zelf, er wordt niets verstuurd. Staat er boven de kolomnamen nog een titel, dan slaan we die over.'],
+    ['Ik heb alleen het netto inkomen. Kan dat?', 'Ja. Vul het netto bedrag per maand in, zonder toeslagen en vakantiegeld. We rekenen dan met het laagste en het hoogste bruto inkomen dat erbij kan horen. Je ziet wat zeker is, en bij wie je het bruto inkomen nog moet opzoeken.'],
+    ['Hoe zie ik wat er is veranderd sinds de vorige keer?', 'Klik na de controle op ‘Bewaar deze controle’. De volgende keer kies je dat bestand bij ‘Vergelijk met de vorige keer’. Gebruik in beide lijsten hetzelfde cliëntnummer.'],
     ['Waarom staat dit op ToeslagBuddy?', 'Mensen die een toeslag missen of moeten terugbetalen, hebben vaak een hulpverlener. Met deze controle help je jouw cliënten met dezelfde rekenregels als de rest van de website.'],
     ['Welke toeslagen controleer je?', 'Zorgtoeslag, huurtoeslag en kindgebonden budget. Je krijgt ook een seintje over kinderbijslag, vermogen vlak onder de grens, kinderen die 18 worden en regelingen van de gemeente.'],
     ['Hoe nauwkeurig is de controle?', `We rekenen met de officiële bedragen van ${NIEUW}.${KGB_JAAR < NIEUW ? ` De bedragen van kindgebonden budget voor ${NIEUW} zijn nog niet bekend, daarom rekenen we daar met ${KGB_JAAR}.` : ''} Het is een indicatie: Dienst Toeslagen beslist.`],

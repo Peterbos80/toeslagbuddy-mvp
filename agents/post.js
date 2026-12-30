@@ -10,7 +10,7 @@ import { q, j, maakOpslag } from './opslag.js';
 import { domein } from './kern.js';
 import { gegevens, verzender, lezer } from './postvak.js';
 import { nieuwsbericht } from './nieuwsbericht.js';
-import { zoekRedactie } from './uitnodiging.js';
+import { leesRedactie, zoekRedactie } from './uitnodiging.js';
 import { metSlot, nieuwDeel, reactie, soortVan } from './antwoord.js';
 
 const lees = (pad) => JSON.parse(readFileSync(new URL(`../${pad}`, import.meta.url), 'utf8'));
@@ -23,10 +23,17 @@ export function kantoortijd(nu) {
   return !['Sat', 'Sun'].includes(d.weekday) && uur >= 8 && uur < 17 && !['01-01', '25-12', '26-12', '27-04'].includes(`${d.day}-${d.month}`);
 }
 
+/** Zou dit bewijs vandaag nog steeds dit adres opleveren? */
+export const bewijsKlopt = (c) => leesRedactie(c.bewijs || '', c.bewijs_url || 'https://x.invalid')?.adres === c.adres;
+
 /** Zet de openbare lijst in de database en leest per keer een deel van de websites opnieuw. */
 export async function zoeken({ opslag, haal, media = MEDIA.media, max = 40 }) {
   const rijen = media.map((m) => ({ sleutel: domein(m.website), naam: m.naam, website: m.website }));
   await opslag.sql(`insert into agents.contacten (sleutel, naam, website) select sleutel, naam, website from jsonb_to_recordset(${j(rijen)}) as x(sleutel text, naam text, website text) on conflict (sleutel) do nothing`);
+  // Het bewaarde bewijs moet ook aan de regels van nu voldoen. Zo niet: adres weg en de website meteen opnieuw lezen.
+  const oud = await opslag.sql(`select id, adres, bewijs, bewijs_url from agents.contacten where adres is not null and status in ('klaar', 'benaderd')`);
+  const fout = oud.filter((c) => !bewijsKlopt(c)).map((c) => Number(c.id));
+  if (fout.length) await opslag.sql(`update agents.contacten set adres = null, bewijs = null, bewijs_url = null, gezien = null, bekeken = null, status = case when status = 'klaar' then 'zoeken' else status end where id in (${fout.join(', ')})`);
   const lijst = await opslag.sql(`select id, website from agents.contacten where status in ('zoeken', 'klaar', 'benaderd', 'antwoord') and (bekeken is null or bekeken < now() - interval '30 days') order by bekeken nulls first, id limit ${Number(max)}`);
   let i = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
@@ -203,7 +210,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const open = await antwoorden({ opslag, mails: await ophalen(await client()), post, van: g.adres });
       await zoeken({ opslag, haal });
       if (new Date().getUTCDate() === 1) await opruimen(await client()).catch(() => {});
-      const mag = lees('data/agents/post.json').versturen === true && kantoortijd(new Date());
+      const plan = lees('data/agents/post.json');
+      const mag = plan.versturen === true && new Date().toISOString().slice(0, 10) >= (plan.vanaf || '') && kantoortijd(new Date());
       const r = mag ? await versturen({ opslag, post, van: g.adres }) : { goed: 0, fout: null };
       await opslag.log('verkoop', `Post: ${r.goed} nieuwsberichten verstuurd, ${open} antwoorden wachten op de werksessie.${r.fout ? ' Versturen lukte even niet.' : ''}`, { niveau: r.fout ? 'let-op' : 'info' });
       console.log(`✓ Post: gelezen${mag ? ' en verstuurd wat mocht' : ', er gaat nu niets uit'}`);

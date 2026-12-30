@@ -1,5 +1,7 @@
 # Hulpverleners: wat wil deze markt, en hoe toetsen we dat?
 
+> Het actuele plan met stopregels staat in [pro-validatieplan.md](pro-validatieplan.md).
+
 Bijgewerkt op 24 december 2026. Dit vervangt het oude draaiboek met koude mails en € 99 per maand.
 
 ## Wat willen bewindvoerders, budgetcoaches en schuldhulpverleners?

@@ -76,6 +76,8 @@ const VRAAGT = /\b(nieuws ?tips?|tips?|tip ons|tippen|persberichten?|nieuws (doo
 const STUUR = /\b(mail(en)?|e-?mail|stuur|sturen|insturen|aanleveren|geef|meld(en)?|via|naar|laat (het )?(ons )?weten|neem contact|tip (ons|de redactie))\b/i;
 const GEEN_PERS = /\bgeen (persberichten|ongevraagde)\b|\bpersberichten? (worden|wordt|nemen we|plaatsen we) niet\b/i;
 
+const NIET_HIER = /\b(niet|geen|nooit)\b[^.!?:]{0,40}\b(pers|nieuws|tips?\b|redacti|insturen)/i;
+
 /** Adres met de letterlijke uitnodiging eromheen, of null. Een algemeen adres zonder die uitnodiging telt niet. */
 export function leesRedactie(html, url) {
   const t = tekst(html), eigen = domein(url).split('.').slice(-2).join('.');
@@ -84,7 +86,15 @@ export function leesRedactie(html, url) {
   for (const m of t.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
     const adres = m[0].toLowerCase().replace(/\.$/, '');
     if (!REDACTIE.test(adres) || !adres.endsWith(eigen)) continue;
-    const vak = t.slice(Math.max(0, m.index - 170), m.index + m[0].length + 90);
+    // Alleen de tekst die bij dít adres hoort: een uitnodiging die bij een ander adres staat, telt niet mee
+    let voor = t.slice(Math.max(0, m.index - 170), m.index);
+    for (const a of voor.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
+      const rest = voor.slice(voor.lastIndexOf(a[0]) + a[0].length);
+      if (a[0].toLowerCase() !== adres && !/^[\s\])]*(of|en|\/|,)?\s*$/i.test(rest)) voor = rest; // 'mail a@… of b@…' hoort wel bij elkaar
+    }
+    const na = t.slice(m.index + m[0].length, m.index + m[0].length + 90);
+    const vak = voor + m[0] + na;
+    if (NIET_HIER.test(voor.slice(-110)) || NIET_HIER.test(na.slice(0, 50))) continue; // 'Directie (niet voor persberichten): info@…'
     if (!VRAAGT.test(vak) || !STUUR.test(vak)) continue;
     // Een redactie- of tipadres gaat voor het algemene adres
     const punten = /^(info|studio)/.test(adres) ? 1 : 2;

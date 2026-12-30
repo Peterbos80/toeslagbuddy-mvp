@@ -31,7 +31,7 @@ test('meten: elk onderdeel van het meetplan heeft een meting', () => {
     'BriefBuddy begonnen': "tel('briefbuddy-stap-begonnen')", 'brief uitgelegd': 'tel(`briefbuddy-${laatste.afzender', 'brief gemaakt': "tel('brief-gemaakt'",
     'Mijn Buddy gebruikt': "meet('begonnen')", 'terug in Mijn Buddy': "meet('terug')", 'terug in de Radar': "een('radar-terug')",
     'vergelijker geopend': 'vergelijker-${', 'partnerlink': 'partner-${', 'aanvraag van een organisatie': 'formulier-${form.dataset.formulier',
-    'hulpverlener controleert een lijst': "'hulpverleners-lijst')", 'hulpverlener controleert één cliënt': "tel('hulpverleners-een')", 'actielijst gedownload': "tel('hulpverleners-actielijst')",
+    'hulpverlener controleert een lijst': "'hulpverleners-lijst')", 'hulpverlener controleert één cliënt': "tel('hulpverleners-een')", 'actielijst gedownload': "tel('hulpverleners-actielijst')", 'hulpverlener bewaart een controle': "tel('hulpverleners-bewaard')", 'hulpverlener doet een tweede ronde': "tel('hulpverleners-ronde')",
   })) assert.ok(alles.includes(naam), `${wat}: ${naam}`);
 });
 

@@ -1,5 +1,7 @@
 # Model pre-DPIA voor kantoren die ToeslagBuddy Pro gebruiken
 
+> **Bijgewerkt op 30 december 2026:** er zijn nu geen accounts voor kantoren. Er gaat dus ook geen telling per organisatie naar de server, en de factsheet `/pro/beveiliging/` bestaat niet meer. Zie [pro-privacy-security.md](pro-privacy-security.md).
+
 *Versie 29-09-2026. Een model dat een bewindvoerderskantoor, budgetcoach of schuldhulporganisatie kan hergebruiken voor de eigen DPIA (art. 35 AVG). Het kantoor is verwerkingsverantwoordelijke voor de cliëntgegevens en blijft verantwoordelijk voor de eigen beoordeling. ToeslagBuddy werkt mee (vragen beantwoorden, documenten leveren). Geen juridisch advies.*
 
 **Hoe te gebruiken:** vul de cursieve delen in, schrap wat niet past, laat het beoordelen door je privacyfunctionaris.

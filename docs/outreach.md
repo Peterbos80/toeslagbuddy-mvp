@@ -4,6 +4,11 @@
 > toestemming, ook aan organisaties (Telecommunicatiewet artikel 11.7, toezicht: ACM). De agents mailen
 > daarom alleen wie zelf iets heeft aangevraagd, hoogstens drie keer en met een afmeldlink.
 
+> **De uitzondering die we wel gebruiken** (vanaf 4 januari 2027): een redactie die op haar eigen website om nieuws of
+> tips vraagt en daar een adres bij zet, krijgt één nieuwsbericht met cijfers over de eigen regio. Dat doet de saleshunter
+> zelf, met het bewijs erbij, hoogstens tien per dag. Zie *Zelf berichten sturen* in [agents.md](agents.md). Een adres waar
+> iets anders bij staat, zoals 'niet voor persberichten', telt niet.
+
 Dit hoeft niet: de site trekt organisaties zelf aan via `/voor-organisaties/`, `/widget/` en `/hulpverleners/`.
 Wil je het toch versnellen, dan is dit wat mag en werkt:
 

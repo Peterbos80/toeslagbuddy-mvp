@@ -11,6 +11,8 @@ We tellen vaste namen, nooit wat iemand invult.
 | Demo bekeken | `hulpverleners-voorbeeld` | nieuw, werkt na publicatie |
 | Controle gebruikt | `hulpverleners-een`, `hulpverleners-lijst` | nieuw, werkt na publicatie |
 | Actielijst gedownload | `hulpverleners-actielijst` | nieuw, werkt na publicatie |
+| Controle bewaard | `hulpverleners-bewaard` | nieuw, werkt na publicatie |
+| Tweede ronde: vergeleken met de vorige keer | `hulpverleners-ronde` | nieuw, werkt na publicatie; het belangrijkste cijfer voor Pro |
 | Pilotaanvragen | formulier `pilot`, telt als `formulier-pilot` | meet al |
 | Meedoen en klant worden | fase van de aanvraag in de verkoopagent | meet al |
 | Gecontroleerde cliënten | alleen als klasse in het evaluatieformulier | nieuw; bewust niet automatisch geteld |

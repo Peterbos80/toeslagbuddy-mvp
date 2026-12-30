@@ -1,5 +1,7 @@
 # Pro, berichten en beheer live zetten (stappenplan)
 
+> **Let op:** de schermen `/pro/aanmelden/`, `/pro/inloggen/` en `/pro/app/` zijn op 24 december 2026 van de site gehaald. De database en de tests bestaan nog. Zie de [audit](pro-audit.md). De stappen over berichten, Brevo en beheer gelden nog wel.
+
 Dit stappenplan zet alles live wat in de code klaarstaat:
 - **Pro** (`/pro/aanmelden/`, `/pro/inloggen/`, `/pro/app/`): inloggen met een code per e-mail, een organisatie met een proef van 7 dagen, team (uitnodigingslinks), rapportage, gegevens downloaden en account verwijderen;
 - **berichten**: de formulieren op de site komen via de database en Brevo in je privé-mailbox;
