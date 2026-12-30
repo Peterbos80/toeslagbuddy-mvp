@@ -593,6 +593,7 @@ a.mo-tegel:hover { border-color: var(--merk); }
 .mo-erbij { background: var(--merk-licht); border-color: color-mix(in srgb, var(--merk) 25%, transparent); }
 .mo-erbij .mo-label { background: var(--vlak); color: var(--merk-donker); }
 .mo-actie { margin-top: auto; font-weight: 800; color: var(--merk-donker); }
+a.mo-actie { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Zijbalk: kosten omlaag, en meescrollen op desktop (geen lege kolom) */
 aside.zij .blok-omlaag p { margin: 0 0 12px; }

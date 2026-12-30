@@ -221,7 +221,7 @@ test('Helder: openen, een vraag stellen, Escape; de focus gaat terug naar waar j
 
 test('de knop van Helder ligt op de telefoon nooit over een vraag, veld, knop of antwoord', async () => {
   const mis = [];
-  for (const width of [320, 360, 390]) {
+  await Promise.all([320, 360, 390].map(async (width) => {
     const ctx = await ctxVoor({ viewport: { width, height: 740 } });
     const p = await open(ctx, `${s.basis}/`, fouten);
     for (const pad of ROUTES.filter((r) => r !== '/vraag/')) {
@@ -249,7 +249,7 @@ test('de knop van Helder ligt op de telefoon nooit over een vraag, veld, knop of
       }
     }
     await ctx.close();
-  }
+  }));
   assert.deepEqual(mis, []);
 });
 
@@ -298,6 +298,26 @@ test('minder beweging: geen vloeiend scrollen vanuit de code', async () => {
   await p.locator('.chat-paneel .hb-gesprek > *').first().waitFor();
   await p.waitForTimeout(400);
   assert.deepEqual(await p.evaluate(() => [window.tbVloeiend, getComputedStyle(document.documentElement).scrollBehavior]), [0, 'auto']);
+  await ctx.close();
+});
+
+test('koppen lopen door tot in de uitslag, zonder een niveau over te slaan', async () => {
+  const ctx = await ctxVoor();
+  const p = await open(ctx, `${s.basis}/huurtoeslag-berekenen/`, fouten);
+  const volgorde = async (naam) => { await p.addScriptTag({ content: axeBron }); assert.deepEqual(await p.evaluate(async () => { document.querySelectorAll('main details').forEach((d) => { d.open = true; }); return (await window.axe.run(document, { runOnly: ['heading-order', 'page-has-heading-one', 'empty-heading'] })).violations.map((v) => `${v.id} ${v.nodes[0].target}`); }), [], naam); };
+  await p.fill('[name=kaleHuur]', '680'); await p.fill('[name=inkomen]', '24000');
+  await p.click('form[data-calc] [type=submit]');
+  await p.locator('[data-result] .resultaat').first().waitFor();
+  await volgorde('huurtoeslag');
+  assert.ok(await p.locator('[data-result] a.mo-actie').evaluateAll((l) => l.every((e) => e.getBoundingClientRect().height >= 43.5)));
+  await p.goto(`${s.basis}/brief-maken/?wat=klopt&brief=terugbetalen`);
+  await p.locator('.bm-advies h3').first().waitFor();
+  await volgorde('brief maken');
+  await p.goto(`${s.basis}/toeslagenradar/`);
+  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  for (let i = 0; i < 6; i++) await p.click('[data-verder]');
+  await p.locator('.rd-uitslag').waitFor();
+  await volgorde('uitslag van de Radar');
   await ctx.close();
 });
 

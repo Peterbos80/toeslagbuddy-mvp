@@ -335,6 +335,8 @@ const VIDEO_OP = { '/zzp-toeslagen/': 'zzp', '/zorgtoeslag-berekenen/': 'zorgtoe
 const vertrouwenHtml = (page, S) => (page.calc ? `<ul class="vertrouwen" aria-label="${S.vertrouwenLabel}">
 ${S.vertrouwen(['zorgtoeslag', 'huurtoeslag', 'kinderopvangtoeslag', ...(KGB_JAAR === NIEUWSTE_JAAR ? ['kindgebondenBudget'] : [])].includes(page.calc) ? NIEUWSTE_JAAR : NIEUWSTE_JAAR > params.JAAR ? `${params.JAAR} ${page.taal === 'en' ? 'and' : 'en'} ${NIEUWSTE_JAAR}` : params.JAAR).map((v) => `<li>${v}</li>`).join('')}
 </ul>${page.score ? scoreRegel(page.score, config.reviews.minimum) : ''}` : '');
+// De uitslag begint met een h3: zonder kop erboven springt een schermlezer van h1 naar h3
+const kopBijRekenhulp = (html, kop) => (html.includes('<h2') ? html : `<h2 class="skip">${kop}</h2>\n${html}`);
 const voorlees = (S) => `<button type="button" class="voorlees" hidden aria-pressed="false" data-stop="${S.stopLezen}">${S.leesVoor}</button>`;
 // Situaties die al een foto hebben, staan niet nog een keer als knopje
 const snelHtml = (S) => `<nav class="snel" aria-label="${S.snelLabel}"><span>${S.snelKies}</span> ${S.snel.filter(([u]) => !FOTOS.some((f) => f.start?.[1] === u)).map(([u, n]) => `<a href="${u}">${n}</a>`).join(' ')}</nav>`;
@@ -382,7 +384,7 @@ ${home && page.taal === 'nl' ? `${zoWerktHet(S.snelcheck)}${fotoRij(snelHtml(S))
 <div class="raster${page.zonderZij ? ' raster-breed' : ''}${home && page.zonderZij ? ' raster-thuis' : ''}">
 <div class="inhoud">
 ${home ? `<div class="check-band"><h2>${S.checkKop}</h2><p>${S.checkTekst}</p>` : ''}
-${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${forms[page.calc](page.taal)}\n</section>` : ''}
+${page.calc ? `<section class="rekenkaart" id="${page.anker || 'rekenhulp'}" aria-label="${S.rekenhulp}">\n<noscript><p class="geen-js">${S.geenJs}</p></noscript>\n${kopBijRekenhulp(forms[page.calc](page.taal), S.rekenhulp)}\n</section>` : ''}
 ${home ? '</div>' : ''}
 ${home ? '<div class="hero-buddy buddy-los" data-intro></div>' : ''}
 ${advertentie('slotInhoud', page)}
