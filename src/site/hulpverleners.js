@@ -6,12 +6,13 @@
 // cliënt is de gewone route, een hele lijst uit Excel de tweede.
 // Onderbouwing: docs/validatie-bewindvoerders.md.
 import { KGB_JAAR } from '../calc/params-officieel.js';
-import { icoon, formulier, uitlegVideo } from './layout.js';
+import { esc, icoon, formulier, uitlegVideo } from './layout.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN, checkClient, oordeel, controlemomenten } from '../calc/pro.js';
 import { REKENJAREN, euro } from '../calc/toeslagen.js';
 import { GRATIS_TEKST, PLANNEN, PLANVRAAG, PRIJS } from '../../agents/prijzen.js';
 import { aanvraagTot } from '../calc/jaarstrook.js';
+import { DELEN, TITEL, VERSIE } from '../calc/overeenkomst.js';
 
 const NIEUW = REKENJAREN[0];
 
@@ -160,7 +161,7 @@ ${controle()}
 <li><strong>Eén bord met acties.</strong> Van gevonden en aangevraagd tot toegekend of bezwaar.</li>
 <li><strong>Taken met een datum.</strong> Zo weet iedereen wie wat doet, en wanneer.</li>
 </ul>
-<p><a class="knop" href="/crm/" data-ev="start-crm">Bekijk het CRM</a></p>
+<p><a class="knop" href="/crm/" data-ev="start-crm-demo">Bekijk het CRM</a></p>
 <p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#prijs">Bekijk de prijs</a>.</p>
 
 <h2>Vier vaste momenten per jaar</h2>
@@ -213,8 +214,8 @@ ${uitlegVideo('pro')}
 <p>Je betaalt niet per collega en niet per dossier. Werk je met tien mensen? Dan blijft de prijs gelijk.</p>
 <ul class="hv-prijzen">
 <li><h3>Controle</h3><p class="hv-prijs"><strong>Gratis</strong></p><p>Eén cliënt of je hele lijst nakijken op deze pagina. Zonder account.</p><p><a class="knop-licht" href="#check">Begin met controleren</a></p></li>
-<li><h3>CRM klein</h3><p class="hv-prijs"><strong>€ ${PRIJS.klein}</strong> per maand</p><p>Tot ${PRIJS.tot} cliënten. Al je collega’s erbij.</p><p><a class="knop-licht" href="#pilot">Begin gratis</a></p></li>
-<li class="hv-beste"><h3>CRM heel kantoor</h3><p class="hv-prijs"><strong>€ ${PRIJS.kantoor}</strong> per maand</p><p>Zoveel cliënten als je wilt. Al je collega’s erbij.</p><p><a class="knop" href="#pilot">Begin gratis</a></p></li>
+<li><h3>CRM klein</h3><p class="hv-prijs"><strong>€ ${PRIJS.klein}</strong> per maand</p><p>Tot ${PRIJS.tot} cliënten. Al je collega’s erbij.</p><p><a class="knop-licht" href="/crm/kantoor/" data-ev="start-crm">Begin gratis</a></p></li>
+<li class="hv-beste"><h3>CRM heel kantoor</h3><p class="hv-prijs"><strong>€ ${PRIJS.kantoor}</strong> per maand</p><p>Zoveel cliënten als je wilt. Al je collega’s erbij.</p><p><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Begin gratis</a></p></li>
 </ul>
 <ul>
 <li><strong>De eerste maand is gratis.</strong> Zeg je daarna niets, dan stopt het vanzelf. Je betaalt alleen als je zelf ja zegt.</li>
@@ -223,13 +224,21 @@ ${uitlegVideo('pro')}
 </ul>
 
 <h2 id="pilot">Begin gratis met je kantoor</h2>
-<p>Laat je gegevens achter. Kies je het CRM? Dan krijg je eerst een verwerkersovereenkomst om te tekenen, want je zet er gegevens van cliënten in. Daarna zetten we de omgeving van jouw kantoor klaar en krijg je bericht. Stuur nu nog geen gegevens van cliënten mee.</p>
-<p>Wil je alleen de gratis controle testen met je team en meedenken? <a href="/hulpverleners/pilot/">Bekijk hoe de pilot van vier weken gaat</a>.</p>
+<ol class="kort">
+<li><strong>Maak een account.</strong> Je krijgt een code per e-mail. Daarna koppel je een app op je telefoon, zodat niemand anders erin kan.</li>
+<li><strong>Teken de overeenkomst.</strong> Dat gaat online. Je kunt hem <a href="/hulpverleners/overeenkomst/">eerst rustig lezen</a>.</li>
+<li><strong>Zet je cliënten erin.</strong> Lees je lijst uit Excel in. Je ziet meteen wie een toeslag mist.</li>
+</ol>
+<p class="bh-acties"><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Maak je kantoor aan</a> <a class="knop-licht" href="/crm/" data-ev="start-crm-demo">Bekijk eerst de demo</a></p>
+
+<h2 id="vraag">Liever eerst overleggen?</h2>
+<p>Stel je vraag of meld je team aan voor de gratis controle. Je krijgt antwoord per e-mail. Stuur geen gegevens van cliënten mee. Wil je vier weken testen en meedenken? <a href="/hulpverleners/pilot/">Bekijk hoe de pilot gaat</a>.</p>
 ${aanmelden()}`,
   faq: [
     ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],
     ['Kost dit iets?', `De controle is gratis en zonder account. Het CRM kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor je hele kantoor. De eerste maand is gratis.`],
     ['Betaal ik per collega?', 'Nee. Al je collega’s werken mee voor dezelfde prijs.'],
+    ['Heb ik een verwerkersovereenkomst nodig?', 'Voor de controle op deze pagina niet: die draait in je eigen browser. Voor het CRM wel, want daar bewaar je gegevens van cliënten. Je tekent hem online als je een account maakt.'],
     ['Loopt het CRM na de gratis maand vanzelf door?', 'Nee. Zeg je niets, dan stopt het en betaal je niets. Je kunt je gegevens eerst downloaden.'],
     ['Vervangt dit mijn software voor bewindvoering?', 'Nee. Je dossiers, betalingen en de rekening en verantwoording blijven in je eigen software. Hier reken je na of de toeslagen kloppen. In het CRM houd je bij wat er met die toeslagen gebeurt.'],
     ['Kan ik een Excel-bestand gebruiken?', 'Ja, een .xlsx- of CSV-bestand. Je computer leest het zelf, er wordt niets verstuurd. Staat er boven de kolomnamen nog een titel, dan slaan we die over.'],
@@ -304,6 +313,27 @@ export const bewindvoerderPagina = {
     ['Hoe log ik als bewindvoerder in op Mijn toeslagen?', 'Kies ‘Inloggen voor iemand anders’. Bewindvoerders voor familie gebruiken hun eigen DigiD, bewindvoerders voor hun werk gebruiken eHerkenning.'],
     ['Geldt dit ook als ik mentor ben?', 'Een mentor beslist over zorg en verzorging, niet over geld. Heeft iemand een mentor en een bewindvoerder? Dan regelt de bewindvoerder de toeslagen.'],
   ],
+};
+
+// De verwerkersovereenkomst, openbaar te lezen voor je een account maakt. Zelfde tekst als in het CRM en in het beheer.
+export const overeenkomstPagina = {
+  slug: '/hulpverleners/overeenkomst/',
+  sectie: 'pro',
+  kort: 'Overeenkomst CRM',
+  afgeschermd: true,
+  zonderZij: true,
+  title: 'Verwerkersovereenkomst voor het CRM van ToeslagBuddy',
+  description: 'Lees vooraf wat we afspreken over de gegevens van je cliënten in het CRM. In gewone taal, volgens artikel 28 van de AVG. Je tekent online.',
+  h1: 'De overeenkomst voor je CRM',
+  intro: 'Zet je gegevens van cliënten in het CRM? Dan maken we hier afspraken over. Je leest hem hier en tekent hem online als je een account maakt.',
+  body: () => `
+<p><strong>Kort gezegd:</strong> de gegevens blijven van jou. Ze gaan versleuteld naar de server en wij kunnen ze niet lezen. Je kunt altijd stoppen, alles downloaden en alles wissen.</p>
+<p class="bh-acties"><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Maak je kantoor aan</a> <a class="knop-licht" href="/crm/" data-ev="start-crm-demo">Bekijk eerst de demo</a></p>
+<h2>${TITEL}</h2>
+<p class="subtiel">Versie ${VERSIE}</p>
+${DELEN.map(([kop, alineas]) => `<h3>${esc(kop)}</h3>\n${alineas.map((t) => `<p>${esc(t)}</p>`).join('\n')}`).join('\n')}
+<h2>Vragen over de overeenkomst?</h2>
+<p>Mail naar <a href="mailto:info@toeslagbuddy.nl">info@toeslagbuddy.nl</a>. Lees ook hoe we met <a href="/privacy/">privacy</a> omgaan, of ga terug naar <a href="/hulpverleners/">de pagina voor hulpverleners</a>.</p>`,
 };
 
 // De pilot in vier weken. Zelfde afspraken als in docs/TOESLAGBUDDY_B2B_PLAN.md

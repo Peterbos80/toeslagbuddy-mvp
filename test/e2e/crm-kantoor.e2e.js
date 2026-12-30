@@ -4,6 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { axeBron, start } from './helpers.js';
 import { nieuweDb } from '../db/helpers.js';
+import { VERSIE, tekst } from '../../src/calc/overeenkomst.js';
 
 let s, db, baas; const fouten = [], buiten = [], namen = new Map();
 const WW = 'vier rode fietsen buiten', CLIENT = 'Zonneveld';
@@ -61,10 +62,13 @@ test('nieuw kantoor: account, tweede stap, wachten op de overeenkomst, inrichten
   await p.fill('#code', '123456'); await klik(p, 'Verder');
   await kop(p, 'Zet de tweede stap aan'); await axe(p, 'tweede stap'); await p.fill('#app', '654321'); await klik(p, 'Aanzetten');
   await kop(p, 'Hoe heet je kantoor?'); await p.fill('#kantoor', 'Bewind Voorbeeld'); await klik(p, 'Kantoor aanmaken');
+  // Zolang de eigenaar van ToeslagBuddy niet tekende: wachten. Daarna tekent het kantoor zelf.
   await kop(p, 'Nog één stap: de overeenkomst'); await axe(p, 'wachten'); assert.match(await p.locator('main').innerText(), /eigenaar@kantoor\.nl/);
-  await klik(p, 'Kijk of het al kan'); await kop(p, 'Nog één stap: de overeenkomst');
-  const [org] = await db.sql(`select id from public.organisaties where naam = 'Bewind Voorbeeld'`); await db.rpc(baas, 'beheer_overeenkomst', { org: org.id, getekend: true });
-  await klik(p, 'Kijk of het al kan'); await kop(p, 'Kies een kantoorwachtwoord'); await axe(p, 'inrichten');
+  await db.rpc(baas, 'beheer_overeenkomst_tekenen', { p_versie: VERSIE, p_tekst: tekst(), p_naam: 'Peter Bos' });
+  await klik(p, 'Kijk of het al kan'); await kop(p, 'Lees en teken de overeenkomst'); await axe(p, 'tekenen');
+  assert.match(await p.locator('[data-overeenkomst]').innerText(), /8\. Als er iets misgaat[\s\S]*Supabase/); assert.equal(await p.inputValue('#kantoornaam'), 'Bewind Voorbeeld');
+  await p.fill('#naam', 'Anna Voorbeeld'); await p.fill('#functie', 'eigenaar'); await klik(p, 'Ik teken namens mijn kantoor'); await p.getByRole('alert').filter({ hasText: 'vinkje' }).waitFor();
+  await p.getByRole('checkbox').check(); await klik(p, 'Ik teken namens mijn kantoor'); await kop(p, 'Kies een kantoorwachtwoord'); await axe(p, 'inrichten');
   await p.fill('#nieuw', 'kort'); await p.fill('#nogmaals', 'kort'); await klik(p, 'Op slot zetten'); await p.getByRole('alert').filter({ hasText: '14 tekens' }).waitFor();
   await p.fill('#nieuw', WW); await p.fill('#nogmaals', WW); await klik(p, 'Op slot zetten'); await kop(p, 'Bewaar je herstelcode'); await axe(p, 'herstelcode');
   const code = await p.locator('[data-herstelcode]').innerText(); assert.match(code, /^([A-Z2-9]{4}-){5}[A-Z2-9]{4}$/);
@@ -83,8 +87,9 @@ test('ander apparaat: wachtwoord nodig, gegevens terug, collega uitnodigen, same
   await kop(p, 'Open Bewind Voorbeeld'); await p.fill('#slot', 'fout wachtwoord hier'); await klik(p, 'Openen'); await p.getByRole('alert').filter({ hasText: 'klopt niet' }).waitFor(); await axe(p, 'openen');
   await p.fill('#slot', WW); await klik(p, 'Openen'); await p.getByRole('button', { name: 'Mijn account' }).click(); await p.getByText('Kantoor beheren').click();
   await kop(p, 'Bewind Voorbeeld'); assert.match(await p.locator('[data-beheren]').innerText(), /Gratis tot en met/); await axe(p, 'beheren');
-  await p.fill('#collega', 'collega@kantoor.nl'); await klik(p, 'Maak een uitnodiging'); const link = await p.locator('[data-uitnodiging]').innerText(); assert.match(link, /\/crm\/kantoor\/\?uitnodiging=[0-9a-f]{64}$/);
+  await p.fill('#collega', 'collega@kantoor.nl'); await klik(p, 'Nodig uit'); await p.getByText('collega@kantoor.nl krijgt zo een mail').waitFor(); const link = await p.locator('[data-uitnodiging]').innerText(); assert.match(link, /\/crm\/kantoor\/\?uitnodiging=[0-9a-f]{64}$/);
   const [bestand] = await Promise.all([p.waitForEvent('download'), klik(p, 'Download alles')]); const { readFile } = await import('node:fs/promises'); assert.ok((await readFile(await bestand.path(), 'utf8')).includes(CLIENT));
+  const [ov] = await Promise.all([p.waitForEvent('download'), klik(p, 'Download de overeenkomst')]); assert.match(await readFile(await ov.path(), 'utf8'), /Door: Anna Voorbeeld, eigenaar[\s\S]*Namens ToeslagBuddy: Peter Bos/);
   await klik(p, 'Bekijk het logboek'); await p.getByText('richtte het kantoor in').waitFor();
   // De collega, op een telefoon
   const c = await apparaat({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
@@ -98,6 +103,12 @@ test('ander apparaat: wachtwoord nodig, gegevens terug, collega uitnodigen, same
   await c.ctx.close();
   await p.getByRole('button', { name: 'Mijn account' }).click(); await p.getByText('Kantoor beheren').click(); await klik(p, 'Weghalen'); await p.getByText('collega@kantoor.nl').waitFor({ state: 'detached' });
   await ctx.close();
+});
+
+test('uitgenodigde collega zonder link: eigen e-mailadres is genoeg', async () => {
+  const eigenaar = namen.get('eigenaar@kantoor.nl'); await db.rpc({ ...eigenaar, aal: 'aal2' }, 'crm_uitnodigen', { p_email: 'tweede@kantoor.nl' });
+  const { ctx, p } = await apparaat({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
+  await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'tweede@kantoor.nl'); await kop(p, 'Werk mee bij Bewind Voorbeeld'); await axe(p, 'uitgenodigd'); await klik(p, 'Meedoen'); await kop(p, 'Open Bewind Voorbeeld'); await ctx.close();
 });
 
 test('gratis maand voorbij: lezen mag, wijzigen niet, en niets lijkt opgeslagen wat dat niet is', async () => {

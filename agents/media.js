@@ -8,7 +8,8 @@ import { gemeenteIn } from '../src/calc/lokaal.js';
 
 const NAMEN = Object.keys(JSON.parse(readFileSync(new URL('../data/lokaal.json', import.meta.url), 'utf8')).gemeenten);
 // Per soort een eigen, lichte vraag: alles in één keer is te zwaar voor Wikidata
-export const SOORTEN = { omroep: 'Q15265344', krant: 'Q11032', nieuwssite: 'Q17232649', tv: 'Q1616075', radio: 'Q14350' };
+// Geen losse tv- en radiozenders: dat is vooral muziek en amusement. Om dezelfde reden telt een omroep in Hilversum niet mee.
+export const SOORTEN = { omroep: 'Q15265344', krant: 'Q11032', nieuwssite: 'Q17232649' };
 export const vraag = (soort) => `SELECT DISTINCT ?i ?iLabel ?site ?plaatsLabel ?gebiedLabel WHERE {
   hint:Query hint:optimizer "None".
   ?t wdt:P279* wd:${soort}. ?i wdt:P31 ?t. ?i wdt:P17 wd:Q55. ?i wdt:P856 ?site.
@@ -29,7 +30,7 @@ export function leesMedia(antwoord, namen = NAMEN) {
     if (g && !oud.gebied.includes(g)) oud.gebied.push(g);
     uit.set(sleutel, oud);
   }
-  return [...uit.values()].filter((m) => m.gebied.length && m.gebied.length <= 60);
+  return [...uit.values()].filter((m) => m.gebied.length && m.gebied.length <= 60 && !m.gebied.includes('Hilversum') && !/^(npo|rtl|sbs|net5|veronica|kindernet|bnnvara)\b/i.test(m.naam));
 }
 
 /** Alle soorten na elkaar; lukt er één niet, dan gaan de andere gewoon door. Lukt er geen enkele, dan is het een storing. */

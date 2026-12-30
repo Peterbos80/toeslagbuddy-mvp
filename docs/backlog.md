@@ -25,10 +25,14 @@ Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek i
 
 - ◐ **Demo op `/crm/`**: het bestaande, gratis Atomic CRM met onze laag erover. Inloggen met `test` en `test`, 14 verzonnen
   cliënten, controle per cliënt, bord met acties, taken en notities. Niets wordt bewaard. Uitleg: `crm/README.md`.
-- 🔜 **Versie met eigen inlog per kantoor**: elk kantoor in een eigen afgeschermde omgeving, tweede stap bij inloggen, logboek,
-  verwijderen en exporteren. Eerst alleen met verzonnen gegevens.
+- ◐ **Versie met eigen inlog per kantoor** (`/crm/kantoor/`): elk kantoor in een eigen afgeschermde omgeving, tweede stap bij
+  inloggen, alles versleuteld in de browser, logboek, wissen en downloaden.
+- ◐ **Aanmelden zonder tussenkomst** (30 december 2026): account, overeenkomst online tekenen, collega's uitnodigen per mail,
+  een herinnering als iemand halverwege stopt, en vier mails door de gratis maand. De eigenaar tekent de standaardovereenkomst
+  één keer in `/beheer/`; tot die tijd wachten kantoren. Zie `docs/verwerkersovereenkomst-model.md`.
 - ◐ **Prijsvechter:** € 9 of € 19 per maand voor het hele kantoor, eerst één maand gratis (`agents/prijzen.js`, `docs/pro-verdienmodel.md`).
-- ⛔ **Echte cliënten erin**: pas na een ondertekende verwerkersovereenkomst per kantoor (eigenaar tekent).
+- 🔜 **Dossier per cliënt**: budgetplan, schulden, termijnen van de rechtbank, brieven, stukken, regelingen van de gemeente, en
+  bankafschriften omzetten naar de rekening en verantwoording. Het rekendeel is klaar (`src/calc/dossier.js`, `afschrift.js`, `stukken.js`).
 
 ## 30-dagenplan (vanaf 23 december 2026): commerciëler, niet groter
 

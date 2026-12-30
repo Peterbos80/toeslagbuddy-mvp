@@ -18,7 +18,7 @@ Een beveiligingsincident waarbij persoonsgegevens verloren gaan, of waarbij iema
 | Termijn | Wat |
 |---|---|
 | Direct | Indammen (stap 2) en vastleggen (stap 3) |
-| **Binnen 24 uur** na ontdekking | Getroffen **klanten (kantoren) informeren**, als hun organisatie of hun medewerkers geraakt zijn (belofte in de beveiligingsfactsheet) |
+| **Binnen 24 uur** na ontdekking | Getroffen **klanten (kantoren) informeren**, als hun organisatie of hun medewerkers geraakt zijn (belofte in de beveiligingsfactsheet). In de overeenkomst voor het CRM staat uiterlijk 48 uur; 24 uur is ons eigen doel |
 | **Binnen 72 uur** na ontdekking | **Melden bij de Autoriteit Persoonsgegevens**, tenzij het lek waarschijnlijk geen risico oplevert. Onvolledig melden mag; later aanvullen |
 | Zonder onredelijke vertraging | **Betrokkenen informeren** als het risico voor hen **hoog** is (art. 34) |
 

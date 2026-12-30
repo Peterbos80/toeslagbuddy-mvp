@@ -456,6 +456,13 @@ const FUNCTIES = {
     log(db, u.id, `beoordeling_${actie}`, null, b.id, { sterren: b.sterren });
     return FUNCTIES.beheer_beoordelingen(db);
   },
+  beheer_overeenkomst_tekst(db) { beheerder(db); return db.overeenkomst ?? null; },
+  beheer_overeenkomst_intrekken(db) { beheerder(db); db.overeenkomst = null; return null; },
+  async beheer_overeenkomst_tekenen(db, { p_versie, p_tekst, p_naam }) {
+    beheerder(db); const a = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p_tekst));
+    db.overeenkomst = { versie: p_versie, naam: p_naam, getekend: new Date().toISOString(), afdruk: [...new Uint8Array(a)].map((b) => b.toString(16).padStart(2, '0')).join('') };
+    return db.overeenkomst;
+  },
   beheer_overeenkomst(db, { org, getekend }) {
     const u = beheerder(db), o = db.organisaties.find((x) => x.id === org);
     if (!o) fout('niet_gevonden');

@@ -910,6 +910,9 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <div class="tegels" data-beheer-tegels></div>
 <h2>Controles per week</h2>
 <div data-beheer-weken></div>
+<h2>Overeenkomst voor kantoren</h2>
+<p class="subtiel">Kantoren zetten gegevens van cliënten in het CRM. Daarvoor eist de privacywet een overeenkomst. Je tekent hem één keer, daarna loopt elke aanmelding vanzelf.</p>
+<div data-beheer-overeenkomst></div>
 <h2>Organisaties</h2>
 <p class="subtiel">Verleng een proef tot een pilot van 30 dagen, of zet het abonnement op actief (vergt een KvK-nummer) of opgezegd. Elke actie komt in het auditlog.</p>
 <div data-beheer-organisaties></div>

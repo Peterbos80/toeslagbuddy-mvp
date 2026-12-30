@@ -1,6 +1,6 @@
 // Brieven en stukken uit het dossier van een cliënt. Vaste, nagekeken zinnen met de feiten uit het dossier;
 // er komt geen AI aan te pas en er wordt niets verzonnen. Wat ontbreekt, staat tussen [haken].
-import { BRON, budget, datumTekst, euro, INKOMSTEN, isDatum, isInkomst, MAATREGELEN, perMaand, postNaam, SCHULDSTATUS, schuldTotaal, SPAREN, termijnen, UITGAVEN, vandaag } from './dossier.js';
+import { BRON, budget, datumTekst, euro, INKOMSTEN, isDatum, isInkomst, MAATREGELEN, perMaand, SCHULDSTATUS, schuldTotaal, SPAREN, termijnen, UITGAVEN, vandaag } from './dossier.js';
 
 const of = (v, leeg) => String(v ?? '').trim() || leeg;
 const naamVan = (c) => of([c.first_name, c.last_name].filter(Boolean).join(' '), '[naam van de cliënt]');

@@ -8,10 +8,11 @@ import { CONFIG } from './config.js';
 import { supabaseAdapter, heeftServer, foutTekst } from './pro-server.js';
 import { demoAdapter } from './pro-demo.js';
 import { el, tabel, scrollVak, datumNl, euroNl, melding } from './dom.js';
+import { DELEN, TITEL, VERSIE, afdruk, tekst } from './overeenkomst.js';
 
 const DEMO = new URLSearchParams(location.search).has('demo');
 const adapter = DEMO ? demoAdapter({ beheer: true }) : heeftServer() ? supabaseAdapter() : null;
-const PRIJS = CONFIG.pro?.prijsPerMaand || 99;
+const PRIJS = CONFIG.pro?.prijzen || { klein: 9, kantoor: 19 };
 const $ = (s, basis = document) => basis.querySelector(s);
 const $$ = (s, basis = document) => [...basis.querySelectorAll(s)];
 const status = $('[data-beheer-status]');
@@ -106,12 +107,13 @@ formulier('form[data-beheer-mfa]', mfa);
 async function dashboard() {
   try {
     const stat = await adapter.rpc('beheer_statistieken');
-    const [orgs, berichten, beoordelingen, agents, controle, post] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null), adapter.rpc('beheer_controle').catch(() => null), adapter.rpc('beheer_post').catch(() => null)]);
+    const [orgs, berichten, beoordelingen, agents, controle, post, standaard] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null), adapter.rpc('beheer_controle').catch(() => null), adapter.rpc('beheer_post').catch(() => null), adapter.rpc('beheer_overeenkomst_tekst').catch(() => false)]);
     $('[data-beheer-wie]').textContent = email;
     renderPost(post);
     renderControle(controle);
     renderAgents(agents);
-    renderCijfers(stat);
+    renderCijfers(stat, orgs);
+    renderOvereenkomst(standaard);
     renderOrganisaties(orgs);
     renderBerichten(berichten);
     renderBeoordelingen(beoordelingen);
@@ -124,7 +126,8 @@ async function dashboard() {
 
 const procent = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '–');
 
-function renderCijfers(s) {
+function renderCijfers(s, orgs) {
+  const mrr = orgs.filter((o) => o.status === 'actief').reduce((n, o) => n + (o.wil_plan === 'klein' ? PRIJS.klein : PRIJS.kantoor), 0);
   const tegels = [
     ['proeven', 'Lopende proeven', s.proeven],
     ['pilots', 'Pilots', s.pilots],
@@ -133,7 +136,7 @@ function renderCijfers(s) {
     ['verlopen', 'Verlopen zonder omzetting', s.verlopen],
     ['activatie', 'Activatie (eerste controle)', procent(s.geactiveerd, s.organisaties)],
     ['omzetting', 'Omzetting naar betaald', procent(s.actief, s.organisaties)],
-    ['mrr', `Afgesproken per maand (€ ${PRIJS} per kantoor, geen betaling)`, euroNl(s.actief * PRIJS)],
+    ['mrr', 'Afgesproken per maand (nog geen betaling)', euroNl(mrr)],
     ['binnenkort', 'Verloopt binnen 3 dagen', s.verloopt_binnenkort],
     ['berichten', 'Nieuwe berichten (7 dagen)', s.berichten_nieuw],
     ['niet-doorgestuurd', 'Berichten niet doorgestuurd', s.berichten_niet_doorgestuurd],
@@ -149,6 +152,33 @@ function renderCijfers(s) {
   );
 }
 
+// De standaardovereenkomst: één keer tekenen, daarna tekent elk kantoor zelf in het CRM (src/calc/overeenkomst.js)
+async function renderOvereenkomst(stand) {
+  const vak = $('[data-beheer-overeenkomst]');
+  if (stand === false) return vak.replaceChildren(el('p', { class: 'subtiel' }, 'De database kent de overeenkomst nog niet.'));
+  const klopt = stand && stand.afdruk === (await afdruk());
+  const doe = async (f, args, klaar) => {
+    try { await renderOvereenkomst(await adapter.rpc(f, args)); melding(status, klaar, 'ok'); } catch (e) { melding(status, foutTekst(e), 'fout'); }
+  };
+  const lezen = el('details', {}, el('summary', {}, 'Lees de overeenkomst'), el('div', { class: 'rekenkaart' }, el('h3', {}, `${TITEL}, versie ${VERSIE}`), ...DELEN.flatMap(([kop, a]) => [el('h4', {}, kop), ...a.map((t) => el('p', {}, t))])));
+  if (klopt) {
+    return vak.replaceChildren(
+      el('p', { class: 'let-op', 'data-soort': 'ok' }, `Getekend door ${stand.naam} op ${datumNl(stand.getekend)}. Nieuwe kantoren tekenen zelf en kunnen meteen beginnen. Jij hoeft niets te doen.`), lezen,
+      el('p', {}, el('button', { type: 'button', class: 'knop-licht', 'data-overeenkomst': 'intrekken', onclick: () => window.confirm('Geen nieuwe kantoren meer toelaten? Kantoren die al tekenden, werken gewoon door.') && doe('beheer_overeenkomst_intrekken', {}, 'Ingetrokken. Nieuwe kantoren wachten tot je weer tekent.') }, 'Geen nieuwe kantoren meer')),
+    );
+  }
+  const naam = el('input', { type: 'text', id: 'bh-ov-naam', name: 'naam', required: '', minlength: '3', maxlength: '120', autocomplete: 'name' });
+  const akkoord = el('input', { type: 'checkbox', id: 'bh-ov-ja', required: '' });
+  const form = el('form', { 'data-overeenkomst-form': '' },
+    el('div', { class: 'veld' }, el('label', { for: 'bh-ov-naam' }, 'Je naam'), naam),
+    el('p', {}, akkoord, ' ', el('label', { for: 'bh-ov-ja' }, 'Ik heb de overeenkomst gelezen en teken hem voor elk kantoor dat zich aanmeldt.')),
+    el('button', { type: 'submit', class: 'knop' }, 'Ik teken'));
+  form.addEventListener('submit', (e) => { e.preventDefault(); doe('beheer_overeenkomst_tekenen', { p_versie: VERSIE, p_tekst: tekst(), p_naam: naam.value }, 'Getekend. Kantoren kunnen nu zelf beginnen.'); });
+  return vak.replaceChildren(
+    el('p', { class: 'let-op' }, stand ? 'De tekst is vernieuwd. Lees hem en teken opnieuw; tot die tijd wachten nieuwe kantoren.' : 'Nog niet getekend. Tot die tijd kunnen kantoren wel een account maken, maar het CRM blijft dicht.'),
+    el('p', {}, 'Je tekent als persoon. Je bent dus zelf verantwoordelijk voor wat erin staat. Lees vooral punt 8 (een datalek) en punt 11 (hoogstens € 500 schade zolang het gratis is). Een jurist heeft de tekst niet nagekeken.'), lezen, form);
+}
+
 function renderOrganisaties(orgs) {
   if (!orgs.length) return $('[data-beheer-organisaties]').replaceChildren(el('p', { class: 'subtiel' }, 'Nog geen organisaties.'));
   const knop = (o, soort, tekst) =>
@@ -158,7 +188,7 @@ function renderOrganisaties(orgs) {
     return el(
       'tr',
       { 'data-org': o.id, 'data-status': o.status },
-      el('td', {}, el('strong', {}, o.naam), o.overeenkomst_op ? el('span', { class: 'subtiel' }, ` CRM sinds ${datumNl(o.overeenkomst_op)}`) : null),
+      el('td', {}, el('strong', {}, o.naam), o.overeenkomst_op ? el('span', { class: 'subtiel' }, ` CRM sinds ${datumNl(o.overeenkomst_op)}${o.wil_door ? ', wil doorgaan' : ''}`) : null),
       el('td', {}, el('span', { class: `badge ${kleur}` }, naam)),
       el('td', {}, ['proef', 'pilot', 'verlopen'].includes(o.status) ? datumNl(o.proef_eind) : '–'),
       el('td', {}, String(o.leden)),
@@ -199,7 +229,7 @@ async function actie(o, soort) {
     const lijst =
       soort === 'getekend' ? await adapter.rpc('beheer_overeenkomst', { org: o.id, getekend: true }) : soort === 'pilot' ? await adapter.rpc('beheer_verlengen_pilot', { org: o.id }) : await adapter.rpc('beheer_abonnement_zetten', { org: o.id, status: soort });
     renderOrganisaties(lijst);
-    renderCijfers(await adapter.rpc('beheer_statistieken'));
+    renderCijfers(await adapter.rpc('beheer_statistieken'), lijst);
     const nieuw = lijst.find((x) => x.id === o.id);
     melding(status, `Opgeslagen: ${o.naam} is nu ${(STATUS[nieuw?.status] || [nieuw?.status])[0].toLowerCase()}.`, 'ok');
   } catch (e) {

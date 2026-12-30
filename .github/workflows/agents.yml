@@ -128,6 +128,7 @@ jobs:
           MAIL_WACHTWOORD: ${{ secrets.MAIL_WACHTWOORD }}
         run: node agents/postvak.js
       - name: Welke redacties staan er in open data? (openbare namen)
+        continue-on-error: true # een storing bij Wikidata is geen fout van ons
         run: node agents/media.js
 
   # Bezoekcijfers en verwacht naast werkelijk, per mail aan de eigenaar. Het log noemt geen cijfers.

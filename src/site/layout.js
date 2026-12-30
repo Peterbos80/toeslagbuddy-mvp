@@ -1,3 +1,4 @@
+import { PRIJS } from '../../agents/prijzen.js';
 import { aggregateRating } from './beoordelingen.js';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -254,7 +255,7 @@ export function configJson(page) {
   if (config.briefAi && config.pro.supabaseUrl) c.briefAi = true;
   if (config.reviews?.trustpilot) c.trustpilot = config.reviews.trustpilot;
   if (page.calc) c.partners = JSON.parse(partnersJson());
-  if (page.pro) c.pro = { proefDagen: config.pro.proefDagen, prijsPerMaand: config.pro.prijsPerMaand };
+  if (page.pro) c.pro = { proefDagen: config.pro.proefDagen, prijzen: { klein: PRIJS.klein, kantoor: PRIJS.kantoor } };
   return JSON.stringify(c).replace(/</g, '\\u003c');
 }
 

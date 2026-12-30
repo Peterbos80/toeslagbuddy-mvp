@@ -105,7 +105,7 @@ function gemeentePagina(g) {
 ${tabel(['Je situatie', 'Bedrag per jaar'], per.filter(([, x]) => x).map(([w, x]) => [HUISHOUDENS[w], geld(x)]), `Individuele inkomenstoeslag gemeente ${naam}`)}
 <p>${uitleg} ${plek}</p>
 ${f.k ? '<p><strong>Heb je kinderen?</strong> Dan geldt vaak een ander bedrag. Het hangt af van hoeveel kinderen je hebt of hoe oud ze zijn. Kijk in de officiële regel.</p>' : per[1][1] ? '' : '<p>Voor een ouder die alleen is, staat het bedrag niet duidelijk in de regel. Vraag het na bij de gemeente.</p>'}
-<p class="bh-acties"><a class="knop" href="/toeslagenradar/${hash}" data-ev="start-radar">Bekijk alles waar je recht op hebt</a> <a class="knop-licht" href="${regel}" rel="noopener">Lees de officiële regel</a></p>
+<p class="bh-acties"><a class="knop" href="/toeslagenradar/${hash}" data-ev="naar-radar">Bekijk alles waar je recht op hebt</a> <a class="knop-licht" href="${regel}" rel="noopener">Lees de officiële regel</a></p>
 </section>
 <h2>Wanneer krijg je het?</h2>
 ${voorwaarden(f, naam)}

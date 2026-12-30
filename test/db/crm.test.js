@@ -98,7 +98,7 @@ test('kantoor weg: dan zijn ook alle regels weg', async () => {
 test('één maand gratis: begint bij de handtekening, stopt vanzelf, daarna alleen lezen en wissen', async () => {
   const c = await mfa(await db.eigenaar('c@kantoor.nl', 'Kantoor C'));
   const [b] = await db.sql(`select onderwerp, email, tekst from public.berichten where soort = 'crm-kantoor' and email = 'c@kantoor.nl'`);
-  assert.match(b.onderwerp, /wacht op een overeenkomst/); assert.match(b.tekst, /Kantoor C/);
+  assert.match(b.onderwerp, /wacht op jouw handtekening/); assert.match(b.tekst, /Kantoor C/);
   await db.rpc(baas, 'beheer_overeenkomst', { org: c.org, getekend: true });
   const dagen = async () => (await db.sql(`select abonnement, round(extract(epoch from proef_eind - now()) / 86400)::int as d from public.organisaties where id = $1`, [c.org]))[0];
   const eerst = await dagen(); assert.equal(eerst.abonnement, 'pilot'); assert.ok(eerst.d >= 27 && eerst.d <= 31, String(eerst.d));

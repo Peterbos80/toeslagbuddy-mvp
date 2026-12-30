@@ -156,7 +156,6 @@ const config = {
     supabaseUrl: 'https://iirpclnddwdeoptbbhul.supabase.co', // bijv. 'https://abcdefgh.supabase.co'
     supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlpcnBjbG5kZHdkZW9wdGJiaHVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NTQ0OTgsImV4cCI6MjExMzUzMDQ5OH0.OlluUHqpQ9LN-vZ3Nvq2vrGEwn2VBaI5Z-cTy3R4UkA',
     proefDagen: 7,
-    prijsPerMaand: 99, // minimumprijs per kantoor excl. btw (voor de MRR-schatting in /beheer/)
   },
 
   // Realistische AI-presentatoren (HeyGen). Kies per persona een stock-avatar
