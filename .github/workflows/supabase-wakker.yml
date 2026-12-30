@@ -2,8 +2,10 @@ name: Supabase wakker houden (gratis plan)
 
 # Het gratis plan van Supabase pauzeert een project na 7 dagen zonder
 # activiteit. Dit vraagt elke dag één keer iets op met de openbare sleutel uit
-# site.config.js (geen geheimen nodig). Staat Supabase nog niet ingesteld, dan
-# doet deze workflow niets.
+# site.config.js (geen geheimen nodig). Daarna kijkt het of de functies voor
+# kantoren en cliënten bestaan en onbevoegden weigeren. Zo niet, dan mislukt de
+# run en krijgt de eigenaar een mail van GitHub. Staat Supabase nog niet
+# ingesteld, dan doet deze workflow niets.
 
 on:
   schedule:
