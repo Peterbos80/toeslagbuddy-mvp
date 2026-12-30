@@ -1,0 +1,458 @@
+{
+ "onderdeel": "Aanvullende producten en doelgroepen (batch 7)",
+ "items": [
+  {
+   "id": "AAN-01",
+   "prioriteit": "P0",
+   "batch": 7,
+   "onderdeel": "Zorgverzekering overstappen",
+   "probleem": "Vanaf 1 januari 2027 stond er \"Overstappen kan tot en met 31 december 2027\", terwijl het voor 2027 dan te laat is. Wie zelf had opgezegd, zag pas onderaan dat hij tot en met 31 januari een nieuwe verzekering moet kiezen.",
+   "oplossing": "Drie perioden die elke ochtend vanzelf wisselen: open (12 november t/m 31 december), januari en wachten. Titel, intro, een blok bovenaan, de veelgestelde vraag, de kaart en de tabel op /besparen/ gebruiken dezelfde tekst. Bron: Rijksoverheid, overstappen naar een andere zorgverzekeraar.",
+   "bestanden": [
+    "src/site/overstap.js",
+    "src/site/pages.js",
+    "src/site/stappen.js",
+    "src/site/fotos.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Op 1 januari staat er dat het te laat is, wie nog tot en met 31 januari kan en wanneer het weer kan.",
+   "tests": "test/overstap.test.js; bouw met de klok op 2 en 20 januari",
+   "status": "DONE",
+   "commit": "d46c923, 1e36a93",
+   "bewijs": "Bouw van 2 en 20 januari 2027 nagelezen, schermbeeld op de telefoon bekeken"
+  },
+  {
+   "id": "AAN-02",
+   "prioriteit": "P0",
+   "batch": 7,
+   "onderdeel": "Eigen bijdrage verpleeghuis (SEO-16)",
+   "probleem": "Titel en tekst gingen na 1 januari nog over 2026 en zeiden dat de bedragen \"omhoog gaan\". De rekenhulp liet mensen zes velden invullen en rekende daarna niet.",
+   "oplossing": "Na 1 januari: titel en intro met de grenzen van 2027. De uitkomst zet eerst de grenzen van 2027 en een knop naar de rekenhulp van het CAK, daarna de berekening met \"Let op: dit is de bijdrage van 2026\".",
+   "bestanden": [
+    "src/site/familie-pages.js",
+    "public/js/familie-rekenhulp.js",
+    "test/e2e/familie.e2e.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Geen bedrag van 2026 zonder dat het jaar erbij staat; de grenzen van 2027 staan bovenaan.",
+   "tests": "test/e2e/familie.e2e.js, ook met de klok op 2 januari",
+   "status": "DONE",
+   "commit": "d46c923, 1e36a93",
+   "bewijs": "Grenzen 2027 op 30 december 2026 nagelezen bij het CAK (Wlz en beschermd wonen: wat verandert er in 2027)"
+  },
+  {
+   "id": "AAN-03",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Eigen bijdrage verpleeghuis",
+   "probleem": "Het CAK heeft de rekenregels van 2027 (aftrek Zorgverzekeringswet, zak- en kleedgeld, vrijstellingen) nog niet gepubliceerd.",
+   "oplossing": "data/familie/regels/wlz-2027.json maken zodra de rekenpagina's van het CAK 2027 tonen. De site schakelt dan vanzelf om.",
+   "bestanden": [
+    "data/familie/regels"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Rekenhulp rekent met 2027.",
+   "tests": "test/familie-motor.test.js",
+   "status": "BLOCKED",
+   "commit": "",
+   "bewijs": "",
+   "reden": "De rekenpagina's van het CAK noemden op 30 december 2026 nog alleen 2026. De wekelijkse bronnencontrole ziet het als ze wijzigen."
+  },
+  {
+   "id": "INH-12",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Zzp",
+   "probleem": "De mkb-winstvrijstelling voor 2027 heeft geen officiële bron; de pagina noemde 12,7% zonder jaar.",
+   "oplossing": "De pagina zegt nu dat 12,7% van 2026 is en dat we voor 2027 met hetzelfde percentage rekenen, omdat de Belastingdienst nog niets noemt.",
+   "bestanden": [
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Percentage voor 2027 met bron.",
+   "tests": "",
+   "status": "BLOCKED",
+   "commit": "d46c923",
+   "bewijs": "Belastingdienst noemt 2025 en 2026; de pagina voor 2027 bestaat niet (404). Het overzicht belastingwijzigingen 2027 van de Rijksoverheid (16 december 2026) noemt de zelfstandigenaftrek wel en deze vrijstelling niet.",
+   "reden": "Nog geen officiële bron voor 2027. De tekst is wel eerlijk gemaakt."
+  },
+  {
+   "id": "AAN-04",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Vergelijkers energie, internet en mobiel",
+   "probleem": "Niet duidelijk wie vergelijkt en of de prijzen kloppen. Laadde de vergelijker niet, dan zag je een leeg vlak zonder uitleg.",
+   "oplossing": "Bij elke vergelijker en op /besparen/: wie vergelijkt, verdienen wij eraan, kloppen de prijzen, en waar je gegevens heen gaan. Laadt hij niet, dan komt er een melding met \"Probeer opnieuw\" en een link naar de ACM.",
+   "bestanden": [
+    "src/site/vergelijkers.js",
+    "public/js/vergelijker.js",
+    "public/js/vergelijker-venster.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Vier vragen beantwoord naast de knop; geen leeg vlak bij een storing.",
+   "tests": "test/e2e/vergelijkers.e2e.js (nieuwe test), test/vergelijkers.test.js",
+   "status": "DONE",
+   "commit": "d46c923",
+   "bewijs": "Twee browsertests geslaagd met een nagebootste vergelijker"
+  },
+  {
+   "id": "AAN-05",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Vergelijkers",
+   "probleem": "De echte vergelijker van Daisycon is niet getest: hij laadt van een ander en is hier niet bereikbaar. De nieuwe melding kijkt na 15 seconden of er inhoud staat.",
+   "oplossing": "Na het live zetten één keer de drie vergelijkers openen op telefoon en laptop en kijken of ze blijven staan.",
+   "bestanden": [
+    "public/js/vergelijker.js",
+    "public/js/vergelijker-venster.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Alle vier de vergelijkers (ook boekhouden) blijven langer dan 15 seconden staan.",
+   "tests": "met de hand",
+   "status": "BLOCKED",
+   "commit": "",
+   "bewijs": "",
+   "reden": "Alleen te controleren op de echte site."
+  },
+  {
+   "id": "AAN-06",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "/besparen/",
+   "probleem": "De intro sprak over drie vaste lasten, eronder stonden acht kaarten door elkaar. Uitleg over onze verdiensten stond pas onder de partnerkaarten, en de omschrijving zei \"Onafhankelijk uitgelegd\".",
+   "oplossing": "Twee groepen: vergelijken en overstappen, en hulp bij hoge energiekosten. De uitleg over Daisycon en onze vergoeding staat boven de partnerkaarten. De omschrijving noemt dat wij soms verdienen.",
+   "bestanden": [
+    "src/site/stappen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bezoeker ziet eerst wat hij kan verlagen, dan met wie en wat wij verdienen.",
+   "tests": "test/partners.test.js, test/seo-regels.test.js",
+   "status": "DONE",
+   "commit": "d46c923",
+   "bewijs": "Schermbeeld telefoon bekeken; alle acht kaarten en drie partnerkaarten staan er nog"
+  },
+  {
+   "id": "AAN-07",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Partnerlinks",
+   "probleem": "Beweringen die we niet kunnen waarmaken: \"kleine vergoeding\", \"de goedkoopste eerst\" en, zodra er een partner voor zorgverzekeringen komt, \"vergelijk alle zorgverzekeringen\".",
+   "oplossing": "Aangepast naar \"wij krijgen een vergoeding als je iets afsluit\", zonder volgorde en zonder \"alle\". Label Partnerlink blijft.",
+   "bestanden": [
+    "public/js/partnerkaart.js",
+    "src/site/vergelijkers.js",
+    "site.config.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen bewering over goedkoopste of alle aanbieders.",
+   "tests": "test/partnerkaart.test.js",
+   "status": "DONE",
+   "commit": "d46c923",
+   "bewijs": "Test geslaagd"
+  },
+  {
+   "id": "AAN-08",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Einde salderen, energiesubsidie, stadsverwarming",
+   "probleem": "Zinnen die na 1 of 5 januari niet meer kloppen, zoals \"Wat verandert er op 1 januari 2027?\" en \"Aanvragen vanaf 5 januari\".",
+   "oplossing": "De zinnen wisselen op de dag zelf.",
+   "bestanden": [
+    "src/site/stappen.js",
+    "src/site/kansen-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen toekomstige tijd over een datum die voorbij is.",
+   "tests": "bouw met de klok op 2 en 20 januari",
+   "status": "DONE",
+   "commit": "d46c923",
+   "bewijs": "Zinnen met jaartallen op 18 pagina's en alle pagina's van ouders en zorg nagelezen"
+  },
+  {
+   "id": "AAN-09",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "/voor-organisaties/",
+   "probleem": "Op de telefoon viel de kolom met de links buiten beeld. De tekst zei dat de code per mail komt, niet dat dat even duurt, en noemde een verkeerde bestandsgrootte.",
+   "oplossing": "Zes kaarten met de vraag van de bezoeker en de link. Bij het formulier staat dat de mail meestal binnen een werkdag komt en dat je de code ook meteen kunt kopiëren.",
+   "bestanden": [
+    "src/site/organisaties.js",
+    "src/site/css/organisaties.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke soort organisatie ziet zijn link zonder schuiven.",
+   "tests": "test/e2e/organisaties.e2e.js, test/e2e/gewicht.e2e.js",
+   "status": "DONE",
+   "commit": "d46c923",
+   "bewijs": "Schermbeeld telefoon bekeken"
+  },
+  {
+   "id": "AAN-10",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "/hulpverleners/",
+   "probleem": "Op de telefoon stond er op het eerste scherm geen knop. Sociaal raadslieden werden niet genoemd en het verschil tussen de werkende controle en de pilot was onduidelijk.",
+   "oplossing": "Knop \"Controleer een cliënt\" zichtbaar op de telefoon, sociaal raadslieden genoemd, en bij de pilot staat dat de controle nu al werkt.",
+   "bestanden": [
+    "src/site/hulpverleners.js",
+    "src/site/css/hulpverleners.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Voor wie, wat je krijgt en de knop staan op 390x844.",
+   "tests": "test/e2e/organisaties.e2e.js",
+   "status": "DONE",
+   "commit": "d46c923",
+   "bewijs": "Schermbeeld telefoon bekeken. Geen klanten, aantallen of resultaten gevonden die niet kloppen"
+  },
+  {
+   "id": "AAN-11",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Ouders en zorg, zzp en gemeente",
+   "probleem": "Gecontroleerd of het eerste scherm zegt voor wie het is, wat je eraan hebt en wat je doet, en of er geen partnerlinks of advertenties staan bij ouders en zorg en bij schuldbrieven.",
+   "oplossing": "Niets nodig. Zoeken op postcode geeft bij een onbekende postcode of gemeente uitleg wat je dan doet.",
+   "bestanden": [
+    "src/site/familie-pages.js",
+    "src/site/kansen-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Eerste scherm duidelijk; 0 partnerlinks en 0 advertenties bij ouders en zorg en de schuldbrieven.",
+   "tests": "controle van de gebouwde pagina's; test/e2e/familie.e2e.js, gemeente-feiten.e2e.js",
+   "status": "DONE",
+   "commit": "d46c923",
+   "bewijs": "Vijf pagina's ouders en zorg en drie schuldpagina's: 0 partnerlinks, 0 advertenties"
+  },
+  {
+   "id": "AAN-12",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Advertenties en partnerlinks bij geldzorgen",
+   "probleem": "/toeslag-terugbetalen/ heeft advertenties. /regelingen-laag-inkomen/ en /noodfonds-energie/ hebben advertenties en een partnerlink. Deze pagina's gaan deels over schulden of geldnood, en de vaste wens is: geen reclame bij schulden.",
+   "oplossing": "Advies: advertenties en partnerlink weghalen op deze drie pagina's (zonderAds bij de pagina, en de regel in PARTNER_OP in build.js).",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/site/kansen-pages.js",
+    "build.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Keuze van de eigenaar uitgevoerd.",
+   "tests": "test/monetization.test.js",
+   "status": "OPEN",
+   "commit": "",
+   "bewijs": "",
+   "reden": "Keuze voor de eigenaar: het kan inkomsten schelen, en het is niet zeker of hij deze pagina's tot schulden rekent."
+  },
+  {
+   "id": "AAN-13",
+   "prioriteit": "P2",
+   "batch": 7,
+   "onderdeel": "Premies zorgverzekering",
+   "probleem": "De gemiddelde premie (€ 173) en het verschil van ruim € 600 per jaar komen van vergelijkingssites, niet van de overheid. Dat staat er wel bij.",
+   "oplossing": "Vervangen als een officiële bron het gemiddelde publiceert.",
+   "bestanden": [
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Officiële bron bij het bedrag.",
+   "tests": "",
+   "status": "DEFERRED",
+   "commit": "",
+   "bewijs": "",
+   "reden": "P2; de herkomst staat eerlijk op de pagina en nu ook op de kaart op /besparen/."
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Drie perioden die elke ochtend vanzelf wisselen: open (12 november t/m 31 december), januari en wachten. Titel, intro, een blok bovenaan, de veelgestelde vraag, de kaart en de tabel op /besparen/ gebruiken dezelfde tekst. Bron: Rijksoverheid, overstappen naar een andere zorgverzekeraar.",
+   "waarom": "Vanaf 1 januari 2027 stond er \"Overstappen kan tot en met 31 december 2027\", terwijl het voor 2027 dan te laat is. Wie zelf had opgezegd, zag pas onderaan dat hij tot en met 31 januari een nieuwe verzekering moet kiezen.",
+   "bestanden": [
+    "src/site/overstap.js",
+    "src/site/pages.js",
+    "src/site/stappen.js",
+    "src/site/fotos.js"
+   ],
+   "commit": "d46c923, 1e36a93"
+  },
+  {
+   "wat": "Na 1 januari: titel en intro met de grenzen van 2027. De uitkomst zet eerst de grenzen van 2027 en een knop naar de rekenhulp van het CAK, daarna de berekening met \"Let op: dit is de bijdrage van 2026\".",
+   "waarom": "Titel en tekst gingen na 1 januari nog over 2026 en zeiden dat de bedragen \"omhoog gaan\". De rekenhulp liet mensen zes velden invullen en rekende daarna niet.",
+   "bestanden": [
+    "src/site/familie-pages.js",
+    "public/js/familie-rekenhulp.js",
+    "test/e2e/familie.e2e.js"
+   ],
+   "commit": "d46c923, 1e36a93"
+  },
+  {
+   "wat": "Bij elke vergelijker en op /besparen/: wie vergelijkt, verdienen wij eraan, kloppen de prijzen, en waar je gegevens heen gaan. Laadt hij niet, dan komt er een melding met \"Probeer opnieuw\" en een link naar de ACM.",
+   "waarom": "Niet duidelijk wie vergelijkt en of de prijzen kloppen. Laadde de vergelijker niet, dan zag je een leeg vlak zonder uitleg.",
+   "bestanden": [
+    "src/site/vergelijkers.js",
+    "public/js/vergelijker.js",
+    "public/js/vergelijker-venster.js",
+    "src/site/ontwerp.css"
+   ],
+   "commit": "d46c923"
+  },
+  {
+   "wat": "Twee groepen: vergelijken en overstappen, en hulp bij hoge energiekosten. De uitleg over Daisycon en onze vergoeding staat boven de partnerkaarten. De omschrijving noemt dat wij soms verdienen.",
+   "waarom": "De intro sprak over drie vaste lasten, eronder stonden acht kaarten door elkaar. Uitleg over onze verdiensten stond pas onder de partnerkaarten, en de omschrijving zei \"Onafhankelijk uitgelegd\".",
+   "bestanden": [
+    "src/site/stappen.js"
+   ],
+   "commit": "d46c923"
+  },
+  {
+   "wat": "Aangepast naar \"wij krijgen een vergoeding als je iets afsluit\", zonder volgorde en zonder \"alle\". Label Partnerlink blijft.",
+   "waarom": "Beweringen die we niet kunnen waarmaken: \"kleine vergoeding\", \"de goedkoopste eerst\" en, zodra er een partner voor zorgverzekeringen komt, \"vergelijk alle zorgverzekeringen\".",
+   "bestanden": [
+    "public/js/partnerkaart.js",
+    "src/site/vergelijkers.js",
+    "site.config.js"
+   ],
+   "commit": "d46c923"
+  },
+  {
+   "wat": "De zinnen wisselen op de dag zelf.",
+   "waarom": "Zinnen die na 1 of 5 januari niet meer kloppen, zoals \"Wat verandert er op 1 januari 2027?\" en \"Aanvragen vanaf 5 januari\".",
+   "bestanden": [
+    "src/site/stappen.js",
+    "src/site/kansen-pages.js"
+   ],
+   "commit": "d46c923"
+  },
+  {
+   "wat": "Zes kaarten met de vraag van de bezoeker en de link. Bij het formulier staat dat de mail meestal binnen een werkdag komt en dat je de code ook meteen kunt kopiëren.",
+   "waarom": "Op de telefoon viel de kolom met de links buiten beeld. De tekst zei dat de code per mail komt, niet dat dat even duurt, en noemde een verkeerde bestandsgrootte.",
+   "bestanden": [
+    "src/site/organisaties.js",
+    "src/site/css/organisaties.css"
+   ],
+   "commit": "d46c923"
+  },
+  {
+   "wat": "Knop \"Controleer een cliënt\" zichtbaar op de telefoon, sociaal raadslieden genoemd, en bij de pilot staat dat de controle nu al werkt.",
+   "waarom": "Op de telefoon stond er op het eerste scherm geen knop. Sociaal raadslieden werden niet genoemd en het verschil tussen de werkende controle en de pilot was onduidelijk.",
+   "bestanden": [
+    "src/site/hulpverleners.js",
+    "src/site/css/hulpverleners.css"
+   ],
+   "commit": "d46c923"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests",
+   "soort": "automatisch",
+   "commando": "TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "716 geslaagd, 0 mislukt"
+  },
+  {
+   "wat": "Browsertests familie, vergelijkers, organisaties, salderen, gewicht, widget, gemeente-feiten, belasting, verhuizen, vermogenscheck en beelden",
+   "soort": "automatisch",
+   "commando": "node --test --test-concurrency=1 test/e2e/<bestand>.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "30 geslaagd, 0 mislukt"
+  },
+  {
+   "wat": "Bouw en unittests met de klok op 2 januari 2027",
+   "soort": "automatisch",
+   "commando": "TB_KLOK=2027-01-02T10:00:00Z met scripts/klok.mjs",
+   "uitkomst": "geslaagd",
+   "toelichting": "712 geslaagd zonder behoud.test.js: die heeft git nodig en de kopie had dat niet"
+  },
+  {
+   "wat": "Bouw en unittests met de klok op 20 januari 2027",
+   "soort": "automatisch",
+   "commando": "TB_KLOK=2027-01-20T10:00:00Z met scripts/klok.mjs",
+   "uitkomst": "geslaagd",
+   "toelichting": "712 geslaagd; behoud.test.js mislukte alleen omdat de kopie geen git had. Gedaan vóór de laatste kleine tekstwijziging"
+  },
+  {
+   "wat": "Browsertests familie, vergelijkers en organisaties met de klok op 2 januari 2027",
+   "soort": "automatisch",
+   "commando": "zie hierboven",
+   "uitkomst": "geslaagd",
+   "toelichting": "13 geslaagd"
+  },
+  {
+   "wat": "De echte vergelijkers van Daisycon",
+   "soort": "extern",
+   "commando": "",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "Laadt van een ander; alleen op de echte site te controleren"
+  },
+  {
+   "wat": "Aankomst van de mail aan organisaties",
+   "soort": "extern",
+   "commando": "",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "Er is niets verstuurd"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "De melding \"laadt nu niet\" verschijnt onterecht als de vergelijker langer dan 15 seconden nodig heeft of zijn inhoud anders opbouwt",
+   "kans": "laag",
+   "gevolg": "middel",
+   "maatregel": "Na het live zetten één keer met de hand openen; opnieuw proberen kan altijd",
+   "status": "open"
+  },
+  {
+   "risico": "Teksten wisselen alleen als de site die ochtend opnieuw is gebouwd",
+   "kans": "laag",
+   "gevolg": "middel",
+   "maatregel": "De dagelijkse bouw draait al en de monitor kijkt ernaar",
+   "status": "beheerst"
+  },
+  {
+   "risico": "Mensen lezen de bijdrage van 2026 als die van 2027",
+   "kans": "laag",
+   "gevolg": "middel",
+   "maatregel": "Waarschuwing, grenzen van 2027 en knop naar het CAK staan boven het bedrag",
+   "status": "beheerst"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "Vaste lasten",
+   "voor": 6,
+   "na": 8,
+   "onderbouwing": "Duidelijk wie vergelijkt en wat wij verdienen, melding bij storing; de echte vergelijker is nog niet nagekeken"
+  },
+  {
+   "onderdeel": "Zorgverzekering overstappen",
+   "voor": 5,
+   "na": 8,
+   "onderbouwing": "Klopt het hele jaar vanzelf; premies komen nog van vergelijkingssites"
+  },
+  {
+   "onderdeel": "Ouders en zorg",
+   "voor": 7,
+   "na": 8,
+   "onderbouwing": "Bruikbaar na 1 januari; precies rekenen voor 2027 wacht op het CAK"
+  },
+  {
+   "onderdeel": "Hulpverleners en organisaties",
+   "voor": 7,
+   "na": 8,
+   "onderbouwing": "Knop en links op het eerste scherm of zonder schuiven te zien; geen gebruikersonderzoek gedaan"
+  }
+ ]
+}
