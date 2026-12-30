@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { controleer, verlopen, tekstVan, HOOFD } from '../scripts/seo-controle.js';
+import { controleer, verlopen, tekstVan, HOOFD, feedGeldig } from '../scripts/seo-controle.js';
 import { mag, oordeel } from '../scripts/seo-extern.js';
 import { THEMAS, themaVan } from '../src/calc/nieuwsthemas.js';
 import { netVoorbij } from '../src/site/pages.js';
@@ -80,4 +80,14 @@ test('externe links: robots.txt wordt gevolgd en een weigering heet geen kapotte
   assert.equal(oordeel({ status: 404 }), 'stuk');
   assert.match(oordeel({ status: 403 }), /onbekend/);
   assert.equal(oordeel({ status: 200, naar: 'https://a.nl/x', tekst: '<title>Goed</title>' }, 'https://a.nl/x'), 'goed');
+});
+
+test('nieuwsfeed: een toevallige lettercode in een link houdt de publicatie niet tegen, een echte fout wel', () => {
+  const feed = (titel, link, datum = 'Wed, 30 Dec 2026 10:00:00 GMT') => `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><item><title>${titel}</title><link>${link}</link><pubDate>${datum}</pubDate><description>x</description><guid>${link}</guid></item></channel></rss>`;
+  assert.equal(feedGeldig(feed('Zorgtoeslag omhoog', 'https://news.google.com/rss/articles/CBMiNaNundefinedX0?oc=5')), true);
+  assert.equal(feedGeldig(feed('undefined', 'https://nos.nl/1')), false);
+  assert.equal(feedGeldig(feed('Bedrag is NaN euro', 'https://nos.nl/1')), false);
+  assert.equal(feedGeldig(feed('Zorgtoeslag omhoog', 'https://nos.nl/1', 'Invalid Date')), false);
+  assert.equal(feedGeldig(feed('Zorgtoeslag omhoog', 'undefined')), false);
+  assert.equal(feedGeldig(feed('Zorgtoeslag omhoog', 'https://nos.nl/1').replace('</item>', '')), false);
 });
