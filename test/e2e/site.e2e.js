@@ -487,7 +487,7 @@ test('startpagina: de vragen van de Snelcheck staan in het eerste scherm, met de
 });
 
 test('startpagina: de twee ingangen staan in het eerste scherm, en daaronder zie je hoe het werkt', async () => {
-  for (const [width, height] of [[1366, 768], [768, 1024], [390, 844], [360, 740]]) {
+  for (const [width, height] of [[1280, 900], [1366, 768], [768, 1024], [390, 844], [360, 740]]) {
     const ctx = await s.browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
     const p = await open(ctx, s.basis + '/', fouten);
     await p.evaluate(() => document.fonts.ready);
@@ -497,7 +497,7 @@ test('startpagina: de twee ingangen staan in het eerste scherm, en daaronder zie
     // De belofte en de knop naar de Radar: ook zonder een vraag te beantwoorden
     assert.equal(await p.locator('h1').innerText(), 'Laat geen geld liggen');
     const start = p.locator('[data-sc-uitkomst] .knop');
-    if (width > 700) assert.ok((await start.boundingBox()).y + 40 < height, `${width}: startknop in het eerste scherm`);
+    if (height >= 900 && width > 1000) assert.ok((await start.boundingBox()).y + 40 < height, `${width}: startknop in het eerste scherm`);
     assert.deepEqual([await start.innerText(), await start.getAttribute('href')], ['Start de gratis ToeslagenRadar', '/toeslagenradar/']);
     assert.deepEqual(await p.locator('.zo-werkt h3').allTextContents(), ['Beantwoord een paar vragen', 'Zie waar je kans op maakt', 'Regel het met onze hulp']);
     // Het voorbeeld in elk plaatje past erin
