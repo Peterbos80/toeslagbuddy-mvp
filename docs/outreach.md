@@ -213,3 +213,10 @@ Peter Bos
 | Datum | Organisatie | Groep | Herinnering | Resultaat |
 |---|---|---|---|---|
 | | | | | |
+
+## Zo praten we over prijs (afspraak met de eigenaar, 30 december 2026)
+
+- We presenteren ons als aanbieder. We beginnen niet zelf over wat nog niet kan (geen 'bestaat nog niet', geen '(geen bedrijf)' in mails en onderaan pagina's).
+- Wie met een heel kantoor wil werken, kan een voorstel vragen met één vaste prijs. Zo'n vraag gaat meteen naar de eigenaar: dan schrijft die zich in bij de KvK.
+- Vraagt iemand er rechtstreeks naar (betalen, factuur, KvK, wie zit erachter)? Dan antwoorden we eerlijk en kort. In elk voorstel staat vanaf wanneer het kan ingaan.
+- Nooit: een factuur, betaalknop, klantnaam, keurmerk of functie noemen die er niet is.

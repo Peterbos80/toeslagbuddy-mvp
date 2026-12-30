@@ -46,7 +46,7 @@ ${inklap(tabel(['Gemeente', 'Per jaar', 'Bedrag van', 'Officiële regel'], lijst
 <h2>Gebruiken mag</h2>
 <p>Je mag de cijfers en de tabel gratis gebruiken, met een link naar deze pagina. Noem als bron: ToeslagBuddy.</p>
 <h2>Over ToeslagBuddy</h2>
-<p>ToeslagBuddy is een gratis website die mensen helpt om toeslagen en regelingen te vinden, te begrijpen en aan te vragen. Het is een particulier initiatief, geen bedrijf en geen onderdeel van de overheid. <a href="/over/">Lees wie erachter zit en hoe de site geld verdient</a>.</p>
+<p>ToeslagBuddy is een gratis website die mensen helpt om toeslagen en regelingen te vinden, te begrijpen en aan te vragen. Het is een particulier initiatief en geen onderdeel van de overheid. <a href="/over/">Lees wie erachter zit en hoe de site geld verdient</a>.</p>
 <h2>Vragen?</h2>
 <p>Mail naar <a href="mailto:info@toeslagbuddy.nl?subject=Vraag%20van%20de%20pers">info@toeslagbuddy.nl</a>. We antwoorden schriftelijk. Kreeg je een nieuwstip van ons? <a href="/over/#mail">Zo zie je of die echt is</a>.</p>`,
 };

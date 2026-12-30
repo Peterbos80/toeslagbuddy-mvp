@@ -68,7 +68,7 @@ export function sjabloonHtml(basis = 'https://www.toeslagbuddy.nl') {
 <p style="font-size:14px;line-height:1.6;margin:0">Heb je je niet aangemeld? Dan hoef je niets te doen: zonder bevestiging krijg je geen mail van ons.</p>
 </div>
 <p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:16px 0 0">${EERLIJK} <a href="${basis}/over/#mail" style="color:#1f6b59">Zo zie je of een mail echt van ons is</a>.</p>
-<p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:16px 0 0">ToeslagBuddy is een gratis particulier initiatief (geen bedrijf). Meer over je gegevens: <a href="${basis}/privacy/" style="color:#1f6b59">${basis.replace(/^https:\/\//, '')}/privacy/</a></p>
+<p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:16px 0 0">ToeslagBuddy is een gratis particulier initiatief. Meer over je gegevens: <a href="${basis}/privacy/" style="color:#1f6b59">${basis.replace(/^https:\/\//, '')}/privacy/</a></p>
 </div>
 </body></html>`;
 }

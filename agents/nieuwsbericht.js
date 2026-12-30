@@ -17,7 +17,7 @@ export const VOET = `Met vriendelijke groet,
 
 ToeslagBuddy
 www.toeslagbuddy.nl
-Een gratis initiatief van Peter Bos, geen bedrijf.
+Een gratis initiatief van Peter Bos.
 
 ${EERLIJK}
 ${NATREKKEN}

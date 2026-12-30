@@ -173,7 +173,7 @@ test('particulier initiatief: eerlijk in de footer, zonder KvK of btw', () => {
   Object.assign(config.bedrijf, { particulier: true, naam: 'J. Jansen', kvk: '', btwId: '' });
   try {
     const b = bedrijfsgegevens();
-    assert.match(b, /particulier initiatief van J\. Jansen \(geen bedrijf\)/);
+    assert.match(b, /particulier initiatief van J\. Jansen/);
     assert.doesNotMatch(b, /KvK|btw/);
     assert.match(b, /mailto:info@toeslagbuddy\.nl/);
   } finally {

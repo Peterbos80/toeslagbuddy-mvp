@@ -1164,7 +1164,7 @@ ${tabel(['Wat', 'Prijs'], [
   ['Helder (vraag het in gewone taal)', 'Gratis'],
   ['Cliëntenlijst controleren voor hulpverleners', 'Gratis'],
 ])}
-<p>Er zijn geen abonnementen, geen proefperiodes en geen betaalde versies. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
+<p>Voor bezoekers is alles gratis, zonder abonnement en zonder proefperiode. Organisaties kunnen <a href="/hulpverleners/#pilot">een voorstel vragen</a>. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
 <h2>Hoe verdienen we geld?</h2>
 <ul>
 <li><strong>Partnerlinks.</strong> Op pagina's over vaste lasten staan links naar vergelijkers en aanbieders van bijvoorbeeld energie, internet en zorgverzekeringen. Sluit je via zo'n link iets af, dan krijgen wij een vergoeding van die partner. Jij betaalt daar niets extra voor. Zulke links staan altijd bij het woord <strong>Partnerlink</strong>.</li>

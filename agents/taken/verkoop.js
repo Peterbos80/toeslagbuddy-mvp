@@ -21,9 +21,11 @@ Dank voor je aanmelding${organisatie ? ` namens ${organisatie}` : ''}. Je kunt d
 De pilot is gratis en je zit nergens aan vast. Zo gaan de vier weken: ${SITE}/hulpverleners/pilot/
 Mag ik je over twee weken vragen wat het opleverde en wat er mist?
 
+Wil je daarna verder met je hele organisatie? Dan krijg je een voorstel met een vaste prijs.
+
 Groet,
 Peter Bos
-ToeslagBuddy (particulier initiatief)`;
+ToeslagBuddy`;
 }
 
 // Vaste antwoorden uit het formulier; iets anders tellen we niet
@@ -140,7 +142,7 @@ U kunt het bekijken op ${SITE}${a.link}. Er zijn geen kosten en u zit nergens aa
 Wilt u geen post meer van ons? Laat het weten, dan schrijven wij niet meer.
 
 Met vriendelijke groet,
-Peter Bos, ToeslagBuddy (particulier initiatief)`;
+Peter Bos, ToeslagBuddy`;
 }
 
 export async function voorstellen({ opslag }) {

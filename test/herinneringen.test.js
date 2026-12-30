@@ -35,7 +35,7 @@ test('mail: afmeldlink, afzender, link met ref en ge-escapete tekst', () => {
   const m = { ...kalender(2027).find((x) => x.id === 'definitief'), titel: 'A <b> & "c"' };
   const html = mailHtml(m);
   assert.match(html, /\{\{ unsubscribe \}\}/);
-  assert.match(html, /particulier initiatief van Peter Bos \(geen bedrijf\)/);
+  assert.match(html, /particulier initiatief van Peter Bos\./);
   assert.match(html, /href="https:\/\/www\.toeslagbuddy\.nl\/brief-van-toeslagen\/\?ref=mail#definitief"/);
   assert.match(html, /A &lt;b&gt; &amp; &quot;c&quot;/);
   assert.doesNotMatch(html, /<b>/);
