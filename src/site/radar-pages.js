@@ -135,7 +135,7 @@ ${welkeCheck('radar')}
 <li><strong>Je gemeente:</strong> <a href="/regelingen-gemeente/">inkomenstoeslag, bijzondere bijstand en kwijtschelding</a>, met de regels van de gemeente waar je woont.</li>
 <li><strong>Voorkomen dat je terugbetaalt:</strong> een seintje als <a href="/hoger-inkomen-toeslag/">je inkomen</a> of <a href="/vermogensgrens-toeslagen/">je spaargeld</a> verandert.</li>
 </ul>
-<p>Kom je er niet uit? <a href="/vraag/" data-helder>Vraag het Helder</a>.</p>
+<p>Heb je een brief gekregen en weet je niet wat je moet doen? <a href="/brief-uitleggen/">BriefBuddy legt hem uit</a>. Kom je er niet uit? <a href="/vraag/" data-helder>Vraag het Helder</a>.</p>
 <p class="bron">De bedragen komen van Dienst Toeslagen, de Rijksoverheid en de SVB en worden elke dag gecontroleerd. <a href="/bronnen/">Bekijk alle bronnen</a>. Partnerlinks hebben geen invloed op de uitslag: ze staan er niet in. <a href="/over/">Zo verdienen we geld</a>.</p>`,
     faq: [
       ['Welke toeslagen heb ik recht op?', 'Dat hangt af van je inkomen, je spaargeld, je woning en je gezin. De bekendste zijn zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag. De ToeslagenRadar rekent ze alle vier uit en zoekt ook naar hulp van je gemeente en voor je energierekening.'],

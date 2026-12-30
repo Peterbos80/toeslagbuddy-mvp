@@ -62,25 +62,6 @@
    "reden": "De rekenpagina's van het CAK noemden op 30 december 2026 nog alleen 2026. De wekelijkse bronnencontrole ziet het als ze wijzigen."
   },
   {
-   "id": "INH-12",
-   "prioriteit": "P1",
-   "batch": 7,
-   "onderdeel": "Zzp",
-   "probleem": "De mkb-winstvrijstelling voor 2027 heeft geen officiële bron; de pagina noemde 12,7% zonder jaar.",
-   "oplossing": "De pagina zegt nu dat 12,7% van 2026 is en dat we voor 2027 met hetzelfde percentage rekenen, omdat de Belastingdienst nog niets noemt.",
-   "bestanden": [
-    "src/site/pages.js"
-   ],
-   "afhankelijkheden": "",
-   "risico": "laag",
-   "acceptatie": "Percentage voor 2027 met bron.",
-   "tests": "",
-   "status": "BLOCKED",
-   "commit": "d46c923",
-   "bewijs": "Belastingdienst noemt 2025 en 2026; de pagina voor 2027 bestaat niet (404). Het overzicht belastingwijzigingen 2027 van de Rijksoverheid (16 december 2026) noemt de zelfstandigenaftrek wel en deze vrijstelling niet.",
-   "reden": "Nog geen officiële bron voor 2027. De tekst is wel eerlijk gemaakt."
-  },
-  {
    "id": "AAN-04",
    "prioriteit": "P1",
    "batch": 7,

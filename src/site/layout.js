@@ -315,6 +315,7 @@ const vasteBedragen = (html) => {
 export function layout(page, body) {
   let tabelNr = 0;
   page.metVergelijker = body.includes('data-vergelijker=');
+  if (page.metVergelijker) page.css = [...new Set([page.css || [], 'vergelijker-blok'].flat())];
   body = body.replace(TABEL_SCROLL, () => TABEL_SCROLL_A11Y.replace('aria-label="Tabel', `aria-label="Tabel ${++tabelNr}`));
   const taal = page.taal || 'nl';
   const T = teksten(taal);

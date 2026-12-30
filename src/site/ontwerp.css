@@ -713,6 +713,8 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .partner-knop { width: 100%; max-width: 360px; }
 .partner-voet { margin: 10px 0 0 !important; font-size: 1rem; color: var(--zacht); }
 [data-result] .partner { margin-top: 24px; }
+.partner-opties { margin: 12px 0 0; }
+.partner-opties a { font-weight: 600; }
 
 /* ── Helder: vraagbaak ── */
 .helder-blok { margin: 8px 0 32px; padding: 20px; border-radius: var(--radius); background: color-mix(in srgb, var(--merk-vast, #0b7a5e) 7%, var(--bg, #ffffff)); border: 1px solid var(--rand, #d8e0dd); }
@@ -970,16 +972,6 @@ body.widget .snelcheck { margin: 0; }
 .beoordeel { margin: 24px 0 0; padding: 20px 22px; border-radius: var(--radius); background: var(--vlak-2); }
 .beoordeel fieldset { border: 0; margin: 0; padding: 0; }
 .beoordeel legend { font-weight: 800; font-size: 1.125rem; padding: 0; margin-bottom: 6px; }
-.bo-rij { display: flex; align-items: center; flex-wrap: wrap; }
-.bo-rij label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; border-radius: var(--radius-s); }
-.bo-rij input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.bo-s { font-size: 2.1rem; line-height: 1; color: var(--accent); transition: transform .15s var(--ease); }
-.bo-rij label:not(.aan) .bo-s { color: var(--lijn-sterk); }
-.bo-rij:hover label .bo-s { color: var(--accent); }
-.bo-rij label:hover ~ label .bo-s { color: var(--lijn-sterk); }
-.bo-rij label:hover .bo-s { transform: scale(1.12); }
-.bo-rij input:focus-visible ~ .bo-s { outline: 3px solid var(--merk); border-radius: var(--radius-s); }
-.bo-woord { margin-left: 10px; font-weight: 700; color: var(--zacht); }
 .beoordeel [data-bo-meer] { margin-top: 14px; }
 .beoordeel .veld.smal { max-width: 280px; }
 .beoordeel textarea { width: 100%; }
@@ -988,19 +980,6 @@ body.widget .snelcheck { margin: 0; }
 .bo-regel { margin: 4px 0 14px; }
 .bo-regel a { color: var(--tekst); text-underline-offset: 3px; }
 .bo-ster, .bo-sterren { color: var(--accent-tekst); }
-.bo-sterren { letter-spacing: 1px; }
-.bo-uit { color: var(--lijn-sterk); }
-.bo-score { margin: 0 0 24px; }
-.bo-score h2 { margin-top: 0; }
-.bo-verdeling { list-style: none; margin: 0; padding: 0; max-width: 440px; display: grid; gap: 6px; }
-.bo-verdeling li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 3em; gap: 12px; align-items: center; margin: 0; font-variant-numeric: tabular-nums; }
-.bo-verdeling li > span:last-child { text-align: right; }
-.bo-balk { height: 10px; border-radius: 999px; background: var(--vlak-2); overflow: hidden; }
-.bo-balk i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-.bo-lijst { list-style: none; margin: 0 0 32px; padding: 0; }
-.bo-lijst li { margin: 0; padding: 18px 0; border-top: 1px solid var(--lijn); }
-.bo-lijst p { margin: 0 0 4px; }
-.bo-tekst { overflow-wrap: anywhere; max-width: 62ch; }
 @media print { .beoordeel { display: none; } }
 
 /* ── Dit speelt nu, kansen en missie ── */
@@ -1045,17 +1024,6 @@ body.widget .snelcheck { margin: 0; }
 
 .tabel-scroll caption { text-align: left; padding: 6px 12px 10px; font-weight: 600; }
 
-/* ── Partnervergelijkers op eigen pagina's (src/site/vergelijkers.js) ── */
-.vergelijker { padding: 20px 22px; margin: 22px 0; border: 1px solid var(--lijn); border-radius: var(--radius); background: var(--vlak); }
-.vergelijker h2 { margin: 4px 0 6px; font-size: 1.5rem; }
-.vergelijker .vg-pak { margin: 8px 0 14px; }
-.vg-feiten { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 1rem; }
-.vergelijker .vg-status:empty { display: none; }
-.vergelijker [data-vg-venster] { margin: 16px -10px 0; }
-.vergelijker iframe { display: block; width: 100%; border: 1px solid var(--lijn); border-radius: var(--radius-s); background: #fff; transition: height .2s; }
-.partner-opties { margin: 12px 0 0; }
-.partner-opties a { font-weight: 600; }
-@media (prefers-reduced-motion: reduce) { .vergelijker iframe { transition: none; } }
 
 /* ── Helder als gids: gezicht, kaarten, 'dit heb ik van je nodig' en één vraag tegelijk ── */
 .chat-knop img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 255 255 / .6); flex: none; }
@@ -1188,15 +1156,17 @@ body.widget .snelcheck { margin: 0; }
 .ko-uitkomst dd { margin: 0; font-weight: 700; white-space: nowrap; }
 
 /* Ingangen naar Helder op logische plekken */
-.helder-link { margin: 14px 0 0; }
-.helder-link a { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 18px 8px 8px; border-radius: 999px; background: var(--merk-licht); color: var(--tekst); text-decoration: none; line-height: 1.3; }
-.helder-link a:hover { box-shadow: inset 0 0 0 2px var(--merk-vast); }
-.helder-link strong { color: var(--merk-donker); }
+.helder-link, .brief-link { margin: 14px 0 0; }
+.brief-link { margin-bottom: 18px; }
+.brief-link .ico { flex: none; width: 24px; height: 24px; margin-left: 10px; color: var(--merk-donker); }
+.helder-link a, .brief-link a { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 18px 8px 8px; border-radius: 999px; background: var(--merk-licht); color: var(--tekst); text-decoration: none; line-height: 1.3; }
+.helder-link a:hover, .brief-link a:hover { box-shadow: inset 0 0 0 2px var(--merk-vast); }
+.helder-link strong, .brief-link strong { color: var(--merk-donker); }
 .helder-link img, .helder-verder img { flex: none; border-radius: 50%; }
 .helder-verder { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0 0; padding: 18px; border-radius: var(--radius); background: var(--merk-licht); }
 .helder-verder p { margin: 0; }
 .helder-verder .knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-@media print { .helder-link, .helder-verder { display: none; } }
+@media print { .helder-link, .brief-link, .helder-verder { display: none; } }
 
 /* Alle apparaten */
 /* Vinger in plaats van muis: iPhones zoomen in op velden met letters kleiner dan 16 px */

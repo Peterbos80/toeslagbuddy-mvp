@@ -50,6 +50,7 @@ export const hulpPaginas = [
 <li><strong>Inspreken.</strong> Tik op de microfoon en zeg je vraag. Je browser zet je stem om in tekst; in Chrome gebeurt dat via Google. Helder leest het antwoord dan ook voor. Liever niet? Typ je vraag gewoon.</li>
 <li><strong>Een automatische chatassistent, geen mens.</strong> Helder geeft informatie, geen persoonlijk advies. Alleen Dienst Toeslagen beslist hoeveel toeslag je krijgt.</li>
 </ul>
+<p>Heb je een brief gekregen? Plak de tekst in je gesprek met Helder. Of maak een foto met <a href="/brief-uitleggen/">BriefBuddy</a>: die leest hem en helpt je met een antwoord.</p>
 <h2>Waarom geen gewone AI-chatbot?</h2>
 <p>Bij geld en toeslagen moet een antwoord kloppen. In een onderzoek uit 2026 naar 39 chatbots van gemeenten was 64% van de antwoorden fout en maar 10% goed (<a href="https://www.binnenlandsbestuur.nl/digitaal/chatbots-beantwoorden-tien-procent-vragen-goed" rel="noopener">Binnenlands Bestuur</a>). Chatbots die zelf tekst maken, kunnen bedragen of regels verzinnen. Helder doet dat niet: als Helder het niet zeker weet, zegt Helder dat en verwijst je door.</p>
 <h2>Liever iemand spreken?</h2>

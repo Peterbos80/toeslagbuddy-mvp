@@ -1167,6 +1167,7 @@ ${tabel(['Wat', 'Prijs'], [
   },
   {
     slug: '/beoordelingen/',
+    css: 'beoordelingen',
     kort: 'Beoordelingen',
     toonScore: true,
     title: 'Beoordelingen van ToeslagBuddy: ervaringen van bezoekers',

@@ -305,10 +305,10 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "klopt vanaf 1 januari 2027",
-   "tests": "",
-   "status": "OPEN",
+   "tests": "test/e2e/familie.e2e.js",
+   "status": "DONE",
    "voor": "aanvullend",
-   "reden": "bedragen horen bij het deel ouders en zorg"
+   "bewijs": "Gedaan bij de aanvullende onderdelen (AAN-02): na 1 januari staan de grenzen van 2027 bovenaan."
   },
   {
    "id": "SEO-17",

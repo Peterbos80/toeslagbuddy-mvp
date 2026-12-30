@@ -1,0 +1,24 @@
+/* Alleen /beoordelingen/ */
+.bo-rij { display: flex; align-items: center; flex-wrap: wrap; }
+.bo-rij label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; border-radius: var(--radius-s); }
+.bo-rij input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bo-s { font-size: 2.1rem; line-height: 1; color: var(--accent); transition: transform .15s var(--ease); }
+.bo-rij label:not(.aan) .bo-s { color: var(--lijn-sterk); }
+.bo-rij:hover label .bo-s { color: var(--accent); }
+.bo-rij label:hover ~ label .bo-s { color: var(--lijn-sterk); }
+.bo-rij label:hover .bo-s { transform: scale(1.12); }
+.bo-rij input:focus-visible ~ .bo-s { outline: 3px solid var(--merk); border-radius: var(--radius-s); }
+.bo-woord { margin-left: 10px; font-weight: 700; color: var(--zacht); }
+.bo-sterren { letter-spacing: 1px; }
+.bo-uit { color: var(--lijn-sterk); }
+.bo-score { margin: 0 0 24px; }
+.bo-score h2 { margin-top: 0; }
+.bo-verdeling { list-style: none; margin: 0; padding: 0; max-width: 440px; display: grid; gap: 6px; }
+.bo-verdeling li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 3em; gap: 12px; align-items: center; margin: 0; font-variant-numeric: tabular-nums; }
+.bo-verdeling li > span:last-child { text-align: right; }
+.bo-balk { height: 10px; border-radius: 999px; background: var(--vlak-2); overflow: hidden; }
+.bo-balk i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bo-lijst { list-style: none; margin: 0 0 32px; padding: 0; }
+.bo-lijst li { margin: 0; padding: 18px 0; border-top: 1px solid var(--lijn); }
+.bo-lijst p { margin: 0 0 4px; }
+.bo-tekst { overflow-wrap: anywhere; max-width: 62ch; }

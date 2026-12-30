@@ -2,6 +2,7 @@
 // ouderen en mantelzorgers. build.js roept bouwFamilie() aan. Regels en bedragen komen uit
 // data/familie/regels/ (met officiële bron); rekenen gebeurt met src/familie/.
 import { briefBuddyBlok } from './briefbuddy-blok.js';
+import { naarBrief } from './naar-brief.js';
 import { join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -172,6 +173,7 @@ ${formulier}
 <div class="f-uitkomst" data-uitkomst data-leeg aria-live="polite"><div><div style="max-width:180px;margin:0 auto 12px">${ILLU.leeg}</div><p>Vul links je situatie in. De uitkomst komt hier te staan, met de berekening erbij.</p></div></div>
 </div>
 ${bronnenRij(regel)}
+${naarBrief(slug, uitleg)}
 <div class="f-artikel">${uitleg}</div>
 ${regelsJson(regelIds)}`;
   return pagina({ slug, title, description, h1, kort: h1, kruimel: KRUIMEL(slug, h1, [['/familie/#rekenhulpen', 'Rekenhulpen']]), html, faq, script: ['familie-rekenhulp.js'], schemas: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url: config.url + slug, applicationCategory: 'FinanceApplication', operatingSystem: 'Alle', inLanguage: 'nl-NL', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, dateModified: regel.gecontroleerdOp }] });
