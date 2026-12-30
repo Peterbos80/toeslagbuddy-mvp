@@ -1,0 +1,1 @@
+import{$t as e,Jt as t,Wt as n,Yt as r,Zt as i,a,i as o,mt as s,n as c,o as l,pt as u,t as d}from"./bron-iMRsWo1M.js";var f=e(i(),1),p=r(),m=t();s({locale:u});var h=d(o(),c);p.createRoot(document.getElementById(`root`)).render(m.jsx(f.StrictMode,{children:m.jsx(a,{dataProvider:h,authProvider:c,i18nProvider:l,store:n(),disableTelemetry:!0})}));

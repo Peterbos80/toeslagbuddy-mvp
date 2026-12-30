@@ -32,8 +32,9 @@ const AANPASSEN: Record<string, [string, string][]> = {
   ],
   // Op de telefoon staat onze controle bovenaan bij 'Gegevens'
   "atomic-crm/contacts/ContactShow.tsx": [
-    ['import { useState } from "react";\n', 'import { useState } from "react";\nimport { Toeslagen } from "/tb/Toeslagen.tsx";\n'],
-    ['<TabsContent value="details" className="mt-4">\n', '<TabsContent value="details" className="mt-4">\n<Toeslagen />\n'],
+    ['import { useState } from "react";\n', 'import { useState } from "react";\nimport { Toeslagen } from "/tb/Toeslagen.tsx";\nimport { Dossier } from "/tb/Dossier.tsx";\n'],
+    ['<TabsContent value="details" className="mt-4">\n', '<TabsContent value="details" className="mt-4">\n<Toeslagen />\n<Dossier />\n'],
+    ['    <div className="mt-2 mb-2 flex gap-8">\n      <div className="flex-1">\n', '    <div className="mt-2 mb-2 flex gap-8">\n      <div className="flex-1 min-w-0">\n<Dossier />\n'],
   ],
   "atomic-crm/misc/RelativeDate.tsx": [['import { enUS, fr } from "date-fns/locale";', 'import { nl } from "date-fns/locale";'], ['locale.startsWith("fr") ? fr : enUS', "locale ? nl : nl"]],
   "atomic-crm/tasks/Task.tsx": [["showDate showTime />", "showDate />"], ["          <Checkbox\n            id={labelId}\n", "          <Checkbox\n            id={labelId}\n            aria-label={`Klaar: ${task.text}`}\n"]],
@@ -53,6 +54,20 @@ const AANPASSEN: Record<string, [string, string][]> = {
   "atomic-crm/root/CRM.tsx": [["    storage: localStorage,\n", "    storage: undefined,\n"], ["const queryClient = new QueryClient({", "const queryClient = props.queryClient ?? new QueryClient({"]],
   // De lijst met versies van het pakket zegt een kantoor niets; daar komt 'Kantoor beheren'
   "atomic-crm/layout/Header.tsx": [["                  <ChangelogMenuItem />\n", "                  <KantoorMenu />\n"], ['import { UserMenu } from "@/components/admin/user-menu";\n', 'import { UserMenu } from "@/components/admin/user-menu";\nimport { KantoorMenu } from "/tb/KantoorMenu.tsx";\n']],
+  "atomic-crm/dashboard/Dashboard.tsx": [
+    ['import { Welcome } from "./Welcome";\n', 'import { Welcome } from "./Welcome";\nimport { Aandacht } from "/tb/Aandacht.tsx";\n'],
+    ['        <div className="flex flex-col gap-6">\n', '        <div className="flex flex-col gap-6">\n          <Aandacht />\n'],
+  ],
+  "atomic-crm/dashboard/MobileDashboard.tsx": [
+    ['import { Welcome } from "./Welcome";\n', 'import { Welcome } from "./Welcome";\nimport { Aandacht } from "/tb/Aandacht.tsx";\n'],
+    ["      <DashboardActivityLog />\n", '      <div className="mb-6"><Aandacht /></div>\n      <DashboardActivityLog />\n'],
+  ],
+  // Bijlagen passen niet versleuteld in de gratis opslag. Dan bieden we ze ook niet aan: anders raak je ze kwijt.
+  "atomic-crm/notes/NoteInputs.tsx": [
+    ['        <FileInput\n          source="attachments"\n          label="resources.notes.fields.attachments"\n          multiple\n        >\n          <AttachmentField source="src" title="title" target="_blank" />\n        </FileInput>\n', ""],
+    ['import { FileInput } from "@/components/admin/file-input";\n', ""], ['import { AttachmentField } from "./AttachmentField";\n', ""],
+  ],
+  "atomic-crm/notes/NoteInputsMobile.tsx": [['        <AttachmentPreviewsMobile />\n        <AttachButton />\n', ""]],
   "atomic-crm/dashboard/DashboardStepper.tsx": [["<Progress ", '<Progress aria-label="Zo ver ben je" ']],
   // Knoppen en velden zonder naam: een schermlezer moet weten wat ze doen
   "atomic-crm/tags/TagChip.tsx": [['className="transition-colors p-0 ml-1 cursor-pointer"', 'className="transition-colors p-0 ml-1 cursor-pointer" aria-label={`Label ${tag.name} weghalen`}']],

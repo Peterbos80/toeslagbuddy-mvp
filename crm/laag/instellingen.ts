@@ -22,7 +22,7 @@ const instellingen = {
     { value: "hot", label: "Actie nodig", color: "#e2674a" }, { value: "warm", label: "Wacht op antwoord", color: "#f2b632" }, { value: "cold", label: "Nog controleren", color: "#7fb2dc" }, { value: "in-contract", label: "Op orde", color: "#3aa981" },
   ],
   taskTypes: [
-    { value: "controle", label: "Controle" }, { value: "aanvraag", label: "Aanvraag" }, { value: "wijziging", label: "Wijziging doorgeven" }, { value: "bellen", label: "Bellen" }, { value: "mailen", label: "Mailen" }, { value: "brief", label: "Brief" }, { value: "afspraak", label: "Afspraak" }, { value: "overig", label: "Overig" },
+    { value: "controle", label: "Controle" }, { value: "aanvraag", label: "Aanvraag" }, { value: "wijziging", label: "Wijziging doorgeven" }, { value: "bellen", label: "Bellen" }, { value: "mailen", label: "Mailen" }, { value: "brief", label: "Brief" }, { value: "termijn", label: "Termijn" }, { value: "afspraak", label: "Afspraak" }, { value: "overig", label: "Overig" },
   ],
 };
 

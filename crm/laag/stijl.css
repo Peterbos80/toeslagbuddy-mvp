@@ -10,3 +10,9 @@
 [role="tab"][aria-selected="false"] { color: var(--muted-foreground) !important; }
 [data-sonner-toaster] [data-sonner-toast][data-type="success"] { background: #ddf5ea !important; color: #075a45 !important; border-color: #a9dfc8 !important; }
 [data-sonner-toaster] [data-sonner-toast][data-type="error"] { background: #fde8e6 !important; color: #8c1c13 !important; border-color: #f3bdb7 !important; }
+/* Een brief of stuk printen: alleen de tekst, zonder het scherm eromheen */
+#tb-print { display: none; }
+@media print {
+  body:has(#tb-print) > *:not(#tb-print) { display: none !important; }
+  body:has(#tb-print) #tb-print { display: block; white-space: pre-wrap; font: 11pt/1.5 Calibri, Arial, sans-serif; color: #000; }
+}

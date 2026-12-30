@@ -99,3 +99,13 @@ export async function leesXlsx(buffer) {
   }
   return rijen;
 }
+
+/** Alle bestanden in een zip, als tekst. Banken leveren afschriften vaak zo aan: één bestand per dag. */
+export async function leesZip(buffer) {
+  const b = new Uint8Array(buffer), uit = [], budget = { over: MAX_UIT };
+  for (const [naam, f] of inhoud(b)) {
+    if (/\/$|^__MACOSX/.test(naam)) continue;
+    uit.push({ naam, tekst: new TextDecoder().decode(await pakUit(b.subarray(f.van, f.van + f.grootte), f.methode, budget)) });
+  }
+  return uit;
+}

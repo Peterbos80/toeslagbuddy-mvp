@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Contact } from "@/components/atomic-crm/types";
-import { actieSoort, alsActie, controleer, JAAR, notitie, samenvatting, VELDEN, wat, type Situatie } from "./controle";
+import { actieSoort, alsActie, controleer, JAAR, notitie, samenvatting, VELDEN, type Situatie } from "./controle";
 
 export type Client = Contact & { toeslag?: Situatie };
 const euro = (n: number) => `€ ${Math.round(n).toLocaleString("nl-NL")}`;
