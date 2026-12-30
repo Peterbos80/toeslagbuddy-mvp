@@ -2,10 +2,11 @@
 //   LEES_SLEUTEL=<openbare RSA-sleutel, base64 (spki/der)> node agents/bezoek.js
 // De uitkomst wordt versleuteld met die sleutel; alleen wie de geheime helft heeft
 // (de werksessie die erom vroeg) kan hem openen. Zonder geldige sleutel: geen cijfers.
-// Leest alleen de eigen teller: geen leads, geen omzet, geen personen.
+// Leest de eigen teller en, met WAT=bedrijf, totalen van de organisatie (agents/bedrijf.js). Nooit namen of personen.
 import { constants, createCipheriv, createDecipheriv, createPublicKey, privateDecrypt, publicEncrypt, randomBytes } from 'node:crypto';
 import { maakApi } from '../scripts/supabase-installeren.js';
 import { maakOpslag } from './opslag.js';
+import { VRAAG_BEDRIJF } from './bedrijf.js';
 
 const DAG = `(now() at time zone 'Europe/Amsterdam')::date`;
 const som = (soort, waar) => `coalesce(sum(aantal) filter (where soort = '${soort}' and ${waar}), 0)::int`;
@@ -29,7 +30,7 @@ export function versleutel(gegevens, sleutel) {
   if (publiek.asymmetricKeyType !== 'rsa' || publiek.asymmetricKeyDetails.modulusLength < 2048) throw new Error('sleutel te zwak');
   const k = randomBytes(32), iv = randomBytes(12), c = createCipheriv('aes-256-gcm', k, iv);
   // Vaste lengte: anders verraadt de lengte van de tekst hoe groot de getallen zijn
-  const tekst = Buffer.concat([c.update(JSON.stringify(gegevens).padEnd(4096), 'utf8'), c.final()]);
+  const tekst = Buffer.concat([c.update(JSON.stringify(gegevens).padEnd(16384), 'utf8'), c.final()]);
   return [publicEncrypt(oaep(publiek), k), iv, c.getAuthTag(), tekst].map((b) => b.toString('base64')).join('.');
 }
 
@@ -46,5 +47,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } catch { console.log('Geen geldige leessleutel: er worden geen cijfers getoond.'); process.exit(1); }
   const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
   const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
-  console.log(`VERSLEUTELD ${versleutel((await opslag.sql(VRAAG))[0], process.env.LEES_SLEUTEL)}`);
+  console.log(`VERSLEUTELD ${versleutel({ ...(await opslag.sql(VRAAG))[0], ...(process.env.WAT === 'bedrijf' ? (await opslag.sql(VRAAG_BEDRIJF))[0] : {}) }, process.env.LEES_SLEUTEL)}`);
 }
