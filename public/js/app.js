@@ -126,7 +126,7 @@ function deelBlok() {
 
 // Je overzicht uit de Radar, als je dat al hebt. Los geladen: de Engelse pagina's hebben dit niet nodig.
 let mijn = null;
-const mijnKlaar = paginaTaal() === 'nl' ? import('./overzicht.js').then((m) => { mijn = m.overzicht(); }).catch(() => {}) : Promise.resolve();
+const mijnKlaar = TAAL === 'nl' ? import('./overzicht.js').then((m) => { mijn = m.voorRekenhulp(); }).catch(() => {}) : Promise.resolve();
 
 // Na één toeslag of de hele check: verder zoeken in de ToeslagenRadar, met de
 // antwoorden van zojuist. Die gaan via sessionStorage mee (alleen dit apparaat,
@@ -134,9 +134,7 @@ const mijnKlaar = paginaTaal() === 'nl' ? import('./overzicht.js').then((m) => {
 const NAAR_RADAR = ['zorgtoeslag', 'huurtoeslag', 'kindgebondenBudget', 'kinderopvangtoeslag', 'kinderbijslag', 'alles'];
 function radarBlok(calc) {
   if (TAAL !== 'nl' || !NAAR_RADAR.includes(calc)) return '';
-  if (mijn) return `<section class="naar-radar" aria-labelledby="nr-kop"><h3 id="nr-kop">Zet dit in je overzicht</h3>
-<p>We vullen aan wat je hier invulde. Je andere antwoorden blijven staan.</p>
-<p><a class="knop" href="/toeslagenradar/" data-naar-radar>Zet in mijn overzicht</a></p></section>`;
+  if (mijn) return mijn.blok;
   return `<section class="naar-radar" aria-labelledby="nr-kop"><h3 id="nr-kop">Er kan nog meer bij je passen</h3>
 <p>De ToeslagenRadar gaat verder met wat je net invulde. Hij zoekt ook je andere toeslagen, hulp bij je energierekening en geld van je gemeente.</p>
 <p><a class="knop" href="/toeslagenradar/" data-naar-radar>Zoek verder in de Radar</a></p></section>`;
@@ -690,10 +688,8 @@ document.querySelectorAll('form[data-calc]').forEach((form) => {
     else if (TAAL === 'nl') {
       // Los geopend, maar je vulde eerder al iets in: dan staat dat hier klaar
       mijnKlaar.then(async () => {
-        const velden = mijn && (await import('./radar-route.js')).veldenVoor(form.dataset.calc, mijn.antwoorden);
-        if (!velden?.length || sessionStorage.getItem(sleutel)) return;
-        vulIn(velden);
-        form.insertAdjacentHTML('afterbegin', '<p class="ov-klaar" role="status">Alvast ingevuld met je antwoorden uit je overzicht. Aanpassen mag.</p>');
+        const velden = await mijn?.velden(form.dataset.calc);
+        if (velden?.length && !sessionStorage.getItem(sleutel)) { vulIn(velden); mijn.meld(form); }
       }).catch(() => {});
     }
   }

@@ -4,7 +4,7 @@ import { postcodeGemeente, vindGemeente, lijktPostcode, voorGemeente, vraagAanGe
 import { postcodes, lokaal, feiten } from './gemeente-data.js';
 import { bedragVoor, bedragJaar } from './gemeentefeiten.js';
 import { esc, tel, kopieer } from './hulp-gedeeld.js';
-import { overzicht, metGemeente } from './overzicht.js';
+import { overzicht, metGemeente, metOpmaak } from './overzicht.js';
 
 const app = document.querySelector('[data-gemeente]');
 if (app) {
@@ -41,7 +41,7 @@ if (app) {
     const bedrag = (t) => (t.id === 'inkomenstoeslag' && x ? `<p><strong>Vanaf ${x.geschat ? 'ongeveer ' : ''}€ ${Math.round(x.bedrag)} per jaar</strong> (bedrag van ${bedragJaar(f, bedragen.norm)}). <a href="${esc(bedragen.paginas[g] || '/individuele-inkomenstoeslag/')}">Bekijk de inkomensgrens</a></p>` : '');
     uit.innerHTML = `<div class="bu-uitkomst">
 <h3 tabindex="-1" data-kop>Gemeente ${esc(g)}: ${met.length} soorten hulp met eigen regels</h3>
-${overzicht() && metGemeente(g) ? `<p class="ov-klaar"><strong>${esc(g)} staat in je overzicht.</strong> <a href="/toeslagenradar/">Terug naar mijn overzicht</a></p>` : ''}
+${overzicht() && metGemeente(g) && metOpmaak() ? `<p class="ov-klaar"><strong>${esc(g)} staat in je overzicht.</strong> <a href="/toeslagenradar/">Terug naar mijn overzicht</a></p>` : ''}
 <ul class="kansen-raster">${met.map((t) => `<li class="kans k-erbij"><h4>${esc(t.naam)}</h4><p>${esc(t.uitleg)}</p><p class="kans-wanneer">${esc(t.voor)}</p>${bedrag(t)}
 <ul class="gem-regels">${t.regels.map((r) => `<li><a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(r.titel)}</a>${jaar(r.sinds) ? ` <span class="subtiel">(geldt sinds ${jaar(r.sinds)})</span>` : ''}</li>`).join('')}</ul></li>`).join('')}</ul>
 ${zonder.length ? `<h3>Vraag hier ook naar</h3><p>Hiervoor vonden we geen aparte regel van jouw gemeente. Dat betekent niet dat het er niet is.</p><ul>${zonder.map((t) => `<li><strong>${esc(t.naam)}</strong>${t.altijd ? ' (bestaat in elke gemeente)' : ''}: ${esc(t.uitleg)}</li>`).join('')}</ul>` : ''}

@@ -1,0 +1,8 @@
+/* Mijn overzicht: vanaf elke pagina met één tik terug naar je eigen uitslag */
+.ov-balk { display: block; background: var(--lucht); color: var(--tekst); text-decoration: none; border-bottom: 1px solid var(--lijn); }
+.ov-balk .wrap { display: flex; justify-content: space-between; align-items: center; gap: 4px 20px; min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+.ov-balk .ov-terug { color: var(--merk-donker); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ov-balk:hover .ov-terug { text-decoration-thickness: 2px; }
+.ov-klaar { margin: 0 0 14px; padding: 10px 14px; border-radius: var(--radius-s); background: var(--lucht); }
+@media (max-width: 560px) { .ov-balk .wrap { display: block; } .ov-balk .wrap > span { display: block; } .ov-balk .ov-som { font-size: .94rem; } }
+@media print { .ov-balk { display: none; } }

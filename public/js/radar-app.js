@@ -177,7 +177,7 @@ if (app) {
     const h = stappen[stap - 1].querySelector('h3');
     h.dataset.kop ||= h.textContent;
     h.textContent = aanvullen ? 'Vul je overzicht aan' : h.dataset.kop;
-    $('[data-verder]').textContent = (!kort && !volgende(stap)) || kort?.length === 0 ? kort ? 'Zet in mijn overzicht' : 'Bekijk mijn uitslag' : 'Volgende';
+    $('[data-verder]').textContent = (!kort && !volgende(stap)) || kort?.length === 0 ? aanvullen ? 'Zet in mijn overzicht' : 'Bekijk mijn uitslag' : 'Volgende';
     vragen.classList.toggle('is-begin', stap === lijst[0]);
     vragen.dataset.klaar = ''; // vanaf nu regelt dit script welke vraag je ziet
     fout('');
