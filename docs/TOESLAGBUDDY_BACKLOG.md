@@ -9,10 +9,10 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | Prioriteit | Totaal | IN_PROGRESS | TESTING | OPEN | BLOCKED | DEFERRED | DONE |
 |---|---|---|---|---|---|---|---|
 | P0 | 21 | 0 | 2 | 1 | 0 | 0 | 18 |
-| P1 | 102 | 0 | 8 | 4 | 7 | 0 | 83 |
-| P2 | 46 | 3 | 0 | 6 | 9 | 5 | 23 |
+| P1 | 102 | 0 | 8 | 3 | 7 | 0 | 84 |
+| P2 | 46 | 3 | 0 | 5 | 9 | 5 | 24 |
 | P3 | 10 | 0 | 0 | 1 | 1 | 8 | 0 |
-| **Totaal** | 179 | 3 | 10 | 12 | 17 | 13 | 124 |
+| **Totaal** | 179 | 3 | 10 | 10 | 17 | 13 | 126 |
 
 ## Waar elk hoofdstuk van de opdracht is gepland
 
@@ -50,7 +50,6 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | PLAN-11 | P1 | 11 | Techniek en beveiliging | Lint en typecontrole ontbreken; rechten, invoer en limieten zijn niet in één keer nagelopen | Lint en typecontrole toevoegen, afhankelijkheden, database-rechten, invoer, limieten en workflows nalopen | TESTING | Gebouwd en getest (zie TEC-punten). De controle op de server volgt zodra het token van Supabase is vernieuwd |
 | INH-11 | P1 | 1 | combinatiekorting en AOW-bedragen | Tabellen 2027 konden niet opnieuw worden gelezen (404). | Opnieuw vergelijken als de pagina er weer is. | OPEN | Bron niet te openen; laatste controle volgens de code op 27 december 2026. |
 | INH-12 | P1 | 1 | zzp | Mkb-winstvrijstelling 2027 heeft nog geen officiële bron; we rekenen door met 12,7%. | Nakijken zodra de pagina 2027 van de Belastingdienst er is. | OPEN | Pagina 2027 bestond nog niet op 29 december 2026. |
-| PLAN-00a | P1 | 0 | Inventaris van functies en architectuur | Er is geen volledig overzicht van alle functies, koppelingen en tests | Functie-overzicht en architectuur maken, met per functie de zes statusniveaus uit de opdracht | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 11 |
 | PLAN-12b | P1 | 12 | Eindrapport | De opdracht vraagt aantallen, voor en na, risico’s en scores | Rapport met de vijftien onderdelen en dertien onderbouwde scores van hoofdstuk 19 | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 13 |
 | BRF-16 | P1 | 5 | Nieuwe afscherming op de server | De server gebruikt de oude, smallere controle tot de functie opnieuw is geïnstalleerd. De browser schermt al wel met de nieuwe regels af. | Na samenvoegen de functie brief-ai opnieuw installeren. | BLOCKED | Site staat live sinds 29-12-2026. Op de server zetten mislukte: het toegangstoken van Supabase in GitHub is niet meer geldig. De eigenaar maakt een nieuw token. |
 | EER-03 | P1 | 5 | BriefBuddy, foto | De fotolezer is alleen getest met nagemaakte foto's, niet met echte brieven op een echte telefoon | Proef met echte brieven door de eigenaar; de foto zelf wordt nergens heen gestuurd | BLOCKED | Kan alleen met een echte telefoon |
@@ -64,7 +63,6 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | PLAN-07c | P2 | 7 | Hulpverleners en organisaties | Claims moeten precies kloppen met wat de functie doet | Eigen route, privacy en pilotstatus nalopen | IN_PROGRESS | Loopt nu |
 | BUD-10 | P2 | 6 | Abonnementen naar Mijn Buddy | Een uiterste opzegdatum uit het abonnementenoverzicht gaat alleen naar Google Agenda. | Dezelfde knop als bij BriefBuddy: voegDatumToe() uit buddy-opslag.js is er klaar voor. | OPEN | P2; deze ronde alleen P0 en P1 |
 | BUD-12 | P2 | 6 | Mijn Buddy is lang op de telefoon | De pagina is 10.200 pixels hoog op 390 px (was 11.400), vooral door de gewone blokken onder de tool. | Blokken onder de tool inklappen of combineren. | OPEN | raakt de opbouw van alle pagina’s |
-| PLAN-09 | P2 | 9 | Conversie en meten | Niet elke stap uit de opdracht wordt gemeten | Meetplan met vaste lijst van gebeurtenissen, nooit persoonlijke inhoud | OPEN | Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 10 |
 | REC-16 | P2 | 2 | Toeslagen, verrekenen | De uitleg noemt niet dat je de beslagvrije voet kunt laten herberekenen en dat een persoonlijke regeling het verrekenen stopt. | Eén zin toevoegen en meteen inspreken. | OPEN | P2, en een nieuwe zin verbergt de knop Luister tot hij is ingesproken. |
 | REC-18 | P2 | 2 | Toeslagen, hardheid | Matiging van een terugvordering staat niet op de site en is niet onderzocht. | Officiële voorwaarden opzoeken en kort uitleggen, met verwijzing naar sociaal raadslieden. | OPEN | P2; buiten deze zuinige ronde gehouden. |
 | SEO-16 | P2 | 8 | Eigen bijdrage verpleeghuis | Titel en tekst gaan over 2026 en zeggen dat de bedragen op 1 januari 2027 omhooggaan. | Bedragen van 2027 van het CAK overnemen; titel en die zin aanpassen. | OPEN | bedragen horen bij het deel ouders en zorg |
@@ -97,7 +95,7 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 
 | ID | Prio | Onderdeel | Probleem | Oplossing | Bestanden | Afhankelijk van | Risico | Goed als | Tests | Status | Commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PLAN-00a | P1 | Inventaris van functies en architectuur | Er is geen volledig overzicht van alle functies, koppelingen en tests | Functie-overzicht en architectuur maken, met per functie de zes statusniveaus uit de opdracht | – | – | laag | docs/TOESLAGBUDDY_FUNCTIONALITY_INVENTORY.md en _ARCHITECTURE.md bestaan en zijn nagelopen; functies zonder test staan als punt in deze lijst | – | OPEN | – |
+| PLAN-00a | P1 | Inventaris van functies en architectuur | Er is geen volledig overzicht van alle functies, koppelingen en tests | Functie-overzicht en architectuur maken, met per functie de zes statusniveaus uit de opdracht | – | – | laag | docs/TOESLAGBUDDY_FUNCTIONALITY_INVENTORY.md en _ARCHITECTURE.md bestaan en zijn nagelopen; functies zonder test staan als punt in deze lijst | scripts/functies.js, scripts/inventaris.js | DONE | – |
 | PLAN-00b | P1 | Inventaris van beeld en adressen | Zonder nulmeting kan er ongemerkt iets verdwijnen | Alle adressen en beelden vastleggen en bij elke publicatie vergelijken | scripts/nulmeting.js, scripts/inventaris.js, docs/TOESLAGBUDDY_ASSET_INVENTORY.md | – | laag | Test faalt zodra een adres, foto, video of gestructureerd gegeven verdwijnt | test/behoud.test.js | DONE | c9a500a |
 
 ## Batch 1: Inhoudelijke betrouwbaarheid
@@ -279,8 +277,8 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 
 | ID | Prio | Onderdeel | Probleem | Oplossing | Bestanden | Afhankelijk van | Risico | Goed als | Tests | Status | Commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PLAN-09 | P2 | Conversie en meten | Niet elke stap uit de opdracht wordt gemeten | Meetplan met vaste lijst van gebeurtenissen, nooit persoonlijke inhoud | – | – | laag | docs/TOESLAGBUDDY_MEETPLAN.md bestaat; een test houdt vrije tekst tegen | – | OPEN | – |
 | EER-02 | P2 | AdSense | Advertenties staan technisch klaar maar leveren niets op zolang Google de site niet heeft goedgekeurd | Wachten op Google; daarna inkomsten meenemen in de vergelijking per maand | src/site/layout.js | goedkeuring Google | laag | Google heeft de site goedgekeurd en de inkomsten staan in het beheer | test/monetization.test.js | BLOCKED | – |
+| PLAN-09 | P2 | Conversie en meten | Niet elke stap uit de opdracht wordt gemeten | Meetplan met vaste lijst van gebeurtenissen, nooit persoonlijke inhoud | – | – | laag | docs/TOESLAGBUDDY_MEETPLAN.md bestaat; een test houdt vrije tekst tegen | test/meetplan.test.js | DONE | – |
 
 ## Batch 10: Toegankelijkheid en vormgeving
 

@@ -1,6 +1,7 @@
 // Mijn Buddy: je geldmomenten op één rij en in je eigen agenda.
 // Alles blijft op dit apparaat (localStorage); geen account, geen server.
 import { momenten, ics, googleAgendaUrl, schoonProfiel, datumTekst, maandTekst, dagenTot } from './buddy.js';
+import { tel } from './hulp-gedeeld.js';
 import { SLEUTEL, KAPOT, lees, schrijf, schoon, leeg, isBuddy } from './buddy-opslag.js';
 
 const app = document.querySelector('[data-mijn-buddy]');
@@ -11,6 +12,8 @@ const KORT = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'ok
 let { staat, toestand } = lees();
 let restOpen = false; // de latere momenten uitgeklapt?
 const bewaar = () => { toestand = schrijf(staat); };
+const geteld = new Set();
+const meet = (stap) => { if (!geteld.has(stap)) { geteld.add(stap); tel(`buddy-${stap}`, 'Mijn Buddy'); } }; // alleen dát, nooit wat is ingevuld
 const ingevuld = () => { const p = staat.profiel; return p.huurt !== null || p.toeslag !== null || p.wisselend !== null || p.kinderen.length > 0 || Object.values(p.contracten).some(Boolean) || staat.gedaan.length > 0 || staat.eigen.length > 0; };
 
 function download(naam, inhoud, type) {
@@ -185,6 +188,7 @@ const tijdlijn = () => {
 
 if (app) {
   render();
+  if (ingevuld()) meet('terug');
   app.addEventListener('toggle', (e) => { if (e.target.matches('.mb-later')) restOpen = e.target.open; }, true);
   // Verandert Mijn Buddy in een ander tabblad (een datum uit BriefBuddy), dan hier ook. Anders overschrijven we die.
   window.addEventListener('storage', (e) => { if (e.key === SLEUTEL && e.newValue) { ({ staat, toestand } = lees()); render(); } });
@@ -197,6 +201,7 @@ if (app) {
     else if (t.dataset.kindnaam !== undefined) p.kinderen[Number(t.dataset.kindnaam)].naam = t.value.slice(0, 30);
     else if (t.dataset.contract) p.contracten[t.dataset.contract] = t.value;
     else if (t.dataset.gedaan) {
+      if (t.checked) meet('afgevinkt');
       staat.gedaan = t.checked ? [...new Set([...staat.gedaan, t.dataset.gedaan])] : staat.gedaan.filter((x) => x !== t.dataset.gedaan);
     } else if (t.matches('[data-mb-import]') && t.files?.[0]) {
       t.files[0].text().then((tekst) => {
@@ -214,6 +219,7 @@ if (app) {
       });
       return;
     } else return;
+    if (!t.dataset.gedaan) meet('begonnen');
     staat.profiel = schoonProfiel(p);
     bewaar();
     const focus = document.activeElement?.id;
@@ -236,6 +242,7 @@ if (app) {
       render();
       app.querySelector('[data-kind-erbij]')?.focus();
     } else if (t.matches('[data-mb-ics]')) {
+      meet('agenda');
       const lijst = lijstNu().filter((x) => !staat.gedaan.includes(x.sleutel));
       download('mijn-buddy.ics', ics(lijst, { basis: location.origin }), 'text/calendar;charset=utf-8');
       status(`${lijst.length} datums in het agendabestand. Open het om ze in je agenda te zetten.`);

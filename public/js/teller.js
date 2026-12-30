@@ -48,13 +48,24 @@ export function foutNaam(e, eigen) {
   return bestand ? `fout-in-${bestand[1]}` : null;
 }
 
-// Vier signalen om de site te verbeteren, elk hoogstens één keer per pagina: een rekenhulp
-// begonnen, echt gelezen, laadsnelheid (LCP) en een fout in onze eigen code.
+// Waar iemand het echt regelt. Alleen de naam van de instantie telt, nooit welke link of wat er is ingevuld.
+const OFFICIEEL = [['toeslagen', /(^|\.)toeslagen\.nl$/], ['belastingdienst', /(^|\.)belastingdienst\.nl$/], ['svb', /(^|\.)svb\.nl$/], ['duo', /(^|\.)duo\.nl$/], ['uwv', /(^|\.)uwv\.nl$/], ['cak', /(^|\.)hetcak\.nl$/], ['noodfonds', /(^|\.)noodfondsenergie\.nl$/], ['rvo', /(^|\.)rvo\.nl$/]];
+export function officieelNaar(href) {
+  let host;
+  try { host = new URL(href).hostname; } catch { return null; }
+  const o = OFFICIEEL.find(([, re]) => re.test(host));
+  return o ? `naar-${o[0]}` : null;
+}
+
+// Vijf signalen om de site te verbeteren, elk hoogstens één keer per pagina: een rekenhulp
+// begonnen, naar de officiële instantie, echt gelezen, laadsnelheid (LCP) en een fout in onze eigen code.
 function extra(w, meld) {
   const d = w.document, gemeld = new Set();
   const een = (naam) => { if (!gemeld.has(naam)) { gemeld.add(naam); meld(naam); } };
   if (d.querySelector('[data-niet-gevonden]')) return een('niet-gevonden');
   d.addEventListener('input', (e) => { const c = e.target.closest?.('form[data-calc]')?.dataset.calc; if (c) een(`start-${c.toLowerCase()}`); });
+  // Op de pagina voor hulpverleners tellen we niet waar iemand op klikt (staat zo in de privacyverklaring)
+  if (!w.location.pathname.startsWith('/hulpverleners/')) d.addEventListener('click', (e) => { const n = officieelNaar(e.target.closest?.('a[href^="http"]')?.href); if (n) een(n); });
   w.addEventListener('error', (e) => { const f = foutNaam(e, w.location.origin); if (f) { een('fout-script'); een(f); } });
   // Gelezen = een halve minuut in beeld én voorbij de helft van de pagina
   let tijd = 0, diep = false;

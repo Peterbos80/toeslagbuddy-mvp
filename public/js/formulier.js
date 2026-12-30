@@ -104,6 +104,7 @@ export async function verstuur(form, extra = {}) {
     form.reset();
     delete form.dataset.gestart;
     try {
+      window.goatcounter?.count?.({ path: `formulier-${form.dataset.formulier || 'contact'}`, title: 'Formulier verstuurd', event: true }); // alleen het soort formulier
       window.plausible && window.plausible('Formulier', { props: { soort: form.dataset.formulier } });
     } catch {
       /* meten mag nooit het formulier breken */
