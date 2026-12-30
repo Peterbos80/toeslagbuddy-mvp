@@ -173,7 +173,6 @@ if (app) {
     $('[data-van]').textContent = lijst.length || N;
     $('.rd-balk i').style.width = `${Math.round(((lijst.indexOf(stap) + 1) / (lijst.length || N)) * 100)}%`;
     $('[data-terug]').hidden = !kort && !vorigeStap(stap);
-    $('[data-terug]').lastChild.textContent = kort ? ' Terug naar mijn overzicht' : ' Terug';
     const h = stappen[stap - 1].querySelector('h3');
     h.dataset.kop ||= h.textContent;
     h.textContent = aanvullen ? 'Vul je overzicht aan' : h.dataset.kop;
