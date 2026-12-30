@@ -70,6 +70,7 @@ test('alleen info@, privacy@ en security@toeslagbuddy.nl staan in de site', { sk
   const tekst = bestanden.filter((f) => ['.html', '.js', '.css', '.txt', '.xml', '.json', '.webmanifest', '.htaccess', ''].includes(extname(f)));
   const gevonden = [];
   for (const f of tekst) {
+    if (pad(f).startsWith('/lezer/')) continue; // ongewijzigde code van Tesseract en Pdf.js; samengeperste code lijkt soms op een adres
     for (const [adres] of lees(f).matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g)) {
       // 'archived_at@not.is' is een zoekfilter in het CRM. Voorbeeldadressen in de demo (voorbeeld.nl, example.*) zijn geen echte adressen
       if (!toegestaan.has(adres.toLowerCase()) && !/@(voorbeeld\.nl|example\.(nl|com|org))$/i.test(adres) && adres !== 'archived_at@not.is') gevonden.push(`${pad(f)}: ${adres}`);

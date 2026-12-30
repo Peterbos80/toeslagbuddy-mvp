@@ -57,14 +57,18 @@ if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), DIST, { recur
   if (!html.includes(' %SUPABASE%;') || !html.includes('id="tb-config">{}</script>')) throw new Error('crm/kantoor: plek voor het databaseadres ontbreekt');
   writeFileSync(pad, html.replace(' %SUPABASE%;', url ? ` ${new URL(url).origin};` : ';').replace('id="tb-config">{}</script>', `id="tb-config">${JSON.stringify(url ? { supabaseUrl: url, supabaseAnonKey: sleutel } : {}).replace(/</g, '\\u003c')}</script>`));
 }
-// Leeshulp voor foto's van brieven (BriefBuddy): alles van onze eigen site, laadt pas bij een foto.
+// Leeshulp voor foto's en pdf's van brieven (BriefBuddy en CRM): alles van onze eigen site, laadt pas bij een bestand.
 // Zonder 'npm ci' ontbreekt hij; dan staan de fotoknoppen er niet (test/brief-foto.test.js bewaakt de publicatie).
 const LEZER = {
   'tesseract.js/dist': ['tesseract.esm.min.js', 'worker.min.js'],
   'tesseract.js-core': ['tesseract-core-relaxedsimd-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.js', 'tesseract-core-lstm.wasm.js', 'LICENSE'],
   '@tesseract.js-data/nld/4.0.0_best_int': ['nld.traineddata.gz'],
+  // Pdf.js; de extra bestanden openen gescande pdf's (JBIG2, JPEG 2000, kleurprofielen). Scripts in een pdf voeren we niet uit.
+  'pdfjs-dist/legacy/build': ['pdf.min.mjs', 'pdf.worker.min.mjs'],
+  'pdfjs-dist/wasm': ['jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm'],
+  'pdfjs-dist': ['LICENSE'],
 };
-for (const [map, namen] of Object.entries(LEZER)) for (const n of namen) if (metFotoLezer()) cpSync(join(ROOT, 'node_modules', map, n), join(DIST, 'lezer', n));
+for (const [map, namen] of Object.entries(LEZER)) for (const n of namen) if (metFotoLezer()) cpSync(join(ROOT, 'node_modules', map, n), join(DIST, 'lezer', map === 'pdfjs-dist' ? 'LICENSE-pdfjs' : n.replace(/\.mjs$/, '.js')));
 
 // Versie voor cache-busting: hash van alle code en parameters
 // styles.css is de basis; ontwerp.css is het ontwerpsysteem (v2) en komt erna.

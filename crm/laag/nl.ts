@@ -126,8 +126,8 @@ const crm: CrmMessages = {
       action: { add: "Notitie toevoegen", add_first: "Schrijf je eerste notitie", delete: "Notitie verwijderen", edit: "Notitie aanpassen", update: "Notitie opslaan", add_this: "Notitie toevoegen" },
       sheet: { create: "Notitie toevoegen", create_for: "Notitie voor %{name}", edit: "Notitie aanpassen", edit_for: "Notitie voor %{name} aanpassen" }, deleted: "Notitie verwijderd", empty: "Nog geen notities",
       author_added: "%{name} schreef een notitie", you_added: "Je schreef een notitie", me: "Ik", list: { error_loading: "De notities konden niet worden geladen" }, note_for_contact: "Notitie voor %{name}",
-      stepper: { hint: "Ga naar een cliënt en schrijf een notitie" }, added: "Notitie toegevoegd", inputs: { add_note: "Schrijf een notitie", options_hint: "(bijlage, status of datum)", show_options: "Meer opties" },
-      actions: { attach_document: "Bijlage toevoegen" }, validation: { note_or_attachment_required: "Schrijf iets of voeg een bijlage toe" },
+      stepper: { hint: "Ga naar een cliënt en schrijf een notitie" }, added: "Notitie toegevoegd", inputs: { add_note: "Schrijf een notitie", options_hint: "(status of datum)", show_options: "Meer opties" },
+      actions: { attach_document: "Bijlage toevoegen" }, validation: { note_or_attachment_required: "Schrijf eerst iets op" },
     },
     sales: {
       name: "Collega |||| Collega's", fields: { first_name: "Voornaam", last_name: "Achternaam", email: "E-mail", secondary_email: "Tweede e-mail", secondary_emails: "Andere e-mailadressen", administrator: "Beheerder", disabled: "Geen toegang meer" },

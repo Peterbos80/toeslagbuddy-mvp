@@ -17,6 +17,7 @@ import { Beheren, Poort, type Server } from "./Kantoor";
 import { maakBron } from "./bron";
 import { i18nProvider } from "./nl";
 import { staat } from "./staat";
+import { haalBinnen, viaServer } from "./verzoek";
 
 setDefaultOptions({ locale: nl });
 const wortel = createRoot(document.getElementById("root")!);
@@ -41,8 +42,8 @@ function start(server: Server) {
       getIdentity: async () => ({ id: ik.id, fullName: naam, avatar: undefined }),
     };
     const bron = maakBron(await opslag.laad(omgeving.leden), inlog);
-    zetServer(opslag);
-    const bijwerken = async () => { if (!document.hidden && navigator.onLine) try { if (await opslag.bijwerken()) await vragen.invalidateQueries(); } catch { /* volgende keer */ } };
+    zetServer(opslag); viaServer(server.rpc); haalBinnen().catch(() => {});
+    const bijwerken = async () => { if (!document.hidden && navigator.onLine) try { await haalBinnen(); if (await opslag.bijwerken()) await vragen.invalidateQueries(); } catch { /* volgende keer */ } };
     setInterval(bijwerken, 20000); document.addEventListener("visibilitychange", bijwerken);
     opSlotNaStilte();
     const downloaden = async () => {
@@ -57,7 +58,7 @@ function start(server: Server) {
       return <>
         {staat.kantoor!.alleenLezen ? <p role="status" className="bg-[#fff5d9] text-[#4a3500] p-3 text-center text-sm">De gratis maand is voorbij. Je kunt nog lezen en downloaden, maar niets meer wijzigen.</p> : null}
         <CRM dataProvider={bron} authProvider={inlog} i18nProvider={i18nProvider} store={winkel} queryClient={vragen} disableTelemetry />
-        {beheer ? <Beheren server={server} downloaden={downloaden} sluit={() => setBeheer(false)} /> : null}
+        {beheer ? <Beheren server={server} downloaden={downloaden} kopie={{ dagen: () => server.rpc("crm_kopie_dagen"), bekijk: (d) => opslag.vroeger(d), zet: async (w) => { await opslag.zetTerug(w); await vragen.invalidateQueries(); } }} sluit={() => setBeheer(false)} /> : null}
       </>;
     };
     wortel.render(<StrictMode><Alles /></StrictMode>);

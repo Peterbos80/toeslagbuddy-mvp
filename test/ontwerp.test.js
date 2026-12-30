@@ -38,3 +38,9 @@ test('ontwerp: eigen iconen, geen emoji', () => {
   const fout = mappen.flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.js')).filter((f) => /[\u{1F300}-\u{1FAFF}]/u.test(readFileSync(join(d, f), 'utf8'))).map((f) => `${d}/${f}`));
   assert.deepEqual(fout, []);
 });
+
+test('elk gebruikt icoon bestaat', () => {
+  const lees = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), er = new Set([...lees('public/img/iconen.svg').matchAll(/id="([a-z-]+)"/g)].map((m) => m[1])), mis = new Set();
+  for (const f of readdirSync(new URL('../dist', import.meta.url), { recursive: true }).filter((x) => x.endsWith('.html'))) for (const [, i] of lees(`dist/${f}`).matchAll(/iconen\.svg#([a-z-]+)/g)) if (!er.has(i)) mis.add(`${f}: ${i}`);
+  assert.deepEqual([...mis], []);
+});

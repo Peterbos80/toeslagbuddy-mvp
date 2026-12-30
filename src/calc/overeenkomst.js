@@ -1,7 +1,7 @@
 // De verwerkersovereenkomst voor het CRM, in gewone taal. Dezelfde tekst staat op de site, in het CRM en in het
 // beheer. Artikel 28 AVG schrijft voor wat erin moet; test/overeenkomst.test.js loopt die punten na.
 // Verandert er één letter? Dan hoort er een nieuwe VERSIE bij, en tekent de eigenaar in /beheer/ opnieuw.
-export const VERSIE = '2027-01';
+export const VERSIE = '2027-02';
 export const TITEL = 'Verwerkersovereenkomst CRM ToeslagBuddy';
 
 export const DELEN = [
@@ -69,9 +69,11 @@ export const DELEN = [
   ]],
   ['Bijlage 2. Beveiliging', [
     'De gegevens van cliënten worden in de browser van het kantoor versleuteld (AES-256) voordat ze naar de server gaan. De sleutel hangt aan het kantoorwachtwoord. Dat wachtwoord komt nooit bij ToeslagBuddy. ToeslagBuddy ziet dus alleen onleesbare tekst.',
-    'Wel leesbaar voor ToeslagBuddy: de naam van het kantoor, e-mailadressen van medewerkers, tijdstippen, en hoeveel cliënten, taken en notities er zijn.',
+    'Laat het kantoor een cliënt zelf vragen invullen met een link? Dan worden de antwoorden op het apparaat van de cliënt versleuteld. Alleen het kantoor kan ze openen. Een link werkt één keer en hoogstens 14 dagen. Neemt het kantoor de antwoorden over, dan zijn ze van de server gewist. Anders gebeurt dat na 30 dagen.',
+    'Wel leesbaar voor ToeslagBuddy: de naam van het kantoor, e-mailadressen van medewerkers, tijdstippen, en hoeveel cliënten, taken, notities en links er zijn.',
     'Inloggen kan alleen met een code per e-mail én een code uit een app op de telefoon.',
     'Elk kantoor heeft een eigen afgeschermde plek in de database. Een logboek houdt bij wie het CRM opent en wijzigt. De eigenaar van het kantoor kan dat zien.',
+    'Van alles wat verandert, bewaart de server 14 dagen hoe het aan het begin van de dag was. Ook dat is versleuteld. De eigenaar van het kantoor kan daarmee zelf een eerdere dag terugzetten. ToeslagBuddy bewaart geen kopie op een andere plek. Het kantoor downloadt daarom elke maand zelf een kopie.',
     'Na een half uur zonder gebruik gaat het CRM op slot. De verbinding is altijd versleuteld.',
     'Op de pagina’s van het CRM staan geen advertenties en geen scripts van anderen. Elke nieuwe versie wordt eerst automatisch getest.',
   ]],

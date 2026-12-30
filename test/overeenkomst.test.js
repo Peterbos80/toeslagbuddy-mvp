@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { DELEN, VERSIE, afdruk, getekend, tekst } from '../src/calc/overeenkomst.js';
 
 // Wijzig je de tekst? Verhoog dan VERSIE en zet hier de nieuwe afdruk bij. De eigenaar tekent daarna opnieuw in /beheer/.
-const VAST = { '2027-01': '7739f79f4bada4dcde0ff6ef18a675ef091fe291443af0765d20a1c0044cf0af' };
+const VAST = { '2027-02': 'ddf78a220adf120b77dc7e851cca2c9d56102ecf3b5e9c9dd5c46d6a7ad94271' };
 
 test('artikel 28 lid 2, 3 en 9: elk verplicht punt staat erin', () => {
   const t = tekst();

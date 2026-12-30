@@ -53,6 +53,10 @@
 .hv-momenten { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
 .hv-momenten li { margin: 0; padding: 14px 16px; border-radius: var(--radius-s); background: var(--vlak-2); }
 .hv-momenten strong, .hv-momenten span { display: block; }
+.hv-koppel { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.hv-koppel li { padding: 18px 20px; }
+.hv-koppel svg { width: 26px; height: 26px; margin-bottom: 8px; color: var(--merk); }
+.hv-koppel span { margin-top: 4px; }
 .hv-momenten span { font-size: 1rem; color: var(--zacht); }
 @media print { [data-print] .hulp { display: none; } [data-print='client'] .inhoud > :not(#hv-uitkomst), [data-print='lijst'] .inhoud > :not(#pro-uitkomst), [data-print='verslag'] .inhoud > :not(#pro-uitkomst), [data-print='verslag'] #pro-uitkomst > :not(.hv-verslag), .hv-dossier textarea { display: none !important; } [data-print='verslag'] .hv-verslag { display: block; } .hv-verslag table { width: 100%; border-collapse: collapse; } .hv-verslag th, .hv-verslag td { padding: 5px 6px; border-bottom: 1px solid #999; text-align: left; vertical-align: top; } .hv-verslag tr { break-inside: avoid; } .hv-verslag tbody th { white-space: nowrap; } .hv-print { display: block; white-space: pre-wrap; font: inherit; } }
 

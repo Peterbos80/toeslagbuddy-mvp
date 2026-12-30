@@ -10,7 +10,7 @@ import { foutTekst } from "@calc/pro-server.js";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { KantoorOpslag, type Rpc } from "./kantoorOpslag";
+import { KantoorOpslag, type Rpc, type Vroeger } from "./kantoorOpslag";
 import { staat } from "./staat";
 // @ts-expect-error gewone JavaScript, dezelfde prijs als op de website
 import { PRIJS } from "/tb/prijzen.js";
@@ -176,11 +176,36 @@ export const Poort = ({ server, binnen }: { server: Server; binnen: (b: Binnen) 
 
 const Blok = ({ kop, children }: { kop: string; children: ReactNode }) => <section className="border-t pt-5 mt-6"><h2 className="text-lg font-semibold">{kop}</h2>{children}</section>;
 const ACTIES: Record<string, string> = {
-  crm_geopend: "opende het CRM", crm_gewijzigd: "wijzigde gegevens", crm_gewist: "wiste alles", crm_ingericht: "richtte het kantoor in", crm_wachtwoord_gewijzigd: "koos een nieuw kantoorwachtwoord", organisatie_aangemaakt: "maakte het kantoor aan",
+  crm_geopend: "opende het CRM", crm_gewijzigd: "wijzigde gegevens", crm_gewist: "wiste alles", crm_teruggezet: "zette een eerdere dag terug", crm_ingericht: "richtte het kantoor in", crm_wachtwoord_gewijzigd: "koos een nieuw kantoorwachtwoord", organisatie_aangemaakt: "maakte het kantoor aan",
   uitnodiging_gemaakt: "nodigde een collega uit", uitnodiging_geaccepteerd: "kwam bij het kantoor", lid_verwijderd: "haalde een collega weg", lid_vertrokken: "vertrok", overeenkomst_getekend: "legde de getekende overeenkomst vast", eigendom_overgedragen: "maakte een collega eigenaar",
 };
 /** Kantoor beheren: collega's, wachtwoord, logboek, downloaden en wissen. */
-export const Beheren = ({ server, downloaden, sluit }: { server: Server; downloaden: () => Promise<void>; sluit: () => void }) => {
+type Kopie = { dagen: () => Promise<string[]>; bekijk: (dag: string) => Promise<Vroeger[]>; zet: (w: Vroeger[]) => Promise<void> };
+const SOORT: [string, string, string][] = [["contacts", "cliënt", "cliënten"], ["deals", "actie", "acties"], ["tasks", "taak", "taken"], ["contact_notes", "notitie", "notities"], ["deal_notes", "notitie bij een actie", "notities bij acties"], ["companies", "instantie", "instanties"], ["tags", "label", "labels"], ["configuration", "instelling", "instellingen"]];
+const tel = (w: Vroeger[]) => SOORT.map(([s, een, meer]) => { const n = w.filter((x) => x.soort === s).length; return n ? `${n} ${n === 1 ? een : meer}` : ""; }).filter(Boolean).join(", ");
+const dagNaam = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+/** Een eerdere dag terugzetten. Eerst laten zien wat er verandert, dan pas doen. */
+const EerdereDag = ({ kopie }: { kopie: Kopie }) => {
+  const [dagen, setDagen] = useState<string[] | null>(null), [plan, setPlan] = useState<{ dag: string; w: Vroeger[] } | null>(null), [klaar, setKlaar] = useState("");
+  useEffect(() => { kopie.dagen().then(setDagen, () => setDagen([])); }, [klaar]);
+  const terug = plan?.w.filter((x) => x.inhoud && !x.er) || [], anders = plan?.w.filter((x) => x.inhoud && x.er) || [], weg = plan?.w.filter((x) => !x.inhoud) || [];
+  return <Blok kop="Een eerdere dag terugzetten">
+    <p className="mt-2 text-sm text-muted-foreground">Iets per ongeluk weggegooid of een verkeerde lijst ingelezen? We bewaren 14 dagen hoe alles aan het begin van de dag was. Ook die kopie is versleuteld.</p>
+    {klaar ? <p role="status" className="mt-3 rounded-xl bg-[#ddf5ea] text-[#075a45] p-4" data-teruggezet>{klaar}</p> : null}
+    {dagen && !dagen.length ? <p className="mt-3 text-sm">Er is nog geen eerdere dag bewaard.</p> : null}
+    {dagen?.length && !plan ? <Formulier knop="Bekijk wat er verandert" doe={async (v) => { setKlaar(""); const w = await kopie.bekijk(v.dag); if (!w.length) return "Er is sindsdien niets veranderd."; setPlan({ dag: v.dag, w }); }}>
+      <div><label htmlFor="dag" className="block font-medium mb-1">Terug naar het begin van</label><select id="dag" name="dag" className="w-full h-11 rounded-md border border-input bg-background px-3">{dagen.map((d) => <option key={d} value={d}>{dagNaam(d)}</option>)}</select></div>
+    </Formulier> : null}
+    {plan ? <div className="mt-4 rounded-xl border p-4" data-terugplan>
+      <p className="font-medium">Terug naar het begin van {dagNaam(plan.dag)}</p>
+      <ul className="mt-2 list-disc pl-5 text-sm space-y-1">{terug.length ? <li>Komt terug: {tel(terug)}</li> : null}{anders.length ? <li>Krijgt de oude gegevens: {tel(anders)}</li> : null}{weg.length ? <li><strong>Verdwijnt, want kwam er later bij: {tel(weg)}</strong></li> : null}</ul>
+      <p className="mt-2 text-sm text-muted-foreground">Wil je iets van later houden? Download dan eerst alles.</p>
+      <Formulier knop="Zet terug" doe={async () => { await kopie.zet(plan.w); setKlaar(`Alles staat weer zoals aan het begin van ${dagNaam(plan.dag)}.`); setPlan(null); }}>{null}</Formulier>
+      <Button variant="ghost" className="mt-2 cursor-pointer" onClick={() => setPlan(null)}>Toch niet</Button>
+    </div> : null}
+  </Blok>;
+};
+export const Beheren = ({ server, downloaden, kopie, sluit }: { server: Server; downloaden: () => Promise<void>; kopie: Kopie; sluit: () => void }) => {
   const [o, setO] = useState<Omgeving | null>(null), [link, setLink] = useState(""), [log, setLog] = useState<any[] | null>(null), [code, setCode] = useState(""), [fout, setFout] = useState(""), [door, setDoor] = useState(false), [ov, setOv] = useState<any>(null), [wie, setWie] = useState("");
   const probeer = async (f: () => Promise<unknown>) => { setFout(""); try { await f(); } catch (e) { setFout(zeg(e)); } };
   useEffect(() => { probeer(async () => setO(await server.rpc("mijn_omgeving"))); probeer(async () => setOv(await server.rpc("mijn_overeenkomst"))); }, []);
@@ -211,7 +236,8 @@ export const Beheren = ({ server, downloaden, sluit }: { server: Server; downloa
       {ov ? <Blok kop="Je overeenkomst"><p className="mt-2 text-sm text-muted-foreground">Getekend door {ov.naam}, {ov.functie}, op {new Date(ov.getekend).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}. Versie {ov.versie}.</p><Button variant="outline" className="mt-3 cursor-pointer" onClick={() => {
         const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([alsBestand(ov)], { type: "text/html" })), download: "verwerkersovereenkomst-toeslagbuddy.html" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       }}>Download de overeenkomst</Button></Blok> : null}
-      <Blok kop="Alles downloaden"><p className="mt-2 text-sm text-muted-foreground">Een bestand met alle cliënten, acties, taken en notities. Het is niet versleuteld: bewaar het veilig.</p><Button variant="outline" className="mt-3 cursor-pointer" onClick={() => probeer(downloaden)}>Download alles</Button></Blok>
+      <Blok kop="Alles downloaden"><p className="mt-2 text-sm text-muted-foreground">Een bestand met alle cliënten, acties, taken en notities. Het is niet versleuteld: bewaar het veilig. Doe dit elke maand. Dan heb je altijd een eigen kopie, ook als er bij ons iets misgaat.</p><Button variant="outline" className="mt-3 cursor-pointer" onClick={() => probeer(downloaden)}>Download alles</Button></Blok>
+      {baas && !k.alleenLezen ? <EerdereDag kopie={kopie} /> : null}
       {baas ? <Blok kop="Logboek"><p className="mt-2 text-sm text-muted-foreground">Wie opende of wijzigde wat? Bij je cliënten zelf kijken we niet mee.</p>{log ? <ul className="mt-2 text-sm">{log.map((x, i) => <li key={i} className="border-b py-2">{new Date(x.wanneer).toLocaleString("nl-NL", { dateStyle: "medium", timeStyle: "short" })}: {x.wie || "iemand"} {ACTIES[x.actie] || x.actie.replace(/_/g, " ")}</li>)}</ul> : <Button variant="outline" className="mt-3 cursor-pointer" onClick={() => probeer(async () => setLog(await server.rpc("crm_logboek")))}>Bekijk het logboek</Button>}</Blok> : null}
       {baas ? <Blok kop="Alles wissen"><p className="mt-2 text-sm text-muted-foreground">Hiermee verdwijnen alle gegevens van je kantoor meteen van de server. Dit kun je niet terugdraaien.</p>
         <Formulier knop="Alles wissen" doe={async (v) => { if (v.wis.trim().toUpperCase() !== "WISSEN") return "Typ het woord WISSEN om door te gaan."; await server.rpc("crm_wissen"); location.reload(); }}><Veld id="wis" label="Typ WISSEN" autoComplete="off" /></Formulier></Blok> : null}

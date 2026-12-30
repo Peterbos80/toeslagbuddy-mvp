@@ -814,17 +814,14 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .bu-foto .mb-knoppen { margin: 0 0 8px; }
 .bu-foto .subtiel { margin: 0; }
 .bu-foto label { position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.bu-foto .bu-lang { margin-left: -8px; }
 .bu-foto input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
 .bu-foto label:focus-within { outline: 3px solid color-mix(in srgb, var(--merk) 40%, transparent); outline-offset: 2px; }
 .bu-foto svg { width: 22px; height: 22px; flex: none; }
-.bu-lang { display: none; }
 .bu-foto.bezig label { opacity: .5; }
 .bu-foto-melding { margin: 8px 0 0; font-weight: 600; }
 .bu-foto-melding:empty { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .bu-foto .bu-camera { display: none; }
-  .bu-foto .bu-lang { display: inline; }
   .bu-foto .bu-kies { background: var(--merk-vast); border-color: var(--merk-vast); color: #fff; }
 }
 @media (max-width: 480px) { .bu-foto .mb-knoppen label { width: 100%; justify-content: center; } }
