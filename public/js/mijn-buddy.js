@@ -185,6 +185,7 @@ const toonMelding = () => {
 let ingedrukt = false, uitgesteld = false;
 const tijdlijn = () => {
   if (ingedrukt) { uitgesteld = true; return; }
+  uitgesteld = false;
   const focus = document.activeElement?.id;
   app.querySelector('[data-mb-start]').innerHTML = startHtml();
   app.querySelector('[data-mb-tijdlijn]').innerHTML = tijdlijnHtml();
@@ -233,9 +234,10 @@ if (app) {
   });
 
   app.addEventListener('mousedown', () => { ingedrukt = true; });
+  app.addEventListener('click', () => { ingedrukt = false; }, true); // de klik is aangekomen: vanaf nu direct tekenen
   window.addEventListener('mouseup', () => setTimeout(() => {
     ingedrukt = false;
-    if (uitgesteld) { uitgesteld = false; tijdlijn(); }
+    if (uitgesteld) tijdlijn();
   }));
 
   app.addEventListener('click', (e) => {
