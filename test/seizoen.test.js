@@ -23,3 +23,14 @@ test('toeslag over vorig jaar: in december bovenaan de pagina, daarna weg', asyn
   assert.match(laatsteKans(d('2026-12-28')), /31 december: toeslag over 2025/);
   assert.equal(laatsteKans(d('2027-01-01')), '');
 });
+
+test('seizoensbalk blijft het hele jaar kort: hij staat boven de eerste vraag', () => {
+  const lang = new Map();
+  for (let i = 0; i < 800; i++) {
+    const z = seizoen(new Date(2026, 9, 1 + i, 8));
+    if (!z) continue;
+    const t = `${z.tekst.replace(/<[^>]+>/g, '')} ${z.knop || ''}`.trim();
+    if (t.length > 100) lang.set(t, t.length);
+  }
+  assert.deepEqual([...lang], []);
+});
