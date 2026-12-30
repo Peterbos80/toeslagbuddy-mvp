@@ -7,13 +7,14 @@ import * as S from "@calc/stukken.js";
 import * as A from "@calc/afschrift.js";
 import type { Contact } from "@/components/atomic-crm/types";
 import type { Situatie, Uitkomst } from "./controle";
+import type { Verzoek } from "./verzoek";
 
 export type Post = { post: string; bedrag: number; per: string };
 export type Schuld = { wie: string; kenmerk?: string; bedrag?: number; aflossing?: number; status: string };
 export type Jaar = { jaar: number; van: string; tot: string; in: Record<string, number>; uit: Record<string, number>; totaalIn: number; totaalUit: number; eigen: number; begin: number | null; eind: number | null; klopt: boolean | null; aantal: number };
 export type Klacht = { datum: string; wat: string; wie?: string; klaarOp?: string; uitkomst?: string };
 export type Dossier = { maatregel?: string; bm?: string; start?: string; einde?: string; leefgelddag?: string; bezit?: string; budget?: Post[]; schulden?: Schuld[]; klaar?: Record<string, boolean>; jaren?: Record<string, Jaar>; klachten?: Klacht[]; keuzes?: Record<string, string> };
-export type Client = Contact & { toeslag?: Situatie; dossier?: Dossier };
+export type Client = Contact & { toeslag?: Situatie; dossier?: Dossier; verzoek?: Verzoek | null };
 export type Termijn = { id: string; titel: string; datum: string; tekst: string; bron: [string, string]; vanaf: boolean; klaar: boolean; dagen: number };
 export type Signaal = { soort: string; tekst: string };
 type Keuze = [string, string][];

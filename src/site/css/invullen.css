@@ -1,0 +1,14 @@
+/* De cliënt vult zelf in voor zijn hulpverlener (/invullen/): één kolom, rustig, alle vragen even groot */
+.iv { max-width: 44rem; }
+.iv form > :is(.mb-veld, .iv-keuze, [data-als]) { margin: 0 0 26px; }
+.iv [data-als] .mb-veld + .mb-veld { margin-top: 18px; }
+.iv h2 { margin: 40px 0 18px; }
+.iv .iv-wie { padding: 16px 18px; border-radius: var(--radius); background: var(--vlak-2); }
+.iv :is(.mb-veld label, .iv-keuze legend) { font-family: var(--font); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+.iv small { display: block; margin-bottom: 6px; color: var(--zacht); font-size: .9375rem; line-height: 1.5; }
+.iv .mb-veld input { max-width: 18rem; min-height: 48px; font-size: 1.0625rem; }
+.iv .bu-keuzes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.iv .bu-keuzes .bh-keuze:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.iv .bu-keuzes .bh-keuze:last-child:nth-child(even) { grid-column: auto; }
+.iv .iv-keuze:has([aria-invalid]) .bh-keuze span { border-color: var(--fout); }
+@media (min-width: 600px) { .iv .bu-keuzes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .iv .bu-keuzes .bh-keuze:last-child:nth-child(n) { grid-column: auto; } }

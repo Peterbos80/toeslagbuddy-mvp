@@ -11,8 +11,10 @@ import demoGegevens from "./gegevens";
 import { maakBron } from "./bron";
 import { i18nProvider } from "./nl";
 import { inlog } from "./inlog";
+import { viaTabblad } from "./verzoek";
 
 setDefaultOptions({ locale: nl });
+viaTabblad();
 const dataProvider = maakBron(demoGegevens(), inlog);
 
 createRoot(document.getElementById("root")!).render(

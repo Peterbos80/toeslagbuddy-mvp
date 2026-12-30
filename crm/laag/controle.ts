@@ -9,11 +9,13 @@ export const VELDEN = [
   { naam: "leeftijd", vraag: "Leeftijd", soort: "getal" },
   { naam: "partner", vraag: "Heeft een toeslagpartner", soort: "jn" },
   { naam: "inkomen", vraag: "Bruto inkomen per jaar (samen)", soort: "geld" },
+  { naam: "netto_maand", vraag: "Of netto per maand, zonder toeslagen", soort: "geld" },
   { naam: "vermogen", vraag: "Spaargeld op 1 januari (samen)", soort: "geld" },
   { naam: "huurt", vraag: "Huurt een zelfstandige woning", soort: "jn" },
   { naam: "kale_huur", vraag: "Kale huur per maand", soort: "geld" },
   { naam: "personen", vraag: "Personen in huis", soort: "getal" },
   { naam: "volwassenen", vraag: "Volwassenen in huis", soort: "getal" },
+  { naam: "inkomen_medebewoners", vraag: "Inkomen van huisgenoten per jaar", soort: "geld" },
   { naam: "kinderen", vraag: "Leeftijd van de kinderen (6, 9)", soort: "tekst" },
   { naam: "voorschot_zorgtoeslag", vraag: "Krijgt nu zorgtoeslag, per maand", soort: "geld" },
   { naam: "voorschot_huurtoeslag", vraag: "Krijgt nu huurtoeslag, per maand", soort: "geld" },
@@ -31,7 +33,7 @@ export type Uitkomst = {
   risicoPerJaar: number;
 };
 
-export const controleer = (dossier: string, s?: Situatie | null): Uitkomst | null => (s?.leeftijd && s?.inkomen ? checkClient({ clientnr: dossier, ...s }, { jaar: JAAR }) : null);
+export const controleer = (dossier: string, s?: Situatie | null): Uitkomst | null => (s?.leeftijd && (s.inkomen || s.netto_maand) ? checkClient({ clientnr: dossier, ...s }, { jaar: JAAR }) : null);
 export const samenvatting = (u: Uitkomst): { soort: string; kop: string; tekst: string } => oordeel(u);
 export const wat = (u: Uitkomst): { soort: string; doen: string; redenen: string[] }[] => acties(u);
 export const notitie = (dossier: string, s: Situatie, u: Uitkomst): string => dossiernotitie({ clientnr: dossier, ...s }, u);

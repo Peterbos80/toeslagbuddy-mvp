@@ -4,11 +4,13 @@ import { Link } from "react-router";
 import { Card, CardContent } from "@/components/ui/card";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { budget, datumTekst, euro, nuDoen, schuldTotaal, teLaat, termijnen, type Client } from "./dossier";
+import { useBinnen } from "./verzoek";
 
 export const Aandacht = () => {
   const { data } = useGetList<Client>("contacts", { pagination: { page: 1, perPage: 5000 }, sort: { field: "id", order: "ASC" } }), mobiel = useIsMobile();
-  const punten = (data || []).filter((c) => c.dossier && c.status !== "archived").flatMap((c) => {
-    const d = c.dossier!, naam = `${c.first_name || ""} ${c.last_name || ""}`.trim() || c.title, uit: { c: Client; naam: string; tekst: string; tab: string; rang: number; erg: boolean }[] = [], b = budget(d.budget), s = schuldTotaal(d.schulden);
+  const binnen = useBinnen(), punten = (data || []).filter((c) => (c.dossier || c.verzoek) && c.status !== "archived").flatMap((c) => {
+    const d = c.dossier || {}, naam = `${c.first_name || ""} ${c.last_name || ""}`.trim() || c.title, uit: { c: Client; naam: string; tekst: string; tab: string; rang: number; erg: boolean }[] = [], b = budget(d.budget), s = schuldTotaal(d.schulden);
+    if (c.verzoek && binnen.has(c.verzoek.id)) uit.push({ c, naam, tab: "geld", erg: false, rang: -1, tekst: "Heeft de vragen ingevuld. Neem de antwoorden over" });
     for (const t of nuDoen(termijnen(d))) uit.push({ c, naam, tab: "termijnen", erg: teLaat(t), rang: t.vanaf ? 40 + Math.min(0, t.dagen) / 100 : t.dagen, tekst: `${t.titel}: ${t.vanaf && t.dagen <= 0 ? "kan nu" : `${teLaat(t) ? "was" : t.vanaf ? "kan vanaf" : "uiterlijk"} ${datumTekst(t.datum)}`}` });
     if (b.over < 0) uit.push({ c, naam, tab: "geld", erg: true, rang: 31, tekst: `Tekort van ${euro(-b.over)} per maand` });
     const klacht = (d.klachten || []).find((k) => !k.klaarOp); if (klacht) uit.push({ c, naam, tab: "klachten", erg: true, rang: 1, tekst: `Klacht van ${datumTekst(klacht.datum)} staat nog open` });
