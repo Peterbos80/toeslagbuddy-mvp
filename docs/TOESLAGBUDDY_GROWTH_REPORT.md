@@ -120,7 +120,7 @@ Er is geen pagina, functie of afbeelding verdwenen: alle 864 bestanden van de vo
 | Gewone tests (`node --test test/*.test.js`) | 734 geslaagd, 0 fout |
 | Database en agents op een nagebootste database (`test/db`) | 77 geslaagd, 0 fout |
 | Browsertests, alle 37 bestanden (Chromium) | 194 geslaagd, 0 fout |
-| Safari en Firefox (WebKit en Firefox op GitHub) | {SF} |
+| Safari en Firefox (WebKit en Firefox op GitHub) | alle 8 delen geslaagd; één keer haperde een klik van de testrobot in een net gestarte Firefox, daarna niet meer |
 | Gewone tests met de datum op 2 januari 2027 | geslaagd, op één test na die alleen in de map met versiebeheer kan draaien |
 | Verdwenen pagina's, bestanden of afbeeldingen | geen: 864 bestanden vergeleken |
 | Vorige opdracht op de echte site | live, 8 van 8 controles goed |
