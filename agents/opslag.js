@@ -74,6 +74,14 @@ export function maakOpslag(sql) {
         select x.sleutel, x.vraag, x.toelichting, x.soort, coalesce(x.invoer, '{}') from jsonb_to_recordset(${j(lijst)}) as x(sleutel text, vraag text, toelichting text, soort text, invoer jsonb)
         on conflict (sleutel) do nothing returning id`)).length : 0;
     },
+    /** Een besluit van de orkestrator vastleggen; het staat daarna vast (agents.besluitlog). */
+    async besluit(b) {
+      return (await sql(`insert into agents.besluitlog (sleutel, besluit, reden, bewijs, verwacht, risico, agent, deadline, klaar_als, meet)
+        select x.sleutel, x.besluit, x.reden, x.bewijs, x.verwacht, x.risico, x.agent, x.deadline, x.klaar_als, coalesce(x.meet, '{}') from jsonb_to_record(${j(b)}) as x(sleutel text, besluit text, reden text, bewijs text, verwacht text, risico text, agent text, deadline date, klaar_als text, meet jsonb)
+        on conflict (sleutel) do nothing returning id`)).length;
+    },
+    /** De uitkomst van een besluit, één keer. */
+    beoordeel: (id, { uitkomst, gelukt, vervolg = null }) => sql(`update agents.besluitlog set uitkomst = ${q(String(uitkomst).slice(0, 400))}, gelukt = ${gelukt === null ? 'null' : gelukt ? 'true' : 'false'}, vervolg = ${vervolg ? q(String(vervolg).slice(0, 300)) : 'null'} where id = ${Number(id)} and beoordeeld is null`),
     log: (agent, tekst, { taak = null, niveau = 'info', ms = null } = {}) =>
       sql(`insert into agents.logboek (agent, taak, niveau, tekst, ms) values (${q(agent)}, ${taak === null ? 'null' : Number(taak)}, ${q(niveau)}, ${q(String(tekst).slice(0, 1000))}, ${ms === null ? 'null' : Math.round(ms)})`),
     getal,

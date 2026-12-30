@@ -69,6 +69,16 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.match(await tekst(post), /van Krant Voorbeeld <b>, Vraag, de werksessie antwoordt.*naar Krant Voorbeeld <b>, Nieuwsbericht/);
   await axe(p, 'beheer-post');
 
+  // De losse controleur: wat is er mis, wat is opgelost, en welke besluiten namen de agents?
+  const controle = p.locator('[data-beheer-controle]');
+  assert.match(await tekst(controle), /1 niet in orde.*15 controles.*staat op betaald, maar er is geen betaling gezien.*Vaste inkomsten: € 0 per maand.*doel € 5\.000.*1 keer een tweede ronde/);
+  await controle.getByRole('button', { name: /Gelezen:/ }).click();
+  await controle.getByText('Gelezen op').waitFor();
+  assert.equal(await controle.locator('[data-controle]').getAttribute('data-controle'), 'mis', 'gelezen is niet hetzelfde als opgelost');
+  await controle.locator('summary', { hasText: 'Besluiten van de agents' }).click();
+  assert.match(await tekst(controle), /Gevonden worden <b> \(tot .*Meer registers lezen \(gelukt\)/);
+  await axe(p, 'beheer-controle');
+
   // Agents: weekrapport, besluit en leads; namen uit de database zijn tekst, geen HTML
   const agents = p.locator('[data-beheer-agents]');
   assert.match(await tekst(agents.locator('[data-beheer-bezoek]')), /Bezoeken vandaag ?12.*Partnerkliks/);

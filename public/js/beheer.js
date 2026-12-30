@@ -106,9 +106,10 @@ formulier('form[data-beheer-mfa]', mfa);
 async function dashboard() {
   try {
     const stat = await adapter.rpc('beheer_statistieken');
-    const [orgs, berichten, beoordelingen, agents, post] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null), adapter.rpc('beheer_post').catch(() => null)]);
+    const [orgs, berichten, beoordelingen, agents, controle, post] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null), adapter.rpc('beheer_controle').catch(() => null), adapter.rpc('beheer_post').catch(() => null)]);
     $('[data-beheer-wie]').textContent = email;
     renderPost(post);
+    renderControle(controle);
     renderAgents(agents);
     renderCijfers(stat);
     renderOrganisaties(orgs);
@@ -132,7 +133,7 @@ function renderCijfers(s) {
     ['verlopen', 'Verlopen zonder omzetting', s.verlopen],
     ['activatie', 'Activatie (eerste controle)', procent(s.geactiveerd, s.organisaties)],
     ['omzetting', 'Omzetting naar betaald', procent(s.actief, s.organisaties)],
-    ['mrr', `MRR (schatting, € ${PRIJS} per kantoor)`, euroNl(s.actief * PRIJS)],
+    ['mrr', `Afgesproken per maand (€ ${PRIJS} per kantoor, geen betaling)`, euroNl(s.actief * PRIJS)],
     ['binnenkort', 'Verloopt binnen 3 dagen', s.verloopt_binnenkort],
     ['berichten', 'Nieuwe berichten (7 dagen)', s.berichten_nieuw],
     ['niet-doorgestuurd', 'Berichten niet doorgestuurd', s.berichten_niet_doorgestuurd],
@@ -245,6 +246,26 @@ function renderPost(d) {
     d.post.length ? el('details', {}, el('summary', {}, `Laatste berichten (${d.post.length})`), ...d.post.map((p) => el('details', {}, el('summary', {}, `${new Date(p.op).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })}: ${p.richting === 'uit' ? 'naar' : 'van'} ${p.naam}, ${POST_KLASSE[p.klasse] || p.klasse}${p.status === 'mislukt' ? ' (mislukt)' : ''}`),
       p.tekst ? el('p', { style: 'white-space:pre-line' }, `${p.onderwerp}\n\n${p.tekst}`) : el('p', { class: 'subtiel' }, 'De tekst staat alleen in het postvak.'),
       veiligeUrl(p.bewijs) ? el('p', {}, el('a', { href: p.bewijs, rel: 'noopener' }, 'Hier vragen ze om nieuws')) : ''))) : '');
+}
+
+// ── De losse controleur en het beslislogboek ──
+function renderControle(d) {
+  const vak = $('[data-beheer-controle]');
+  if (!d) return vak.replaceChildren(el('p', { class: 'subtiel' }, 'De controleur is nog niet geïnstalleerd.'));
+  const open = d.bevindingen.filter((b) => !b.opgelost), klaar = d.bevindingen.filter((b) => b.opgelost);
+  const wanneer = (t) => datumNl(t, true);
+  vak.replaceChildren(
+    el('p', {}, el('span', { class: `badge ${!d.laatst ? 'badge-grijs' : open.length ? 'badge-rood' : 'badge-groen'}`, 'data-controle': open.length ? 'mis' : 'goed' }, !d.laatst ? 'Nog niet gestart' : open.length ? `${open.length} niet in orde` : 'Alles klopt'),
+      d.laatst ? ` ${d.controles} controles, laatst op ${wanneer(d.laatst)}` : ''),
+    ...open.map((b) => el('article', { class: 'client', 'data-bevinding': b.sleutel }, el('header', {}, el('h3', {}, b.wat), el('span', { class: `badge ${b.ernst === 'kritiek' ? 'badge-rood' : 'badge-geel'}` }, b.ernst === 'kritiek' ? 'Ernstig' : 'Let op')),
+      el('p', {}, `${b.bewijs}. Sinds ${wanneer(b.eerst)}. Dit verdwijnt pas als het echt is opgelost.`),
+      b.gelezen ? el('p', { class: 'subtiel' }, `Gelezen op ${wanneer(b.gelezen)}`) : el('p', { class: 'pro-knoppen' }, el('button', { type: 'button', class: 'knop-licht', 'aria-label': `Gelezen: ${b.wat}`, onclick: async () => {
+        try { renderControle(await adapter.rpc('beheer_bevinding_gelezen', { bevinding: b.sleutel })); melding(status, 'Gemarkeerd als gelezen.', 'ok'); } catch (e) { melding(status, foutTekst(e), 'fout'); }
+      } }, 'Ik heb dit gelezen')))),
+    klaar.length ? el('details', {}, el('summary', {}, `Opgelost in de laatste 30 dagen (${klaar.length})`), el('ul', {}, ...klaar.map((b) => el('li', {}, `${b.wat}: opgelost op ${wanneer(b.opgelost)}`)))) : '',
+    el('p', {}, el('strong', {}, `Vaste inkomsten: ${euroNl(d.inkomsten.betaald)} per maand`), ` (doel ${euroNl(d.inkomsten.doel)}). ${d.inkomsten.uitleg} Voor hulpverleners, laatste 90 dagen: ${d.pro.bewaard} keer een controle bewaard, ${d.pro.tweede} keer een tweede ronde.`),
+    d.besluiten.length ? el('details', {}, el('summary', {}, `Besluiten van de agents (${d.besluiten.length})`), ...d.besluiten.map((b) => el('details', {}, el('summary', {}, `${b.besluit}${b.beoordeeld ? b.gelukt ? ' (gelukt)' : b.gelukt === false ? ' (niet gelukt)' : ' (niet te meten)' : ` (tot ${datumNl(b.deadline)})`}`),
+      el('p', {}, `Waarom: ${b.reden}`), el('p', {}, `Verwacht: ${b.verwacht}. Klaar als: ${b.klaar_als}. Risico: ${b.risico}.`), b.uitkomst ? el('p', {}, `Uitkomst: ${b.uitkomst}.${b.vervolg ? ` Daarna: ${b.vervolg}.` : ''}`) : ''))) : '');
 }
 
 // ── Agents: weekrapport, besluiten en leads (docs/agents.md) ──

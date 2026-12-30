@@ -51,6 +51,8 @@ export async function kwaliteit({ opslag, nu }) {
   const q = await een(`select count(*)::int as n, count(*) filter (where bron = '')::int as zonder from agents.metingen`);
   const wacht = (await een(`select to_regclass('cron.job_run_details') is not null as er`)).er
     ? (await een(`select count(*)::int as n from cron.job_run_details d join cron.job j on j.jobid = d.jobid where j.jobname = 'toeslagbuddy-agents-wacht' and d.status = 'succeeded' and d.start_time > now() - interval '3 hours'`)).n > 0 : null;
+  // De controleur staat los van ons: we lezen zijn uitkomst, maar kunnen er niets aan veranderen
+  const los = await een(`select r.op, extract(epoch from now() - r.op)::float / 3600 as uur, (select count(*)::int from private.bevindingen where opgelost is null) as open from private.controle_run r`);
   const uur = (plek) => (g.hartslag?.[plek] ? (nu - new Date(g.hartslag[plek])) / 3600000 : null);
   const db = uur('database'), gh = uur('github'), exp = g.experimenten || [], pilots = g.trechter?.fasen?.find((f) => f.id === 'pilot')?.aantal || 0, klanten = g.trechter?.fasen?.find((f) => f.id === 'klant')?.aantal || 0;
   const kan = (g.kanalen || []).filter((x) => x.stand === 'aan'), ec = g.economie, tr = (g.betalen || []).filter((x) => ['betalingsbereid', 'omzet'].includes(x.trede));
@@ -73,6 +75,7 @@ export async function kwaliteit({ opslag, nu }) {
     [14, 'Alle tabellen afgeschermd', s.zonderrls === 0 && s.open === 0, `${s.zonderrls} zonder afscherming, ${s.open} open`],
     [15, 'Geen mail zonder toestemming', v.zondertoestemming === 0, `${v.zondertoestemming} mails`], [15, 'Oude berichten gewist', s.oudeberichten === 0, `${s.oudeberichten} te oud`],
     [16, 'Hoogstens 5% mislukt', t.klaar + t.mislukt ? t.mislukt / (t.klaar + t.mislukt) <= 0.05 : null, `${t.mislukt} van ${t.klaar + t.mislukt}`], [16, 'Geen storing', !r.storing, r.storing ? 'storing gemeld' : 'alles loopt'],
+    [17, 'De losse controleur liep vandaag', los.op === null ? null : los.uur < 3, los.op === null ? 'nog niet gestart' : `${Math.round(los.uur)} uur geleden`], [17, 'Geen open bevinding van de controleur', los.op === null ? null : los.open === 0, `${los.open} open`],
     [17, 'Weekrapport verstuurd', r.rapport > 0 ? true : null, `${r.rapport} in acht dagen`], [17, 'Controle op uitval loopt elk uur', wacht, wacht === null ? 'geen klok gevonden' : 'laatste drie uur gelezen'],
     [18, 'Ruim binnen de gratis limieten', !(g.pauze?.verzamelen) && (g.pauze?.mb || 0) < 400, `database ${g.pauze?.mb ?? '?'} van 500 MB`],
     [19, 'Besluiten worden uitgevoerd', r.blijftliggen === 0, `${r.blijftliggen} blijven liggen`], [19, 'Hoogstens drie vragen aan de eigenaar', r.besluiten <= 3, `${r.besluiten} open`], [19, 'Opdrachten op tijd', t.telaat === 0, `${t.telaat} te laat`],

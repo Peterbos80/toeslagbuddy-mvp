@@ -59,6 +59,25 @@ const KOERS = {
   uitbreiding: ['Meer laten gebruiken', 'Bied websites met de ene rekenhulp ook de andere aan, in de voettekst van de rekenhulp'],
 };
 
+/** Besluiten waarvan de datum voorbij is: wat werd ervan? Alleen getelde feiten, geen oordeel achteraf bijgesteld. */
+export async function beoordelen({ opslag, nu, lees }, fasen = []) {
+  const doelen = lees?.('data/agents/doelen.json')?.doelen || [];
+  for (const { vervolg, ...d } of doelen) await opslag.besluit(d);
+  const klaar = await opslag.sql(`select id, sleutel, meet, to_char(op, 'YYYY-MM-DD') as vanaf from agents.besluitlog where beoordeeld is null and deadline <= date '${iso(nu)}' order by id`);
+  for (const b of klaar) {
+    const m = b.meet || {};
+    if (m.gebeurtenis) {
+      const n = Number((await opslag.sql(`select coalesce(sum(aantal), 0)::int as n from agents.teller where soort = 'gebeurtenis' and naam = '${String(m.gebeurtenis).replace(/[^a-z-]/g, '')}' and dag >= date '${b.vanaf}'`))[0].n);
+      const gelukt = n >= Number(m.minimaal), v = doelen.find((d) => d.sleutel === b.sleutel)?.vervolg;
+      await opslag.beoordeel(b.id, { uitkomst: `${n} geteld, nodig was ${m.minimaal}`, gelukt, vervolg: v?.[gelukt ? 'ja' : 'nee'] });
+    } else {
+      const f = fasen.find((x) => x.id === m.fase), was = m.was ?? null;
+      await opslag.beoordeel(b.id, f && was !== null ? { uitkomst: `Van ${was} naar ${f.aantal}`, gelukt: f.aantal > was, vervolg: f.aantal > was ? 'Doorgaan zolang dit de zwakste stap is' : 'Andere aanpak kiezen voor deze stap' } : { uitkomst: 'Niet te meten', gelukt: null });
+    }
+  }
+  return klaar.length;
+}
+
 export async function strategie(ctx) {
   const { opslag, nu } = ctx;
   await trechter(ctx).then((u) => opslag.meet(u.metingen));
@@ -72,6 +91,11 @@ export async function strategie(ctx) {
     doel: { jaar: JAARDOEL, gerealiseerd: omzet.gerealiseerd?.jaar ?? null }, uitkomst: vorige.fase ? { fase: vorige.fase, was: vorige.stand ?? null, nu: t.fasen?.find((x) => x.id === vorige.fase)?.aantal ?? null } : null, stand: t.fasen?.find((x) => x.id === fase)?.aantal ?? null,
   };
   await opslag.onthoud('strategie', nieuw);
+  await beoordelen(ctx, t.fasen || []);
+  await opslag.besluit({
+    sleutel: `koers:${fase}:${iso(nu).slice(0, 7)}`, besluit: `Koers: ${koers}`, reden: nieuw.waarom.slice(0, 600), bewijs: 'De verkooptrechter in de leadadministratie', verwacht: `Meer bij “${f.naam}” dan nu`,
+    risico: 'De agents die hier niet aan werken, krijgen minder voorrang', agent: f.agents[0], deadline: iso(new Date(nu.getTime() + 28 * 86400000)), klaar_als: `“${f.naam}” is hoger dan ${nieuw.stand ?? 0}`, meet: { fase, was: nieuw.stand ?? 0 },
+  });
   return {
     samenvatting: `Koers: ${koers.toLowerCase()}. ${nieuw.waarom}${nieuw.uitkomst ? ` Vorige koers (${nieuw.uitkomst.fase}): van ${nieuw.uitkomst.was ?? '?'} naar ${nieuw.uitkomst.nu ?? '?'}.` : ''}`, nieuw: zelfde ? 0 : 1,
     vervolg: [{ sleutel: `koers:${fase}:${iso(nu).slice(0, 7)}`, soort: 'cijfers.strategie', agent: 'cijfers', uitvoerder: 'claude', prioriteit: 8, invoer: { titel: koers, reden: `${doe}. ${nieuw.waarom}`, openbaar: `${doe}. De zwakste stap is “${f.naam.toLowerCase()}”` } }],

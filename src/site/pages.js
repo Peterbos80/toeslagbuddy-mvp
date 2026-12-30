@@ -899,6 +899,9 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <h2>Noodstop en post</h2>
 <p class="subtiel">Berichten die de agents zelf sturen aan redacties die om nieuws vragen, en wat er terugkomt. Met de noodstop stopt alles meteen.</p>
 <div data-beheer-post></div>
+<h2>Controleur</h2>
+<p class="subtiel">Kijkt elk uur los van de agents of alles klopt. De agents kunnen een bevinding niet wijzigen of wissen. Bij iets ernstigs stopt hij de mail of de agents zelf, en krijg jij bericht.</p>
+<div data-beheer-controle></div>
 <h2>Agents</h2>
 <p class="subtiel">Wat de AI-agents vonden en wat jij deze week doet. Bel of schrijf alleen; mail een organisatie pas als die daar ja op zei.</p>
 <div data-beheer-agents></div>
