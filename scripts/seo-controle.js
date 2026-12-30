@@ -3,12 +3,24 @@
 //   node scripts/seo-controle.js --schrijf       schrijft ook docs/optimalisatie/seo-controle.md
 //   node scripts/seo-controle.js --extern=bestand.json  neemt de uitkomst van scripts/seo-extern.js mee in de tabel
 // test/seo-regels.test.js draait dezelfde regels bij elke publicatie.
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SITE = 'https://www.toeslagbuddy.nl';
 export const MAAT = { titelMin: 15, titelMax: 60, omsMin: 70, omsMax: 158, inlinks: 3, tekstlinks: 2 };
-export const VERSLAG = 'docs/optimalisatie/seo-controle.md';
+// Staan in de voettekst van elke pagina; daar hoeft de tekst niet ook nog naartoe te wijzen
+const VOET = ['/disclaimer/', '/colofon/', '/privacy/', '/contact/', '/toegankelijkheid/', '/en/privacy/', '/en/contact/'];
+
+// Eén hoofdpagina per zoekvraag: elke pagina in de groep wijst ernaar in de tekst of het kruimelpad.
+export const HOOFD = {
+  'waar heb ik recht op': ['/toeslagenradar/', '/zorgtoeslag-berekenen/', '/huurtoeslag-berekenen/', '/kindgebonden-budget-berekenen/', '/kinderopvangtoeslag-berekenen/', '/toeslagen-mislopen/', '/toeslagen-met-kinderen/', '/toeslagen-per-inkomen/', '/toeslagen-student/', '/toeslagen-alleenstaande-ouder/', '/toeslagen-aow/', '/alle-regelingen/', '/kansen/', '/regelingen-gemeente/', '/regelingen-laag-inkomen/', '/toeslagen-aanvragen/'],
+  'toeslagen 2027': ['/toeslagen-2027/', '/zorgtoeslag-berekenen/', '/huurtoeslag-berekenen/', '/kindgebonden-budget-berekenen/', '/kinderopvangtoeslag-berekenen/', '/inkomensgrenzen-toeslagen/', '/vermogensgrens-toeslagen/', '/toeslagpartner/', '/toeslagen-aanvragen/', '/toeslagen-per-inkomen/'],
+  'brief gekregen': ['/brief-uitleggen/', '/brief-maken/', '/brief-van-toeslagen/', '/brief-incassobureau/', '/brief-deurwaarder/', '/bezwaar-woz-waarde/', '/achterstand-zorgverzekering/', '/warmterekening-niet-betalen/', '/toeslag-terugbetalen/'],
+  'vaste lasten verlagen': ['/besparen/', '/zorgverzekering-overstappen/', '/energie-besparen/', '/einde-salderen-thuisbatterij/', '/internet-en-mobiel-besparen/', '/verhuizen-checklist/', '/abonnementen-overzicht/', '/eigen-risico-berekenen/', '/warmterekening-niet-betalen/', '/noodfonds-energie/', '/laadpaal-vergoeding/', '/energiesubsidie/'],
+  'regelingen gemeente': ['/regelingen-gemeente/', '/individuele-inkomenstoeslag/', '/regelingen-laag-inkomen/', '/energiesubsidie/', '/bezwaar-woz-waarde/'],
+  'toeslagen van cliënten controleren': ['/hulpverleners/', '/voor-organisaties/', '/voor-organisaties/kinderopvang/', '/widget/'],
+  'ouders en zorg': ['/familie/', '/familie/rekenhulp/verpleeghuis/', '/familie/rekenhulp/zorgkosten/', '/familie/rekenhulp/wmo/', '/familie/checklist/na-overlijden/', '/familie/gids/', '/familie/bronnen/'],
+};
 
 const ENT = { amp: '&', quot: '"', lt: '<', gt: '>', euro: '€', nbsp: ' ', rsquo: '’', lsquo: '‘', ndash: '–', mdash: '—', rarr: '→', middot: '·', eacute: 'é', euml: 'ë', times: '×' };
 export const plat = (t) => String(t).replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10))).replace(/&(\w+);/g, (h, n) => ENT[n] ?? h).replace(/\u00a0/g, ' ');
@@ -34,8 +46,8 @@ export function leesPaginas(dist = 'dist') {
 /** Wat zoekmachines van één pagina zien */
 export function ontleed(slug, html) {
   const main = (html.match(/<main[\s\S]*?<\/main>/) || [''])[0];
-  // De lopende inhoud: zonder kruimelpad, zijbalk en hulpblok die op elke pagina hetzelfde zijn
-  const inhoud = main.replace(/<nav class="kruimel"[\s\S]*?<\/nav>/g, ' ').replace(/<aside class="(?:zij|hulp|seizoen)"[\s\S]*?<\/aside>/g, ' ');
+  // De lopende inhoud: zonder zijbalk en hulpblok die op elke pagina hetzelfde zijn
+  const inhoud = main.replace(/<aside class="(?:zij|hulp|seizoen)"[\s\S]*?<\/aside>/g, ' ');
   const schemas = [], stuk = [];
   for (const [, j] of alle(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) try { schemas.push(...[JSON.parse(j)].flat()); } catch { stuk.push('gestructureerde gegevens zijn geen geldige JSON'); }
   return {
@@ -65,7 +77,9 @@ export function verlopen(tekst, dag) {
   const uit = [];
   for (const m of alle(String(tekst), /(tot en met|uiterlijk(?: op)?|vóór|until|before|last day is|by) (\d{1,2}) ([a-z]+) (20\d\d)/gi)) {
     const i = Math.max(MAANDEN.indexOf(m[3].toLowerCase()), MONTHS.indexOf(m[3].toLowerCase()));
-    if (i >= 0 && `${m[4]}-${String(i + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}` < dag) uit.push(m[0]);
+    // "Dat kon tot en met …" is gewoon waar
+    const zin = String(tekst).slice(0, m.index).split(/[.?!]/).pop();
+    if (i >= 0 && !/\b(kon|konden|could|gold|golden)\b/i.test(zin) && `${m[4]}-${String(i + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}` < dag) uit.push(m[0]);
   }
   return uit;
 }
@@ -115,8 +129,8 @@ export function controleer({ dist = 'dist', vandaag = new Date().toISOString().s
     if (x.titel.length < MAAT.titelMin || x.titel.length > MAAT.titelMax) f.push(`titel is ${x.titel.length} tekens`);
     if (x.oms.length < MAAT.omsMin || x.oms.length > MAAT.omsMax) f.push(`omschrijving is ${x.oms.length} tekens`);
     for (const [naam, kaartje, w] of [['titel', titels, x.titel], ['omschrijving', oms, x.oms], ['kop', h1s, `${x.taal}|${x.h1[0]}`]]) { if (kaartje.has(w)) f.push(`zelfde ${naam} als ${kaartje.get(w)}`); kaartje.set(w, s); }
-    const verlopenIn = verlopen(`${x.titel} | ${x.oms}`, vandaag);
-    if (verlopenIn.length) f.push(`verlopen datum in titel of omschrijving: ${verlopenIn.join(', ')}`);
+    const verlopenIn = verlopen(`${x.titel} | ${x.oms} | ${x.h1[0]} | ${tekstVan(pak(x.main, /<p class="intro">([\s\S]*?)<\/p>/))}`, vandaag);
+    if (verlopenIn.length) f.push(`verlopen datum in titel, omschrijving of inleiding: ${verlopenIn.join(', ')}`);
     const oud = [...new Set(alle(`${x.titel} ${x.oms}`, /\b20\d\d\b/g).map((m) => Number(m[0])))];
     if (oud.length && Math.max(...oud) < jaar - 1) f.push(`verouderd jaartal ${oud.join(', ')}`);
     if (x.h1.length !== 1 || !x.h1[0]) f.push(`${x.h1.length} h1-koppen`);
@@ -140,7 +154,7 @@ export function controleer({ dist = 'dist', vandaag = new Date().toISOString().s
     // Gestructureerde gegevens moeten kloppen met wat er zichtbaar staat
     const zicht = kaal(x.main.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ')), typen = x.schemas.map((g) => g['@type']);
     if (!typen.includes('WebSite')) f.push('gestructureerde gegevens ontbreken');
-    if (s !== '/' && s !== '/en/' && !typen.includes('BreadcrumbList')) f.push('kruimelpad ontbreekt in de gegevens');
+    if (/<nav class="kruimel"/.test(x.main) !== typen.includes('BreadcrumbList')) f.push('kruimelpad op de pagina en in de gegevens verschillen');
     for (const t of ['FAQPage', 'BreadcrumbList', 'WebApplication']) if (typen.filter((y) => y === t).length > 1) f.push(`${t} staat er dubbel`);
     for (const g of x.schemas) {
       if (g['@type'] === 'FAQPage') for (const q of g.mainEntity) { if (!zicht.includes(kaal(q.name))) f.push(`vraag niet zichtbaar: ${q.name}`); else if (!zicht.includes(kaal(q.acceptedAnswer.text))) f.push(`antwoord wijkt af van de pagina: ${q.name}`); const v = verlopen(q.acceptedAnswer.text, vandaag); if (v.length) f.push(`verlopen datum in antwoord: ${v.join(', ')}`); }
@@ -156,7 +170,7 @@ export function controleer({ dist = 'dist', vandaag = new Date().toISOString().s
     f.push(...linkFouten(x));
     const van = inl[s]?.size || 0, vanTekst = teksten[s]?.size || 0;
     if (van < MAAT.inlinks) f.push(`maar ${van} pagina's linken hierheen`);
-    else if (vanTekst < MAAT.tekstlinks) f.push(`maar ${vanTekst} links vanuit de tekst`);
+    else if (vanTekst < MAAT.tekstlinks && !VOET.includes(s)) f.push(`maar ${vanTekst} links vanuit de tekst`);
     rijen.push({ slug: s, titel: x.titel, tl: x.titel.length, oms: x.oms, ol: x.oms.length, h1: x.h1[0], hreflang: Object.keys(h).length > 0, typen: [...new Set(typen)].filter((t) => t !== 'WebSite'), faq: x.schemas.filter((g) => g['@type'] === 'FAQPage').reduce((a, g) => a + g.mainEntity.length, 0), van, vanTekst, beelden: x.beelden.length, extern: x.links.filter((l) => /^https?:/.test(l) && !l.startsWith(SITE)).length, woorden: woorden(tekstVan(x.inhoud)).length, fouten: [...new Set(f)] });
   }
 
@@ -192,13 +206,46 @@ export function controleer({ dist = 'dist', vandaag = new Date().toISOString().s
   const dubbel = [];
   for (let i = 0; i < sch.length; i++) for (let j = i + 1; j < sch.length; j++) { const g = gelijkenis(sch[i][1], sch[j][1]); if (g > 0.35) dubbel.push([sch[i][0], sch[j][0], Math.round(g * 100)]); }
   dubbel.sort((a, b) => b[2] - a[2]);
+  for (const [vraag, [hoofd, ...leden]] of Object.entries(HOOFD)) for (const l of leden) if (!p[l]) fouten.push(`${l}: hoort bij "${vraag}" maar bestaat niet`); else if (!teksten[hoofd]?.has(l)) fouten.push(`${l}: wijst niet naar de hoofdpagina ${hoofd} (${vraag})`);
   for (const r of rijen) for (const f of r.fouten) fouten.push(`${r.slug}: ${f}`);
   for (const r of doorverwijzingen) for (const f of r.fouten) fouten.push(`${r.slug} → ${r.naar}: ${f}`);
   return { rijen, doorverwijzingen, fouten, dubbel, extern, llms: inLlms, tekstlinks: teksten, vandaag };
 }
 
+/** De hele controle als tabel, om terug te lezen */
+export function verslag(r, extern = {}) {
+  const cel = (t) => String(t ?? '').replace(/\|/g, '\\|'), tabel = (kop, rijen) => `| ${kop.join(' | ')} |\n|${kop.map(() => '---').join('|')}|\n${rijen.map((x) => `| ${x.map(cel).join(' | ')} |`).join('\n')}\n`;
+  const bekeken = Object.entries(extern), stuk = bekeken.filter(([u, x]) => x.oordeel === 'stuk' && r.extern.has(u)), tel = (re) => bekeken.filter(([, x]) => re.test(x.oordeel)).length;
+  return `# Controle op vindbaarheid
+
+Gemaakt door \`node scripts/seo-controle.js --schrijf\` op ${r.vandaag}. Dezelfde regels draaien bij elke publicatie in \`test/seo-regels.test.js\`.
+**${r.rijen.length} pagina's, ${r.doorverwijzingen.length} doorverwijzingen, ${r.fouten.length} bevindingen.** Hier staan geen bezoek- of zoekcijfers.
+
+Per pagina nagekeken: titel (${MAAT.titelMin}-${MAAT.titelMax} tekens) en omschrijving (${MAAT.omsMin}-${MAAT.omsMax}) uniek en zonder verlopen datum; één h1 en koppen op volgorde; canonical, taal en hreflang; robots en sitemap; gestructureerde gegevens gelijk aan de zichtbare tekst, geen beoordelingen zonder genoeg stemmen; interne links, ankers, beeld en alt-tekst; deelplaatje; minstens ${MAAT.inlinks} pagina's en ${MAAT.tekstlinks} teksten die ernaar linken.
+${r.fouten.length ? `\n## Bevindingen\n\n${r.fouten.map((f) => `- ${f}`).join('\n')}\n` : ''}
+## Eén hoofdpagina per zoekvraag
+
+${tabel(['Zoekvraag', 'Hoofdpagina', 'Deze pagina\'s wijzen ernaar'], Object.entries(HOOFD).map(([v, [h, ...l]]) => [v, h, l.join(' ')]))}
+## Lijkt op elkaar
+
+Woordgroepen die twee pagina's delen (rekenformulier en vaste blokken tellen mee). Boven 35%, zonder de gemeentepagina's onderling: die hebben dezelfde opbouw, met elk een eigen bedrag, grens en bron.
+
+${tabel(['Pagina', 'Lijkt op', 'Deel'], r.dubbel.filter(([a, b]) => !(a.startsWith('/gemeente/') && b.startsWith('/gemeente/'))).map(([a, b, g]) => [a, b, `${g}%`]))}
+## Links naar andere websites
+
+${bekeken.length ? `${bekeken.length} adressen rustig nagelopen: ${tel(/^goed/)} goed, ${stuk.length} stuk, ${tel(/^nakijken/)} om na te kijken, ${tel(/^onbekend/)} onbekend (niet bereikbaar vanaf de testcomputer; dat zegt niets over de link), ${tel(/^niet gecontroleerd/)} niet bekeken omdat robots.txt dat vraagt.\n${stuk.map(([u]) => `\n- stuk: ${u}, op ${[...r.extern.get(u)].slice(0, 3).join(', ')}`).join('')}${bekeken.filter(([, x]) => /^nakijken/.test(x.oordeel)).map(([u]) => `\n- nakijken: ${u} komt uit op de startpagina`).join('')}` : 'Niet nagelopen in deze ronde.'}
+
+## Alle pagina's
+
+${tabel(['Pagina', 'Titel', 'Tekens', 'Omschrijving', 'Tekens', 'Vertaald', 'Gegevens', 'Vragen', 'Links hierheen', 'Uit tekst', 'In orde'], r.rijen.map((x) => [x.slug, x.titel, x.tl, x.oms, x.ol, x.hreflang ? 'ja' : '', x.typen.join(', '), x.faq || '', x.van, x.vanTekst, x.fouten.length ? x.fouten.join('; ') : 'ja']))}
+## Doorverwijzingen
+
+${tabel(['Oud adres', 'Nieuw adres', 'In orde'], r.doorverwijzingen.map((d) => [d.slug, d.naar, d.fouten.length ? d.fouten.join('; ') : 'ja']))}`;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const r = controleer();
+  const r = controleer(), extern = process.argv.find((a) => a.startsWith('--extern='))?.slice(9);
   console.log(`${r.rijen.length} pagina's, ${r.doorverwijzingen.length} doorverwijzingen, ${r.extern.size} externe adressen, ${r.fouten.length} bevindingen`);
   for (const f of r.fouten) console.log(`- ${f}`);
+  if (process.argv.includes('--schrijf')) writeFileSync('docs/optimalisatie/seo-controle.md', verslag(r, extern ? JSON.parse(readFileSync(extern, 'utf8')) : {}));
 }

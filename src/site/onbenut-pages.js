@@ -69,7 +69,7 @@ export const onbenutPaginas = [
     slug: '/toeslagen-mislopen/',
     kort: 'Welke toeslagen mis ik?',
     title: 'Welke toeslagen mis ik? 1 op de 8 mist zorgtoeslag',
-    description: `Er blijft ${miljard(totaal)} aan toeslagen per jaar liggen. Zie wie het vaakst iets mist, hoeveel het gemiddeld is en hoe je het alsnog krijgt, ook over vorig jaar.`,
+    description: `Er blijft ${miljard(totaal)} aan toeslagen per jaar liggen. Zie wie het vaakst iets mist, hoeveel dat is en hoe je het alsnog krijgt, ook over vorig jaar.`,
     h1: 'Welke toeslagen loop jij mis?',
     intro: `In ${ONBENUT.jaar} bleef er ${miljard(totaal)} aan toeslagen liggen. Mensen hadden er recht op, maar vroegen het niet aan. Kijk of jij er ook bij hoort.`,
     body: () => `
@@ -111,7 +111,7 @@ ${bron([[ONBENUT.bron.titel, ONBENUT.bron.url], ['Belastingdienst: tot wanneer k
     slug: '/toeslagen-met-kinderen/',
     kort: 'Toeslagen met kinderen',
     title: `Welke toeslagen krijg je met kinderen in ${J}?`,
-    description: `Van kinderbijslag tot kindgebonden budget en opvang: alles wat je met kinderen kunt krijgen in ${J}. Met voorbeelden per gezin, en of het vanzelf gaat of niet.`,
+    description: `Van kinderbijslag tot kindgebonden budget en opvang: alles wat je met kinderen kunt krijgen in ${J}. Met voorbeelden per gezin, en wat je zelf moet aanvragen.`,
     h1: `Welke toeslagen krijg je met kinderen in ${J}?`,
     intro: 'Met kinderen heb je vaak recht op meer dan je denkt. Sommige dingen komen vanzelf. Andere moet je zelf aanvragen, bij verschillende loketten.',
     body: () => `

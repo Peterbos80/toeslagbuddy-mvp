@@ -94,7 +94,8 @@ function gemeentePagina(g) {
     gemeente: g,
     kort: naam,
     kruimel: [['/', 'Home'], ['/individuele-inkomenstoeslag/', 'Individuele inkomenstoeslag'], [slug, naam]],
-    title: naam.length > 12 ? `Inkomenstoeslag ${naam} ${JAAR}: bedrag en regels` : `Individuele inkomenstoeslag ${naam} ${JAAR}: bedrag en regels`,
+    // Hoogstens 60 tekens, dan kapt Google hem niet af
+    title: naam.length > 9 ? `Inkomenstoeslag ${naam} ${JAAR}: bedrag en regels` : `Individuele inkomenstoeslag ${naam} ${JAAR}: bedrag en regels`,
     description: `In ${naam} krijg je ${bereik} per jaar als je al langer een laag inkomen hebt. Zie de inkomensgrens en hoe je het aanvraagt.`,
     h1: `Inkomenstoeslag in ${naam}`,
     intro: `Leef je al langer van weinig geld? Dan kun je van gemeente ${naam} elk jaar ${bereik} krijgen. Je mag zelf weten waar je het aan uitgeeft.`,

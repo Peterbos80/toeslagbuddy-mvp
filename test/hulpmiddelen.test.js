@@ -72,7 +72,7 @@ test('hulpmiddelen staan in het verhaal: stap, menu en llms.txt', () => {
   assert.match(er, /€ 400/);
   const llms = readFileSync(new URL('../dist/llms.txt', import.meta.url), 'utf8');
   assert.match(llms, /brief-van-toeslagen/);
-  assert.match(llms, /## Stap 3: vaste lasten omlaag[\s\S]*eigen-risico-berekenen/);
+  assert.match(llms, /## Vaste lasten verlagen[^#]*eigen-risico-berekenen/);
   const tb = readFileSync(new URL('../dist/toeslag-terugbetalen/index.html', import.meta.url), 'utf8');
   assert.ok(!/geen rente zolang/.test(tb), 'oude, onjuiste uitleg over rente is weg');
 });

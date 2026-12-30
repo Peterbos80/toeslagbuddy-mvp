@@ -357,7 +357,8 @@ export function layout(page, body) {
       ? [{
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
-          itemListElement: kruimel.map(([u, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: config.url + u })),
+          // Een stap die een plek op dezelfde pagina is (#rekenhulpen), is voor zoekmachines geen pagina
+          itemListElement: kruimel.filter(([u]) => !u.includes('#')).map(([u, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: config.url + u })),
         }]
       : []),
     ...(page.calc || page.toonScore

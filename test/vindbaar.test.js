@@ -16,11 +16,13 @@ test('robots.txt: alles open behalve de apps, AI-zoekrobots welkom, sitemap erbi
   assert.doesNotMatch(r, /Disallow: \/\n/);
 });
 
-test('llms.txt: groepen met alleen Nederlandse, indexeerbare pagina’s', () => {
+test('llms.txt: twee ingangen, elke te vinden pagina hoogstens één keer', () => {
   const paginas = [
     { slug: '/', h1: 'Toeslagen berekenen', description: 'Bereken  je\ntoeslagen.', taal: 'nl' },
     { slug: '/familie/', h1: 'Ouders en zorg', description: 'Eigen bijdrage en zorgkosten.', taal: 'nl' },
     { slug: '/familie/gids/verpleeghuis/', h1: 'Verpleeghuis', description: 'Gids.', taal: 'nl' },
+    { slug: '/toeslagenradar/', h1: 'Radar', description: 'Waar heb je recht op?', taal: 'nl' },
+    { slug: '/brief-uitleggen/', h1: 'Brief', description: 'Uitleg van je brief.', taal: 'nl' },
     { slug: '/beheer/', h1: 'Beheer', description: 'x', taal: 'nl', noindex: true },
     { slug: '/besparen/', h1: 'Vaste lasten omlaag', description: 'Overstappen.', taal: 'nl' },
     { slug: '/mijn-buddy/', h1: 'Mijn Buddy', description: 'Je momenten.', taal: 'nl' },
@@ -29,11 +31,15 @@ test('llms.txt: groepen met alleen Nederlandse, indexeerbare pagina’s', () => 
   const t = llmsTxt(cfg, paginas, { gecontroleerd: '2026-11-16' });
   assert.match(t, /^# ToeslagBuddy\n\n> /);
   assert.match(t, /- \[Toeslagen berekenen\]\(https:\/\/www\.voorbeeld\.example\/\): Bereken je toeslagen\./);
-  assert.match(t, /drie stappen/);
-  assert.match(t, /## Stap 1: ouders en zorg[^#]*- \[Ouders en zorg\][^#]*- \[Verpleeghuis\]/);
-  assert.match(t, /## Stap 3: vaste lasten omlaag\n\n- \[Vaste lasten omlaag\]/);
-  assert.match(t, /## Zzp, Mijn Buddy en hulpverleners\n\n- \[Mijn Buddy\]/);
-  assert.doesNotMatch(t, /\/beheer\/|\/en\//);
+  assert.match(t, /twee ingangen/);
+  assert.doesNotMatch(t, /drie stappen|Stap \d/, 'de site heeft twee ingangen, geen stappenplan');
+  assert.match(t, /## Ingang 1: waar heb ik recht op[^#]*\/toeslagenradar\/[^#]*## Ingang 2: ik heb een brief[^#]*\/brief-uitleggen\//);
+  assert.match(t, /## Ouders en zorg[^#]*- \[Ouders en zorg\][^#]*- \[Verpleeghuis\]/);
+  assert.match(t, /## Vaste lasten verlagen\n\n- \[Vaste lasten omlaag\]/);
+  assert.match(t, /## Vraag stellen, onthouden en bewaren\n\n- \[Mijn Buddy\]/);
+  assert.match(t, /## In English\n\n- \[Benefits\]/);
+  assert.doesNotMatch(t, /\/beheer\//);
+  for (const [u, n] of [...t.matchAll(/\]\((https:[^)]+)\)/g)].reduce((m, [, x]) => m.set(x, (m.get(x) || 0) + 1), new Map())) assert.equal(n, 1, `${u} staat er één keer in`);
   assert.match(t, /laatst gecontroleerd: 2026-11-16/);
   assert.doesNotMatch(t, /\n\n\n/);
 });

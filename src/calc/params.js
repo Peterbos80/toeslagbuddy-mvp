@@ -110,7 +110,7 @@ export const KINDERBIJSLAG = {
   perKwartaal: { tot6: 298.4, tot12: 362.35, tot18: 426.29 },
   perKwartaalEersteHelft: { tot6: 295.07, tot12: 358.3, tot18: 421.53 },
   bronnen: [
-    ['SVB – Kinderbijslag gaat per 1 juli 2026 omhoog', 'https://www.svb.nl/nl/kinderbijslag/nieuws/kinderbijslag-gaat-per-1-juli-2026-omhoog'],
+    ['SVB – Bedragen en betaaldagen kinderbijslag', 'https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag'],
   ],
 };
 
