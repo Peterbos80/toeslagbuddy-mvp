@@ -15,11 +15,16 @@ const stappenTabel = (stappen, titel = 'Zo hebben we gerekend') => h`<details cl
 const band = (laag, hoog) => (laag < hoog ? `${euro(laag)} – ${euro(hoog)}` : euro(hoog));
 
 // Zijn alleen de grenzen voor het nieuwe jaar bekend (Wlz), dan tonen we die
-function grenzen(regel) {
+function vooruitVan(regel) {
   const v = Object.values(R).find((r) => r.id.startsWith('vooruit-') && r.id.includes(`-${(regel?.id || '').split('-')[0]}-`));
-  if (!v || regelStatus(v) !== 'bevestigd') return '';
+  return v && regelStatus(v) === 'bevestigd' ? v : null;
+}
+
+function grenzen(regel) {
+  const v = vooruitVan(regel);
+  if (!v) return '';
   const b = (k) => euro(v.bedragen[k].waarde);
-  return h`<p>Dit is al wel bekend voor ${v.jaar}, per maand:</p><ul><li>Eerste 4 maanden in een instelling, of volledig pakket thuis: ${b('laagMin')} tot ${b('laagMax')}</li><li>Zorg thuis (modulair pakket of pgb): ${b('mptMin')} tot ${b('mptMax')}</li><li>Daarna in een instelling: hoogstens ${b('hoogMax')}</li></ul>`;
+  return h`<p>Dit is bekend voor ${v.jaar}, per maand:</p><ul><li>Eerste 4 maanden in een instelling, of volledig pakket thuis: ${b('laagMin')} tot ${b('laagMax')}</li><li>Zorg thuis (modulair pakket of pgb): ${b('mptMin')} tot ${b('mptMax')}</li><li>Daarna in een instelling: hoogstens ${b('hoogMax')}</li></ul>`;
 }
 
 function controleer(regel) {
@@ -27,6 +32,10 @@ function controleer(regel) {
   const waarom = regelStatus(regel) === 'verlopen' ? `De bedragen van ${regel.jaar} gelden niet meer, en de rekenregels voor dit jaar zijn nog niet compleet.` : 'We kunnen deze bedragen op dit moment niet bevestigen.';
   return h`<p class="f-kop">Even controleren</p><div class="f-controleer"><p style="margin:0"><strong>${waarom}</strong> Daarom rekenen we er niet mee. Gebruik de rekenhulp van ${wie} zelf.</p></div>${grenzen(regel)}${regel?.controleerBij ? h`<p><a class="knop" href="${regel.controleerBij}" rel="noopener">Naar ${wie}</a></p>` : ''}`;
 }
+
+// Vorig jaar is voorbij, de grenzen van dit jaar zijn er, de rest van de regels nog niet: dan is
+// een berekening met de regels van vorig jaar nuttig, als er groot bij staat dat het die zijn
+const metVorigJaar = (regel, html) => h`<div class="f-controleer"><p style="margin:0"><strong>Let op: dit is de bijdrage van ${regel.jaar}.</strong> Voor ${vooruitVan(regel).jaar} heeft het CAK nog niet alle rekenregels gepubliceerd. Het bedrag wordt dus iets anders.</p></div>${grenzen(regel)}<p><a class="knop" href="${regel.controleerBij}" rel="noopener">Reken ${vooruitVan(regel).jaar} uit bij het CAK</a></p>${html}`;
 
 const REKEN = {
   wlz(f) {
@@ -146,8 +155,13 @@ document.querySelectorAll('[data-rekenhulp]').forEach((blok) => {
     form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
     const f = Object.fromEntries(new FormData(form));
     let r;
-    if (regelStatus(R[regelId]) !== 'bevestigd') r = { html: controleer(R[regelId]) };
-    else r = REKEN[soort](f);
+    const regel = R[regelId];
+    const status = regelStatus(regel);
+    if (status === 'bevestigd') r = REKEN[soort](f);
+    else if (status === 'verlopen' && vooruitVan(regel)) {
+      r = REKEN[soort](f);
+      if (r.html) r.html = metVorigJaar(regel, r.html);
+    } else r = { html: controleer(regel) };
     if (r.fout) {
       const veld = form.elements[r.veld];
       if (veld) {

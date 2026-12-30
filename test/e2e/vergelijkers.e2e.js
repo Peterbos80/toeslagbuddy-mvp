@@ -40,3 +40,51 @@ test('vergelijker: pas na een klik, geen toegang tot onze opslag, hoogte past zi
     await s.stop();
   }
 });
+
+test('vergelijker: laadt hij niet, dan staat er een melding met een andere weg en kun je het opnieuw proberen', async () => {
+  const s = await start();
+  try {
+    const ctx = await s.browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' });
+    let pogingen = 0;
+    await ctx.route(/daisycon\.tools|whitelabeled\.nl/, (r) => (pogingen++, r.abort()));
+    const p = await ctx.newPage();
+    await p.goto(`${s.basis}/energie-besparen/`);
+    const blok = p.locator('[data-vergelijker=energie]');
+    await blok.getByRole('button', { name: 'Open de energievergelijker' }).click();
+    await blok.getByText('De vergelijker laadt nu niet.').waitFor();
+    assert.equal(await blok.locator('iframe').count(), 0, 'geen leeg vlak');
+    assert.equal(await blok.locator('a[href^="https://consument.acm.nl/"]').count(), 1);
+    const eerst = pogingen;
+    await blok.getByRole('button', { name: 'Probeer opnieuw' }).click();
+    await p.waitForFunction(() => !document.querySelector('[data-vg-mis]').hidden);
+    assert.ok(pogingen > eerst);
+  } finally {
+    await s.stop();
+  }
+});
+
+test('vergelijker: komt hij laat, of is alleen een bijscript geblokkeerd, dan blijft hij gewoon staan', async () => {
+  const s = await start();
+  try {
+    const ctx = await s.browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' });
+    await ctx.route(/daisycon\.tools|whitelabeled\.nl/, (r) => (r.request().url().includes('statistiek') ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: `
+      const bij = document.createElement('script'); bij.src = 'https://daisycon.tools/statistiek.js'; document.body.append(bij);
+      setTimeout(() => { document.querySelector('.dc-tool').innerHTML = '<p id="uit" style="height:900px">aanbod</p>'; }, 20000);` })));
+    const p = await ctx.newPage();
+    await p.clock.install();
+    await p.goto(`${s.basis}/energie-besparen/`);
+    const blok = p.locator('[data-vergelijker=energie]');
+    await blok.getByRole('button', { name: 'Open de energievergelijker' }).click();
+    const bij = p.frameLocator('[data-vergelijker=energie] iframe').locator('script[src*=statistiek]');
+    await bij.waitFor({ state: 'attached' });
+    assert.ok(await blok.locator('[data-vg-mis]').isHidden(), 'een bijscript maakt hem niet stuk');
+    await p.clock.runFor(16000);
+    await blok.getByText('De vergelijker laadt nu niet.').waitFor();
+    assert.equal(await blok.locator('iframe').count(), 1, 'het venster blijft staan');
+    await p.clock.runFor(6000);
+    await p.frameLocator('[data-vergelijker=energie] iframe').locator('#uit').waitFor();
+    await p.waitForFunction(() => document.querySelector('[data-vg-mis]').hidden);
+  } finally {
+    await s.stop();
+  }
+});

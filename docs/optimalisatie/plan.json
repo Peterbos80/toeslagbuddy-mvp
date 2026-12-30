@@ -84,9 +84,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "docs/TOESLAGBUDDY_FUNCTIONALITY_INVENTORY.md en _ARCHITECTURE.md bestaan en zijn nagelopen; functies zonder test staan als punt in deze lijst",
-   "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 11"
+   "tests": "scripts/functies.js, scripts/inventaris.js",
+   "status": "DONE",
+   "bewijs": "docs/TOESLAGBUDDY_FUNCTIONALITY_INVENTORY.md (29 functies), _ARCHITECTURE.md en _ASSET_INVENTORY.md"
   },
   {
    "id": "PLAN-00b",
@@ -253,9 +253,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Vergoeding en voorwaarden staan bij elke vergelijking; teksten kloppen ook op 1 januari",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/overstap.test.js, test/e2e/vergelijkers.e2e.js, test/e2e/familie.e2e.js, test/e2e/organisaties.e2e.js",
+   "status": "DONE",
+   "bewijs": "docs/optimalisatie/aanvullend.json"
   },
   {
    "id": "PLAN-07b",
@@ -268,9 +268,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Elke pagina zegt in het eerste scherm wat je eraan hebt",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/overstap.test.js, test/e2e/vergelijkers.e2e.js, test/e2e/familie.e2e.js, test/e2e/organisaties.e2e.js",
+   "status": "DONE",
+   "bewijs": "docs/optimalisatie/aanvullend.json"
   },
   {
    "id": "PLAN-07c",
@@ -283,9 +283,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Geen claim zonder werkende functie; volgende stap is duidelijk",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/overstap.test.js, test/e2e/vergelijkers.e2e.js, test/e2e/familie.e2e.js, test/e2e/organisaties.e2e.js",
+   "status": "DONE",
+   "bewijs": "docs/optimalisatie/aanvullend.json"
   },
   {
    "id": "PLAN-08",
@@ -316,9 +316,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "docs/TOESLAGBUDDY_MEETPLAN.md bestaat; een test houdt vrije tekst tegen",
-   "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 10"
+   "tests": "test/meetplan.test.js",
+   "status": "DONE",
+   "bewijs": "docs/TOESLAGBUDDY_MEETPLAN.md: alle tien vragen uit de opdracht hebben een meting"
   },
   {
    "id": "PLAN-10",

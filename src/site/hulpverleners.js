@@ -122,7 +122,7 @@ export const hulpverlenersPagina = {
   title: 'Toeslagen van je cliënten controleren, gratis',
   description: 'Mist je cliënt een toeslag, of dreigt een terugbetaling? Zie in een minuut wat klopt en wat je moet doen. Voor bewindvoerders en budgetcoaches.',
   h1: 'Mist je cliënt geld, of dreigt een terugbetaling?',
-  intro: 'Vul de situatie van je cliënt in. Je ziet wat klopt, wat je moet doen en wat je in het dossier zet. Gratis, voor bewindvoerders, budgetcoaches, schuldhulpverleners en maatschappelijk werkers.',
+  intro: 'Vul de situatie van je cliënt in. Je ziet wat klopt, wat je moet doen en wat je in het dossier zet. Gratis, voor bewindvoerders, budgetcoaches, schuldhulpverleners en sociaal raadslieden.',
   script: ['pro-app.js'],
   body: () => `
 <h2>Dit zie je na een minuut</h2>
@@ -167,7 +167,7 @@ ${uitlegVideo('pro')}
 </ul>
 
 <h2 id="pilot">Help mee om dit beter te maken</h2>
-<p>We zoeken hulpverleners die de controle vier weken gebruiken en vertellen wat er mist. Het is gratis. Je krijgt antwoord op je vragen en je ziet nieuwe onderdelen als eerste. Stuur geen gegevens van cliënten mee.</p>
+<p><strong>De controle hierboven werkt nu al.</strong> In een pilot willen we hem beter maken. Daarvoor zoeken we hulpverleners die hem vier weken gebruiken en vertellen wat er mist. Het is gratis. Je krijgt antwoord op je vragen en je ziet nieuwe onderdelen als eerste. Stuur geen gegevens van cliënten mee.</p>
 ${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Ongeveer hoeveel cliënten heb je?', 'text', false], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['waarde', 'Wat zou zo’n controle je per maand waard zijn? (alleen een peiling)', 'text', false]], 'Meld je aan', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.')}`,
   faq: [
     ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],

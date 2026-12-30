@@ -204,7 +204,8 @@ if (app) {
       fotoVak.querySelectorAll('input').forEach((i) => { i.disabled = false; i.value = ''; });
     });
   }
-  vak.addEventListener('input', () => { vanFoto = false; });
+  let begonnen = false;
+  vak.addEventListener('input', () => { vanFoto = false; if (!begonnen) { begonnen = true; tel('briefbuddy-stap-begonnen'); } });
   app.querySelector('[data-bu-wis]')?.addEventListener('click', () => {
     vak.value = '';
     stil();

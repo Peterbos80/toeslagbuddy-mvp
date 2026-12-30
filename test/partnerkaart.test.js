@@ -8,7 +8,7 @@ const p = { url: 'https://partner.example/klik?a=1&b=2', titel: 'Energie', tekst
 test('partnerkaart: label, sponsored-link, punten en plek', () => {
   const h = partnerKaart(p, { sleutel: 'energie', plek: 'uitkomst-huurtoeslag', kop: 'Toeslag geregeld?' });
   assert.match(h, /class="partner-label">Partnerlink/);
-  assert.match(h, /wij krijgen een kleine vergoeding/);
+  assert.match(h, /wij krijgen een vergoeding als je iets afsluit/);
   assert.match(h, /rel="sponsored nofollow noopener"/);
   assert.match(h, /href="https:\/\/partner\.example\/klik\?a=1&amp;b=2"/);
   assert.match(h, /data-partner="energie" data-plek="uitkomst-huurtoeslag"/);

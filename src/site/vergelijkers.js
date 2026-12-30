@@ -47,7 +47,7 @@ export const VERGELIJKERS = {
     pagina: '/internet-en-mobiel-besparen/',
     anker: 'vergelijk-mobiel',
     kop: 'Vergelijk sim only',
-    tekst: 'Zie de sim-only-abonnementen van meer aanbieders naast elkaar, de goedkoopste eerst.',
+    tekst: 'Zie de sim-only-abonnementen van meer aanbieders naast elkaar.',
     knop: 'Open de sim-only-vergelijker',
     pak: 'Kijk eerst in de app van je aanbieder hoeveel data je echt gebruikt.',
     hoogte: 1100,
@@ -77,6 +77,13 @@ export function leesVergelijkers(pad = BESTAND) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+/** Wie vergelijkt, wat verdienen wij en kloppen de prijzen? In gewone woorden, bij elke vergelijker en op /besparen/. */
+export const vergelijkFeiten = (extra = '') => `<ul class="vg-feiten">
+<li><strong>Wie vergelijkt?</strong> Daisycon, een ander bedrijf. <strong>Niet alle aanbieders doen mee</strong>, dus kijk ook zelf even verder.</li>
+<li><strong>Verdienen wij eraan?</strong> Ja, als je via de vergelijker overstapt. Jij betaalt niets extra.</li>
+<li><strong>Kloppen de prijzen?</strong> Ze komen van de aanbieders. Wij controleren ze niet. Lees de prijs en de voorwaarden bij de aanbieder voordat je tekent.</li>${extra}
+</ul>`;
+
 /** Het blok op een gewone pagina: uitleg en een knop. Pas na de klik laadt de vergelijker. */
 export function vergelijkerHtml(k, { aan }) {
   const v = VERGELIJKERS[k];
@@ -87,8 +94,11 @@ export function vergelijkerHtml(k, { aan }) {
 <p>${v.tekst}</p>
 <p class="vg-pak"><strong>Tip:</strong> ${v.pak}</p>
 <button type="button" class="knop groot" data-vg-open>${v.knop}</button>
-<p class="vg-privacy">De vergelijker is van Daisycon en laadt pas als je op de knop klikt. Wat je daar invult, gaat naar Daisycon en de aanbieder die je kiest. Hij kan niet zien wat je op ToeslagBuddy invult. <strong>Niet alle aanbieders doen mee</strong>, dus kijk ook zelf even verder.</p>
 <div data-vg-venster hidden data-src="/vergelijker/${k}/" data-titel="${esc(v.kop)}" data-hoogte="${v.hoogte}"></div>
+<p class="vg-status" data-vg-status role="status"></p>
+<div class="let-op" data-vg-mis hidden><p><strong>De vergelijker laadt nu niet.</strong> Er is niets verstuurd en er is niets mis met je apparaat. Vaak helpt het om een reclameblokker uit te zetten.</p><p class="mb-knoppen"><button type="button" class="knop-licht" data-vg-opnieuw>Probeer opnieuw</button> <a href="https://consument.acm.nl/vergelijken-en-overstappen" rel="noopener">Zo vergelijk je zelf (ACM)</a></p></div>
+${vergelijkFeiten(`
+<li><strong>Je gegevens?</strong> De vergelijker laadt pas als je op de knop klikt. Wat je daar invult, gaat naar Daisycon en de aanbieder die je kiest. Hij kan niet zien wat je op ToeslagBuddy invult.</li>`)}
 </section>`;
 }
 
@@ -125,7 +135,7 @@ export function vergelijkerPagina(k, { media, versie, naam }) {
 <main>
 <div class="dc-tool ${v.klasse}" data-config="${esc(JSON.stringify(config))}"></div>
 </main>
-<script src="https://daisycon.tools/${v.tool}/app.js" charset="utf-8" defer></script>
+<script src="https://daisycon.tools/${v.tool}/app.js" charset="utf-8" defer data-hoofd></script>
 </body>
 </html>
 `;

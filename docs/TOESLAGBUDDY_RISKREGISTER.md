@@ -6,6 +6,7 @@ Open zwakke plekken in de beveiliging staan hier bewust niet: de repository is o
 
 | Risico | Kans | Gevolg | Maatregel | Status | Onderdeel |
 |---|---|---|---|---|---|
+| De melding "laadt nu niet" verschijnt onterecht als de vergelijker langer dan 15 seconden nodig heeft of zijn inhoud anders opbouwt | laag | middel | Na het live zetten één keer met de hand openen; opnieuw proberen kan altijd | open | Aanvullende producten en doelgroepen (batch 7) |
 | Een naam of adres wordt niet herkend en gaat mee naar het AI-model | middel | middel | bezoeker ziet de tekst eerst en kiest zelf; de tekst zegt dat we iets kunnen missen | open | briefbuddy |
 | Een echt bericht krijgt de melding ‘mogelijk nep’, of een nepbericht niet | middel | middel | melding vraagt alleen om zelf de afzender op te zoeken; de uitleg blijft staan | open | briefbuddy |
 | Foto wordt verkeerd gelezen | middel | hoog | onder zekerheid 60 niets overnemen, en altijd vragen om te vergelijken | open | briefbuddy |
@@ -19,6 +20,8 @@ Open zwakke plekken in de beveiliging staan hier bewust niet: de repository is o
 | Kinderbijslag 2027 verschijnt en de titel blijft op 2026 | middel | middel | SEO-14 | open | Vindbaarheid |
 | De knop van Helder valt als lipje minder op, dus minder mensen openen de chat | middel | laag | Het aantal geopende chats voor en na vergelijken (chat-open wordt al geteld) | open | Toegankelijkheid en bediening op de telefoon (doel WCAG 2.2 AA, geen claim van volledige conformiteit) |
 | Iemand leest "getoetst op WCAG" als volledige conformiteit | laag | middel | Nergens geclaimd; TOE-14 blijft open tot het met echte hulpmiddelen is getest | open | Toegankelijkheid en bediening op de telefoon (doel WCAG 2.2 AA, geen claim van volledige conformiteit) |
+| Teksten wisselen alleen als de site die ochtend opnieuw is gebouwd | laag | middel | De dagelijkse bouw draait al en de monitor kijkt ernaar | beheerst | Aanvullende producten en doelgroepen (batch 7) |
+| Mensen lezen de bijdrage van 2026 als die van 2027 | laag | middel | Waarschuwing, grenzen van 2027 en knop naar het CAK staan boven het bedrag | beheerst | Aanvullende producten en doelgroepen (batch 7) |
 | Mijn Buddy staat alleen in één browser | middel | middel | Kopie maken en terugzetten, datums in de eigen agenda, meldingen bij opslagproblemen | beheerst | Mijn Buddy en Helder |
 | Los huurtoeslagformulier vraagt niet naar een toeslagpartner | middel | middel | Melding bij de uitkomst zodra het verschil maakt | beheerst | inhoud: bedragen, grenzen en rekenregels |
 | Een bezoeker leest het bedrag als toezegging | middel | hoog | ‘Misschien’ in de kop, indicatie direct eronder, en een test op beloftes | beheerst | ToeslagenRadar, Snelcheck, Kansencheck en uitslagen van de rekenhulpen |
