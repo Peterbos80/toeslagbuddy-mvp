@@ -7,13 +7,14 @@ import { j } from './opslag.js';
 import { gemeenteIn } from '../src/calc/lokaal.js';
 
 const NAMEN = Object.keys(JSON.parse(readFileSync(new URL('../data/lokaal.json', import.meta.url), 'utf8')).gemeenten);
-// Omroep, krant, nieuwssite, tv-zender en radiozender, met alles wat daaronder valt, in Nederland en met een website
-export const VRAAG = `SELECT DISTINCT ?i ?iLabel ?site ?plaatsLabel ?gebiedLabel ?bovenLabel WHERE {
-  VALUES ?t { wd:Q15265344 wd:Q11032 wd:Q17232649 wd:Q1616075 wd:Q14350 wd:Q2305295 }
-  ?i wdt:P17 wd:Q55; wdt:P856 ?site; wdt:P31/wdt:P279* ?t.
+// Per soort een eigen, lichte vraag: alles in één keer is te zwaar voor Wikidata
+export const SOORTEN = { omroep: 'Q15265344', krant: 'Q11032', nieuwssite: 'Q17232649', tv: 'Q1616075', radio: 'Q14350' };
+export const vraag = (soort) => `SELECT DISTINCT ?i ?iLabel ?site ?plaatsLabel ?gebiedLabel WHERE {
+  hint:Query hint:optimizer "None".
+  ?t wdt:P279* wd:${soort}. ?i wdt:P31 ?t. ?i wdt:P17 wd:Q55. ?i wdt:P856 ?site.
   FILTER NOT EXISTS { ?i wdt:P576 ?e } FILTER NOT EXISTS { ?i wdt:P2669 ?s }
-  OPTIONAL { ?i wdt:P159 ?plaats. OPTIONAL { ?plaats wdt:P131 ?boven } } OPTIONAL { ?i wdt:P131 ?gebied }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "nl,en". } } LIMIT 3000`;
+  OPTIONAL { ?i wdt:P159 ?plaats } OPTIONAL { ?i wdt:P131 ?gebied }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "nl,en". } } LIMIT 2000`;
 const GEEN_REDACTIE = /(^|\.)(facebook|youtube|instagram|twitter|x|linkedin|wikipedia|archive|google|blogspot|wordpress)\.(com|org|nl)$/;
 
 /** Antwoord van Wikidata → [{ sleutel, naam, website, gebied }]. Zonder gebied weten we niet welk nieuws past. */
@@ -23,7 +24,7 @@ export function leesMedia(antwoord, namen = NAMEN) {
     let url; try { url = new URL(w(r, 'site')); } catch { continue; }
     const website = `https://${url.hostname}/`, sleutel = domein(website), naam = w(r, 'iLabel');
     if (!sleutel || GEEN_REDACTIE.test(url.hostname) || naam.length < 2 || naam.length > 120 || /^Q\d+$/.test(naam)) continue;
-    const g = [w(r, 'gebiedLabel'), w(r, 'plaatsLabel'), w(r, 'bovenLabel')].map((x) => namen.find((n) => n.toLowerCase() === x.replace(/^gemeente /i, '').toLowerCase())).find(Boolean) || gemeenteIn(namen, naam) || null;
+    const g = [w(r, 'gebiedLabel'), w(r, 'plaatsLabel')].map((x) => namen.find((n) => n.toLowerCase() === x.replace(/^gemeente /i, '').toLowerCase())).find(Boolean) || gemeenteIn(namen, naam) || null;
     const oud = uit.get(sleutel) || { sleutel, naam, website, gebied: [] };
     if (g && !oud.gebied.includes(g)) oud.gebied.push(g);
     uit.set(sleutel, oud);
@@ -31,10 +32,18 @@ export function leesMedia(antwoord, namen = NAMEN) {
   return [...uit.values()].filter((m) => m.gebied.length && m.gebied.length <= 60);
 }
 
-export async function haalMedia(web = fetch) {
-  const r = await web(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(VRAAG)}`, { headers: { accept: 'application/sparql-results+json', 'user-agent': 'toeslagbuddy-agents/1.0 (https://www.toeslagbuddy.nl/pers/)' }, signal: AbortSignal.timeout(70000) });
-  if (!r.ok) throw new Error(`Wikidata gaf ${r.status}`);
-  return leesMedia(await r.json());
+/** Alle soorten na elkaar; lukt er één niet, dan gaan de andere gewoon door. Lukt er geen enkele, dan is het een storing. */
+export async function haalMedia(web = fetch, meld = () => {}) {
+  const rijen = []; let gelukt = 0;
+  for (const [naam, soort] of Object.entries(SOORTEN)) {
+    try {
+      const r = await web(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(vraag(soort))}`, { headers: { accept: 'application/sparql-results+json', 'user-agent': 'toeslagbuddy-agents/1.0 (https://www.toeslagbuddy.nl/pers/)' }, signal: AbortSignal.timeout(65000) });
+      if (!r.ok) throw new Error(`antwoord ${r.status}`);
+      const b = (await r.json()).results.bindings; rijen.push(...b); gelukt++; meld(`${naam}: ${b.length} regels`);
+    } catch (e) { meld(`${naam}: niet gelukt (${e.message})`); }
+  }
+  if (!gelukt) throw new Error('Wikidata is niet bereikbaar');
+  return leesMedia({ results: { bindings: rijen } });
 }
 
 /** Eén keer per 30 dagen. Een storing bij Wikidata houdt de rest niet op. */
@@ -49,6 +58,6 @@ export async function aanvullen({ opslag, web = fetch, nu = new Date() }) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const l = await haalMedia();
+  const l = await haalMedia(fetch, (r) => console.log(`• ${r}`));
   console.log(`✓ Wikidata: ${l.length} redacties met een bekend gebied, bijvoorbeeld ${l.slice(0, 12).map((m) => `${m.naam} (${m.gebied[0]})`).join(', ')}`);
 }
