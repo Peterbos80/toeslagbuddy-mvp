@@ -76,18 +76,25 @@ document.addEventListener('click', (e) => {
 const plekInMenu = document.querySelector('nav.sub [aria-current]');
 if (plekInMenu) {
   const rij = plekInMenu.parentElement;
-  if (plekInMenu.offsetLeft + plekInMenu.offsetWidth > rij.clientWidth - 60) rij.scrollLeft = plekInMenu.offsetLeft - (rij.clientWidth - plekInMenu.offsetWidth) / 2;
+  const midden = (el) => { rij.scrollLeft = el.offsetLeft - (rij.clientWidth - el.offsetWidth) / 2; };
+  if (plekInMenu.offsetLeft + plekInMenu.offsetWidth > rij.clientWidth - 60) midden(plekInMenu);
+  rij.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) midden(e.target); }); // met Tab: niet half achter de rand
 }
 
 // Mobiel menu
 const knop = document.querySelector('.menu-knop');
 const menu = document.getElementById('hoofdmenu');
 if (knop && menu) {
-  knop.addEventListener('click', () => {
-    const open = knop.getAttribute('aria-expanded') === 'true';
-    knop.setAttribute('aria-expanded', String(!open));
-    menu.classList.toggle('open', !open);
-  });
+  const zetMenu = (open) => {
+    knop.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('open', open);
+  };
+  const isOpen = () => knop.getAttribute('aria-expanded') === 'true';
+  knop.addEventListener('click', () => zetMenu(!isOpen()));
+  // Met het toetsenbord: Escape sluit het menu, en het gaat dicht als je er voorbij bent (het ligt over de pagina)
+  const kop = knop.closest('header');
+  kop.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { zetMenu(false); knop.focus(); } });
+  kop.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !kop.contains(e.relatedTarget)) zetMenu(false); });
 }
 
 // Voorlezen (Web Speech API) – helpt mensen die moeite hebben met lezen.
@@ -206,6 +213,34 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
   krimp();
   let bezig = false;
   let tip = null;
+  // De knop en het ballonnetje liggen nooit over een vraag, veld, knop of antwoord: ligt er zoiets
+  // onder, dan schuift de knop als smal lipje naar de rand (naast de kaarten) en wacht het ballonnetje.
+  const KNOPPEN = 'a, button, label, summary, legend, input, select, textarea';
+  const NODIG = `${KNOPPEN}, main :is(form, table, fieldset, [aria-live], .uitkomst, .rd, [data-radar-uit], .bu-app, .bm-app, [data-mijn-buddy]) *`;
+  const botst = (b, h, rechts, onder, wat = NODIG) => {
+    const W = document.documentElement.clientWidth, H = window.innerHeight;
+    for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) {
+      const el = document.elementsFromPoint(W - rechts - 1 - ((b - 2) * i) / 4, H - onder - 1 - ((h - 2) * j) / 4).find((x) => !chatKnop.contains(x) && !tip?.contains(x));
+      if (el?.matches(wat) || el?.closest(KNOPPEN)) return true;
+    }
+    return false;
+  };
+  const wijk = () => {
+    const rand = window.matchMedia('(max-width: 600px)').matches ? 12 : 20;
+    chatKnop.classList.remove('rand');
+    chatKnop.style.bottom = '';
+    const lipje = botst(chatKnop.offsetWidth, chatKnop.offsetHeight, rand, rand);
+    chatKnop.classList.toggle('rand', lipje);
+    // Loopt een link door tot de kantlijn, dan staat het lipje een regel hoger
+    const plek = lipje && [0, 30, 60, 90, 120, 150].find((y) => !botst(34, 48, 0, rand + y, KNOPPEN));
+    if (plek) chatKnop.style.bottom = `${rand + plek}px`;
+    if (tip) tip.hidden = botst(Math.min(300, window.innerWidth - 40), 90, rand, rand + 64);
+  };
+  let straks;
+  const kijk = () => { clearTimeout(straks); straks = setTimeout(wijk, 120); };
+  for (const e of ['scroll', 'resize', 'load']) window.addEventListener(e, kijk, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(kijk).observe(document.body);
+  wijk();
   const wegMetTip = () => {
     tip?.remove();
     tip = null;
@@ -214,10 +249,11 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
   const chat = async (opties = {}) => {
     if (bezig) return;
     bezig = true;
+    const terug = tip?.contains(document.activeElement) ? chatKnop : document.activeElement; // daar ga je na sluiten verder
     wegMetTip();
     try {
       const { wissel } = await import(`./chat.js?v=${VERSIE}`);
-      await wissel(chatKnop, { doel: HELDER_TIP?.[2] || 'recht', ...opties });
+      await wissel(chatKnop, { doel: HELDER_TIP?.[2] || 'recht', terug, ...opties });
     } finally {
       bezig = false;
     }
@@ -243,6 +279,7 @@ if (document.documentElement.lang === 'nl' && !document.querySelector('[data-vra
       tip.querySelector('.chat-tip-tekst').addEventListener('click', () => chat({ begin: true }));
       tip.querySelector('.chat-tip-weg').addEventListener('click', wegMetTip);
       chatKnop.before(tip);
+      wijk();
     }, 9000);
   }
 }

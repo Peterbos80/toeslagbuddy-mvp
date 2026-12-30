@@ -165,6 +165,6 @@ document.querySelectorAll('[data-rekenhulp]').forEach((blok) => {
     uit.removeAttribute('data-leeg');
     uit.innerHTML = String(r.html);
     uit.classList.remove('resultaat-nieuw');
-    if (window.matchMedia('(max-width: 979px)').matches) uit.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.matchMedia('(max-width: 979px)').matches) uit.scrollIntoView({ block: 'start' });
   });
 });

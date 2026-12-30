@@ -269,6 +269,7 @@ ${eerlijk}`,
   },
   {
     slug: '/verhuizen-checklist/',
+    css: 'verhuizen',
     kort: 'Verhuizen',
     title: 'Verhuischecklist: gemeente, toeslagen, energie en internet',
     description: 'Vul je verhuisdatum in en zie wanneer je wat moet regelen: gemeente, huurtoeslag, energie, internet en meterstanden. Met agendalinks en een afvinklijst. Gratis.',

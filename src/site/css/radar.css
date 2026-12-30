@@ -104,7 +104,7 @@ main .rd-rij, main .rd-eerst { max-width: none; }
 .rd-al { margin-left: 6px; font-weight: 600; color: var(--zacht); }
 .rd-meer { padding: 0 18px 18px; }
 .rd-meer p, .rd-meer li { font-size: 1rem; }
-.rd-meer h5 { margin: 14px 0 4px; font-size: 1rem; }
+.rd-meer h4 { margin: 14px 0 4px; font-size: 1rem; }
 .rd-meer ul, .rd-meer ol { margin: 0; padding-left: 22px; }
 .rd-nodig { padding: 10px 14px; border-radius: var(--radius-s); background: var(--vlak-2); }
 .rd-klaar { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; padding: 14px 14px 0 6px; font-weight: 600; font-size: .875rem; cursor: pointer; }

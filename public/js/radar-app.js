@@ -221,8 +221,8 @@ ${x.nodig ? `<p class="rd-nodig"><strong>${mits(x)}:</strong> ${esc(x.nodig)}</p
 ${wanneer(x) ? `<p class="kans-wanneer">${esc(wanneer(x))}</p>` : ''}
 ${x.vorig && !x.krijgt ? `<p>Gold dit ook al in ${x.vorig.jaar}? Met dezelfde gegevens was dat ongeveer ${eur(x.vorig.perJaar)} over het hele jaar. Aanvragen kan nog tot en met ${x.vorig.tot}.</p>` : ''}
 ${x.regels?.length ? `<p><strong>De regels van gemeente ${esc(x.gemeente)}:</strong></p><ul>${x.regels.map((r) => `<li><a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(r.titel)}</a></li>`).join('')}</ul>` : ''}
-${x.stappen.length ? `<h5>Zo regel je het</h5><ol>${x.stappen.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
-${x.papieren.length ? `<h5>Dit heb je nodig</h5><ul>${x.papieren.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+${x.stappen.length ? `<h4>Zo regel je het</h4><ol>${x.stappen.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+${x.papieren.length ? `<h4>Dit heb je nodig</h4><ul>${x.papieren.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
 <p><strong>Kijk opnieuw:</strong> ${esc(x.opnieuw)}</p>
 ${knoppen(x)}</div></details>${x.soort === 'let-op' ? '' : vink(x)}</li>`;
   const groep = (kop, uitleg, l) => (l.length ? `<h3>${kop}</h3>${uitleg ? `<p>${uitleg}</p>` : ''}<ul class="rd-lijst">${l.map(rij).join('')}</ul>` : '');
