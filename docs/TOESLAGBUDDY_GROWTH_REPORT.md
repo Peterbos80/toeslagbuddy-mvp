@@ -170,7 +170,7 @@ Zie het [meetplan](TOESLAGBUDDY_GROWTH_METRICS.md). Nieuw is dat we zien of een 
 ## 16. Volgende acties
 
 1. Eigenaar: nieuwe sleutel van Supabase in GitHub.
-2. Eigenaar: toestemming om 10 tot 15 organisaties persoonlijk te benaderen.
+2. Eigenaar: tien kantoren bellen; lijst, script en mail zijn klaar.
 3. Automatisch: na zes weken de startpagina en de pagina voor hulpverleners beoordelen (twee experimenten staan klaar bij de agents).
 4. Bij drie deelnemers die een bedrag noemen: besluit over de KvK.
 

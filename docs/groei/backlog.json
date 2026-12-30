@@ -36,7 +36,7 @@
    "acceptatie": "Elke bewering heeft een bron en een datum",
    "tests": "bronnen gelezen op 30 december 2026",
    "status": "DONE",
-   "bewijs": "Bronnenlijst in het marktonderzoek"
+   "bewijs": "Bronnenlijst in het marktonderzoek; 1.308 kantoren geteld op de ledenlijst van Aegis"
   },
   {
    "id": "GRO-03",
@@ -74,7 +74,7 @@
    "acceptatie": "De eigenaar krijgt de vraag vanzelf bij drie pilots",
    "tests": "test/db/agents*.test.js",
    "status": "BLOCKED",
-   "reden": "Besluit van de eigenaar; nu nog geen pilots"
+   "reden": "De eigenaar koos op 30 december: eerst gratis pilots, daarna opnieuw beslissen"
   },
   {
    "id": "GRO-05",
@@ -221,7 +221,7 @@
    "batch": 4,
    "onderdeel": "Organisaties benaderen",
    "probleem": "Zonder contact komen er geen pilots; de site heeft nog weinig bezoekers",
-   "oplossing": "Lijst van 10 tot 15 organisaties met een persoonlijk bericht klaarzetten. Versturen pas na toestemming van de eigenaar",
+   "oplossing": "Tien kantoren (bv of stichting) met telefoonnummer, belscript en een mail voor na een ja. De eigenaar belt zelf",
    "waarde": "De snelste weg naar bewijs",
    "grond": "hypothese",
    "bestanden": [
@@ -229,10 +229,10 @@
    ],
    "afhankelijkheden": "",
    "risico": "middel",
-   "acceptatie": "Berichten liggen klaar en worden alleen met toestemming verstuurd",
+   "acceptatie": "Tien gesprekken gevoerd; geen mail zonder toestemming",
    "tests": "niet van toepassing",
    "status": "BLOCKED",
-   "reden": "De opdracht verbiedt contact met organisaties zonder toestemming van de eigenaar"
+   "reden": "Lijst en script zijn klaar en goedgekeurd; wacht op de telefoontjes van de eigenaar"
   },
   {
    "id": "GRO-13",
@@ -619,7 +619,7 @@
    "acceptatie": "Eén leverancier geeft antwoord op prijs en vorm",
    "tests": "niet van toepassing",
    "status": "BLOCKED",
-   "reden": "Contact opnemen mag alleen met toestemming; betaald leveren vraagt een KvK-inschrijving"
+   "reden": "Wacht op één gesprek door de eigenaar; betaald leveren vraagt een KvK-inschrijving"
   },
   {
    "id": "GRO-33",
@@ -752,7 +752,7 @@
    "risico": "Benaderen van organisaties wordt gezien als spam",
    "kans": "middel",
    "gevolg": "middel",
-   "maatregel": "Alleen met toestemming van de eigenaar, persoonlijk en in kleine aantallen; nooit in bulk",
+   "maatregel": "Alleen bellen naar bv’s en stichtingen, mail pas na een ja, nooit in bulk",
    "status": "beheerst"
   },
   {
@@ -840,6 +840,11 @@
    "datum": "2026-12-30",
    "onderdeel": "Hele site",
    "wat": "Hersteld: snel doorscrollen na een tik in een veld springt niet meer terug"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Marktonderzoek",
+   "wat": "Aantal kantoren gemeten bij Aegis; belscript in plaats van mail, omdat ongevraagde reclame per mail niet mag"
   }
  ]
 }

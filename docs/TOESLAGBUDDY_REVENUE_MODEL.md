@@ -21,7 +21,8 @@ bezoekcijfers staan niet hier, omdat deze map openbaar is; die staan in het afge
 | Team | meer dan 100 cliënten, meer gebruikers | € 25 per maand | idem |
 | Licentie | softwareleverancier | in overleg, te toetsen vanaf € 2.500 per jaar | geen vergelijkbare prijs gevonden; pure aanname |
 
-Betaald aanbieden kan pas na inschrijving bij de KvK. Tot de eigenaar dat besluit, blijft alles gratis.
+Betaald aanbieden kan pas na inschrijving bij de KvK. De eigenaar koos op 30 december 2026: eerst gratis pilots. Bij drie organisaties die
+meedoen en een bedrag noemen, ligt de vraag opnieuw voor.
 
 **Wat gratis blijft:** alles voor consumenten, en de controle van één cliënt.
 **Waar een kantoor voor zou kunnen betalen:** vaste controle per kwartaal met herinnering, eigen huisstijl op het verslag, hulp bij het inlezen
@@ -31,7 +32,7 @@ van hun export en vergelijken met de vorige controle. Dit bouwen we pas als deel
 
 | Route | Rekensom | Oordeel |
 |---|---|---|
-| Alleen kleine kantoren | € 20.000 : € 120 = 167 kantoren | niet realistisch in één jaar |
+| Alleen kleine kantoren | € 20.000 : € 120 = 167 kantoren, ongeveer 1 op de 8 leden van Aegis | niet realistisch in één jaar |
 | Alleen teams | € 20.000 : € 300 = 67 organisaties | zwaar |
 | Licenties | 4 leveranciers van € 5.000 | mogelijk, maar volledig onbewezen |
 | Alleen partnerlinks | ongeveer 1.000 afgesloten contracten bij € 20 netto | vraagt veel bezoek |
@@ -45,7 +46,7 @@ De € 20 netto per contract is een aanname. Netwerken laten de echte vergoeding
 
 | Idee | Welk probleem, wie betaalt en waarom | Alternatief nu | Markt | Nodig en kosten | Onzekerheid | Goedkoopste toets | Besluit |
 |---|---|---|---|---|---|---|---|
-| Abonnement voor organisaties | gemiste toeslagen bij cliënten; het kantoor, om fouten te voorkomen | met de hand | 266.000 bewinden; aantal kantoren onbekend | bestaat grotendeels; geen kosten | hoog | pilot met prijsvraag | **toetsen** |
+| Abonnement voor organisaties | gemiste toeslagen bij cliënten; het kantoor, om fouten te voorkomen | met de hand | 266.000 bewinden; 1.308 kantoren bij Aegis | bestaat grotendeels; geen kosten | hoog | pilot met prijsvraag | **toetsen** |
 | Betaalde rapportage | bewijs voor het dossier; het kantoor | eigen notitie | zelfde groep | notitie bestaat al | hoog | vraag in de pilot of het verslag waarde heeft | samen met de pilot |
 | Bulkcontrole | veel cliënten tegelijk | niets gevonden | zelfde groep | bestaat | middel | gebruik in de pilot | onderdeel van het abonnement |
 | Periodieke hercontrole | veranderingen op tijd zien | agenda | zelfde groep | agenda bestaat; vergelijken nog niet | hoog | wie komt na een kwartaal terug? | na de pilot |

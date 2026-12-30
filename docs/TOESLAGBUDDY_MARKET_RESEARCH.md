@@ -21,10 +21,12 @@ Bronnen gelezen op 30 december 2026. Wat we niet konden vinden, staat er ook bij
 | Curatelen | ruim 20.000 | idem |
 | Mentorschappen | ruim 102.000 | idem |
 | Samen | ruim 421.000 zaken | idem |
+| Kantoren op de ledenlijst van Aegis | 1.308 | [ledenlijst](https://www.aegis.nl/leden/), geteld op 30 december 2026 |
+| Daarvan met bv of stichting in de naam | minstens 229 | eigen telling |
 | Aanbieders van kinderopvang | 2.115 (2023) | [CBS](https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2024/aanbod-kinderopvang-in-nederland-2017-2023/3-dynamiek-aanbieders-kinderopvang) |
 
-**Niet gevonden:** het aantal kantoren van professionele bewindvoerders, en hoeveel van de bewinden door familie worden gedaan.
-We rekenen er dus ook niet mee.
+Aegis is sinds 2025 de branchevereniging, ontstaan uit Horus, NBBI en NBPM. Volgens Aegis zelf is 80 tot 90% van de sector lid; dat hebben
+we niet gecontroleerd. **Niet gevonden:** hoeveel van de bewinden door familie worden gedaan.
 
 ## 3. Wat betaalt en verdient een kantoor?
 

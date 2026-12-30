@@ -61,34 +61,27 @@ gegevens van cliënten bij ons komen; laat dat controleren voordat er iets betaa
 
 ## 7. Zo vinden we deelnemers
 
-| Kanaal | Actie | Toestemming nodig? |
+| Kanaal | Actie | Wie |
 |---|---|---|
-| Google | nieuwe pagina over bewindvoerders en toeslagen | nee, staat klaar |
-| Branchevereniging Aegis (sinds 2025 de opvolger van Horus, NBBI en NBPM) en NVVK | vraag of zij een bericht willen plaatsen | ja, van de eigenaar |
-| Kantoren in de buurt | persoonlijk bericht aan 10 tot 15 kantoren | ja, van de eigenaar |
-| Softwareleverancier | één gesprek over inbouwen | ja, van de eigenaar |
-| LinkedIn | bericht van de eigenaar zelf | ja, de eigenaar plaatst het |
+| Google | pagina over bewindvoerders en toeslagen | staat op de site |
+| Bellen | tien kantoren die een bv of stichting zijn, met een script van een halve minuut | de eigenaar; lijst en script zijn gemaakt |
+| E-mail | alleen na een ‘ja’ aan de telefoon of via het formulier | de eigenaar, daarna de verkoopagent |
+| Branchevereniging | Aegis (sinds 2025 de opvolger van Horus, NBBI en NBPM) vragen naar een bericht aan leden | de eigenaar |
+| Softwareleverancier | één gesprek over inbouwen | de eigenaar |
 
-Geen bulkmail en geen automatische belcampagne. Reclame per e-mail aan een organisatie kan alleen naar een adres dat daarvoor bedoeld is,
-of na toestemming.
+**De regels.** Ongevraagde reclame per e-mail mag niet, ook niet aan bedrijven; een openbaar adres is geen toestemming. Bellen mag naar een bv,
+stichting, vereniging of gemeente, tot ze zeggen dat ze dat niet willen. Een eenmanszaak of vof alleen met toestemming. Zie
+[agents-audit.md](agents-audit.md), hoofdstuk 4.
 
-### Bericht aan een kantoor (concept)
+De bellijst staat niet in deze map, omdat die openbaar is.
 
-> Onderwerp: klopt het voor al je cliënten?
->
-> Beste collega van [kantoor],
->
-> In november moesten twee ouders als bewindvoerder van de rechtbank Limburg € 5.940 aan gemiste zorgtoeslag vergoeden. De vraag
-> is voor ieder kantoor dezelfde: krijgt elke cliënt waar hij recht op heeft?
->
-> Ik maakte een gratis controle die je hele lijst in één keer naloopt. De lijst blijft op je eigen computer. Wil je hem vier weken proberen en
-> me eerlijk vertellen of je er iets aan hebt?
->
-> www.toeslagbuddy.nl/hulpverleners
->
-> Groet, Peter Bos
+### Wat je aan de telefoon zegt
 
-### Bericht aan een leverancier (concept)
+> Goedemorgen, met Peter Bos van ToeslagBuddy. Ik verkoop niets. Ik heb een gratis controle gemaakt waarmee je voor al je cliënten in één keer
+> ziet wie een toeslag mist. De lijst blijft op je eigen computer. Ik zoek tien kantoren die hem vier weken willen proberen. Mag ik de informatie
+> mailen, en naar welk adres?
 
-> Jullie software helpt bewindvoerders met betalingen en verslagen. Wij hebben de rekenregels van alle toeslagen voor 2026 en 2027, getest en
-> dagelijks gecontroleerd. Zou een knop ‘krijgt deze cliënt alles?’ waarde hebben voor jullie klanten? Ik laat het graag in een kwartier zien.
+### Wat je aan een leverancier vraagt
+
+> Jullie software helpt bewindvoerders met betalingen en verslagen. Wij hebben de rekenregels van alle toeslagen voor 2026 en 2027, getest. Zou een
+> knop ‘krijgt deze cliënt alles?’ waarde hebben voor jullie klanten? Ik laat het graag in een kwartier zien.

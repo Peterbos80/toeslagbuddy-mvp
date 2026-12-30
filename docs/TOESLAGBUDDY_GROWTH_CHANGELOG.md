@@ -16,3 +16,4 @@ _Gemaakt met `node scripts/backlog-groei.js` uit `docs/groei/backlog.json`. Pas 
 | 2026-12-30 | Publiceren | Een toevallige lettercode in een nieuwslink houdt de publicatie niet meer tegen |
 | 2026-12-30 | Mijn Buddy | Hersteld: een klik op Gedaan direct na het typen van een naam ging verloren |
 | 2026-12-30 | Hele site | Hersteld: snel doorscrollen na een tik in een veld springt niet meer terug |
+| 2026-12-30 | Marktonderzoek | Aantal kantoren gemeten bij Aegis; belscript in plaats van mail, omdat ongevraagde reclame per mail niet mag |
