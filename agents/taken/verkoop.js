@@ -4,6 +4,7 @@
 //  - voor alle anderen maakt deze agent een belbriefje en een brief op papier.
 import { CONTROLEPAGINA, EERLIJK } from '../veiligemail.js';
 import { rechtsvorm } from '../kern.js';
+import { GRATIS_TEKST, PLANNEN, PLANVRAAG, PRIJS } from '../prijzen.js';
 
 const SITE = 'https://www.toeslagbuddy.nl';
 
@@ -18,10 +19,10 @@ Dank voor je aanmelding${organisatie ? ` namens ${organisatie}` : ''}. Je kunt d
 2. De controle gebeurt in je eigen browser. Er gaat niets naar ons toe.
 3. Je krijgt een lijst met gemiste toeslagen en te hoge voorschotten.
 
-De pilot is gratis en je zit nergens aan vast. Zo gaan de vier weken: ${SITE}/hulpverleners/pilot/
+De controle is gratis en je zit nergens aan vast. Zo test je hem vier weken met je team: ${SITE}/hulpverleners/pilot/
 Mag ik je over twee weken vragen wat het opleverde en wat er mist?
 
-Wil je daarna verder met je hele organisatie? Dan krijg je een voorstel met een vaste prijs.
+Wil je met je hele kantoor in het CRM werken? Dat kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor het hele kantoor. Al je collega's horen erbij. De eerste ${GRATIS_TEKST} zijn gratis en daarna stopt het vanzelf, tenzij je zelf ja zegt. Bekijk het hier: ${SITE}/hulpverleners/#crm
 
 Groet,
 Peter Bos
@@ -30,7 +31,9 @@ ToeslagBuddy`;
 
 // Vaste antwoorden uit het formulier; iets anders tellen we niet
 const BUDGET = [[/^alleen als het gratis/i, 'gratis'], [/^tot € 15/i, 'tot-15'], [/^€ 15 tot € 35/i, '15-35'], [/^meer dan € 35/i, '35-plus'], [/^weet ik niet/i, 'weet-niet']];
-export const budgetVan = (tekst) => BUDGET.find(([re]) => re.test(veld(tekst, 'Wat mag een versie')))?.[1] || null;
+// Een gekozen prijs is een aanwijzing, geen betaling: dezelfde vakken als de oude vraag, zodat de meting doorloopt
+const PLAN = Object.fromEntries(PLANNEN.map((p, i) => [p, ['gratis', 'tot-15', '15-35', 'weet-niet'][i]]));
+export const budgetVan = (tekst) => PLAN[veld(tekst, PLANVRAAG.replace(/[?]/g, '\\?'))] || BUDGET.find(([re]) => re.test(veld(tekst, 'Wat mag een versie')))?.[1] || null;
 
 // De evaluatie na de pilot (/hulpverleners/pilot/): alleen vaste antwoorden tellen, vrije tekst blijft in het berichtenoverzicht
 const EVALUATIE = {

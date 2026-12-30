@@ -27,7 +27,7 @@ Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek i
   cliënten, controle per cliënt, bord met acties, taken en notities. Niets wordt bewaard. Uitleg: `crm/README.md`.
 - 🔜 **Versie met eigen inlog per kantoor**: elk kantoor in een eigen afgeschermde omgeving, tweede stap bij inloggen, logboek,
   verwijderen en exporteren. Eerst alleen met verzonnen gegevens.
-- 🔜 **Voorstel met vaste prijs**, klaar om te sturen zodra een kantoor erom vraagt.
+- ◐ **Prijsvechter:** € 9 of € 19 per maand voor het hele kantoor, eerst drie maanden gratis (`agents/prijzen.js`, `docs/pro-verdienmodel.md`).
 - ⛔ **Echte cliënten erin**: pas na een ondertekende verwerkersovereenkomst per kantoor (eigenaar tekent).
 
 ## 30-dagenplan (vanaf 23 december 2026): commerciëler, niet groter

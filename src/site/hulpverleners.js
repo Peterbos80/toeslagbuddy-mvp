@@ -10,7 +10,7 @@ import { icoon, formulier, uitlegVideo } from './layout.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN, checkClient, oordeel, controlemomenten } from '../calc/pro.js';
 import { REKENJAREN, euro } from '../calc/toeslagen.js';
-import { BUDGET } from './organisaties.js';
+import { GRATIS_TEKST, PLANNEN, PLANVRAAG, PRIJS } from '../../agents/prijzen.js';
 import { aanvraagTot } from '../calc/jaarstrook.js';
 
 const NIEUW = REKENJAREN[0];
@@ -118,7 +118,7 @@ const RO = 'https://www.rijksoverheid.nl/actueel/nieuws/2025/07/02/dienst-toesla
 const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven';
 
 // Eén aanmeldformulier. De prijsvraag heeft vaste antwoorden, zodat we alleen kunnen tellen (agents/taken/verkoop.js, budgetVan)
-const aanmelden = () => formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Hoeveel cliënten heeft je organisatie ongeveer?', 'keuze', false, ['1 tot 25', '26 tot 100', '101 tot 500', 'Meer dan 500']], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Je zit nergens aan vast', 'keuze', false, BUDGET]], 'Meld je aan', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.');
+const aanmelden = () => formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Hoeveel cliënten heeft je organisatie ongeveer?', 'keuze', false, ['1 tot 25', '26 tot 100', '101 tot 500', 'Meer dan 500']], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['budget', PLANVRAAG, 'keuze', false, PLANNEN]], 'Begin gratis', 'Je zit nergens aan vast. Je krijgt hoogstens drie e-mails, elk met een afmeldlink.');
 
 export const hulpverlenersPagina = {
   slug: '/hulpverleners/',
@@ -161,7 +161,7 @@ ${controle()}
 <li><strong>Taken met een datum.</strong> Zo weet iedereen wie wat doet, en wanneer.</li>
 </ul>
 <p><a class="knop" href="/crm/">Bekijk het CRM</a></p>
-<p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#pilot">Vraag een voorstel</a>.</p>
+<p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#prijs">Bekijk de prijs</a>.</p>
 
 <h2>Vier vaste momenten per jaar</h2>
 <p>Met deze vier controles zie je de meeste problemen op tijd.</p>
@@ -209,15 +209,28 @@ ${uitlegVideo('pro')}
 <li>Gebruik een cliëntnummer en geen naam. Kolommen met namen of een burgerservicenummer (BSN) slaan we over.</li>
 </ul>
 
-<h2>Wat kost het?</h2>
-<p>De controle op deze pagina is gratis. Je hebt geen account nodig en je zit nergens aan vast. Wil je met je hele kantoor werken? <a href="#pilot">Vraag een voorstel</a>. Je krijgt dan één vaste prijs, zodat je vooraf weet waar je aan toe bent.</p>
+<h2 id="prijs">Eén lage prijs voor je hele kantoor</h2>
+<p>Je betaalt niet per collega en niet per dossier. Werk je met tien mensen? Dan blijft de prijs gelijk.</p>
+<ul class="hv-prijzen">
+<li><h3>Controle</h3><p class="hv-prijs"><strong>Gratis</strong></p><p>Eén cliënt of je hele lijst nakijken op deze pagina. Zonder account.</p><p><a class="knop-licht" href="#check">Begin met controleren</a></p></li>
+<li><h3>CRM klein</h3><p class="hv-prijs"><strong>€ ${PRIJS.klein}</strong> per maand</p><p>Tot ${PRIJS.tot} cliënten. Al je collega’s erbij.</p><p><a class="knop-licht" href="#pilot">Begin gratis</a></p></li>
+<li class="hv-beste"><h3>CRM heel kantoor</h3><p class="hv-prijs"><strong>€ ${PRIJS.kantoor}</strong> per maand</p><p>Zoveel cliënten als je wilt. Al je collega’s erbij.</p><p><a class="knop" href="#pilot">Begin gratis</a></p></li>
+</ul>
+<ul>
+<li><strong>De eerste ${GRATIS_TEKST} zijn gratis.</strong> Zeg je daarna niets, dan stopt het vanzelf. Je betaalt alleen als je zelf ja zegt.</li>
+<li><strong>Geen opstartkosten.</strong> Je kunt elke maand opzeggen.</li>
+<li><strong>Waarom zo goedkoop?</strong> We doen één ding: toeslagen. Alles gaat online en je zet je cliënten er zelf in.</li>
+</ul>
 
-<h2 id="pilot">Doe mee met de pilot</h2>
-<p><strong>De controle hierboven werkt nu al.</strong> In een pilot willen we hem beter maken. Daarvoor zoeken we 10 tot 15 organisaties die hem vier weken gebruiken en vertellen wat er mist. Het is gratis. Je krijgt antwoord op je vragen en je ziet nieuwe onderdelen als eerste. Stuur geen gegevens van cliënten mee. <a href="/hulpverleners/pilot/">Bekijk hoe de vier weken gaan</a>.</p>
+<h2 id="pilot">Begin gratis met je kantoor</h2>
+<p>Laat je gegevens achter. Kies je het CRM? Dan krijg je eerst een verwerkersovereenkomst om te tekenen, want je zet er gegevens van cliënten in. Daarna zetten we de omgeving van jouw kantoor klaar en krijg je bericht. Stuur nu nog geen gegevens van cliënten mee.</p>
+<p>Wil je alleen de gratis controle testen met je team en meedenken? <a href="/hulpverleners/pilot/">Bekijk hoe de pilot van vier weken gaat</a>.</p>
 ${aanmelden()}`,
   faq: [
     ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],
-    ['Kost dit iets?', 'Nee. Je hebt geen account of abonnement nodig.'],
+    ['Kost dit iets?', `De controle is gratis en zonder account. Het CRM kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor je hele kantoor. De eerste ${GRATIS_TEKST} zijn gratis.`],
+    ['Betaal ik per collega?', 'Nee. Al je collega’s werken mee voor dezelfde prijs.'],
+    ['Loopt het CRM na de gratis maanden vanzelf door?', 'Nee. Zeg je niets, dan stopt het en betaal je niets. Je kunt je gegevens eerst downloaden.'],
     ['Vervangt dit mijn software voor bewindvoering?', 'Nee. Je dossiers, betalingen en de rekening en verantwoording blijven in je eigen software. Hier reken je na of de toeslagen kloppen. In het CRM houd je bij wat er met die toeslagen gebeurt.'],
     ['Kan ik een Excel-bestand gebruiken?', 'Ja, een .xlsx- of CSV-bestand. Je computer leest het zelf, er wordt niets verstuurd. Staat er boven de kolomnamen nog een titel, dan slaan we die over.'],
     ['Ik heb alleen het netto inkomen. Kan dat?', 'Ja. Vul het netto bedrag per maand in, zonder toeslagen en vakantiegeld. We rekenen dan met het laagste en het hoogste bruto inkomen dat erbij kan horen. Je ziet wat zeker is, en bij wie je het bruto inkomen nog moet opzoeken.'],
@@ -337,7 +350,7 @@ ${tabel(['Vraag', 'De pilot is geslaagd als'], [
 <p>We tellen de antwoorden van alle deelnemers bij elkaar op. Namen van organisaties noemen we alleen als je daar toestemming voor geeft.</p>
 
 <h2>En daarna?</h2>
-<p>Na vier weken zit je nergens aan vast. Wil je verder met je hele organisatie? Dan krijg je een voorstel met een vaste prijs. Jij beslist of je het wilt.</p>
+<p>Na vier weken zit je nergens aan vast. De controle blijft gratis. Wil je met je hele kantoor in het CRM werken? Dat kan vanaf € ${PRIJS.klein} per maand, en de eerste ${GRATIS_TEKST} zijn gratis. <a href="/hulpverleners/#prijs">Bekijk de prijzen</a>.</p>
 <p><a class="knop" href="/hulpverleners/#pilot">Meld je organisatie aan</a></p>
 
 <h2 id="klaar">Heb je de controle gebruikt? Vertel wat het opleverde</h2>
@@ -349,7 +362,7 @@ ${formulier('evaluatie-hulpverleners', 'Uitkomst van de toeslagencontrole', [
     ['gevonden', 'Bij hoeveel cliënten vond je iets dat je nog niet wist?', 'keuze', false, ['Bij niemand', 'Bij 1', 'Bij 2 tot 5', 'Bij meer dan 5']],
     ['klopte', 'Klopten de meldingen met Mijn toeslagen?', 'keuze', false, ['Ja, bijna allemaal', 'Ongeveer de helft', 'Meestal niet', 'Niet vergeleken']],
     ['opnieuw', 'Gebruik je het volgend kwartaal weer?', 'keuze', false, ['Ja', 'Misschien', 'Nee']],
-    ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Je zit nergens aan vast', 'keuze', false, BUDGET],
+    ['budget', PLANVRAAG, 'keuze', false, PLANNEN],
     ['mist', 'Wat klopte er niet of wat miste je?', 'textarea', false],
   ], 'Verstuur', 'We gebruiken je antwoorden alleen om de controle beter te maken.')}`,
   faq: [

@@ -37,6 +37,7 @@ const KV = kgbVermogen(HJ) ? { vermogensgrensAlleen: kgbVermogen(HJ).alleen, ver
 // Kindgebonden budget: het nieuwste jaar waarvan alle bedragen in de Staatscourant staan
 const KN = kgbParams(KJ) || K;
 const KOT_LAAGST = [ON.tabel.at(-1)[1], ON.tabel.at(-1)[2]];
+import { GRATIS_TEKST, PRIJS } from '../../agents/prijzen.js';
 import { ZORGTOESLAG_2027 as Z27, HUURTOESLAG_2027 as H27, KINDEROPVANGTOESLAG_2027 as K27, KINDGEBONDEN_BUDGET_2027 as KG27, GECONTROLEERD_2027 } from '../calc/params-2027.js';
 const datumNL = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' });
 const eur2 = (n) => euro(n, 2);
@@ -1163,8 +1164,9 @@ ${tabel(['Wat', 'Prijs'], [
   ['Mijn Buddy (je deadlines in je agenda)', 'Gratis'],
   ['Helder (vraag het in gewone taal)', 'Gratis'],
   ['Cliëntenlijst controleren voor hulpverleners', 'Gratis'],
+  ['CRM voor kantoren van hulpverleners', `Vanaf € ${PRIJS.klein} per maand, eerst ${GRATIS_TEKST} gratis`],
 ])}
-<p>Voor bezoekers is alles gratis, zonder abonnement en zonder proefperiode. Organisaties kunnen <a href="/hulpverleners/#pilot">een voorstel vragen</a>. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
+<p>Voor bezoekers is alles gratis, zonder abonnement en zonder proefperiode. Alleen kantoren die met het <a href="/hulpverleners/#prijs">CRM voor hulpverleners</a> werken, betalen een vast bedrag. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
 <h2>Hoe verdienen we geld?</h2>
 <ul>
 <li><strong>Partnerlinks.</strong> Op pagina's over vaste lasten staan links naar vergelijkers en aanbieders van bijvoorbeeld energie, internet en zorgverzekeringen. Sluit je via zo'n link iets af, dan krijgen wij een vergoeding van die partner. Jij betaalt daar niets extra voor. Zulke links staan altijd bij het woord <strong>Partnerlink</strong>.</li>

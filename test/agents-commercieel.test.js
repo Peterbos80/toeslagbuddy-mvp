@@ -12,7 +12,8 @@ import { bronVan } from '../public/js/teller.js';
 import { metHerkomst } from '../public/js/widget-teller.js';
 import { maakZip } from '../scripts/zip.js';
 import { BUDGET } from '../src/site/organisaties.js';
-import { budgetVan, evaluaties } from '../agents/taken/verkoop.js';
+import { antwoord, budgetVan, evaluaties } from '../agents/taken/verkoop.js';
+import { GRATIS_TEKST, PLANNEN, PLANVRAAG, PRIJS } from '../agents/prijzen.js';
 
 const lees = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const cfg = lees('data/agents/economie.json');
@@ -23,8 +24,10 @@ test('scenario\'s: voorzichtig vraagt meer dan ambitieus, en inhouding en afkeur
   assert.ok(laag.alleenBezoek > midden.alleenBezoek && midden.alleenBezoek > hoog.alleenBezoek);
   // 1000 × 3% ziet een partnerkaart die 2%... : realistisch met de hand nagerekend
   assert.equal(midden.per1000, 15);
-  assert.ok(midden.alleenOrganisaties * 300 >= cfg.doel && (midden.alleenOrganisaties - 1) * 300 < cfg.doel);
-  assert.ok(midden.mix.organisaties * 300 + (midden.mix.bezoek * 12 * midden.per1000) / 1000 >= cfg.doel - 100);
+  const prijs = cfg.organisaties.prijs.waarden[1];
+  assert.deepEqual(cfg.organisaties.prijs.waarden, [PRIJS.klein * 12, (0.2 * PRIJS.klein + 0.8 * PRIJS.kantoor) * 12, PRIJS.kantoor * 12], 'de prognose rekent met de echte prijs');
+  assert.ok(midden.alleenOrganisaties * prijs >= cfg.doel && (midden.alleenOrganisaties - 1) * prijs < cfg.doel);
+  assert.ok(midden.mix.organisaties * prijs + (midden.mix.bezoek * 12 * midden.per1000) / 1000 >= cfg.doel - 100);
   assert.equal(midden.alleenBezoek, 200000, '€ 3.000 per maand bij € 15 per 1.000 bezoeken');
 });
 
@@ -96,6 +99,8 @@ test('prijspagina van een concurrent: alleen op dezelfde website', () => {
 test('prijsvraag: elk vast antwoord wordt herkend', () => {
   const v = 'Wat mag een versie met jullie eigen kleuren kosten? Die is er nog niet';
   assert.deepEqual(BUDGET.map((b) => budgetVan(`${v}: ${b}`)), ['gratis', 'tot-15', '15-35', '35-plus', 'weet-niet']);
+  assert.deepEqual(PLANNEN.map((b) => budgetVan(`Organisatie: X\n${PLANVRAAG}: ${b}`)), ['gratis', 'tot-15', '15-35', 'weet-niet']);
+  assert.equal(budgetVan(`${PLANVRAAG}: bel Jan op 06-12345678`), null);
 });
 
 test('herkomst uit de plugin en de rekenhulp is herkenbaar als kanaal', () => {
@@ -123,5 +128,18 @@ test('evaluatie van hulpverleners: alleen vaste antwoorden tellen, en het formul
   const teksten = ['Bij niemand', 'Bij 1', 'Bij 2 tot 5', 'Bij meer dan 5'].map((x) => `Organisatie: Kantoor\nBij hoeveel cliënten vond je iets dat je nog niet wist?: ${x}\nKlopten de meldingen met Mijn toeslagen?: Ja, bijna allemaal\nGebruik je het volgend kwartaal weer?: Ja\nWat mag een versie voor je hele organisatie per maand kosten? Die is er nog niet: Tot € 15`);
   const e = evaluaties([...teksten, 'Bij hoeveel cliënten vond je iets dat je nog niet wist?: mevrouw Jansen, 06-12345678']);
   assert.deepEqual(e, { aantal: 5, budget: { 'tot-15': 4 }, gevonden: { niemand: 1, 1: 1, '2-5': 1, '5-plus': 1 }, klopte: { ja: 4 }, opnieuw: { ja: 4 } });
-  for (const t of ['Bij hoeveel cliënten vond je iets dat je nog niet wist?', 'Klopten de meldingen met Mijn toeslagen?', 'Gebruik je het volgend kwartaal weer?', 'Bij meer dan 5', 'Niet vergeleken', 'Misschien', 'Tot € 15']) assert.ok(html.includes(t), t);
+  for (const t of ['Bij hoeveel cliënten vond je iets dat je nog niet wist?', 'Klopten de meldingen met Mijn toeslagen?', 'Gebruik je het volgend kwartaal weer?', 'Bij meer dan 5', 'Niet vergeleken', 'Misschien', PLANVRAAG, ...PLANNEN]) assert.ok(html.includes(t), t);
+});
+
+test('prijsvechter: overal dezelfde prijs, zonder grootspraak of namen van anderen', async () => {
+  const { hulpverlenersPagina, pilotPagina } = await import('../src/site/hulpverleners.js');
+  const plat = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const pagina = plat(hulpverlenersPagina.body() + JSON.stringify(hulpverlenersPagina.faq)), pilot = plat(pilotPagina.body()), mail = antwoord({ organisatie: 'Kantoor X' });
+  for (const t of [pagina, pilot, mail]) {
+    assert.ok(t.includes(`€ ${PRIJS.klein}`), 'laagste prijs'); assert.ok(t.includes(GRATIS_TEKST));
+    assert.doesNotMatch(t, /goedkoopste|WARDN|Aigor|OnView|nergens goedkoper|laagste prijs van/i);
+  }
+  for (const t of [pagina, mail]) { assert.ok(t.includes(`€ ${PRIJS.kantoor}`)); assert.match(t, /stopt het(?: dan)? vanzelf|dan stopt het vanzelf|daarna stopt het vanzelf/); }
+  assert.match(pagina, /niet per collega en niet per dossier/);
+  assert.match(pagina, /verwerkersovereenkomst/, 'eerst tekenen, dan pas cliënten');
 });
