@@ -35,14 +35,14 @@ test('zoeken: een bewaard adres waar bij staat dat het niet voor persberichten i
   await db.sql(`update agents.contacten set adres = '${was.adres}', bewijs = '${was.bewijs.replace(/'/g, "''")}', bewijs_url = '${was.bewijs_url}', status = 'klaar', gezien = now(), bekeken = now() where ${doel}`);
 });
 
-test('versturen: rustig opbouwen, hoogstens 10 per dag, nooit twee keer, eerst de belangrijkste', async () => {
+test('versturen: rustig opbouwen, van 5 naar 30 per dag, nooit twee keer, eerst de belangrijkste', async () => {
   const dagLater = () => db.sql(`update agents.post set op = op - interval '25 hours'`);
   const eerder = (n, i) => db.sql(`insert into agents.post (contact, richting, sleutel, klasse, status, op, tekst) select c.id, 'uit', 'oud-${i}-' || g, 'nieuws', 'verstuurd', now() - interval '400 days', 'We horen niet bij de overheid' from generate_series(1, ${n}) g, agents.contacten c where c.sleutel = 'oud.nl'`);
   await db.sql(`insert into agents.contacten (sleutel, naam, website, adres, bewijs, bewijs_url, gezien, status) values ('oud.nl', 'Oude krant', 'https://oud.nl/', 'redactie@oud.nl', 'Nieuws? Mail redactie@oud.nl', 'https://oud.nl/', now() - interval '400 days', 'benaderd')`);
-  assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 3, 'de eerste dagen 3 per dag');
+  assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 5, 'de eerste dagen 5 per dag');
   assert.match((await een(`select bewijs from agents.post where klasse = 'nieuws' and op > now() - interval '1 hour' limit 1`)).bewijs, /^https:.+ \| .*Nieuwstip/, 'de uitnodiging staat bij elk bericht');
   await dagLater(); await eerder(7, 1);
-  assert.equal(Number((await een('select agents.post_ruimte() as n')).n), 6);
+  assert.equal(Number((await een('select agents.post_ruimte() as n')).n), 10);
   await eerder(20, 2);
   assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 10);
   assert.equal(uitgegaan[0].to, 'redactie@rtvnoord.nl');
@@ -50,10 +50,32 @@ test('versturen: rustig opbouwen, hoogstens 10 per dag, nooit twee keer, eerst d
   assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 0, 'de dag is vol');
   await db.sql(`update agents.post set op = op - interval '25 hours'`);
   assert.equal((await versturen({ ...opt(), lijst })).goed, 10);
-  assert.equal(new Set(uitgegaan.map((m) => m.to)).size, 23, 'niemand kreeg er twee');
+  assert.equal(new Set(uitgegaan.map((m) => m.to)).size, 25, 'niemand kreeg er twee');
   await db.sql(`update agents.post set op = op - interval '25 hours'`);
   const andere = lijst.map((b) => ({ ...b, thema: 'iets-anders' })).slice(0, 1);
   assert.equal((await versturen({ ...opt(), lijst: andere })).goed, 0, 'ook een ander onderwerp pas na 90 dagen');
+});
+
+test('30 per dag na een rustige opbouw; komt er te veel niet aan, dan terug naar 5', async () => {
+  const zet = (n, status, dagen) => db.sql(`insert into agents.post (contact, richting, sleutel, klasse, status, op, tekst) select c.id, 'uit', 'opbouw-${status}-' || g, 'nieuws', '${status}', now() - interval '${dagen} days', 'We horen niet bij de overheid' from generate_series(1, ${n}) g, agents.contacten c where c.sleutel = 'oud.nl'`);
+  const ruimte = async () => Number((await een('select agents.post_ruimte() as n')).n);
+  const op = await db.sql(`select id, op from agents.post`); await db.sql(`update agents.post set op = op - interval '40 days'`);
+  await zet(70, 'verstuurd', 2); assert.equal(await ruimte(), 30);
+  await zet(6, 'mislukt', 3); assert.equal(await ruimte(), 5);
+  await db.sql(`delete from agents.post where sleutel like 'opbouw-%'`); for (const r of op) await db.sql(`update agents.post set op = $2 where id = $1`, [r.id, r.op]);
+});
+
+test('redacties uit open data: alleen met een website en een bekend gebied, en ze krijgen nieuws over dat gebied', async () => {
+  const { leesMedia, aanvullen } = await import('../../agents/media.js'), { alleBerichten } = await import('../../agents/post.js');
+  const v = (o) => Object.fromEntries(Object.entries(o).map(([k, value]) => [k, { value }]));
+  const antwoord = { results: { bindings: [v({ iLabel: 'Omroep Alkmaar', site: 'http://www.omroepzwolle.example/', gebiedLabel: 'Alkmaar' }), v({ iLabel: 'Stadsnieuws', site: 'https://stadsnieuws.example/x?y=1', plaatsLabel: 'gemeente Tilburg' }), v({ iLabel: 'Vaag', site: 'https://vaag.example/' }), v({ iLabel: 'Radio Ede', site: 'https://www.facebook.com/radioede' }), v({ iLabel: 'Q123', site: 'https://q.example/', gebiedLabel: 'Ede' }), v({ iLabel: 'Kapot', site: 'geen adres', gebiedLabel: 'Ede' })] } };
+  assert.deepEqual(leesMedia(antwoord).map((m) => [m.sleutel, m.website, m.gebied]), [['omroepzwolle.example', 'https://www.omroepzwolle.example/', ['Alkmaar']], ['stadsnieuws.example', 'https://stadsnieuws.example/', ['Tilburg']]]);
+  const web = async () => ({ ok: true, json: async () => antwoord });
+  assert.equal(await aanvullen({ opslag, web }), 2); assert.equal(await aanvullen({ opslag, web }), null, 'één keer per 30 dagen');
+  assert.ok(!(await alleBerichten(opslag)).some((b) => b.sleutel === 'omroepzwolle.example'), 'zonder uitnodiging op de website sturen we niets');
+  await db.sql(`update agents.contacten set adres = 'redactie@omroepzwolle.example', bewijs = 'Nieuws? Mail redactie@omroepzwolle.example', bewijs_url = 'https://omroepzwolle.example/', gezien = now(), status = 'klaar' where sleutel = 'omroepzwolle.example'`);
+  assert.match((await alleBerichten(opslag)).find((b) => b.sleutel === 'omroepzwolle.example').tekst, /Alkmaar/);
+  await db.sql(`delete from agents.contacten where sleutel like '%.example'`);
 });
 
 test('antwoorden: vast antwoord, nooit na stop, geen eindeloze lus, tekst blijft in het postvak', async () => {
@@ -126,4 +148,9 @@ test('drie berichten die niet aankomen in één week: de mail stopt vanzelf', as
   const terug = uit.slice(0, 3).map((m, i) => ({ id: `<t${i}>`, van: 'mailer-daemon@googlemail.com', onderwerp: 'Delivery Status Notification', tekst: '', verwijst: [], koppen: { 'x-failed-recipients': m.to } }));
   await antwoorden({ opslag: o, mails: terug, post: p, van });
   assert.equal((await vers.sql(`select dicht from agents.schakelaars where naam = 'mail'`))[0].dicht, true);
+});
+
+test('de controleur stopt de mail pas boven de 30 per dag', async () => {
+  const d = (await een(`select pg_get_functiondef('private.controles()'::regprocedure) as d`)).d;
+  assert.match(d, /meer dan 30 nieuwe berichten per dag/); assert.match(d, /'24 hours'\) > 30,/); assert.doesNotMatch(d, /'24 hours'\) > 10,/);
 });

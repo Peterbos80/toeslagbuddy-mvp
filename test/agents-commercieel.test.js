@@ -136,7 +136,7 @@ test('prijsvechter: overal dezelfde prijs, zonder grootspraak of namen van ander
   const plat = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   const pagina = plat(hulpverlenersPagina.body() + JSON.stringify(hulpverlenersPagina.faq)), pilot = plat(pilotPagina.body()), mail = antwoord({ organisatie: 'Kantoor X' });
   for (const t of [pagina, pilot, mail]) {
-    assert.ok(t.includes(`€ ${PRIJS.klein}`), 'laagste prijs'); assert.ok(t.includes(GRATIS_TEKST));
+    assert.ok(t.includes(`€ ${PRIJS.klein}`), 'laagste prijs'); assert.ok(t.toLowerCase().includes(GRATIS_TEKST));
     assert.doesNotMatch(t, /goedkoopste|WARDN|Aigor|OnView|nergens goedkoper|laagste prijs van/i);
   }
   for (const t of [pagina, mail]) { assert.ok(t.includes(`€ ${PRIJS.kantoor}`)); assert.match(t, /stopt het(?: dan)? vanzelf|dan stopt het vanzelf|daarna stopt het vanzelf/); }

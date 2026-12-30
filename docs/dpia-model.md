@@ -59,3 +59,16 @@ Omdat ToeslagBuddy geen cliëntgegevens bewaart, worden verzoeken (inzage, corre
 - Beveiligingsfactsheet (`/pro/beveiliging/`)
 - Verklaring "geen verwerker voor cliëntgegevens" (`docs/verwerkersovereenkomst-model.md`, deel A)
 - Uittreksel verwerkingsregister (V1–V4)
+
+## Aanvulling: het CRM (vanaf januari 2027)
+
+Dit model gaat over de controle in de browser. Gebruikt een kantoor ook het CRM, dan staan er wél gegevens van cliënten op een server. Neem in de eigen DPIA dan ook deze punten op:
+
+| Risico | Kans | Gevolg | Maatregel van ToeslagBuddy | Wat het kantoor doet |
+|---|---|---|---|---|
+| De database lekt | Laag | Laag | Alles is in de browser versleuteld (AES-256); de sleutel komt nooit op de server | Sterk kantoorwachtwoord |
+| Een collega of oud-collega kijkt mee | Midden | Hoog | Tweede stap verplicht, logboek, na 30 minuten op slot | Vertrokken collega's weghalen en een nieuw wachtwoord kiezen |
+| Wachtwoord én herstelcode kwijt | Laag | Hoog (alles onleesbaar) | Herstelcode bij het inrichten, download van alle gegevens | Code in de kluis, elke maand downloaden |
+| Te veel of te gevoelige gegevens | Midden | Midden | Geen veld voor BSN, uitleg in de overeenkomst | Geen gezondheidsgegevens of kopieën van identiteitsbewijzen in notities |
+
+De overeenkomst staat op https://www.toeslagbuddy.nl/hulpverleners/overeenkomst/.

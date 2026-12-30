@@ -98,6 +98,7 @@ test('beheer: statistieken, verlengen tot pilot, actief (met KvK) en opgezegd', 
   await db.rpc(null, 'bericht_plaatsen', bericht());
   await db.sql(`update public.organisaties set proef_eind = now() - interval '1 day' where id = $1`, [a.org]);
 
+  await db.sql(`delete from public.berichten where soort = 'crm-kantoor'`); // bericht over het nieuwe kantoor zelf
   let stat = await db.rpc(mfa, 'beheer_statistieken');
   assert.equal(stat.verlopen, 1);
   assert.equal(stat.geactiveerd, 1);
@@ -138,6 +139,7 @@ test('bewaartermijnen: berichten 90 dagen, audit 365 dagen, verlopen proef 90 da
   const nieuw = await db.eigenaar('nieuw@kantoor.nl');
   await db.rpc(null, 'bericht_plaatsen', bericht());
   await db.rpc(null, 'bericht_plaatsen', bericht({ email: 'b@example.nl' }));
+  await db.sql(`delete from public.berichten where soort = 'crm-kantoor'`);
   await db.sql(`update public.berichten set aangemaakt = now() - interval '91 days' where email = 'jan@example.nl'`);
   await db.sql(`update public.audit_log set wanneer = now() - interval '366 days' where organisatie_id = $1`, [nieuw.org]);
   await db.sql(`update public.rate_limit set venster = now() - interval '2 days'`);

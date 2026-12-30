@@ -100,3 +100,9 @@ test('terugdraaien: alleen binnen de grenzen, met groene tests, en anders blijft
   assert.equal(draaiTerug(t, { doe: m.doe, test: () => assert.fail(), vinkAf: () => assert.fail() }).reden, 'botst met later werk');
   assert.throws(() => bestandenVan('--output=/etc/x', () => ''), /geen geldige commit/);
 });
+
+test('de AI-organisatie kent elke pagina: niets op de site is van niemand', () => {
+  const paginas = [...readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8').matchAll(/<loc>https:\/\/www\.toeslagbuddy\.nl([^<]*)/g)].map((m) => m[1]);
+  assert.ok(paginas.length > 100);
+  assert.deepEqual(paginas.filter((p) => !functies.some((f) => hoortBij(f, p))), [], 'zet deze pagina bij een functie in data/agents/functies.json');
+});

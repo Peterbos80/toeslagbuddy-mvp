@@ -8,13 +8,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Contact } from "@/components/atomic-crm/types";
-import { controleer, JAAR, notitie, samenvatting, VELDEN, wat, type Situatie } from "./controle";
+import { actieSoort, alsActie, controleer, JAAR, notitie, samenvatting, VELDEN, wat, type Situatie } from "./controle";
 
 export type Client = Contact & { toeslag?: Situatie };
 const euro = (n: number) => `€ ${Math.round(n).toLocaleString("nl-NL")}`;
 const KLEUR: Record<string, string> = { mist: "bg-[#fff5d9] text-[#6f4e00]", klopt: "bg-[#ddf5ea] text-[#075a45]", risico: "bg-[#fde8e6] text-[#8c1c13]" };
 const TOESLAGEN = [["zorgtoeslag", "Zorgtoeslag"], ["huurtoeslag", "Huurtoeslag"], ["kindgebondenBudget", "Kindgebonden budget"]] as const;
-const SOORT = (t: string) => (/zorg/i.test(t) ? "zorgtoeslag" : /huur/i.test(t) ? "huurtoeslag" : /kindgebonden/i.test(t) ? "kindgebonden" : /gemeente/i.test(t) ? "gemeente" : "overig");
 
 export const Toeslagen = () => {
   const c = useRecordContext<Client>();
@@ -32,14 +31,11 @@ export const Toeslagen = () => {
     bewaar("contacts", { id: c.id, data: { ...c, toeslag }, previousData: c }, { onSuccess: () => { setOpen(false); meld("Opgeslagen. De controle is opnieuw gedaan.", { type: "success" }); }, onError: fout });
   };
   const o = u && samenvatting(u);
-  const actie = (s: NonNullable<typeof u>["signalen"][number]) => maak("deals", { data: {
-    name: s.soort === "gemist" ? `${s.toeslag} aanvragen` : s.soort === "gemeente" ? "Regeling van de gemeente aanvragen" : `${s.toeslag} nakijken`, company_id: s.soort === "gemeente" ? c.company_id : dienst?.[0]?.id ?? c.company_id, contact_ids: [c.id],
-    categories: [SOORT(s.toeslag)], stage: "opportunity", description: [s.tekst, s.doen].filter(Boolean).join(" "), amount: Math.round(s.bedragJaar || 0), sales_id: c.sales_id, index: 0,
-    expected_closing_date: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10), created_at: new Date().toISOString(), updated_at: new Date().toISOString() } },
+  const actie = (s: NonNullable<typeof u>["signalen"][number]) => maak("deals", { data: alsActie(s, c, dienst?.[0]?.id) },
   { onSuccess: () => { meld(mobiel ? "Toegevoegd. Je ziet je acties op een groter scherm." : "Toegevoegd bij Acties.", { type: "success" }); ververs(); }, onError: fout });
   const schrijf = () => u && maak("contact_notes", { data: { contact_id: c.id, text: notitie(c.title, c.toeslag!, u), date: new Date().toISOString(), sales_id: c.sales_id, status: c.status, attachments: [] } },
     { onSuccess: () => { meld("De notitie staat in het dossier.", { type: "success" }); ververs(); }, onError: fout });
-  const alActie = (t: string) => (lopend || []).some((d) => !["won", "lost"].includes(d.stage) && !d.archived_at && d.categories?.includes(SOORT(t)));
+  const alActie = (t: string) => (lopend || []).some((d) => !["won", "lost"].includes(d.stage) && !d.archived_at && d.categories?.includes(actieSoort(t)));
 
   return (
     <Card className="mb-6 py-4" data-toeslagen={o?.soort || "leeg"}>

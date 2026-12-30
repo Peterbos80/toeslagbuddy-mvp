@@ -22,6 +22,9 @@ Waarom een register, ondanks minder dan 250 medewerkers: de uitzondering van art
 | V9 | Advertenties (alleen als AdSense is ingevuld) | Inkomsten | a (toestemming via CMP met TCF v2.3) + Tw 11.7a | Bezoekers (niet op /pro/* en /beheer/*) | Cookies, advertentie-ID's | Google (VS, DPF) | DPF | Bepaald door Google | CMP, CSP |
 | V10 | Nieuwsbrief (alleen als ingevuld) | Nieuwsbrief sturen | a | Abonnees | E-mailadres | Nieuwsbriefdienst *(invullen)* | *(invullen)* | Tot afmelding | Dubbele opt-in aanbevolen |
 | V11 | Facturatie (zodra betaald abonnement) | Factureren, fiscale plicht | c (wettelijke plicht) | Contactpersonen van kantoren | Organisatie, KvK, factuuradres, contactpersoon, bedragen | Boekhoudpakket *(invullen)*, later Mollie (NL) | *(invullen)* | 7 jaar (art. 52 AWR) | MFA |
+| V12 | CRM voor kantoren: gegevens van cliënten | In opdracht van het kantoor (wij zijn **verwerker**) | n.v.t. (grondslag ligt bij het kantoor) | Cliënten en hun huishouden, contactpersonen | Dossier, toeslagen, budget, schulden, taken, notities: **versleuteld in de browser**, voor ons onleesbaar. Leesbaar: aantallen en tijdstippen | Supabase (Frankfurt) | SCC's | Tot het kantoor wist, of 30 dagen na het einde (`private.crm_opruimen`) | `docs/verwerkersovereenkomst-model.md` deel B |
+| V13 | CRM voor kantoren: account en overeenkomst | Account, overeenkomst vastleggen, hoogstens vijf mails over het account; één mail aan een uitgenodigde collega | b; voor de collega f | Medewerkers van kantoren | E-mailadres, naam, functie, kantoor, tijdstip en tekst van de overeenkomst | Supabase (Frankfurt), Brevo (Frankrijk) | SCC's (Supabase) | Account tot verwijderen; overeenkomst 5 jaar na het einde; logboek 365 dagen | RLS, tweede stap verplicht |
+| V14 | Redacties die om nieuws vragen | Nieuws over regelingen sturen en antwoorden | f | Redacties | Naam, website, gepubliceerd redactieadres, bewijs van de uitnodiging, verstuurde berichten | Google (Gmail), Supabase (Frankfurt) | DPF / SCC's | Postvak max. 12 maanden; na 'stop' alleen de blokkade | `docs/agents.md` |
 
 ## 2. Géén verwerking door ToeslagBuddy
 
@@ -37,7 +40,7 @@ Waarom een register, ondanks minder dan 250 medewerkers: de uitzondering van art
 
 | Leverancier | DPA | Vastgelegd op | Versie |
 |---|---|---|---|
-| Supabase | https://supabase.com/legal/dpa (geldt via de voorwaarden) | *(invullen)* | *(invullen)* |
+| Supabase | https://supabase.com/legal/dpa. Teken hem ook in het dashboard (organisatie → Legal Documents): bij het CRM is Supabase onze subverwerker | *(invullen)* | *(invullen)* |
 | Brevo | Via de voorwaarden in het account | *(invullen)* | *(invullen)* |
 | GitHub | https://github.com/customer-terms/github-data-protection-agreement | *(invullen)* | *(invullen)* |
 | Plausible / GoatCounter (als gebruikt) | https://plausible.io/dpa | *(invullen)* | *(invullen)* |
@@ -49,3 +52,4 @@ Waarom een register, ondanks minder dan 250 medewerkers: de uitzondering van art
 | Datum | Wijziging | Door |
 |---|---|---|
 | 2026-09-29 | Eerste versie; Web3Forms vervangen door Supabase + Brevo (V5) | Bouwagent B |
+| 2026-12-30 | V12 en V13 (CRM voor kantoren, wij zijn verwerker) en V14 (redacties) toegevoegd | Werksessie |

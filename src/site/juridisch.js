@@ -118,6 +118,12 @@ function privacyBody({ config }) {
         'Supabase (Frankfurt) en Brevo (Frankrijk), die de mails verstuurt',
         'Je naam en e-mailadres 90 dagen in de database. Meld je je af, dan onthouden we alleen dat we je niet meer mogen mailen',
       ], [
+        'Account voor het CRM (kantoren)',
+        'Je e-mailadres, de naam van je kantoor, wie tekende met welke functie, wanneer je inlogt of iets wijzigt, en hoeveel cliënten, taken en notities er zijn. Een collega die je uitnodigt: het e-mailadres',
+        'Je CRM laten werken, de overeenkomst vastleggen en je hoogstens vijf mails sturen over je account. Grondslag: uitvoering van de overeenkomst (b); voor een uitgenodigde collega gerechtvaardigd belang (f)',
+        'Supabase (Frankfurt) en Brevo (Frankrijk), die de mails verstuurt',
+        'Tot je je account verwijdert, of 90 dagen nadat de gratis maand is gestopt. De getekende overeenkomst bewaren we tot 5 jaar na het einde. Het logboek een jaar',
+      ], [
         'Organisaties uit openbare registers',
         'Naam, website en contactpagina van organisaties zoals kinderopvang, gemeenten en woningcorporaties. Geen namen van medewerkers. Een e-mailadres alleen als de organisatie zelf toestemming gaf',
         'Bepalen voor welke organisaties onze gratis hulpmiddelen nuttig zijn. Grondslag: gerechtvaardigd belang (f)',
@@ -125,7 +131,7 @@ function privacyBody({ config }) {
         'Een jaar na het laatste onderzoek. Wil je niet in deze lijst staan? Mail privacy@toeslagbuddy.nl',
       ], [
         'Redacties die op hun website om nieuws of tips vragen',
-        'Naam, website en het redactieadres dat ze daarvoor zelf publiceren, en de berichten die we sturen. Van een antwoord noteren we alleen wat voor soort het is, zoals een vraag of een afmelding. De tekst blijft in ons postvak',
+        'Naam, website en het redactieadres dat ze daarvoor zelf publiceren, en de berichten die we sturen. Van een antwoord noteren we alleen wat voor soort het is, zoals een vraag of een afmelding. De tekst blijft in ons postvak. We vinden redacties zelf en via Wikidata',
         'Nieuws over regelingen sturen aan wie daarom vraagt, en antwoorden. Vaste teksten versturen we automatisch. Grondslag: gerechtvaardigd belang (f)',
         'Google (Gmail, ons postvak voor de pers) en Supabase (Frankfurt)',
         'In het postvak maximaal 12 maanden. Antwoordt een redactie met ‘stop’, dan onthouden we alleen dat we daar niet meer mogen mailen',
@@ -196,7 +202,8 @@ ${metAi() ? `<h2 id="ai">AI in BriefBuddy</h2>
 
 <h2>Cliëntgegevens van hulpverleners</h2>
 <p>Controleer je als bewindvoerder, budgetcoach of schuldhulpverlener een cliëntenlijst op de <a href="/hulpverleners/">pagina voor hulpverleners</a>? Dan blijf jij verantwoordelijk voor de gegevens van je cliënten. De controle draait in je eigen browser en er wordt niets naar ons verstuurd. Kolommen met een naam, BSN, geboortedatum, adres, IBAN, e-mailadres of telefoonnummer laten we automatisch weg. Omdat cliëntgegevens niet bij ons komen, zijn wij hiervoor geen verwerker.</p>
-<p>Het <a href="/crm/">CRM</a> is een demo met verzonnen cliënten. Wat je daar invult, blijft in je browser en is weg als je de pagina vernieuwt. Vul er geen gegevens van echte cliënten in.</p>
+<p>De <a href="/crm/">demo van het CRM</a> heeft verzonnen cliënten. Wat je daar invult, blijft in je browser en is weg als je de pagina vernieuwt. Vul er geen gegevens van echte cliënten in.</p>
+<p>In het <a href="/crm/kantoor/">CRM van je eigen kantoor</a> bewaar je wel gegevens van cliënten. Daarvoor zijn wij verwerker en jouw kantoor blijft verantwoordelijk. De gegevens worden in je browser versleuteld met een wachtwoord dat wij niet kennen, dus wij kunnen ze niet lezen. Wat we afspreken, staat in de <a href="/hulpverleners/overeenkomst/">verwerkersovereenkomst</a>. Dertig dagen na het einde wissen we alles. Ben je cliënt van zo’n kantoor? Vraag je kantoor dan wat het over jou bewaart.</p>
 
 <h2>Jouw rechten</h2>
 <p>Je mag ons vragen:</p>

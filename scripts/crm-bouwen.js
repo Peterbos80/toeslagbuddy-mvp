@@ -24,9 +24,12 @@ if (!existsSync(join(map, 'node_modules'))) doe('npm', ['ci', '--ignore-scripts'
 
 for (const d of ['tb', 'tb-publiek', 'uit']) rmSync(join(map, d), { recursive: true, force: true });
 cpSync(join(wortel, 'crm/laag'), join(map, 'tb'), { recursive: true });
+cpSync(join(wortel, 'agents/prijzen.js'), join(map, 'tb/prijzen.js'));
 mkdirSync(join(map, 'tb-publiek'));
 cpSync(join(wortel, 'public/favicon.svg'), join(map, 'tb-publiek/logo.svg'));
 cpSync(join(wortel, 'crm/LICENTIE-ATOMIC-CRM.txt'), join(map, 'tb-publiek/LICENTIE-ATOMIC-CRM.txt'));
+mkdirSync(join(map, 'kantoor'), { recursive: true });
+cpSync(join(wortel, 'crm/kantoor/index.html'), join(map, 'kantoor/index.html'));
 for (const f of ['index.html', 'vite.config.ts']) cpSync(join(wortel, 'crm', f), join(map, f === 'index.html' ? f : 'vite.tb.config.ts'));
 doe('npx', ['vite', 'build', '--config', 'vite.tb.config.ts']);
 

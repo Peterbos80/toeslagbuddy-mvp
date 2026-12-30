@@ -51,6 +51,12 @@ mkdirSync(join(DIST, 'css'), { recursive: true });
 
 // Statische bestanden (favicon, og-afbeelding, manifest)
 if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), DIST, { recursive: true });
+// CRM voor kantoren: het adres van onze database staat alleen in site.config.js; hier komt het in de pagina
+{
+  const pad = join(DIST, 'crm/kantoor/index.html'), { supabaseUrl: url, supabaseAnonKey: sleutel } = config.pro, html = readFileSync(pad, 'utf8');
+  if (!html.includes(' %SUPABASE%;') || !html.includes('id="tb-config">{}</script>')) throw new Error('crm/kantoor: plek voor het databaseadres ontbreekt');
+  writeFileSync(pad, html.replace(' %SUPABASE%;', url ? ` ${new URL(url).origin};` : ';').replace('id="tb-config">{}</script>', `id="tb-config">${JSON.stringify(url ? { supabaseUrl: url, supabaseAnonKey: sleutel } : {}).replace(/</g, '\\u003c')}</script>`));
+}
 // Leeshulp voor foto's van brieven (BriefBuddy): alles van onze eigen site, laadt pas bij een foto.
 // Zonder 'npm ci' ontbreekt hij; dan staan de fotoknoppen er niet (test/brief-foto.test.js bewaakt de publicatie).
 const LEZER = {
@@ -321,8 +327,9 @@ const LEES_OOK = {
   '/mijn-buddy/': ['/herinneringen/', '/documentenkluis/', '/abonnementen-overzicht/'],
   '/voor-organisaties/': ['/widget/', '/hulpverleners/', '/hulpverleners/pilot/'],
   '/voor-organisaties/kinderopvang/': ['/voor-organisaties/', '/hulpverleners/'],
-  '/hulpverleners/': ['/bewindvoerder-toeslagen/', '/voor-organisaties/', '/brief-uitleggen/', '/regelingen-gemeente/'],
-  '/hulpverleners/pilot/': ['/hulpverleners/', '/bewindvoerder-toeslagen/', '/voor-organisaties/'],
+  '/hulpverleners/': ['/bewindvoerder-toeslagen/', '/hulpverleners/overeenkomst/', '/voor-organisaties/', '/brief-uitleggen/', '/regelingen-gemeente/'],
+  '/hulpverleners/pilot/': ['/hulpverleners/', '/hulpverleners/overeenkomst/', '/bewindvoerder-toeslagen/', '/voor-organisaties/'],
+  '/hulpverleners/overeenkomst/': ['/hulpverleners/', '/privacy/', '/hulpverleners/pilot/'],
   '/bewindvoerder-toeslagen/': ['/toeslagen-mislopen/', '/hoger-inkomen-toeslag/', '/individuele-inkomenstoeslag/'],
   '/en/healthcare-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
   '/en/rent-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],

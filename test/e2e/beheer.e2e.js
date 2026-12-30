@@ -48,9 +48,14 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   // Niet doorgestuurde berichten zijn gemarkeerd
   assert.match(await tekst(p.locator('[data-bericht][data-doorgestuurd=false]')), /Niet doorgestuurd \(3 pogingen\)/);
   assert.equal(await tekst(p.locator('[data-beheer-tegel=actief] strong')), '1');
-  assert.equal(await tekst(p.locator('[data-beheer-tegel=mrr] strong')), '€ 99');
+  assert.equal(await tekst(p.locator('[data-beheer-tegel=mrr] strong')), '€ 19');
   assert.equal(await tekst(p.locator('[data-beheer-tegel=niet-doorgestuurd] strong')), '1');
   await axe(p, 'beheer-dashboard');
+
+  // Standaardovereenkomst: één keer tekenen, daarna loopt elke aanmelding vanzelf
+  const ov = p.locator('[data-beheer-overeenkomst]'); assert.match(await tekst(ov), /Nog niet getekend.*jurist heeft de tekst niet nagekeken/);
+  await ov.locator('#bh-ov-naam').fill('Peter Bos'); await ov.locator('#bh-ov-ja').check(); await ov.getByRole('button', { name: 'Ik teken' }).click();
+  await ov.getByText('Getekend door Peter Bos').waitFor(); await axe(p, 'beheer-overeenkomst');
 
   // Noodstop: vraagt om bevestiging, stopt meteen, en alleen hier weer aan te zetten
   const post = p.locator('[data-beheer-post]');
@@ -132,7 +137,7 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.equal(await tekst(p.locator('[data-beheer-tegel=pilots] strong')), '1');
   await rij('Budgetcoach Noord').locator('[data-beheer-actie=actief]').click();
   await p.waitForFunction(() => document.querySelector('[data-beheer-tegel=actief] strong').textContent === '2');
-  assert.equal(await tekst(p.locator('[data-beheer-tegel=mrr] strong')), '€ 198');
+  assert.equal(await tekst(p.locator('[data-beheer-tegel=mrr] strong')), '€ 38');
   await rij('Schuldhulp Oost').locator('[data-beheer-actie=opgezegd]').click();
   await p.waitForSelector('[data-beheer-organisaties] tr[data-status=opgezegd]');
   const acties = (await demoDb(p)).audit.map((a) => a.actie);

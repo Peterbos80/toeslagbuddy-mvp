@@ -22,7 +22,7 @@ Dank voor je aanmelding${organisatie ? ` namens ${organisatie}` : ''}. Je kunt d
 De controle is gratis en je zit nergens aan vast. Zo test je hem vier weken met je team: ${SITE}/hulpverleners/pilot/
 Mag ik je over twee weken vragen wat het opleverde en wat er mist?
 
-Wil je met je hele kantoor in het CRM werken? Dat kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor het hele kantoor. Al je collega's horen erbij. De eerste ${GRATIS_TEKST} zijn gratis en daarna stopt het vanzelf, tenzij je zelf ja zegt. Bekijk het hier: ${SITE}/hulpverleners/#crm
+Wil je met je hele kantoor in het CRM werken? Dat kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor het hele kantoor. Al je collega's horen erbij. ${GRATIS_TEKST[0].toUpperCase()}${GRATIS_TEKST.slice(1)} en daarna stopt het vanzelf, tenzij je zelf ja zegt. Bekijk het hier: ${SITE}/hulpverleners/#crm
 
 Groet,
 Peter Bos

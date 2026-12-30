@@ -3,8 +3,8 @@
 const instellingen = {
   title: "ToeslagBuddy CRM",
   currency: "EUR",
-  darkModeLogo: new URL("./logo.svg", document.baseURI).href,
-  lightModeLogo: new URL("./logo.svg", document.baseURI).href,
+  darkModeLogo: new URL("/crm/logo.svg", document.baseURI).href,
+  lightModeLogo: new URL("/crm/logo.svg", document.baseURI).href,
   companySectors: [
     { value: "gemeente", label: "Gemeente" }, { value: "overheid", label: "Overheid" }, { value: "verhuurder", label: "Verhuurder" }, { value: "verzekeraar", label: "Zorgverzekeraar" },
     { value: "bank", label: "Bank" }, { value: "energie", label: "Energie en water" }, { value: "werk", label: "Werkgever of uitkering" }, { value: "hulp", label: "Hulpverlening" }, { value: "overig", label: "Overig" },
