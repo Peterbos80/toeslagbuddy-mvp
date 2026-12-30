@@ -88,7 +88,7 @@ export function authInstellingen({ site, smtpUser, smtpKey, afzender }) {
 <p>ToeslagBuddy · ${afzender}</p>`;
   return {
     site_url: site,
-    uri_allow_list: [`${site}/pro/app/`, `${site}/familie/app/`, `${site}/deals/jagers/`].join(','),
+    uri_allow_list: [`${site}/pro/app/`, `${site}/familie/app/`, `${site}/deals/jagers/`, `${site}/crm/kantoor/`].join(','),
     external_email_enabled: true,
     mailer_otp_length: 6,
     mailer_otp_exp: 3600,

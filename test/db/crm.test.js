@@ -94,3 +94,24 @@ test('kantoor weg: dan zijn ook alle regels weg', async () => {
   await schrijf(a, [{ soort: 'tags', id: 1, versie: 1, iv: 'AAAAAAAAAAAAAAAA', data: 'AAAA' }]);
   await db.rpc(a, 'organisatie_verwijderen'); assert.equal((await db.sql('select 1 from public.crm_regels')).length, 0);
 });
+
+test('drie maanden gratis: begint bij de handtekening, stopt vanzelf, daarna alleen lezen en wissen', async () => {
+  const c = await mfa(await db.eigenaar('c@kantoor.nl', 'Kantoor C'));
+  const [b] = await db.sql(`select onderwerp, email, tekst from public.berichten where soort = 'crm-kantoor' and email = 'c@kantoor.nl'`);
+  assert.match(b.onderwerp, /wacht op een overeenkomst/); assert.match(b.tekst, /Kantoor C/);
+  await db.rpc(baas, 'beheer_overeenkomst', { org: c.org, getekend: true });
+  const dagen = async () => (await db.sql(`select abonnement, round(extract(epoch from proef_eind - now()) / 86400)::int as d from public.organisaties where id = $1`, [c.org]))[0];
+  const eerst = await dagen(); assert.equal(eerst.abonnement, 'pilot'); assert.ok(eerst.d >= 89 && eerst.d <= 92, String(eerst.d));
+  await db.sql(`update public.organisaties set proef_eind = proef_eind - interval '20 days' where id = $1`, [c.org]);
+  await db.rpc(baas, 'beheer_overeenkomst', { org: c.org, getekend: true }); assert.ok((await dagen()).d < 75, 'nog een keer vastleggen verlengt niets');
+  const n = await nieuwKantoor(c.org, WW, R); await db.rpc(c, 'crm_sloten_zetten', { p_sloten: JSON.stringify(n.sloten), p_nieuw: true });
+  const r = await sluitRegel(n.sleutel, c.org, { soort: 'contacts', id: 1, versie: 1 }, { x: 1 }); await schrijf(c, [r]);
+  assert.equal((await db.rpc(c, 'crm_openen')).alleen_lezen, false);
+  await db.sql(`update public.organisaties set proef_eind = now() - interval '1 day' where id = $1`, [c.org]);
+  const o = await db.rpc(c, 'crm_openen'); assert.equal(o.alleen_lezen, true); assert.equal((await lees(c)).length, 1);
+  assert.match(await db.fout(schrijf(c, [{ ...r, versie: 2 }])), /geen_toegang/);
+  await db.sql(`update public.organisaties set proef_eind = now() - interval '31 days' where id = $1`, [c.org]);
+  assert.match(await db.fout(lees(c)), /geen_toegang/);
+  await db.sql(`update public.organisaties set proef_eind = now() - interval '2 days' where id = $1`, [c.org]);
+  await db.rpc(c, 'crm_wissen'); assert.deepEqual(await lees(c), []);
+});

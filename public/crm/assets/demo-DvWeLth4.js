@@ -1,0 +1,1 @@
+import{$t as e,Jt as t,Wt as n,Yt as r,Zt as i,d as a,l as o,mt as s,pt as c,s as l,t as u,u as d}from"./bron-QE3NwaQl.js";var f=e(i(),1),p=r(),m=t();s({locale:c});var h=u(o(),l);p.createRoot(document.getElementById(`root`)).render(m.jsx(f.StrictMode,{children:m.jsx(d,{dataProvider:h,authProvider:l,i18nProvider:a,store:n(),disableTelemetry:!0})}));

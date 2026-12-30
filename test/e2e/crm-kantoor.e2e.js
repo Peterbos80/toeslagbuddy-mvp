@@ -1,0 +1,110 @@
+// Het CRM van een echt kantoor (/crm/kantoor/): de echte schermen tegen een echte Postgres (PGlite) met onze migraties.
+// Alleen het versturen van de inlogcode en de app op de telefoon zijn nagedaan.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { axeBron, start } from './helpers.js';
+import { nieuweDb } from '../db/helpers.js';
+
+let s, db, baas; const fouten = [], buiten = [], namen = new Map();
+const WW = 'vier rode fietsen buiten', CLIENT = 'Zonneveld';
+before(async () => {
+  [s, db] = await Promise.all([start(), nieuweDb()]);
+  baas = await db.gebruiker('baas@toeslagbuddy.nl'); baas.aal = 'aal2';
+  await db.sql(`insert into auth.mfa_factors (user_id, status) values ($1, 'verified')`, [baas.id]); await db.sql('insert into public.beheerders (user_id) values ($1)', [baas.id]);
+});
+after(async () => { await s?.stop(); assert.deepEqual(fouten, []); assert.deepEqual(buiten, [], 'praat alleen met deze site en onze database'); });
+
+// Nagedaan: het deel van de Supabase-bibliotheek dat het CRM gebruikt. De databasefuncties zelf zijn echt.
+const NEP = `window.supabase = { createClient: () => {
+  const S = 'nep-sessie', lees = () => JSON.parse(localStorage.getItem(S) || 'null'), zet = (x) => localStorage.setItem(S, JSON.stringify(x)), ok = (data) => ({ data, error: null }), mis = (message) => ({ data: null, error: { message } });
+  return { rpc: async (naam, args) => { const r = await window.nepRpc(lees(), naam, args); return r.fout ? mis(r.fout) : ok(r.uit); }, auth: {
+    getSession: async () => ok({ session: lees() ? { user: lees() } : null }), signOut: async () => { localStorage.removeItem(S); return ok(null); }, refreshSession: async () => ok(null),
+    signInWithOtp: async ({ email }) => ok({ email }), verifyOtp: async ({ email, token }) => { if (token !== '123456') return mis('Token has expired or is invalid'); const u = await window.nepGebruiker(email); zet(u); return ok({ user: u }); },
+    mfa: { getAuthenticatorAssuranceLevel: async () => ok({ currentLevel: lees().aal || 'aal1', nextLevel: (await window.nepFactor(lees().id)) ? 'aal2' : 'aal1' }), listFactors: async () => ok({ all: [], totp: (await window.nepFactor(lees().id)) ? [{ id: 'f' }] : [] }),
+      enroll: async () => ok({ id: 'f', totp: { qr_code: 'data:image/svg+xml;utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9"/></svg>'), secret: 'ABCDEF' } }), unenroll: async () => ok(null),
+      challengeAndVerify: async ({ code }) => { if (code !== '654321') return mis('Invalid TOTP code entered'); await window.nepFactor(lees().id, true); zet({ ...lees(), aal: 'aal2' }); return ok(null); } } } }; } };`;
+async function apparaat(opties = {}) {
+  const ctx = await s.browser.newContext({ viewport: { width: 1360, height: 900 }, acceptDownloads: true, ...opties }), p = await ctx.newPage();
+  p.on('pageerror', (e) => fouten.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') fouten.push(m.text()); });
+  p.on('request', (r) => { if (!r.url().startsWith(s.basis) && !/^(data|blob):/.test(r.url())) buiten.push(r.url()); });
+  await ctx.exposeFunction('nepRpc', async (u, naam, args) => {
+    const a = Object.fromEntries(Object.entries(args || {}).map(([k, v]) => [k, v && typeof v === 'object' ? JSON.stringify(v) : v]));
+    try { return { uit: await db.rpc(u, naam, a) }; } catch (e) { return { fout: e.message }; }
+  });
+  await ctx.exposeFunction('nepGebruiker', async (email) => { if (!namen.has(email)) namen.set(email, await db.gebruiker(email)); const { id } = namen.get(email); return { id, email }; });
+  await ctx.exposeFunction('nepFactor', async (id, zet) => { if (zet) await db.sql(`insert into auth.mfa_factors (user_id, status) values ($1, 'verified')`, [id]); return (await db.sql(`select 1 from auth.mfa_factors where user_id = $1`, [id])).length > 0; });
+  await ctx.route('**/js/vendor/supabase.js', (r) => r.fulfill({ contentType: 'text/javascript', body: NEP }));
+  await ctx.route(/\/crm\/kantoor\/(\?.*)?$/, async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace('id="tb-config">{}<', `id="tb-config">{"supabaseUrl":"${s.basis}","supabaseAnonKey":"x"}<`) }); });
+  return { ctx, p };
+}
+const kop = (p, t) => p.getByRole('heading', { level: 1, name: t }).waitFor({ timeout: 15000 });
+const klik = (p, naam) => p.getByRole('button', { name: naam, exact: true }).click();
+async function tot(p, email, app = 'Aanzetten') {
+  await kop(p, 'Inloggen bij je kantoor'); await p.fill('#email', email); await klik(p, 'Stuur mij een code');
+  await kop(p, 'Vul de code in'); await p.fill('#code', '123456'); await klik(p, 'Verder');
+  await p.locator('#app').waitFor(); await p.fill('#app', '654321'); await klik(p, app);
+}
+async function axe(p, waar) {
+  await p.waitForTimeout(300);
+  if (!(await p.evaluate(() => !!window.axe))) await p.evaluate(axeBron);
+  const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
+  assert.deepEqual(r.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 160)}`), [], waar);
+}
+const opgeslagen = (soort) => db.sql('select id, versie, data from public.crm_regels where soort = $1 and data is not null', [soort]);
+const wacht = async (f, wat) => { for (let i = 0; i < 50; i++) { if (await f()) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(wat); };
+
+test('nieuw kantoor: account, tweede stap, wachten op de overeenkomst, inrichten, cliënt bewaren', async () => {
+  const { ctx, p } = await apparaat();
+  await p.goto(`${s.basis}/crm/kantoor/`); await kop(p, 'Inloggen bij je kantoor'); await axe(p, 'inloggen');
+  await p.fill('#email', 'eigenaar@kantoor.nl'); await klik(p, 'Stuur mij een code'); await kop(p, 'Vul de code in');
+  await p.fill('#code', '000000'); await klik(p, 'Verder'); await p.getByRole('alert').filter({ hasText: 'klopt niet' }).waitFor();
+  await p.fill('#code', '123456'); await klik(p, 'Verder');
+  await kop(p, 'Zet de tweede stap aan'); await axe(p, 'tweede stap'); await p.fill('#app', '654321'); await klik(p, 'Aanzetten');
+  await kop(p, 'Hoe heet je kantoor?'); await p.fill('#kantoor', 'Bewind Voorbeeld'); await klik(p, 'Kantoor aanmaken');
+  await kop(p, 'Nog één stap: de overeenkomst'); await axe(p, 'wachten'); assert.match(await p.locator('main').innerText(), /eigenaar@kantoor\.nl/);
+  await klik(p, 'Kijk of het al kan'); await kop(p, 'Nog één stap: de overeenkomst');
+  const [org] = await db.sql(`select id from public.organisaties where naam = 'Bewind Voorbeeld'`); await db.rpc(baas, 'beheer_overeenkomst', { org: org.id, getekend: true });
+  await klik(p, 'Kijk of het al kan'); await kop(p, 'Kies een kantoorwachtwoord'); await axe(p, 'inrichten');
+  await p.fill('#nieuw', 'kort'); await p.fill('#nogmaals', 'kort'); await klik(p, 'Op slot zetten'); await p.getByRole('alert').filter({ hasText: '14 tekens' }).waitFor();
+  await p.fill('#nieuw', WW); await p.fill('#nogmaals', WW); await klik(p, 'Op slot zetten'); await kop(p, 'Bewaar je herstelcode'); await axe(p, 'herstelcode');
+  const code = await p.locator('[data-herstelcode]').innerText(); assert.match(code, /^([A-Z2-9]{4}-){5}[A-Z2-9]{4}$/);
+  assert.ok(await p.getByRole('button', { name: 'Verder' }).isDisabled()); await p.getByRole('checkbox').check(); await klik(p, 'Verder');
+  await p.goto(`${s.basis}/crm/kantoor/#/contacts/create`).catch(() => {}); await p.locator('input[name=last_name]').waitFor({ timeout: 15000 });
+  await p.fill('input[name=first_name]', 'Anna'); await p.fill('input[name=last_name]', CLIENT); await p.fill('input[name=title]', 'K-1'); await p.getByRole('button', { name: /^(Opslaan|Cliënt toevoegen|Aanmaken)/ }).first().click();
+  await wacht(async () => (await opgeslagen('contacts')).length === 1, 'cliënt staat op de server');
+  const server = JSON.stringify([await db.sql('select * from public.crm_regels'), await db.sql('select * from public.crm_sleutels')]); assert.ok(!server.includes(CLIENT) && !server.includes(WW) && !server.includes(code), 'de server ziet niets leesbaars');
+  const inBrowser = await p.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage })); assert.ok(!inBrowser.includes(CLIENT) && !inBrowser.includes(WW), 'niets leesbaars achtergelaten in de browser');
+  await ctx.close();
+});
+
+test('ander apparaat: wachtwoord nodig, gegevens terug, collega uitnodigen, samen werken, downloaden en weghalen', async () => {
+  const { ctx, p } = await apparaat(); p.on('dialog', (d) => d.accept());
+  await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'eigenaar@kantoor.nl', 'Verder');
+  await kop(p, 'Open Bewind Voorbeeld'); await p.fill('#slot', 'fout wachtwoord hier'); await klik(p, 'Openen'); await p.getByRole('alert').filter({ hasText: 'klopt niet' }).waitFor(); await axe(p, 'openen');
+  await p.fill('#slot', WW); await klik(p, 'Openen'); await p.getByRole('button', { name: 'Mijn account' }).click(); await p.getByText('Kantoor beheren').click();
+  await kop(p, 'Bewind Voorbeeld'); assert.match(await p.locator('[data-beheren]').innerText(), /Gratis tot en met \d+ maart 2027|Gratis tot en met/); await axe(p, 'beheren');
+  await p.fill('#collega', 'collega@kantoor.nl'); await klik(p, 'Maak een uitnodiging'); const link = await p.locator('[data-uitnodiging]').innerText(); assert.match(link, /\/crm\/kantoor\/\?uitnodiging=[0-9a-f]{64}$/);
+  const [bestand] = await Promise.all([p.waitForEvent('download'), klik(p, 'Download alles')]); const { readFile } = await import('node:fs/promises'); assert.ok((await readFile(await bestand.path(), 'utf8')).includes(CLIENT));
+  await klik(p, 'Bekijk het logboek'); await p.getByText('richtte het kantoor in').waitFor();
+  // De collega, op een telefoon
+  const c = await apparaat({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
+  await c.p.goto(link); await tot(c.p, 'collega@kantoor.nl'); await kop(c.p, 'Open Bewind Voorbeeld'); assert.ok(!c.p.url().includes('uitnodiging'), 'de link blijft niet in de adresbalk staan');
+  await c.p.fill('#slot', WW); await klik(c.p, 'Openen'); await c.p.goto(`${s.basis}/crm/kantoor/#/contacts`).catch(() => {}); await c.p.getByText(CLIENT).first().waitFor({ timeout: 15000 });
+  await c.p.waitForTimeout(1500); assert.ok(!(await c.p.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).includes(CLIENT), 'op de telefoon blijft niets leesbaars achter');
+  // De eigenaar wijzigt; de collega ziet het zonder te vernieuwen
+  await klik(p, 'Terug naar je cliënten'); await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText(CLIENT).first().click(); await p.getByRole('link', { name: 'Cliënt aanpassen' }).first().click({ timeout: 5000 });
+  await p.fill('input[name=last_name]', 'Zonneveld-Smit'); await p.getByRole('button', { name: /^Opslaan/ }).click(); await wacht(async () => (await opgeslagen('contacts'))[0].versie >= 2, 'wijziging opgeslagen');
+  await c.p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await c.p.getByText('Zonneveld-Smit').first().waitFor({ timeout: 8000 });
+  await c.ctx.close();
+  await p.getByRole('button', { name: 'Mijn account' }).click(); await p.getByText('Kantoor beheren').click(); await klik(p, 'Weghalen'); await p.getByText('collega@kantoor.nl').waitFor({ state: 'detached' });
+  await ctx.close();
+});
+
+test('gratis maanden voorbij: lezen mag, wijzigen niet, en niets lijkt opgeslagen wat dat niet is', async () => {
+  await db.sql(`update public.organisaties set proef_eind = now() - interval '1 day' where naam = 'Bewind Voorbeeld'`);
+  const voor = (await opgeslagen('contacts'))[0].versie, { ctx, p } = await apparaat();
+  await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'eigenaar@kantoor.nl', 'Verder'); await p.fill('#slot', WW); await klik(p, 'Openen');
+  await p.getByText('De gratis maanden zijn voorbij').first().waitFor(); await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().click({ timeout: 8000 }); await p.getByRole('link', { name: 'Cliënt aanpassen' }).first().click({ timeout: 5000 });
+  await p.fill('input[name=last_name]', 'Nieuwenaam'); await p.getByRole('button', { name: /^Opslaan/ }).click(); await p.getByText('maar niets meer wijzigen').nth(1).waitFor({ timeout: 8000 });
+  assert.equal((await opgeslagen('contacts'))[0].versie, voor); await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().waitFor(); await ctx.close();
+});

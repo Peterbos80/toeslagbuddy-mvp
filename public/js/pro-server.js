@@ -16,11 +16,11 @@ export function normaliseer(error) {
   return e;
 }
 
-export function supabaseAdapter() {
+export function supabaseAdapter({ pagina = '/pro/app/' } = {}) {
   const db = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey, {
     auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
   });
-  const terug = `${location.origin}/pro/app/`;
+  const terug = `${location.origin}${pagina}`;
   const verwerk = ({ data, error }) => {
     if (error) throw normaliseer(error);
     return data;
@@ -93,7 +93,7 @@ export function supabaseAdapter() {
     async inschrijven() {
       const lijst = verwerk(await probeer(() => db.auth.mfa.listFactors()));
       for (const f of lijst.all || []) if (f.status !== 'verified') await db.auth.mfa.unenroll({ factorId: f.id });
-      const d = verwerk(await probeer(() => db.auth.mfa.enroll({ factorType: 'totp', friendlyName: `ToeslagBuddy beheer ${Date.now()}` })));
+      const d = verwerk(await probeer(() => db.auth.mfa.enroll({ factorType: 'totp', friendlyName: `ToeslagBuddy ${Date.now()}` })));
       return { factorId: d.id, qr: d.totp?.qr_code || null, geheim: d.totp?.secret || '' };
     },
     async factorId() {

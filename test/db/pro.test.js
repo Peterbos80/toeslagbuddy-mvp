@@ -185,7 +185,7 @@ test('eigendom overdragen en account verwijderen (met cascade)', async () => {
   assert.equal(export_.lidmaatschap.rol, 'eigenaar');
   assert.equal(export_.controles_door_mij.length, 1);
   assert.ok(export_.auditregels.some((r) => r.actie === 'organisatie_aangemaakt'));
-  assert.equal(export_.berichten.length, 1);
+  assert.equal(export_.berichten.filter((b) => b.soort !== 'crm-kantoor').length, 1);
   // Overdragen, daarna kan de oud-eigenaar vertrekken
   const omg = await db.rpc(a, 'eigendom_overdragen', { lid: lid.id });
   assert.equal(omg.rol, 'lid');

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <!-- Alleen deze site en onze eigen database. build.js zet het adres erin; zonder adres gaat het CRM niet open -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' %SUPABASE%; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Het CRM van je kantoor: cliënten, taken en toeslagen, versleuteld bewaard." />
+    <title>CRM van je kantoor | ToeslagBuddy</title>
+    <link rel="icon" href="../logo.svg" type="image/svg+xml" vite-ignore />
+    <script type="application/json" id="tb-config">{}</script>
+    <script src="/js/vendor/supabase.js" defer vite-ignore></script>
+  </head>
+  <body>
+    <div id="root"><p style="font-family: sans-serif; padding: 24px">Het CRM wordt geladen. Zet JavaScript aan als dit blijft staan. <a href="/hulpverleners/">Terug naar ToeslagBuddy</a></p></div>
+    <script type="module" src="/tb/kantoor.tsx"></script>
+  </body>
+</html>

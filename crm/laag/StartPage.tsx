@@ -18,7 +18,7 @@ export const StartPage = () => {
   return (
     <main className="min-h-screen flex items-center justify-center p-4 bg-[#e3f1fd] dark:bg-background">
       <div className="w-full max-w-md rounded-[20px] bg-card p-6 sm:p-10 shadow-lg">
-        <img src="./logo.svg" alt="" className="size-12 mb-4" />
+        <img src="/crm/logo.svg" alt="" className="size-12 mb-4" />
         <h1 className="text-3xl font-bold tracking-tight">ToeslagBuddy CRM</h1>
         <p className="mt-2 text-muted-foreground">Al je cliënten, taken en toeslagen op één plek.</p>
         <div className="mt-6 rounded-xl bg-[#ddf5ea] text-[#075a45] p-4 text-sm">
