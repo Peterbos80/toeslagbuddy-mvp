@@ -2,7 +2,7 @@
 // leest de antwoorden en reageert. Draait in GitHub Actions (agents.yml) na de gewone run.
 //   node agents/post.js            lezen, zoeken en versturen
 //   WAT=post LEES_SLEUTEL=…        alleen kijken, uitkomst versleuteld (scripts/post.js)
-// Regels die niet in deze code staan maar in de database: noodstop, 10 nieuwe berichten per 24 uur,
+// Regels die niet in deze code staan maar in de database: noodstop, eerst 3 en later 10 nieuwe berichten per 24 uur,
 // alleen met bewijs van een uitnodiging, nooit meer na 'stop'. Het log is openbaar: geen aantallen, namen of adressen.
 import { constants, generateKeyPairSync, privateDecrypt, createDecipheriv } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -12,6 +12,7 @@ import { gegevens, verzender, lezer } from './postvak.js';
 import { nieuwsbericht } from './nieuwsbericht.js';
 import { leesRedactie, zoekRedactie } from './uitnodiging.js';
 import { metSlot, nieuwDeel, reactie, soortVan } from './antwoord.js';
+import { mailfouten, NEPMAIL, pauze } from './veiligemail.js';
 
 const lees = (pad) => JSON.parse(readFileSync(new URL(`../${pad}`, import.meta.url), 'utf8'));
 export const MEDIA = lees('data/agents/media.json');
@@ -55,7 +56,9 @@ export async function zoeken({ opslag, haal, media = MEDIA.media, max = 40 }) {
 export const berichten = (media = MEDIA, feiten = FEITEN) => media.media.map((m) => { const b = nieuwsbericht(m, { feiten, provincies: media.provincies }); return b && { sleutel: domein(m.website), ...b }; }).filter(Boolean);
 
 const TIJDELIJK = (e) => !(e?.responseCode >= 500 && e.responseCode < 600) || /auth/i.test(e?.code || '');
-export async function versturen({ opslag, post, van, lijst = berichten(), max = 10, wacht = 4000 }) {
+export async function versturen({ opslag, post, van, lijst: alle = berichten(), max = 10, wacht = pauze }) {
+  // Wat op phishing lijkt, komt niet eens in de rij
+  const lijst = alle.filter((b) => !mailfouten(b).length), tegen = alle.length - lijst.length;
   const klaar = await opslag.sql(`select * from agents.post_pakken(${j(lijst)}, ${Number(max)})`);
   let goed = 0;
   for (const b of klaar) {
@@ -68,14 +71,14 @@ export async function versturen({ opslag, post, van, lijst = berichten(), max = 
       if (TIJDELIJK(e)) {
         // Niet verstuurd: vrijgeven en stoppen, de volgende run probeert het opnieuw
         await opslag.sql(`delete from agents.post where status = 'bezig' and klasse = 'nieuws' and id in (${klaar.slice(klaar.indexOf(b)).map((x) => Number(x.id)).join(',')})`);
-        return { goed, fout: 'tijdelijk' };
+        return { goed, tegen, fout: 'tijdelijk' };
       }
       await opslag.sql(`update agents.post set status = 'mislukt' where id = ${Number(b.id)}`);
       await opslag.sql(`update agents.contacten set status = 'onbestelbaar' where id = (select contact from agents.post where id = ${Number(b.id)})`);
     }
-    if (wacht) await new Promise((r) => setTimeout(r, wacht));
+    if (wacht && b !== klaar[klaar.length - 1]) await new Promise((r) => setTimeout(r, typeof wacht === 'function' ? wacht() : wacht));
   }
-  return { goed, fout: null };
+  return { goed, tegen, fout: null };
 }
 
 /** Berichten van de laatste drie weken uit het postvak, in een eenvoudige vorm. */
@@ -127,6 +130,7 @@ export async function antwoorden({ opslag, mails, post, van }) {
     const contact = hoortBij(m, { contacten, post: verstuurd });
     if (!contact) continue;
     const soort = soortVan(m);
+    if (NEPMAIL.test(nieuwDeel(m.tekst))) await opslag.sql(`select agents.stop('mail', 'Iemand noemde een bericht van ons nep. Bekijk het postvak.')`);
     const [{ id }] = await opslag.sql(`select agents.post_binnen(${contact}, ${q(m.id)}, ${q(soort)}) as id`);
     if (!id) continue;
     const tekst = reactie(soort);
@@ -138,6 +142,7 @@ export async function antwoorden({ opslag, mails, post, van }) {
 
 export async function reageer({ opslag, post, van, binnen, onderwerp, tekst, automatisch }) {
   const kop = `Re: ${String(onderwerp || 'uw bericht').replace(/^((re|antw|fw):\s*)+/i, '').replace(/[\r\n]+/g, ' ')}`.slice(0, 200);
+  if (mailfouten({ onderwerp: kop, tekst, antwoord: true }).length) return false;
   const [r] = await opslag.sql(`select * from agents.post_reactie(${Number(binnen)}, ${q(kop)}, ${q(tekst)}, ${automatisch ? 'true' : 'false'})`);
   if (!r) return false;
   try {
@@ -204,7 +209,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const [b] = await opslag.sql(`select bericht_id from agents.post where id = ${Number(a.id)} and richting = 'in' and status = 'open'`);
       const m = b && (await ophalen(await client())).find((x) => x.id === b.bericht_id);
       const gelukt = m && (a.tekst ? await reageer({ opslag, post: await verzender(g), van: g.adres, binnen: a.id, onderwerp: m.onderwerp, tekst: metSlot(a.tekst), automatisch: false }) : (await opslag.sql(`update agents.post set status = 'klaar' where id = ${Number(a.id)} returning id`)).length);
-      console.log(gelukt ? '✓ Antwoord verwerkt' : '✗ Niet verwerkt: het bericht is er niet meer, of de noodstop staat aan');
+      console.log(gelukt ? '✓ Antwoord verwerkt' : '✗ Niet verwerkt: het bericht is er niet meer, de noodstop staat aan, of de phishingtoets hield het antwoord tegen');
     } else {
       const post = await verzender(g);
       const open = await antwoorden({ opslag, mails: await ophalen(await client()), post, van: g.adres });
@@ -212,7 +217,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (new Date().getUTCDate() === 1) await opruimen(await client()).catch(() => {});
       const plan = lees('data/agents/post.json');
       const mag = plan.versturen === true && new Date().toISOString().slice(0, 10) >= (plan.vanaf || '') && kantoortijd(new Date());
-      const r = mag ? await versturen({ opslag, post, van: g.adres }) : { goed: 0, fout: null };
+      const r = mag ? await versturen({ opslag, post, van: g.adres }) : { goed: 0, tegen: 0, fout: null };
+      if (r.tegen) console.log('✗ Post: de phishingtoets hield een bericht tegen');
       await opslag.log('verkoop', `Post: ${r.goed} nieuwsberichten verstuurd, ${open} antwoorden wachten op de werksessie.${r.fout ? ' Versturen lukte even niet.' : ''}`, { niveau: r.fout ? 'let-op' : 'info' });
       console.log(`✓ Post: gelezen${mag ? ' en verstuurd wat mocht' : ', er gaat nu niets uit'}`);
       post.close?.();

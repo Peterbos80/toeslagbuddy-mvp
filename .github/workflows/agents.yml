@@ -120,6 +120,8 @@ jobs:
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         run: node scripts/brevo-ontvangen.js
+      - name: Kan iemand uit onze naam mailen? (openbare DNS)
+        run: node scripts/maildns.js
       - name: Werkt het eigen postvak?
         env:
           MAIL_ADRES: ${{ secrets.MAIL_ADRES }}

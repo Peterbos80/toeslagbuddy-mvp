@@ -1,6 +1,7 @@
 // Brevo (EU) voor de herinneringen per e-mail: lijsten en het
 // bevestigingssjabloon inrichten (idempotent, op naam) en een herinnering
 // als campagne versturen. Alleen namen en id's in het log, nooit adressen.
+import { EERLIJK } from '../agents/veiligemail.js';
 import { LIJSTEN, campagneNaam, mailHtml } from '../src/calc/herinneringen.js';
 
 const API = 'https://api.brevo.com/v3';
@@ -62,10 +63,11 @@ export function sjabloonHtml(basis = 'https://www.toeslagbuddy.nl') {
 <p style="margin:0 0 16px;font-weight:bold;color:#1f6b59">ToeslagBuddy</p>
 <div style="background:#ffffff;border-radius:12px;padding:24px">
 <h1 style="font-size:22px;line-height:1.3;margin:0 0 12px">Bevestig je aanmelding</h1>
-<p style="font-size:16px;line-height:1.6;margin:0 0 20px">Je hebt je op toeslagbuddy.nl aangemeld voor herinneringen per e-mail. Klik op de knop om dat te bevestigen. Pas daarna sturen we je iets.</p>
+<p style="font-size:16px;line-height:1.6;margin:0 0 20px">Je hebt je op toeslagbuddy.nl aangemeld voor herinneringen per e-mail. Met de knop bevestig je dat. Pas daarna sturen we je iets.</p>
 <p style="margin:0 0 20px"><a href="{{ doubleoptin }}" style="display:inline-block;background:#1f6b59;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Ja, stuur me herinneringen</a></p>
 <p style="font-size:14px;line-height:1.6;margin:0">Heb je je niet aangemeld? Dan hoef je niets te doen: zonder bevestiging krijg je geen mail van ons.</p>
 </div>
+<p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:16px 0 0">${EERLIJK} <a href="${basis}/over/#mail" style="color:#1f6b59">Zo zie je of een mail echt van ons is</a>.</p>
 <p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:16px 0 0">ToeslagBuddy is een gratis particulier initiatief (geen bedrijf). Meer over je gegevens: <a href="${basis}/privacy/" style="color:#1f6b59">${basis.replace(/^https:\/\//, '')}/privacy/</a></p>
 </div>
 </body></html>`;
@@ -74,6 +76,8 @@ export function sjabloonHtml(basis = 'https://www.toeslagbuddy.nl') {
 export async function zorgVoorSjabloon(roep, { afzender, basis }) {
   const bestaand = await alle(roep, '/smtp/templates?templateStatus=true', 'templates');
   const al = bestaand.find((t) => t.name === SJABLOON);
+  // Is de tekst bij ons aangepast? Dan ook bij Brevo
+  if (al && al.htmlContent !== undefined && al.htmlContent !== sjabloonHtml(basis)) await roep('PUT', `/smtp/templates/${al.id}`, { htmlContent: sjabloonHtml(basis), sender: afzender, isActive: true });
   if (al) return al.id;
   const d = await roep('POST', '/smtp/templates', {
     templateName: SJABLOON,

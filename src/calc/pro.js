@@ -418,7 +418,7 @@ export function controlemomenten(nu = new Date()) {
   const vast = [
     ['01-12', 'nieuw-jaar', 'Januari', 'Vermogen en nieuw voorschot controleren', 'Noteer het vermogen op 1 januari en vergelijk het voorschot van dit jaar met waar je cliënt recht op heeft.'],
     ['06-15', 'definitief', 'Juni', 'Definitieve berekeningen controleren', 'Klopt de definitieve berekening over vorig jaar? Bezwaar maken kan binnen 6 weken na de datum op de brief.'],
-    ['11-01', 'aanvragen', 'November', 'Laatste kans: toeslag over vorig jaar aanvragen', 'Zorgtoeslag, huurtoeslag en kindgebonden budget over vorig jaar aanvragen kan tot en met 31 december.'],
+    ['11-01', 'aanvragen', 'November', 'Toeslag over vorig jaar nog aanvragen', 'Zorgtoeslag, huurtoeslag en kindgebonden budget over vorig jaar aanvragen kan tot en met 31 december.'],
     ['12-01', 'volgend-jaar', 'December', 'Inkomen voor volgend jaar bijwerken', 'Controleer met welk inkomen en welke huur Dienst Toeslagen volgend jaar rekent.'],
   ];
   return vast

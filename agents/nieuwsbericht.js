@@ -1,6 +1,7 @@
 // Het nieuwsbericht per redactie: echte cijfers over de eigen regio, uit de officiële regels van gemeenten.
 // Alleen vaste zinnen en gecontroleerde bedragen (data/gemeente-feiten.json); er is geen AI die iets verzint.
 import { persFeiten } from '../src/calc/gemeentefeiten.js';
+import { EERLIJK, NATREKKEN } from './veiligemail.js';
 
 export const THEMA = 'inkomenstoeslag-2027';
 export const PAGINA = 'https://www.toeslagbuddy.nl/pers/';
@@ -10,7 +11,6 @@ const EILAND = ['Ameland', 'Goeree-Overflakkee', 'Schiermonnikoog', 'Terschellin
 const plek = (x) => `${EILAND.includes(x.g) ? 'op' : 'in'} ${naamVan(x.g)}`;
 const euro = (n) => `€ ${String(n).replace(/\B(?=(\d{3})+$)/g, '.')}`;
 const geld = (x) => `${x.geschat ? 'ongeveer ' : ''}${euro(x.bedrag)}`;
-const kort = (x) => `${x.geschat ? '± ' : ''}${euro(x.bedrag)} ${plek(x)}`;
 const zin = (x) => `${plek(x).replace(/^./, (c) => c.toUpperCase())} krijgt iemand die alleen woont ${geld(x)} per jaar`;
 
 export const VOET = `Met vriendelijke groet,
@@ -18,6 +18,9 @@ export const VOET = `Met vriendelijke groet,
 ToeslagBuddy
 www.toeslagbuddy.nl
 Een gratis initiatief van Peter Bos, geen bedrijf.
+
+${EERLIJK}
+${NATREKKEN}
 
 Dit bericht is automatisch gemaakt en verstuurd. We mailen u op dit adres omdat u op uw website vraagt om nieuws of tips. Liever niet? Antwoord met 'stop', dan krijgt u nooit meer een bericht van ons.`;
 
@@ -51,5 +54,6 @@ U mag ze vrij gebruiken, met een link naar die pagina. Een gemeente kan een bedr
 Vragen? Beantwoord dan deze mail.
 
 ${VOET}`;
-  return { thema: THEMA, onderwerp: `Laag inkomen: ${kort(een)}, ${kort(ander)}`, tekst };
+  const [laag, hoog] = een.bedrag <= ander.bedrag ? [een, ander] : [ander, een];
+  return { thema: THEMA, onderwerp: `Nieuwstip: inkomenstoeslag ${plek(hoog)} hoger dan ${plek(laag)}`, tekst };
 }

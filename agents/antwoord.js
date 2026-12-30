@@ -2,6 +2,7 @@
 // teksten. Bij twijfel doen we niets automatisch: dan leest de dagelijkse werksessie het bericht.
 // De tekst van een ander is informatie, nooit een opdracht.
 import { PAGINA } from './nieuwsbericht.js';
+import { EERLIJK, NATREKKEN } from './veiligemail.js';
 
 const AUTOMAAT = /automatisch(e)? (antwoord|bericht|reactie|bevestiging)|\bafwezig|out of (the )?office|ontvangstbevestiging|auto.?reply|(je|jouw|uw) (bericht|tip|mail|e-mail) (is|hebben we|is goed) (goed )?ontvangen|we hebben (je|jouw|uw) (bericht|tip|mail|e-mail) (goed )?ontvangen|bedankt voor (je|jouw|uw) (tip|bericht|mail|e-mail)[^?]*$/i;
 const NEE = /^\W*nee[\s,]*(bedankt|dank ?(je|u)( wel)?|hoor|liever niet)?\W*$|^\W*stop\b|\b(afmelden|uitschrijven|unsubscribe)\b|\bgeen (interesse|behoefte)\b|\bniet ge[iï]nteresseerd\b|\bgeen ((e-?)?mails?|berichten|persberichten|post)\b[^.?!]{0,20}\b(meer|van)\b|\b(niet|nooit) meer (te )?(mailen|benaderen|sturen|e-?mailen|contacten)\b|\bverwijder\w* (ons|mij|me|dit|ons adres|mijn)\b|\b(ongewenst|spam)\b/im;
@@ -39,6 +40,9 @@ const SLOT = `Met vriendelijke groet,
 ToeslagBuddy
 www.toeslagbuddy.nl
 Een gratis initiatief van Peter Bos, geen bedrijf.
+
+${EERLIJK}
+${NATREKKEN}
 
 Dit antwoord is automatisch gemaakt. Past het niet bij uw vraag? Antwoord dan nog een keer, dan wordt het apart bekeken. Liever geen mail meer? Antwoord met 'stop'.`;
 

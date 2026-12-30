@@ -2,6 +2,7 @@
 // Reclame per e-mail mag alleen met toestemming vooraf (Telecommunicatiewet art. 11.7). Daarom:
 //  - wie zelf iets aanvraagt of aan de telefoon ja zegt, krijgt automatisch hoogstens drie mails;
 //  - voor alle anderen maakt deze agent een belbriefje en een brief op papier.
+import { CONTROLEPAGINA, EERLIJK } from '../veiligemail.js';
 import { rechtsvorm } from '../kern.js';
 
 const SITE = 'https://www.toeslagbuddy.nl';
@@ -72,7 +73,10 @@ ToeslagBuddy
 info@toeslagbuddy.nl
 
 Deze mail gaat automatisch, omdat je hierom vroeg op toeslagbuddy.nl of aan de telefoon. Antwoorden lees ik zelf.
-Liever geen mail meer? Klik hier, dan stopt het meteen:
+${EERLIJK}
+Is deze mail echt van ons? Dat zie je op ${CONTROLEPAGINA}
+
+Liever geen mail meer? Op deze pagina stop je het meteen:
 ${afmeld}`;
 export function mail({ stap, segment, organisatie, afmeldcode }) {
   const lijst = ['bewindvoerders', 'sociale-diensten'].includes(segment);
