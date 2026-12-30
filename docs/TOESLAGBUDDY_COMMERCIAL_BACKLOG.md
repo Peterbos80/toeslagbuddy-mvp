@@ -27,14 +27,14 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 
 | ID | Prioriteit | Onderwerp | Status | Reden |
 | --- | --- | --- | --- | --- |
-| GRO-04 | P1 | Betaald aanbieden | BLOCKED | Besluit van de eigenaar; nu nog geen pilots |
-| GRO-12 | P1 | Organisaties benaderen | BLOCKED | De opdracht verbiedt contact met organisaties zonder toestemming van de eigenaar |
+| GRO-04 | P1 | Betaald aanbieden | BLOCKED | De eigenaar koos op 30 december: eerst gratis pilots, daarna opnieuw beslissen |
+| GRO-12 | P1 | Organisaties benaderen | BLOCKED | Lijst en script zijn klaar en goedgekeurd; wacht op de telefoontjes van de eigenaar |
 | GRO-16 | P1 | Nieuwste afscherming op de server | BLOCKED | Wacht op een nieuwe toegangssleutel van Supabase |
 | GRO-20 | P1 | Ontbrekende partners | BLOCKED | Wacht op Awin, bol, AdSense en adverteerders bij Daisycon en TradeTracker |
 | GRO-21 | P2 | Verdiensten per partner | DEFERRED | Pas zinvol als er klikken zijn; weer bekijken op 28 maart 2027 |
 | GRO-24 | P3 | Meer pagina’s voor professionals | DEFERRED | Anders ontstaan dunne pagina’s; beslissen op 15 februari 2027 |
 | GRO-28 | P1 | Cijfers en agents op de server | BLOCKED | Wacht op een nieuwe toegangssleutel van Supabase |
-| GRO-32 | P1 | Licentie voor softwareleveranciers | BLOCKED | Contact opnemen mag alleen met toestemming; betaald leveren vraagt een KvK-inschrijving |
+| GRO-32 | P1 | Licentie voor softwareleveranciers | BLOCKED | Wacht op één gesprek door de eigenaar; betaald leveren vraagt een KvK-inschrijving |
 
 ## Alle punten
 
@@ -68,7 +68,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Risico | laag |
 | Acceptatie | Elke bewering heeft een bron en een datum |
 | Tests | bronnen gelezen op 30 december 2026 |
-| Bewijs | Bronnenlijst in het marktonderzoek |
+| Bewijs | Bronnenlijst in het marktonderzoek; 1.308 kantoren geteld op de ledenlijst van Aegis |
 
 ### GRO-03 · Prijsaanname bewindvoerders
 
@@ -100,7 +100,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Risico | middel |
 | Acceptatie | De eigenaar krijgt de vraag vanzelf bij drie pilots |
 | Tests | test/db/agents*.test.js |
-| Reden | Besluit van de eigenaar; nu nog geen pilots |
+| Reden | De eigenaar koos op 30 december: eerst gratis pilots, daarna opnieuw beslissen |
 
 ### GRO-05 · Propositie hulpverleners
 
@@ -220,15 +220,15 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | --- | --- |
 | Prioriteit, batch, status | P1, batch 4, BLOCKED |
 | Probleem | Zonder contact komen er geen pilots; de site heeft nog weinig bezoekers |
-| Oplossing | Lijst van 10 tot 15 organisaties met een persoonlijk bericht klaarzetten. Versturen pas na toestemming van de eigenaar |
+| Oplossing | Tien kantoren (bv of stichting) met telefoonnummer, belscript en een mail voor na een ja. De eigenaar belt zelf |
 | Verwachte commerciële waarde | De snelste weg naar bewijs |
 | Bewijs of hypothese | hypothese |
 | Bestanden | docs/TOESLAGBUDDY_B2B_PLAN.md |
 | Afhankelijk van | – |
 | Risico | middel |
-| Acceptatie | Berichten liggen klaar en worden alleen met toestemming verstuurd |
+| Acceptatie | Tien gesprekken gevoerd; geen mail zonder toestemming |
 | Tests | niet van toepassing |
-| Reden | De opdracht verbiedt contact met organisaties zonder toestemming van de eigenaar |
+| Reden | Lijst en script zijn klaar en goedgekeurd; wacht op de telefoontjes van de eigenaar |
 
 ### GRO-13 · Radar: wat heb je nodig?
 
@@ -548,7 +548,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Risico | middel |
 | Acceptatie | Eén leverancier geeft antwoord op prijs en vorm |
 | Tests | niet van toepassing |
-| Reden | Contact opnemen mag alleen met toestemming; betaald leveren vraagt een KvK-inschrijving |
+| Reden | Wacht op één gesprek door de eigenaar; betaald leveren vraagt een KvK-inschrijving |
 
 ### GRO-33 · Publiceren hing van toeval af
 

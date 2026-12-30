@@ -1,5 +1,8 @@
 # Eindrapport commerciële groei
 
+> **Bijgewerkt op 30 december 2026:** de eigenaar heeft de publicatie goedgekeurd. Alles staat live; 13 van 13 controles op de echte site slagen.
+> Er is nog geen deelnemer, klant of omzet.
+
 30 december 2026. Hoort bij de [commerciële backlog](TOESLAGBUDDY_COMMERCIAL_BACKLOG.md), de
 [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md) en het [risicoregister](TOESLAGBUDDY_COMMERCIAL_RISK_REGISTER.md).
 
@@ -170,7 +173,7 @@ Zie het [meetplan](TOESLAGBUDDY_GROWTH_METRICS.md). Nieuw is dat we zien of een 
 ## 16. Volgende acties
 
 1. Eigenaar: nieuwe sleutel van Supabase in GitHub.
-2. Eigenaar: toestemming om 10 tot 15 organisaties persoonlijk te benaderen.
+2. Eigenaar: tien kantoren bellen; lijst, script en mail zijn klaar.
 3. Automatisch: na zes weken de startpagina en de pagina voor hulpverleners beoordelen (twee experimenten staan klaar bij de agents).
 4. Bij drie deelnemers die een bedrag noemen: besluit over de KvK.
 
