@@ -1,5 +1,7 @@
 # Verdienmodel
 
+> **Prijzen voor organisaties** staan nu in [pro-verdienmodel.md](pro-verdienmodel.md) (drie maten: € 15, € 39 en € 99 per maand, als hypothese). Dit document blijft gelden voor de andere inkomsten.
+
 Stand 30 december 2026. **Er is nog geen betalende klant.** Bedragen zonder bron zijn aannames en staan zo benoemd. Werkelijke omzet en
 bezoekcijfers staan niet hier, omdat deze map openbaar is; die staan in het afgeschermde weekrapport.
 

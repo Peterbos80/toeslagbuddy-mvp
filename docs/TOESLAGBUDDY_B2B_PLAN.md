@@ -1,5 +1,7 @@
 # Plan voor hulpverleners en organisaties
 
+> **Bijgewerkt op 30 december 2026:** de richting en de prijzen staan nu in [pro-productstrategie.md](pro-productstrategie.md) en [pro-verdienmodel.md](pro-verdienmodel.md). De eigenaar belt niet; de belstappen hieronder gelden dus niet meer.
+
 Stand 30 december 2026. Dit plan gaat over één ding: bewijzen of organisaties de controle gebruiken en ervoor willen betalen.
 
 ## 1. Voor wie?
