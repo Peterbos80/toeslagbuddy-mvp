@@ -1,0 +1,88 @@
+{
+ "bron": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+ "gelezen": "2026-12-30",
+ "schijven": [
+  [
+   "Schijf",
+   "Belastbaar inkomen",
+   "Percentage"
+  ],
+  [
+   "1",
+   "tot en met € 39.337",
+   "35,84%"
+  ],
+  [
+   "2",
+   "meer dan € 39.337 tot en met € 80.819",
+   "38,02%"
+  ],
+  [
+   "3",
+   "meer dan € 80.819",
+   "49,50%"
+  ]
+ ],
+ "algemeen": [
+  [
+   "Verzamelinkomen",
+   "Algemene heffingskorting"
+  ],
+  [
+   "tot € 30.910",
+   "€ 3.164"
+  ],
+  [
+   "vanaf € 30.910 tot € 80.819",
+   "€ 3.164 - 6,340% x (verzamelinkomen - € 30.910)"
+  ],
+  [
+   "vanaf € 80.819",
+   "€ 0"
+  ]
+ ],
+ "arbeid": [
+  [
+   "Arbeidsinkomen",
+   "Arbeidskorting"
+  ],
+  [
+   "tot € 12.438",
+   "8,273% x arbeidsinkomen"
+  ],
+  [
+   "vanaf € 12.438 tot € 26.865",
+   "€ 1.029 + 30,297% x (arbeidsinkomen - € 12.438)"
+  ],
+  [
+   "vanaf € 26.865 tot € 47.784",
+   "€ 5.400 + 1,869% x (arbeidsinkomen - € 26.865)"
+  ],
+  [
+   "vanaf € 47.784 tot € 136.740",
+   "€ 5.791 - 6,510% x (arbeidsinkomen - € 47.784)"
+  ],
+  [
+   "vanaf € 136.740",
+   "€ 0"
+  ]
+ ],
+ "combinatie": [
+  [
+   "Arbeidsinkomen",
+   "Inkomensafhankelijke combinatiekorting"
+  ],
+  [
+   "tot € 6.336",
+   "€ 0"
+  ],
+  [
+   "vanaf € 6.336 tot € 31.899",
+   "11,45% x (arbeidsinkomen - € 6.336)"
+  ],
+  [
+   "vanaf € 31.899",
+   "€ 2.927"
+  ]
+ ]
+}

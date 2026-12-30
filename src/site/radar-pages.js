@@ -106,15 +106,15 @@ export const radarPaginas = [
     body: () => `
 <section class="rd" data-radar aria-labelledby="rd-kop">
 <h2 class="skip" id="rd-kop">ToeslagenRadar</h2>
-<div class="rd-vak" data-radar-vragen>
+<div class="rd-vak is-begin" data-radar-vragen>
 <div class="rd-links">
 <div class="rd-weet" data-weet hidden></div>
-<div class="rd-voortgang" data-voortgang hidden><p role="status">Stap <b data-nu>1</b> van <span data-van>${STAPPEN.length}</span></p><div class="rd-balk"><i></i></div></div>
+<div class="rd-voortgang" data-voortgang><p role="status">Stap <b data-nu>1</b> van <span data-van>${STAPPEN.length}</span></p><div class="rd-balk"><i></i></div></div>
 <form data-radar-form novalidate>
 ${STAPPEN.map(([kop, html], i) => `<div class="rd-stap" data-stap="${i + 1}"><h3 tabindex="-1">${kop}</h3>
 ${html}</div>`).join('\n')}
 <p class="melding" id="rd-fout" data-fout role="alert" hidden></p>
-<div class="rd-knoppen"><button type="button" class="knop-licht" data-terug hidden>${icoon('pijl-terug', 'klein')} Terug</button><button type="submit" class="knop" data-verder>Bekijk mijn uitslag</button></div>
+<div class="rd-knoppen"><button type="button" class="knop-licht" data-terug hidden>${icoon('pijl-terug', 'klein')} Terug</button><button type="submit" class="knop" data-verder>Volgende</button></div>
 <p class="rd-klein">${icoon('slot', 'klein')} Je antwoorden blijven op je apparaat, tot je dit tabblad sluit. Overslaan mag, dan is de uitslag minder precies.</p>
 </form>
 <noscript><p class="melding">De Radar rekent in je browser en heeft JavaScript nodig. Zonder JavaScript kun je <a href="/alle-regelingen/">alle regelingen op een rij</a> bekijken.</p></noscript>

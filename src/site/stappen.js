@@ -398,7 +398,7 @@ ${eerlijk}`,
     script: ['mijn-buddy.js'],
     body: () => `
 <div class="buddy-app" data-mijn-buddy>
-<p class="subtiel" data-mb-laden>Mijn Buddy wordt geladen…</p>
+<p class="subtiel" data-laden>Mijn Buddy wordt geladen…</p>
 </div>
 <h2>Waarom Mijn Buddy?</h2>
 <p>Bij toeslagen en vaste lasten draait veel om data: aanvragen kan tot en met 31 december van het jaar erna, je aangifte moet vóór 1 mei, overstappen van zorgverzekering kan tot en met 31 december, en elk contract heeft een einddatum. Wie zo’n datum mist, laat geld liggen of moet terugbetalen. Mijn Buddy zet ze voor je op een rij en in je agenda.</p>
@@ -475,7 +475,7 @@ ${jaaroverzicht().map((m) => `<li><strong>${m.wanneer}</strong> (${LIJSTEN[m.lij
     script: ['kluis-app.js', 'interesse.js'],
     body: () => `
 <section class="helder-blok kluis" data-kluis aria-label="Je kluis">
-<div data-kl-scherm><p class="subtiel">De kluis wordt geladen…</p></div>
+<div data-kl-scherm><p class="subtiel" data-laden>De kluis wordt geladen…</p></div>
 <div data-kl-status aria-live="polite"></div>
 </section>
 <h2>Wat bewaar je erin?</h2>

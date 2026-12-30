@@ -37,7 +37,7 @@ async function vulGezin(p) {
 
 test('zes vragen geven één lijst met bedrag, zekerheid en volgende stap', async () => {
   const p = await open(await mobiel(), `${s.basis}/toeslagenradar/`, fouten);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   await toets(p, 'vraag 1');
   await vulGezin(p);
   await toets(p, 'vraag 6');
@@ -65,7 +65,7 @@ test('zes vragen geven één lijst met bedrag, zekerheid en volgende stap', asyn
 test('bewaren gebeurt alleen na een klik; terugkomen, afvinken en wissen werken', async () => {
   const ctx = await mobiel();
   let p = await open(ctx, `${s.basis}/toeslagenradar/`, fouten);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   await vulGezin(p);
   await verder(p);
   await p.locator('.rd-uitslag').waitFor();
@@ -88,7 +88,7 @@ test('bewaren gebeurt alleen na een klik; terugkomen, afvinken en wissen werken'
 
 test('is er iets veranderd? Alleen die vraag opnieuw, met het verschil erbij', async () => {
   const p = await open(await mobiel(), `${s.basis}/toeslagenradar/`, fouten);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   await vulGezin(p); await verder(p); await p.locator('.rd-uitslag').waitFor();
   assert.equal(await p.locator('[data-anders]').count(), 0, 'de eerste keer geen vraag of er iets is veranderd');
   await p.getByRole('button', { name: 'Bewaar op dit apparaat' }).click();
@@ -122,13 +122,13 @@ test('vanaf een andere pagina: de situatie staat alvast ingevuld en blijft in de
   await toets(p, 'blok naar de Radar');
   await blok.locator('a.knop').click();
   await p.waitForURL('**/toeslagenradar/#**');
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   assert.equal(new URL(p.url()).search, '', 'niets in het deel dat naar de server gaat');
   assert.equal(await p.locator('[name=partner][value=nee]').isChecked(), true);
   assert.equal(await p.locator('[name=aantal][value="1"]').isChecked(), true);
   await p.close();
   const q = await open(await mobiel(), `${s.basis}/toeslagenradar/#partner=%3Cb%3E&kinderen=99&speelt=onzin`, fouten);
-  await q.waitForSelector('[data-voortgang]:not([hidden])');
+  await q.waitForSelector('[data-radar-vragen][data-klaar]');
   assert.equal(await q.locator('[name=partner]:checked, [name=aantal]:checked, [name=speelt]:checked').count(), 0, 'vreemde waarden doen niets');
   await q.close();
 });
@@ -142,14 +142,14 @@ test('snelle check op de startpagina: eerst de Radar, met je antwoorden mee', as
   assert.equal(await sc.locator('[data-sc-verder]').getAttribute('href'), '#check', 'precies uitrekenen kan nog steeds');
   await sc.locator('[data-sc-radar]').click();
   await p.waitForURL('**/toeslagenradar/');
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   assert.equal(await p.locator('[name=partner][value=ja]').isChecked(), true);
   await p.close();
 });
 
 test('vragen overslaan mag: geen bedrag, wel een uitslag', async () => {
   const p = await open(await mobiel(), `${s.basis}/toeslagenradar/`, fouten);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   for (let i = 0; i < 6; i++) await verder(p);
   const t = await tekst(p.locator('.rd-uitslag'));
   assert.doesNotMatch(t, /NaN|undefined|null|€ 0/);
@@ -165,7 +165,7 @@ test('de gewone check geeft je antwoorden door aan de Radar, alleen na een klik'
   assert.equal(await p.evaluate(() => sessionStorage.getItem('tb-radar-mee')), null);
   await knop.click();
   await p.waitForURL('**/toeslagenradar/');
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   assert.equal(await p.inputValue('#rd-inkomen'), '24000');
   assert.equal(await p.evaluate(() => sessionStorage.getItem('tb-radar-mee')), null, 'na het lezen gewist');
   await p.close();
@@ -184,7 +184,7 @@ test('de eerste vraag met de antwoorden staat meteen in beeld, op telefoon en la
   for (const [width, height] of [[390, 844], [1366, 768]]) {
     const ctx = await s.browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
     const p = await open(ctx, `${s.basis}/toeslagenradar/`, fouten);
-    await p.waitForSelector('[data-voortgang]:not([hidden])');
+    await p.waitForSelector('[data-radar-vragen][data-klaar]');
     const b = await p.locator('[name=partner][value=ja] + span').boundingBox();
     assert.ok(b.y + b.height <= height, `${width}×${height}: het tweede antwoord eindigt op ${Math.round(b.y + b.height)}`);
     assert.equal(await p.locator('main img[src*="/foto/"]').count() > 0, true, 'de foto staat nog op de pagina');
@@ -200,7 +200,7 @@ test('van de Snelcheck naar de Radar: wat je al zei, vraagt hij niet nog eens', 
   await sc.locator('input[name=huurt]').check();
   await sc.locator('[data-sc-radar]').click();
   await p.waitForURL('**/toeslagenradar/');
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   assert.match(await tekst(p.locator('[data-weet]')), /Dit weten we al: geen toeslagpartner, huurwoning, geen kinderen onder de 18/);
   assert.match(await tekst(p.locator('[data-voortgang]')), /Stap 1 van 5/, 'kinderen overgeslagen');
   assert.equal(await p.locator('[name=partner]').first().isVisible(), false);
@@ -239,7 +239,7 @@ test('van de Snelcheck naar de Radar: wat je al zei, vraagt hij niet nog eens', 
 
 test('terugknop van de browser, herladen en foute invoer kosten geen antwoorden', async () => {
   const p = await open(await mobiel(), `${s.basis}/toeslagenradar/`, fouten);
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   await kies(p, 'partner', 'nee'); await p.fill('#rd-leeftijd', '200'); await verder(p);
   assert.match(await tekst(p.locator('.rd-veld:has(#rd-leeftijd) [data-fout]')), /tussen 16 en 110/, 'de melding staat bij het veld');
   assert.match(await p.getAttribute('#rd-leeftijd', 'aria-describedby'), /rd-fout/);
@@ -253,7 +253,7 @@ test('terugknop van de browser, herladen en foute invoer kosten geen antwoorden'
   assert.equal(await p.inputValue('#rd-huur'), '1.050,50');
   await p.goForward();
   await p.reload();
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   assert.match(await tekst(p.locator('[data-voortgang]')), /Stap 3 van 6/);
   assert.equal(await p.inputValue('#rd-k1'), '7');
   await verder(p); await p.fill('#rd-inkomen', '2100');
@@ -283,7 +283,7 @@ test('van de Kansencheck naar de Radar, met je keuzes', async () => {
   await p.evaluate(() => scrollTo(0, 0)); // anders ligt de vaste kop over een knop en meet axe hem te klein
   await toets(p, 'kansencheck met keuzes');
   await p.locator('[data-kansen-uit] a.knop[href^="/toeslagenradar/"]').click();
-  await p.waitForSelector('[data-voortgang]:not([hidden])');
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
   assert.equal(await p.locator('[name=wonen][value=huur]').isChecked(), true);
   assert.equal(await p.locator('[name=speelt][value=energie]').isChecked(), true);
   await p.close();

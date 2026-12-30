@@ -717,6 +717,8 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .partner-opties a { font-weight: 600; }
 
 /* ── Helder: vraagbaak ── */
+/* Ruimte vrijhouden tot een hulpmiddel er staat: dan schuift niets weg terwijl je al leest (test/e2e/rustig.e2e.js) */
+.js :is([data-laden], .helder-groot:empty, .bm-app:empty) { min-height: 100vh; }
 .helder-blok { margin: 8px 0 32px; padding: 20px; border-radius: var(--radius); background: color-mix(in srgb, var(--merk-vast, #0b7a5e) 7%, var(--bg, #ffffff)); border: 1px solid var(--rand, #d8e0dd); }
 .helder-blok > h2:first-child { margin-top: 0; }
 .helder { display: grid; gap: 12px; }
