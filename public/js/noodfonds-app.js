@@ -1,11 +1,17 @@
 // Noodfonds Energie 2027: eerste indruk met de officiële grenzen
 import { noodfonds, noodfondsStatus } from './warmte.js';
 import { eur, getal, tel, meldFouten, naarKop } from './hulp-gedeeld.js';
+import { overzicht, vulUit } from './overzicht.js';
 
 const app = document.querySelector('[data-noodfonds]');
 if (app) {
   const form = app.querySelector('form');
   const uit = app.querySelector('[data-noodfonds-uit]');
+  const al = overzicht()?.antwoorden;
+  if (al && typeof al.inkomen === 'number') {
+    const mensen = 1 + (al.partner ? 1 : 0) + (al.medebewoners || 0);
+    vulUit(form, { volwassenen: Math.min(5, mensen), inkomen: al.medebewoners && !al.inkomenMedebewoners ? null : Math.round((al.inkomen + (al.inkomenMedebewoners || 0)) / 12) });
+  }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));

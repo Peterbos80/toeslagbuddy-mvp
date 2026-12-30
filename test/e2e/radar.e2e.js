@@ -225,11 +225,11 @@ test('van de Snelcheck naar de Radar: wat je al zei, vraagt hij niet nog eens', 
   await verder(p);
   const t = await tekst(p.locator('.rd-uitslag'));
   assert.match(t, /indicatie, geen toezegging/);
-  assert.match(t, /Dit weten we nog niet: je spaargeld en welke toeslagen je al krijgt/);
+  assert.match(t, /Dit weten we nog niet: je spaargeld, welke toeslagen je al krijgt en in welke gemeente je woont/);
   // Aanvullen: alleen de stappen waar iets mist, daarna meteen de uitslag
   await p.locator('[data-aanvul]').click();
   await kies(p, 'spaargeld', 'laag'); await verder(p);
-  await kies(p, 'krijgt', 'geen'); await verder(p);
+  await kies(p, 'krijgt', 'geen'); await p.fill('[data-stap="6"]:not([hidden]) [name=plaats]', '3511'); await verder(p);
   await p.locator('.rd-uitslag').waitFor();
   assert.equal(await p.locator('[data-aanvul]').count(), 0);
   // Door naar de losse rekenhulp: die staat klaar, en zegt hetzelfde

@@ -64,6 +64,11 @@ if (document.querySelector('[data-niet-gevonden]')) {
   if (naar) location.replace(naar);
 }
 
+// Eerder een uitslag gehad? Dan ben je op elke pagina met één tik terug bij je overzicht
+try {
+  if (document.documentElement.lang === 'nl' && !document.querySelector('[data-radar]') && (sessionStorage.getItem('tb-radar-bezig') || localStorage.getItem('toeslagbuddy-radar-v1'))) import('./overzicht.js').then((m) => m.zetBalk()).catch(() => {});
+} catch { /* opslag uit: dan is er ook geen overzicht */ }
+
 // Van Helder naar de ToeslagenRadar: antwoorden gaan mee na een klik, alleen op
 // dit apparaat (sessionStorage); de Radar wist ze zodra hij ze heeft gelezen.
 document.addEventListener('click', (e) => {

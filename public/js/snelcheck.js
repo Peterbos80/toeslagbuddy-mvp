@@ -1,7 +1,7 @@
 // Snelcheck "Kan ik recht hebben?" op de startpagina. Werkt live bij elke keuze;
 // Daarna gaat de ToeslagenRadar verder met je antwoorden; wie alleen de bedragen wil, springt
 // naar de rekenhulp op dezelfde pagina, die dan ook alvast is ingevuld.
-import { snelcheck } from './snelcheck-motor.js';
+import { snelcheck, KLASSEN } from './snelcheck-motor.js';
 import { teksten, paginaTaal } from './i18n.js';
 
 const T = teksten(paginaTaal()).site.snelcheck;
@@ -84,5 +84,17 @@ ${paginaTaal() === 'nl' ? `<p><a class="knop" href="${naar('/toeslagenradar/')}"
       location.href = '/toeslagenradar/';
     }
   });
+  // Heb je al een overzicht? Dan staan die antwoorden hier vast; anders zou een lege keuze ze wissen
   toon();
+  if (!widget && paginaTaal() === 'nl') import('./overzicht.js').then((m) => {
+    const al = m.overzicht()?.antwoorden;
+    if (!al || form.querySelector(':checked')) return;
+    const zet = (naam, w) => { const x = form.querySelector(`[name=${naam}][value="${w}"]`); if (x) x.checked = true; };
+    if (typeof al.partner === 'boolean') zet('partner', al.partner ? 'ja' : 'nee');
+    if (al.wonen === 'huur') zet('huurt', 'ja');
+    if (al.kinderen?.length || al.aantal) zet('kinderen', 'ja');
+    if (al.opvang) zet('opvang', 'ja');
+    if (typeof al.inkomen === 'number') zet('klasse', KLASSEN.findIndex(([van, tot], i) => al.inkomen >= van && (i === KLASSEN.length - 1 || al.inkomen < tot)));
+    toon();
+  }).catch(() => {});
 }

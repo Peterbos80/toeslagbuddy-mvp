@@ -1,7 +1,8 @@
 // Kansencheck: situatie aanvinken → persoonlijke lijst. Niets wordt bewaard of verstuurd.
 import { kansenVoor } from './kansen.js';
 import { esc, tel, kopieer } from './hulp-gedeeld.js';
-import { kansenNaarRadar } from './radar-route.js';
+import { kansenNaarRadar, kansenUit } from './radar-route.js';
+import { overzicht } from './overzicht.js';
 
 const app = document.querySelector('[data-kansen]');
 if (app) {
@@ -26,7 +27,9 @@ if (app) {
   }
   chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); toon(); }));
   // Vanaf een andere pagina: /kansen/#huur,laag
-  const vooraf = location.hash.slice(1).replace(/%2C/gi, ',').split(',');
+  // Anders beginnen we met wat je eerder al invulde
+  const al = overzicht();
+  const vooraf = location.hash.length > 1 ? location.hash.slice(1).replace(/%2C/gi, ',').split(',') : al ? kansenUit(al.antwoorden) : [];
   chips.filter((c) => vooraf.includes(c.dataset.situatie)).forEach((c) => c.setAttribute('aria-pressed', 'true'));
   toon();
 }

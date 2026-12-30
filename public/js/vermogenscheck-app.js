@@ -2,6 +2,7 @@
 // onder de grens? Alles blijft in de browser; we tellen alleen dat er is gerekend.
 import { vermogenscheck } from './vermogenscheck.js';
 import { googleAgendaUrl } from './buddy.js';
+import { overzicht } from './overzicht.js';
 
 const app = document.querySelector('[data-vermogenscheck]');
 const euro = (x) => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(x);
@@ -10,6 +11,7 @@ const NAAM = { zorgtoeslag: 'Zorgtoeslag', huurtoeslag: 'Huurtoeslag', kindgebon
 if (app) {
   const form = app.querySelector('form');
   const uit = app.querySelector('[data-vc-uitkomst]');
+  if (overzicht()?.antwoorden.partner === true) form.elements.partner.value = 'ja'; // dat weten we al
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));

@@ -12,7 +12,7 @@ database, nooit in deze openbare repository. Bewaakt door `test/meetplan.test.js
 | 5. Hoeveel beginnen met BriefBuddy? | `briefbuddy-stap-begonnen`, `briefbuddy-foto-…` | `brief-uitleggen.js` |
 | 6. Hoeveel brieven zijn uitgelegd of gemaakt? | `briefbuddy-<afzender>-<soort>`, `brief-gemaakt` | `brief-uitleggen.js`, `brief-maken.js` |
 | 7. Wordt Mijn Buddy gebruikt? | `buddy-begonnen`, `buddy-afgevinkt`, `buddy-agenda` | `mijn-buddy.js` |
-| 8. Komen mensen terug? | `buddy-terug`, `radar-terug`: alleen dat er al iets bewaard stond, niet wie | `mijn-buddy.js`, `radar-app.js` |
+| 8. Komen mensen terug? | `buddy-terug`, `radar-terug`: alleen dat er al iets bewaard stond, niet wie. `radar-aangevuld`: iemand zette een andere check in het overzicht | `mijn-buddy.js`, `radar-app.js` |
 | 9. Welke bespaarmogelijkheden werken? | `vergelijker-…`, `partner-…` | `site.js` |
 | 10. Hoeveel organisaties melden zich? | `formulier-<soort>`, `code-gekopieerd`, `plugin-gedownload` | `formulier.js`, `site.js` |
 

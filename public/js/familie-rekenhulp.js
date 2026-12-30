@@ -7,6 +7,7 @@ import { lageBijdrage, hogeBijdrage } from './wlz.js';
 import { erfbelasting, overzicht, RELATIES } from './erfbelasting.js';
 import { aftrek } from './zorgkosten.js';
 import { vergelijk } from './zonnepanelen.js';
+import { overzicht as mijnOverzicht, vulUit, jaNee } from './overzicht.js';
 
 const data = leesJson('familie-regels', { regels: {}, bronnen: {} });
 const R = data.regels;
@@ -147,6 +148,8 @@ document.querySelectorAll('[data-rekenhulp]').forEach((blok) => {
     form.querySelectorAll('[data-toon]').forEach((d) => (d.hidden = !gekozen.has(d.dataset.toon)));
   };
   form.addEventListener('change', schakel);
+  const al = soort === 'zorgkosten' ? mijnOverzicht()?.antwoorden : null; // de andere hulpen gaan vaak over je ouders
+  if (al) vulUit(form, { partner: jaNee(al.partner), aow: al.leeftijd === null ? null : jaNee(al.leeftijd >= 67) });
   schakel();
 
   form.addEventListener('submit', (e) => {

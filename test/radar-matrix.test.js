@@ -198,10 +198,11 @@ test('elke uitslag zegt waarom, wat er mist, waar je aanvraagt en wanneer je opn
 
 test('onvolledig ingevuld: de Radar zegt wat er mist en waar je het invult', () => {
   const ids = (a) => radar(a, { nu: NU, jaar: JAAR }).ontbreekt.map((x) => x.id);
-  assert.deepEqual(ids({}), ['partner', 'leeftijd', 'wonen', 'aantal', 'inkomen', 'spaargeld', 'krijgt']);
-  assert.deepEqual(ids(alleen(20000, { wonen: 'koop' })), []);
-  assert.deepEqual(ids(alleen(20000, { ...huur(null), medebewoners: 1 })), ['huur', 'mede']);
-  assert.deepEqual(ids(alleen(20000, { wonen: 'koop', kinderen: [8, 5], geschat: [0], opvang: true })), ['leeftijden', 'opvang']);
+  assert.deepEqual(ids({}), ['partner', 'leeftijd', 'wonen', 'aantal', 'inkomen', 'spaargeld', 'krijgt', 'plaats']);
+  assert.deepEqual(ids(alleen(20000, { wonen: 'koop' })), ['plaats']);
+  assert.deepEqual(ids(alleen(20000, { wonen: 'koop', gemeente: 'Utrecht' })), [], 'alles ingevuld: het overzicht is compleet');
+  assert.deepEqual(ids(alleen(20000, { ...huur(null), medebewoners: 1 })), ['huur', 'mede', 'plaats']);
+  assert.deepEqual(ids(alleen(20000, { wonen: 'koop', kinderen: [8, 5], geschat: [0], opvang: true })), ['leeftijden', 'opvang', 'plaats']);
   const u = radar(alleen(20000, { wonen: 'koop', kinderen: [8], geschat: [0] }), { nu: NU, jaar: JAAR });
   assert.ok(u.aannames.some((t) => /rekenen met 8 jaar/.test(t)), 'een geschatte leeftijd staat erbij');
   assert.ok(van(u, 'kinderbijslag').noot.includes('2026'), 'kinderbijslag 2027 is nog niet bekend: dat staat erbij');

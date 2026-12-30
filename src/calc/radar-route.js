@@ -122,3 +122,51 @@ export function kansenNaarRadar(gekozen) {
   const t = h.toString().replace(/%2C/g, ',');
   return `/toeslagenradar/${t ? `#${t}` : ''}`;
 }
+
+/** Welke vragen zijn al beantwoord? Leeg is leeg: wat we niet weten, blijft een vraag. */
+export function weetUit(a) {
+  const n = a.kinderen?.length || a.aantal || 0;
+  const heeft = { partner: a.partner !== null, leeftijd: a.leeftijd !== null, wonen: !!a.wonen, huur: a.wonen ? a.wonen !== 'huur' || a.kaleHuur !== null : false, mede: !!a.wonen && a.wonen !== 'huur',
+    aantal: n > 0 || a.aantal === 0, leeftijden: a.aantal === 0 || (a.kinderen?.length > 0 && !a.geschat?.length), opvang: a.opvang !== null || a.aantal === 0, inkomen: a.inkomen !== null, spaargeld: !!a.spaargeld, krijgt: Array.isArray(a.krijgt), plaats: !!a.gemeente };
+  return VRAGEN.filter((v) => heeft[v]);
+}
+
+/** Nieuwe antwoorden aanvullen op wat er al stond. Wat een check niet vroeg, wist nooit iets uit je overzicht. */
+export function vulAan(oud, nieuw) {
+  const weet = new Set(nieuw.weet || []);
+  const uit = { ...oud };
+  for (const k of ['partner', 'leeftijd', 'wonen', 'kaleHuur', 'inkomenMedebewoners', 'opvang', 'opvangUren', 'inkomen', 'spaargeld', 'gemeente']) if (nieuw[k] !== null && nieuw[k] !== undefined) uit[k] = nieuw[k];
+  if (nieuw.aangepast) uit.aangepast = true;
+  if (weet.has('mede')) { uit.medebewoners = nieuw.medebewoners || 0; uit.inkomenMedebewoners = uit.medebewoners ? nieuw.inkomenMedebewoners ?? oud.inkomenMedebewoners ?? null : null; }
+  const had = oud.kinderen?.length || oud.aantal || 0;
+  if (nieuw.kinderen?.length) { uit.kinderen = nieuw.kinderen; uit.aantal = null; uit.geschat = nieuw.geschat || []; } else if (nieuw.aantal !== null && nieuw.aantal !== undefined && nieuw.aantal !== had) {
+    // Alleen het aantal is anders: de leeftijden die we al hadden, houden we
+    uit.kinderen = (oud.kinderen || []).slice(0, nieuw.aantal); uit.geschat = (oud.geschat || []).filter((i) => i < nieuw.aantal);
+    while (uit.kinderen.length < nieuw.aantal) { uit.geschat.push(uit.kinderen.length); uit.kinderen.push(8); }
+    uit.aantal = nieuw.aantal ? null : 0;
+    if (!nieuw.aantal) { uit.opvang = null; uit.opvangUren = null; }
+  }
+  uit.speelt = [...new Set([...(oud.speelt || []), ...(nieuw.speelt || [])])];
+  if (Array.isArray(nieuw.krijgt)) uit.krijgt = nieuw.krijgt;
+  return uit;
+}
+
+/** Wat een andere pagina achter # meegeeft: /toeslagenradar/#gemeente=Zwolle&speelt=energie&partner=nee&kinderen=1 */
+export function uitHash(hash) {
+  const h = new URLSearchParams(String(hash || '').replace(/^#/, ''));
+  if (!['gemeente', 'speelt', 'wonen', 'partner', 'kinderen', 'opvang'].some((k) => h.get(k))) return null;
+  const jn = (x) => (x === 'ja' ? true : x === 'nee' ? false : null);
+  const aantal = /^\d$/.test(h.get('kinderen') || '') ? Number(h.get('kinderen')) : null;
+  return { partner: jn(h.get('partner')), wonen: ['huur', 'kamer', 'koop', 'anders'].includes(h.get('wonen')) ? h.get('wonen') : null, aantal, opvang: jn(h.get('opvang')), speelt: (h.get('speelt') || '').split(',').filter(Boolean), gemeente: (h.get('gemeente') || '').slice(0, 40) || null, weet: [] };
+}
+
+const ID_VAN = Object.fromEntries(Object.entries(CALC).map(([id, calc]) => [calc, id]));
+/** Een rekenhulp die je los opent: dezelfde velden, ingevuld met je overzicht. */
+export const veldenVoor = (calc, a) => (ID_VAN[calc] ? naarRekenhulp(ID_VAN[calc], a)?.[1] || null : null);
+
+/** Van je overzicht naar de knoppen van de Kansencheck. */
+export function kansenUit(a) {
+  const n = a.kinderen?.length || a.aantal || 0;
+  return [(a.wonen === 'huur' || a.wonen === 'kamer') && 'huur', a.wonen === 'koop' && 'koop', (a.speelt?.includes('uitkering') || a.speelt?.includes('lang')) && 'laag', n > 0 && 'kinderen', a.opvang === true && 'opvang', a.leeftijd >= 67 && 'aow',
+    ...(a.speelt || []).filter((x) => !['uitkering', 'lang'].includes(x))].filter(Boolean);
+}
