@@ -81,3 +81,13 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 | Codecontrole in npm test, ongebruikte code weg, pglite 0.6.4 | Fouten in imports vallen op vóór publicatie | scripts/lint.js, test/lint.test.js, package.json, package-lock.json | fb6b9a8 |
 | Ongebruikte stijl weg | Hoorde bij een functie die nergens werd gebruikt | src/site/css/familie.css | 912d6bd |
 
+## Toegankelijkheid en bediening op de telefoon (doel WCAG 2.2 AA, geen claim van volledige conformiteit)
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Menu op de telefoon schuift, sluit met Escape en gaat dicht als je verder gaat | De onderste helft van het menu was niet te bereiken | src/site/ontwerp.css, public/js/site.js | 46887e9 |
+| De knop van Helder wijkt uit als smal lipje aan de rand | Hij lag over vragen, velden en antwoorden | public/js/site.js, src/site/ontwerp.css | 46887e9 |
+| Focus overal zichtbaar, "Naar de inhoud" boven de kop, focus na fout en na sluiten op de juiste plek | Wie zonder muis werkt, raakte de plek kwijt | src/site/ontwerp.css, src/site/styles.css, public/js/chat.js, public/js/brief-uitleggen.js | 46887e9 |
+| Keuzes zichtbaar bij hoog contrast, geen vloeiend scrollen bij minder beweging, raakvlakken van 44 px | Instellingen van het apparaat werden niet overal gevolgd | src/site/ontwerp.css, public/js/app.js, public/js/helder.js, public/js/gids-ui.js | 46887e9 |
+| Kopniveaus lopen door tot in de uitslag | Een schermlezer sprong van h1 naar h3 | build.js, src/site/hulpmiddelen.js, public/js/radar-app.js | 09ac914 |
+

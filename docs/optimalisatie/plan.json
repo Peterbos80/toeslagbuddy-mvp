@@ -302,8 +302,8 @@
    "risico": "laag",
    "acceptatie": "Regels voor titel, omschrijving, h1, canonical, taal, sitemap en links worden bij elke publicatie getest",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 6"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-09",
@@ -331,9 +331,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Hoofdroutes zijn zonder muis te doen; wat niet met echte hulpmiddelen is getest, staat erbij",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/e2e/toegankelijk.e2e.js",
+   "status": "TESTING",
+   "reden": "Gebouwd en getest op de hoofdroutes (zie TOE-punten). Schermlezers en Safari op echte toestellen zijn niet getest"
   },
   {
    "id": "PLAN-11",
