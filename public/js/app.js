@@ -124,12 +124,17 @@ function deelBlok() {
 <button type="button" class="knop-licht" data-spiek>${T.spiekbriefje}</button></div>`;
 }
 
+// Je overzicht uit de Radar, als je dat al hebt. Los geladen: de Engelse pagina's hebben dit niet nodig.
+let mijn = null;
+const mijnKlaar = TAAL === 'nl' ? import('./overzicht.js').then((m) => { mijn = m.voorRekenhulp(); }).catch(() => {}) : Promise.resolve();
+
 // Na één toeslag of de hele check: verder zoeken in de ToeslagenRadar, met de
 // antwoorden van zojuist. Die gaan via sessionStorage mee (alleen dit apparaat,
 // alleen na een klik) en worden gewist zodra de Radar ze heeft gelezen.
 const NAAR_RADAR = ['zorgtoeslag', 'huurtoeslag', 'kindgebondenBudget', 'kinderopvangtoeslag', 'kinderbijslag', 'alles'];
 function radarBlok(calc) {
   if (TAAL !== 'nl' || !NAAR_RADAR.includes(calc)) return '';
+  if (mijn) return mijn.blok;
   return `<section class="naar-radar" aria-labelledby="nr-kop"><h3 id="nr-kop">Er kan nog meer bij je passen</h3>
 <p>De ToeslagenRadar gaat verder met wat je net invulde. Hij zoekt ook je andere toeslagen, hulp bij je energierekening en geld van je gemeente.</p>
 <p><a class="knop" href="/toeslagenradar/" data-naar-radar>Zoek verder in de Radar</a></p></section>`;
@@ -667,7 +672,7 @@ document.querySelectorAll('form[data-calc]').forEach((form) => {
       opgeslagen = null;
     }
     // Twee rondes: velden die pas verschijnen na een keuze (bijv. leeftijd per kind)
-    if (Array.isArray(opgeslagen)) {
+    const vulIn = (opgeslagen) => {
       for (let ronde = 0; ronde < 2; ronde++) {
         for (const [naam, waarde] of opgeslagen) {
           for (const el of form.querySelectorAll(`[name="${CSS.escape(naam)}"]`)) {
@@ -678,6 +683,14 @@ document.querySelectorAll('form[data-calc]').forEach((form) => {
           }
         }
       }
+    };
+    if (Array.isArray(opgeslagen)) vulIn(opgeslagen);
+    else if (TAAL === 'nl') {
+      // Los geopend, maar je vulde eerder al iets in: dan staat dat hier klaar
+      mijnKlaar.then(async () => {
+        const velden = await mijn?.velden(form.dataset.calc);
+        if (velden?.length && !sessionStorage.getItem(sleutel)) { vulIn(velden); mijn.meld(form); }
+      }).catch(() => {});
     }
   }
   form.addEventListener('input', bewaar);

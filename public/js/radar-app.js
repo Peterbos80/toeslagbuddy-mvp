@@ -7,9 +7,10 @@ import { postcodes, lokaal, feiten } from './gemeente-data.js';
 import { ics } from './buddy.js';
 import { download } from './dom.js';
 import { esc, eur, getal, tel, kopieer } from './hulp-gedeeld.js';
-import { VRAGEN, weetAl, naarRekenhulp } from './radar-route.js';
+import { VRAGEN, weetAl, naarRekenhulp, vulAan, weetUit, uitHash } from './radar-route.js';
 import { KLASSEN } from './snelcheck-motor.js';
 import { meekijkBlok } from './meekijken.js';
+import { GEMEENTE } from './overzicht.js';
 
 const SLEUTEL = 'toeslagbuddy-radar-v1';
 const BEZIG = 'tb-radar-bezig'; // alleen dit tabblad: per ongeluk weg of herladen kost geen werk
@@ -46,6 +47,7 @@ if (app) {
   let uitslag = null;
   let kort = null; // na 'Is er iets veranderd?': alleen deze stappen nog, dan meteen de uitslag
   let aanvullen = false; // kort, maar dan om iets in te vullen wat nog ontbrak
+  let bij = null; // vanaf welke regel je iets invulde: daar kom je weer terug
   let weet = new Set(); // vragen die we overslaan, omdat je het antwoord net al gaf
   let klasse = null; // inkomensgroep uit de Snelcheck
   let aangepast = false; // aangepaste woning, aangevinkt bij de huurtoeslaghulp
@@ -151,7 +153,7 @@ if (app) {
 
   // Wat staat er nu in? Bewaard in dit tabblad, dus ook na de terugknop of per ongeluk herladen.
   function onthoud(waar = stap) {
-    try { sessionStorage.setItem(BEZIG, JSON.stringify({ waar, antwoorden: { ...antwoorden(), kinderen: alle('[data-leeftijden] input').map((x) => x.value) }, periode: radio('periode'), inkomen: form.elements.inkomen.value, plaats: form.elements.plaats.value, weet: [...weet], klasse, gedaan })); } catch { /* opslag uit */ }
+    try { sessionStorage.setItem(BEZIG, JSON.stringify({ waar, antwoorden: { ...antwoorden(), kinderen: alle('[data-leeftijden] input').map((x) => x.value) }, periode: radio('periode'), inkomen: form.elements.inkomen.value, plaats: form.elements.plaats.value, weet: [...weet], klasse, gedaan, ...(waar === 'uit' && uitslag ? { n: uitslag.items.filter((x) => x.soort !== 'let-op').length, perMaand: uitslag.totaal.perMaand } : {}) })); } catch { /* opslag uit */ }
   }
   // Elke stap is een plek in de browsergeschiedenis: de terugknop gaat één stap terug, niet van de pagina af
   const plek = (waar, nieuw) => { const i = history.state?.i || 0; history[nieuw ? 'pushState' : 'replaceState']({ rd: waar, i: nieuw ? i + 1 : i }, ''); };
@@ -170,8 +172,11 @@ if (app) {
     $('[data-nu]').textContent = lijst.indexOf(stap) + 1 || stap;
     $('[data-van]').textContent = lijst.length || N;
     $('.rd-balk i').style.width = `${Math.round(((lijst.indexOf(stap) + 1) / (lijst.length || N)) * 100)}%`;
-    $('[data-terug]').hidden = !vorigeStap(stap) || !!kort;
-    $('[data-verder]').textContent = (!kort && !volgende(stap)) || kort?.length === 0 ? 'Bekijk mijn uitslag' : 'Volgende';
+    $('[data-terug]').hidden = !kort && !vorigeStap(stap);
+    const h = stappen[stap - 1].querySelector('h3');
+    h.dataset.kop ||= h.textContent;
+    h.textContent = aanvullen ? 'Vul je overzicht aan' : h.dataset.kop;
+    $('[data-verder]').textContent = (!kort && !volgende(stap)) || kort?.length === 0 ? aanvullen ? 'Zet in mijn overzicht' : 'Bekijk mijn uitslag' : 'Volgende';
     vragen.classList.toggle('is-begin', stap === lijst[0]);
     vragen.dataset.klaar = ''; // vanaf nu regelt dit script welke vraag je ziet
     fout('');
@@ -207,10 +212,14 @@ if (app) {
   function knoppen(x, hoofd) {
     const klaar = !!x.aanvraag && x.zeker === 'uitgerekend' && !x.krijgt;
     const eerst = hoofd ? 'knop' : 'knop-licht';
-    const eigen = `<a class="${klaar ? 'rd-link' : eerst}" href="${x.url}" data-verder-id="${x.id}">${klaar ? 'Reken het precies na' : esc(x.knop)}</a>`;
+    // Mist er maar één antwoord? Dan vraag je dat hier, en niet op een andere pagina
+    const [mist, vraag] = x.thema ? ['plaats', 'Vul je gemeente in'] : HIER[x.id] || [];
+    const hier = uitslag.ontbreekt.some((o) => o.id === mist) ? `<button type="button" class="${eerst}" data-hier="${mist}" data-bij="${x.id}">${vraag}</button> ` : '';
+    const eigen = `${hier}<a class="${klaar || hier ? 'rd-link' : eerst}" href="${x.url}" data-verder-id="${x.id}">${klaar ? 'Reken het precies na' : esc(x.knop)}</a>`;
     const ambt = x.aanvraag ? `<a class="${klaar ? eerst : 'rd-link'}" href="${x.aanvraag[1]}" rel="noopener" target="_blank" data-aanvraag-id="${x.id}">${esc(x.aanvraag[0])}<span class="skip"> (opent in nieuw tabblad)</span></a>` : '';
     return `<p class="rd-acties">${klaar ? `${ambt} ${eigen}` : `${eigen} ${ambt}`}</p>`;
   }
+  const HIER = { zorgtoeslag: ['inkomen', 'Vul je inkomen in'], huurtoeslag: ['huur', 'Vul je huur in'], kgb: ['inkomen', 'Vul je inkomen in'], opvang: ['opvang', 'Vul je opvanguren in'] };
   const mits = (x) => (['uitgerekend', 'kans'].includes(x.zeker) ? 'Voorwaarde' : 'Dit weten we nog niet');
   const vink = (x) => `<label class="rd-klaar"><input type="checkbox" data-gedaan="${x.id}"${gedaan.includes(x.id) ? ' checked' : ''}> Geregeld</label>`;
 
@@ -239,16 +248,16 @@ ${knoppen(x)}</div></details>${x.soort === 'let-op' ? '' : vink(x)}</li>`;
     const onder = u.gemist.perMaand ? `Dat is het deel dat je nu niet krijgt. Alles samen is ongeveer ${eur(u.totaal.perMaand)} per maand aan toeslagen${u.items.some((x) => x.id === 'kinderbijslag') ? ' en kinderbijslag' : ''}.` : u.totaal.perMaand ? (open ? 'Dat is alles wat we konden uitrekenen. Van deze toeslagen mis je er geen.' : 'Dat is alles wat we konden uitrekenen, met de officiële bedragen.') : 'Verandert je inkomen, je huur of je gezin? Doe de check dan opnieuw.';
     vragen.hidden = true;
     uit.innerHTML = `<div class="rd-uitslag">
-${welkom ? `<div class="rd-welkom"><p>${welkom.nu ? '<strong>Je uitslag is bijgewerkt.</strong>' : `<strong>Welkom terug.</strong> Je vorige check was op ${datumNl(welkom.datum)}.`}${welkom.v?.jaar ? ` We rekenen nu met de bedragen van ${welkom.v.jaar}.` : ''}${welkom.v && Math.abs(welkom.v.perMaand) >= 1 ? ` Het totaal is ${eur(Math.abs(welkom.v.perMaand))} per maand ${welkom.v.perMaand > 0 ? 'hoger' : 'lager'} dan ${welkom.nu ? 'eerst' : 'toen'}.` : welkom.nu ? ' Het bedrag blijft gelijk.' : ''}${welkom.v?.nieuw.length ? ` Nieuw in je lijst: ${welkom.v.nieuw.slice(0, 3).map(esc).join(', ')}${welkom.v.nieuw.length > 3 ? ` en nog ${welkom.v.nieuw.length - 3}` : ''}.` : ''}</p>${welkom.nu ? '<p>Krijg je al toeslag? Geef de verandering dan binnen 4 weken door in <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen<span class="skip"> (opent in nieuw tabblad)</span></a>. Zo hoef je later niets terug te betalen.</p>' : ''}
+${welkom ? `<div class="rd-welkom"><p>${welkom.nu ? '<strong>Je uitslag is bijgewerkt.</strong>' : `<strong>Welkom terug.</strong> Je vorige check was op ${datumNl(welkom.datum)}.`}${welkom.v?.jaar ? ` We rekenen nu met de bedragen van ${welkom.v.jaar}.` : ''}${welkom.v && Math.abs(welkom.v.perMaand) >= 1 ? ` Het totaal is ${eur(Math.abs(welkom.v.perMaand))} per maand ${welkom.v.perMaand > 0 ? 'hoger' : 'lager'} dan ${welkom.nu ? 'eerst' : 'toen'}.` : welkom.nu ? ' Het bedrag blijft gelijk.' : ''}${welkom.v?.nieuw.length ? ` Nieuw in je lijst: ${welkom.v.nieuw.slice(0, 3).map(esc).join(', ')}${welkom.v.nieuw.length > 3 ? ` en nog ${welkom.v.nieuw.length - 3}` : ''}.` : ''}</p>${welkom.nu && !(welkom.erbij && Math.abs(welkom.v?.perMaand || 0) < 1) ? '<p>Krijg je al toeslag? Geef de verandering dan binnen 4 weken door in <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen<span class="skip"> (opent in nieuw tabblad)</span></a>. Zo hoef je later niets terug te betalen.</p>' : ''}
 <p id="rd-anders">${welkom.nu ? 'Is er nog iets veranderd?' : 'Is er iets veranderd?'} Pas alleen dat aan:</p><p class="rd-anders" role="group" aria-labelledby="rd-anders">${Object.entries(ANDERS).map(([k, [t]]) => `<button type="button" class="knop-licht" data-anders="${k}">${t}</button>`).join(' ')}</p></div>` : ''}
 <div class="rd-kop"><div><h3 class="rd-som" tabindex="-1" data-kop>${kop}</h3><p>${onder}</p>
 <p><strong>Dit is een indicatie, geen toezegging.</strong> De instantie die het geld uitkeert, beslist.</p>
 ${u.opvang ? `<p>Daarnaast ongeveer ${eur(u.opvang.perMaand)} per maand kinderopvangtoeslag. Dat geld is voor je opvangkosten.</p>` : ''}
 <p class="rd-tel">${Object.keys(ZEKERHEID).map((z) => [z, erbij.filter((x) => x.zeker === z).length]).filter(([, c]) => c).map(([z, c]) => `<span>${merk(z)} ${c}</span>`).join('')}</p>
-<p class="rd-acties"><button type="button" class="knop-licht" data-wijzig>Antwoorden aanpassen</button>${bewaard ? '' : ' <button type="button" class="rd-link" data-opnieuw>Begin opnieuw</button>'}</p></div>
+<p class="rd-acties">${bewaard ? '' : '<button type="button" class="knop" data-bewaar-boven>Bewaar mijn overzicht</button> '}<button type="button" class="knop-licht" data-wijzig>Antwoorden aanpassen</button>${bewaard ? '' : ' <button type="button" class="rd-link" data-opnieuw>Begin opnieuw</button>'}</p></div>
 <div aria-hidden="true">${$('.rd-rechts svg').outerHTML}</div></div>
 ${u.klopt.length ? `<div class="rd-welkom"><p><strong>Let op: je krijgt nu ${esc(opsom(u.klopt.map((x) => x.naam.toLowerCase())))}, maar dat past niet bij wat je invulde.</strong> ${esc([...new Set(u.klopt.map((x) => x.reden))].join(' '))} Controleer je gegevens in <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen<span class="skip"> (opent in nieuw tabblad)</span></a>. Zo voorkom je dat je later moet terugbetalen.</p></div>` : ''}
-${u.ontbreekt.length ? `<div class="rd-mist"><p><strong>Dit weten we nog niet:</strong> ${esc(opsom(u.ontbreekt.map((x) => x.tekst)))}. Vul het aan, dan klopt je lijst beter.</p><button type="button" class="knop-licht" data-aanvul>Vul aan</button></div>` : ''}
+${u.ontbreekt.length ? `<div class="rd-mist"><p><strong>Dit weten we nog niet:</strong> ${esc(opsom(u.ontbreekt.map((x) => x.tekst)))}. Vul het aan, dan klopt je lijst beter.</p><button type="button" class="knop-licht" data-aanvul>Vul aan</button></div>` : '<p class="rd-compleet"><strong>Je overzicht is compleet.</strong> Wat je op andere pagina’s invult, komt er vanzelf bij.</p>'}
 ${u.eerst.length ? `<h3>Doe dit eerst</h3><ol class="rd-eerste">${u.eerst.map(eersteKaart).join('')}</ol>` : ''}
 ${groep('Geld erbij', 'Klik op een regel voor de stappen en de papieren.', erbij)}
 ${u.antwoorden.gemeente && u.themas.length ? `<div class="rd-gemeente"><h3>Vraag het in één keer aan gemeente ${esc(u.antwoorden.gemeente)}</h3><p>Deze vraag past bij jouw uitslag. Kopieer hem en stuur hem via het contactformulier van je gemeente.</p><details><summary>Bekijk de tekst</summary><pre>${esc(vraagAanGemeente(u.antwoorden.gemeente, u.themas))}</pre></details><p class="rd-acties"><button type="button" class="knop-licht" data-brief>Kopieer de vraag</button> <a class="rd-link" href="/regelingen-gemeente/">Alle regels van je gemeente</a></p></div>` : ''}
@@ -305,9 +314,10 @@ ${meekijkBlok()}
     een('start-radar');
     if (kort) {
       if (kort.length) { naar(kort.shift()); return; }
+      if (!(await zoekGemeente())) return; // ook hier: je gemeente kan net zijn ingevuld
       const v = uitslag && { ids: uitslag.items.map((x) => x.id), perMaand: uitslag.totaal.perMaand, jaar: uitslag.jaar };
       kort = null;
-      if (aanvullen) { aanvullen = false; toonUitslag({ stil: true }); if (bewaard) slaOp(); return; }
+      if (aanvullen) { aanvullen = false; allesOpen(); toonUitslag({ stil: true }); if (bewaard) slaOp(); terugBij(); return; }
       een('radar-hercheck');
       toonUitslag({ welkom: { nu: true, v: verschil(v, radar(antwoorden(), { lokaal: lok, feiten: bedragen })) } });
       if (bewaard) slaOp();
@@ -319,7 +329,33 @@ ${meekijkBlok()}
     toonUitslag({ nieuw: true });
     if (bewaard) slaOp();
   });
-  $('[data-terug]').addEventListener('click', () => { if (history.state?.i > 0) history.back(); else naar(vorigeStap(stap) || 1, true, false); });
+  // Terug bij de regel waar je op klikte, met het nieuwe antwoord erin
+  function terugBij() {
+    const rij = bij && uit.querySelector(`[data-rij="${bij}"]`);
+    bij = null;
+    if (!rij) return;
+    rij.querySelector('details').open = true;
+    rij.querySelector('summary').focus({ preventScroll: true });
+    rij.scrollIntoView({ block: 'center' });
+  }
+  async function terugZonder() {
+    if (!(await zoekGemeente())) { gemeente = uitslag.antwoorden.gemeente; form.elements.plaats.value = gemeente || ''; $('[data-plaats-fout]').hidden = true; }
+    kort = null; aanvullen = false; allesOpen();
+    toonUitslag({ stil: true });
+    terugBij();
+  }
+  /** Alleen de vragen die nog missen, zonder de antwoorden die we al hebben. */
+  function vulHierAan(ids) {
+    const open = new Set(ids);
+    if (open.has('wonen')) open.add('huur').add('mede');
+    if (open.has('aantal')) open.add('leeftijden').add('opvang');
+    kort = [...new Set(uitslag.ontbreekt.filter((x) => ids.includes(x.id)).map((x) => x.stap))];
+    aanvullen = true;
+    weet = new Set(VRAGEN.filter((x) => !open.has(x)));
+    uit.innerHTML = ''; vragen.hidden = false;
+    naar(kort.shift());
+  }
+  $('[data-terug]').addEventListener('click', () => { if (kort) { terugZonder(); return; } if (history.state?.i > 0) history.back(); else naar(vorigeStap(stap) || 1, true, false); });
   addEventListener('popstate', (e) => {
     const waar = e.state?.rd;
     if (!waar) return;
@@ -347,9 +383,16 @@ ${meekijkBlok()}
     if (l) { een(l.dataset.verderId ? `radar-verder-${l.dataset.verderId}` : `radar-aanvraag-${l.dataset.aanvraagId}`); return; }
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.matches('[data-hier]')) { bij = b.dataset.bij; vulHierAan([b.dataset.hier]); return; }
+    if (b.matches('[data-bewaar-boven]')) {
+      bewaard = slaOp();
+      if (bewaard) { een('radar-bewaard'); b.outerHTML = '<span class="rd-bewaard" role="status" tabindex="-1">Bewaard op dit apparaat</span>'; uit.querySelector('.rd-bewaard').focus(); }
+      bewaarVak(bewaard ? '' : 'Bewaren lukt niet. Misschien gebruik je een privévenster.');
+      if (!bewaard) uit.querySelector('[data-meld]').scrollIntoView({ block: 'center' });
+      return;
+    }
     if (b.matches('[data-anders]')) { kort = [...ANDERS[b.dataset.anders][1]]; aanvullen = false; allesOpen(); uit.innerHTML = ''; vragen.hidden = false; naar(kort.shift()); } else if (b.matches('[data-wijzig]')) { kort = null; allesOpen(); uit.innerHTML = ''; vragen.hidden = false; naar(1); } else if (b.matches('[data-aanvul]')) {
-      kort = [...new Set(uitslag.ontbreekt.map((x) => x.stap))];
-      aanvullen = true; allesOpen(); uit.innerHTML = ''; vragen.hidden = false; naar(kort.shift());
+      vulHierAan(uitslag.ontbreekt.map((x) => x.id));
     } else if (b.matches('[data-opnieuw]')) {
       try { sessionStorage.removeItem(BEZIG); } catch { /* opslag uit */ }
       history.replaceState(null, '', location.pathname);
@@ -357,12 +400,13 @@ ${meekijkBlok()}
       location.reload();
     } else if (b.matches('[data-bewaar]')) {
       bewaard = slaOp();
-      if (bewaard) een('radar-bewaard');
+      if (bewaard) { een('radar-bewaard'); uit.querySelector('[data-bewaar-boven]')?.remove(); }
       bewaarVak(bewaard ? 'Bewaard. Je lijst staat nu op dit apparaat.' : 'Bewaren lukt niet. Misschien gebruik je een privévenster.');
       uit.querySelector('[data-wis], [data-bewaar]').focus();
     } else if (b.matches('[data-wis]')) {
       try { localStorage.removeItem(SLEUTEL); } catch { /* opslag uit */ }
       bewaard = false;
+      uit.querySelector('.rd-bewaard')?.remove();
       bewaarVak('Je lijst is gewist.');
       uit.querySelector('[data-bewaar]').focus();
     } else if (b.matches('[data-agenda]')) {
@@ -400,6 +444,8 @@ ${meekijkBlok()}
   let bezig = null;
   try {
     mee = JSON.parse(sessionStorage.getItem('tb-radar-mee') || 'null'); sessionStorage.removeItem('tb-radar-mee');
+    const g = JSON.parse(sessionStorage.getItem(GEMEENTE) || 'null'); sessionStorage.removeItem(GEMEENTE);
+    if (typeof g === 'string') mee = { kinderen: [], weet: [], ...mee, gemeente: g };
     bezig = JSON.parse(sessionStorage.getItem(BEZIG) || 'null');
   } catch { /* opslag uit */ }
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -414,7 +460,33 @@ ${meekijkBlok()}
     gedaan = (Array.isArray(bezig.gedaan) ? bezig.gedaan : []).filter((x) => typeof x === 'string').slice(0, 60);
   }
   const laadGemeente = async (g) => { if (g) { try { [lok, bedragen] = await Promise.all([lokaal(), feiten().catch(() => null)]); } catch { /* dan zonder lokale regels */ } } };
-  if (mee) {
+  // Kom je van een andere check? Dan vullen we aan wat je al had. Had je al een uitslag, dan ga je daar meteen naar terug.
+  const had = bezig?.antwoorden ? { a: schoonAntwoorden({ ...bezig.antwoorden, kinderen: (bezig.antwoorden.kinderen || []).map((x) => getal(x) ?? 8) }), klaar: bezig.waar === 'uit', gedaan: bezig.gedaan, weet: bezig.weet } : vorige ? { a: vorige.antwoorden, klaar: true, gedaan: vorige.gedaan, weet: [] } : null;
+  const erbij = mee || (alEerder ? null : uitHash(location.hash));
+  if (erbij && had) {
+    const plaats = erbij.gemeente || '';
+    const samen = schoonAntwoorden(vulAan(had.a, { ...erbij, gemeente: null }));
+    vul(samen);
+    if (plaats) { form.elements.plaats.value = plaats; gemeente = null; }
+    gedaan = (Array.isArray(had.gedaan) ? had.gedaan : []).filter((x) => typeof x === 'string').slice(0, 60);
+    bewaard = !!vorige;
+    history.replaceState(history.state, '', location.pathname); // eenmaal overgenomen hoort het niet meer in het adres
+    een('radar-aangevuld');
+    if (had.klaar) { vragen.dataset.klaar = ''; vragen.hidden = true; uit.innerHTML = '<p role="status">We vullen je overzicht aan…</p>'; } else naar(1, false);
+    (async () => {
+      await laadGemeente(had.a.gemeente);
+      const oud = radar(had.a, { lokaal: lok, feiten: bedragen });
+      if (plaats && !((await zoekGemeente()) && gemeente)) { gemeente = had.a.gemeente; form.elements.plaats.value = had.a.gemeente || ''; $('[data-plaats-fout]').hidden = true; } // niet gevonden? Dan houden we wat er stond
+      if (had.klaar) {
+        toonUitslag({ welkom: { nu: true, erbij: true, v: verschil({ ids: oud.items.map((x) => x.id), perMaand: oud.totaal.perMaand, jaar: oud.jaar }, radar(antwoorden(), { lokaal: lok, feiten: bedragen })) }, stil: true });
+        if (bewaard) slaOp();
+        return;
+      }
+      weet = new Set([...(Array.isArray(had.weet) ? had.weet : []), ...(erbij.weet || []), ...weetUit(antwoorden())].filter((x) => VRAGEN.includes(x)));
+      const eerste = teDoen()[0];
+      if (eerste) naar(eerste, false); else toonUitslag({ stil: true });
+    })();
+  } else if (mee) {
     vul(schoonAntwoorden(mee));
     weet = new Set((Array.isArray(mee.weet) ? mee.weet : []).filter((x) => VRAGEN.includes(x)));
     klasse = KLASSEN[mee.klasse] ? mee.klasse : null;

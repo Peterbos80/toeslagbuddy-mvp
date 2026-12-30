@@ -169,7 +169,7 @@ ${tabel(['Onderdeel', 'Welke gegevens', 'Waarom (doel en grondslag)', 'Wie helpt
 <p>We gebruiken geen trackingcookies. Sommige onderdelen bewaren wel iets in de opslag van je browser (<code>localStorage</code>). Dat is nodig om die onderdelen te laten werken, dus we vragen er geen toestemming voor. Het blijft op je apparaat.</p>
 <ul>
 <li><strong>Toeslagbewaker:</strong> je bewaarde checks, alleen als je op ‘Bewaar’ klikt. Wissen kan met ‘Alles wissen’.</li>
-<li><strong>ToeslagenRadar:</strong> je antwoorden en wat je hebt afgevinkt, alleen als je op ‘Bewaar op dit apparaat’ klikt. Wissen kan met ‘Wis mijn lijst’. Ga je vanaf de rekenhulp of Helder door naar de Radar, dan nemen we je antwoorden mee tot de Radar opent.</li>
+<li><strong>ToeslagenRadar:</strong> je antwoorden en wat je hebt afgevinkt, alleen als je op ‘Bewaar op dit apparaat’ klikt. Wissen kan met ‘Wis mijn lijst’. Ga je vanaf de rekenhulp of Helder door naar de Radar, dan nemen we je antwoorden mee tot de Radar opent. Zolang je tabblad open is, vullen andere checks op deze site ze alvast voor je in. Zoek je ergens anders op de site je gemeente op, dan komt die in je overzicht. Dat gebeurt op je eigen apparaat; er gaat niets naar ons.</li>
 <li><strong>Mijn Buddy:</strong> wat je aanklikt en wat je hebt afgevinkt. Wissen kan met ‘Wis alles’. Met ‘Bewaar als bestand’ neem je het mee naar een ander apparaat.</li>
 <li><strong>BriefBuddy:</strong> de datum, het kenmerk en het bedrag uit je brief, zodat je ze niet opnieuw hoeft in te vullen. Dit verdwijnt als je het tabblad sluit.</li>
 <li><strong>Checklist na een overlijden:</strong> welke stappen je hebt afgevinkt.</li>

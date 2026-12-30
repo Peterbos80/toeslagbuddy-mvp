@@ -198,6 +198,7 @@ function watOntbreekt(a) {
   if (a.inkomen === null) mis('inkomen', 4, a.partner ? 'jullie inkomen' : 'je inkomen');
   if (a.spaargeld === null) mis('spaargeld', 4, 'je spaargeld');
   if (a.krijgt === null) mis('krijgt', 6, 'welke toeslagen je al krijgt');
+  if (!a.gemeente) mis('plaats', 6, 'in welke gemeente je woont');
   return l;
 }
 

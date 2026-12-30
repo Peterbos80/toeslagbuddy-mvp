@@ -1,7 +1,7 @@
 // Snelcheck "Kan ik recht hebben?" op de startpagina. Werkt live bij elke keuze;
 // Daarna gaat de ToeslagenRadar verder met je antwoorden; wie alleen de bedragen wil, springt
 // naar de rekenhulp op dezelfde pagina, die dan ook alvast is ingevuld.
-import { snelcheck } from './snelcheck-motor.js';
+import { snelcheck, KLASSEN } from './snelcheck-motor.js';
 import { teksten, paginaTaal } from './i18n.js';
 
 const T = teksten(paginaTaal()).site.snelcheck;
@@ -84,5 +84,7 @@ ${paginaTaal() === 'nl' ? `<p><a class="knop" href="${naar('/toeslagenradar/')}"
       location.href = '/toeslagenradar/';
     }
   });
+  // Heb je al een overzicht? Dan staan die antwoorden hier vast; anders zou een lege keuze ze wissen
   toon();
+  if (!widget && paginaTaal() === 'nl') import('./overzicht.js').then((m) => m.vulSnelcheck(form, KLASSEN) && toon()).catch(() => {});
 }

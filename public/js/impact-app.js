@@ -1,11 +1,14 @@
 // "Geldt dit voor mij?": hoger (of lager) inkomen of pensioen en je toeslagen
 import { impact, leeftijden } from './impact.js';
 import { eur, getal, tel, meldFouten, naarKop } from './hulp-gedeeld.js';
+import { overzicht, vulUit, jaNee } from './overzicht.js';
 
 const app = document.querySelector('[data-impact]');
 if (app) {
   const form = app.querySelector('form');
   const uit = app.querySelector('[data-impact-uit]');
+  const al = overzicht()?.antwoorden;
+  if (al) vulUit(form, { partner: jaNee(al.partner), aow: al.leeftijd >= 67 ? 'ja' : null, inkomen: al.inkomen, huur: al.wonen === 'huur' ? al.kaleHuur : null, kinderen: (al.kinderen || []).filter((x) => x !== null).join(', ') });
   if (location.hash === '#aow') form.elements.aow.value = 'ja';
   form.addEventListener('submit', (e) => {
     e.preventDefault();

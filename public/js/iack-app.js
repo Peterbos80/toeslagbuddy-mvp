@@ -1,6 +1,7 @@
 // Rekenhulp combinatiekorting (IACK) op /combinatiekorting-berekenen/. Alles blijft op dit apparaat.
 import { iack } from './iack.js';
 import { eur, esc, getal, tel, meldFouten, naarKop } from './hulp-gedeeld.js';
+import { overzicht, vulUit, jaNee } from './overzicht.js';
 
 const app = document.querySelector('[data-iack]');
 if (app) {
@@ -9,6 +10,12 @@ if (app) {
   const partner = app.querySelector('[data-partner]');
   const bij = () => { partner.hidden = form.elements.partner.value !== 'ja'; };
   form.addEventListener('change', bij);
+  const al = overzicht()?.antwoorden;
+  if (al) {
+    const jong = (al.kinderen || []).some((x) => x !== null && x < 12);
+    // Alleen zonder partner en zonder uitkering is het inkomen uit je overzicht ook jouw loon
+    vulUit(form, { kind: jong ? 'ja' : null, partner: jaNee(al.partner), inkomen: al.partner === false && !al.speelt?.includes('uitkering') && !(al.leeftijd >= 67) ? al.inkomen : null });
+  }
   bij();
   let geteld = false;
   form.addEventListener('input', () => { if (!geteld) { geteld = true; tel('start-iack', 'Combinatiekorting'); } });

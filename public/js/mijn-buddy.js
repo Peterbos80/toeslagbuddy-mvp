@@ -2,6 +2,7 @@
 // Alles blijft op dit apparaat (localStorage); geen account, geen server.
 import { momenten, ics, googleAgendaUrl, schoonProfiel, datumTekst, maandTekst, dagenTot } from './buddy.js';
 import { tel } from './hulp-gedeeld.js';
+import { overzicht } from './overzicht.js';
 import { SLEUTEL, KAPOT, lees, schrijf, schoon, leeg, isBuddy } from './buddy-opslag.js';
 
 const app = document.querySelector('[data-mijn-buddy]');
@@ -65,6 +66,7 @@ function uitRadar(d) {
   return Object.keys(uit).length ? uit : null;
 }
 function radarHtml(d) {
+  if (!d && overzicht()) return `<section class="naar-radar"><h2>Je overzicht staat klaar</h2><p>Je vulde de ToeslagenRadar al in. Klik daar op ‘Bewaar op dit apparaat’, dan zie je je lijst ook hier.</p><p><a class="knop-licht" href="/toeslagenradar/">Naar mijn overzicht</a></p></section>`;
   if (!d) return `<section class="naar-radar"><h2>Weet je al alles waar je recht op hebt?</h2><p>De ToeslagenRadar zoekt het in zes korte stappen op. Bewaar je lijst, dan zie je hem hier terug.</p><p><a class="knop-licht" href="/toeslagenradar/">Start de ToeslagenRadar</a></p></section>`;
   const klaar = Array.isArray(d.gedaan) ? d.gedaan : [];
   const open = d.ids.filter((x) => !klaar.includes(x)).length;

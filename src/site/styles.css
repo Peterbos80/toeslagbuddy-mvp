@@ -449,7 +449,6 @@ h1, h2, .inhoud p, .inhoud li { overflow-wrap: break-word; }
 /* ── DealBuddy (/deals/) – eigen kleuren, zodat ToeslagBuddy zelf rustig blijft ── */
 @keyframes zweef { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-12px, 10px); } }
 .teller { font-size: 1rem; margin: 6px 0 14px; color: #f5f0ff; }
-.vlucht-form label { font-weight: 750; display: block; margin-bottom: 4px; }
 .chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips legend { font-weight: 750; margin-bottom: 6px; padding: 0; }
 .chip { min-height: 40px; }
@@ -521,9 +520,6 @@ h1, h2, .inhoud p, .inhoud li { overflow-wrap: break-word; }
 .tegel-waarde { font-size: 1.25rem; font-weight: 900; }
 .tegel-sub { font-size: .8rem; color: var(--zacht); }
 
-.vlucht-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; align-items: end; background: var(--db-glas); border: 1px solid var(--db-rand); border-radius: var(--radius); padding: 16px; box-shadow: var(--db-schaduw); }
-.vlucht-form .veld { margin: 0; }
-.vlucht-noot { margin: 10px 0 16px; }
 .kalender { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 300px; table-layout: fixed; }
 .kalender caption { text-align: left; font-weight: 750; margin-bottom: 4px; }
 .kalender th { font-size: .8rem; color: var(--zacht); font-weight: 700; }
