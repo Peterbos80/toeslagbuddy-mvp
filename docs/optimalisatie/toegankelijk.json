@@ -1,0 +1,431 @@
+{
+ "onderdeel": "Toegankelijkheid en bediening op de telefoon (doel WCAG 2.2 AA, geen claim van volledige conformiteit)",
+ "items": [
+  {
+   "id": "TOE-01",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Menu op de telefoon",
+   "probleem": "Het open menu is 1.264 px hoog in een kop die blijft staan. Op een scherm van 844 px was de onderste helft (Veel gebruikt, grotere letters) niet te bereiken, ook niet met de vinger.",
+   "oplossing": "Het menu schuift zelf binnen het scherm en begint bovenaan; het sectiemenu eronder is zolang verborgen.",
+   "bestanden": [
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke link in het menu is met Tab te bereiken en staat dan in beeld.",
+   "tests": "test/e2e/toegankelijk.e2e.js: menu op de telefoon",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Meting voor de wijziging: onderkant menu op 1.264 px bij schermhoogte 844. De test loopt nu alle links na."
+  },
+  {
+   "id": "TOE-02",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Menu op de telefoon",
+   "probleem": "Escape sloot het menu niet, en wie met Tab verder ging, liep achter het open menu over de pagina.",
+   "oplossing": "Escape sluit en zet de focus terug op de menuknop; het menu gaat dicht zodra de focus de kop verlaat.",
+   "bestanden": [
+    "public/js/site.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Escape geeft de focus terug; na het menu is de focus in beeld.",
+   "tests": "test/e2e/toegankelijk.e2e.js: menu op de telefoon",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test slaagt."
+  },
+  {
+   "id": "TOE-03",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Alle pagina's",
+   "probleem": "De link \"Naar de inhoud\" lag bij focus achter de vaste kop: na de eerste keer Tab zag je niets.",
+   "oplossing": "De link ligt boven de kop en de chat.",
+   "bestanden": [
+    "src/site/styles.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De eerste Tab toont \"Naar de inhoud\" op alle hoofdroutes.",
+   "tests": "test/e2e/toegankelijk.e2e.js: Tab loopt van begin tot eind",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Schermafbeelding voor en na, en de test."
+  },
+  {
+   "id": "TOE-04",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Alle pagina's",
+   "probleem": "Met Tab kon een link achter de vaste kop belanden; in het sectiemenu bleef een link half buiten beeld. De focusring bij Helder was geel op wit (ongeveer 1,6 : 1) en velden hadden alleen een lichte gloed.",
+   "oplossing": "Ruimte boven en onder bij het scrollen naar een onderdeel, het sectiemenu schuift mee, overal dezelfde groene ring en een harde rand om velden. In de groene kop van de chat is de ring wit.",
+   "bestanden": [
+    "src/site/ontwerp.css",
+    "public/js/site.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke tabstop op 8 routes en 2 schermmaten is zichtbaar en heeft een ring van minstens 2 px.",
+   "tests": "test/e2e/toegankelijk.e2e.js: Tab loopt van begin tot eind",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test slaagt op 390 en 1366 px."
+  },
+  {
+   "id": "TOE-05",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Knop van Helder",
+   "probleem": "Op de telefoon lag de ronde knop over antwoorden en velden (Radar stap 1, Mijn Buddy, Snelcheck, huurtoeslag, tekstvak van BriefBuddy).",
+   "oplossing": "Ligt er iets onder wat je nodig hebt, dan schuift de knop als smal lipje van 34 px naar de rand, naast de kaart. Raakt hij daar een link, dan gaat hij een regel omhoog. Is er plek, dan is hij weer rond. Het ballonnetje wacht tot er plek is.",
+   "bestanden": [
+    "public/js/site.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Op 320, 360 en 390 px bedekt de knop op 7 routes bij elke scrolstand geen veld en geen woorden van een vraag, knop of link.",
+   "tests": "test/e2e/toegankelijk.e2e.js: de knop van Helder",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test slaagt; beelden voor-knop.jpg en na-knop.jpg bekeken. Tijdens het scrollen zelf kan hij kort ergens overheen gaan; na 0,12 seconde stilstand staat hij goed. Een randje van een kaart kan wel bedekt zijn."
+  },
+  {
+   "id": "TOE-06",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Chat met Helder",
+   "probleem": "Op de telefoon vult de chat het scherm, maar Tab liep door naar de onzichtbare pagina erachter. Na sluiten ging de focus altijd naar de knop rechtsonder, ook als je via een link in de tekst kwam.",
+   "oplossing": "De pagina erachter doet niet mee zolang de chat het scherm vult; na sluiten ga je terug naar waar je was.",
+   "bestanden": [
+    "public/js/chat.js",
+    "public/js/site.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Tab blijft in de chat; Escape sluit en de focus staat op de link of knop waarmee je begon.",
+   "tests": "test/e2e/toegankelijk.e2e.js: Helder",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test slaagt; test/e2e/chat.e2e.js en helder.e2e.js ook."
+  },
+  {
+   "id": "TOE-07",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "BriefBuddy: brief begrijpen",
+   "probleem": "Bij een leeg vak of tekst die geen brief is, kwam er een melding, maar de focus bleef op de knop en de melding hoorde niet bij het vak.",
+   "oplossing": "Focus naar het tekstvak, met aria-invalid en de melding via aria-describedby. Bij een goede brief en bij wissen gaat dat weg.",
+   "bestanden": [
+    "public/js/brief-uitleggen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Na de fout staat de focus in het vak en is de melding eraan gekoppeld.",
+   "tests": "test/e2e/toegankelijk.e2e.js: BriefBuddy",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test slaagt."
+  },
+  {
+   "id": "TOE-08",
+   "prioriteit": "P2",
+   "batch": 10,
+   "onderdeel": "Hele site",
+   "probleem": "De code vroeg op vier plekken om vloeiend scrollen, ook als iemand minder beweging had ingesteld.",
+   "oplossing": "De code volgt nu de stijl van de pagina, en die staat uit bij minder beweging.",
+   "bestanden": [
+    "public/js/app.js",
+    "public/js/helder.js",
+    "public/js/gids-ui.js",
+    "public/js/familie-rekenhulp.js",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen vloeiend scrollen bij prefers-reduced-motion.",
+   "tests": "test/e2e/toegankelijk.e2e.js: minder beweging",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test slaagt voor rekenhulp en Helder; de rekenhulp voor ouders is alleen in de code nagelezen."
+  },
+  {
+   "id": "TOE-09",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Hoog contrast",
+   "probleem": "Bij geforceerde kleuren vallen vlakken en schaduwen weg: je zag niet welke keuze je had gemaakt en hoe ver je was.",
+   "oplossing": "Gemaakte keuze en voortgang krijgen systeemkleuren.",
+   "bestanden": [
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een gekozen tegel ziet er anders uit dan een niet gekozen tegel.",
+   "tests": "test/e2e/toegankelijk.e2e.js: hoog contrast",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test in Chromium met nagebootste geforceerde kleuren op de Radar; niet in Windows zelf bekeken."
+  },
+  {
+   "id": "TOE-10",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Raakvlakken",
+   "probleem": "Losse links in de voet, onder \"Lees ook\" en bij de uitslag waren 22 tot 42 px hoog.",
+   "oplossing": "Minstens 44 px op schermen tot 1.199 px. Links midden in een zin houden hun regelafstand.",
+   "bestanden": [
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Op de 8 hoofdroutes is elke losse link, knop en veld minstens 44 px hoog.",
+   "tests": "test/e2e/toegankelijk.e2e.js: raakvlakken",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test op het beginscherm van elke route; uitslagen van Radar, BriefBuddy, Snelcheck, rekenhulp en de chat zijn los nagemeten. Uitzondering: het lipje van Helder is 34 px breed en 48 px hoog; de minimale maat uit WCAG 2.2 is 24."
+  },
+  {
+   "id": "TOE-11",
+   "prioriteit": "P2",
+   "batch": 10,
+   "onderdeel": "Koppen",
+   "probleem": "Bij de uitslag van een rekenhulp, bij Brief maken en in de uitleg per regeling van de Radar sloeg de kopvolgorde een niveau over.",
+   "oplossing": "Een kop voor de schermlezer boven de rekenhulp en de briefmaker; in de Radar h4 in plaats van h5.",
+   "bestanden": [
+    "build.js",
+    "src/site/hulpmiddelen.js",
+    "public/js/radar-app.js",
+    "src/site/css/radar.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "axe meldt geen fout in de kopvolgorde in deze drie uitslagen.",
+   "tests": "test/e2e/toegankelijk.e2e.js: koppen lopen door",
+   "status": "DONE",
+   "commit": "09ac914",
+   "bewijs": "Test slaagt."
+  },
+  {
+   "id": "TOE-12",
+   "prioriteit": "P2",
+   "batch": 10,
+   "onderdeel": "Gewicht",
+   "probleem": "/brief-uitleggen/ en /en/ gingen door de extra stijl 1 kB over hun grens.",
+   "oplossing": "Stijl die alleen op /hulpverleners/ en /verhuizen-checklist/ nodig is, staat nu in een eigen bestand.",
+   "bestanden": [
+    "src/site/css/hulpverleners.css",
+    "src/site/css/verhuizen.css",
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alle pagina's binnen hun budget.",
+   "tests": "test/e2e/gewicht.e2e.js, site.e2e.js, verhuizen.e2e.js",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Tests slagen."
+  },
+  {
+   "id": "TOE-13",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Vergroten",
+   "probleem": "Nagaan of 320 px breed (400%), grote letters en ruime tekstafstand passen.",
+   "oplossing": "Geen wijziging nodig.",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen zijwaarts scrollen en geen afgesneden knoppen of koppen op 8 routes.",
+   "tests": "test/e2e/toegankelijk.e2e.js: raakvlakken en 320 px",
+   "status": "DONE",
+   "commit": "46887e9",
+   "bewijs": "Test slaagt met en zonder grote letters. Gemeten met een venster van 320 px, niet met de zoomfunctie van een browser."
+  },
+  {
+   "id": "TOE-14",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Handmatige toetsing",
+   "probleem": "Een browsertest zegt niet hoe het klinkt of voelt. Volledige WCAG-conformiteit is niet aangetoond.",
+   "oplossing": "Eén keer de hoofdroutes doorlopen met VoiceOver op een iPhone, TalkBack op Android en NVDA op Windows, met spraakbediening, met 200% en 400% zoom in de browser, en met het contrastthema van Windows. Liefst ook met iemand die zo'n hulpmiddel dagelijks gebruikt.",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bevindingen per route opgeschreven en P1-punten opgelost.",
+   "tests": "met de hand",
+   "status": "BLOCKED",
+   "reden": "Hiervoor zijn echte toestellen en een mens nodig; die zijn hier niet."
+  },
+  {
+   "id": "TOE-15",
+   "prioriteit": "P2",
+   "batch": 10,
+   "onderdeel": "Overige pagina's",
+   "probleem": "Toetsenbord, raakvlakken en de plek van de knop zijn alleen op de 8 hoofdroutes gemeten.",
+   "oplossing": "Dezelfde test uitbreiden naar gemeente, ouders en zorg, hulpverleners, kluis, herinneringen en Engels. Eerste meting: bronlinks bij ouders en zorg zijn 28 px hoog, het kruisje bij kinderopvang is 26 bij 30 px en links bij alle regelingen zijn 26 px hoog.",
+   "bestanden": [
+    "test/e2e/toegankelijk.e2e.js",
+    "src/site/ontwerp.css",
+    "src/site/css/familie.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Zelfde eisen op alle paginasoorten.",
+   "tests": "",
+   "status": "DEFERRED",
+   "reden": "Deze ronde alleen P0 en P1 op de hoofdroutes. axe draait wel al op alle pagina's."
+  },
+  {
+   "id": "TOE-16",
+   "prioriteit": "P2",
+   "batch": 10,
+   "onderdeel": "Visuele consistentie",
+   "probleem": "Het nalopen van alle paginasoorten op drie breedtes is niet gedaan.",
+   "oplossing": "Overzichtsblad per breedte bekijken en verschillen in afstanden, kaarten en knoppen gelijktrekken.",
+   "bestanden": [
+    "src/site/ontwerp.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Overzicht bekeken en verschillen opgelost of onderbouwd.",
+   "tests": "",
+   "status": "DEFERRED",
+   "reden": "Buiten de ingeperkte opdracht (alleen P0 en P1 op de hoofdroutes)."
+  },
+  {
+   "id": "TOE-17",
+   "prioriteit": "P2",
+   "batch": 10,
+   "onderdeel": "Vergelijker van Daisycon",
+   "probleem": "Het venster van de vergelijker is van een ander. We zetten de focus erin en geven het een naam, maar wat erin zit kunnen we niet verbeteren en is hier niet getest.",
+   "oplossing": "Met de hand nalopen op de echte site; is hij niet te bedienen zonder muis, dan dat erbij zetten en naar een andere vergelijking verwijzen.",
+   "bestanden": [
+    "src/site/vergelijkers.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bekend of de vergelijker zonder muis werkt.",
+   "tests": "met de hand",
+   "status": "BLOCKED",
+   "reden": "Het venster laadt van een ander en is in tests niet beschikbaar.",
+   "voor": "aanvullend"
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Menu op de telefoon schuift, sluit met Escape en gaat dicht als je verder gaat",
+   "waarom": "De onderste helft van het menu was niet te bereiken",
+   "bestanden": [
+    "src/site/ontwerp.css",
+    "public/js/site.js"
+   ],
+   "commit": "46887e9"
+  },
+  {
+   "wat": "De knop van Helder wijkt uit als smal lipje aan de rand",
+   "waarom": "Hij lag over vragen, velden en antwoorden",
+   "bestanden": [
+    "public/js/site.js",
+    "src/site/ontwerp.css"
+   ],
+   "commit": "46887e9"
+  },
+  {
+   "wat": "Focus overal zichtbaar, \"Naar de inhoud\" boven de kop, focus na fout en na sluiten op de juiste plek",
+   "waarom": "Wie zonder muis werkt, raakte de plek kwijt",
+   "bestanden": [
+    "src/site/ontwerp.css",
+    "src/site/styles.css",
+    "public/js/chat.js",
+    "public/js/brief-uitleggen.js"
+   ],
+   "commit": "46887e9"
+  },
+  {
+   "wat": "Keuzes zichtbaar bij hoog contrast, geen vloeiend scrollen bij minder beweging, raakvlakken van 44 px",
+   "waarom": "Instellingen van het apparaat werden niet overal gevolgd",
+   "bestanden": [
+    "src/site/ontwerp.css",
+    "public/js/app.js",
+    "public/js/helder.js",
+    "public/js/gids-ui.js"
+   ],
+   "commit": "46887e9"
+  },
+  {
+   "wat": "Kopniveaus lopen door tot in de uitslag",
+   "waarom": "Een schermlezer sprong van h1 naar h3",
+   "bestanden": [
+    "build.js",
+    "src/site/hulpmiddelen.js",
+    "public/js/radar-app.js"
+   ],
+   "commit": "09ac914"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Hoofdroutes met toetsenbord, focus, knop van Helder, raakvlakken, 320 px, hoog contrast, koppen, axe licht en donker (11 tests)",
+   "soort": "automatisch",
+   "commando": "CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test test/e2e/toegankelijk.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": ""
+  },
+  {
+   "wat": "Bestaande routes: site, radar, brief-maken, brief-soorten, en, gewicht",
+   "soort": "automatisch",
+   "commando": "CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test test/e2e/<bestand>.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": ""
+  },
+  {
+   "wat": "Bestaande routes: chat, helder, brief-uitleggen, verhuizen, mijn-buddy, gids, inkomensschuif, apparaten, familie",
+   "soort": "automatisch",
+   "commando": "CHROMIUM_PATH=… TB_ZONDER_SUPABASE=1 node --test test/e2e/<bestand>.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "Gedraaid voor de laatste kleine wijziging aan de koppen."
+  },
+  {
+   "wat": "Alle unittests (705)",
+   "soort": "automatisch",
+   "commando": "TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": ""
+  },
+  {
+   "wat": "Schermlezer, spraakbediening, zoom in een echte browser, contrastthema van Windows, Safari en Firefox",
+   "soort": "extern",
+   "commando": "met de hand",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "Zie TOE-14."
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "De knop van Helder valt als lipje minder op, dus minder mensen openen de chat",
+   "kans": "middel",
+   "gevolg": "laag",
+   "maatregel": "Het aantal geopende chats voor en na vergelijken (chat-open wordt al geteld)",
+   "status": "open"
+  },
+  {
+   "risico": "Iemand leest \"getoetst op WCAG\" als volledige conformiteit",
+   "kans": "laag",
+   "gevolg": "middel",
+   "maatregel": "Nergens geclaimd; TOE-14 blijft open tot het met echte hulpmiddelen is getest",
+   "status": "open"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "Toegankelijkheid",
+   "voor": 6,
+   "na": 8,
+   "onderbouwing": "axe was al schoon, maar het menu was op de telefoon half onbereikbaar en de focus raakte kwijt. Dat is op de hoofdroutes opgelost en getest. Geen hoger cijfer: niets is met een echte schermlezer getest en de overige pagina's zijn niet nagelopen."
+  }
+ ]
+}
