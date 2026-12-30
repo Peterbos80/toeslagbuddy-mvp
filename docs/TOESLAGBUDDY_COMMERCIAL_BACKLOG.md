@@ -21,7 +21,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | 10 | Meten | 4 | – | – | 1 | – | 3 |
 | 11 | Agents | 2 | – | – | – | – | 2 |
 | 12 | Andere verdienmodellen | 2 | – | – | 1 | – | 1 |
-| 13 | Eindcontrole | 2 | 1 | – | – | – | 1 |
+| 13 | Eindcontrole | 4 | 1 | – | – | – | 3 |
 
 ## Nog niet klaar
 
@@ -582,3 +582,35 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Acceptatie | Geen adres of afbeelding verdwenen; alle tests groen |
 | Tests | volledige testronde |
 | Reden | – |
+
+### GRO-35 · Verloren klik in Mijn Buddy
+
+| Veld | Inhoud |
+| --- | --- |
+| Prioriteit, batch, status | P1, batch 13, DONE |
+| Probleem | Wie de naam van een kind typte en daarna meteen op Gedaan klikte, raakte die klik altijd kwijt |
+| Oplossing | De datums worden pas opnieuw getekend als je de muis of je vinger loslaat |
+| Verwachte commerciële waarde | Afvinken en terugkomen werken zoals je verwacht |
+| Bewijs of hypothese | bewijs: 4 van 4 keer nagespeeld, daarna 0 van 4 |
+| Bestanden | public/js/mijn-buddy.js |
+| Afhankelijk van | – |
+| Risico | laag |
+| Acceptatie | De klik telt, de naam staat bij de datums en je blijft op het vinkje staan, met muis en met vinger |
+| Tests | test/e2e/site.e2e.js |
+| Bewijs | Nieuwe browsertest met muis en met aanraakscherm |
+
+### GRO-36 · Pagina sprong terug
+
+| Veld | Inhoud |
+| --- | --- |
+| Prioriteit, batch, status | P2, batch 13, DONE |
+| Probleem | Wie in een veld tikte en binnen 0,3 seconde doorscrolde, sprong terug naar dat veld |
+| Oplossing | Alleen bijschuiven als het veld half achter de vaste balk zit |
+| Verwachte commerciële waarde | Rustiger gebruik op de telefoon |
+| Bewijs of hypothese | bewijs: gemeten in de browser |
+| Bestanden | public/js/site.js |
+| Afhankelijk van | – |
+| Risico | laag |
+| Acceptatie | De pagina blijft staan waar je bent |
+| Tests | test/e2e/site.e2e.js, test/e2e/toegankelijk.e2e.js |
+| Bewijs | Nieuwe browsertest |

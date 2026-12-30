@@ -14,3 +14,5 @@ _Gemaakt met `node scripts/backlog-groei.js` uit `docs/groei/backlog.json`. Pas 
 | 2026-12-30 | Meten | Gebruik van de controle door hulpverleners, met aangepaste privacytekst; beeldteller op die pagina uit |
 | 2026-12-30 | Agents | Prijsaanname verlaagd, drie leveranciers gevolgd, evaluaties in het weekrapport |
 | 2026-12-30 | Publiceren | Een toevallige lettercode in een nieuwslink houdt de publicatie niet meer tegen |
+| 2026-12-30 | Mijn Buddy | Hersteld: een klik op Gedaan direct na het typen van een naam ging verloren |
+| 2026-12-30 | Hele site | Hersteld: snel doorscrollen na een tik in een veld springt niet meer terug |

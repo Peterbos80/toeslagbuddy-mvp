@@ -353,6 +353,7 @@ document.addEventListener('focusin', ({ target: t }) => {
     const kop = document.querySelector('header.site')?.getBoundingClientRect().bottom || 0;
     const b = (/^(radio|checkbox)$/.test(t.type) && t.labels?.[0] ? t.labels[0] : t).getBoundingClientRect();
     if (!b.height || b.height > innerHeight - kop - 40) return;
+    if (b.bottom <= 0 || b.top >= innerHeight) return; // helemaal uit beeld: je bent zelf al verder gescrold, dan niet terugspringen
     const op = b.top < kop ? b.top - kop - 16 : b.bottom > innerHeight ? b.bottom - innerHeight + 16 : 0;
     if (op) scrollBy({ top: op, behavior: 'instant' });
   };

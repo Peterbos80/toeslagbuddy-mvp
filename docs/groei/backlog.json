@@ -658,6 +658,44 @@
    "acceptatie": "Geen adres of afbeelding verdwenen; alle tests groen",
    "tests": "volledige testronde",
    "status": "TESTING"
+  },
+  {
+   "id": "GRO-35",
+   "prioriteit": "P1",
+   "batch": 13,
+   "onderdeel": "Verloren klik in Mijn Buddy",
+   "probleem": "Wie de naam van een kind typte en daarna meteen op Gedaan klikte, raakte die klik altijd kwijt",
+   "oplossing": "De datums worden pas opnieuw getekend als je de muis of je vinger loslaat",
+   "waarde": "Afvinken en terugkomen werken zoals je verwacht",
+   "grond": "bewijs: 4 van 4 keer nagespeeld, daarna 0 van 4",
+   "bestanden": [
+    "public/js/mijn-buddy.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De klik telt, de naam staat bij de datums en je blijft op het vinkje staan, met muis en met vinger",
+   "tests": "test/e2e/site.e2e.js",
+   "status": "DONE",
+   "bewijs": "Nieuwe browsertest met muis en met aanraakscherm"
+  },
+  {
+   "id": "GRO-36",
+   "prioriteit": "P2",
+   "batch": 13,
+   "onderdeel": "Pagina sprong terug",
+   "probleem": "Wie in een veld tikte en binnen 0,3 seconde doorscrolde, sprong terug naar dat veld",
+   "oplossing": "Alleen bijschuiven als het veld half achter de vaste balk zit",
+   "waarde": "Rustiger gebruik op de telefoon",
+   "grond": "bewijs: gemeten in de browser",
+   "bestanden": [
+    "public/js/site.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De pagina blijft staan waar je bent",
+   "tests": "test/e2e/site.e2e.js, test/e2e/toegankelijk.e2e.js",
+   "status": "DONE",
+   "bewijs": "Nieuwe browsertest"
   }
  ],
  "risicos": [
@@ -792,6 +830,16 @@
    "datum": "2026-12-30",
    "onderdeel": "Publiceren",
    "wat": "Een toevallige lettercode in een nieuwslink houdt de publicatie niet meer tegen"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Mijn Buddy",
+   "wat": "Hersteld: een klik op Gedaan direct na het typen van een naam ging verloren"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Hele site",
+   "wat": "Hersteld: snel doorscrollen na een tik in een veld springt niet meer terug"
   }
  ]
 }

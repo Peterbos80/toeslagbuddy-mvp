@@ -554,6 +554,39 @@ test('drie manieren: home, de balk op de onderdelen en het menu vertellen hetzel
   await ctx.close();
 });
 
+test('snel verder scrollen na een tik in een veld: de pagina springt niet terug', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/mijn-buddy/', fouten);
+  await p.locator('[data-kind-erbij]').click();
+  await p.locator('#mb-kind-0').focus();
+  await p.evaluate(() => scrollTo({ top: document.body.scrollHeight / 2, behavior: 'instant' }));
+  const y = await p.evaluate(() => scrollY);
+  await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(() => scrollY), y);
+  await ctx.close();
+});
+
+test('Mijn Buddy: na het typen van een naam meteen afvinken werkt, met muis en met vinger', async () => {
+  const over3 = new Date(); over3.setMonth(over3.getMonth() + 3, 1); // over drie maanden 12 jaar
+  const geboren = `${over3.getFullYear() - 12}-${String(over3.getMonth() + 1).padStart(2, '0')}`;
+  for (const vinger of [false, true]) {
+    const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', hasTouch: vinger });
+    const p = await open(ctx, s.basis + '/mijn-buddy/', fouten);
+    await p.locator('[data-kind-erbij]').click();
+    await p.locator('#mb-kind-0').fill(geboren);
+    await p.locator('[data-kindnaam]').first().pressSequentially('Sam');
+    const vak = p.locator('[data-gedaan]').first();
+    const id = await vak.getAttribute('id');
+    const label = p.locator('.mb-gedaan').first();
+    if (vinger) await label.tap(); else await label.click({ delay: 60 });
+    await p.locator('.mb-teller', { hasText: '1 gedaan' }).waitFor();
+    assert.equal(await p.locator('[data-gedaan]:checked').count(), 1);
+    assert.match(await p.locator('[data-mb-tijdlijn]').textContent(), /Sam wordt 12/, 'de naam staat bij de datums');
+    assert.equal(await p.evaluate(() => document.activeElement?.id), id, 'je blijft op het vinkje staan');
+    await ctx.close();
+  }
+});
+
 test('Mijn Buddy: profiel invullen geeft momenten, bewaard na herladen, agendabestand en wissen', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', acceptDownloads: true });
   const p = await open(ctx, s.basis + '/mijn-buddy/', fouten);
