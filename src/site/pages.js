@@ -1,4 +1,5 @@
 // Alle pagina's van de site. Elke pagina richt zich op één zoekvraag.
+import { overstapMoment, BRON_OVERSTAP } from './overstap.js';
 import { briefBuddyBlok } from './briefbuddy-blok.js';
 import { beoordelingenPagina } from './beoordelingen.js';
 import {
@@ -99,8 +100,7 @@ export const laatsteKans = (nu = new Date()) => (nu.getMonth() === 11 ? `<div cl
 const e2 = (n) => euro(n, 2);
 const pct = (n) => `${(n * 100).toLocaleString('nl-NL', { maximumFractionDigits: 3 })}%`;
 const VOLGEND = JAAR + 1;
-// Overstappen kan elk jaar tot en met 31 december: de site wordt elke dag gebouwd, dus dit jaartal loopt vanzelf mee
-const OVERSTAP = new Date().getFullYear();
+const MOMENT = overstapMoment();
 const pctKot = (p) => `${(p * 100).toLocaleString('nl-NL', { maximumFractionDigits: 1 })}%`;
 
 const kaartenAlle = `<div class="kaarten">
@@ -935,7 +935,7 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <h2>Hoe rekent de toeslagbewaker?</h2>
 <ol>
 <li>Je winst tot nu toe wordt doorgetrokken naar een heel jaar (of we gebruiken je eigen schatting).</li>
-<li>Daar gaat de zelfstandigenaftrek af (${HJ > JAAR && ZELFSTANDIGENAFTREK[HJ] ? `${euro(ZELFSTANDIGENAFTREK[HJ])} in ${HJ}, ${euro(ZELFSTANDIGENAFTREK[JAAR])} in ${JAAR}` : `${euro(ZZP.zelfstandigenaftrek)} in ${JAAR}`}, als je aan het urencriterium voldoet) en daarna de mkb-winstvrijstelling (${(ZZP.mkbWinstvrijstelling * 100).toLocaleString('nl-NL')}%).</li>
+<li>Daar gaat de zelfstandigenaftrek af (${HJ > JAAR && ZELFSTANDIGENAFTREK[HJ] ? `${euro(ZELFSTANDIGENAFTREK[HJ])} in ${HJ}, ${euro(ZELFSTANDIGENAFTREK[JAAR])} in ${JAAR}` : `${euro(ZZP.zelfstandigenaftrek)} in ${JAAR}`}, als je aan het urencriterium voldoet) en daarna de mkb-winstvrijstelling (${(ZZP.mkbWinstvrijstelling * 100).toLocaleString('nl-NL')}% in 2026${HJ > 2026 ? `; de Belastingdienst noemt nog geen percentage voor ${HJ}, dus daar rekenen we met hetzelfde` : ''}).</li>
 <li>Samen met je andere inkomen (en dat van je partner) is dat je verwachte toetsingsinkomen.</li>
 <li>We berekenen je toeslagen met dat inkomen én met het inkomen dat nu in Mijn toeslagen staat, en laten het verschil zien.</li>
 </ol>
@@ -974,16 +974,21 @@ ${alleCheckLink}`,
 
   {
     slug: '/zorgverzekering-overstappen/',
-    kort: `Zorgverzekering ${VOLGEND}`,
-    title: `Zorgverzekering overstappen ${VOLGEND}: zo bespaar je`,
+    kort: `Zorgverzekering ${MOMENT.voor}`,
+    title: MOMENT.titel,
     description: `Zorgverzekering 2027: gemiddeld € 173 per maand, eigen risico € 400. Overstappen kan elk jaar tot en met 31 december. Zo bespaar je en houd je je zorgtoeslag.`,
-    h1: `Zorgverzekering ${VOLGEND}: overstappen en besparen`,
-    intro: `Elk jaar kun je tot en met 31 december overstappen naar een andere zorgverzekering. Je zorgtoeslag verandert daar niet door, maar je premie wel.`,
+    h1: `Zorgverzekering ${MOMENT.voor}: overstappen en besparen`,
+    intro: MOMENT.intro,
     body: ({ config }) => `
+<section class="helder-blok" aria-labelledby="zv-nu">
+<h2 id="zv-nu">${MOMENT.kop}</h2>
+${MOMENT.uitleg}
+<p class="mb-knoppen">${MOMENT.fase === 'open' ? '<a class="knop" href="#vergelijken">Zo vergelijk je</a>' : '<a class="knop" href="/mijn-buddy/">Zet de datum in mijn agenda</a>'} <a href="${BRON_OVERSTAP}" rel="noopener">Bron: Rijksoverheid</a></p>
+</section>
 ${partnerBlok('zorgverzekering')}
 <h2>In het kort</h2>
 <ul>
-<li><strong>Wanneer?</strong> Zorgverzekeraars maken hun premies voor ${OVERSTAP + 1} uiterlijk 12 november ${OVERSTAP} bekend. Overstappen kan tot en met 31 december ${OVERSTAP}.</li>
+<li><strong>Wanneer?</strong> Elk jaar van half november tot en met 31 december. Verzekeraars maken hun nieuwe premies uiterlijk 12 november bekend.</li>
 <li><strong>Opzeggen?</strong> Hoeft meestal niet. Sluit je vóór 1 januari een nieuwe verzekering af, dan zegt je nieuwe verzekeraar je oude verzekering voor je op (de overstapservice).</li>
 <li><strong>Zorgtoeslag?</strong> Blijft gewoon doorlopen. Je zorgtoeslag hangt af van je inkomen, niet van je verzekeraar. Geef alleen een nieuw inkomen door als dat verandert.</li>
 <li><strong>Kinderen</strong> tot 18 jaar zijn gratis verzekerd. Zet ze bij je nieuwe verzekeraar op je polis.</li>
@@ -997,6 +1002,9 @@ ${partnerBlok('zorgverzekering')}
 <li><strong>Eigen risico:</strong> je kunt het eigen risico vaak in termijnen betalen. Kies alleen een hoger vrijwillig eigen risico als je dat bedrag in één keer kunt missen. <a href="/eigen-risico-berekenen/">Reken uit of een vrijwillig eigen risico loont</a>.</li>
 </ol>
 
+<h2 id="vergelijken">Waar kun je vergelijken?</h2>
+<p>${config.partners.zorgverzekering.url ? 'Hierboven staat een partnerlink naar een vergelijker. Kijk ook op een andere vergelijkingssite: niet elke site laat alle verzekeringen zien.' : 'ToeslagBuddy heeft geen vergelijker voor zorgverzekeringen. Wij verdienen dus niets aan je keuze. Kijk op de sites van verzekeraars zelf, of op meer dan één vergelijkingssite.'} De ACM, de toezichthouder, legt uit <a href="https://consument.acm.nl/vergelijken-en-overstappen/zorg-en-zorgverzekeringen/zorgverzekering-kiezen-tips" rel="noopener">waar je op let</a>.</p>
+
 <h2>Wat kost de zorgverzekering in 2027?</h2>
 <p class="bijgewerkt-op">Bijgewerkt op 28 november 2026, nadat alle verzekeraars hun premies bekend hadden gemaakt.</p>
 <div class="tabel-scroll" tabindex="0" role="region" aria-label="Tabel"><table>
@@ -1007,18 +1015,18 @@ ${partnerBlok('zorgverzekering')}
 <tr><th scope="row">Maximale zorgtoeslag per maand (alleenstaand)</th><td>€&nbsp;129</td><td>ongeveer €&nbsp;140</td></tr>
 </tbody>
 </table></div>
-<p>De premie stijgt dus meer dan de zorgtoeslag. Het verschil tussen de goedkoopste en de duurste basisverzekering is volgens vergelijkingssites ruim € 600 per jaar, voor dezelfde basisdekking. Juist dit jaar loont vergelijken dus.</p>
+<p>De premie stijgt dus meer dan de zorgtoeslag. Het verschil tussen de goedkoopste en de duurste basisverzekering is volgens vergelijkingssites ruim € 600 per jaar, voor dezelfde basisdekking. Vergelijken loont dus.</p>
 <p><small>Bronnen: eigen risico en verwachte zorgtoeslag: Rijksoverheid (Prinsjesdag, 15 september 2026). Gemiddelde premie: ongewogen gemiddelde van alle polissen, berekend door vergelijkingssites; het kabinet rekende met € 169. De definitieve zorgtoeslag voor 2027 staat op toeslagen.nl. <a href="/toeslagen-2027/">Alles over toeslagen ${VOLGEND}</a>.</small></p>
 
-<h2>Te laat? Dan heb je tot 1 februari</h2>
-<p>Heb je je oude verzekering zelf vóór 1 januari opgezegd, dan heb je tot en met 31 januari ${VOLGEND} om een nieuwe af te sluiten. Die gaat dan met terugwerkende kracht in op 1 januari. Zeg je niet op, dan loopt je oude verzekering gewoon door: je bent nooit onverzekerd.</p>
+<h2>Zelf opgezegd? Dan heb je tot 1 februari</h2>
+<p>Heb je je oude verzekering zelf vóór 1 januari opgezegd, dan heb je tot en met 31 januari om een nieuwe af te sluiten. Die gaat met terugwerkende kracht in op 1 januari. Doe dat op tijd, anders ben je onverzekerd. Zeg je niet op, dan loopt je oude verzekering gewoon door.</p>
 
 <h2>Check ook je zorgtoeslag</h2>
 <p>Veel mensen die hun zorgverzekering vergelijken, blijken ook recht te hebben op zorgtoeslag – en krijgen het nog niet. <a href="/zorgtoeslag-berekenen/">Bereken je zorgtoeslag</a> in 1 minuut.</p>
 ${partnerBlok('zorgverzekering')}
 ${alleCheckLink}`,
     faq: [
-      [`Tot wanneer kan ik overstappen van zorgverzekering?`, `Tot en met 31 december ${OVERSTAP}. Je nieuwe verzekering gaat dan in op 1 januari ${OVERSTAP + 1}. Heb je je oude verzekering zelf vóór 1 januari opgezegd, dan heb je tot 1 februari om een nieuwe af te sluiten.`],
+      [`Tot wanneer kan ik overstappen van zorgverzekering?`, MOMENT.antwoord],
       ['Hoe hoog is het eigen risico in 2027?', `€ 400 per jaar, € 15 meer dan in 2026. Je kunt het bij de meeste verzekeraars in termijnen betalen.`],
       ['Wat kost een zorgverzekering in 2027?', `Gemiddeld ongeveer € 173 per maand voor de basisverzekering. De goedkoopste en de duurste schelen ruim € 600 per jaar.`],
       ['Moet ik mijn oude zorgverzekering zelf opzeggen?', 'Meestal niet. Als je vóór 1 januari overstapt, zegt je nieuwe verzekeraar je oude basisverzekering voor je op.'],

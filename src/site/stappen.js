@@ -10,6 +10,8 @@ import { icoon, partnerBlok, vergelijkerBlok, interesseBlok } from './layout.js'
 import { tabel } from './tabellen.js';
 import { hulpverlenersPagina } from './hulpverleners.js';
 import { JAAR } from '../calc/params.js';
+import { overstapMoment } from './overstap.js';
+import { vergelijkFeiten } from './vergelijkers.js';
 import { LIJSTEN, jaaroverzicht } from '../calc/herinneringen.js';
 
 export const STAPPEN = [
@@ -76,6 +78,9 @@ export function stappenbalk(huidig) {
 // Cliëntenlijst controleren (public/js/pro-app.js); alles lokaal in de browser
 const tegel = (url, ico, kop, tekst, wanneer) => `<a class="vl-kaart" href="${url}"><span class="o-ico">${icoon(ico, 'groot')}</span><strong>${kop}</strong><span>${tekst}</span><span class="vl-wanneer">${icoon('klok', 'klein')} ${wanneer}</span></a>`;
 
+// Sommige zinnen kloppen alleen vóór of na een datum; de site wordt elke ochtend gebouwd
+const na = (dag, nu = new Date()) => nu.getTime() >= Date.parse(`${dag}T00:00:00+01:00`);
+
 const eerlijk = `<aside class="let-op" aria-label="Zo verdient ToeslagBuddy"><strong>Zo verdient ToeslagBuddy.</strong> Bij vaste lasten kunnen partnerlinks staan naar vergelijkers of aanbieders. Kies je via zo’n link, dan krijgen wij een vergoeding van die partij. Jij betaalt niets extra. Partners hebben geen invloed op de uitleg, en we zetten er altijd “Partnerlink” bij.</aside>`;
 
 const buddyTip = (wat) => `<aside class="kruis o-buddy" aria-label="Herinnering"><span class="o-ico">${icoon('kalender', 'groot')}</span><div><h3>Vergeet de datum niet</h3><p>Zet ${wat} in Mijn Buddy. Dan staat er op tijd een herinnering in je eigen agenda.</p><a class="knop-licht" href="/mijn-buddy/">Naar Mijn Buddy →</a></div></aside>`;
@@ -85,20 +90,26 @@ export const stappenPaginas = [
     slug: '/besparen/',
     kort: 'Vaste lasten omlaag',
     title: 'Vaste lasten verlagen: zorgverzekering, energie en internet',
-    description: 'Verlaag je vaste lasten: wanneer je kunt overstappen van zorgverzekering, energie, internet en mobiel, en waar je op let. Onafhankelijk uitgelegd.',
+    description: 'Verlaag je vaste lasten: wanneer je kunt overstappen van zorgverzekering, energie, internet en mobiel, en waar je op let en wanneer wij iets verdienen.',
     h1: 'Vaste lasten omlaag',
-    intro: 'Een toeslag is geld erbij. Wat je overhoudt, hangt ook af van wat er elke maand afgaat. Drie vaste lasten kun je zelf verlagen.',
+    intro: 'Een toeslag is geld erbij. Wat je overhoudt, hangt ook af van wat er elke maand afgaat. Vergelijk je contracten, of kijk of je hulp krijgt bij hoge kosten.',
     body: () => `
-<div class="vl-raster" id="vaste-lasten">
-${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'De goedkoopste en duurste basisverzekering schelen ruim € 50 per maand, voor dezelfde basisdekking.', `Overstappen kan tot en met 31 december ${new Date().getFullYear()}`)}
+<h2 id="vaste-lasten">Vergelijken en overstappen</h2>
+<div class="vl-raster">
 ${tegel('/energie-besparen/', 'bliksem', 'Energie', 'Vergelijk je contract, zet je maandbedrag goed en kijk of je gemeente helpt bij een laag inkomen.', 'Variabel contract: altijd. Vast contract: aan het einde.')}
-${tegel('/noodfonds-energie/', 'hand', 'Noodfonds Energie', 'Steun van € 120 tot € 1.800 als je veel van je inkomen kwijt bent aan energie. Doe de check in een minuut.', 'Aanvragen van 4 januari tot en met 7 mei 2027')}
-${tegel('/warmterekening-niet-betalen/', 'waarschuwing', 'Stadsverwarming te duur?', 'Zie wat warmte in 2027 hoogstens mag kosten, wat je rechten zijn en maak een brief voor een betalingsregeling.', 'Hogere prijzen vanaf 1 januari 2027')}
-${tegel('/energiesubsidie/', 'huis', 'Subsidie voor je woning', 'Isolatie, glas of een warmtepomp: wat krijg je terug van het Rijk en van je gemeente?', 'Aanvragen vanaf 5 januari 2027')}
-${tegel('/laadpaal-vergoeding/', 'bliksem', 'Geld voor thuisladen', 'Laad je je elektrische auto thuis? Bereken je vergoeding en lees waar je op moet letten.', 'Contract loopt per kalenderjaar')}
-${tegel('/eigen-risico-berekenen/', 'rekenmachine', 'Eigen risico', 'Een vrijwillig eigen risico geeft premiekorting, maar kost je meer als je zorg nodig hebt. Reken uit wat voor jou slim is.', 'Kies je eigen risico vóór 1 januari')}
 ${tegel('/internet-en-mobiel-besparen/', 'telefoon', 'Internet en mobiel', 'Na je eerste contractperiode kun je elke maand opzeggen. Daar zit vaak de grootste besparing.', 'Na de contractperiode: maandelijks opzegbaar')}
+${tegel('/zorgverzekering-overstappen/', 'zorg', 'Zorgverzekering', 'Dezelfde basisdekking, maar volgens vergelijkingssites tot ruim € 50 per maand verschil.', overstapMoment().tegel)}
+${tegel('/eigen-risico-berekenen/', 'rekenmachine', 'Eigen risico', 'Een vrijwillig eigen risico geeft premiekorting, maar kost je meer als je zorg nodig hebt. Reken uit wat voor jou slim is.', 'Elk jaar te kiezen vóór 1 januari')}
 </div>
+<h2>Hulp en geld bij hoge energiekosten</h2>
+<div class="vl-raster">
+${tegel('/noodfonds-energie/', 'hand', 'Noodfonds Energie', 'Steun van € 120 tot € 1.800 als je veel van je inkomen kwijt bent aan energie. Doe de check in een minuut.', na('2027-05-08') ? 'Aanvragen kon tot en met 7 mei 2027' : 'Aanvragen van 4 januari tot en met 7 mei 2027')}
+${tegel('/warmterekening-niet-betalen/', 'waarschuwing', 'Stadsverwarming te duur?', 'Zie wat warmte in 2027 hoogstens mag kosten, wat je rechten zijn en maak een brief voor een betalingsregeling.', na('2027-01-01') ? 'Hogere prijzen sinds 1 januari 2027' : 'Hogere prijzen vanaf 1 januari 2027')}
+${tegel('/energiesubsidie/', 'huis', 'Subsidie voor je woning', 'Isolatie, glas of een warmtepomp: wat krijg je terug van het Rijk en van je gemeente?', na('2027-01-06') ? 'Aanvragen kan nu bij de RVO' : 'Aanvragen vanaf 5 januari 2027')}
+${tegel('/laadpaal-vergoeding/', 'bliksem', 'Geld voor thuisladen', 'Laad je je elektrische auto thuis? Bereken je vergoeding en lees waar je op moet letten.', 'Contract loopt per kalenderjaar')}
+</div>
+<h2>Meteen vergelijken</h2>
+${vergelijkFeiten()}
 ${partnerBlok('energie', 'besparen')}
 ${partnerBlok('internet', 'besparen')}
 ${partnerBlok('mobiel', 'besparen')}
@@ -107,7 +118,7 @@ ${partnerBlok('verzekeringen', 'besparen')}
 <p>ToeslagBuddy helpt je op drie manieren meer over te houden: <a href="/#check">krijg wat je toekomt</a>, <a href="/toeslag-terugbetalen/">betaal niets terug</a> en verlaag je vaste lasten. Voor veel huishoudens met een toeslag zijn de vaste lasten de grootste uitgave. Een kwartier vergelijken levert daar vaak meer op dan een jaar lang op de boodschappen letten.</p>
 <h2>Wanneer kun je overstappen?</h2>
 ${tabel(['Vaste last', 'Wanneer overstappen', 'Let op'], [
-  ['Zorgverzekering', `Tot en met 31 december ${new Date().getFullYear()}; je nieuwe verzekering gaat in op 1 januari`, 'Je zorgtoeslag verandert niet als je overstapt. De nieuwe verzekeraar zegt je oude verzekering voor je op.'],
+  ['Zorgverzekering', overstapMoment().tabel, 'Je zorgtoeslag verandert niet als je overstapt. De nieuwe verzekeraar zegt je oude verzekering voor je op.'],
   ['Energie, variabel contract', 'Altijd, met een opzegtermijn van hoogstens 30 dagen', 'Je nieuwe leverancier regelt de opzegging.'],
   ['Energie, vast contract', 'Kosteloos aan het einde van je contract', 'Tussentijds opzeggen kan een opzegvergoeding kosten. Kijk in je contract.'],
   ['Internet en mobiel', 'Na de eerste contractperiode elke maand, met een opzegtermijn van hoogstens 1 maand', 'Met nummerbehoud houd je je telefoonnummer.'],
@@ -189,9 +200,9 @@ ${eerlijk}`,
 <div data-salderen-uitkomst aria-live="polite"></div>
 </section>
 ${partnerBlok('energie', 'einde-salderen')}
-<h2>Wat verandert er op 1 januari 2027?</h2>
+<h2>${na('2027-01-01') ? 'Wat is er sinds 1 januari 2027 anders?' : 'Wat verandert er op 1 januari 2027?'}</h2>
 <ul>
-<li><strong>Tot en met 31 december 2026</strong> streep je de stroom die je teruglevert weg tegen de stroom die je gebruikt. Daarover betaal je geen stroomkosten, netwerkkosten en energiebelasting.</li>
+<li><strong>Tot en met 31 december 2026</strong> ${na('2027-01-01') ? 'streepte' : 'streep'} je de stroom die je teruglevert weg tegen de stroom die je gebruikt. Daarover ${na('2027-01-01') ? 'betaalde' : 'betaal'} je geen stroomkosten, netwerkkosten en energiebelasting.</li>
 <li><strong>Vanaf 1 januari 2027</strong> mag dat niet meer. Je kunt wel blijven terugleveren, en voor alle stroom die je teruglevert krijg je een <strong>vergoeding</strong> van je energieleverancier.</li>
 <li><strong>Tot 2030</strong> moet die vergoeding minimaal 50% van het kale leveringstarief zijn (het stroomtarief zonder belastingen). Hoe hoog precies, hangt af van je contract.</li>
 <li>Stroom die je <strong>zelf opwekt en direct gebruikt</strong>, blijft het voordeligst: daarover betaal je geen belastingen en geen terugleverkosten.</li>
@@ -202,7 +213,7 @@ ${partnerBlok('energie', 'einde-salderen')}
 <h2>Is een thuisbatterij slim?</h2>
 <p>Met een thuisbatterij bewaar je stroom van overdag voor 's avonds. Zo gebruik je meer van je eigen stroom en lever je minder terug. Wat dat oplevert, hangt af van het verschil tussen je stroomprijs en je netto terugleververgoeding: de rekenhulp hierboven rekent het voor je uit.</p>
 <ul>
-<li><strong>Dubbele energiebelasting:</strong> zonder salderen zou je energiebelasting kunnen betalen over stroom die je alleen in je batterij opslaat en weer teruglevert. Vanaf 1 januari 2027 kunnen energieleveranciers dat voorkomen, als ze met je slimme meter kunnen aantonen welke stroom alleen is opgeslagen en weer teruggeleverd. Niet elke leverancier kan dat al op 1 januari. <strong>Vraag je leverancier of hij dit doet</strong> voordat je een batterij koopt.</li>
+<li><strong>Dubbele energiebelasting:</strong> zonder salderen zou je energiebelasting kunnen betalen over stroom die je alleen in je batterij opslaat en weer teruglevert. Vanaf 1 januari 2027 kunnen energieleveranciers dat voorkomen, als ze met je slimme meter kunnen aantonen welke stroom alleen is opgeslagen en weer teruggeleverd. Niet elke leverancier kan dat meteen. <strong>Vraag je leverancier of hij dit doet</strong> voordat je een batterij koopt.</li>
 <li><strong>Goedkoper alternatief:</strong> zet de wasmachine, vaatwasser of het laden van je auto overdag aan, als de zon schijnt. Dat kost niets en werkt net zo: meer eigen stroom gebruiken.</li>
 </ul>
 <h2>Huur je een woning met zonnepanelen van je verhuurder?</h2>

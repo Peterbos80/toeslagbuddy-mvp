@@ -40,3 +40,25 @@ test('vergelijker: pas na een klik, geen toegang tot onze opslag, hoogte past zi
     await s.stop();
   }
 });
+
+test('vergelijker: laadt hij niet, dan staat er een melding met een andere weg en kun je het opnieuw proberen', async () => {
+  const s = await start();
+  try {
+    const ctx = await s.browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' });
+    let pogingen = 0;
+    await ctx.route(/daisycon\.tools|whitelabeled\.nl/, (r) => (pogingen++, r.abort()));
+    const p = await ctx.newPage();
+    await p.goto(`${s.basis}/energie-besparen/`);
+    const blok = p.locator('[data-vergelijker=energie]');
+    await blok.getByRole('button', { name: 'Open de energievergelijker' }).click();
+    await blok.getByText('De vergelijker laadt nu niet.').waitFor();
+    assert.equal(await blok.locator('iframe').count(), 0, 'geen leeg vlak');
+    assert.equal(await blok.locator('a[href^="https://consument.acm.nl/"]').count(), 1);
+    const eerst = pogingen;
+    await blok.getByRole('button', { name: 'Probeer opnieuw' }).click();
+    await p.waitForFunction(() => !document.querySelector('[data-vg-mis]').hidden);
+    assert.ok(pogingen > eerst);
+  } finally {
+    await s.stop();
+  }
+});

@@ -348,7 +348,7 @@ ${bron([['Rijksoverheid: geld verdienen met je laadpaal', LAADPAAL_BRON.rijk], [
     title: 'Subsidie isolatie en warmtepomp 2027: wat krijg je?',
     description: 'Vanaf 5 januari 2027 kun je weer ISDE-subsidie aanvragen. Bekijk wat er verandert voor isolatie en warmtepompen, en of je gemeente ook subsidie geeft.',
     h1: 'Subsidie voor isolatie en je warmtepomp',
-    intro: 'Het geld voor 2026 is op. Vanaf 5 januari 2027 kun je weer landelijke subsidie aanvragen, met andere bedragen. Daarnaast hebben veel gemeenten een eigen subsidie.',
+    intro: `${new Date() < new Date('2027-01-06T00:00:00+01:00') ? 'Het geld voor 2026 is op. Vanaf 5 januari 2027 kun je weer landelijke subsidie aanvragen, met andere bedragen.' : 'Sinds 5 januari 2027 kun je weer landelijke subsidie aanvragen bij de RVO, met andere bedragen dan in 2026.'} Daarnaast hebben veel gemeenten een eigen subsidie.`,
     body: () => `
 <section class="kansen-band" aria-labelledby="es-gem"><div><h2 id="es-gem">Geeft jouw gemeente ook subsidie?</h2><p>Zoek op je postcode. Je ziet de regels voor isolatie en verduurzamen die in jouw gemeente gelden.</p></div><div class="kansen-band-knoppen"><a class="knop" href="/regelingen-gemeente/#woning">Zoek op je postcode</a></div></section>
 <h2>Wat verandert er in 2027?</h2>

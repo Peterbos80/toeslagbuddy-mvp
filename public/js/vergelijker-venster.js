@@ -27,7 +27,13 @@
       window.parent.postMessage({ soort: 'vergelijker-hoogte', hoogte: h }, '*');
     }
   };
+  // Laten weten of de vergelijker er echt staat, of dat zijn script niet laadde
+  const zeg = (soort) => window.parent.postMessage({ soort }, '*');
+  addEventListener('error', (e) => e.target?.tagName === 'SCRIPT' && zeg('vergelijker-mis'), true);
   addEventListener('DOMContentLoaded', () => {
+    const vak = document.querySelector('.dc-tool');
+    const wacht = new MutationObserver(() => vak.getBoundingClientRect().height > 40 && (zeg('vergelijker-klaar'), wacht.disconnect()));
+    wacht.observe(vak, { childList: true, subtree: true });
     new ResizeObserver(meld).observe(document.querySelector('main'));
     meld();
   });

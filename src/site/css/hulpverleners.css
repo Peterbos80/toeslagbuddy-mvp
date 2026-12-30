@@ -45,3 +45,6 @@
 .hv-momenten strong, .hv-momenten span { display: block; }
 .hv-momenten span { font-size: 1rem; color: var(--zacht); }
 @media print { [data-print='client'] .inhoud > :not(#hv-uitkomst), [data-print='lijst'] .inhoud > :not(#pro-uitkomst), .hv-dossier textarea { display: none !important; } .hv-print { display: block; white-space: pre-wrap; font: inherit; } }
+
+/* Op de telefoon staat de controle een paar schermen lager: laat hier de knop wel zien */
+@media (max-width: 899px) { .foto-breed .knop { display: inline-block; margin-top: 10px; } }

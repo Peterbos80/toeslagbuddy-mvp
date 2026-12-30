@@ -18,7 +18,7 @@ const veilig = `<ul>
 // Zelf installeren in WordPress: geen code plakken (wordpress/toeslagbuddy-rekenhulp)
 const wordpress = `<h2 id="wordpress">Gebruik je WordPress?</h2>
 <ol class="kort">
-<li><a href="/download/toeslagbuddy-rekenhulp.zip" download data-plugin>Download de gratis plugin</a> (zip, 5 kB).</li>
+<li><a href="/download/toeslagbuddy-rekenhulp.zip" download data-plugin>Download de gratis plugin</a> (zip-bestand).</li>
 <li>Ga in WordPress naar Plugins, kies ‘Nieuwe plugin’ en dan ‘Plugin uploaden’.</li>
 <li>Zet op je pagina het blok ‘ToeslagBuddy rekenhulp’. Je kiest daar welke rekenhulp je wilt en vult voor kinderopvang jullie uurtarief in.</li>
 </ol>
@@ -29,25 +29,21 @@ export const organisatiePaginas = [
     slug: '/voor-organisaties/',
     sectie: 'pro',
     kort: 'Voor organisaties',
+    css: ['organisaties'],
     title: 'Gratis toeslagen-rekentool voor je eigen website',
     description: 'Gratis rekenhulpen voor toeslagen op de website van je gemeente, woningcorporatie, school, werkgever of kinderopvang. Eén regel code, geen cookies.',
     h1: 'Help je bezoekers aan hun toeslagen, op je eigen website',
     intro: 'Voor gemeenten, woningcorporaties, scholen, werkgevers en kinderopvang. Je plakt één regel code en bezoekers zien meteen waar ze misschien recht op hebben. Gratis.',
     body: () => `
 <h2>Kies wat bij jullie past</h2>
-<div class="tabel-scroll" tabindex="0" role="region" aria-label="Rekenhulpen per soort organisatie">
-<table>
-<thead><tr><th scope="col">Jullie zijn</th><th scope="col">Jullie bezoekers willen weten</th><th scope="col">Gebruik dit</th></tr></thead>
-<tbody>
-<tr><td>Kinderopvang</td><td>Wat kost de opvang mij netto per maand?</td><td><a href="/voor-organisaties/kinderopvang/">Rekenhulp met jullie eigen uurtarief</a></td></tr>
-<tr><td>Woningcorporatie</td><td>Kan ik huurtoeslag krijgen?</td><td><a href="/widget/">Toeslagen-snelcheck</a></td></tr>
-<tr><td>Gemeente of wijkteam</td><td>Welke hulp mis ik nog?</td><td><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/regelingen-gemeente/">regelingen per gemeente</a></td></tr>
-<tr><td>Mbo, hbo of universiteit</td><td>Ik word 18. Krijg ik zorgtoeslag?</td><td><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/toeslagen-student/">uitleg voor studenten</a></td></tr>
-<tr><td>Werkgever</td><td>Houd ik iets over van mijn loonsverhoging?</td><td><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/hoger-inkomen-toeslag/">rekenhulp bij een hoger inkomen</a></td></tr>
-<tr><td>Bewindvoerder of schuldhulp</td><td>Klopt het voor al mijn cliënten?</td><td><a href="/hulpverleners/">Controle per cliënt of voor je hele lijst</a></td></tr>
-</tbody>
-</table>
-</div>
+<ul class="org-keuze">
+<li><h3>Kinderopvang</h3><p>“Wat kost de opvang mij netto per maand?”</p><p><a href="/voor-organisaties/kinderopvang/">Rekenhulp met jullie eigen uurtarief</a></p></li>
+<li><h3>Woningcorporatie</h3><p>“Kan ik huurtoeslag krijgen?”</p><p><a href="/widget/">Toeslagen-snelcheck</a></p></li>
+<li><h3>Gemeente of wijkteam</h3><p>“Welke hulp mis ik nog?”</p><p><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/regelingen-gemeente/">regelingen per gemeente</a></p></li>
+<li><h3>Mbo, hbo of universiteit</h3><p>“Ik word 18. Krijg ik zorgtoeslag?”</p><p><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/toeslagen-student/">uitleg voor studenten</a></p></li>
+<li><h3>Werkgever</h3><p>“Houd ik iets over van mijn loonsverhoging?”</p><p><a href="/widget/">Toeslagen-snelcheck</a> en <a href="/hoger-inkomen-toeslag/">rekenhulp bij een hoger inkomen</a></p></li>
+<li><h3>Bewindvoerder of schuldhulp</h3><p>“Klopt het voor al mijn cliënten?”</p><p><a href="/hulpverleners/">Controle per cliënt of voor je hele lijst</a></p></li>
+</ul>
 
 <h2>Meteen plaatsen</h2>
 <p>Dit is de code van de toeslagen-snelcheck. Bezoekers beantwoorden een paar vragen en zien welke toeslagen ze misschien missen. <a href="/widget/">Bekijk eerst het voorbeeld</a>.</p>
@@ -66,7 +62,7 @@ ${wordpress}
 ${veilig}
 
 <h2 id="aanvragen">Laat de code naar je mailen</h2>
-<p>Handig als een collega de website beheert. Je krijgt de link en de stappen in je mailbox.</p>
+<p>Handig als een collega de website beheert. Je krijgt de link en de stappen per e-mail. Die komt niet meteen: meestal binnen een werkdag. Wil je nu beginnen? Kopieer dan de code hierboven.</p>
 ${formulier('organisatie', 'Rekenhulp voor organisaties', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['doel', 'Voor wie wil je het gebruiken?', 'text', false], ['wens', 'Wat zou het voor jullie beter maken? Bijvoorbeeld eigen kleuren of eigen regelingen', 'textarea', false], prijs], 'Mail mij de code', NOOT)}
 
 <h2>Waarom is dit gratis?</h2>
@@ -117,7 +113,7 @@ ${wordpress}
 ${veilig}
 
 <h2 id="aanvragen">Laat de code naar je mailen</h2>
-<p>Handig als een collega de website beheert. Je krijgt de link en de stappen in je mailbox.</p>
+<p>Handig als een collega de website beheert. Je krijgt de link en de stappen per e-mail. Die komt niet meteen: meestal binnen een werkdag. Wil je nu beginnen? Kopieer dan de code hierboven.</p>
 ${formulier('organisatie-kinderopvang', 'Rekenhulp kinderopvang', [['organisatie', 'Organisatie', 'text', true, 'organization'], ['email', 'E-mail', 'email', true, 'email'], ['locaties', 'Hoeveel locaties hebben jullie?', 'text', false], ['wens', 'Wat zou de rekenhulp voor jullie beter maken?', 'textarea', false], prijs], 'Mail mij de code', NOOT)}
 <p>Geen kinderopvang? Bekijk <a href="/voor-organisaties/">wat er is voor andere organisaties</a>.</p>`,
     faq: [

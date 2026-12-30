@@ -71,7 +71,7 @@ test('rekenhulp verpleeghuis: voorbeeld van het CAK (lage en hoge bijdrage) en i
   await ctx.close();
 });
 
-test('rekenhulp verpleeghuis: na afloop van het jaar geen oude bedragen, wel de bekende grenzen en het CAK', async () => {
+test('rekenhulp verpleeghuis: na afloop van het jaar eerst de nieuwe grenzen en het CAK, dan pas het bedrag van vorig jaar', async () => {
   const regels = leesRegels();
   const wlz = actueel(regels, 'wlz');
   const vooruit = regels[`vooruit-wlz-${wlz.jaar + 1}`];
@@ -82,8 +82,15 @@ test('rekenhulp verpleeghuis: na afloop van het jaar geen oude bedragen, wel de 
   await blok.locator('[name=verzamelinkomen]').fill('18000');
   await blok.locator('button[type=submit]').click();
   const uit = await tekst(blok.locator('[data-uitkomst]'));
-  assert.match(uit, /rekenen we er niet mee/);
-  assert.ok(!uit.includes(bedrag(wlz.bedragen.laagMin.waarde)), 'oud bedrag getoond');
+  // Zonder de nieuwe grenzen valt de rekenhulp veilig uit; met de grenzen staat er groot bij welk jaar het is
+  const oud = uit.indexOf(bedrag(wlz.bedragen.laagMin.waarde));
+  if (vooruit) {
+    assert.ok(uit.includes(`Let op: dit is de bijdrage van ${wlz.jaar}`), uit);
+    assert.ok(oud > uit.indexOf(bedrag(vooruit.bedragen.hoogMax.waarde)), 'het oude bedrag staat onder de nieuwe grenzen');
+  } else {
+    assert.match(uit, /rekenen we er niet mee/);
+    assert.equal(oud, -1, 'oud bedrag getoond');
+  }
   if (vooruit) for (const k of ['laagMin', 'laagMax', 'hoogMax']) assert.ok(uit.includes(bedrag(vooruit.bedragen[k].waarde)), k);
   assert.ok((await blok.locator('[data-uitkomst] a[href*="hetcak.nl"]').count()) >= 1);
   await ctx.close();

@@ -186,17 +186,19 @@ function rekenhulpen() {
   const wmoNa = REGELS[`wmo-${wmo.jaar + 1}`];
   // Grenzen die het CAK al publiceerde voordat alle rekenregels voor dat jaar er zijn
   const vooruit = REGELS[`vooruit-wlz-${w.jaar + 1}`];
-  const wlzNu = bruikbaar(w);
+  // Na 1 januari gelden de regels van vorig jaar niet meer, maar de nieuwe grenzen zijn er wel
+  const vorig = !bruikbaar(w) && vooruit && bruikbaar(vooruit);
+  const verkoop = new Date().getFullYear();
   const vast = (t) => t.replace(/€ /g, '€\u00a0'); // euroteken en bedrag op één regel
   const van = (r, laag, hoog) => vast(laag ? `${b(r, laag)} tot ${b(r, hoog)}` : `hoogstens ${b(r, hoog)}`);
   return [
     rekenhulp({
       slug: '/familie/rekenhulp/verpleeghuis/',
       soort: 'wlz',
-      title: `Eigen bijdrage verpleeghuis berekenen (${w.jaar})`,
-      description: `Bereken de lage en hoge eigen bijdrage voor het verpleeghuis (Wlz) in ${w.jaar}, volgens het CAK. Met uitleg over vermogen en de verkoop van het huis.`,
+      title: vorig ? `Eigen bijdrage verpleeghuis ${vooruit.jaar}: wat betaal je?` : `Eigen bijdrage verpleeghuis berekenen (${w.jaar})`,
+      description: vorig ? `De eigen bijdrage voor het verpleeghuis is in ${vooruit.jaar} eerst ${b(vooruit, 'laagMin')} tot ${b(vooruit, 'laagMax')} per maand, daarna hoogstens ${b(vooruit, 'hoogMax')}. Zo rekent het CAK.` : `Bereken de lage en hoge eigen bijdrage voor het verpleeghuis (Wlz) in ${w.jaar}, volgens het CAK. Met uitleg over vermogen en de verkoop van het huis.`,
       h1: `Eigen bijdrage verpleeghuis berekenen`,
-      intro: `Wat gaat je vader of moeder betalen voor het verpleeghuis of voor langdurige zorg thuis? ${wlzNu || !vooruit ? `We rekenen het na met de methode die het CAK zelf gebruikt voor ${w.jaar}.` : `Het minimum en maximum voor ${vooruit.jaar} zijn bekend. Zodra het CAK ook alle rekenregels publiceert, rekenen we het hier weer precies voor je uit.`}`,
+      intro: vorig ? vast(`In ${vooruit.jaar} betaalt je vader of moeder de eerste 4 maanden ${b(vooruit, 'laagMin')} tot ${b(vooruit, 'laagMax')} per maand. Daarna is het hoogstens ${b(vooruit, 'hoogMax')}. Hoeveel precies hangt af van inkomen en vermogen. Reken het hier na met de regels van ${w.jaar}; die van ${vooruit.jaar} heeft het CAK nog niet allemaal gepubliceerd.`) : `Wat gaat je vader of moeder betalen voor het verpleeghuis of voor langdurige zorg thuis? We rekenen het na met de methode die het CAK zelf gebruikt voor ${w.jaar}.`,
       regelIds: [w.id, vooruit?.id].filter(Boolean),
       formulier: `
 ${veldKeuze('zorg', 'Welke zorg krijgt je ouder?', [['instelling', 'Wonen in een verpleeghuis of zorginstelling'], ['vpt', 'Volledig pakket thuis'], ['mpt', 'Zorg thuis: modulair pakket of pgb']], { gekozen: 'instelling', kaarten: true })}
@@ -216,8 +218,8 @@ ${veldEuro('arbeid', 'Inkomsten uit werk (als die er zijn)', 'Loon uit werk in d
 <li><strong>Hoge eigen bijdrage:</strong> meestal vanaf de vijfde maand in een instelling. In ${w.jaar} is dat maximaal ${b(w, 'hoogMax')} per maand.</li>
 </ul>
 <p>In sommige persoonlijke situaties blijft ook na 4 maanden de lage eigen bijdrage gelden. Wat voor jullie geldt, staat op de beschikking van het CAK.</p>
-${vooruit ? `<h2>Wat verandert er in ${vooruit.jaar}?</h2>
-<p>De bedragen gaan op 1 januari ${vooruit.jaar} iets omhoog. Het CAK rekent dan met het inkomen en vermogen van ${vooruit.peiljaar}.</p>
+${vooruit ? `<h2>${vorig ? `Wat is er in ${vooruit.jaar} anders?` : `Wat verandert er in ${vooruit.jaar}?`}</h2>
+<p>De bedragen ${vorig ? 'gingen' : 'gaan'} op 1 januari ${vooruit.jaar} iets omhoog. Het CAK rekent ${vorig ? 'nu' : 'dan'} met het inkomen en vermogen van ${vooruit.peiljaar}.</p>
 <div class="tabel-scroll" tabindex="0" role="region" aria-label="Eigen bijdrage Wlz ${w.jaar} en ${vooruit.jaar}"><table class="f-tabel"><thead><tr><th>Per maand</th><th>${w.jaar}</th><th>${vooruit.jaar}</th></tr></thead><tbody>
 <tr><td>Eerste 4 maanden in een instelling, of volledig pakket thuis</td><td>${van(w, 'laagMin', 'laagMax')}</td><td>${van(vooruit, 'laagMin', 'laagMax')}</td></tr>
 <tr><td>Zorg thuis: modulair pakket of pgb</td><td>${van(w, 'mptMin', 'mptMax')}</td><td>${van(vooruit, 'mptMin', 'mptMax')}</td></tr>
@@ -226,9 +228,9 @@ ${vooruit ? `<h2>Wat verandert er in ${vooruit.jaar}?</h2>
 <tr><td>Vermogen dat niet meetelt (met partner)</td><td>${b(w, 'toetsbedragPartner', 0)}</td><td>${b(vooruit, 'toetsbedragPartner', 0)}</td></tr></tbody></table></div>
 <p>Krijgt je ouder met AOW een korting omdat de oude ouderentoeslag is vervallen? Die wordt kleiner: in ${vooruit.jaar} gaat er twee derde af, en vanaf 2028 vervalt hij. ${bronLink('cak-wlz-2027', 'CAK: veranderingen in 2027')}</p>` : ''}
 <div class="f-kern"><h2>Drie dingen die vaak verrassen</h2><ul>
-<li><strong>Het CAK kijkt 2 jaar terug.</strong> Voor ${w.jaar} telt het inkomen en vermogen van ${w.peiljaar}.</li>
+<li><strong>Het CAK kijkt 2 jaar terug.</strong> Voor ${w.jaar} telt het inkomen en vermogen van ${w.peiljaar}${vorig ? `, voor ${vooruit.jaar} dat van ${vooruit.peiljaar}` : ''}.</li>
 <li><strong>Spaargeld telt mee, maar niet alles.</strong> Tot ${b(w, 'toetsbedragAlleen', 0)} (alleenstaand) of ${b(w, 'toetsbedragPartner', 0)} (met partner) telt vermogen niet mee. Van wat daarboven zit, telt 4% mee als inkomen.</li>
-<li><strong>Het huis verkopen werkt pas later door.</strong> De opbrengst staat pas op 1 januari van het volgende jaar als vermogen op de bank, en telt dan 2 jaar later mee. Bij verkoop in 2026 merk je het dus voor het eerst in 2029.</li>
+<li><strong>Het huis verkopen werkt pas later door.</strong> De opbrengst staat pas op 1 januari van het volgende jaar als vermogen op de bank, en telt dan 2 jaar later mee. Bij verkoop in ${verkoop} merk je het dus voor het eerst in ${verkoop + 3}.</li>
 </ul></div>
 <h2>Is het inkomen nu veel lager dan 2 jaar geleden?</h2>
 <p>Dan kun je bij het CAK een aanpassing van de eigen bijdrage aanvragen. Het CAK rekent dan met het inkomen van nu. Voor de eigen bijdrage van ${w.jaar} kan dat tot 1 mei ${w.jaar + 1}. ${bronLink('cak-wlz-aanpassen', 'CAK: aanpassing aanvragen')}</p>
