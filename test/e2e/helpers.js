@@ -29,8 +29,13 @@ export async function start() {
   const opties = !soort && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
   const browser = await (soort || chromium).launch(opties);
   // Een vers gestarte Firefox levert de eerste muisklik van de testrobot niet af op een adres (gemeten op 30-12-2026: geen enkel
-  // muissignaal, ook geen mousedown). Die eerste klik geven we hier weg, zodat hij geen test raakt.
-  if (soort === firefox) { const p = await browser.newPage(); await p.goto(`${basis}/404.html`); await p.mouse.click(5, 5); await p.waitForTimeout(150); await p.close(); }
+  // muissignaal, ook geen mousedown). Die eerste klik geven we hier weg: we klikken tot er echt een signaal aankomt.
+  if (soort === firefox) {
+    const p = await browser.newPage(); await p.goto(`${basis}/404.html`);
+    await p.evaluate(() => { window.gehoord = 0; addEventListener('click', () => { window.gehoord++; }, true); });
+    for (let i = 0; i < 20 && !(await p.evaluate(() => window.gehoord)); i++) { await p.mouse.click(5, 5 + i); await p.waitForTimeout(100); }
+    await p.close();
+  }
   // Statistieken (GoatCounter) nooit echt laden in tests: geen telling, geen netwerk
   const nieuw = browser.newContext.bind(browser);
   browser.newContext = async (o = {}) => {

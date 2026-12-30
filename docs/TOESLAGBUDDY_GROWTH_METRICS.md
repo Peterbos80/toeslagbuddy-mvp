@@ -42,12 +42,13 @@ We tellen vaste namen, nooit wat iemand invult.
 
 | Verandering | Kijk naar | Wanneer | Goed als |
 |---|---|---|---|
-| Nieuwe startpagina | deel van de bezoekers dat de Radar begint | na zes weken | hoger dan in de zes weken ervoor |
-| Nieuwe pagina voor hulpverleners | bezoek dat het voorbeeld of de controle gebruikt | na zes weken | meer dan 1 op de 10 |
+| Nieuwe startpagina | deel van de bezoekers dat doorgaat naar de Radar | na zes weken | minstens 1 op de 5 |
+| Nieuwe pagina voor hulpverleners | bezoek dat het voorbeeld of de controle gebruikt | na 90 dagen | minstens 1 op de 10 |
 | Pilot | aanmeldingen en evaluaties | na drie maanden | zie het [plan](TOESLAGBUDDY_B2B_PLAN.md) |
 | Titel van de startpagina | plek in Google op ‘toeslagen berekenen’ | na zes weken | niet lager |
 
-Bij minder dan 100 bezoeken per groep trekken we geen conclusie.
+De eerste twee staan als experiment klaar in `data/agents/experimenten.json`. De agents beoordelen ze zelf en zetten het vervolg klaar.
+Bij te weinig bezoek (minder dan 200 op de startpagina of 100 bij hulpverleners) trekken ze geen conclusie.
 
 ## Eerste 90 dagen
 

@@ -48,8 +48,7 @@
    "waarde": "Een eerlijke rekensom: kleine kantoren alleen brengen het doel niet dichtbij",
    "grond": "bewijs voor de markt, aanname voor onze prijs",
    "bestanden": [
-    "data/agents/segmenten.json",
-    "supabase/functions/agents/code/data.js"
+    "data/agents/segmenten.json"
    ],
    "afhankelijkheden": "",
    "risico": "laag",
@@ -371,7 +370,7 @@
    "acceptatie": "Elke actieve link hoort bij een goedgekeurde campagne",
    "tests": "test/partners*.test.js, test/e2e/vergelijker*.e2e.js",
    "status": "DONE",
-   "bewijs": "Vier van vier vergelijkers laadden op 29 december"
+   "bewijs": "Vier van vier vergelijkers laadden op 30 december op de echte site"
   },
   {
    "id": "GRO-20",
@@ -684,7 +683,7 @@
    "batch": 13,
    "onderdeel": "Pagina sprong terug",
    "probleem": "Wie in een veld tikte en binnen 0,3 seconde doorscrolde, sprong terug naar dat veld",
-   "oplossing": "Alleen bijschuiven als het veld half achter de vaste balk zit",
+   "oplossing": "Met het toetsenbord schuift een veld altijd in beeld (nodig voor Safari); na een tik of muisklik springt de pagina niet terug",
    "waarde": "Rustiger gebruik op de telefoon",
    "grond": "bewijs: gemeten in de browser",
    "bestanden": [

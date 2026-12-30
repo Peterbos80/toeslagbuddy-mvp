@@ -80,7 +80,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Oplossing | Aanname verlaagd naar € 120 per jaar per kantoor, met de bron erbij |
 | Verwachte commerciële waarde | Een eerlijke rekensom: kleine kantoren alleen brengen het doel niet dichtbij |
 | Bewijs of hypothese | bewijs voor de markt, aanname voor onze prijs |
-| Bestanden | data/agents/segmenten.json, supabase/functions/agents/code/data.js |
+| Bestanden | data/agents/segmenten.json |
 | Afhankelijk van | – |
 | Risico | laag |
 | Acceptatie | De agents rekenen met de nieuwe aanname |
@@ -341,7 +341,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Risico | laag |
 | Acceptatie | Elke actieve link hoort bij een goedgekeurde campagne |
 | Tests | test/partners*.test.js, test/e2e/vergelijker*.e2e.js |
-| Bewijs | Vier van vier vergelijkers laadden op 29 december |
+| Bewijs | Vier van vier vergelijkers laadden op 30 december op de echte site |
 
 ### GRO-20 · Ontbrekende partners
 
@@ -605,7 +605,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | --- | --- |
 | Prioriteit, batch, status | P2, batch 13, DONE |
 | Probleem | Wie in een veld tikte en binnen 0,3 seconde doorscrolde, sprong terug naar dat veld |
-| Oplossing | Alleen bijschuiven als het veld half achter de vaste balk zit |
+| Oplossing | Met het toetsenbord schuift een veld altijd in beeld (nodig voor Safari); na een tik of muisklik springt de pagina niet terug |
 | Verwachte commerciële waarde | Rustiger gebruik op de telefoon |
 | Bewijs of hypothese | bewijs: gemeten in de browser |
 | Bestanden | public/js/site.js |
