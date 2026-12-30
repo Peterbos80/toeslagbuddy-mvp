@@ -251,9 +251,9 @@
    "risico": "laag",
    "acceptatie": "geen nieuwslink geeft 404",
    "tests": "scripts/seo-extern.js",
-   "status": "OPEN",
+   "status": "DONE",
    "voor": "techniek",
-   "reden": "het bestand wordt automatisch gevuld; hoort in het ophaalscript"
+   "bewijs": "link in data/nieuws.json wijst naar de actuele SVB-pagina"
   },
   {
    "id": "SEO-14",
@@ -287,10 +287,10 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "vier data met bron en controledatum",
-   "tests": "",
-   "status": "OPEN",
+   "tests": "test/feiten-toeslagen.test.js",
+   "status": "DONE",
    "voor": "inhoud",
-   "reden": "geen fout, wel een nuttige aanvulling"
+   "bewijs": "svb.nl, bedragen en betaaldagen, 30-12-2026"
   },
   {
    "id": "SEO-16",

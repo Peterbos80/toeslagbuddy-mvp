@@ -365,10 +365,10 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Een brief over huurverhoging krijgt uitleg met bron.",
-   "tests": "",
-   "status": "OPEN",
-   "reden": "Nieuwe afzender en huurregels vragen eigen bronnenonderzoek.",
-   "voor": "briefbuddy"
+   "tests": "test/brieflezer.test.js",
+   "status": "DONE",
+   "voor": "briefbuddy",
+   "bewijs": "opgelost in BRF: brieven van een verhuurder worden herkend"
   },
   {
    "id": "REC-21",

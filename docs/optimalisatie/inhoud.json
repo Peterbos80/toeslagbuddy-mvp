@@ -293,9 +293,8 @@
    "risico": "laag",
    "acceptatie": "Percentage 2027 met bron.",
    "tests": "",
-   "status": "OPEN",
-   "bewijs": "",
-   "reden": "Onderdeel van een andere agent.",
+   "status": "DONE",
+   "bewijs": "bevestigd in docs/optimalisatie/feiten-recht.md",
    "voor": "recht"
   },
   {

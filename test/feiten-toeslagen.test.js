@@ -1,5 +1,6 @@
 // Regressietest op officiële feiten: elk bedrag hieronder is op 29 december 2026 gelezen
 // bij de bron die erbij staat. Zie docs/optimalisatie/feiten-toeslagen.md.
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zorgtoeslag, huurtoeslag, kindgebondenBudget, kinderopvangtoeslag, kotPercentage, allesCheck } from '../src/calc/toeslagen.js';
@@ -158,4 +159,12 @@ test('teksten: alleen samenwonen maakt je geen toeslagpartner', () => {
     assert.equal(hints.length, 2);
     for (const h of hints) { assert.match(h, nodig); assert.doesNotMatch(h, fout); }
   }
+});
+
+test('kinderbijslag: de betaaldagen van de SVB staan op de pagina zolang ze gelden', async () => {
+  const { KINDERBIJSLAG: K } = await import('../src/calc/params.js');
+  assert.deepEqual(K.betaaldagen.dagen.map(([d]) => d), ['4 januari', '1 april', '1 juli', '4 oktober']);
+  const html = readFileSync(new URL('../dist/kinderbijslag-berekenen/index.html', import.meta.url), 'utf8');
+  if (new Date().getFullYear() <= K.betaaldagen.jaar) for (const [d] of K.betaaldagen.dagen) assert.match(html, new RegExp(`${d} ${K.betaaldagen.jaar}`));
+  else assert.doesNotMatch(html, /Betaaldagen kinderbijslag/);
 });

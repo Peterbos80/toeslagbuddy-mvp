@@ -414,7 +414,10 @@ ${tabel(['Leeftijd kind', 'Per kwartaal (vanaf 1 juli)', 'Per kwartaal (tot 1 ju
   ['12 tot en met 17 jaar', e2(B.perKwartaal.tot18), e2(B.perKwartaalEersteHelft.tot18)],
 ])}
 <p>De SVB past de bedragen twee keer per jaar aan: op 1 januari en 1 juli. Onze rekenhulp gebruikt de bedragen vanaf 1 juli ${JAAR}.${HJ > JAAR ? ` De bedragen voor ${HJ} zijn bij onze laatste controle nog niet gepubliceerd. Kijk op svb.nl voor het nieuwste bedrag.` : ''}</p>
-<h2>Voorwaarden</h2>
+${new Date().getFullYear() <= B.betaaldagen.jaar ? `<h2>Betaaldagen kinderbijslag ${B.betaaldagen.jaar}</h2>
+<p>De SVB betaalt altijd ná afloop van een kwartaal.</p>
+${tabel(['Betaaldag', 'Voor welke maanden'], B.betaaldagen.dagen.map(([dag, waarvoor]) => [`${dag} ${B.betaaldagen.jaar}`, waarvoor]))}
+` : ''}<h2>Voorwaarden</h2>
 <ul>
 <li>Je kind is jonger dan 18 jaar en woont bij je, of je betaalt flink mee aan de kosten.</li>
 <li>Voor kinderen van 16 en 17: meestal moeten ze naar school gaan of een opleiding volgen. Hoeveel je kind zelf verdient, maakt niet uit. Bekijk de voorwaarden op <a href="https://www.svb.nl/kinderbijslag" rel="noopener">svb.nl</a>.</li>
@@ -425,7 +428,7 @@ ${tabel(['Leeftijd kind', 'Per kwartaal (vanaf 1 juli)', 'Per kwartaal (tot 1 ju
 ${alleCheckLink}`,
     faq: [
       ['Is kinderbijslag afhankelijk van mijn inkomen?', 'Nee, iedereen met kinderen tot 18 jaar krijgt hetzelfde bedrag, ongeacht het inkomen.'],
-      ['Wanneer wordt kinderbijslag uitbetaald?', 'Na afloop van elk kwartaal: begin januari, april, juli en oktober.'],
+      ['Wanneer wordt kinderbijslag uitbetaald?', `Na afloop van elk kwartaal: begin januari, april, juli en oktober.${new Date().getFullYear() <= B.betaaldagen.jaar ? ` In ${B.betaaldagen.jaar} is dat op ${B.betaaldagen.dagen.slice(0, 3).map(([d]) => d).join(', ')} en ${B.betaaldagen.dagen[3][0]}.` : ''}`],
       ['Krijg ik meer kinderbijslag voor mijn tweede kind?', 'Nee, het bedrag hangt alleen af van de leeftijd van het kind, niet van het aantal kinderen.'],
     ],
   },
