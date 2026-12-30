@@ -144,7 +144,7 @@ Er is geen pagina, functie of afbeelding verdwenen: alle 864 bestanden van de vo
 ## 11. Openstaande risico's
 
 Tien risico's staan in het [register](TOESLAGBUDDY_COMMERCIAL_RISK_REGISTER.md). De grootste: niemand wil betalen, leveranciers bouwen het zelf in, en
-sinds 30 december 2026 komen de cijfers weer binnen.
+er is nog geen organisatie die meedoet. De bezoekcijfers komen sinds 30 december 2026 weer binnen.
 
 ## 12. KPI's
 
