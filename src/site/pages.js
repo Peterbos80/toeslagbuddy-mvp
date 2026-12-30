@@ -899,6 +899,9 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <h2>Noodstop en post</h2>
 <p class="subtiel">Berichten die de agents zelf sturen aan redacties die om nieuws vragen, en wat er terugkomt. Met de noodstop stopt alles meteen.</p>
 <div data-beheer-post></div>
+<h2>Controleur</h2>
+<p class="subtiel">Kijkt elk uur los van de agents of alles klopt. De agents kunnen een bevinding niet wijzigen of wissen. Bij iets ernstigs stopt hij de mail of de agents zelf, en krijg jij bericht.</p>
+<div data-beheer-controle></div>
 <h2>Agents</h2>
 <p class="subtiel">Wat de AI-agents vonden en wat jij deze week doet. Bel of schrijf alleen; mail een organisatie pas als die daar ja op zei.</p>
 <div data-beheer-agents></div>
@@ -1141,6 +1144,16 @@ ${bronnen}
 <p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
 <p>Er zijn meer websites met ‘Buddy’ in de naam. Daar horen wij niet bij: ToeslagBuddy staat op zichzelf. Je herkent ons aan het groene €-teken en het adres <strong>www.toeslagbuddy.nl</strong>.</p>
 <p>Ben je journalist? <a href="/pers/">Hier staan onze cijfers met de bron erbij</a>.</p>
+<h2 id="mail">Mail van ons gekregen? Zo zie je of hij echt is</h2>
+<p>Oplichters doen zich vaak voor als Dienst Toeslagen of een site over toeslagen. Zo herken je onze mail:</p>
+<ul>
+<li><strong>Je hebt er zelf om gevraagd.</strong> Wij sturen alleen herinneringen die je zelf aanzette, antwoord op je eigen bericht, en nieuws aan redacties die daarom vragen.</li>
+<li><strong>We vragen nooit iets van je.</strong> Geen DigiD, geen BSN, geen bankgegevens en geen geld.</li>
+<li><strong>Er zit nooit een bijlage bij.</strong></li>
+<li><strong>Elke link eindigt op www.toeslagbuddy.nl.</strong> Bij een herinnering gaat de knop eerst langs Brevo, de dienst die onze mail verstuurt.</li>
+<li><strong>De afzender klopt.</strong> Herinneringen en antwoorden komen van info@toeslagbuddy.nl. Alleen nieuws aan redacties komt van een Gmail-adres met de naam ToeslagBuddy. Die cijfers staan ook altijd op de <a href="/pers/">perspagina</a>.</li>
+</ul>
+<p>Twijfel je? Klik dan nergens op. Typ zelf www.toeslagbuddy.nl in, of vraag het via <a href="/contact/">het contactformulier</a>. Heb je al gegevens ingevuld op een nepsite? <a href="https://www.rijksoverheid.nl/onderwerpen/cybercrime-en-cybersecurity/vraag-en-antwoord/phishing" rel="noopener">Lees wat je dan moet doen</a>.</p>
 <h2>Wat maakt ToeslagBuddy anders?</h2>
 <p>Een bedrag uitrekenen is het begin. Wij helpen ook met wat daarna komt: <a href="/toeslagen-aanvragen/">aanvragen</a>, <a href="/brief-uitleggen/">een brief begrijpen</a>, <a href="/brief-maken/">bezwaar maken of in delen terugbetalen</a> en <a href="/herinneringen/">op tijd aan alles denken</a>. Alles draait om één vraag: hoe hou jij meer over?</p>
 <h2>Wat kost het? Niets.</h2>
@@ -1151,7 +1164,7 @@ ${tabel(['Wat', 'Prijs'], [
   ['Helder (vraag het in gewone taal)', 'Gratis'],
   ['Cliëntenlijst controleren voor hulpverleners', 'Gratis'],
 ])}
-<p>Er zijn geen abonnementen, geen proefperiodes en geen betaalde versies. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
+<p>Voor bezoekers is alles gratis, zonder abonnement en zonder proefperiode. Organisaties kunnen <a href="/hulpverleners/#pilot">een voorstel vragen</a>. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
 <h2>Hoe verdienen we geld?</h2>
 <ul>
 <li><strong>Partnerlinks.</strong> Op pagina's over vaste lasten staan links naar vergelijkers en aanbieders van bijvoorbeeld energie, internet en zorgverzekeringen. Sluit je via zo'n link iets af, dan krijgen wij een vergoeding van die partner. Jij betaalt daar niets extra voor. Zulke links staan altijd bij het woord <strong>Partnerlink</strong>.</li>

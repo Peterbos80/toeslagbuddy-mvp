@@ -54,7 +54,7 @@ const KORT = {
   'energie-september': 'vóór de winter: past je energiecontract nog?',
   'hulpverlener-nieuw-jaar': 'vermogen en nieuw voorschot van je cliënten controleren',
   'hulpverlener-definitief': 'definitieve berekeningen van je cliënten controleren',
-  'hulpverlener-aanvragen': 'laatste kans: toeslag over vorig jaar aanvragen voor je cliënten',
+  'hulpverlener-aanvragen': 'toeslag over vorig jaar nog aanvragen voor je cliënten',
   'hulpverlener-volgend-jaar': 'inkomen van je cliënten voor volgend jaar bijwerken',
 };
 const MAAND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
@@ -87,7 +87,8 @@ export function mailHtml(m, { basis = 'https://www.toeslagbuddy.nl', beheerder =
 <p style="margin:0"><a href="${esc(link)}" style="display:inline-block;background:#1f6b59;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">${esc(m.knop)}</a></p>
 </div>
 <p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:16px 0 0">Je krijgt deze mail omdat je je op toeslagbuddy.nl hebt aangemeld voor herinneringen over ${esc(lijst.naam.toLowerCase())}. <a href="{{ unsubscribe }}" style="color:#1f6b59">Afmelden</a> kan altijd, met één klik.</p>
-<p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:8px 0 0">ToeslagBuddy is een gratis particulier initiatief van ${esc(beheerder)} (geen bedrijf). Vragen? Mail naar ${esc(contact)}.</p>
+<p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:8px 0 0">ToeslagBuddy is een gratis particulier initiatief van ${esc(beheerder)}. Vragen? Mail naar ${esc(contact)}.</p>
+<p style="font-size:13px;line-height:1.5;color:#4a5a56;margin:8px 0 0">We horen niet bij de overheid of Dienst Toeslagen. We vragen nooit om DigiD, een BSN, bankgegevens of geld, en sturen geen bijlagen. <a href="${basis}/over/#mail" style="color:#1f6b59">Zo zie je of een mail echt van ons is</a>.</p>
 </div>
 </body></html>`;
 }

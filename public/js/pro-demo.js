@@ -395,6 +395,27 @@ const FUNCTIES = {
     };
     return kopie(db.post);
   },
+  beheer_controle(db) {
+    beheerder(db);
+    const op = new Date().toISOString();
+    db.controle ||= {
+      laatst: op, controles: 15, inkomsten: { betaald: 0, doel: 5000, uitleg: 'Er is nog geen betaald aanbod en geen betaaldienst.' }, pro: { bewaard: 2, tweede: 1 },
+      bevindingen: [
+        { sleutel: 'betaald-zonder-betaling', ernst: 'hoog', wat: 'Een organisatie staat op betaald, maar er is geen betaling gezien', bewijs: '1 organisaties', eerst: op, opgelost: null, gelezen: null },
+        { sleutel: 'kopie-te-oud', ernst: 'hoog', wat: 'De reservekopie is ouder dan twee dagen', bewijs: 'laatste kopie is te oud', eerst: op, opgelost: op, gelezen: null },
+      ],
+      besluiten: [
+        { besluit: 'Koers: Gevonden worden <b>', reden: 'De zwakste stap is interesse.', verwacht: 'Meer interesse dan nu', klaar_als: 'Interesse is hoger dan 0', risico: 'Minder voorrang voor de rest', deadline: '2027-01-27', uitkomst: null, beoordeeld: null, gelukt: null },
+        { besluit: 'Koers: Meer registers lezen', reden: 'Te weinig organisaties.', verwacht: 'Meer organisaties', klaar_als: 'Hoger dan 10', risico: 'Geen', deadline: '2026-12-20', uitkomst: 'Van 10 naar 40', vervolg: 'Doorgaan', beoordeeld: op, gelukt: true },
+      ],
+    };
+    return kopie(db.controle);
+  },
+  beheer_bevinding_gelezen(db, { bevinding }) {
+    FUNCTIES.beheer_controle(db);
+    db.controle.bevindingen.find((b) => b.sleutel === bevinding).gelezen = new Date().toISOString();
+    return kopie(db.controle);
+  },
   beheer_noodstop(db, { wat, stoppen }) {
     FUNCTIES.beheer_post(db);
     Object.assign(db.post.schakelaars.find((s) => s.naam === wat), { dicht: stoppen, reden: stoppen ? 'Door jou gestopt.' : null });

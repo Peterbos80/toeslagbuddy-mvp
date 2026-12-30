@@ -118,7 +118,7 @@ const RO = 'https://www.rijksoverheid.nl/actueel/nieuws/2025/07/02/dienst-toesla
 const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven';
 
 // Eén aanmeldformulier. De prijsvraag heeft vaste antwoorden, zodat we alleen kunnen tellen (agents/taken/verkoop.js, budgetVan)
-const aanmelden = () => formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Hoeveel cliënten heeft je organisatie ongeveer?', 'keuze', false, ['1 tot 25', '26 tot 100', '101 tot 500', 'Meer dan 500']], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Die is er nog niet; we willen weten of je hem zou gebruiken', 'keuze', false, BUDGET]], 'Meld je aan', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.');
+const aanmelden = () => formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Hoeveel cliënten heeft je organisatie ongeveer?', 'keuze', false, ['1 tot 25', '26 tot 100', '101 tot 500', 'Meer dan 500']], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Je zit nergens aan vast', 'keuze', false, BUDGET]], 'Meld je aan', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.');
 
 export const hulpverlenersPagina = {
   slug: '/hulpverleners/',
@@ -199,7 +199,7 @@ ${uitlegVideo('pro')}
 </ul>
 
 <h2>Wat kost het?</h2>
-<p>Nu niets. Je hebt geen account nodig en je zit nergens aan vast. Een betaalde versie voor een heel kantoor bestaat nog niet. Komt die er, dan krijg je eerst een voorstel met een vaste prijs.</p>
+<p>De controle op deze pagina is gratis. Je hebt geen account nodig en je zit nergens aan vast. Wil je met je hele kantoor werken? <a href="#pilot">Vraag een voorstel</a>. Je krijgt dan één vaste prijs, zodat je vooraf weet waar je aan toe bent.</p>
 
 <h2 id="pilot">Doe mee met de pilot</h2>
 <p><strong>De controle hierboven werkt nu al.</strong> In een pilot willen we hem beter maken. Daarvoor zoeken we 10 tot 15 organisaties die hem vier weken gebruiken en vertellen wat er mist. Het is gratis. Je krijgt antwoord op je vragen en je ziet nieuwe onderdelen als eerste. Stuur geen gegevens van cliënten mee. <a href="/hulpverleners/pilot/">Bekijk hoe de vier weken gaan</a>.</p>
@@ -326,7 +326,7 @@ ${tabel(['Vraag', 'De pilot is geslaagd als'], [
 <p>We tellen de antwoorden van alle deelnemers bij elkaar op. Namen van organisaties noemen we alleen als je daar toestemming voor geeft.</p>
 
 <h2>En daarna?</h2>
-<p>Na vier weken zit je nergens aan vast. Een betaalde versie bestaat nog niet. Willen genoeg organisaties die, dan sturen we eerst een voorstel met een vaste prijs. Jij beslist dan of je het wilt.</p>
+<p>Na vier weken zit je nergens aan vast. Wil je verder met je hele organisatie? Dan krijg je een voorstel met een vaste prijs. Jij beslist of je het wilt.</p>
 <p><a class="knop" href="/hulpverleners/#pilot">Meld je organisatie aan</a></p>
 
 <h2 id="klaar">Heb je de controle gebruikt? Vertel wat het opleverde</h2>
@@ -338,7 +338,7 @@ ${formulier('evaluatie-hulpverleners', 'Uitkomst van de toeslagencontrole', [
     ['gevonden', 'Bij hoeveel cliënten vond je iets dat je nog niet wist?', 'keuze', false, ['Bij niemand', 'Bij 1', 'Bij 2 tot 5', 'Bij meer dan 5']],
     ['klopte', 'Klopten de meldingen met Mijn toeslagen?', 'keuze', false, ['Ja, bijna allemaal', 'Ongeveer de helft', 'Meestal niet', 'Niet vergeleken']],
     ['opnieuw', 'Gebruik je het volgend kwartaal weer?', 'keuze', false, ['Ja', 'Misschien', 'Nee']],
-    ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Die is er nog niet', 'keuze', false, BUDGET],
+    ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Je zit nergens aan vast', 'keuze', false, BUDGET],
     ['mist', 'Wat klopte er niet of wat miste je?', 'textarea', false],
   ], 'Verstuur', 'We gebruiken je antwoorden alleen om de controle beter te maken.')}`,
   faq: [

@@ -56,7 +56,7 @@ jobs:
   post:
     if: ${{ (inputs.wat == 'post' && inputs.leessleutel != '') || inputs.bericht != '' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30 # tussen twee berichten zit een halve tot anderhalve minuut
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -120,6 +120,8 @@ jobs:
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         run: node scripts/brevo-ontvangen.js
+      - name: Kan iemand uit onze naam mailen? (openbare DNS)
+        run: node scripts/maildns.js
       - name: Werkt het eigen postvak?
         env:
           MAIL_ADRES: ${{ secrets.MAIL_ADRES }}

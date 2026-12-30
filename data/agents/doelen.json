@@ -1,0 +1,44 @@
+{
+  "bijgewerkt": "2026-12-30",
+  "uitleg": "Doelen die de orkestrator als besluit vastlegt en op de datum zelf beoordeelt (docs/pro-validatieplan.md). Een telling is een gebruik, geen kantoor en geen inkomsten.",
+  "doelen": [
+    {
+      "sleutel": "doel:pro:2027-03-31",
+      "agent": "verkoop",
+      "deadline": "2027-03-31",
+      "besluit": "Pro richt zich eerst op gebruik van de gratis controle, niet op verkopen",
+      "reden": "Een kantoor dat elk kwartaal terugkomt, heeft er iets aan. Zonder dat bewijs heeft een prijs geen zin.",
+      "bewijs": "docs/pro-validatieplan.md",
+      "verwacht": "Minstens drie kantoren deden een ronde",
+      "risico": "Te weinig bezoek van kantoren",
+      "klaar_als": "3 bewaarde rondes (telling, geen kantoren)",
+      "meet": {
+        "gebeurtenis": "hulpverleners-bewaard",
+        "minimaal": 3
+      },
+      "vervolg": {
+        "ja": "Kijk of kantoren terugkomen voor een tweede ronde",
+        "nee": "Pas teksten en vindbaarheid aan; bouw geen nieuwe functies"
+      }
+    },
+    {
+      "sleutel": "doel:pro:2027-06-30",
+      "agent": "verkoop",
+      "deadline": "2027-06-30",
+      "besluit": "Doorgaan met Pro alleen als kantoren het blijven gebruiken",
+      "reden": "De tweede stopregel uit het validatieplan voorkomt dat er tijd gaat naar iets wat niemand gebruikt.",
+      "bewijs": "docs/pro-validatieplan.md",
+      "verwacht": "Minstens drie keer een tweede ronde",
+      "risico": "Eén kantoor telt vaker mee",
+      "klaar_als": "3 tellingen van een tweede ronde",
+      "meet": {
+        "gebeurtenis": "hulpverleners-ronde",
+        "minimaal": 3
+      },
+      "vervolg": {
+        "ja": "Vraag wat het waard is: drie bedragen in de pilot",
+        "nee": "Stop met uitbreiden; de controle blijft gratis staan"
+      }
+    }
+  ]
+}

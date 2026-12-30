@@ -50,7 +50,7 @@ test('nieuwsbericht: elk bedrag komt uit de officiële feiten van die gemeente',
 
 test('elk bericht is eerlijk: wie, waarom, automatisch, en hoe je het stopt', () => {
   for (const b of berichten()) assert.ok(b.tekst.endsWith(VOET));
-  assert.match(VOET, /Peter Bos, geen bedrijf/); assert.match(VOET, /automatisch gemaakt en verstuurd/); assert.match(VOET, /'stop'/); assert.match(VOET, /omdat u op uw website vraagt om nieuws/);
+  assert.match(VOET, /initiatief van Peter Bos/); assert.match(VOET, /automatisch gemaakt en verstuurd/); assert.match(VOET, /'stop'/); assert.match(VOET, /omdat u op uw website vraagt om nieuws/);
   for (const s of ['telefoon', 'geplaatst', 'gebruik', 'bron']) { assert.match(reactie(s), /automatisch gemaakt/); assert.match(reactie(s), /'stop'/); }
   for (const s of ['anders', 'afmelden', 'automatisch', 'onbestelbaar']) assert.equal(reactie(s), null, s);
   assert.match(metSlot('Beste redactie, dit is het antwoord.'), /met hulp van AI[\s\S]*'stop'/);

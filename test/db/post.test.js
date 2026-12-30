@@ -3,6 +3,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { nieuweDb } from './helpers.js';
 import { maakOpslag } from '../../agents/opslag.js';
+import { metSlot } from '../../agents/antwoord.js';
 import { antwoorden, berichten, overzicht, reageer, versturen, zoeken, MEDIA } from '../../agents/post.js';
 
 let db, opslag;
@@ -34,14 +35,22 @@ test('zoeken: een bewaard adres waar bij staat dat het niet voor persberichten i
   await db.sql(`update agents.contacten set adres = '${was.adres}', bewijs = '${was.bewijs.replace(/'/g, "''")}', bewijs_url = '${was.bewijs_url}', status = 'klaar', gezien = now(), bekeken = now() where ${doel}`);
 });
 
-test('versturen: hoogstens 10 per dag, nooit twee keer, eerst de belangrijkste', async () => {
+test('versturen: rustig opbouwen, hoogstens 10 per dag, nooit twee keer, eerst de belangrijkste', async () => {
+  const dagLater = () => db.sql(`update agents.post set op = op - interval '25 hours'`);
+  const eerder = (n, i) => db.sql(`insert into agents.post (contact, richting, sleutel, klasse, status, op, tekst) select c.id, 'uit', 'oud-${i}-' || g, 'nieuws', 'verstuurd', now() - interval '400 days', 'We horen niet bij de overheid' from generate_series(1, ${n}) g, agents.contacten c where c.sleutel = 'oud.nl'`);
+  await db.sql(`insert into agents.contacten (sleutel, naam, website, adres, bewijs, bewijs_url, gezien, status) values ('oud.nl', 'Oude krant', 'https://oud.nl/', 'redactie@oud.nl', 'Nieuws? Mail redactie@oud.nl', 'https://oud.nl/', now() - interval '400 days', 'benaderd')`);
+  assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 3, 'de eerste dagen 3 per dag');
+  assert.match((await een(`select bewijs from agents.post where klasse = 'nieuws' and op > now() - interval '1 hour' limit 1`)).bewijs, /^https:.+ \| .*Nieuwstip/, 'de uitnodiging staat bij elk bericht');
+  await dagLater(); await eerder(7, 1);
+  assert.equal(Number((await een('select agents.post_ruimte() as n')).n), 6);
+  await eerder(20, 2);
   assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 10);
   assert.equal(uitgegaan[0].to, 'redactie@rtvnoord.nl');
   assert.match(uitgegaan[0].headers['List-Unsubscribe'], /subject=stop/);
   assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 0, 'de dag is vol');
   await db.sql(`update agents.post set op = op - interval '25 hours'`);
   assert.equal((await versturen({ ...opt(), lijst })).goed, 10);
-  assert.equal(new Set(uitgegaan.map((m) => m.to)).size, 20, 'niemand kreeg er twee');
+  assert.equal(new Set(uitgegaan.map((m) => m.to)).size, 23, 'niemand kreeg er twee');
   await db.sql(`update agents.post set op = op - interval '25 hours'`);
   const andere = lijst.map((b) => ({ ...b, thema: 'iets-anders' })).slice(0, 1);
   assert.equal((await versturen({ ...opt(), lijst: andere })).goed, 0, 'ook een ander onderwerp pas na 90 dagen');
@@ -64,8 +73,8 @@ test('antwoorden: vast antwoord, nooit na stop, geen eindeloze lus, tekst blijft
   const o = await overzicht({ opslag, mails });
   const open = o.open.find((x) => /gezinnen/.test(x.tekst));
   assert.ok(open && o.sleutel.length > 300 && !JSON.stringify(o).includes('PRIVATE'));
-  assert.equal(await reageer({ ...opt(), binnen: open.id, onderwerp: 'x', tekst: 'Ja, die staan in de tabel.', automatisch: false }), true);
-  assert.equal(await reageer({ ...opt(), binnen: open.id, onderwerp: 'x', tekst: 'Nog een keer', automatisch: false }), false);
+  assert.equal(await reageer({ ...opt(), binnen: open.id, onderwerp: 'x', tekst: metSlot('Ja, die staan in de tabel.'), automatisch: false }), true);
+  assert.equal(await reageer({ ...opt(), binnen: open.id, onderwerp: 'x', tekst: metSlot('Nog een keer'), automatisch: false }), false);
   // Na stop ook geen nieuw nieuws, zelfs niet na een half jaar
   await db.sql(`update agents.post set op = op - interval '200 days'`); await db.sql(`update agents.contacten set gezien = now()`);
   const later = lijst.map((x) => ({ ...x, thema: 'voorjaar' }));
@@ -77,7 +86,7 @@ test('storing: niets half verstuurd; een verkeerd adres krijgt geen tweede kans'
   await db.sql(`update agents.post set op = op - interval '200 days'`);
   const nieuw = lijst.map((x) => ({ ...x, thema: 'zomer' }));
   const stuk = { sendMail: async () => { throw Object.assign(new Error('x'), { code: 'ETIMEDOUT' }); } };
-  assert.deepEqual(await versturen({ ...opt(), post: stuk, lijst: nieuw }), { goed: 0, fout: 'tijdelijk' });
+  assert.deepEqual(await versturen({ ...opt(), post: stuk, lijst: nieuw }), { goed: 0, tegen: 0, fout: 'tijdelijk' });
   assert.equal(Number((await een(`select count(*) as n from agents.post where status = 'bezig'`)).n), 0);
   const weg = { sendMail: async () => { throw Object.assign(new Error('x'), { responseCode: 550 }); } };
   await versturen({ ...opt(), post: weg, lijst: nieuw, max: 1 });

@@ -62,7 +62,9 @@ test('andere routes: definitieve berekening, voorschot, betalen, te laat besliss
 test('Helder verwijst door met de termijn erbij', async () => {
   const ctx = await s.browser.newContext();
   const p = await open(ctx, `${s.basis}/vraag/`, fouten);
-  await p.locator('#helder-vraag textarea').fill('Ik wil bezwaar maken, de brief over terugbetalen is van 1 december');
+  // Een brief van tien dagen oud: met een vaste datum zou deze test na zes weken stuklopen
+  const dag = new Date(Date.now() - 10 * 864e5).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
+  await p.locator('#helder-vraag textarea').fill(`Ik wil bezwaar maken, de brief over terugbetalen is van ${dag}`);
   await p.locator('#helder-vraag textarea').press('Enter');
   // De begroeting is ook een bericht van Helder: wacht op het antwoord zelf
   const kaart = p.locator('#helder-vraag .hb-helder', { hasText: 'Bezwaar maken' }).last();

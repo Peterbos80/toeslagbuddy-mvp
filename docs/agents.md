@@ -123,6 +123,16 @@ De productagent (`agents/taken/product.js`, rekenkern `agents/lus.js`) beheert a
 - **Afgeschermd (Supabase, schema `agents`):** taken, leads, metingen, logboek, rapporten en besluiten. De site kan er niet bij. /beheer/ wel, met inlogcode én authenticator-app.
 - **Bewaren:** bezoekerstotalen 400 dagen, logboek 60 dagen, taken 180 dagen, leads waar nooit iets mee is gedaan 1 jaar.
 
+## De controleur
+
+Staat los van de agents, in de database zelf (`supabase/migrations/20270103_controleur.sql`). Hij draait elk uur op de klok van de database, ook als GitHub stilstaat.
+
+- **Wat hij nakijkt:** mail zonder toestemming, post zonder uitnodiging, te veel of verdachte post, werken tijdens de noodstop, open tabellen, omzet zonder betaling, kosten, persoonsgegevens, tellingen die niet kloppen, vergeten besluiten, een oude reservekopie en aanvragen die blijven liggen.
+- **Ernstig?** Dan zet hij eerst de mail of alle agents stil en mailt daarna de eigenaar, één keer per bevinding.
+- **De agents kunnen hem niet stilzetten.** Een bevinding wijzigen, wissen of zelf op opgelost zetten wordt door de database geweigerd. Hij sluit een bevinding pas als het probleem echt weg is. De mail of de agents weer aanzetten kan alleen de eigenaar.
+- **Beslislogboek** (`agents.besluitlog`): elk koersbesluit krijgt vooraf een reden, bewijs, verwachting, risico en einddatum. Dat staat daarna vast. Na de datum komt de uitkomst er één keer bij, uit getelde feiten. De doelen voor hulpverleners staan in `data/agents/doelen.json`.
+- **Zien:** /beheer/, onder *Controleur*.
+
 ## Als er iets misgaat
 
 - **Uitval:** werkt de database of GitHub te lang niet, dan krijg je één mail (en één als het weer werkt).

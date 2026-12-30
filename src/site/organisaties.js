@@ -5,7 +5,7 @@ import { formulier } from './layout.js';
 const NOOT = 'Je krijgt hoogstens drie e-mails over deze aanvraag, elk met een afmeldlink.';
 // Eerlijke prijsvraag: er is niets te koop. De antwoorden zijn vast, zodat we alleen kunnen tellen (agents/taken/verkoop.js)
 export const BUDGET = ['Alleen als het gratis is', 'Tot € 15', '€ 15 tot € 35', 'Meer dan € 35', 'Weet ik niet'];
-const prijs = ['budget', 'Wat mag een versie met jullie eigen kleuren en regelingen per maand kosten? Die is er nog niet; we willen weten of jullie hem zouden gebruiken', 'keuze', false, BUDGET];
+const prijs = ['budget', 'Wat mag een versie met jullie eigen kleuren en regelingen per maand kosten? Je zit nergens aan vast', 'keuze', false, BUDGET];
 const code = (pad, titel, hoogte) => `&lt;iframe src="https://www.toeslagbuddy.nl${pad}" title="${titel}" width="100%" height="${hoogte}" style="border:0;max-width:720px" loading="lazy"&gt;&lt;/iframe&gt;`;
 const veilig = `<ul>
 <li><strong>Geen account, geen cookies en geen advertenties</strong> in de rekenhulp.</li>
