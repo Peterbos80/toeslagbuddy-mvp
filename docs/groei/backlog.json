@@ -307,8 +307,8 @@
    "risico": "laag",
    "acceptatie": "De proef slaagt op de server",
    "tests": "briefbuddy-proef.yml",
-   "status": "BLOCKED",
-   "reden": "Wacht op een nieuwe toegangssleutel van Supabase"
+   "status": "DONE",
+   "bewijs": "Geïnstalleerd op 30 december 2026; proef met het hoofdmodel 15 van 15"
   },
   {
    "id": "GRO-17",
@@ -542,8 +542,8 @@
    "risico": "laag",
    "acceptatie": "Installatie en controle zijn groen",
    "tests": "supabase-installeren.yml",
-   "status": "BLOCKED",
-   "reden": "Wacht op een nieuwe toegangssleutel van Supabase"
+   "status": "DONE",
+   "bewijs": "Installatie en rooktest groen op 30 december 2026; bezoekcijfers opgehaald, agents draaien weer"
   },
   {
    "id": "GRO-29",
