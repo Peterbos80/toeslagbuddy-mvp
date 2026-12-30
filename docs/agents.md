@@ -75,7 +75,8 @@ De eigenaar gaf hier op 30 december 2026 toestemming voor. De wet (Telecommunica
 | Na 'stop' of onbestelbaar nooit meer iets | database |
 | Hoogstens drie automatische antwoorden per organisatie per 30 dagen | database, `agents.post_reactie` |
 | Drie onbestelbare berichten in een week: alle mail stopt | database, `agents.post_binnen` |
-| Aan of uit | `data/agents/post.json` |
+| Aan of uit, en vanaf welke dag | `data/agents/post.json` |
+| Past het bewaarde bewijs nog bij de regels van nu? Zo niet: adres weg | elke run, `bewijsKlopt` in `agents/post.js` |
 
 **Noodstop.** In /beheer/ staan twee knoppen: alles stoppen, of alleen de mail. De agents mogen de noodstop zelf indrukken, maar alleen de eigenaar kan hem weer openen (trigger `schakelaar_wacht`). Hij geldt ook voor de mail via Brevo en voor alle taken.
 

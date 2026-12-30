@@ -23,6 +23,17 @@ test('zoeken: adres alleen met bewijs, en niets zonder uitnodiging', async () =>
   await assert.rejects(db.sql(`insert into agents.contacten (sleutel, naam, website, adres) values ('x.nl', 'X krant', 'https://x.nl/', 'info@x.nl')`), 'geen adres zonder bewijs');
 });
 
+test('zoeken: een bewaard adres waar bij staat dat het niet voor persberichten is, vervalt meteen', async () => {
+  const doel = `sleutel = 'rtvnoord.nl'`, was = await een(`select adres, bewijs, bewijs_url from agents.contacten where ${doel}`);
+  await db.sql(`update agents.contacten set adres = 'info@rtvnoord.nl', bewijs = 'Persberichten: redactie. Directie (niet voor persberichten): info@rtvnoord.nl' where ${doel}`);
+  let gelezen = 0;
+  await zoeken({ opslag, haal: async (u) => { gelezen++; return { status: 200, tekst: 'Algemeen: info@rtvnoord.nl', url: u }; }, max: 5 });
+  const nu = await een(`select adres, status from agents.contacten where ${doel}`);
+  assert.deepEqual([nu.adres, nu.status], [null, 'zoeken']);
+  assert.ok(gelezen > 0, 'de website is meteen opnieuw gelezen');
+  await db.sql(`update agents.contacten set adres = '${was.adres}', bewijs = '${was.bewijs.replace(/'/g, "''")}', bewijs_url = '${was.bewijs_url}', status = 'klaar', gezien = now(), bekeken = now() where ${doel}`);
+});
+
 test('versturen: hoogstens 10 per dag, nooit twee keer, eerst de belangrijkste', async () => {
   assert.equal((await versturen({ ...opt(), lijst, max: 50 })).goed, 10);
   assert.equal(uitgegaan[0].to, 'redactie@rtvnoord.nl');
