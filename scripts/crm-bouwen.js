@@ -24,6 +24,7 @@ if (!existsSync(join(map, 'node_modules'))) doe('npm', ['ci', '--ignore-scripts'
 
 for (const d of ['tb', 'tb-publiek', 'uit']) rmSync(join(map, d), { recursive: true, force: true });
 cpSync(join(wortel, 'crm/laag'), join(map, 'tb'), { recursive: true });
+cpSync(join(wortel, 'agents/prijzen.js'), join(map, 'tb/prijzen.js'));
 mkdirSync(join(map, 'tb-publiek'));
 cpSync(join(wortel, 'public/favicon.svg'), join(map, 'tb-publiek/logo.svg'));
 cpSync(join(wortel, 'crm/LICENTIE-ATOMIC-CRM.txt'), join(map, 'tb-publiek/LICENTIE-ATOMIC-CRM.txt'));

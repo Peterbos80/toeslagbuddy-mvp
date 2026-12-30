@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { KantoorOpslag, type Rpc } from "./kantoorOpslag";
 import { staat } from "./staat";
+// @ts-expect-error gewone JavaScript, dezelfde prijs als op de website
+import { PRIJS } from "/tb/prijzen.js";
 
 export type Server = {
   sessie(): Promise<{ id: string; email: string } | null>; codeSturen(e: string, o: object): Promise<unknown>; codeControleren(e: string, c: string): Promise<unknown>;
@@ -19,7 +21,7 @@ export type Server = {
 type Omgeving = { gebruiker: { id: string; email: string }; rol: string; organisatie: { id: string; naam: string } | null; leden: { user_id: string; email: string; naam: string | null; rol: string }[]; uitnodigingen: { id: string; email: string }[] };
 export const EIGEN: Record<string, string> = {
   tweede_stap_nodig: "Vul eerst de code uit je app in.", al_ingericht: "Een collega heeft het kantoor net ingericht. Vernieuw de pagina.",
-  geen_toegang: "De gratis maanden zijn voorbij. Mail info@toeslagbuddy.nl als je verder wilt.", geen_overeenkomst: "De overeenkomst is nog niet getekend.",
+  geen_toegang: "De gratis maand is voorbij. Mail info@toeslagbuddy.nl als je verder wilt.", geen_overeenkomst: "De overeenkomst is nog niet getekend.",
   beheerder_geen_organisatie: "Met het beheerdersaccount kun je geen kantoor openen. Gebruik een ander e-mailadres.", max_leden: "Je kunt nu nog geen collega’s toevoegen. Dat kan zodra de overeenkomst is getekend.",
 };
 export const zeg = (e: any): string => EIGEN[e?.code] || foutTekst(e);
@@ -123,7 +125,7 @@ export const Poort = ({ server, binnen }: { server: Server; binnen: (b: Binnen) 
   if (stap === "wachten") return <Scherm kop="Nog één stap: de overeenkomst">
     <p className="mt-2">Je kantoor <strong>{omgeving?.organisatie?.naam}</strong> is aangemaakt.</p>
     <p className="mt-3">Voor je gegevens van cliënten invoert, tekenen we samen een verwerkersovereenkomst. Dat eist de privacywet. We sturen hem naar <strong>{omgeving?.leden.find((l) => l.rol === "eigenaar")?.email}</strong>.</p>
-    <p className="mt-3">Is hij getekend? Dan gaat je CRM open en beginnen je drie gratis maanden.</p>
+    <p className="mt-3">Is hij getekend? Dan gaat je CRM open en begint je gratis maand.</p>
     <Button size="lg" className="mt-6 w-full h-11 text-base cursor-pointer" onClick={verder}>Kijk of het al kan</Button>
     <p className="mt-4 text-sm">Rondkijken kan nu al: <a className="underline" href="/crm/">open de demo</a>.</p><Uitloggen />
   </Scherm>;
@@ -152,7 +154,7 @@ const ACTIES: Record<string, string> = {
 };
 /** Kantoor beheren: collega's, wachtwoord, logboek, downloaden en wissen. */
 export const Beheren = ({ server, downloaden, sluit }: { server: Server; downloaden: () => Promise<void>; sluit: () => void }) => {
-  const [o, setO] = useState<Omgeving | null>(null), [link, setLink] = useState(""), [log, setLog] = useState<any[] | null>(null), [code, setCode] = useState(""), [fout, setFout] = useState("");
+  const [o, setO] = useState<Omgeving | null>(null), [link, setLink] = useState(""), [log, setLog] = useState<any[] | null>(null), [code, setCode] = useState(""), [fout, setFout] = useState(""), [door, setDoor] = useState(false);
   const probeer = async (f: () => Promise<unknown>) => { setFout(""); try { await f(); } catch (e) { setFout(zeg(e)); } };
   useEffect(() => { probeer(async () => setO(await server.rpc("mijn_omgeving"))); }, []);
   const k = staat.kantoor!, baas = k.eigenaar;
@@ -160,8 +162,13 @@ export const Beheren = ({ server, downloaden, sluit }: { server: Server; downloa
     <main className="mx-auto max-w-2xl p-4 sm:p-8">
       <Button variant="outline" className="cursor-pointer" onClick={sluit}>Terug naar je cliënten</Button>
       <h1 className="mt-6 text-2xl font-bold tracking-tight" tabIndex={-1} ref={(e) => { if (e && !document.activeElement?.closest("[data-beheren]")) e.focus(); }}>{k.naam}</h1>
-      <p className="mt-1 text-muted-foreground">{k.alleenLezen ? "De gratis maanden zijn voorbij. Je kunt nog lezen en downloaden." : k.eind ? `Gratis tot en met ${new Date(k.eind).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}. Daarna stopt het vanzelf.` : ""}</p>
+      <p className="mt-1 text-muted-foreground">{k.alleenLezen ? "De gratis maand is voorbij. Je kunt nog lezen en downloaden." : k.eind ? `Gratis tot en met ${new Date(k.eind).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}. Daarna stopt het vanzelf.` : ""}</p>
       {fout ? <p role="alert" className="mt-4 text-destructive">{fout}</p> : null}
+      {baas && k.eind ? <Blok kop="Doorgaan na de gratis maand">{door || k.wilDoor ? <p className="mt-2 rounded-xl bg-[#ddf5ea] text-[#075a45] p-4" role="status" data-door>Fijn, je gaat door. Je werkt gratis verder tot je de eerste factuur krijgt. Je hoeft nu niets te doen.</p> : <>
+        <p className="mt-2 text-sm text-muted-foreground">Doe je niets, dan stopt het vanzelf. Klik je op doorgaan, dan mailen we je. Je betaalt pas na een factuur.</p>
+        <Formulier knop="Ik wil doorgaan" doe={async (v) => { if (!v.plan) return "Kies eerst wat bij je past."; await server.rpc("crm_doorgaan", { p_plan: v.plan }); setDoor(true); k.wilDoor = true; }}>
+          <fieldset className="space-y-2"><legend className="sr-only">Wat past bij je?</legend>{[["klein", `Tot ${PRIJS.tot} cliënten: € ${PRIJS.klein} per maand`], ["kantoor", `Je hele kantoor: € ${PRIJS.kantoor} per maand`]].map(([w, t]) => <label key={w} className="flex gap-3 items-center cursor-pointer"><input type="radio" name="plan" value={w} className="size-5" />{t}</label>)}</fieldset>
+        </Formulier></>}</Blok> : null}
       <Blok kop="Collega’s">
         <ul className="mt-2">{o?.leden.map((l) => <li key={l.user_id} className="flex items-center justify-between gap-3 border-b py-2"><span className="break-all">{l.email}{l.rol === "eigenaar" ? " (eigenaar)" : ""}</span>{baas && l.rol !== "eigenaar" ? <Button variant="ghost" size="sm" className="cursor-pointer" onClick={() => { if (confirm(`${l.email} weghalen? Kies daarna ook een nieuw kantoorwachtwoord.`)) probeer(async () => setO(await server.rpc("lid_verwijderen", { lid: l.user_id }))); }}>Weghalen</Button> : null}</li>)}</ul>
         {baas ? <><Formulier knop="Maak een uitnodiging" doe={async (v) => { const t = await server.rpc("uitnodiging_maken", { email: v.collega.trim() }); setLink(`${location.origin}${location.pathname}?uitnodiging=${t}`); }}><Veld id="collega" label="E-mailadres van je collega" type="email" autoComplete="off" /></Formulier>

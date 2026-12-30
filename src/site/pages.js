@@ -1164,7 +1164,7 @@ ${tabel(['Wat', 'Prijs'], [
   ['Mijn Buddy (je deadlines in je agenda)', 'Gratis'],
   ['Helder (vraag het in gewone taal)', 'Gratis'],
   ['Cliëntenlijst controleren voor hulpverleners', 'Gratis'],
-  ['CRM voor kantoren van hulpverleners', `Vanaf € ${PRIJS.klein} per maand, eerst ${GRATIS_TEKST} gratis`],
+  ['CRM voor kantoren van hulpverleners', `Vanaf € ${PRIJS.klein} per maand, ${GRATIS_TEKST}`],
 ])}
 <p>Voor bezoekers is alles gratis, zonder abonnement en zonder proefperiode. Alleen kantoren die met het <a href="/hulpverleners/#prijs">CRM voor hulpverleners</a> werken, betalen een vast bedrag. Soms vragen we met een knop of je voor een uitbreiding zou betalen; dat is alleen een peiling. Je koopt dan niets.</p>
 <h2>Hoe verdienen we geld?</h2>

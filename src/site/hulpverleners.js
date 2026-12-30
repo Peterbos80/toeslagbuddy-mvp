@@ -160,7 +160,7 @@ ${controle()}
 <li><strong>Eén bord met acties.</strong> Van gevonden en aangevraagd tot toegekend of bezwaar.</li>
 <li><strong>Taken met een datum.</strong> Zo weet iedereen wie wat doet, en wanneer.</li>
 </ul>
-<p><a class="knop" href="/crm/">Bekijk het CRM</a></p>
+<p><a class="knop" href="/crm/" data-ev="start-crm">Bekijk het CRM</a></p>
 <p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#prijs">Bekijk de prijs</a>.</p>
 
 <h2>Vier vaste momenten per jaar</h2>
@@ -217,7 +217,7 @@ ${uitlegVideo('pro')}
 <li class="hv-beste"><h3>CRM heel kantoor</h3><p class="hv-prijs"><strong>€ ${PRIJS.kantoor}</strong> per maand</p><p>Zoveel cliënten als je wilt. Al je collega’s erbij.</p><p><a class="knop" href="#pilot">Begin gratis</a></p></li>
 </ul>
 <ul>
-<li><strong>De eerste ${GRATIS_TEKST} zijn gratis.</strong> Zeg je daarna niets, dan stopt het vanzelf. Je betaalt alleen als je zelf ja zegt.</li>
+<li><strong>De eerste maand is gratis.</strong> Zeg je daarna niets, dan stopt het vanzelf. Je betaalt alleen als je zelf ja zegt.</li>
 <li><strong>Geen opstartkosten.</strong> Je kunt elke maand opzeggen.</li>
 <li><strong>Waarom zo goedkoop?</strong> We doen één ding: toeslagen. Alles gaat online en je zet je cliënten er zelf in.</li>
 </ul>
@@ -228,9 +228,9 @@ ${uitlegVideo('pro')}
 ${aanmelden()}`,
   faq: [
     ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],
-    ['Kost dit iets?', `De controle is gratis en zonder account. Het CRM kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor je hele kantoor. De eerste ${GRATIS_TEKST} zijn gratis.`],
+    ['Kost dit iets?', `De controle is gratis en zonder account. Het CRM kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor je hele kantoor. De eerste maand is gratis.`],
     ['Betaal ik per collega?', 'Nee. Al je collega’s werken mee voor dezelfde prijs.'],
-    ['Loopt het CRM na de gratis maanden vanzelf door?', 'Nee. Zeg je niets, dan stopt het en betaal je niets. Je kunt je gegevens eerst downloaden.'],
+    ['Loopt het CRM na de gratis maand vanzelf door?', 'Nee. Zeg je niets, dan stopt het en betaal je niets. Je kunt je gegevens eerst downloaden.'],
     ['Vervangt dit mijn software voor bewindvoering?', 'Nee. Je dossiers, betalingen en de rekening en verantwoording blijven in je eigen software. Hier reken je na of de toeslagen kloppen. In het CRM houd je bij wat er met die toeslagen gebeurt.'],
     ['Kan ik een Excel-bestand gebruiken?', 'Ja, een .xlsx- of CSV-bestand. Je computer leest het zelf, er wordt niets verstuurd. Staat er boven de kolomnamen nog een titel, dan slaan we die over.'],
     ['Ik heb alleen het netto inkomen. Kan dat?', 'Ja. Vul het netto bedrag per maand in, zonder toeslagen en vakantiegeld. We rekenen dan met het laagste en het hoogste bruto inkomen dat erbij kan horen. Je ziet wat zeker is, en bij wie je het bruto inkomen nog moet opzoeken.'],
@@ -350,7 +350,7 @@ ${tabel(['Vraag', 'De pilot is geslaagd als'], [
 <p>We tellen de antwoorden van alle deelnemers bij elkaar op. Namen van organisaties noemen we alleen als je daar toestemming voor geeft.</p>
 
 <h2>En daarna?</h2>
-<p>Na vier weken zit je nergens aan vast. De controle blijft gratis. Wil je met je hele kantoor in het CRM werken? Dat kan vanaf € ${PRIJS.klein} per maand, en de eerste ${GRATIS_TEKST} zijn gratis. <a href="/hulpverleners/#prijs">Bekijk de prijzen</a>.</p>
+<p>Na vier weken zit je nergens aan vast. De controle blijft gratis. Wil je met je hele kantoor in het CRM werken? Dat kan vanaf € ${PRIJS.klein} per maand, en ${GRATIS_TEKST}. <a href="/hulpverleners/#prijs">Bekijk de prijzen</a>.</p>
 <p><a class="knop" href="/hulpverleners/#pilot">Meld je organisatie aan</a></p>
 
 <h2 id="klaar">Heb je de controle gebruikt? Vertel wat het opleverde</h2>

@@ -116,7 +116,7 @@ function beheerOrganisaties(db) {
       const cs = db.controles.filter((c) => c.organisatie_id === o.id);
       const eig = db.leden.find((l) => l.organisatie_id === o.id && l.rol === 'eigenaar');
       return {
-        id: o.id, naam: o.naam, kvk: o.kvk, abonnement: o.abonnement, status: status(o), proef_eind: o.proef_eind, aangemaakt: o.aangemaakt,
+        id: o.id, naam: o.naam, kvk: o.kvk, abonnement: o.abonnement, status: status(o), proef_eind: o.proef_eind, aangemaakt: o.aangemaakt, overeenkomst_op: o.overeenkomst_op ?? null,
         leden: db.leden.filter((l) => l.organisatie_id === o.id).length,
         controles: cs.length,
         laatste_controle: cs.map((c) => c.aangemaakt).sort().pop() ?? null,
@@ -455,6 +455,13 @@ const FUNCTIES = {
     else fout('ongeldig');
     log(db, u.id, `beoordeling_${actie}`, null, b.id, { sterren: b.sterren });
     return FUNCTIES.beheer_beoordelingen(db);
+  },
+  beheer_overeenkomst(db, { org, getekend }) {
+    const u = beheerder(db), o = db.organisaties.find((x) => x.id === org);
+    if (!o) fout('niet_gevonden');
+    if (getekend && !o.overeenkomst_op) Object.assign(o, { overeenkomst_op: new Date().toISOString(), abonnement: 'pilot', proef_eind: new Date(Date.now() + 30 * DAG).toISOString() });
+    log(db, u.id, 'overeenkomst_getekend', o.id, o.id, {});
+    return beheerOrganisaties(db);
   },
   beheer_verlengen_pilot(db, { org }) {
     const u = beheerder(db);

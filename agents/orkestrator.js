@@ -17,6 +17,7 @@ import { inzichten } from './taken/inzichten.js';
 import * as product from './taken/product.js';
 import * as techniek from './taken/techniek.js';
 import { gebruik } from './taken/gebruik.js';
+import { kantoren } from './taken/kantoren.js';
 import { kansen } from './taken/kansen.js';
 import { trechter, strategie } from './taken/strategie.js';
 import { kwaliteit } from './taken/kwaliteit.js';
@@ -26,7 +27,7 @@ import { vindbaarheid, zoekdata, bereik } from './taken/vindbaar.js';
 
 const cijfers = { ...meten, inzichten, trechter, strategie, economie, zoekdata, bereik, betalen: markt.betalen };
 
-const MODULES = { markt: { ...markt, kansen }, leads, groei: { ...groei, kanalen }, verkoop: { ...verkoop, gebruik }, partners, cijfers, product, techniek: { ...techniek, kwaliteit, vindbaarheid } };
+const MODULES = { markt: { ...markt, kansen }, leads, groei: { ...groei, kanalen }, verkoop: { ...verkoop, gebruik, kantoren }, partners, cijfers, product, techniek: { ...techniek, kwaliteit, vindbaarheid } };
 export const uitvoerderVan = (soort) => { const [a, t] = soort.split('.'); return MODULES[a]?.[t]; };
 const VERZAMELEN = ['leads.zoeken', 'leads.verrijken', 'leads.actualiseren'];
 

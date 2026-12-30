@@ -31,7 +31,7 @@ function opSlotNaStilte(minuten = 30) {
 function start(server: Server) {
   wortel.render(<Poort server={server} binnen={async ({ opslag, omgeving, geopend }) => {
     const ik = omgeving.gebruiker, eigenaar = omgeving.rol === "eigenaar", vragen = new QueryClient();
-    staat.kantoor = { id: geopend.kantoor, naam: geopend.naam, eind: geopend.eind, alleenLezen: geopend.alleen_lezen, eigenaar };
+    staat.kantoor = { id: geopend.kantoor, naam: geopend.naam, eind: geopend.eind, alleenLezen: geopend.alleen_lezen, eigenaar, wilDoor: !!geopend.wil_door };
     const naam = omgeving.leden.find((l) => l.user_id === ik.id)?.naam || ik.email;
     const inlog: AuthProvider = {
       login: async () => {}, checkAuth: async () => {}, checkError: async () => {},
@@ -55,7 +55,7 @@ function start(server: Server) {
       const [beheer, setBeheer] = useState(false);
       staat.beheer = () => setBeheer(true);
       return <>
-        {staat.kantoor!.alleenLezen ? <p role="status" className="bg-[#fff5d9] text-[#4a3500] p-3 text-center text-sm">De gratis maanden zijn voorbij. Je kunt nog lezen en downloaden, maar niets meer wijzigen.</p> : null}
+        {staat.kantoor!.alleenLezen ? <p role="status" className="bg-[#fff5d9] text-[#4a3500] p-3 text-center text-sm">De gratis maand is voorbij. Je kunt nog lezen en downloaden, maar niets meer wijzigen.</p> : null}
         <CRM dataProvider={bron} authProvider={inlog} i18nProvider={i18nProvider} store={winkel} queryClient={vragen} disableTelemetry />
         {beheer ? <Beheren server={server} downloaden={downloaden} sluit={() => setBeheer(false)} /> : null}
       </>;

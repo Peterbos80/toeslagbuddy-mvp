@@ -82,7 +82,7 @@ test('ander apparaat: wachtwoord nodig, gegevens terug, collega uitnodigen, same
   await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'eigenaar@kantoor.nl', 'Verder');
   await kop(p, 'Open Bewind Voorbeeld'); await p.fill('#slot', 'fout wachtwoord hier'); await klik(p, 'Openen'); await p.getByRole('alert').filter({ hasText: 'klopt niet' }).waitFor(); await axe(p, 'openen');
   await p.fill('#slot', WW); await klik(p, 'Openen'); await p.getByRole('button', { name: 'Mijn account' }).click(); await p.getByText('Kantoor beheren').click();
-  await kop(p, 'Bewind Voorbeeld'); assert.match(await p.locator('[data-beheren]').innerText(), /Gratis tot en met \d+ maart 2027|Gratis tot en met/); await axe(p, 'beheren');
+  await kop(p, 'Bewind Voorbeeld'); assert.match(await p.locator('[data-beheren]').innerText(), /Gratis tot en met/); await axe(p, 'beheren');
   await p.fill('#collega', 'collega@kantoor.nl'); await klik(p, 'Maak een uitnodiging'); const link = await p.locator('[data-uitnodiging]').innerText(); assert.match(link, /\/crm\/kantoor\/\?uitnodiging=[0-9a-f]{64}$/);
   const [bestand] = await Promise.all([p.waitForEvent('download'), klik(p, 'Download alles')]); const { readFile } = await import('node:fs/promises'); assert.ok((await readFile(await bestand.path(), 'utf8')).includes(CLIENT));
   await klik(p, 'Bekijk het logboek'); await p.getByText('richtte het kantoor in').waitFor();
@@ -100,11 +100,15 @@ test('ander apparaat: wachtwoord nodig, gegevens terug, collega uitnodigen, same
   await ctx.close();
 });
 
-test('gratis maanden voorbij: lezen mag, wijzigen niet, en niets lijkt opgeslagen wat dat niet is', async () => {
+test('gratis maand voorbij: lezen mag, wijzigen niet, en niets lijkt opgeslagen wat dat niet is', async () => {
   await db.sql(`update public.organisaties set proef_eind = now() - interval '1 day' where naam = 'Bewind Voorbeeld'`);
   const voor = (await opgeslagen('contacts'))[0].versie, { ctx, p } = await apparaat();
   await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'eigenaar@kantoor.nl', 'Verder'); await p.fill('#slot', WW); await klik(p, 'Openen');
-  await p.getByText('De gratis maanden zijn voorbij').first().waitFor(); await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().click({ timeout: 8000 }); await p.getByRole('link', { name: 'Cliënt aanpassen' }).first().click({ timeout: 5000 });
+  await p.getByText('De gratis maand is voorbij').first().waitFor(); await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().click({ timeout: 8000 }); await p.getByRole('link', { name: 'Cliënt aanpassen' }).first().click({ timeout: 5000 });
   await p.fill('input[name=last_name]', 'Nieuwenaam'); await p.getByRole('button', { name: /^Opslaan/ }).click(); await p.getByText('maar niets meer wijzigen').nth(1).waitFor({ timeout: 8000 });
-  assert.equal((await opgeslagen('contacts'))[0].versie, voor); await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().waitFor(); await ctx.close();
+  assert.equal((await opgeslagen('contacts'))[0].versie, voor); await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().waitFor();
+  // Doorgaan: één klik, het CRM is weer open en de eigenaar van ToeslagBuddy hoort het
+  await p.getByRole('button', { name: 'Mijn account' }).click(); await p.getByText('Kantoor beheren').click(); await klik(p, 'Ik wil doorgaan'); await p.getByRole('alert').filter({ hasText: 'Kies eerst' }).waitFor();
+  await p.getByLabel(/hele kantoor/).check(); await klik(p, 'Ik wil doorgaan'); await p.locator('[data-door]').waitFor(); await axe(p, 'doorgaan');
+  assert.equal((await db.sql(`select count(*)::int as n from public.berichten where soort = 'crm-doorgaan'`))[0].n, 1); await ctx.close();
 });

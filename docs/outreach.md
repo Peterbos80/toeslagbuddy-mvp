@@ -217,8 +217,8 @@ Peter Bos
 ## Zo praten we over prijs (afspraak met de eigenaar, 30 december 2026)
 
 - We presenteren ons als aanbieder. We beginnen niet zelf over wat nog niet kan (geen 'bestaat nog niet', geen '(geen bedrijf)' in mails en onderaan pagina's).
-- We zijn de prijsvechter: één lage prijs voor het hele kantoor, niet per collega en niet per dossier. De controle is gratis, het CRM kost € 9 per maand (tot 25 cliënten) of € 19 (heel kantoor). De eerste drie maanden zijn gratis en daarna stopt het vanzelf. Prijzen staan in `agents/prijzen.js`.
+- We zijn de prijsvechter: één lage prijs voor het hele kantoor, niet per collega en niet per dossier. De controle is gratis, het CRM kost € 9 per maand (tot 25 cliënten) of € 19 (heel kantoor). De eerste maand is gratis en daarna stopt het vanzelf. Prijzen staan in `agents/prijzen.js`.
 - Zeg niet 'de goedkoopste' en noem geen andere pakketten bij naam: één ander pakket heeft een instap van € 4.
-- Zegt een kantoor na de gratis maanden ja, dan gaat dat meteen naar de eigenaar: die schrijft zich eerst in bij de KvK.
+- Zegt een kantoor na de gratis maand ja, dan gaat dat meteen naar de eigenaar: die schrijft zich eerst in bij de KvK.
 - Vraagt iemand er rechtstreeks naar (betalen, factuur, KvK, wie zit erachter)? Dan antwoorden we eerlijk en kort. In elk voorstel staat vanaf wanneer het kan ingaan.
 - Nooit: een factuur, betaalknop, klantnaam, keurmerk of functie noemen die er niet is.

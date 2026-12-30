@@ -158,7 +158,7 @@ function renderOrganisaties(orgs) {
     return el(
       'tr',
       { 'data-org': o.id, 'data-status': o.status },
-      el('td', {}, el('strong', {}, o.naam)),
+      el('td', {}, el('strong', {}, o.naam), o.overeenkomst_op ? el('span', { class: 'subtiel' }, ` CRM sinds ${datumNl(o.overeenkomst_op)}`) : null),
       el('td', {}, el('span', { class: `badge ${kleur}` }, naam)),
       el('td', {}, ['proef', 'pilot', 'verlopen'].includes(o.status) ? datumNl(o.proef_eind) : '–'),
       el('td', {}, String(o.leden)),
@@ -172,6 +172,7 @@ function renderOrganisaties(orgs) {
         el(
           'span',
           { class: 'pro-knoppen' },
+          'overeenkomst_op' in o && !o.overeenkomst_op ? knop(o, 'getekend', 'Overeenkomst getekend') : null,
           o.status !== 'actief' ? knop(o, 'pilot', 'Pilot 30 dagen') : null,
           o.status !== 'actief' ? knop(o, 'actief', 'Actief') : null,
           o.status !== 'opgezegd' ? knop(o, 'opgezegd', 'Opgezegd') : null,
@@ -193,9 +194,10 @@ function renderOrganisaties(orgs) {
 }
 
 async function actie(o, soort) {
+  if (soort === 'getekend' && !window.confirm(`Heb je de verwerkersovereenkomst van ${o.naam} getekend terug? Dan gaat het CRM open en begint de gratis maand.`)) return;
   try {
     const lijst =
-      soort === 'pilot' ? await adapter.rpc('beheer_verlengen_pilot', { org: o.id }) : await adapter.rpc('beheer_abonnement_zetten', { org: o.id, status: soort });
+      soort === 'getekend' ? await adapter.rpc('beheer_overeenkomst', { org: o.id, getekend: true }) : soort === 'pilot' ? await adapter.rpc('beheer_verlengen_pilot', { org: o.id }) : await adapter.rpc('beheer_abonnement_zetten', { org: o.id, status: soort });
     renderOrganisaties(lijst);
     renderCijfers(await adapter.rpc('beheer_statistieken'));
     const nieuw = lijst.find((x) => x.id === o.id);

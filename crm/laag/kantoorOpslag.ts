@@ -11,7 +11,7 @@ type Lid = { user_id: string; email: string; naam: string | null; rol: string };
 type Regel = { soort: string; id: number; versie: number; iv: string | null; data: string | null };
 
 const FOUTEN: Record<string, string> = {
-  geen_toegang: "De gratis maanden zijn voorbij. Je kunt nog lezen en downloaden, maar niets meer wijzigen.",
+  geen_toegang: "De gratis maand is voorbij. Je kunt nog lezen en downloaden, maar niets meer wijzigen.",
   net_gewijzigd: "Een collega heeft dit net gewijzigd. Je ziet nu de nieuwste versie. Doe je wijziging opnieuw.",
   limiet: "Er is het afgelopen uur heel veel gewijzigd. Probeer het over een uur opnieuw.",
   vol: "Het CRM zit vol. Gooi eerst iets weg.",

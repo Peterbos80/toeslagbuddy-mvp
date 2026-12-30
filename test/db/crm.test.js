@@ -95,15 +95,15 @@ test('kantoor weg: dan zijn ook alle regels weg', async () => {
   await db.rpc(a, 'organisatie_verwijderen'); assert.equal((await db.sql('select 1 from public.crm_regels')).length, 0);
 });
 
-test('drie maanden gratis: begint bij de handtekening, stopt vanzelf, daarna alleen lezen en wissen', async () => {
+test('één maand gratis: begint bij de handtekening, stopt vanzelf, daarna alleen lezen en wissen', async () => {
   const c = await mfa(await db.eigenaar('c@kantoor.nl', 'Kantoor C'));
   const [b] = await db.sql(`select onderwerp, email, tekst from public.berichten where soort = 'crm-kantoor' and email = 'c@kantoor.nl'`);
   assert.match(b.onderwerp, /wacht op een overeenkomst/); assert.match(b.tekst, /Kantoor C/);
   await db.rpc(baas, 'beheer_overeenkomst', { org: c.org, getekend: true });
   const dagen = async () => (await db.sql(`select abonnement, round(extract(epoch from proef_eind - now()) / 86400)::int as d from public.organisaties where id = $1`, [c.org]))[0];
-  const eerst = await dagen(); assert.equal(eerst.abonnement, 'pilot'); assert.ok(eerst.d >= 89 && eerst.d <= 92, String(eerst.d));
-  await db.sql(`update public.organisaties set proef_eind = proef_eind - interval '20 days' where id = $1`, [c.org]);
-  await db.rpc(baas, 'beheer_overeenkomst', { org: c.org, getekend: true }); assert.ok((await dagen()).d < 75, 'nog een keer vastleggen verlengt niets');
+  const eerst = await dagen(); assert.equal(eerst.abonnement, 'pilot'); assert.ok(eerst.d >= 27 && eerst.d <= 31, String(eerst.d));
+  await db.sql(`update public.organisaties set proef_eind = proef_eind - interval '10 days' where id = $1`, [c.org]);
+  await db.rpc(baas, 'beheer_overeenkomst', { org: c.org, getekend: true }); assert.ok((await dagen()).d < 22, 'nog een keer vastleggen verlengt niets');
   const n = await nieuwKantoor(c.org, WW, R); await db.rpc(c, 'crm_sloten_zetten', { p_sloten: JSON.stringify(n.sloten), p_nieuw: true });
   const r = await sluitRegel(n.sleutel, c.org, { soort: 'contacts', id: 1, versie: 1 }, { x: 1 }); await schrijf(c, [r]);
   assert.equal((await db.rpc(c, 'crm_openen')).alleen_lezen, false);
@@ -114,4 +114,25 @@ test('drie maanden gratis: begint bij de handtekening, stopt vanzelf, daarna all
   assert.match(await db.fout(lees(c)), /geen_toegang/);
   await db.sql(`update public.organisaties set proef_eind = now() - interval '2 days' where id = $1`, [c.org]);
   await db.rpc(c, 'crm_wissen'); assert.deepEqual(await lees(c), []);
+});
+
+test('de AI-organisatie leidt een kantoor door de gratis maand: elke mail één keer, en ‘ik wil doorgaan’ wordt een besluit', async () => {
+  const { voerUit } = await import('../../agents/orkestrator.js'), { maakOpslag } = await import('../../agents/opslag.js');
+  const opslag = maakOpslag((q) => db.sql(q)), mails = [];
+  const d = await mfa(await db.eigenaar('d@kantoor.nl', 'Kantoor D'));
+  await db.sql(`update public.organisaties set overeenkomst_op = null where id <> $1`, [d.org]);
+  const draai = () => voerUit({ id: 0, soort: 'verkoop.kantoren', agent: 'verkoop', invoer: {} }, { opslag, nu: new Date(), verstuur: async (m) => { mails.push(m); return 'ok'; } });
+  const terug = (n) => db.sql(`update public.organisaties set overeenkomst_op = overeenkomst_op - make_interval(days => $2), proef_eind = proef_eind - make_interval(days => $2) where id = $1`, [d.org, n]);
+  await draai(); assert.equal(mails.length, 0, 'zonder getekende overeenkomst geen mail');
+  await db.rpc(baas, 'beheer_overeenkomst', { org: d.org, getekend: true });
+  await draai(); await draai(); assert.deepEqual(mails.map((m) => m.onderwerp), ['Je CRM is open']); assert.equal(mails[0].adres, 'd@kantoor.nl');
+  await terug(6); await draai(); await draai(); assert.equal(mails.length, 2); assert.match(mails[1].tekst, /nog geen cliënten/);
+  await terug(19); await db.rpc(baas, 'beheer_noodstop', { wat: 'mail', stoppen: true }); await draai(); assert.equal(mails.length, 2, 'noodstop');
+  await db.rpc(baas, 'beheer_noodstop', { wat: 'mail', stoppen: false }); await draai(); await draai(); assert.equal(mails.length, 3); assert.match(mails[2].onderwerp, /loopt bijna af/);
+  await assert.rejects(db.rpc(d, 'crm_doorgaan', { p_plan: 'gratis' }), /ongeldig/);
+  const r = await db.rpc(d, 'crm_doorgaan', { p_plan: 'kantoor' }), nog = await db.rpc(d, 'crm_doorgaan', { p_plan: 'klein' }); assert.deepEqual(nog, r, 'één keer');
+  const u = await draai(); assert.match(u.samenvatting, /1 willen door/);
+  assert.match((await db.sql(`select vraag from agents.besluiten where sleutel = 'kvk-kantoor'`))[0].vraag, /wil betalen voor het CRM/);
+  assert.match((await db.sql(`select tekst from public.berichten where soort = 'crm-doorgaan'`))[0].tekst, /Kantoor D[\s\S]*heel kantoor/);
+  const g = await opslag.geheugen('kantoren'); assert.equal(g.wil_door, 1); assert.doesNotMatch(JSON.stringify(g), /Kantoor D|@/);
 });
