@@ -237,7 +237,7 @@ ${Herkenner ? '<button type="button" class="hb-mic" aria-pressed="false" aria-la
     gesprek.append(el);
     // Een lang antwoord begint bovenaan, zodat je de eerste zin (en de belknop) ziet
     const ruimte = root.closest('.chat-paneel')?.querySelector('.chat-inhoud')?.clientHeight || window.innerHeight;
-    requestAnimationFrame(() => el.scrollIntoView({ block: el.offsetHeight > ruimte * 0.7 ? 'start' : 'nearest', behavior: 'smooth' }));
+    requestAnimationFrame(() => el.scrollIntoView({ block: el.offsetHeight > ruimte * 0.7 ? 'start' : 'nearest' }));
     return el;
   };
 

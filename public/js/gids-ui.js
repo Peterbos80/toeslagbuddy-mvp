@@ -123,7 +123,7 @@ ${stand !== null ? `<p class="hg-tussen">Tot nu toe: ongeveer <strong>${euro(sta
     t.setAttribute('aria-hidden', 'true');
     t.innerHTML = '<i></i><i></i><i></i>';
     gesprek.append(t);
-    t.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    t.scrollIntoView({ block: 'nearest' });
     await new Promise((r) => { setTimeout(r, 420); });
     t.remove();
     return beurt === mijn;

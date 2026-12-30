@@ -18,6 +18,7 @@ const sectie = () => (document.body.className.match(/\bsectie-(\w+)/) || [])[1];
 let paneel = null;
 let knop = null;
 let helder = null;
+let terug = null;
 
 function tel(pad) {
   try { window.goatcounter?.count?.({ path: pad, title: 'Chat met Helder', event: true }); } catch { /* statistiek mag nooit iets breken */ }
@@ -64,12 +65,21 @@ async function maak(doel) {
     paneel.style.bottom = toets ? 'auto' : '';
   };
   if (vv) for (const e of ['resize', 'scroll']) vv.addEventListener(e, pas);
+  window.addEventListener('resize', dekAf);
   paneel.querySelector('.chat-sluit').addEventListener('click', sluit);
   paneel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); sluit(); } });
 }
 
+// Vult de chat het hele scherm, dan is de pagina erachter ook met Tab en schermlezer niet te bereiken
+function dekAf() {
+  const vol = !paneel.hidden && window.matchMedia('(max-width: 600px), (max-height: 480px)').matches;
+  paneel.setAttribute('aria-modal', String(vol));
+  for (const el of document.body.children) if (el !== paneel && !/^(SCRIPT|STYLE)$/.test(el.tagName)) el.inert = vol;
+}
+
 function open() {
   paneel.hidden = false;
+  dekAf();
   knop.setAttribute('aria-expanded', 'true');
   document.documentElement.classList.add('chat-open');
   // Eerst de keuzes, niet meteen het toetsenbord van de telefoon
@@ -82,12 +92,14 @@ function sluit() {
   paneel.hidden = true;
   knop.setAttribute('aria-expanded', 'false');
   document.documentElement.classList.remove('chat-open');
-  knop.focus();
+  dekAf();
+  (terug?.isConnected && terug !== document.body ? terug : knop).focus();
 }
 
 /** Open of sluit de chat. `doel` is wat bij de pagina past; met `begin` start dat gesprek meteen. */
-export async function wissel(k, { doel = null, begin = false, blijf = false } = {}) {
+export async function wissel(k, { doel = null, begin = false, blijf = false, terug: t = null } = {}) {
   knop = k;
+  if (!paneel || paneel.hidden) terug = t;
   if (!paneel) await maak(doel);
   if (paneel.hidden || begin || blijf) {
     open();
