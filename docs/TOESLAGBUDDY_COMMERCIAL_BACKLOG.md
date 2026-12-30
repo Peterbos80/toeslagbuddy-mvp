@@ -21,7 +21,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | 10 | Meten | 4 | – | – | 1 | – | 3 |
 | 11 | Agents | 2 | – | – | – | – | 2 |
 | 12 | Andere verdienmodellen | 2 | – | – | 1 | – | 1 |
-| 13 | Eindcontrole | 4 | 1 | – | – | – | 3 |
+| 13 | Eindcontrole | 4 | – | – | – | – | 4 |
 
 ## Nog niet klaar
 
@@ -35,7 +35,6 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | GRO-24 | P3 | Meer pagina’s voor professionals | DEFERRED | Anders ontstaan dunne pagina’s; beslissen op 15 februari 2027 |
 | GRO-28 | P1 | Cijfers en agents op de server | BLOCKED | Wacht op een nieuwe toegangssleutel van Supabase |
 | GRO-32 | P1 | Licentie voor softwareleveranciers | BLOCKED | Contact opnemen mag alleen met toestemming; betaald leveren vraagt een KvK-inschrijving |
-| GRO-34 | P1 | Eindcontrole | TESTING | – |
 
 ## Alle punten
 
@@ -571,7 +570,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 
 | Veld | Inhoud |
 | --- | --- |
-| Prioriteit, batch, status | P1, batch 13, TESTING |
+| Prioriteit, batch, status | P1, batch 13, DONE |
 | Probleem | Is er niets verdwenen of kapot gegaan? |
 | Oplossing | Alle tests, alle adressen en alle afbeeldingen vergeleken met het begin |
 | Verwachte commerciële waarde | Vertrouwen in de publicatie |
@@ -580,8 +579,8 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Afhankelijk van | – |
 | Risico | laag |
 | Acceptatie | Geen adres of afbeelding verdwenen; alle tests groen |
-| Tests | volledige testronde |
-| Reden | – |
+| Tests | test/, test/db, test/e2e, apparaten.yml |
+| Bewijs | Alle testreeksen geslaagd; uitslagen in het groeirapport, hoofdstuk 10 |
 
 ### GRO-35 · Verloren klik in Mijn Buddy
 

@@ -28,7 +28,7 @@ export async function start() {
   const soort = { webkit, firefox }[process.env.TB_BROWSER];
   const opties = !soort && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
   const browser = await (soort || chromium).launch(opties);
-  // Een vers gestarte Firefox levert een van de eerste muisklikken van de testrobot niet af op een adres (gemeten op 30-12-2026:
+  // Een vers gestarte Firefox levert soms een van de eerste muisklikken van de testrobot niet af (gemeten op 30-12-2026:
   // geen enkel muissignaal, ook geen mousedown), vooral na het invullen van een veld. Daarom eerst opwarmen zoals een test het doet:
   // veld invullen en klikken, tot drie klikken achter elkaar aankomen.
   if (soort === firefox) {

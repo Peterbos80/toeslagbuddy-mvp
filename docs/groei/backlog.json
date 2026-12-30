@@ -655,8 +655,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Geen adres of afbeelding verdwenen; alle tests groen",
-   "tests": "volledige testronde",
-   "status": "TESTING"
+   "tests": "test/, test/db, test/e2e, apparaten.yml",
+   "status": "DONE",
+   "bewijs": "Alle testreeksen geslaagd; uitslagen in het groeirapport, hoofdstuk 10"
   },
   {
    "id": "GRO-35",
