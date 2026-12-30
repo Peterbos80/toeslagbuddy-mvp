@@ -51,3 +51,5 @@
 
 .hv-start { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin: 4px 0 28px; }
 .hv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.hv-mail { margin-top: 24px; }
+.hv-mail h3 { margin-top: 0; }

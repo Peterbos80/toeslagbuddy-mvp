@@ -39,13 +39,13 @@ function nepBrevo(begin = {}) {
 test('brevo: lijsten in één map, idempotent op naam', async () => {
   const b = nepBrevo();
   const ids = await zorgVoorLijsten(b.roep);
-  assert.deepEqual(Object.keys(ids), ['toeslagen', 'zorg', 'vastelasten']);
+  assert.deepEqual(Object.keys(ids), ['toeslagen', 'zorg', 'vastelasten', 'vak']);
   assert.equal(b.staat.folders.length, 1);
   assert.equal(b.staat.folders[0].name, MAP);
-  assert.equal(b.staat.lists.length, 3);
+  assert.equal(b.staat.lists.length, 4);
   assert.ok(b.staat.lists.every((l) => l.folderId === b.staat.folders[0].id));
   assert.deepEqual(await zorgVoorLijsten(b.roep), ids, 'tweede keer: dezelfde lijsten');
-  assert.equal(b.staat.lists.length, 3);
+  assert.equal(b.staat.lists.length, 4);
 });
 
 test('brevo: bevestigingssjabloon met optin-tag en {{ doubleoptin }}, één keer', async () => {
