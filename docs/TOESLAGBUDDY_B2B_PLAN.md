@@ -64,7 +64,7 @@ gegevens van cliënten bij ons komen; laat dat controleren voordat er iets betaa
 | Kanaal | Actie | Toestemming nodig? |
 |---|---|---|
 | Google | nieuwe pagina over bewindvoerders en toeslagen | nee, staat klaar |
-| Brancheverenigingen (NBPB, Horus, NVVK) | vraag of zij een bericht willen plaatsen | ja, van de eigenaar |
+| Branchevereniging Aegis (sinds 2025 de opvolger van Horus, NBBI en NBPM) en NVVK | vraag of zij een bericht willen plaatsen | ja, van de eigenaar |
 | Kantoren in de buurt | persoonlijk bericht aan 10 tot 15 kantoren | ja, van de eigenaar |
 | Softwareleverancier | één gesprek over inbouwen | ja, van de eigenaar |
 | LinkedIn | bericht van de eigenaar zelf | ja, de eigenaar plaatst het |
