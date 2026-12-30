@@ -210,6 +210,7 @@ if (app) {
     else if (t.dataset.kindnaam !== undefined) p.kinderen[Number(t.dataset.kindnaam)].naam = t.value.slice(0, 30);
     else if (t.dataset.contract) p.contracten[t.dataset.contract] = t.value;
     else if (t.dataset.gedaan) {
+      t.focus({ preventScroll: true }); // Safari geeft een aangeklikt vinkje zelf geen focus: dan raakt een schermlezer zijn plek kwijt bij het hertekenen
       if (t.checked) meet('afgevinkt');
       staat.gedaan = t.checked ? [...new Set([...staat.gedaan, t.dataset.gedaan])] : staat.gedaan.filter((x) => x !== t.dataset.gedaan);
     } else if (t.matches('[data-mb-import]') && t.files?.[0]) {
