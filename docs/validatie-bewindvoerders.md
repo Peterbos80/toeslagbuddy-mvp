@@ -26,7 +26,7 @@ Zo ziet `/hulpverleners/` er nu uit: eerst drie voorbeelden met de uitkomst, dan
 
 ## Hoe we dat toetsen, zonder dat iemand iets hoeft te doen
 
-1. **Bezoek.** De pagina telt alleen dat hij is bezocht, nooit iets uit een cliëntenlijst.
+1. **Bezoek.** De pagina telt dat hij is bezocht, dat iemand de controle of het voorbeeld gebruikt en dat de actielijst is gedownload. Nooit aantallen of iets uit een cliëntenlijst.
 2. **Aanvragen.** Het formulier onderaan (pilot, met de vraag wat het per maand waard is). De verkoopagent beantwoordt en volgt op.
 3. **Verspreiding.** Via Google, via de widget op sites van organisaties en via brancheverenigingen en softwareleveranciers als partner.
 4. **Geen koude mail.** Ongevraagde reclame per mail is verboden (Telecommunicatiewet 11.7), ook aan bedrijven zonder toestemming. Een openbaar adres is geen toestemming.

@@ -101,6 +101,7 @@ export default {
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
         ['/hulpverleners/#check', 'Toeslagen van je cliënt controleren'],
+        ['/bewindvoerder-toeslagen/', 'Bewindvoerder en toeslagen'],
         ['/voor-organisaties/', 'Voor organisaties'],
         ['/voor-organisaties/kinderopvang/', 'Kinderopvang'],
         ['/widget/', 'Widget voor je website'],

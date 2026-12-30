@@ -708,10 +708,10 @@
    "levensfase": "professional met cliënten",
    "situatie": "samen met een cliënt de inkomsten doornemen",
    "functie": "check voor cliënten",
-   "vraag": "Mist je cliënt geld? Controleer het tijdens het gesprek.",
+   "vraag": "Zie in één keer wie van je cliënten geld mist.",
    "knop": [
-    "Controleer een cliënt",
-    "#check"
+    "Controleer je hele lijst",
+    "#lijst"
    ],
    "paginas": [
     "/hulpverleners/"

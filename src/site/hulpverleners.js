@@ -10,6 +10,8 @@ import { icoon, formulier, uitlegVideo } from './layout.js';
 import { tabel } from './tabellen.js';
 import { KOLOMMEN, checkClient, oordeel, controlemomenten } from '../calc/pro.js';
 import { REKENJAREN, euro } from '../calc/toeslagen.js';
+import { BUDGET } from './organisaties.js';
+import { aanvraagTot } from '../calc/jaarstrook.js';
 
 const NIEUW = REKENJAREN[0];
 
@@ -57,7 +59,7 @@ function controle() {
 <div class="hv-boven">
 <div class="hv-keuze" role="group" aria-label="Wat wil je controleren?">
 <button type="button" data-hv="een" aria-pressed="true">Eén cliënt</button>
-<button type="button" data-hv="lijst" aria-pressed="false">Een hele lijst</button>
+<button type="button" id="lijst" data-hv="lijst" aria-pressed="false">Een hele lijst</button>
 </div>
 <p class="hv-jaar"><label for="hv-jaar">Toeslagjaar</label><select id="hv-jaar">${REKENJAREN.map((j) => `<option value="${j}">${j}</option>`).join('')}</select></p>
 </div>
@@ -93,16 +95,16 @@ ${janee('langdurig_laag_inkomen', 'Is het inkomen al 3 jaar of langer laag?', 'D
 <p><button class="knop" type="submit">Controleer deze cliënt</button></p>
 </form>
 <div id="hv-lijst" hidden>
-<p>Kopieer de rijen uit Excel en plak ze hier. De bovenste rij heeft de kolomnamen. Je ziet daarna per cliënt wat er moet gebeuren.</p>
+<p>Kies je Excel-bestand. Je ziet daarna per cliënt wat er moet gebeuren. Het bestand blijft op je computer.</p>
 <div class="pro-knoppen">
+<button type="button" class="knop" id="pro-kies">Kies je Excel-bestand</button><input type="file" id="pro-bestand" accept=".xlsx,.csv,text/csv" hidden>
 <button type="button" class="knop-licht" id="pro-voorbeeld">Bekijk een voorbeeld</button>
 <button type="button" class="knop-licht" id="pro-sjabloon">Lege lijst voor Excel</button>
-<label class="knop-licht" style="cursor:pointer">Bestand kiezen (CSV)<input type="file" id="pro-bestand" accept=".csv,text/csv" hidden></label>
 </div>
-<label for="pro-invoer" class="label">Je lijst</label>
+<label for="pro-invoer" class="label">Of plak je lijst hier, met de kolomnamen bovenaan</label>
 <textarea id="pro-invoer" spellcheck="false" placeholder="clientnr;inkomen;huurt;kale_huur …"></textarea>
-<p><button type="button" class="knop" id="pro-controleer">Controleer de lijst</button></p>
-<details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Je hoeft niet alles te vullen. Met alleen <code>clientnr</code>, <code>inkomen</code>, <code>huurt</code> en <code>kale_huur</code> krijg je al een uitkomst. Andere kolommen slaan we over.</p>${tabel(['Kolom', 'Wat vul je in?'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>
+<p><button type="button" class="knop-licht" id="pro-controleer">Controleer de geplakte lijst</button></p>
+<details class="faq"><summary>Welke kolommen kan ik gebruiken?</summary><div><p>Je hoeft niet alles te vullen. Met alleen <code>clientnr</code>, <code>inkomen</code>, <code>huurt</code> en <code>kale_huur</code> krijg je al een uitkomst. Andere kolommen slaan we over. Een naam die erop lijkt mag ook, zoals ‘Dossiernummer’ of ‘Verzamelinkomen’.</p>${tabel(['Kolom', 'Wat vul je in?'], KOLOMMEN.map(([k, b]) => [`<code>${k}</code>`, b]))}</div></details>
 </div>
 <p class="privacy-noot">Alles wordt op je eigen computer berekend. Cliëntgegevens gaan niet naar ons of naar iemand anders.</p>
 </section>
@@ -113,19 +115,24 @@ ${janee('langdurig_laag_inkomen', 'Is het inkomen al 3 jaar of langer laag?', 'D
 const RO = 'https://www.rijksoverheid.nl/actueel/nieuws/2025/07/02/dienst-toeslagen-wijst-mensen-op-recht-toeslag';
 const BD = 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven';
 
+// Eén aanmeldformulier. De prijsvraag heeft vaste antwoorden, zodat we alleen kunnen tellen (agents/taken/verkoop.js, budgetVan)
+const aanmelden = () => formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Hoeveel cliënten heeft je organisatie ongeveer?', 'keuze', false, ['1 tot 25', '26 tot 100', '101 tot 500', 'Meer dan 500']], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Die is er nog niet; we willen weten of je hem zou gebruiken', 'keuze', false, BUDGET]], 'Meld je aan', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.');
+
 export const hulpverlenersPagina = {
   slug: '/hulpverleners/',
   css: 'hulpverleners',
   kort: 'Voor hulpverleners',
   afgeschermd: true,
   zonderZij: true, // de zijbalk gaat over de bezoeker zelf, niet over cliënten
-  title: 'Toeslagen van je cliënten controleren, gratis',
-  description: 'Mist je cliënt een toeslag, of dreigt een terugbetaling? Zie in een minuut wat klopt en wat je moet doen. Voor bewindvoerders en budgetcoaches.',
-  h1: 'Mist je cliënt geld, of dreigt een terugbetaling?',
-  intro: 'Vul de situatie van je cliënt in. Je ziet wat klopt, wat je moet doen en wat je in het dossier zet. Gratis, voor bewindvoerders, budgetcoaches, schuldhulpverleners en sociaal raadslieden.',
+  title: 'Toeslagen van al je cliënten in één keer controleren',
+  description: 'Wie van je cliënten mist een toeslag en wie krijgt te veel? Controleer je hele lijst of één cliënt. Gratis voor bewindvoerders en budgetcoaches.',
+  h1: 'Controleer al je cliënten op gemiste toeslagen',
+  intro: 'Zie in één keer wie een toeslag mist, wie te veel krijgt en wat je moet doen. Je lijst blijft op je eigen computer. Gratis, voor bewindvoerders, budgetcoaches, schuldhulpverleners en sociaal raadslieden.',
   script: ['pro-app.js'],
   body: () => `
-<h2>Dit zie je na een minuut</h2>
+<p class="hv-start"><a class="knop-licht" href="#check" data-hv-start="een">Controleer één cliënt</a> <a class="hv-link" href="#lijst" data-hv-start="voorbeeld">Bekijk eerst een voorbeeld</a></p>
+
+<h2>Dit zie je per cliënt</h2>
 <ul class="hv-vbs">
 ${voorbeelden()}
 </ul>
@@ -133,6 +140,14 @@ ${voorbeelden()}
 
 <h2 id="check">Controleer je cliënt</h2>
 ${controle()}
+
+<h2>Het past naast je eigen software</h2>
+<p>Je dossiersoftware houdt betalingen en verslagen bij. Deze controle doet één ding: narekenen of de toeslagen kloppen. Je hoeft niets te koppelen of over te zetten.</p>
+<ol class="kort">
+<li><strong>Maak een export</strong> uit je software, met per cliënt het inkomen, de huur en wat er nu binnenkomt. Namen zijn niet nodig.</li>
+<li><strong>Kies het bestand</strong> hierboven. Kolommen met een naam of BSN laten we meteen weg.</li>
+<li><strong>Download de actielijst</strong> en werk hem af: eerst wie geld mist of te veel krijgt.</li>
+</ol>
 
 <h2>Vier vaste momenten per jaar</h2>
 <p>Met deze vier controles zie je de meeste problemen op tijd.</p>
@@ -143,6 +158,7 @@ ${['januari', 'juni', 'november', 'december'].map((m) => controlemomenten(new Da
 
 <h2>Waarom deze controle helpt</h2>
 <ul>
+<li><strong>Toeslagen horen bij bewind.</strong> De Rechtspraak noemt het een taak van de bewindvoerder om toeslagen aan te vragen als iemand er recht op heeft. Wie dat vergeet, kan de schade moeten vergoeden. <a href="/bewindvoerder-toeslagen/">Lees wat een bewindvoerder moet regelen</a>.</li>
 <li><strong>Veel geld blijft liggen.</strong> Van de mensen met recht op zorgtoeslag vroeg ongeveer 12% die niet aan. Bij huurtoeslag was dat 11% en bij kindgebonden budget 8%. <a href="${RO}" rel="noopener">Bron: Rijksoverheid, over 2021</a>.</li>
 <li><strong>Een wijziging moet snel worden doorgegeven.</strong> Dat moet binnen 4 weken. Gebeurt het niet, dan loopt het te hoge voorschot door en moet je cliënt terugbetalen. <a href="${BD}" rel="noopener">Bron: Belastingdienst</a>.</li>
 <li><strong>Je kunt laten zien wat je hebt gecontroleerd.</strong> De notitie bevat de datum, wat je hebt ingevuld, de uitkomst en de actie.</li>
@@ -166,15 +182,150 @@ ${uitlegVideo('pro')}
 <li>Gebruik een cliëntnummer en geen naam. Kolommen met namen of een burgerservicenummer (BSN) slaan we over.</li>
 </ul>
 
-<h2 id="pilot">Help mee om dit beter te maken</h2>
-<p><strong>De controle hierboven werkt nu al.</strong> In een pilot willen we hem beter maken. Daarvoor zoeken we hulpverleners die hem vier weken gebruiken en vertellen wat er mist. Het is gratis. Je krijgt antwoord op je vragen en je ziet nieuwe onderdelen als eerste. Stuur geen gegevens van cliënten mee.</p>
-${formulier('pilot', 'Pilot hulpverleners', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail', 'email', true, 'email'], ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'], ['clienten', 'Ongeveer hoeveel cliënten heb je?', 'text', false], ['tijd', 'Welk deel van je werk rond toeslagen kost nu de meeste tijd?', 'textarea', false], ['waarde', 'Wat zou zo’n controle je per maand waard zijn? (alleen een peiling)', 'text', false]], 'Meld je aan', 'Je krijgt hoogstens drie e-mails over de pilot, elk met een afmeldlink.')}`,
+<h2>Wat kost het?</h2>
+<p>Nu niets. Je hebt geen account nodig en je zit nergens aan vast. Een betaalde versie voor een heel kantoor bestaat nog niet. Komt die er, dan krijg je eerst een voorstel met een vaste prijs.</p>
+
+<h2 id="pilot">Doe mee met de pilot</h2>
+<p><strong>De controle hierboven werkt nu al.</strong> In een pilot willen we hem beter maken. Daarvoor zoeken we 10 tot 15 organisaties die hem vier weken gebruiken en vertellen wat er mist. Het is gratis. Je krijgt antwoord op je vragen en je ziet nieuwe onderdelen als eerste. Stuur geen gegevens van cliënten mee. <a href="/hulpverleners/pilot/">Bekijk hoe de vier weken gaan</a>.</p>
+${aanmelden()}`,
   faq: [
     ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],
     ['Kost dit iets?', 'Nee. Je hebt geen account of abonnement nodig.'],
+    ['Vervangt dit mijn software voor bewindvoering?', 'Nee. Je dossiers, betalingen en de rekening en verantwoording blijven in je eigen software. Hier reken je alleen na of de toeslagen kloppen.'],
+    ['Kan ik een Excel-bestand gebruiken?', 'Ja, een .xlsx- of CSV-bestand. Je computer leest het zelf, er wordt niets verstuurd. Staat er boven de kolomnamen nog een titel, dan slaan we die over.'],
     ['Waarom staat dit op ToeslagBuddy?', 'Mensen die een toeslag missen of moeten terugbetalen, hebben vaak een hulpverlener. Met deze controle help je jouw cliënten met dezelfde rekenregels als de rest van de website.'],
     ['Welke toeslagen controleer je?', 'Zorgtoeslag, huurtoeslag en kindgebonden budget. Je krijgt ook een seintje over kinderbijslag, vermogen vlak onder de grens, kinderen die 18 worden en regelingen van de gemeente.'],
     ['Hoe nauwkeurig is de controle?', `We rekenen met de officiële bedragen van ${NIEUW}.${KGB_JAAR < NIEUW ? ` De bedragen van kindgebonden budget voor ${NIEUW} zijn nog niet bekend, daarom rekenen we daar met ${KGB_JAAR}.` : ''} Het is een indicatie: Dienst Toeslagen beslist.`],
     ['Ben ik verantwoordelijk voor de gegevens die ik invul?', 'Ja, jij blijft verantwoordelijk voor de gegevens van je cliënten. Wij ontvangen niets en zijn daarom geen verwerker.'],
+  ],
+};
+
+const RS = 'https://www.rechtspraak.nl/onderwerpen/bewind/taken-en-verplichtingen-particulier-bewindvoerder';
+const UITSPRAAK = 'https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBLIM:2026:11699';
+const UITSPRAAK_IIT = 'https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBOVE:2022:2478';
+const INLOGGEN = 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/uitleg-inloggen-op-dienst-toeslagen';
+
+// Bewindvoerder en toeslagen: voor familie én voor kantoren. Bronnen gelezen op 30 december 2026 (docs/TOESLAGBUDDY_MARKET_RESEARCH.md)
+export const bewindvoerderPagina = {
+  slug: '/bewindvoerder-toeslagen/',
+  sectie: 'pro',
+  kort: 'Bewindvoerder en toeslagen',
+  zonderZij: true,
+  zonderAds: true,
+  title: 'Bewindvoerder en toeslagen: wat moet je regelen?',
+  description: 'Als bewindvoerder vraag je de toeslagen aan. Lees wat je moet controleren, hoe je inlogt en wanneer je een gemiste toeslag zelf moet vergoeden.',
+  h1: 'Bewindvoerder? Dit moet je regelen met toeslagen',
+  intro: 'Ben je bewindvoerder van een familielid of doe je dit voor je werk? Dan hoort het aanvragen van toeslagen bij je taak. Hier lees je wat je moet doen en wat er gebeurt als je iets vergeet.',
+  body: () => {
+    const vorig = new Date().getFullYear() - 1;
+    return `
+<h2>Moet een bewindvoerder toeslagen aanvragen?</h2>
+<p><strong>Ja, als je bewind voert over alle geldzaken en iemand er recht op heeft.</strong> De Rechtspraak noemt twee taken: je controleert of iemand zijn inkomsten krijgt, ook de toeslagen, en je vraagt toeslagen en uitkeringen aan als iemand ervoor in aanmerking komt. <a href="${RS}" rel="noopener">Bron: Rechtspraak</a>.</p>
+<p>Gaat het bewind alleen over een deel, zoals een huis of een spaarrekening? Dan staat in de uitspraak van de rechter wat jij regelt.</p>
+
+<h2>Dit controleer je</h2>
+<ol class="kort">
+<li><strong>Krijgt iemand elke toeslag waar hij recht op heeft?</strong> Zorgtoeslag, huurtoeslag en met kinderen ook kindgebonden budget. <a href="/hulpverleners/#check">Controleer het per persoon of voor je hele lijst</a>.</li>
+<li><strong>Klopt het inkomen dat bij Dienst Toeslagen bekend is?</strong> Kijk in Mijn toeslagen. Een hoger inkomen geef je binnen 4 weken door, anders moet er later geld terug. <a href="${BD}" rel="noopener">Bron: Belastingdienst</a>.</li>
+<li><strong>Kan er nog iets over vorig jaar?</strong> Over ${vorig} vraag je zorgtoeslag, huurtoeslag en kindgebonden budget aan tot en met ${aanvraagTot(vorig)}. <a href="/toeslagen-aanvragen/">Zo vraag je een toeslag aan</a>.</li>
+<li><strong>Heeft de gemeente nog iets?</strong> Denk aan bijzondere bijstand, kwijtschelding en de <a href="/individuele-inkomenstoeslag/">individuele inkomenstoeslag</a>. <a href="/regelingen-gemeente/">Bekijk de regelingen per gemeente</a>.</li>
+<li><strong>Leg vast wat je hebt nagekeken.</strong> Bij onze controle krijg je een notitie met de datum en de uitkomst. Die bewaar je bij je administratie.</li>
+</ol>
+
+<h2>Wat als je een toeslag vergeet?</h2>
+<p>Dan kan de rechter vaststellen dat je tekortschiet en dat je de schade zelf vergoedt.</p>
+<div class="let-op"><h3>Een uitspraak van 4 november 2026</h3>
+<p>Twee ouders waren bewindvoerder van hun zoon. Zij hadden geen zorgtoeslag voor hem aangevraagd. De kantonrechter liet hen de gemiste zorgtoeslag over 2021 tot en met 2024 vergoeden: samen <strong>${euro(5940)}</strong>. De rechter twijfelde niet aan hun goede bedoelingen. Hoger beroep was toen nog mogelijk. <a href="${UITSPRAAK}" rel="noopener">Lees de uitspraak van de rechtbank Limburg</a>.</p></div>
+<p>Het kan ook om regelingen van de gemeente gaan. In 2022 moest een ontslagen bewindvoerder onder meer een gemiste individuele inkomenstoeslag van ${euro(378)} vergoeden. <a href="${UITSPRAAK_IIT}" rel="noopener">Lees de uitspraak van de rechtbank Overijssel</a>.</p>
+<p>Elke zaak is anders. Krijg je een brief van de rechtbank, of twijfel je? Vraag hulp aan het <a href="https://www.juridischloket.nl/" rel="noopener">Juridisch Loket</a> of een advocaat.</p>
+
+<h2>Zo log je in voor iemand anders</h2>
+<ul>
+<li><strong>Bewindvoerder voor familie:</strong> je gebruikt je eigen DigiD.</li>
+<li><strong>Bewindvoerder voor je werk:</strong> je gebruikt eHerkenning.</li>
+</ul>
+<p>Kies op Mijn toeslagen voor ‘Inloggen voor iemand anders’. <a href="${INLOGGEN}" rel="noopener">Bekijk de uitleg van Dienst Toeslagen</a>.</p>
+
+<h2>Ontdek je dat er iets is misgegaan?</h2>
+<ol class="kort">
+<li>Vraag de toeslag nu aan voor dit jaar, en voor vorig jaar als dat nog kan.</li>
+<li>Reken uit wat er is gemist. Over jaren die voorbij zijn, reken je met de proefberekening van de Belastingdienst.</li>
+<li>Meld het in je rekening en verantwoording en leg uit wat je hebt gedaan.</li>
+</ol>
+<p>Moet er juist geld terug? <a href="/toeslag-terugbetalen/">Zo betaal je een toeslag in delen terug</a>. Een moeilijke brief? <a href="/brief-uitleggen/">BriefBuddy legt hem uit</a>.</p>
+<p><a class="knop" href="/hulpverleners/#check">Controleer de toeslagen</a></p>
+<p>Werk je bij een kantoor met meer cliënten? <a href="/hulpverleners/pilot/">Test de controle vier weken met je team</a>.</p>`;
+  },
+  faq: [
+    ['Moet een bewindvoerder zorgtoeslag aanvragen?', 'Ja, als je bewind voert over alle geldzaken en iemand recht heeft op zorgtoeslag. De Rechtspraak noemt het aanvragen van toeslagen en uitkeringen een taak van de bewindvoerder.'],
+    ['Is een bewindvoerder aansprakelijk voor een gemiste toeslag?', 'Dat kan. De kantonrechter kan vaststellen dat de bewindvoerder tekortschiet en hem de schade laten vergoeden. In een zaak uit november 2026 ging het om € 5.940 aan gemiste zorgtoeslag.'],
+    ['Hoe log ik als bewindvoerder in op Mijn toeslagen?', 'Kies ‘Inloggen voor iemand anders’. Bewindvoerders voor familie gebruiken hun eigen DigiD, bewindvoerders voor hun werk gebruiken eHerkenning.'],
+    ['Geldt dit ook als ik mentor ben?', 'Een mentor beslist over zorg en verzorging, niet over geld. Heeft iemand een mentor en een bewindvoerder? Dan regelt de bewindvoerder de toeslagen.'],
+  ],
+};
+
+// De pilot in vier weken. Zelfde afspraken als in docs/TOESLAGBUDDY_B2B_PLAN.md
+export const pilotPagina = {
+  slug: '/hulpverleners/pilot/',
+  sectie: 'pro',
+  kort: 'Pilot voor hulpverleners',
+  afgeschermd: true,
+  zonderZij: true,
+  title: 'Pilot toeslagencontrole: vier weken testen met je team',
+  description: 'Test vier weken gratis of je met de toeslagencontrole gemiste toeslagen vindt bij je cliënten. Zo gaat het, dit vragen we en zo beoordelen we het samen.',
+  h1: 'Test de toeslagencontrole vier weken met je team',
+  intro: 'We zoeken 10 tot 15 organisaties. Je controleert je eigen cliënten en vertelt ons eerlijk of het iets oplevert. Het is gratis en je kunt altijd stoppen.',
+  body: () => `
+<h2>Zo gaan de vier weken</h2>
+<ol class="kort">
+<li><strong>Week 1: probeer het uit.</strong> Bekijk het <a href="/hulpverleners/#lijst">voorbeeld</a> en controleer daarna één cliënt die je goed kent. Klopt de uitkomst?</li>
+<li><strong>Week 2: controleer een deel van je lijst.</strong> Neem ongeveer 25 cliënten. Schrijf op hoeveel tijd het kost.</li>
+<li><strong>Week 3: werk de actielijst af.</strong> Vraag aan of geef door wat nodig is, in Mijn toeslagen.</li>
+<li><strong>Week 4: vertel wat het opleverde.</strong> Dat kan met het korte formulier hieronder.</li>
+</ol>
+
+<h2>Dit krijg je</h2>
+<ul>
+<li>De controle voor één cliënt en voor je hele lijst, met actielijst en notitie voor het dossier.</li>
+<li>Antwoord op je vragen per e-mail.</li>
+<li>Wat jij mist, komt bovenaan onze lijst.</li>
+</ul>
+
+<h2>Dit vragen we van je</h2>
+<ul>
+<li>Gebruik het vier weken voor echte cliënten, zonder ons hun gegevens te sturen.</li>
+<li>Vergelijk de uitkomst met Mijn toeslagen voordat je iets wijzigt. De controle is een indicatie.</li>
+<li>Vertel ook wat er níet klopt. Daar leren we het meest van.</li>
+</ul>
+
+<h2>Zo beoordelen we het samen</h2>
+${tabel(['Vraag', 'De pilot is geslaagd als'], [
+    ['Vind je cliënten die een toeslag missen of te veel krijgen?', 'Je er minstens één vindt die je nog niet kende'],
+    ['Klopt de uitkomst met Mijn toeslagen?', 'De meeste meldingen terecht zijn'],
+    ['Scheelt het tijd?', 'Je sneller klaar bent dan met je eigen werkwijze'],
+    ['Gebruik je het nog een keer?', 'Je het volgend kwartaal weer wilt doen'],
+  ])}
+<p>We tellen de antwoorden van alle deelnemers bij elkaar op. Namen van organisaties noemen we alleen als je daar toestemming voor geeft.</p>
+
+<h2>En daarna?</h2>
+<p>Na vier weken zit je nergens aan vast. Een betaalde versie bestaat nog niet. Willen genoeg organisaties die, dan sturen we eerst een voorstel met een vaste prijs. Jij beslist dan of je het wilt.</p>
+<p><a class="knop" href="/hulpverleners/#pilot">Meld je organisatie aan</a></p>
+
+<h2 id="klaar">Heb je de controle gebruikt? Vertel wat het opleverde</h2>
+<p>Vijf korte vragen. Vul geen gegevens van cliënten in.</p>
+${formulier('evaluatie-hulpverleners', 'Uitkomst van de toeslagencontrole', [
+    ['email', 'E-mail', 'email', true, 'email'],
+    ['organisatie', 'Organisatie of praktijk', 'text', false, 'organization'],
+    ['gecontroleerd', 'Hoeveel cliënten heb je gecontroleerd?', 'keuze', false, ['1 tot 10', '11 tot 25', '26 tot 100', 'Meer dan 100']],
+    ['gevonden', 'Bij hoeveel cliënten vond je iets dat je nog niet wist?', 'keuze', false, ['Bij niemand', 'Bij 1', 'Bij 2 tot 5', 'Bij meer dan 5']],
+    ['klopte', 'Klopten de meldingen met Mijn toeslagen?', 'keuze', false, ['Ja, bijna allemaal', 'Ongeveer de helft', 'Meestal niet', 'Niet vergeleken']],
+    ['opnieuw', 'Gebruik je het volgend kwartaal weer?', 'keuze', false, ['Ja', 'Misschien', 'Nee']],
+    ['budget', 'Wat mag een versie voor je hele organisatie per maand kosten? Die is er nog niet', 'keuze', false, BUDGET],
+    ['mist', 'Wat klopte er niet of wat miste je?', 'textarea', false],
+  ], 'Verstuur', 'We gebruiken je antwoorden alleen om de controle beter te maken.')}`,
+  faq: [
+    ['Is de pilot echt gratis?', 'Ja. Er komt geen rekening en geen abonnement achteraan.'],
+    ['Sturen we gegevens van cliënten?', 'Nee. De controle draait op je eigen computer. Stuur ons ook geen lijsten of schermafbeeldingen met gegevens van cliënten.'],
+    ['Hoeveel tijd kost meedoen?', 'Dat hangt af van je lijst. We vragen je om het bij te houden, want juist dat willen we weten.'],
   ],
 };

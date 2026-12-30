@@ -102,8 +102,10 @@ function kiesScheiding(tekst) {
 
 const ALIASSEN = {
   client: 'clientnr', clientnummer: 'clientnr', nr: 'clientnr', id: 'clientnr', dossier: 'clientnr', dossiernr: 'clientnr',
-  toetsingsinkomen: 'inkomen', jaarinkomen: 'inkomen',
-  huur: 'kale_huur', kalehuur: 'kale_huur',
+  client_nr: 'clientnr', clientcode: 'clientnr', client_id: 'clientnr', clientid: 'clientnr', dossiernummer: 'clientnr', nummer: 'clientnr',
+  toetsingsinkomen: 'inkomen', jaarinkomen: 'inkomen', verzamelinkomen: 'inkomen', bruto_jaarinkomen: 'inkomen', inkomen_per_jaar: 'inkomen', verwacht_inkomen: 'inkomen',
+  huur: 'kale_huur', kalehuur: 'kale_huur', huur_per_maand: 'kale_huur', kale_huur_per_maand: 'kale_huur', huurprijs: 'kale_huur',
+  spaargeld: 'vermogen', huurwoning: 'huurt', aantal_personen: 'personen', aantal_volwassenen: 'volwassenen', leeftijd_kinderen: 'kinderen', leeftijden_kinderen: 'kinderen',
   toeslagpartner: 'partner',
   zorgtoeslag: 'voorschot_zorgtoeslag', huurtoeslag: 'voorschot_huurtoeslag',
   kgb: 'voorschot_kgb', kindgebonden_budget: 'voorschot_kgb', voorschot_kindgebonden_budget: 'voorschot_kgb',
@@ -126,13 +128,23 @@ export function getal(v) {
 }
 
 const ja = (v) => /^(ja|j|yes|y|1|true|x)$/i.test(String(v || '').trim());
-const leeftijden = (v) =>
-  String(v || '')
-    .split(/[\/|+ ]+/)
-    .map((x) => x.trim())
-    .filter(Boolean)
-    .map(Number)
-    .filter((n) => Number.isFinite(n) && n >= 0 && n < 18);
+
+// Excel maakt van 4/9 een datum: 4-sep, 4-9-2026 of (bij 4/9/12) 4-9-2012. Van 4,9 maakt het een getal.
+// Wij lezen dan toch de leeftijden, en melden dat (importMeldingen).
+const MAANDEN = { jan: 1, feb: 2, mrt: 3, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dec: 12 };
+const EXCELDATUM = /^(\d{1,2})[-\/. ]([a-z]{3}[a-z.]*|\d{1,2})(?:[-\/. ](\d{2}|\d{4}))?$/i;
+export function excelDatum(v, nu = new Date()) {
+  const m = String(v ?? '').trim().match(EXCELDATUM);
+  if (!m) return null;
+  const maand = MAANDEN[m[2].slice(0, 3).toLowerCase()];
+  // 4/9 en 4/9/12 zijn gewoon leeftijden; pas een maandnaam of een heel jaartal wijst op Excel
+  if (!maand && !(m[3]?.length === 4)) return null;
+  const jaar = Number(m[3] || 0);
+  // Zonder derde leeftijd vult Excel zelf het jaar van nu in
+  const derde = jaar && Math.abs((jaar < 100 ? 2000 + jaar : jaar) - nu.getFullYear()) > 1 ? [jaar % 100] : [];
+  return [Number(m[1]), maand || Number(m[2]), ...derde];
+}
+const leeftijden = (v) => (excelDatum(v) || String(v || '').split(/[^\d]+/).filter(Boolean).map(Number)).filter((n) => n < 18);
 
 // ── Check per cliënt ────────────────────────────────────────────────
 export function checkClient(rij, { jaar = BASISJAAR } = {}) {
@@ -384,6 +396,14 @@ export function celCsv(waarde) {
   return /[;"\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
 }
 
+/** Rijen uit Excel (xlsx.js) als tekst voor leesCsvVeilig. Een titel of lege regels boven de kolomnamen slaan we over. */
+export function rijenAlsCsv(rijen) {
+  const bekend = new Set(KOLOMMEN.map(([k]) => k));
+  const kop = rijen.slice(0, 15).findIndex((r) => r.filter((c) => bekend.has(normaliseerKop(c))).length >= 2);
+  const cel = (v) => (/[;"\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  return rijen.slice(Math.max(kop, 0)).filter((r) => r.some((c) => String(c).trim())).map((r) => r.map((c) => cel(String(c))).join(';')).join('\n');
+}
+
 // ── Privacyfilter en grenzen bij het inlezen ────────────────────────
 export const MAX_BYTES = 5 * 1024 * 1024;
 export const MAX_RIJEN = 10000;
@@ -454,7 +474,11 @@ export function leesCsvVeilig(tekst) {
   const koppen = kopRecord.cellen.map((k) => k.trim());
   const verwijderdeKolommen = koppen.filter((k) => k && isVerbodenKolom(k));
   const houden = koppen.map((k, i) => [normaliseerKop(k), i]).filter(([, i]) => koppen[i] && !isVerbodenKolom(koppen[i]));
-  const geweigerd = [];
+  // Zonder inkomen zou iedereen recht lijken te hebben op het hoogste bedrag
+  if (data.length && !houden.some(([k]) => k === 'inkomen')) {
+    return { ...leeg(`We vinden geen kolom met het inkomen. Noem die kolom ‘inkomen’. Dit zijn de kolommen die we zien: ${koppen.filter((k) => k && !isVerbodenKolom(k)).slice(0, 12).join(', ') || 'geen'}.`), verwijderdeKolommen };
+  }
+  const geweigerd = [], zonderInkomen = [], datums = [];
   const rijen = [];
   for (const { regel, cellen } of data) {
     const rij = {};
@@ -463,13 +487,16 @@ export function leesCsvVeilig(tekst) {
       geweigerd.push({ regel, reden: 'Het cliëntnummer lijkt op een BSN. Gebruik een eigen cliëntnummer, bijvoorbeeld C-001.' });
       continue;
     }
+    if (!/\d/.test(rij.inkomen)) { zonderInkomen.push(rij.clientnr || `regel ${regel}`); continue; }
+    const d = excelDatum(rij.kinderen);
+    if (d) { datums.push(`${rij.clientnr || `regel ${regel}`}: ${d.join(' en ')}`); rij.kinderen = d.join('/'); }
     rijen.push(rij);
   }
-  return { rijen, verwijderdeKolommen, geweigerd, fout: null };
+  return { rijen, verwijderdeKolommen, geweigerd, zonderInkomen, datums, fout: null };
 }
 
 /** Meldingen in gewone taal bij de uitkomst van leesCsvVeilig (om te tonen in de app). */
-export function importMeldingen({ verwijderdeKolommen = [], geweigerd = [], fout = null } = {}) {
+export function importMeldingen({ verwijderdeKolommen = [], geweigerd = [], zonderInkomen = [], datums = [], fout = null } = {}) {
   if (fout) return [fout];
   const m = [];
   if (verwijderdeKolommen.length) {
@@ -479,5 +506,8 @@ export function importMeldingen({ verwijderdeKolommen = [], geweigerd = [], fout
     const regels = geweigerd.slice(0, 10).map((g) => g.regel).join(', ') + (geweigerd.length > 10 ? ' en meer' : '');
     m.push(`${geweigerd.length === 1 ? '1 cliënt is' : `${geweigerd.length} cliënten zijn`} niet gecontroleerd, omdat het cliëntnummer op een BSN lijkt (regel ${regels}). Gebruik een eigen cliëntnummer, geen BSN.`);
   }
+  const eerste = (l) => l.slice(0, 5).join('; ') + (l.length > 5 ? ` en nog ${l.length - 5}` : '');
+  if (zonderInkomen.length) m.push(`${zonderInkomen.length === 1 ? '1 cliënt is' : `${zonderInkomen.length} cliënten zijn`} niet gecontroleerd, omdat het inkomen ontbreekt: ${eerste(zonderInkomen)}. Is er echt geen inkomen? Vul dan 0 in.`);
+  if (datums.length) m.push(`Excel heeft van leeftijden een datum gemaakt. Wij lezen dit als leeftijden van kinderen. Klopt het? ${eerste(datums)}.`);
   return m;
 }

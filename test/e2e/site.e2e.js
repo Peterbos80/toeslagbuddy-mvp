@@ -165,6 +165,27 @@ test('hulpverleners: hele lijst met voorbeeld, filter en export', async () => {
   await ctx.close();
 });
 
+test('hulpverleners: knop bovenaan, Excel-bestand kiezen, en er wordt alleen geteld dát de controle is gebruikt', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await open(ctx, s.basis + '/hulpverleners/', fouten);
+  await p.evaluate(() => { window.gemeld = []; window.goatcounter = { count: (v) => window.gemeld.push(v) }; });
+  const buiten = []; p.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(s.basis)) buiten.push(r.url()); });
+  await p.locator('main a[href="#lijst"]').first().click();
+  assert.equal(await p.locator('#hv-lijst').isVisible(), true, 'de knop opent de lijst');
+  await p.setInputFiles('#pro-bestand', 'test/fixtures/lijst/export.xlsx');
+  await p.locator('.tegels').waitFor();
+  const gevonden = Number((await tekst(p.locator('.tegels'))).match(/Cliënten gecontroleerd (\d+)/)[1]);
+  assert.ok(gevonden >= 2, `${gevonden} cliënten uit Excel`);
+  await p.click('[data-hv-start=voorbeeld]');
+  assert.match(await tekst(p.locator('.tegels')), /Cliënten gecontroleerd 6/);
+  assert.deepEqual(await p.evaluate(() => window.gemeld), ['lijst', 'voorbeeld'].map((n) => ({ path: `hulpverleners-${n}`, title: 'Hulpverleners', event: true })));
+  assert.deepEqual(buiten, [], 'niets verlaat het apparaat');
+  // Geen Excel: een duidelijke melding met een uitweg
+  await p.setInputFiles('#pro-bestand', { name: 'kapot.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('geen excel') });
+  assert.match(await tekst(p.locator('#pro-uitkomst')), /kunnen dit Excel-bestand niet lezen/);
+  await ctx.close();
+});
+
 test('mobiel: menu werkt en geen horizontaal scrollen op alle pagina’s', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 360, height: 740 } });
   const p = await ctx.newPage();

@@ -61,7 +61,7 @@ test('R3: de export bevat geen BSN, ook niet als het in een weggelaten kolom sto
 });
 
 test('meldingen in gewone taal', () => {
-  const m = importMeldingen(leesCsvVeilig('Naam;BSN;clientnr\nA;111222333;C1\nB;1;123456782'));
+  const m = importMeldingen(leesCsvVeilig('Naam;BSN;clientnr;inkomen\nA;111222333;C1;20000\nB;1;123456782;20000'));
   assert.equal(m.length, 2);
   assert.match(m[0], /weggelaten.*Naam, BSN/);
   assert.match(m[1], /1 cliënt is niet gecontroleerd.*regel 3/);
@@ -102,14 +102,15 @@ test('R5: BOM, puntkomma, komma, tab, aanhalingstekens, lege regels en CRLF', ()
   const tab = 'clientnr\tinkomen\tkale_huur\rC1\t18.500\t690,50\rC2\t0\t';
   assert.deepEqual(leesCsvVeilig(tab).rijen, verwacht);
   // Scheidingsteken, "" en een regeleinde binnen aanhalingstekens
-  const lastig = 'clientnr;kinderen;opmerking\n"C;3";4/9;"Zei: ""prima""\nnieuwe regel"\nC4;;Ünïcödé € 12';
+  const lastig = 'clientnr;inkomen;kinderen;opmerking\n"C;3";20000;4/9;"Zei: ""prima""\nnieuwe regel"\nC4;0;;Ünïcödé € 12';
   const r = leesCsvVeilig(lastig);
-  assert.deepEqual(r.rijen[0], { clientnr: 'C;3', kinderen: '4/9', opmerking: 'Zei: "prima"\nnieuwe regel' });
+  assert.deepEqual(r.rijen[0], { clientnr: 'C;3', inkomen: '20000', kinderen: '4/9', opmerking: 'Zei: "prima"\nnieuwe regel' });
   assert.equal(r.rijen[1].opmerking, 'Ünïcödé € 12');
   // Regelnummers kloppen ook na een regeleinde binnen een veld
-  assert.deepEqual(leesCsvVeilig(lastig + '\n111222333;;').geweigerd.map((g) => g.regel), [5]);
+  assert.deepEqual(leesCsvVeilig(lastig + '\n111222333;0;;').geweigerd.map((g) => g.regel), [5]);
   // Leeg of alleen een kopregel
   assert.deepEqual(leesCsvVeilig(''), { rijen: [], verwijderdeKolommen: [], geweigerd: [], fout: null });
+  assert.deepEqual(leesCsvVeilig('clientnr;huurt\n').fout, null);
   assert.deepEqual(leesCsvVeilig('clientnr;inkomen\n').rijen, []);
 });
 

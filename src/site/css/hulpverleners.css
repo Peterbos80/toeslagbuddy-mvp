@@ -48,3 +48,6 @@
 
 /* Op de telefoon staat de controle een paar schermen lager: laat hier de knop wel zien */
 @media (max-width: 899px) { .foto-breed .knop { display: inline-block; margin-top: 10px; } }
+
+.hv-start { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin: 4px 0 28px; }
+.hv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }

@@ -1,7 +1,7 @@
 // Voor hulpverleners: één cliënt of een hele lijst controleren. Alles gebeurt
 // lokaal in de browser. Na 'Volgende cliënt' komt de cliënt in dezelfde lijst als
 // een lijst uit Excel, met totalen en een actielijst om te downloaden.
-import { leesCsvVeilig, importMeldingen as meldingenVan, checkLijst, checkClient, actielijstCsv, oordeel, acties, vergelijking, dossiernotitie, controlemomenten, elfproef, VOORBEELD_CSV, KOLOMMEN } from './pro.js';
+import { MAX_BYTES, rijenAlsCsv, leesCsvVeilig, importMeldingen as meldingenVan, checkLijst, checkClient, actielijstCsv, oordeel, acties, vergelijking, dossiernotitie, controlemomenten, elfproef, VOORBEELD_CSV, KOLOMMEN } from './pro.js';
 import { euro } from './toeslagen.js';
 import { ics } from './buddy.js';
 import { esc, getal, meldFouten, naarKop } from './hulp-gedeeld.js';
@@ -42,10 +42,27 @@ function toon(soort) {
 }
 document.querySelectorAll('[data-hv]').forEach((b) => b.addEventListener('click', () => toon(b.dataset.hv)));
 if (location.hash === '#lijst') toon('lijst');
+// De knoppen bovenaan: kies de controle en ga erheen; het voorbeeld staat meteen klaar
+document.querySelectorAll('[data-hv-start], a[href="#lijst"]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  const wat = a.dataset.hvStart || 'lijst';
+  toon(wat === 'een' ? 'een' : 'lijst');
+  if (wat === 'voorbeeld') $('#pro-voorbeeld').click();
+  else { $('#check').scrollIntoView({ block: 'start' }); $(wat === 'een' ? '#hv-leeftijd' : '#pro-kies').focus({ preventScroll: true }); }
+}));
 
 const huurAan = () => { $('[data-hv-huur]').hidden = een.elements.huurt.value !== 'ja'; };
 een.addEventListener('change', huurAan);
 huurAan();
+
+// Tel alleen dát iemand de controle gebruikt, elk hoogstens één keer per bezoek. Nooit aantallen, uitkomsten of iets uit een
+// lijst (staat zo in de privacyverklaring). Op deze pagina draait geen teller van een ander, alleen die van ons.
+const geteld = new Set();
+const tel = (naam) => {
+  if (geteld.has(naam)) return;
+  geteld.add(naam);
+  try { window.goatcounter?.count({ path: naam, title: 'Hulpverleners', event: true }); } catch { /* tellen mag nooit de controle breken */ }
+};
 
 const nieuwNummer = () => {
   let n = rijen.length + 1;
@@ -83,6 +100,7 @@ een.addEventListener('submit', (e) => {
   if (meldFouten(een, foutvak, fouten)) return;
   huidig = { rij, uitkomst: checkClient(rij, { jaar: jaar() }) };
   toonClient();
+  tel('hulpverleners-een');
 });
 
 function toonClient() {
@@ -125,10 +143,20 @@ ${puntenHtml(c)}
 }
 
 // ── Een hele lijst ──
+$('#pro-kies')?.addEventListener('click', () => $('#pro-bestand').click());
 $('#pro-bestand')?.addEventListener('change', async (e) => {
   const f = e.target.files[0];
   if (!f) return;
-  invoer.value = await f.text();
+  e.target.value = ''; // hetzelfde bestand opnieuw kiezen moet ook werken
+  if (/\.xlsx$/i.test(f.name) && f.size <= MAX_BYTES) {
+    try {
+      const { leesXlsx } = await import('./xlsx.js');
+      invoer.value = rijenAlsCsv(await leesXlsx(await f.arrayBuffer()));
+    } catch {
+      uit.innerHTML = '<p class="melding" data-pro-import role="alert">We kunnen dit Excel-bestand niet lezen. Kopieer de rijen in Excel en plak ze hierboven, of sla het bestand op als CSV.</p>';
+      return;
+    }
+  } else invoer.value = await f.text();
   controleer();
 });
 $('#pro-voorbeeld')?.addEventListener('click', () => {
@@ -182,6 +210,7 @@ function importMeldingen(r) {
   return regels.length ? `<div class="melding" data-pro-import role="status"><ul>${regels.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
 }
 
+const isVoorbeeld = () => invoer.value.trim() === VOORBEELD_CSV.trim();
 function controleer() {
   const r = leesCsvVeilig(invoer.value);
   if (r.fout) {
@@ -193,6 +222,7 @@ function controleer() {
     return;
   }
   rijen = r.rijen;
+  tel(isVoorbeeld() ? 'hulpverleners-voorbeeld' : 'hulpverleners-lijst');
   meldingen = importMeldingen(r);
   toonLijst();
   uit.scrollIntoView({ block: 'start' });
@@ -234,6 +264,6 @@ ${lijst
   .join('') || '<p>Bij geen enkele cliënt hoef je nu iets te doen.</p>'}
 <p class="hint">Dit is een indicatie met de regels van ${jaar()}. Controleer het altijd in Mijn toeslagen voordat je een wijziging doorgeeft.</p>`;
   $('#pro-filter').addEventListener('change', render);
-  $('#pro-export').addEventListener('click', () => download(`actielijst-toeslagen-${new Date().toISOString().slice(0, 10)}.csv`, actielijstCsv(laatste), 'text/csv;charset=utf-8'));
+  $('#pro-export').addEventListener('click', () => { if (!isVoorbeeld()) tel('hulpverleners-actielijst'); download(`actielijst-toeslagen-${new Date().toISOString().slice(0, 10)}.csv`, actielijstCsv(laatste), 'text/csv;charset=utf-8'); });
   $('#pro-print').addEventListener('click', () => print('lijst'));
 }
