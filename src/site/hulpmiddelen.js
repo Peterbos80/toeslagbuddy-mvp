@@ -263,7 +263,7 @@ ${inklap(tabel(['Je situatie', 'Wat je doet'], [
       ['Hoe lang duurt het voordat ik antwoord krijg op mijn bezwaar?', 'Dienst Toeslagen moet binnen 12 weken na de datum van de brief beslissen. Dat mag met 6 weken worden verlengd. Hoor je daarna niets, dan kun je ze in gebreke stellen: ze krijgen dan nog 2 weken.'],
       ['Wat is een ingebrekestelling?', 'Een brief waarin je Dienst Toeslagen laat weten dat ze te laat zijn met beslissen en vraagt om binnen 2 weken alsnog te beslissen. Dat kan pas als hun beslistermijn voorbij is.'],
       ['Moet ik bezwaar maken als mijn inkomen is veranderd?', 'Meestal niet. Geef het nieuwe inkomen door in Mijn toeslagen of de app Toeslagen. Bezwaar is pas nodig als je een definitieve berekening hebt gekregen die niet klopt.'],
-      ['Kan ik uitstel van betaling krijgen als ik niet kan betalen?', 'Met een betalingsregeling betaal je in maximaal 24 maanden terug. Lukt dat niet, omdat je dan te weinig overhoudt om van te leven? Vraag een persoonlijke betalingsregeling aan. Zolang je aanvraag loopt, hoef je niet terug te betalen. Heb je een huis dat je niet zomaar kunt verkopen, dan kan het uitstel tot 72 maanden duren.'],
+      ['Kan ik uitstel van betaling krijgen als ik niet kan betalen?', 'Met een betalingsregeling betaal je in maximaal 24 maanden terug. Lukt dat niet, omdat je dan te weinig overhoudt om van te leven? Vraag een persoonlijke betalingsregeling aan. Zolang je aanvraag loopt, hoef je niet terug te betalen. Krijg je de regeling, dan wordt je schuld niet verrekend met toeslagen die je elke maand krijgt. Heb je een huis dat je niet zomaar kunt verkopen, dan kan het uitstel tot 72 maanden duren.'],
     ],
   },
   {

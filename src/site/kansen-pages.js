@@ -159,17 +159,25 @@ ${tabel(['Toeslag per jaar', 'Met het oude inkomen', 'Met het nieuwe inkomen', '
 <li><strong>Heb je een toeslagpartner?</strong> Tel dan ook zijn of haar nieuwe inkomen mee.</li>
 </ol>
 <p>Lukt het niet alleen? Bel gratis met de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>. Bij veel bibliotheken helpt iemand je gratis met DigiD.</p>
+<h2 id="stopzetten">Moet je je toeslag stopzetten?</h2>
+<p><strong>Meestal niet.</strong> Gaat je inkomen omhoog, geef dan het nieuwe bedrag door. Wordt het te hoog, dan stopt Dienst Toeslagen de uitbetaling zelf. Blijkt later dat je minder verdiende, dan krijg je het verschil alsnog. Heb je de toeslag zelf stopgezet, dan loop je dat geld misschien mis.</p>
+<p>Wil je toch stoppen?</p>
+${tabel(['Toeslag', 'Zo stop je hem'], [
+  ['Zorgtoeslag, huurtoeslag en kinderopvangtoeslag', 'Log in op Mijn toeslagen. Kies bij ‘Wijziging doorgeven’ voor ‘Toeslag stoppen’.'],
+  ['Kindgebonden budget', 'Dat kan niet online. Bel de BelastingTelefoon: 0800 0543.'],
+])}
 <h2 id="nieuws">Waarom is dit nu in het nieuws?</h2>
 <p>Volgens berichten van 23 december 2026 waarschuwt Dienst Toeslagen ongeveer 720.000 gepensioneerden met een toeslag. Veel pensioenen gaan in 2027 omhoog, en dan kan de toeslag te hoog zijn. Dienst Toeslagen past je inkomen elk jaar zelf een beetje aan, maar weet niet hoeveel jouw pensioen stijgt. Daarom moet je het zelf controleren.</p>
 <h2>Krijg je nog geen toeslag?</h2>
 <p>Controleer dan of je er recht op hebt. Met alleen AOW en een klein pensioen is dat vaak zo. Zie <a href="/toeslagen-aow/">toeslagen met AOW</a> of doe de <a href="/#check">complete check</a>.</p>
-${bron([['Belastingdienst: mijn toeslag klopt niet', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/mijn-toeslag-klopt-niet'], ['Belastingdienst: de app Toeslagen', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/app-toeslagen/content/wat-kan-de-app-toeslagen']])}`;
+${bron([['Belastingdienst: mijn toeslag klopt niet', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/mijn-toeslag-klopt-niet'], ['Belastingdienst: de app Toeslagen', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/app-toeslagen/content/wat-kan-de-app-toeslagen'], ['Belastingdienst: toeslag stopzetten', 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/toeslag_stopzetten']])}`;
     },
     faq: [
       ['Mijn pensioen gaat omhoog. Wat betekent dat voor mijn toeslag?', 'Je toeslag wordt vaak iets lager, want pensioen telt mee als inkomen. Reken het uit met de check op deze pagina en pas je inkomen aan in Mijn toeslagen. Doe je dat niet, dan moet je het te veel betaalde bedrag later terugbetalen.'],
       ['Moet ik een hoger pensioen doorgeven aan Dienst Toeslagen?', 'Ja, als je daardoor boven het jaarinkomen komt dat in Mijn toeslagen staat. Je toeslag gaat uit van je geschatte inkomen over het hele jaar.'],
       ['Is mijn AOW-verhoging ook inkomen?', 'Ja. AOW, pensioen, loon en uitkeringen tellen allemaal bruto mee voor je toetsingsinkomen.'],
       ['Wat als ik het vergeet?', 'Dan krijg je te veel toeslag. Na afloop van het jaar vergelijkt Dienst Toeslagen je toeslag met je echte inkomen. Het te veel betaalde bedrag moet je dan terugbetalen. Dat kan in delen.'],
+      ['Hoe zet ik mijn toeslag stop?', 'Vaak hoeft dat niet: geef eerst een wijziging door, dan loop je geen geld mis. Wil je toch stoppen, log dan in op Mijn toeslagen en kies bij ‘Wijziging doorgeven’ voor ‘Toeslag stoppen’. Kindgebonden budget stop je door te bellen met de BelastingTelefoon: 0800 0543.'],
       ['Hou ik nog wel iets over van een hoger pensioen?', 'Ja, bijna altijd. Je toeslag daalt minder dan je inkomen stijgt. Je betaalt over het extra inkomen wel belasting; die staat niet in onze berekening.'],
     ],
   },

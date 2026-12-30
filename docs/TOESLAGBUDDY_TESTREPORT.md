@@ -13,7 +13,7 @@ Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand o
 | Bouw en unittests met de klok op 2 januari 2027 | automatisch | `TB_KLOK=2027-01-02T10:00:00Z met scripts/klok.mjs` | geslaagd | 712 geslaagd zonder behoud.test.js: die heeft git nodig en de kopie had dat niet |
 | Bouw en unittests met de klok op 20 januari 2027 | automatisch | `TB_KLOK=2027-01-20T10:00:00Z met scripts/klok.mjs` | geslaagd | 712 geslaagd; behoud.test.js mislukte alleen omdat de kopie geen git had. Gedaan vóór de laatste kleine tekstwijziging |
 | Browsertests familie, vergelijkers en organisaties met de klok op 2 januari 2027 | automatisch | `zie hierboven` | geslaagd | 13 geslaagd |
-| De echte vergelijkers van Daisycon | extern | – | niet uitgevoerd | Laadt van een ander; alleen op de echte site te controleren |
+| De echte vergelijkers van Daisycon | productie (alleen lezen) | `eenmalig script op telefoonformaat` | geslaagd | 30-12-2026: energie, internet, mobiel en boekhouden laadden binnen 1,5 seconde |
 | Aankomst van de mail aan organisaties | extern | – | niet uitgevoerd | Er is niets verstuurd |
 
 ## briefbuddy

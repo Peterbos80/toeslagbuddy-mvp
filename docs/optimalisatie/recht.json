@@ -298,7 +298,7 @@
    "acceptatie": "De uitleg bij verrekenen noemt beide.",
    "tests": "",
    "status": "OPEN",
-   "reden": "P2, en een nieuwe zin verbergt de knop Luister tot hij is ingesproken."
+   "reden": "Deels klaar: bij de persoonlijke betalingsregeling staat nu dat maandelijkse toeslagen dan niet worden verrekend (Belastingdienst, gelezen op 30-12-2026). Herberekenen van de beslagvrije voet bij toeslagen wacht op een bron."
   },
   {
    "id": "REC-17",
@@ -348,8 +348,9 @@
    "risico": "laag",
    "acceptatie": "Alle soorten hebben weer een knop Luister.",
    "tests": "",
-   "status": "BLOCKED",
-   "reden": "Gebeurt vanzelf na publicatie: de bestaande workflow spreekt gewijzigde zinnen opnieuw in met de vaste stem"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "30-12-2026: alle 28 briefsoorten hebben op de live site een opname bij elke zin; drie bestanden opgevraagd, alle drie aanwezig."
   },
   {
    "id": "REC-20",

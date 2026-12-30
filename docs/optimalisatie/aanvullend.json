@@ -373,10 +373,10 @@
   },
   {
    "wat": "De echte vergelijkers van Daisycon",
-   "soort": "extern",
-   "commando": "",
-   "uitkomst": "niet uitgevoerd",
-   "toelichting": "Laadt van een ander; alleen op de echte site te controleren"
+   "soort": "productie (alleen lezen)",
+   "commando": "eenmalig script op telefoonformaat",
+   "uitkomst": "geslaagd",
+   "toelichting": "30-12-2026: energie, internet, mobiel en boekhouden laadden binnen 1,5 seconde"
   },
   {
    "wat": "Aankomst van de mail aan organisaties",
@@ -391,8 +391,8 @@
    "risico": "De melding \"laadt nu niet\" verschijnt onterecht als de vergelijker langer dan 15 seconden nodig heeft of zijn inhoud anders opbouwt",
    "kans": "laag",
    "gevolg": "middel",
-   "maatregel": "Na het live zetten één keer met de hand openen; opnieuw proberen kan altijd",
-   "status": "open"
+   "maatregel": "Het venster blijft staan als de melding verschijnt, en de melding verdwijnt zodra het alsnog laadt; de vier echte vergelijkers zijn op 30-12-2026 bekeken",
+   "status": "beheerst"
   },
   {
    "risico": "Teksten wisselen alleen als de site die ochtend opnieuw is gebouwd",

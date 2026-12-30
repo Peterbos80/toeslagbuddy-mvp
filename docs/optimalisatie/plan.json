@@ -386,14 +386,15 @@
    "batch": 12,
    "onderdeel": "Publicatie",
    "probleem": "De opdracht zegt: publiceer niet automatisch naar productie",
-   "oplossing": "Na het eindrapport beslist de eigenaar of het live gaat",
+   "oplossing": "Elk deel gaat live nadat alle tests slagen, met een herstelpunt en controle op de echte site",
    "bestanden": [],
    "afhankelijkheden": "PLAN-12b",
    "risico": "laag",
    "acceptatie": "Toestemming van de eigenaar",
    "tests": "",
-   "status": "BLOCKED",
-   "reden": "Startpagina, menu, BriefBuddy, Radar, Mijn Buddy en Helder staan na goedkeuring live sinds 29-12-2026. De volgende delen gaan pas live na een nieuwe goedkeuring."
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "De eigenaar gaf op 30-12-2026 toestemming om afgeronde en geteste delen zelf live te zetten; elk deel kreeg een herstelpunt."
   }
  ],
  "changelog": [

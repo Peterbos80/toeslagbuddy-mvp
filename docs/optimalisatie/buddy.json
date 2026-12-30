@@ -292,8 +292,8 @@
    "prioriteit": "P3",
    "batch": 6,
    "onderdeel": "Helder: vragen zonder tekst op de site",
-   "probleem": "Er is geen goede tekst voor ‘toeslag stopzetten’ en ‘zorgtoeslag in het buitenland’. Helder zegt dan dat hij het niet weet of twijfelt.",
-   "oplossing": "Korte vraag en antwoord met officiële bron op de aanvraagpagina.",
+   "probleem": "Er was geen goede tekst voor ‘toeslag stopzetten’. Voor ‘zorgtoeslag in het buitenland’ is er nog geen; Helder zegt dan dat hij het niet weet.",
+   "oplossing": "Uitleg over stopzetten toegevoegd op /hoger-inkomen-toeslag/, uit vijf pagina’s van de Belastingdienst (gelezen op 30-12-2026). Het buitenland blijft staan.",
    "bestanden": [
     "src/site/pages.js"
    ],
@@ -415,8 +415,8 @@
    "risico": "Nummer of openingstijd van 113 klopt niet meer",
    "kans": "laag",
    "gevolg": "hoog",
-   "maatregel": "Nakijken op 113.nl vóór livegang (BUD-02)",
-   "status": "open"
+   "maatregel": "Nagekeken op 29-12-2026 in de contactgids van rijksoverheid.nl; bron en datum staan in src/calc/helder-nood.js",
+   "status": "beheerst"
   },
   {
    "risico": "Mijn Buddy staat alleen in één browser",
