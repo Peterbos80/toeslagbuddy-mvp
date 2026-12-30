@@ -377,6 +377,7 @@ ${eerlijk}`,
   },
   {
     slug: '/mijn-buddy/',
+    css: 'buddy',
     kort: 'Mijn Buddy',
     title: 'Mijn Buddy: je deadlines voor toeslagen en vaste lasten',
     description: 'Al je geldmomenten op één rij: toeslag aanvragen, voorschot, aangifte, zorgverzekering en aflopende contracten. In je eigen agenda, gratis en zonder account.',

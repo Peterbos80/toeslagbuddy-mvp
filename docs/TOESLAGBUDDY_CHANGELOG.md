@@ -70,3 +70,14 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 | Twee eigen soorten met bezwaartermijn en verwijzing naar gratis hulp. | Brieven over bijstand werden niet herkend en een parkeernaheffing kreeg de uitleg van de gewone aanslag. | src/calc/brieflezer.js | 4139b20 |
 | Teksten genuanceerd en aangevuld uit de officiële bron. | Kwijtschelding ‘meestal binnen 3 maanden’ was niet te bevestigen; bij WOZ en energie ontbrak een voorwaarde. | src/site/pages.js, src/site/brief-soorten.js, src/site/kansen-pages.js | 4139b20 |
 
+## Techniek en veiligheid
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Ingelezen bestanden en oude opslag: alleen eigen soorten gegevens | Tekst uit een bestand mag nooit als HTML op de pagina komen | src/calc/zzp.js, public/js/zzp-dashboard.js, public/js/kluis-app.js, public/js/kansen-app.js | 9de998c |
+| Helder herkent pensioen, ‘kinder bijslag’ en ‘nog over vorig jaar’; jaarcheck hersteld | De proef twee weken vooruit mislukte op 28 december | src/calc/vraagbaak.js, .github/workflows/jaarcheck.yml | ea9f536 |
+| Tests op invoer en databaserechten | Een nieuwe pagina of migratie kan niet ongemerkt iets openzetten | test/e2e/invoer-veilig.e2e.js, test/db/rechten.test.js | e270c33 |
+| Workflows met minder rechten en veilige invoer | Een workflow krijgt niet meer dan hij nodig heeft | .github/workflows/instagram.yml, .github/workflows/foto-maken.yml | 8fc22b1 |
+| Codecontrole in npm test, ongebruikte code weg, pglite 0.6.4 | Fouten in imports vallen op vóór publicatie | scripts/lint.js, test/lint.test.js, package.json, package-lock.json | fb6b9a8 |
+| Ongebruikte stijl weg | Hoorde bij een functie die nergens werd gebruikt | src/site/css/familie.css | 912d6bd |
+

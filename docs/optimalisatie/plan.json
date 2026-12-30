@@ -332,8 +332,8 @@
    "risico": "laag",
    "acceptatie": "Hoofdroutes zijn zonder muis te doen; wat niet met echte hulpmiddelen is getest, staat erbij",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 7"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-11",
@@ -346,9 +346,9 @@
    "afhankelijkheden": "",
    "risico": "middel",
    "acceptatie": "Build, lint, typecontrole en alle tests slagen; geen open kritieke bevinding",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/lint.test.js, test/e2e/invoer-veilig.e2e.js, test/db/rechten.test.js",
+   "status": "TESTING",
+   "reden": "Gebouwd en getest (zie TEC-punten). De controle op de server volgt zodra het token van Supabase is vernieuwd"
   },
   {
    "id": "PLAN-12a",
