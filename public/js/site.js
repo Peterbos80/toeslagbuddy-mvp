@@ -344,3 +344,18 @@ document.addEventListener('click', (e) => {
   for (const [sel, stap] of STAPPEN) if (e.target.closest(sel)) meet(stap);
 });
 document.querySelector('.hero-check form')?.addEventListener('change', () => meet('snelcheck-start'), { once: true });
+
+// Met het toetsenbord: Safari legt een link of veld soms onder de vaste balk bovenaan. Dan schuiven we het in beeld
+document.addEventListener('focusin', ({ target: t }) => {
+  if (!t.matches?.(':focus-visible') || t.closest('header.site, dialog, [role="dialog"]')) return;
+  const bij = () => {
+    if (document.activeElement !== t) return;
+    const kop = document.querySelector('header.site')?.getBoundingClientRect().bottom || 0;
+    const b = (/^(radio|checkbox)$/.test(t.type) && t.labels?.[0] ? t.labels[0] : t).getBoundingClientRect();
+    if (!b.height || b.height > innerHeight - kop - 40) return;
+    const op = b.top < kop ? b.top - kop - 16 : b.bottom > innerHeight ? b.bottom - innerHeight + 16 : 0;
+    if (op) scrollBy({ top: op, behavior: 'instant' });
+  };
+  setTimeout(bij, 60);
+  setTimeout(bij, 300); // Safari schuift een tekstveld pas later zelf
+});

@@ -7,11 +7,12 @@ let s;
 const fouten = [];
 before(async () => (s = await start()));
 after(async () => { await s.stop(); assert.deepEqual(fouten, [], 'geen JavaScript-fouten'); });
-const telefoon = () => s.browser.newContext({ viewport: { width: 390, height: 844 } });
+// Zonder soepel schuiven: in Firefox komt de nagebootste muisklik anders niet aan (de rekenhulp zelf werkt daar)
+const telefoon = () => s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
 
 test('incassokosten narekenen: te hoog, goed en leeg', async () => {
   const p = await open(await telefoon(), `${s.basis}/brief-incassobureau/`, fouten);
-  const reken = async (a, b) => { await p.fill('#ic-rekening', a); await p.fill('#ic-kosten', b); await p.locator('[data-incasso-uitkomst]').evaluate((e) => { e.innerHTML = ''; }); await p.getByRole('button', { name: 'Reken na' }).click(); const uit = p.locator('[data-incasso-uitkomst]'); await uit.filter({ hasText: /\S/ }).waitFor(); return uit.innerText(); };
+  const reken = async (a, b) => { await p.fill('#ic-rekening', a); await p.fill('#ic-kosten', b); await p.getByRole('button', { name: 'Reken na' }).click(); return p.locator('[data-incasso-uitkomst]').innerText(); };
   assert.match(await reken('250', '75'), /hoogstens €\s?40[\s\S]*€\s?35 te veel/);
   assert.match(await reken('250', '40,00'), /Dit bedrag mag/);
   assert.match(await reken('3500', ''), /€\s?475/);

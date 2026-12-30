@@ -4,12 +4,12 @@ import { start, open } from './helpers.js';
 test('meting', async () => {
   const s = await start(); const f = [];
   const zeg = (...a) => console.log('MEET', ...a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))));
-  for (const rm of ['no-preference', 'reduce']) {
-    const c = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: rm });
+  for (const rm of ['reduce', 'no-preference', 'no-preference', 'enter']) {
+    const c = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: rm === 'enter' ? 'no-preference' : rm });
     const p = await open(c, `${s.basis}/brief-incassobureau/`, f);
     await p.evaluate(() => { window.L = []; for (const t of ['mousedown', 'mouseup', 'click', 'submit', 'scroll']) addEventListener(t, (e) => L.push([t, e.target?.tagName || '', (e.target?.innerText || '').slice(0, 14), Math.round(scrollY)].join('/')), true); });
     await p.fill('#ic-rekening', '250'); await p.fill('#ic-kosten', '75');
-    await p.getByRole('button', { name: 'Reken na' }).click(); await p.waitForTimeout(700);
+    if (rm === 'enter') await p.keyboard.press('Enter'); else await p.getByRole('button', { name: 'Reken na' }).click(); await p.waitForTimeout(900);
     zeg('incasso', rm, p.url().replace(s.basis, ''), await p.evaluate(() => [window.L?.filter((x, i, a) => !x.startsWith('scroll') || !a[i + 1]?.startsWith('scroll')), document.querySelector('[data-incasso-uitkomst]').innerText.slice(0, 60)]));
     await c.close();
   }

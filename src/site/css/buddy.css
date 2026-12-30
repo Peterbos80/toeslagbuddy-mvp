@@ -7,10 +7,10 @@
 .mb-tl-kop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .mb-teller { margin: 0; color: var(--zacht); font-weight: 600; }
 .mb-eerst { margin: 14px 0 6px; padding: 18px 20px; border-radius: var(--radius); background: var(--st-licht); border: 1px solid var(--st); }
-.mb-start { display: grid; gap: 14px; }
+.mb-start { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 .mb-start .mb-eerst { display: flex; gap: 16px; margin: 0; }
 .mb-start .mb-eerst > div:last-child { min-width: 0; overflow-wrap: anywhere; } /* lange woorden op een heel smal scherm */
-.mb-zo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+.mb-zo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .mb-zo a { display: flex; align-items: center; gap: 10px; height: 100%; padding: 10px 12px; border-radius: var(--radius-s); background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); font-weight: 600; text-decoration: none; line-height: 1.3; }
 .mb-later > summary { cursor: pointer; font-weight: 700; min-height: 44px; margin-top: 14px; display: flex; align-items: center; color: var(--merk); }
 .mb-eerst-label { font-family: var(--font); margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--st-tekst); }
