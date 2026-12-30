@@ -20,4 +20,6 @@ De techniek is in orde als elke rij in de [capability-tabel](current-capabilitie
 
 ## Bewust niet gebouwd
 
-Een groot raamwerk voor agents, een CRM voor kantoren, automatisch bellen, betalen en een betaalde database. Elk daarvan kost tijd of geld en brengt de eerste klant niet dichterbij.
+Een groot raamwerk voor agents, automatisch bellen, betalen en een betaalde database. Elk daarvan kost tijd of geld en brengt de eerste klant niet dichterbij.
+
+Een CRM voor kantoren stond hier ook. De eigenaar heeft op 30 december 2026 anders besloten: het komt er, op basis van het bestaande, gratis Atomic CRM.

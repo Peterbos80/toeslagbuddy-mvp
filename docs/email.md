@@ -39,6 +39,14 @@ Voor mail die mensen of bedrijven rechtstreeks sturen, bijvoorbeeld affiliate-ne
    Er mag maar één SPF-record zijn; daarin staan ImprovMX én Brevo. DKIM en DMARC voor Brevo staan in [pro-accounts.md](pro-accounts.md), stap 3. Gebruik altijd de waarden die ImprovMX en Brevo je laten zien, als die afwijken.
 3. Wacht tot ImprovMX "active" toont en stuur een testmail naar info@toeslagbuddy.nl.
 
+## Niet op phishing lijken
+
+- Elke mail die agents sturen, gaat eerst langs `agents/veiligemail.js`: alleen links naar toeslagbuddy.nl, geen haast of dreiging, geen bijlage, geen vraag om DigiD, BSN, bankgegevens of geld, en altijd wie we zijn. Lijkt iets op een nepmail, dan gaat het niet weg.
+- In elke mail staat hoe je hem natrekt: [Mail van ons gekregen?](https://www.toeslagbuddy.nl/over/#mail).
+- Een nieuw postvak bouwt rustig op: 3 berichten per dag, na 10 berichten 6, na 30 berichten 10, met wisselende pauzes. Die grens staat in de database.
+- Zegt iemand dat onze mail nep is? Dan stopt de mail vanzelf tot de eigenaar heeft gekeken.
+- `node scripts/maildns.js` kijkt naar SPF, DKIM en DMARC. Stand op 30 december 2026: SPF goed, DKIM goed, DMARC staat op `p=none`. Na een paar weken zonder problemen: bij TransIP `p=none` veranderen in `p=quarantine`.
+
 ## Antwoorden: altijd als info@
 
 Antwoord **altijd vanaf info@toeslagbuddy.nl** (send-as), niet vanaf je privé-adres. Anders lekt je privé-adres alsnog. Hoe je dat instelt, staat in [pro-accounts.md](pro-accounts.md), stap 8.

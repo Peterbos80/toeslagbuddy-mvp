@@ -56,7 +56,7 @@ jobs:
   post:
     if: ${{ (inputs.wat == 'post' && inputs.leessleutel != '') || inputs.bericht != '' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30 # tussen twee berichten zit een halve tot anderhalve minuut
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

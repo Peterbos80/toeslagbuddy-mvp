@@ -18,7 +18,7 @@ Er staat al een werkende organisatie: acht agents, 37 soorten taken, een orkestr
 | Bevoegdheden (zelf, eigenaar, nooit) | 7, in code en database | vier niveaus uit V4.0 vastleggen | middel | € 0 | – | verboden actie wordt door de database geweigerd |
 | Noodstop | 7, live sinds 30 december | – | – | € 0 | – | na stoppen pakt niemand een taak of mail; alleen de eigenaar opent |
 | Onafhankelijke controleur | 6, dagelijkse kwaliteitscontrole binnen de techniek-agent | los van de CEO, met directe melding | **hoog** | € 0 | – | CEO kan een bevinding niet wissen |
-| Leads zoeken in openbare registers | 8 | bewindvoerders als groep toevoegen | middel | € 0 | openbaar register | elke lead heeft een bron |
+| Leads zoeken in openbare registers | 8 | niets: bewindvoerders staan als groep in `segmenten.json`, zonder register, omdat we ze niet ongevraagd mogen mailen | middel | € 0 | openbaar register | elke lead heeft een bron |
 | Mag ik deze organisatie mailen? | 7, database weigert zonder toestemming of uitnodiging | – | – | € 0 | – | `test/db/post.test.js` |
 | Zelf mailen en antwoorden lezen | 6, eerste berichten vanaf 4 januari | eerste echte antwoorden bekijken | hoog | € 0 | postvak | verstuurd en ontvangen apart geteld |
 | Verkoopgesprek per mail | 6 | antwoorden over Pro | middel | € 0 | werksessie | moeilijke vraag gaat naar de werksessie |
@@ -28,7 +28,7 @@ Er staat al een werkende organisatie: acht agents, 37 soorten taken, een orkestr
 | Klantbehoud | 5, mail per kwartaal | telling van de tweede ronde | hoog | € 0 | – | tweede ronde wordt geteld |
 | Marketing en vindbaarheid | 8 | – | – | € 0 | – | dagelijkse controle van alle pagina's |
 | Product verbeteren en terugdraaien | 8 | – | – | € 0 | – | verbetering zonder effect wordt teruggedraaid |
-| Concurrenten volgen | 7, 11 partijen | Aigor, WARDN, Fineaid en OnView erbij | middel | € 0 | openbare pagina's | wijziging geeft een melding |
+| Concurrenten volgen | 7, 11 partijen, met WARDN, Aigor en Fineaid | OnView erbij | middel | € 0 | openbare pagina's | wijziging geeft een melding |
 | Regels en bedragen actueel | 8 | – | – | € 0 | officiële bronnen | bedrag wijkt af: publiceren stopt |
 
 ## De dertien vragen

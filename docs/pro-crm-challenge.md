@@ -1,5 +1,7 @@
 # Pro: moet dit een CRM worden?
 
+> **Besluit van de eigenaar, 30 december 2026: ja.** Er komt een CRM met inlog, op basis van een bestaand open pakket van GitHub (Atomic CRM). Het advies hieronder blijft staan als onderbouwing van de risico's: dubbel werk en cliëntgegevens bij ons.
+
 Stand 30 december 2026. **Conclusie: nee.** Bouw geen cliëntenbeheer. Bouw de vaste toeslagencontrole die naast hun pakket werkt.
 
 ## Gecontroleerde feiten

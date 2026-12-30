@@ -195,7 +195,7 @@ test('hulpverleners: alleen netto bedragen, bewaren, en de volgende keer zien wa
   assert.equal(await p.locator('.hv-verslag').isVisible(), false, 'alleen bij printen');
   // Een verkeerd bestand: duidelijke melding, de lijst blijft staan
   await p.setInputFiles('#pro-vorige-bestand', { name: 'x.csv', mimeType: 'text/csv', buffer: Buffer.from('clientnr;inkomen\nZ-9;1') });
-  assert.match(await tekst(p.locator('[data-hv-verschil]')), /beide lijsten/);
+  await p.locator('[data-hv-verschil]', { hasText: 'beide lijsten' }).waitFor(); // het bestand wordt eerst ingelezen
   assert.equal(await p.locator('.hv-verslag tbody tr').count(), 3);
   assert.ok(verzoeken.every((r) => r.startsWith(`GET ${s.basis}/`) && !/D-1|1300|Enschede/i.test(r)), 'er gaat niets over een cliënt over de lijn, ook de gemeente niet');
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
