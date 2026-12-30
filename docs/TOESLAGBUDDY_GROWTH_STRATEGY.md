@@ -12,7 +12,7 @@ Zes niveaus: **1** code aanwezig, **2** getest, **3** gekoppeld, **4** draait, *
 | BriefBuddy | 4 | idem; nieuwste afscherming nog niet op de server |
 | Mijn Buddy, kluis, herinneringen | 4 | idem |
 | Helder | 4 | idem |
-| Controle voor hulpverleners | 2 | nieuwe versie wacht op publicatie; geen bekende gebruiker |
+| Controle voor hulpverleners | 2 | nieuwe versie staat live; geen bekende gebruiker |
 | Pilot en evaluatie | 2 | nog geen deelnemer |
 | Rekenhulp op andere websites | 4 | nog geen organisatie die hem gebruikt |
 | Partnerlinks: energie, internet, sim only, boekhouden | 4 | nog geen verkoop aangetoond |
@@ -75,5 +75,5 @@ Er zijn geen nieuwe agents gebouwd.
 ## 6. De drie acties met het meeste effect
 
 1. **Sleutel van Supabase vernieuwen.** Zonder cijfers en zonder de nieuwste agents sturen we blind.
-2. **Tien organisaties persoonlijk vragen voor de pilot.** De teksten liggen klaar in het [plan](TOESLAGBUDDY_B2B_PLAN.md).
+2. **Tien organisaties bellen voor de pilot.** Script en mail (pas na een ja) liggen klaar in het [plan](TOESLAGBUDDY_B2B_PLAN.md).
 3. **Eén softwareleverancier spreken.** Dat is de enige zakelijke route die het jaardoel met weinig klanten kan halen.

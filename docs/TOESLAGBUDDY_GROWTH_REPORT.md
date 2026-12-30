@@ -1,5 +1,8 @@
 # Eindrapport commerciële groei
 
+> **Bijgewerkt op 30 december 2026:** de eigenaar heeft de publicatie goedgekeurd. Alles staat live; 13 van 13 controles op de echte site slagen.
+> Er is nog geen deelnemer, klant of omzet.
+
 30 december 2026. Hoort bij de [commerciële backlog](TOESLAGBUDDY_COMMERCIAL_BACKLOG.md), de
 [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md) en het [risicoregister](TOESLAGBUDDY_COMMERCIAL_RISK_REGISTER.md).
 
