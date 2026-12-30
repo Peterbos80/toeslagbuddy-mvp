@@ -3,7 +3,8 @@
 import { tel } from './hulp-gedeeld.js';
 
 const gedaan = new Set();
-const een = (soort, id) => { const n = `beeld-${soort}-${id}`; if (!gedaan.has(n)) { gedaan.add(n); tel(n, `Beeld ${soort}`); } };
+// Op de pagina voor hulpverleners tellen we niets over beelden (staat zo in de privacyverklaring)
+const een = (soort, id) => { if (location.pathname.startsWith('/hulpverleners/')) return; const n = `beeld-${soort}-${id}`; if (!gedaan.has(n)) { gedaan.add(n); tel(n, `Beeld ${soort}`); } };
 const kijk = 'IntersectionObserver' in window ? new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) { een('gezien', x.target.dataset.beeld); kijk.unobserve(x.target); } }, { threshold: 0.5 }) : null;
 document.querySelectorAll('[data-beeld]').forEach((el) => kijk?.observe(el));
 document.addEventListener('click', async (e) => {
