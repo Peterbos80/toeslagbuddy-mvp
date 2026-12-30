@@ -2,6 +2,7 @@
 // De momenten komen uit Mijn Buddy (buddy.js), zodat de site, de agenda en
 // de mails altijd hetzelfde zeggen. Puur: geen netwerk, geen adressen.
 import { vasteMomenten, ymd } from './buddy.js';
+import { controlemomenten } from './pro.js';
 
 // Waar je je voor kunt aanmelden. De sleutel gaat mee in het formulier; de
 // Brevo-lijst heet zo als `lijst`.
@@ -9,6 +10,7 @@ export const LIJSTEN = {
   toeslagen: { naam: 'Toeslagen', lijst: 'ToeslagBuddy herinneringen: toeslagen', uitleg: 'nieuwe bedragen in januari, aangifte, de definitieve berekening en de laatste dag om aan te vragen' },
   zorg: { naam: 'Zorgverzekering', lijst: 'ToeslagBuddy herinneringen: zorgverzekering', uitleg: 'als de nieuwe premies bekend zijn, en vlak voor de laatste dag om over te stappen' },
   vastelasten: { naam: 'Vaste lasten', lijst: 'ToeslagBuddy herinneringen: vaste lasten', uitleg: 'energie vergelijken in januari en vóór de winter, en je abonnementen nalopen' },
+  vak: { naam: 'Voor hulpverleners', lijst: 'ToeslagBuddy herinneringen: hulpverleners', uitleg: 'vier keer per jaar wat je dan bij je cliënten controleert, met de gratis controle erbij' },
 };
 
 const LIJST_VAN = {
@@ -29,11 +31,14 @@ function vasteLasten(j) {
   ].map((m) => ({ ...m, lijst: 'vastelasten' }));
 }
 
+// Voor bewindvoerders, budgetcoaches en andere hulpverleners: dezelfde vier momenten als op /hulpverleners/
+const vakMomenten = (j) => controlemomenten(new Date(j, 0, 1)).map(({ id, datum, titel, tekst }) => ({ id, datum, titel: `Voor je cliënten: ${titel[0].toLowerCase()}${titel.slice(1)}`, tekst, url: '/hulpverleners/#check', knop: 'Controleer je cliënten', lijst: 'vak' }));
+
 export function kalender(j) {
   const uitBuddy = vasteMomenten(j)
     .filter((m) => LIJST_VAN[m.id])
     .map(({ id, datum, titel, tekst, url, knop }) => ({ id, datum, titel, tekst, url, knop, lijst: LIJST_VAN[id] }));
-  return [...uitBuddy, ...vasteLasten(j)].sort((a, b) => a.datum.localeCompare(b.datum));
+  return [...uitBuddy, ...vasteLasten(j), ...vakMomenten(j)].sort((a, b) => a.datum.localeCompare(b.datum));
 }
 
 // Overzicht voor de aanmeldpagina: elk jaar dezelfde dagen, zonder jaartal
@@ -47,6 +52,10 @@ const KORT = {
   'energie-januari': 'nieuwe energietarieven: vergelijk je contract',
   'abonnementen-juni': 'loop je abonnementen na',
   'energie-september': 'vóór de winter: past je energiecontract nog?',
+  'hulpverlener-nieuw-jaar': 'vermogen en nieuw voorschot van je cliënten controleren',
+  'hulpverlener-definitief': 'definitieve berekeningen van je cliënten controleren',
+  'hulpverlener-aanvragen': 'laatste kans: toeslag over vorig jaar aanvragen voor je cliënten',
+  'hulpverlener-volgend-jaar': 'inkomen van je cliënten voor volgend jaar bijwerken',
 };
 const MAAND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 export const jaaroverzicht = () => kalender(2027).map((m) => ({

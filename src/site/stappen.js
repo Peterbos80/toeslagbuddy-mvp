@@ -430,7 +430,7 @@ ${eerlijk}`,
 <div data-hr-velden>
 <div class="mb-veld"><label for="hr-email">Je e-mailadres</label><input id="hr-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
 <fieldset class="mb-veld"><legend>Waarover wil je een herinnering?</legend>
-${Object.entries(LIJSTEN).map(([k, l]) => `<div class="hr-keuze"><input type="checkbox" id="hr-${k}" name="onderwerp" value="${k}"${k === 'vastelasten' ? '' : ' checked'}><label for="hr-${k}"><strong>${l.naam}</strong><span>${l.uitleg}</span></label></div>`).join('\n')}
+${Object.entries(LIJSTEN).map(([k, l]) => `<div class="hr-keuze"><input type="checkbox" id="hr-${k}" name="onderwerp" value="${k}"${['vastelasten', 'vak'].includes(k) ? '' : ' checked'}><label for="hr-${k}"><strong>${l.naam}</strong><span>${l.uitleg}</span></label></div>`).join('\n')}
 </fieldset>
 <div class="skip" aria-hidden="true"><label for="hr-website">Laat dit veld leeg</label><input id="hr-website" name="website" tabindex="-1" autocomplete="off"></div>
 <p class="subtiel">Je krijgt eerst een mail om je aanmelding te bevestigen. Je adres staat alleen bij onze mailprovider Brevo (EU), niet bij ons. Zie de <a href="/privacy/">privacyverklaring</a>.</p>

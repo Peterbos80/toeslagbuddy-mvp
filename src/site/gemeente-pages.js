@@ -125,7 +125,8 @@ ${tabel(['Gemeente', 'Alleenstaand', 'Samen', 'Inkomensgrens'], [g, ...buren(g)]
 <p><a href="/individuele-inkomenstoeslag/#tabel">Bekijk de bedragen van alle gemeenten</a></p>
 <p>${icoon('gebruiker', 'klein')} <strong>Vergeet de landelijke toeslagen niet.</strong> <a href="/zorgtoeslag-berekenen/">Zorgtoeslag</a>, <a href="/huurtoeslag-berekenen/">huurtoeslag</a> en <a href="/kindgebonden-budget-berekenen/">kindgebonden budget</a> krijg je hiernaast. Deze inkomenstoeslag telt daarvoor niet mee als inkomen.</p>
 ${bronregel([[`Regel van gemeente ${naam}, geldig sinds ${datum(f.d)}`, regel], ...(f.gn ? [['Regel met de inkomensgrens', lokaalUrl(f.gn)]] : []), ['Individuele inkomenstoeslag, Rijksoverheid', IIT], ['Bijstandsnorm', NORM.bron], ['Vermogensgrens', RECHT]])}
-<p class="subtiel">ToeslagBuddy is niet van de gemeente. De gemeente beslist over je aanvraag.</p>`,
+<p class="subtiel">ToeslagBuddy is niet van de gemeente. De gemeente beslist over je aanvraag.</p>
+<details class="gem-werk"><summary>Werk je bij gemeente ${naam}?</summary><p>Klopt hier iets niet meer? <a href="mailto:info@toeslagbuddy.nl?subject=${encodeURIComponent(`Correctie op de pagina over ${toonNaam(g)}`)}">Mail ons de juiste regel</a>, dan passen we hem aan. Jullie mogen de <a href="/voor-organisaties/">toeslagen-snelcheck gratis op de eigen website</a> zetten: één regel code, zonder cookies of advertenties.</p></details>`,
     faq: [
       [`Hoeveel is de individuele inkomenstoeslag in ${naam}?`, `${per.filter(([, x]) => x).map(([w, x]) => `${HUISHOUDENS[w]}: ${geld(x)}`).join('. ')}. Dat is per jaar. ${uitleg}`],
       [`Tot welk inkomen krijg je het in ${naam}?`, `Tot ${f.g}% van de bijstandsnorm. In ${JAAR} is dat ongeveer ${euro(grensVoor(f, false, NORM))} netto per maand als je alleen bent, en ${euro(grensVoor(f, true, NORM))} als je samenwoont.${f.j ? ` Je inkomen moet al ${JAREN[f.j]} zo laag zijn.` : ''}`],

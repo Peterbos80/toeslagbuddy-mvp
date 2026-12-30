@@ -84,7 +84,7 @@ function privacyBody({ config }) {
     ...(config.pro.supabaseUrl
       ? [[
         'Herinneringen per e-mail (alleen als je je aanmeldt)',
-        'Je e-mailadres en de onderwerpen die je kiest (toeslagen, zorgverzekering, vaste lasten). Of je een mail opent of op een link klikt, telt Brevo als je dat in je mailprogramma toestaat',
+        'Je e-mailadres en de onderwerpen die je kiest (toeslagen, zorgverzekering, vaste lasten, of de controlemomenten voor hulpverleners). Of je een mail opent of op een link klikt, telt Brevo als je dat in je mailprogramma toestaat',
         'Je op vaste momenten in het jaar een herinnering sturen. Grondslag: toestemming (a), die je bevestigt via de link in de eerste mail',
         'Brevo (Sendinblue SAS, Frankrijk) bewaart je adres en verstuurt de mails. Wij bewaren je adres zelf niet; tegen misbruik tellen we per uur een onherkenbare code (hash) van je adres in Supabase (Frankfurt)',
         'Tot je je afmeldt, met de link onderaan elke mail. Bevestig je de eerste mail niet, dan krijg je niets. De telling tegen misbruik geldt één uur',

@@ -9,6 +9,7 @@ import { euro } from './toeslagen.js';
 import { beoordeelBlok } from './beoordelen.js';
 import { stapVoor } from './briefbuddy.js';
 import { bladHtml, drukBladAf } from './brief-blad.js';
+import { meekijkBlok } from './meekijken.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const bedrag = (n) => euro(n, Number.isInteger(n) ? 0 : 2);
@@ -113,6 +114,7 @@ ${termijnen || (r.zoekBriefdatum ? '' : `<p>${esc(r.soort?.termijnTekst || 'We v
 <div data-bu-keuze></div>
 <div data-bu-vervolg>${vervolgHtml(r)}</div>
 <p class="mb-knoppen"><button type="button" class="knop-licht" data-bu-print>Druk deze uitleg af</button></p>
+${meekijkBlok()}
 <p class="subtiel">Dit is een automatische uitleg met vaste teksten, geen persoonlijk advies. Twijfel je? Bel de afzender; het nummer staat op de brief.</p>
 </div>`;
 }

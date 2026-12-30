@@ -128,7 +128,7 @@ export const hulpverlenersPagina = {
   description: 'Wie van je cliënten mist een toeslag en wie krijgt te veel? Controleer je hele lijst of één cliënt. Gratis voor bewindvoerders en budgetcoaches.',
   h1: 'Controleer al je cliënten op gemiste toeslagen',
   intro: 'Zie in één keer wie een toeslag mist, wie te veel krijgt en wat je moet doen. Je lijst blijft op je eigen computer. Gratis, voor bewindvoerders, budgetcoaches, schuldhulpverleners en sociaal raadslieden.',
-  script: ['pro-app.js'],
+  script: ['pro-app.js', 'herinneringen-app.js'],
   body: () => `
 <p class="hv-start"><a class="knop-licht" href="#check" data-hv-start="een">Controleer één cliënt</a> <a class="hv-link" href="#lijst" data-hv-start="voorbeeld">Bekijk eerst een voorbeeld</a></p>
 
@@ -155,6 +155,18 @@ ${controle()}
 ${['januari', 'juni', 'november', 'december'].map((m) => controlemomenten(new Date()).find((x) => x.maand.toLowerCase() === m)).map((x) => `<li><strong>${x.maand}</strong><span>${x.titel}</span></li>`).join('\n')}
 </ul>
 <p><button type="button" class="knop-licht" data-hv-agenda>${icoon('kalender', 'klein')} Zet ze in mijn agenda</button></p>
+<form class="bm-app hv-mail" data-herinneringen novalidate aria-labelledby="hv-mail-kop">
+<h3 id="hv-mail-kop">Of krijg ze per mail</h3>
+<div data-hr-velden>
+<p>Vier korte mails per jaar: wat controleer je nu, met de link naar deze gratis controle. Geen reclame van anderen. Afmelden kan in elke mail.</p>
+<div class="mb-veld"><label for="hv-email">Je e-mailadres</label><input id="hv-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+<input type="checkbox" name="onderwerp" value="vak" checked hidden>
+<div class="skip" aria-hidden="true"><label for="hv-website">Laat dit veld leeg</label><input id="hv-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="subtiel">Je bevestigt eerst via een mail. Je adres staat alleen bij onze mailprovider Brevo (EU). Zie de <a href="/privacy/">privacyverklaring</a>.</p>
+<p><button class="knop" type="submit">Stuur mij de vier momenten</button></p>
+</div>
+<div data-hr-status aria-live="polite"></div>
+</form>
 
 <h2>Waarom deze controle helpt</h2>
 <ul>
