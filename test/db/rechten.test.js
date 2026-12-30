@@ -47,13 +47,14 @@ test('anon: geen tabellen lezen en alleen bericht_plaatsen uitvoeren', async () 
   assert.match(await db.fout(db.als(null, `select public.organisatie_aanmaken('x')`)), /permission denied/);
   assert.match(await db.fout(db.als(null, `select private.is_beheerder()`)), /permission denied/);
   assert.match(await db.fout(db.als(null, `select private.opruimen()`)), /permission denied/);
-  // Alleen deze functies zijn voor anon: formulieren, afmelden van mails en de bezoekersteller
+  // Alleen deze functies zijn voor anon: formulieren, afmelden van mails, de bezoekersteller en de link
+  // waarmee een cliënt vragen invult (alleen met nummer én code; zie test/db/invullen.test.js)
   // (telt alleen op, met een vaste lijst van velden; zie test/db/agents.test.js)
   const rijen = await db.sql(
     `select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname in ('public', 'private', 'agents') and has_function_privilege('anon', p.oid, 'execute') and (n.nspname <> 'agents' or has_schema_privilege('anon', n.oid, 'usage'))`,
   );
-  assert.deepEqual(rijen.map((r) => r.proname).sort(), ['beoordelingen_openbaar', 'bericht_plaatsen', 'deals_afmelden', 'mail_afmelden', 'tel_bezoek']);
+  assert.deepEqual(rijen.map((r) => r.proname).sort(), ['beoordelingen_openbaar', 'bericht_plaatsen', 'deals_afmelden', 'formulier_insturen', 'formulier_openen', 'mail_afmelden', 'tel_bezoek']);
 });
 
 test('authenticated: interne functies en beheerfuncties zijn dicht', async () => {

@@ -59,6 +59,33 @@ test('een ander kantoor ziet en wijzigt niets', async () => {
   await db.rpc(b, 'crm_wissen'); assert.equal((await lees(a)).length, 2);
 });
 
+test('een eerdere dag terugzetten: gewijzigd, weggegooid en nieuw, en alleen door de eigenaar', async () => {
+  const a = await mfa(await db.eigenaar('terug@kantoor.nl')); await db.rpc(baas, 'beheer_overeenkomst', { org: a.org, getekend: true });
+  const n = await nieuwKantoor(a.org, WW, R), sleutel = n.sleutel, regel = (inhoud, id = 1, versie = 1, soort = 'contacts') => sluitRegel(sleutel, a.org, { soort, id, versie }, inhoud);
+  await db.rpc(a, 'crm_sloten_zetten', { p_sloten: JSON.stringify(n.sloten), p_nieuw: true }); await schrijf(a, [await regel({ first_name: 'Samira', last_name: 'Voorbeeld' }), await regel({ text: 'Huurtoeslag aanvragen' }, 5, 1, 'tasks')]);
+  const gisteren = () => db.sql(`update private.crm_kopieen set dag = dag - 1`), dagen = () => db.rpc(a, 'crm_kopie_dagen'), voor = (await lees(a)).map((r) => [r.soort, r.id]);
+  assert.equal((await dagen()).length, 1); await gisteren(); const [dag] = await dagen();
+  // Vandaag: naam gewijzigd (twee keer), taak weggegooid, nieuwe cliënt erbij
+  await schrijf(a, [await regel({ first_name: 'Fout' }, 1, 2)]); await schrijf(a, [await regel({ first_name: 'Nog fouter' }, 1, 3)]);
+  await schrijf(a, [{ soort: 'tasks', id: 5, versie: 2, iv: null, data: null }, await regel({ first_name: 'Te veel' }, 9)]);
+  const vandaag = (await dagen())[0]; assert.notEqual(vandaag, dag);
+  const { regels, meer } = await db.rpc(a, 'crm_vroeger', { p_dag: vandaag }); assert.equal(meer, false);
+  assert.deepEqual(regels.map((r) => [r.soort, r.id, r.versie, r.nu, r.er, Boolean(r.data)]), [['contacts', 1, 1, 3, true, true], ['contacts', 9, 0, 1, true, false], ['tasks', 5, 1, 2, false, true]]);
+  assert.equal((await openRegel(sleutel, a.org, regels[0])).first_name, 'Samira', 'de stand van het begin van de dag, niet een tussenstand');
+  const nieuw = []; for (const r of regels) nieuw.push(r.data ? await regel(await openRegel(sleutel, a.org, r), r.id, r.nu + 1, r.soort) : { soort: r.soort, id: r.id, versie: r.nu + 1, iv: null, data: null });
+  assert.match(await db.fout(db.rpc(b, 'crm_terugzetten', { p_regels: JSON.stringify(nieuw) })), /net_gewijzigd|geen_/, 'een ander kantoor kan er niet bij');
+  assert.deepEqual((await db.rpc(b, 'crm_vroeger', { p_dag: dag })).regels, []);
+  await db.rpc(a, 'crm_terugzetten', { p_regels: JSON.stringify(nieuw) });
+  const na = await lees(a); assert.deepEqual(na.map((r) => [r.soort, r.id]), voor); assert.equal((await openRegel(sleutel, a.org, na[0])).first_name, 'Samira');
+  assert.match(await db.fout(db.rpc(a, 'crm_terugzetten', { p_regels: JSON.stringify(nieuw) })), /net_gewijzigd/, 'twee keer hetzelfde kan niet');
+  assert.match(await db.fout(db.als(a, 'select * from private.crm_kopieen')), /permission denied/);
+  // Geweigerd bewaren maakt geen kopie; na 14 dagen is de kopie weg
+  await db.sql('delete from private.crm_kopieen'); await db.fout(schrijf(a, [await regel({ x: 1 }, 1, 1)])); assert.equal((await db.sql('select 1 from private.crm_kopieen')).length, 0);
+  await schrijf(a, [await regel({ first_name: 'Samira', last_name: 'Voorbeeld' }, 1, 5)]); await db.sql(`update private.crm_kopieen set dag = dag - 14`); assert.deepEqual(await dagen(), []);
+  await db.sql('select private.crm_kopieen_opruimen()'); assert.equal((await db.sql('select 1 from private.crm_kopieen')).length, 0);
+  await db.rpc(a, 'crm_wissen');
+});
+
 test('collega’s: tegelijk wijzigen, weggooien, en alleen de eigenaar beheert', async () => {
   collega = await mfa(await db.gebruiker('collega@kantoor.nl'));
   await db.rpc(collega, 'uitnodiging_accepteren', { token: await db.rpc(a, 'uitnodiging_maken', { email: collega.email }) });
@@ -69,7 +96,7 @@ test('collega’s: tegelijk wijzigen, weggooien, en alleen de eigenaar beheert',
   assert.equal((await openRegel(sleutel, a.org, nieuw[0])).last_name, 'Jansen');
   await schrijf(collega, [{ soort: 'tasks', id: 5, versie: 2, iv: null, data: null }]);
   assert.equal((await lees(a)).length, 1); assert.equal((await lees(a, { p_sinds: nu })).find((r) => r.soort === 'tasks').data, null, 'de collega hoort dat hij weg is');
-  for (const [f, x] of [['crm_wissen', {}], ['crm_logboek', {}], ['crm_sloten_zetten', { p_sloten: '{}', p_nieuw: false }]]) assert.match(await db.fout(db.rpc(collega, f, x)), /geen_eigenaar/);
+  for (const [f, x] of [['crm_kopie_dagen', {}], ['crm_vroeger', { p_dag: '2027-01-01' }], ['crm_terugzetten', { p_regels: '[]' }], ['crm_wissen', {}], ['crm_logboek', {}], ['crm_sloten_zetten', { p_sloten: '{}', p_nieuw: false }]]) assert.match(await db.fout(db.rpc(collega, f, x)), /geen_eigenaar/);
   const log = await db.rpc(a, 'crm_logboek');
   assert.ok(log.some((x) => x.actie === 'crm_gewijzigd' && x.wie === collega.email && x.details.weggegooid === 1)); assert.ok(log.some((x) => x.actie === 'crm_geopend'));
   await db.rpc(a, 'lid_verwijderen', { lid: collega.id });
@@ -86,7 +113,7 @@ test('veel regels komen in stukken; opruimen, stoppen en wissen', async () => {
   await db.rpc(baas, 'beheer_overeenkomst', { org: a.org, getekend: false });
   assert.match(await db.fout(lees(a)), /geen_overeenkomst/);
   await db.rpc(baas, 'beheer_overeenkomst', { org: a.org, getekend: true });
-  await db.rpc(a, 'crm_wissen'); assert.deepEqual([(await db.sql('select 1 from public.crm_regels')).length, (await db.sql('select 1 from public.crm_sleutels')).length], [0, 0]);
+  await db.rpc(a, 'crm_wissen'); assert.deepEqual([(await db.sql('select 1 from public.crm_regels')).length, (await db.sql('select 1 from public.crm_sleutels')).length, (await db.sql('select 1 from private.crm_kopieen')).length], [0, 0, 0]);
 });
 
 test('kantoor weg: dan zijn ook alle regels weg', async () => {

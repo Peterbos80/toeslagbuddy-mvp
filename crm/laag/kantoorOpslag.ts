@@ -8,6 +8,7 @@ import { geheugen, nieuwNummer, SOORTEN, vindRegel, type Wijziging } from "./bew
 
 export type Rpc = (naam: string, args?: Record<string, unknown>) => Promise<any>;
 type Lid = { user_id: string; email: string; naam: string | null; rol: string };
+export type Vroeger = { soort: string; id: number; nu: number; er: boolean; inhoud: any };
 type Regel = { soort: string; id: number; versie: number; iv: string | null; data: string | null };
 
 const FOUTEN: Record<string, string> = {
@@ -87,6 +88,25 @@ export class KantoorOpslag {
       }
       for (const r of deel) this.versies.set(`${r.soort}/${r.id}`, r.data ? r.versie : 0);
     }
+  }
+
+  /** Wat is er anders dan aan het begin van die dag? `inhoud` null: bestond toen nog niet. */
+  async vroeger(p_dag: string): Promise<Vroeger[]> {
+    const uit: Vroeger[] = [];
+    let p_soort = "", p_na = -1;
+    for (;;) {
+      const r = await this.rpc("crm_vroeger", { p_dag, p_soort, p_na }), regels = r.regels as (Regel & { nu: number; er: boolean })[];
+      for (const x of regels) if (x.data || x.er) uit.push({ soort: x.soort, id: x.id, nu: x.nu, er: x.er, inhoud: x.data ? await openRegel(this.sleutel, this.kantoor, x) : null });
+      if (!r.meer) return uit;
+      ({ soort: p_soort, id: p_na } = regels.at(-1)!);
+    }
+  }
+  async zetTerug(w: Vroeger[]) {
+    for (let i = 0; i < w.length; i += 200) {
+      const p_regels = await Promise.all(w.slice(i, i + 200).map(({ soort, id, nu, inhoud }) => inhoud ? sluitRegel(this.sleutel, this.kantoor, { soort, id, versie: nu + 1 }, inhoud) : { soort, id, versie: nu + 1, iv: null, data: null }));
+      try { await this.rpc("crm_terugzetten", { p_regels }); } catch (e) { throw uitleg(e); }
+    }
+    await this.bijwerken();
   }
 
   /** Wat collega's intussen wijzigden. Geeft terug of er iets nieuws was. */

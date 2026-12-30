@@ -58,7 +58,7 @@ function start(server: Server) {
       return <>
         {staat.kantoor!.alleenLezen ? <p role="status" className="bg-[#fff5d9] text-[#4a3500] p-3 text-center text-sm">De gratis maand is voorbij. Je kunt nog lezen en downloaden, maar niets meer wijzigen.</p> : null}
         <CRM dataProvider={bron} authProvider={inlog} i18nProvider={i18nProvider} store={winkel} queryClient={vragen} disableTelemetry />
-        {beheer ? <Beheren server={server} downloaden={downloaden} sluit={() => setBeheer(false)} /> : null}
+        {beheer ? <Beheren server={server} downloaden={downloaden} kopie={{ dagen: () => server.rpc("crm_kopie_dagen"), bekijk: (d) => opslag.vroeger(d), zet: async (w) => { await opslag.zetTerug(w); await vragen.invalidateQueries(); } }} sluit={() => setBeheer(false)} /> : null}
       </>;
     };
     wortel.render(<StrictMode><Alles /></StrictMode>);

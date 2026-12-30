@@ -73,6 +73,7 @@ export const DELEN = [
     'Wel leesbaar voor ToeslagBuddy: de naam van het kantoor, e-mailadressen van medewerkers, tijdstippen, en hoeveel cliënten, taken, notities en links er zijn.',
     'Inloggen kan alleen met een code per e-mail én een code uit een app op de telefoon.',
     'Elk kantoor heeft een eigen afgeschermde plek in de database. Een logboek houdt bij wie het CRM opent en wijzigt. De eigenaar van het kantoor kan dat zien.',
+    'Van alles wat verandert, bewaart de server 14 dagen hoe het aan het begin van de dag was. Ook dat is versleuteld. De eigenaar van het kantoor kan daarmee zelf een eerdere dag terugzetten. ToeslagBuddy bewaart geen kopie op een andere plek. Het kantoor downloadt daarom elke maand zelf een kopie.',
     'Na een half uur zonder gebruik gaat het CRM op slot. De verbinding is altijd versleuteld.',
     'Op de pagina’s van het CRM staan geen advertenties en geen scripts van anderen. Elke nieuwe versie wordt eerst automatisch getest.',
   ]],
