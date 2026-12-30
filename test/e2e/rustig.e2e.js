@@ -6,7 +6,9 @@ import { start, paginas } from './helpers.js';
 
 const GRENS = 0.1;
 
-test('rustig: geen enkele pagina verspringt tijdens het laden', async () => {
+const ANDER = !['', 'chromium'].includes(process.env.TB_BROWSER || ''); // Safari en Firefox kunnen verspringen niet meten
+
+test('rustig: geen enkele pagina verspringt tijdens het laden', { skip: ANDER && 'alleen Chromium meet verspringen' }, async () => {
   const s = await start();
   try {
     // Per telefoon alle pagina's, op de laptop die met een hulpmiddel dat door een script wordt opgebouwd

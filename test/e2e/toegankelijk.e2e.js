@@ -17,7 +17,7 @@ const TELEFOON = { viewport: { width: 390, height: 844 }, hasTouch: true, reduce
 const ctxVoor = (o = {}) => s.browser.newContext({ ...TELEFOON, ...o });
 
 // Wat heeft de focus, is het te zien, en ligt er niets overheen?
-const focus = (p) => p.evaluate(() => {
+const meet = (p) => p.evaluate(() => {
   const e = document.activeElement;
   if (!e || e === document.body) return null;
   const klein = e.getBoundingClientRect().width < 5 || getComputedStyle(e).opacity === '0';
@@ -30,6 +30,13 @@ const focus = (p) => p.evaluate(() => {
     zicht: punten.some((t) => t && (doel.contains(t) || t.contains(doel) || t.closest('label')?.contains(doel))), kring, zelfde: window.tbVorige === (window.tbVorige = e), soort: e.type || e.localName,
   };
 });
+// Safari schuift een veld pas even later in beeld. Wat na een halve seconde nog verstopt is, is echt verstopt
+async function focus(p) {
+  const eerst = await meet(p);
+  let f = eerst;
+  for (let i = 0; i < 10 && f && !f.zicht; i++) { await p.waitForTimeout(50); f = await meet(p); }
+  return f && { ...f, zelfde: eerst.zelfde };
+}
 // Tab tot het gezochte onderdeel; onderweg moet alles te zien zijn en een ring hebben
 async function tabNaar(p, kies, max = 60) {
   const toets = kies.terug ? 'Shift+Tab' : 'Tab', sel = kies.terug || kies;
