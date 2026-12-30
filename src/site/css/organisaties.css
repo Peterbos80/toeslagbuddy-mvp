@@ -1,0 +1,6 @@
+/* Alleen /voor-organisaties/: kies je soort organisatie. Als kaarten, want in een tabel viel op de telefoon de kolom met de links buiten beeld */
+.org-keuze { list-style: none; margin: 16px 0 28px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.org-keuze li { padding: 18px 20px; border: 1px solid var(--lijn); border-radius: var(--radius); background: var(--vlak); }
+.org-keuze h3 { margin: 0 0 4px; }
+.org-keuze p { margin: 0 0 8px; color: var(--zacht); }
+.org-keuze p:last-child { margin: 0; font-weight: 600; }

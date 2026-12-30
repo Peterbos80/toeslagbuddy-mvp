@@ -4,6 +4,7 @@
 // de voorwaarden (/disclaimer/#fotos), het colofon en de gegevens voor zoekmachines, op verzoek van de
 // eigenaar niet bij de foto zelf (27-12-2026). Een foto komt pas op de site als hij is bekeken en gekozen (veld "gekozen").
 import { existsSync, readFileSync } from 'node:fs';
+import { overstapMoment } from './overstap.js';
 
 const LIJST = JSON.parse(readFileSync(new URL('../../data/foto-opdrachten.json', import.meta.url), 'utf8')).opdrachten;
 const er = (naam) => existsSync(new URL(`../../public/foto/${naam}`, import.meta.url));
@@ -23,9 +24,11 @@ export function fotoKop(slug) {
   // Staat de rekenhulp of het invulveld op deze pagina zelf, dan is het op de telefoon een smalle kaart
   // zonder knop: het invullen gaat voor
   const rekenhulp = knop[1].startsWith('#');
+  // Buiten de overstaptijd is 'overstappen of blijven?' geen vraag van nu
+  const vraag = slug === '/zorgverzekering-overstappen/' && overstapMoment().fase !== 'open' ? 'Loont een hoger eigen risico voor jou? Reken het alvast uit.' : f.vraag;
   return `<figure class="foto${rekenhulp ? ' foto-breed' : ''}" data-beeld="foto-${f.id}">
 <div class="foto-beeld">${img(f, rekenhulp ? '(max-width: 899px) 38vw, 480px' : '(max-width: 899px) 92vw, 480px', false)}</div>
-<figcaption><p>${f.vraag}</p><a class="knop" href="${esc(knop[1])}" data-beeld-knop>${knop[0]}</a></figcaption>
+<figcaption><p>${vraag}</p><a class="knop" href="${esc(knop[1])}" data-beeld-knop>${knop[0]}</a></figcaption>
 </figure>`;
 }
 

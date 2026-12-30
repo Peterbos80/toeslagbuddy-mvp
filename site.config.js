@@ -67,7 +67,7 @@ const config = {
     zorgverzekering: {
       url: '',
       titel: 'Bespaar op je zorgverzekering',
-      tekst: 'Vergelijk alle zorgverzekeringen voor 2027. Overstappen kan tot 31 december.',
+      tekst: 'Vergelijk de premie en wat er vergoed wordt. Overstappen kan elk jaar tot en met 31 december.',
       knop: 'Vergelijk zorgverzekeringen',
       punten: ['Het basispakket is bij elke verzekeraar hetzelfde', 'Je nieuwe verzekeraar zegt je oude verzekering voor je op', 'Vergelijken is gratis en zonder verplichtingen'],
       voet: 'Kies je ook een ander eigen risico? Reken het eerst na met onze rekenhulp eigen risico.',

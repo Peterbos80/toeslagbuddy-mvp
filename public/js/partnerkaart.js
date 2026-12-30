@@ -19,7 +19,7 @@ export function partnerKaart(p, { sleutel, plek = '', kop = '', tekst = '' } = {
   const voet = [p.aanbieder ? 'Dit is één aanbieder. Vergelijk altijd met een andere voordat je kiest.' : '', p.voet].filter(Boolean).join(' ');
   const titel = kop || (p.aanbieder && p.titelEen) || p.titel;
   return `<aside class="partner partner-${esc(sleutel)}" aria-label="Partnerlink: ${esc(titel)}" data-partner="${esc(sleutel)}"${plek ? ` data-plek="${esc(plek)}"` : ''}>
-<p class="partner-label">Partnerlink <span>· gratis voor jou, wij krijgen een kleine vergoeding</span></p>
+<p class="partner-label">Partnerlink <span>· gratis voor jou, wij krijgen een vergoeding als je iets afsluit</span></p>
 <h2 class="partner-kop">${esc(titel)}</h2>
 <p>${esc(tekst || (p.aanbieder ? 'Bekijk het aanbod en reken na of het voor jou goedkoper of beter is.' : p.tekst))}</p>
 ${punten ? `<ul class="partner-punten">${punten}</ul>\n` : ''}<a class="knop partner-knop" href="${esc(p.url)}" ${p.intern ? 'data-partner-intern' : uit}>${esc(knop)} <span aria-hidden="true">→</span></a>${opties ? `\n<p class="partner-opties">Of bekijk direct: ${opties}</p>` : ''}${voet ? `\n<p class="partner-voet">${esc(voet)}</p>` : ''}
