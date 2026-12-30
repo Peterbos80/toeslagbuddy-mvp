@@ -1,0 +1,459 @@
+{
+ "onderdeel": "Vindbaarheid",
+ "items": [
+  {
+   "id": "SEO-01",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Doorverwijzingen",
+   "probleem": "Alle 41 oude adressen hadden een canonical naar zichzelf plus noindex. Daardoor kon een zoekmachine het oude adres laten vallen zonder het nieuwe mee te laten tellen. Ze laadden ook advertentiecode op een lege pagina.",
+   "oplossing": "Canonical wijst naar het nieuwe adres, geen noindex, geen advertenties. Het direct doorsturen blijft hetzelfde.",
+   "bestanden": [
+    "build.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "41 van 41 goed, geen lus, geen kapot anker",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "seo-controle: van 113 bevindingen naar 0",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-02",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Titels en omschrijvingen",
+   "probleem": "17 titels van gemeentepagina's waren langer dan 60 tekens en 8 omschrijvingen langer dan 158.",
+   "oplossing": "Ingekort zonder bedragen te wijzigen.",
+   "bestanden": [
+    "src/site/gemeente-pages.js",
+    "src/site/pages.js",
+    "src/site/stappen.js",
+    "src/site/hulpmiddelen.js",
+    "src/site/onbenut-pages.js",
+    "src/site/belasting-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "titel hoogstens 60, omschrijving 70 tot 158 tekens, allemaal uniek",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "146 van 146 pagina's",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-03",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Twee pagina's voor dezelfde zoekvraag",
+   "probleem": "/kansen/ en /toeslagenradar/ hadden allebei de titel \"Waar heb ik recht op?\". /widget/ en /voor-organisaties/ streden om de rekentool op je eigen website. Beide BriefBuddy-titels begonnen met de merknaam in plaats van met de vraag.",
+   "oplossing": "De Radar is de hoofdpagina voor \"waar heb ik recht op\". /kansen/ gaat over energie, zorg en gemeente; /widget/ over het plaatsen van de code; brief-uitleggen en brief-maken beginnen met waar iemand op zoekt.",
+   "bestanden": [
+    "src/site/kansen-pages.js",
+    "src/site/stappen.js",
+    "src/site/hulpmiddelen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "geen twee titels beginnen met dezelfde vraag",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "test \"één hoofdpagina per zoekvraag\"",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-04",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Hoofdpagina's en interne links",
+   "probleem": "Geen enkele toeslagpagina wees in de tekst naar /toeslagen-2027/. /hulpverleners/ en /voor-organisaties/ stonden los van elkaar en drie Engelse rekenhulpen hadden maar één link uit de tekst.",
+   "oplossing": "Zeven groepen met elk een hoofdpagina; \"Lees ook\" aangevuld. De groepen staan in scripts/seo-controle.js.",
+   "bestanden": [
+    "build.js",
+    "scripts/seo-controle.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "elke pagina in een groep wijst naar de hoofdpagina; minstens 2 links uit de tekst",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "0 bevindingen",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-05",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Toeslag over vorig jaar alsnog aanvragen",
+   "probleem": "Titel en omschrijving van /toeslagen-aanvragen/ noemden dit niet, en /zorgtoeslag-berekenen/ gaf er geen antwoord op. In januari zou niemand die op 2025 zoekt nog een antwoord vinden.",
+   "oplossing": "Titel, omschrijving en tussenkop noemen het jaar en schuiven elk jaar op. Nieuwe vraag bij zorgtoeslag. Van januari tot en met juni staat er eerlijk dat het voor het afgesloten jaar meestal te laat is, en wie nog wel tijd heeft.",
+   "bestanden": [
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "op 30 december en op 2 januari klopt het antwoord",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "gecontroleerd bij Dienst Toeslagen op 30 december 2026: tot wanneer kan ik een toeslag aanvragen",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-06",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Overgang naar januari 2027",
+   "probleem": "Op bijna elke pagina stond \"Wat verandert er volgend jaar?\" bij 2027. Salderen \"stopt\", subsidie \"gaat open\" en \"pas aan vóór januari\" zouden na de jaarwisseling niet meer kloppen.",
+   "oplossing": "Teksten die voor en na de jaarwisseling kloppen, of het jaar zelf invullen.",
+   "bestanden": [
+    "src/i18n/nl.js",
+    "src/i18n/en.js",
+    "src/site/stappen.js",
+    "src/site/kansen-pages.js",
+    "src/site/pages.js",
+    "src/calc/nieuwsthemas.js",
+    "build.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "met de klok op 2 januari 2027 geen verlopen datum in titel, kop, inleiding of vraag",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "gebouwd met TB_KLOK=2027-01-02: 0 bevindingen",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-07",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Betaaldata",
+   "probleem": "De pagina met betaaldagen miste het woord waar mensen in januari op zoeken.",
+   "oplossing": "Titel begint met \"Betaaldata toeslagen 2027\".",
+   "bestanden": [
+    "src/site/moment-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "titel past en klopt met de inhoud",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "seo-controle",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-08",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Nieuwsthema",
+   "probleem": "\"Geen zorgtoeslag gehad in 2025? Zo krijg je alsnog …\" kreeg geen passend antwoord.",
+   "oplossing": "Koppeling met /toeslagen-aanvragen/#terug; het thema schuift elk jaar op. \"Alsnog terugbetalen\" blijft bij terugbetalen. Het bedrag uit de kop nemen we niet over.",
+   "bestanden": [
+    "src/calc/nieuwsthemas.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "de kop uit de behoeftescan komt bij alsnog aanvragen uit",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "test met vier koppen",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-09",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "llms.txt",
+   "probleem": "Sprak nog van drie stappen en miste BriefBuddy, alle briefpagina's, belasting terugvragen, de kansencheck en alles in het Engels.",
+   "oplossing": "Twee ingangen zoals op de site; elke belangrijke pagina één keer.",
+   "bestanden": [
+    "src/site/vindbaar.js",
+    "test/vindbaar.test.js",
+    "test/hulpmiddelen.test.js",
+    "test/radar.test.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "beide ingangen bovenaan, alle pagina's uit de groepen genoemd",
+   "tests": "test/vindbaar.test.js, test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "78 pagina's in acht groepen",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-10",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Bron van de kinderbijslag",
+   "probleem": "De bronlink naar svb.nl gaf \"pagina niet gevonden\".",
+   "oplossing": "Vervangen door de officiële pagina met bedragen en betaaldagen. Onze bedragen van 2026 staan er precies zo.",
+   "bestanden": [
+    "src/calc/params.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "link werkt en bedragen zijn gelijk",
+   "tests": "scripts/seo-extern.js",
+   "status": "DONE",
+   "bewijs": "gelezen op 30 december 2026",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-11",
+   "prioriteit": "P2",
+   "batch": 8,
+   "onderdeel": "Gestructureerde gegevens en koppen",
+   "probleem": "Het kruimelpad van drie rekenhulpen noemde een plek op de pagina (#rekenhulpen) als losse pagina. Bij /brief-van-toeslagen/ sprong de kop van niveau 2 naar 4.",
+   "oplossing": "Zo'n stap staat alleen nog zichtbaar in beeld; het tussenkopje is gewone vette tekst.",
+   "bestanden": [
+    "src/site/layout.js",
+    "src/site/hulpmiddelen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "kruimelpad en koppen kloppen op elke pagina",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "0 bevindingen",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-12",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Bewaking",
+   "probleem": "De regels werden maar voor een deel getest.",
+   "oplossing": "Eén controle voor alle pagina's en doorverwijzingen, ook met de klok vooruit. Externe links zijn apart en rustig na te lopen.",
+   "bestanden": [
+    "scripts/seo-controle.js",
+    "scripts/seo-extern.js",
+    "test/seo-regels.test.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "een fout noemt de pagina en wat er mis is",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "9 tests",
+   "commit": "a1391a5"
+  },
+  {
+   "id": "SEO-13",
+   "prioriteit": "P2",
+   "batch": 8,
+   "onderdeel": "Nieuwsbericht met kapotte link",
+   "probleem": "Eén bericht in data/nieuws.json linkt naar dezelfde verdwenen pagina van de SVB.",
+   "oplossing": "Laat het ophalen van nieuws berichten overslaan waarvan de link 404 geeft.",
+   "bestanden": [
+    "data/nieuws.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "geen nieuwslink geeft 404",
+   "tests": "scripts/seo-extern.js",
+   "status": "OPEN",
+   "voor": "techniek",
+   "reden": "het bestand wordt automatisch gevuld; hoort in het ophaalscript"
+  },
+  {
+   "id": "SEO-14",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Kinderbijslag 2027",
+   "probleem": "De pagina heet \"Kinderbijslag 2026\". Mensen zoeken straks op 2027.",
+   "oplossing": "Titel en bedragen bijwerken zodra de SVB ze publiceert.",
+   "bestanden": [
+    "src/calc/params.js",
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "bedragen van 2027 met bron",
+   "tests": "",
+   "status": "BLOCKED",
+   "voor": "inhoud",
+   "reden": "op 30 december 2026 stonden er bij de SVB alleen bedragen van 2026"
+  },
+  {
+   "id": "SEO-15",
+   "prioriteit": "P2",
+   "batch": 8,
+   "onderdeel": "Betaaldagen kinderbijslag 2027",
+   "probleem": "De SVB noemt 4 januari, 1 april, 1 juli en 4 oktober 2027. Die staan niet bij onze betaaldata.",
+   "oplossing": "Toevoegen aan /kinderbijslag-berekenen/ met bron svb.nl.",
+   "bestanden": [
+    "src/site/pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "vier data met bron en controledatum",
+   "tests": "",
+   "status": "OPEN",
+   "voor": "inhoud",
+   "reden": "geen fout, wel een nuttige aanvulling"
+  },
+  {
+   "id": "SEO-16",
+   "prioriteit": "P2",
+   "batch": 8,
+   "onderdeel": "Eigen bijdrage verpleeghuis",
+   "probleem": "Titel en tekst gaan over 2026 en zeggen dat de bedragen op 1 januari 2027 omhooggaan.",
+   "oplossing": "Bedragen van 2027 van het CAK overnemen; titel en die zin aanpassen.",
+   "bestanden": [
+    "src/site/familie-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "klopt vanaf 1 januari 2027",
+   "tests": "",
+   "status": "OPEN",
+   "voor": "aanvullend",
+   "reden": "bedragen horen bij het deel ouders en zorg"
+  },
+  {
+   "id": "SEO-17",
+   "prioriteit": "P3",
+   "batch": 8,
+   "onderdeel": "Gemeentepagina's",
+   "probleem": "57 pagina's hebben dezelfde opbouw en lijken voor 52 tot 81% op elkaar.",
+   "oplossing": "Laten staan: elke pagina heeft een eigen bedrag, grens en bron. Op 27 april 2027 beslissen op basis van bezoek.",
+   "bestanden": [
+    "src/site/gemeente-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "besluit na het experiment",
+   "tests": "",
+   "status": "DEFERRED",
+   "reden": "loopt al als experiment, zie docs/bezoekerswerving.md"
+  },
+  {
+   "id": "SEO-18",
+   "prioriteit": "P3",
+   "batch": 8,
+   "onderdeel": "Gidsenoverzicht ouders en zorg",
+   "probleem": "/familie/gids/ is kort en lijkt voor een groot deel op /familie/.",
+   "oplossing": "Later een zin per gids toevoegen; niet weghalen en geen noindex.",
+   "bestanden": [
+    "src/site/familie-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "overzicht voegt iets toe",
+   "tests": "",
+   "status": "DEFERRED",
+   "reden": "geen fout"
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Regels voor vindbaarheid op alle pagina's en doorverwijzingen, met één controle en test",
+   "waarom": "fouten vallen nu op vóór publicatie",
+   "bestanden": [
+    "scripts/seo-controle.js",
+    "test/seo-regels.test.js",
+    "build.js",
+    "src/site/layout.js"
+   ],
+   "commit": "a1391a5"
+  },
+  {
+   "wat": "Eén hoofdpagina per zoekvraag en meer links ertussen",
+   "waarom": "eigen pagina's zaten elkaar in de weg",
+   "bestanden": [
+    "build.js",
+    "src/site/kansen-pages.js",
+    "src/site/stappen.js",
+    "src/site/hulpmiddelen.js"
+   ],
+   "commit": "a1391a5"
+  },
+  {
+   "wat": "Teksten kloppen ook na de jaarwisseling; antwoord op toeslag over vorig jaar",
+   "waarom": "mensen zoeken hier nu en in januari op",
+   "bestanden": [
+    "src/site/pages.js",
+    "src/calc/nieuwsthemas.js",
+    "src/i18n/nl.js",
+    "src/i18n/en.js"
+   ],
+   "commit": "a1391a5"
+  },
+  {
+   "wat": "llms.txt met twee ingangen en BriefBuddy",
+   "waarom": "de helft van de site ontbrak",
+   "bestanden": [
+    "src/site/vindbaar.js"
+   ],
+   "commit": "a1391a5"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests",
+   "soort": "automatisch",
+   "commando": "TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "714 van 714"
+  },
+  {
+   "wat": "Alle unittests met de klok twee weken vooruit",
+   "soort": "automatisch",
+   "commando": "TB_KLOK=… NODE_OPTIONS=--import=scripts/klok.mjs",
+   "uitkomst": "geslaagd",
+   "toelichting": "714 van 714, ook de lat van Helder"
+  },
+  {
+   "wat": "Browser: site, Engels en paginagewicht",
+   "soort": "automatisch",
+   "commando": "test/e2e/{site,en,gewicht}.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "30, 9 en 1"
+  },
+  {
+   "wat": "Site gebouwd op 2 januari 2027",
+   "soort": "lokaal",
+   "commando": "TB_KLOK=2027-01-02T10:00:00Z node --import ./scripts/klok.mjs build.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "0 bevindingen"
+  },
+  {
+   "wat": "Links naar andere websites",
+   "soort": "extern",
+   "commando": "node scripts/seo-extern.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "802 adressen: 771 goed, 1 stuk (hersteld op de site, zie SEO-10 en SEO-13), 0 na te kijken, 29 niet bereikbaar vanaf de testcomputer en dus niet beoordeeld, 1 overgeslagen om robots.txt"
+  },
+  {
+   "wat": "Hoe Google en Bing het oppakken",
+   "soort": "extern",
+   "commando": "",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "kan pas na publicatie; zichtbaar in Search Console"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "Nieuwe titels schommelen eerst in de zoekresultaten",
+   "kans": "middel",
+   "gevolg": "laag",
+   "maatregel": "de agent cijfers.zoekdata volgt het; terugdraaien kan per titel",
+   "status": "open"
+  },
+  {
+   "risico": "Kinderbijslag 2027 verschijnt en de titel blijft op 2026",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "SEO-14",
+   "status": "open"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "SEO",
+   "voor": 7,
+   "na": 8.5,
+   "onderbouwing": "Eigen inschatting. De basis was goed; doorverwijzingen, dubbele zoekvragen en de jaarwisseling zijn hersteld. Of de site hoger komt, is niet te beloven: hij is nieuw en heeft weinig links van andere websites."
+  }
+ ]
+}
