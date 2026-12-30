@@ -86,6 +86,10 @@ jobs:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
         run: node scripts/zoekdata.js
+      - name: Kan Brevo antwoorden ontvangen?
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: node scripts/brevo-ontvangen.js
 
   # Bezoekcijfers en verwacht naast werkelijk, per mail aan de eigenaar. Het log noemt geen cijfers.
   verslag:
