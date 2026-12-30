@@ -2,6 +2,7 @@
 // kan passen. De vragen staan in de HTML (ook leesbaar zonder JavaScript);
 // public/js/radar-app.js toont ze één voor één en maakt de uitslag met
 // src/calc/radar.js. Niets verlaat het apparaat.
+import { VRAGEN } from '../calc/radar-route.js';
 import { icoon } from './layout.js';
 import { NIEUWSTE_JAAR } from '../calc/params-officieel.js';
 import { SPEELT, KRIJGT, ZEKERHEID, spaarKeuzes } from '../calc/radar.js';
@@ -125,6 +126,14 @@ ${html}</div>`).join('\n')}
 </section>
 <!--na-hulp-->
 ${welkeCheck('radar')}
+<h2>Wat heb je nodig voor de Radar?</h2>
+<p>Je krijgt hoogstens ${VRAGEN.length} vragen. Weet je iets niet? Sla het over, dan is de uitslag minder precies.</p>
+<ul>
+<li><strong>Je inkomen per jaar</strong>, en dat van je partner. Het staat op je jaaropgave of je kunt het <a href="/toetsingsinkomen/">schatten met je loonstrook</a>.</li>
+<li><strong>Je kale huur</strong>, als je huurt. Die staat in je huurcontract of in de brief over de huurverhoging.</li>
+<li><strong>Je spaargeld</strong> op 1 januari, ongeveer.</li>
+<li><strong>De leeftijd van je kinderen</strong>, als je die hebt.</li>
+</ul>
 <h2>Hoe zeker is de uitslag?</h2>
 <p>Niet alles is uit te rekenen. Daarom staat bij elke regeling hoe zeker het is.</p>
 <dl class="rd-zeker">${Object.entries(ZEKERHEID).map(([k, z]) => `<div><dt><span class="rd-merk m-${k}">${z.naam}</span></dt><dd>${z.uitleg}</dd></div>`).join('')}</dl>

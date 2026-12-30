@@ -118,7 +118,7 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
     title: 'Brief laten uitleggen, gratis en direct | BriefBuddy',
     description: 'Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.',
     h1: 'Brief gekregen? Wij leggen hem uit',
-    intro: 'Maak een foto of plak de tekst. Gratis, en je brief blijft op je eigen apparaat.',
+    intro: 'Begrijp wat erin staat en wat je moet doen. Gratis, en je brief blijft op je eigen apparaat.',
     script: ['brief-uitleggen.js', 'interesse.js'],
     body: () => `
 <section class="rekenkaart bu-app" data-brief-uitleggen aria-label="BriefBuddy: brief begrijpen">

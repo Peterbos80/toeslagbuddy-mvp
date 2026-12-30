@@ -1,5 +1,5 @@
 // De startpagina, van boven naar beneden (docs/ontwerp.md):
-//  1. de keukentafel: een brede foto met de Snelcheck erop, precies waar anders de brieven liggen
+//  1. de keukentafel: een brede foto met de eerste drie vragen (de Snelcheck) erop, die doorgaan in de ToeslagenRadar, precies waar anders de brieven liggen
 //     erboven de twee vragen waarmee mensen komen: waar heb ik recht op, en ik heb een brief gekregen
 //  2. zo werkt het: vragen beantwoorden, je kansen zien, regelen
 //  3. vijf herkenbare situaties met een foto (src/site/fotos.js)
@@ -22,8 +22,8 @@ export function tafelFoto(taal) {
   return `<picture class="tafel"><source media="(max-width: 700px)" srcset="/foto/${f.bestand}-breed-klein.webp" width="720" height="352"><img src="/foto/${f.bestand}-breed.webp" width="1536" height="640" alt="${esc(alt)}" fetchpriority="high" decoding="async"></picture>`;
 }
 
-/** De twee vragen waarmee mensen komen. De eerste is de Snelcheck eronder, de tweede gaat naar BriefBuddy. */
-export const ingangen = () => `<nav class="ingangen" aria-label="Waar kunnen we je mee helpen?"><a class="nu" href="#sc-kop" aria-current="true">Waar heb ik recht op?</a><a href="/brief-uitleggen/">Ik heb een brief gekregen</a></nav>`;
+/** De twee vragen waarmee mensen komen, elk met de naam van de hulp. De eerste begint in de kaart eronder, de tweede gaat naar BriefBuddy. */
+export const ingangen = () => `<nav class="ingangen" aria-label="Waar kunnen we je mee helpen?"><a class="nu" href="#sc-kop" aria-current="true">Waar heb ik recht op? <small>ToeslagenRadar</small></a><a href="/brief-uitleggen/">Een brief gekregen? <small>BriefBuddy</small></a></nav>`;
 
 /** Zo werkt het: wat je invult, wat je ziet en wat je daarna doet, met een voorbeeld uit de site zelf. */
 export function zoWerktHet(T) {

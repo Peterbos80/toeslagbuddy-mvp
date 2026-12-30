@@ -182,7 +182,7 @@ test('hulpverleners: knop bovenaan, Excel-bestand kiezen, en er wordt alleen get
   assert.deepEqual(buiten, [], 'niets verlaat het apparaat');
   // Geen Excel: een duidelijke melding met een uitweg
   await p.setInputFiles('#pro-bestand', { name: 'kapot.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('geen excel') });
-  assert.match(await tekst(p.locator('#pro-uitkomst')), /kunnen dit Excel-bestand niet lezen/);
+  await p.getByText('kunnen dit Excel-bestand niet lezen').waitFor({ timeout: 3000 });
   await ctx.close();
 });
 
@@ -492,8 +492,13 @@ test('startpagina: de twee ingangen staan in het eerste scherm, en daaronder zie
     const p = await open(ctx, s.basis + '/', fouten);
     await p.evaluate(() => document.fonts.ready);
     const in1 = await p.locator('.ingangen a').evaluateAll((l) => l.map((e) => ({ t: e.textContent, u: e.getAttribute('href'), onder: e.getBoundingClientRect().bottom, past: e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight + 1 })));
-    assert.deepEqual(in1.map((x) => [x.t, x.u]), [['Waar heb ik recht op?', '#sc-kop'], ['Ik heb een brief gekregen', '/brief-uitleggen/']]);
+    assert.deepEqual(in1.map((x) => [x.t, x.u]), [['Waar heb ik recht op? ToeslagenRadar', '#sc-kop'], ['Een brief gekregen? BriefBuddy', '/brief-uitleggen/']]);
     assert.ok(in1.every((x) => x.onder < height && x.past), `${width}x${height}: ${JSON.stringify(in1)}`);
+    // De belofte en de knop naar de Radar: ook zonder een vraag te beantwoorden
+    assert.equal(await p.locator('h1').innerText(), 'Laat geen geld liggen');
+    const start = p.locator('[data-sc-uitkomst] .knop');
+    if (width > 700) assert.ok((await start.boundingBox()).y + 40 < height, `${width}: startknop in het eerste scherm`);
+    assert.deepEqual([await start.innerText(), await start.getAttribute('href')], ['Start de gratis ToeslagenRadar', '/toeslagenradar/']);
     assert.deepEqual(await p.locator('.zo-werkt h3').allTextContents(), ['Beantwoord een paar vragen', 'Zie waar je kans op maakt', 'Regel het met onze hulp']);
     // Het voorbeeld in elk plaatje past erin
     assert.ok(await p.locator('.zw-beeld').evaluateAll((l) => l.every((e) => e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth + 1)), `${width}: plaatje loopt over`);

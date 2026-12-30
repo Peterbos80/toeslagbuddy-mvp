@@ -192,6 +192,17 @@ test('de eerste vraag met de antwoorden staat meteen in beeld, op telefoon en la
   }
 });
 
+test('startknop op de startpagina zonder antwoorden: de Radar vraagt alles zelf en neemt niets aan', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await ctx.newPage();
+  await p.goto(s.basis + '/');
+  await p.locator('[data-sc-uitkomst] .knop').click();
+  await p.waitForURL('**/toeslagenradar/');
+  assert.equal(await p.evaluate(() => sessionStorage.getItem('tb-radar-mee')), null);
+  assert.equal(await p.locator('[data-weet]').isVisible(), false);
+  await ctx.close();
+});
+
 test('van de Snelcheck naar de Radar: wat je al zei, vraagt hij niet nog eens', async () => {
   const p = await open(await mobiel(), `${s.basis}/`, fouten);
   const sc = p.locator('[data-snelcheck]');

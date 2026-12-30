@@ -172,7 +172,7 @@ function snelcheckHtml(taal) {
 <fieldset><legend><span class="sc-nr">3</span> <span>${T.situatie}</span></legend><div class="sc-rij">${keuze('huurt', 'ja', T.huurt, 'checkbox')}${keuze('kinderen', 'ja', T.kinderen, 'checkbox')}<span data-sc-opvang hidden>${keuze('opvang', 'ja', T.opvang, 'checkbox')}</span></div></fieldset>
 </form>
 </div>
-<div class="sc-uitkomst" aria-live="polite" data-sc-uitkomst><p class="sc-leeg">${T.leeg}</p></div>
+<div class="sc-uitkomst" aria-live="polite" data-sc-uitkomst><p class="sc-leeg">${T.leeg}</p>${taal === 'nl' ? `<p><a class="knop" href="/toeslagenradar/" data-sc-radar>${T.radarBegin}</a></p>` : ''}</div>
 </section>`;
 }
 
