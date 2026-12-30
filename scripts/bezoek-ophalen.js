@@ -4,6 +4,7 @@
 // Zet de uitkomst nooit in de repository, een issue of een commit.
 //   node scripts/bezoek-ophalen.js            bezoek
 //   node scripts/bezoek-ophalen.js bedrijf    ook de totalen van de organisatie, voor de CEO en de audit
+//   node scripts/bezoek-ophalen.js uitnodigingen    welke organisaties zelf om contact vragen (duurt tot 25 minuten)
 import { execFileSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -27,7 +28,7 @@ export async function haalOp({ gh, pauze = wacht, wat = '', tak = TAK }) {
   let id = null;
   for (let i = 0; i < 10 && !id; i++) { await pauze(3); id = nieuweRun(voor, runs()); }
   if (!id) throw new Error('De run is niet gestart.');
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < (wat === 'uitnodigingen' ? 420 : 40); i++) {
     const job = gh(`${REPO}/runs/${id}/jobs`).jobs.find((j) => j.name === 'bezoek');
     if (job?.status === 'completed') {
       const regel = regelUit(gh(`${REPO}/jobs/${job.id}/logs`, null, true));
@@ -45,5 +46,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const uit = execFileSync('gh', ['api', pad, ...(invoer ? ['-X', 'POST', '--input', '-'] : [])], { input: invoer ? JSON.stringify(invoer) : undefined, encoding: 'utf8', maxBuffer: 5e7, stdio: ['pipe', 'pipe', 'inherit'] });
     return tekst ? uit : uit.trim() ? JSON.parse(uit) : null;
   };
-  console.log(JSON.stringify(await haalOp({ gh, wat: process.argv[2] === 'bedrijf' ? 'bedrijf' : '', tak: process.env.TAK || TAK }), null, 1));
+  console.log(JSON.stringify(await haalOp({ gh, wat: ['bedrijf', 'uitnodigingen'].includes(process.argv[2]) ? process.argv[2] : '', tak: process.env.TAK || TAK }), null, 1));
 }
