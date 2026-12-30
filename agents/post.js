@@ -2,7 +2,7 @@
 // leest de antwoorden en reageert. Draait in GitHub Actions (agents.yml) na de gewone run.
 //   node agents/post.js            lezen, zoeken en versturen
 //   WAT=post LEES_SLEUTEL=…        alleen kijken, uitkomst versleuteld (scripts/post.js)
-// Regels die niet in deze code staan maar in de database: noodstop, eerst 3 en later 10 nieuwe berichten per 24 uur,
+// Regels die niet in deze code staan maar in de database: noodstop, rustig opbouwen van 5 naar 30 nieuwe berichten per 24 uur,
 // alleen met bewijs van een uitnodiging, nooit meer na 'stop'. Het log is openbaar: geen aantallen, namen of adressen.
 import { constants, generateKeyPairSync, privateDecrypt, createDecipheriv } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -10,6 +10,7 @@ import { q, j, maakOpslag } from './opslag.js';
 import { domein } from './kern.js';
 import { gegevens, verzender, lezer } from './postvak.js';
 import { nieuwsbericht } from './nieuwsbericht.js';
+import { aanvullen } from './media.js';
 import { leesRedactie, zoekRedactie } from './uitnodiging.js';
 import { metSlot, nieuwDeel, reactie, soortVan } from './antwoord.js';
 import { mailfouten, NEPMAIL, pauze } from './veiligemail.js';
@@ -53,7 +54,13 @@ export async function zoeken({ opslag, haal, media = MEDIA.media, max = 40 }) {
 }
 
 /** Alle berichten die klaarstaan: één per redactie, belangrijkste (meeste lezers) eerst, zoals in media.json. */
-export const berichten = (media = MEDIA, feiten = FEITEN) => media.media.map((m) => { const b = nieuwsbericht(m, { feiten, provincies: media.provincies }); return b && { sleutel: domein(m.website), ...b }; }).filter(Boolean);
+export const berichten = (media = MEDIA.media, feiten = FEITEN) => media.map((m) => { const b = nieuwsbericht(m, { feiten, provincies: MEDIA.provincies }); return b && { sleutel: domein(m.website), ...b }; }).filter(Boolean);
+/** Ook de redacties die de agent zelf vond (agents/media.js), na die uit de vaste lijst. */
+export async function alleBerichten(opslag) {
+  const vast = new Set(MEDIA.media.map((m) => domein(m.website)));
+  const eigen = (await opslag.sql(`select naam, website, sleutel, gebied from agents.contacten where gebied is not null and adres is not null and status in ('klaar', 'benaderd', 'antwoord') order by id`)).filter((m) => !vast.has(m.sleutel));
+  return [...berichten(), ...berichten(eigen.map((m) => ({ naam: m.naam, website: m.website, gebied: m.gebied })))];
+}
 
 const TIJDELIJK = (e) => !(e?.responseCode >= 500 && e.responseCode < 600) || /auth/i.test(e?.code || '');
 export async function versturen({ opslag, post, van, lijst: alle = berichten(), max = 10, wacht = pauze }) {
@@ -183,7 +190,7 @@ export async function overzicht({ opslag, mails }) {
     schakelaars: await opslag.sql('select naam, dicht, reden from agents.schakelaars order by naam'),
     open: open.map((o) => { const m = mails.find((x) => x.id === o.bericht_id); return { id: Number(o.id), naam: o.naam, onderwerp: m?.onderwerp || '', tekst: m ? nieuwDeel(m.tekst).slice(0, 2500) : '(niet meer in het postvak)' }; }),
     contacten: contacten.map((c) => ({ ...c, bewijs: c.bewijs?.slice(0, 260) })), verstuurd,
-    voorbeeld: berichten().filter((b) => klaar.has(b.sleutel)).slice(0, 12).map((b, i) => (i < 3 ? b : { sleutel: b.sleutel, onderwerp: b.onderwerp })),
+    voorbeeld: (await alleBerichten(opslag)).filter((b) => klaar.has(b.sleutel)).slice(0, 12).map((b, i) => (i < 3 ? b : { sleutel: b.sleutel, onderwerp: b.onderwerp })),
     sleutel: (await eigenSleutel(opslag)).openbaar,
   };
 }
@@ -213,11 +220,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     } else {
       const post = await verzender(g);
       const open = await antwoorden({ opslag, mails: await ophalen(await client()), post, van: g.adres });
-      await zoeken({ opslag, haal });
+      await aanvullen({ opslag });
+      await zoeken({ opslag, haal, max: 60 });
       if (new Date().getUTCDate() === 1) await opruimen(await client()).catch(() => {});
       const plan = lees('data/agents/post.json');
       const mag = plan.versturen === true && new Date().toISOString().slice(0, 10) >= (plan.vanaf || '') && kantoortijd(new Date());
-      const r = mag ? await versturen({ opslag, post, van: g.adres }) : { goed: 0, tegen: 0, fout: null };
+      const r = mag ? await versturen({ opslag, post, van: g.adres, lijst: await alleBerichten(opslag), max: 15 }) : { goed: 0, tegen: 0, fout: null };
       if (r.tegen) console.log('✗ Post: de phishingtoets hield een bericht tegen');
       await opslag.log('verkoop', `Post: ${r.goed} nieuwsberichten verstuurd, ${open} antwoorden wachten op de werksessie.${r.fout ? ' Versturen lukte even niet.' : ''}`, { niveau: r.fout ? 'let-op' : 'info' });
       console.log(`✓ Post: gelezen${mag ? ' en verstuurd wat mocht' : ', er gaat nu niets uit'}`);

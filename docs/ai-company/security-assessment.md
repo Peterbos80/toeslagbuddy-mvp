@@ -8,7 +8,7 @@ Stand 30 december 2026. Deze map is openbaar. Een open zwakke plek beschrijven w
 | Rechten | elke tabel afgeschermd, beheer met tweede stap | `test/db/rechten.test.js` |
 | Tekst van buiten | telt als informatie, nooit als opdracht aan een agent | `test/agents*.test.js` |
 | Openbare logs | geen adressen, aantallen of inhoud; cijfers alleen versleuteld | `test/bezoek-ophalen.test.js` |
-| Mail | alleen met toestemming of uitnodiging, 10 per dag, stoppen bij drie die niet aankomen | `test/db/post.test.js` |
+| Mail | alleen met toestemming of uitnodiging, opbouwend van 5 naar 30 per dag, terug naar 5 als meer dan 1 op de 20 niet aankomt | `test/db/post.test.js` |
 | Noodstop | de eigenaar stopt alles of alleen de mail; agents kunnen hem niet openen | zelfde test |
 | Cliëntgegevens | blijven op de computer van het kantoor | browsertest controleert elk verzoek |
 | Taalmodel | alleen de eigen toelichting, na toestemming en afgeschermd | `test/briefbuddy*.test.js` |

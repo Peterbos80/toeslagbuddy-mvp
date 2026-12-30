@@ -63,18 +63,19 @@ Reclame per e-mail mag alleen met toestemming vooraf (Telecommunicatiewet, artik
 
 De eigenaar gaf hier op 30 december 2026 toestemming voor. De wet (Telecommunicatiewet 11.7) staat een bericht zonder voorafgaande toestemming alleen toe naar een adres dat iemand zélf voor zulke berichten heeft gepubliceerd. Een gewoon info@-adres is dat niet. `agents/post.js` benut precies die ruimte:
 
-1. **Zoeken.** `data/agents/media.json` is een openbare lijst van kranten en omroepen met hun gemeenten. De agent leest hun website, volgt robots.txt, en bewaart een redactieadres alleen als er letterlijk om nieuws, tips of persberichten wordt gevraagd. Die zin en de pagina zijn het bewijs. Adressen staan alleen in de afgeschermde database.
+1. **Zoeken.** `data/agents/media.json` is een openbare lijst van kranten en omroepen met hun gemeenten. De agent leest hun website, volgt robots.txt, en bewaart een redactieadres alleen als er letterlijk om nieuws, tips of persberichten wordt gevraagd. Die zin en de pagina zijn het bewijs. Adressen staan alleen in de afgeschermde database. Elke maand vult `agents/media.js` de lijst aan met redacties uit Wikidata (open data).
 2. **Schrijven.** `agents/nieuwsbericht.js` maakt een bericht met de cijfers van de eigen regio, uit `data/gemeente-feiten.json`. Vaste zinnen, geen AI. Zijn er geen cijfers over de eigen plaats, dan gaat er niets uit. De bron staat op [/pers/](https://www.toeslagbuddy.nl/pers/).
 3. **Versturen.** Op werkdagen tussen 8 en 17 uur, vanuit een eigen Gmail-postvak (`MAIL_ADRES`, `MAIL_WACHTWOORD`). Niet via Brevo: dat staat adressen van websites niet toe.
 4. **Lezen en antwoorden.** `agents/antwoord.js` herkent 'stop', een automatisch bericht, een onbestelbaar bericht en vier gewone vragen. Alleen op die vier volgt een vast antwoord. De rest is voor de werksessie: `node scripts/post.js`.
 
 | Grens | Waar |
 |---|---|
-| Hoogstens 10 nieuwe berichten per 24 uur, één per organisatie per 90 dagen | database, `agents.post_pakken` |
+| Nieuwe berichten per 24 uur: eerst 5, dan 10, 20 en 30 (na 10, 40 en 100 verstuurd). Komt meer dan 1 op de 20 niet aan, dan weer 5 | database, `agents.post_ruimte` |
+| Eén bericht per organisatie per 90 dagen | database, `agents.post_pakken` |
 | Geen adres zonder bewijs van een uitnodiging van de laatste 60 dagen | database |
 | Na 'stop' of onbestelbaar nooit meer iets | database |
 | Hoogstens drie automatische antwoorden per organisatie per 30 dagen | database, `agents.post_reactie` |
-| Drie onbestelbare berichten in een week: alle mail stopt | database, `agents.post_binnen` |
+| Minstens drie onbestelbare berichten in een week én meer dan 1 op de 10: alle mail stopt | database, `agents.post_binnen` |
 | Aan of uit, en vanaf welke dag | `data/agents/post.json` |
 | Past het bewaarde bewijs nog bij de regels van nu? Zo niet: adres weg | elke run, `bewijsKlopt` in `agents/post.js` |
 

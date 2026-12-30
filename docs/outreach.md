@@ -6,7 +6,7 @@
 
 > **De uitzondering die we wel gebruiken** (vanaf 4 januari 2027): een redactie die op haar eigen website om nieuws of
 > tips vraagt en daar een adres bij zet, krijgt één nieuwsbericht met cijfers over de eigen regio. Dat doet de saleshunter
-> zelf, met het bewijs erbij, hoogstens tien per dag. Zie *Zelf berichten sturen* in [agents.md](agents.md). Een adres waar
+> zelf, met het bewijs erbij, van 5 tot 30 per dag. Zie *Zelf berichten sturen* in [agents.md](agents.md). Een adres waar
 > iets anders bij staat, zoals 'niet voor persberichten', telt niet.
 
 Dit hoeft niet: de site trekt organisaties zelf aan via `/voor-organisaties/`, `/widget/` en `/hulpverleners/`.
