@@ -27,7 +27,8 @@ test('demo: link maken, invullen op de telefoon, overnemen, en de controle reken
   await p.getByRole('button', { name: 'Laat Maria het invullen' }).click(); await p.locator('[data-verzoek]').waitFor(); await axe(p, 'link klaar');
   assert.match(decodeURIComponent(await p.getByRole('link', { name: 'Mail', exact: true }).getAttribute('href')), /^mailto:.*Beste Maria[\s\S]*\/invullen\/#[\s\S]*BSN is niet nodig|^mailto:[\s\S]*BSN is niet nodig[\s\S]*\/invullen\/#/);
   const [q] = await Promise.all([ctx.waitForEvent('page'), p.getByRole('link', { name: 'Vul zelf in als cliënt' }).click()]); let_op(q);
-  await q.setViewportSize({ width: 390, height: 844 }); await q.locator('[data-invullen] form').waitFor(); assert.match(await q.locator('.iv-wie').innerText(), /Kantoor Voorbeeld \(demo\)/); await axe(q, 'invullen');
+  // Eerst laden, dan verkleinen: in Firefox blijft setViewportSize hangen op een nieuw tabblad dat nog laadt (gemeten 30-12-2026)
+  await q.locator('[data-invullen] form').waitFor(); await q.waitForLoadState('networkidle'); await q.setViewportSize({ width: 390, height: 844 }); assert.match(await q.locator('.iv-wie').innerText(), /Kantoor Voorbeeld \(demo\)/); await axe(q, 'invullen');
   assert.equal(await q.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'past op de telefoon');
   await verstuur(q); assert.match(await q.locator('[data-iv-fout]').innerText(), /Vul je leeftijd in\. Kies of je een partner hebt\./); assert.equal(await q.evaluate(() => document.activeElement.name), 'leeftijd');
   await vulIn(q); await q.fill('#iv-opmerking', 'Mijn nummer is 111222333'); await verstuur(q); assert.match(await q.locator('[data-iv-fout]').innerText(), /burgerservicenummer/);
