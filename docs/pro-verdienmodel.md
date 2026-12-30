@@ -1,5 +1,30 @@
 # Pro: verdienmodel
 
+## Besluit: prijsvechter (eigenaar, 30 december 2026)
+
+| Wat | Prijs |
+|---|---|
+| Controle op de website | gratis, blijft gratis |
+| CRM klein, tot 25 cliënten | € 9 per maand |
+| CRM heel kantoor, onbeperkt cliënten | € 19 per maand |
+
+Al je collega's zitten erbij. De eerste drie maanden zijn gratis en daarna stopt het vanzelf, tenzij het kantoor zelf ja zegt.
+De prijs staat op één plek in de code: `agents/prijzen.js`.
+
+**Waarom dit laag is.** Gecontroleerd op 30 december 2026: een compleet pakket kost vanaf € 20,90 per gebruiker per maand ([WARDN](https://wardn.nl/)) of € 40 per maand voor 100 dossiers ([Aigor](https://aigor.nl/abonnementen), met € 12,50 per extra gebruiker). Aigor heeft ook een instap van € 4. Noem ons dus **nooit "de goedkoopste"**; wel "één lage prijs voor je hele kantoor". Die pakketten doen meer dan toeslagen: noem ze niet bij naam op de website.
+
+**Wat het betekent voor het doel.** Aanname: 20% kiest klein en 80% heel kantoor, dus gemiddeld € 17 per kantoor per maand.
+
+| Omzet per maand | Kantoren nodig | Deel van alle 1.277 kantoren |
+|---|---|---|
+| € 1.000 | 59 | 5% |
+| € 3.000 | 177 | 14% |
+| € 5.000 | 295 | 23% |
+
+Bij € 39 waren voor € 5.000 nog 129 kantoren genoeg. Een lage prijs maakt ja zeggen makkelijker, maar vraagt ruim twee keer zoveel klanten. Zeggen de eerste tien kantoren zonder aarzelen ja, dan is een hogere prijs voor nieuwe klanten te proberen.
+
+**Wat ervoor nodig is.** Het eerste kantoor dat na de gratis maanden ja zegt, betekent: eerst inschrijven bij de KvK, daarna pas een factuur. De rest van dit document is de onderbouwing van vóór dit besluit.
+
 Stand 30 december 2026. **Er is geen betalende klant en niemand heeft een prijs bevestigd.** Alle prijzen hier zijn hypotheses. Betaald aanbieden kan pas na inschrijving bij de KvK.
 
 ## Gecontroleerde feiten

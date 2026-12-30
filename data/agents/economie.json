@@ -17,7 +17,7 @@
     "inhouding": { "waarden": [0.2, 0.2, 0.2], "soort": "bron", "bron": "Daisycon rekent 20% van de commissie voor de vergelijkers (daisycon.com, campagne 13017, gelezen op 24-12-2026)" }
   },
   "organisaties": {
-    "prijs": { "waarden": [180, 300, 600], "soort": "aanname", "bron": "euro per jaar; nog nooit aangeboden en niemand heeft ja gezegd" },
+    "prijs": { "waarden": [108, 204, 228], "soort": "aanname", "bron": "euro per jaar; op 30-12-2026 vastgesteld op € 9 of € 19 per maand (agents/prijzen.js). Nog niemand heeft betaald" },
     "behoud": { "waarden": [0.6, 0.75, 0.85], "soort": "aanname", "bron": "deel dat een jaar later nog klant is" },
     "wordt_klant": { "waarden": [0.01, 0.03, 0.05], "soort": "aanname", "bron": "deel van de gekwalificeerde organisaties dat klant wordt" },
     "steun": { "waarden": [3, 2, 1], "soort": "aanname", "bron": "uren hulp per klant per jaar" },

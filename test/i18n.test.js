@@ -188,6 +188,7 @@ test('build: taal, hreflang-paren wederzijds, x-default = Nederlands, canonical 
     if (slug.startsWith('/social/')) continue; // intern contentoverzicht (noindex), geen sitepagina
     if (/^\/widget\/[^/]+\//.test(slug)) continue; // losse rekenhulpen voor in een iframe op andere sites (noindex)
     if (slug.startsWith('/vergelijker/')) continue; // venster met de partnervergelijker, alleen voor in ons eigen iframe (noindex)
+    if (slug.startsWith('/crm/')) continue; // het CRM is een eigen programma achter een inlogscherm (noindex)
     const lang = inhoud.match(/<html lang="(\w+)">/)[1];
     assert.equal(lang, slug.startsWith('/en/') ? 'en' : 'nl', slug);
     // Een doorverwijzing wijst naar het nieuwe adres, elke andere pagina naar zichzelf

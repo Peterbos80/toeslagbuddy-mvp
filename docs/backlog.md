@@ -21,6 +21,15 @@ Elk punt uit het plan staat hieronder bij een pijler, met de status en de plek i
   brief- of regelvraag, (2) hulpverleners. Validatie zonder persoonsgegevens: anonieme interessevragen
   op de site en de onbeantwoorde onderwerpen van Helder (behoeftescan).
 
+## CRM voor kantoren (besluit eigenaar, 30 december 2026)
+
+- ◐ **Demo op `/crm/`**: het bestaande, gratis Atomic CRM met onze laag erover. Inloggen met `test` en `test`, 14 verzonnen
+  cliënten, controle per cliënt, bord met acties, taken en notities. Niets wordt bewaard. Uitleg: `crm/README.md`.
+- 🔜 **Versie met eigen inlog per kantoor**: elk kantoor in een eigen afgeschermde omgeving, tweede stap bij inloggen, logboek,
+  verwijderen en exporteren. Eerst alleen met verzonnen gegevens.
+- ◐ **Prijsvechter:** € 9 of € 19 per maand voor het hele kantoor, eerst drie maanden gratis (`agents/prijzen.js`, `docs/pro-verdienmodel.md`).
+- ⛔ **Echte cliënten erin**: pas na een ondertekende verwerkersovereenkomst per kantoor (eigenaar tekent).
+
 ## 30-dagenplan (vanaf 23 december 2026): commerciëler, niet groter
 
 **Doel:** eerst bewijzen dat de basis **€ 1.000–1.500 per maand** oplevert. Bovengrens voorlopig

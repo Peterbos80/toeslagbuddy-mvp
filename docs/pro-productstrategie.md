@@ -1,5 +1,7 @@
 # Pro: productstrategie
 
+> **Besluit van de eigenaar, 30 december 2026:** er komt toch een CRM, op basis van het bestaande Atomic CRM (`crm/README.md`). Het gaat alleen over toeslagen: wat mist er, wat is aangevraagd, wat moet nog. Betalingen en de rekening en verantwoording blijven in de eigen software van het kantoor. Het advies hieronder blijft staan als onderbouwing van de risico’s.
+
 Stand 30 december 2026.
 
 > **Pro is de vaste toeslagencontrole naast je eigen software. Elk kwartaal zie je per cliënt wie geld mist, wie te veel krijgt en wat er sinds de vorige keer is veranderd. Je lijst blijft op je eigen computer.**

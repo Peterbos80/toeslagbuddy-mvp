@@ -1,0 +1,12 @@
+/* Huisstijl van toeslagbuddy.nl over het thema van Atomic CRM */
+:root {
+  --radius: 0.75rem; --foreground: #12283c; --card-foreground: #12283c; --popover-foreground: #12283c; --background: #f7fbff; --muted: #f0f7fd; --muted-foreground: #3f5367; --secondary: #f0f7fd; --secondary-foreground: #12283c;
+  --accent: #e3f1fd; --accent-foreground: #12283c; --primary: #0b7a5e; --primary-foreground: #fff; --border: #d9e7f2; --input: #a3b7c9; --ring: #0b7a5e; --destructive: #b42318;
+}
+.dark { --primary: #46c29d; --primary-foreground: #06231b; --ring: #46c29d; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+/* Leesbaar genoeg, ook als je eroverheen beweegt of als een tabblad niet gekozen is */
+:root:not(.dark) button[data-slot="button"].bg-primary:hover { background: #075a45; }
+[role="tab"][aria-selected="false"] { color: var(--muted-foreground) !important; }
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] { background: #ddf5ea !important; color: #075a45 !important; border-color: #a9dfc8 !important; }
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] { background: #fde8e6 !important; color: #8c1c13 !important; border-color: #f3bdb7 !important; }

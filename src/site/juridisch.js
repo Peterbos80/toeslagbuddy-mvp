@@ -196,6 +196,7 @@ ${metAi() ? `<h2 id="ai">AI in BriefBuddy</h2>
 
 <h2>Cliëntgegevens van hulpverleners</h2>
 <p>Controleer je als bewindvoerder, budgetcoach of schuldhulpverlener een cliëntenlijst op de <a href="/hulpverleners/">pagina voor hulpverleners</a>? Dan blijf jij verantwoordelijk voor de gegevens van je cliënten. De controle draait in je eigen browser en er wordt niets naar ons verstuurd. Kolommen met een naam, BSN, geboortedatum, adres, IBAN, e-mailadres of telefoonnummer laten we automatisch weg. Omdat cliëntgegevens niet bij ons komen, zijn wij hiervoor geen verwerker.</p>
+<p>Het <a href="/crm/">CRM</a> is een demo met verzonnen cliënten. Wat je daar invult, blijft in je browser en is weg als je de pagina vernieuwt. Vul er geen gegevens van echte cliënten in.</p>
 
 <h2>Jouw rechten</h2>
 <p>Je mag ons vragen:</p>
