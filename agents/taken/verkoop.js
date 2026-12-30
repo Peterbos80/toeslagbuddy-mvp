@@ -17,7 +17,8 @@ Dank voor je aanmelding${organisatie ? ` namens ${organisatie}` : ''}. Je kunt d
 2. De controle gebeurt in je eigen browser. Er gaat niets naar ons toe.
 3. Je krijgt een lijst met gemiste toeslagen en te hoge voorschotten.
 
-De pilot is gratis en je zit nergens aan vast. Mag ik je over twee weken vragen wat het opleverde en wat er mist?
+De pilot is gratis en je zit nergens aan vast. Zo gaan de vier weken: ${SITE}/hulpverleners/pilot/
+Mag ik je over twee weken vragen wat het opleverde en wat er mist?
 
 Groet,
 Peter Bos
@@ -27,6 +28,23 @@ ToeslagBuddy (particulier initiatief)`;
 // Vaste antwoorden uit het formulier; iets anders tellen we niet
 const BUDGET = [[/^alleen als het gratis/i, 'gratis'], [/^tot € 15/i, 'tot-15'], [/^€ 15 tot € 35/i, '15-35'], [/^meer dan € 35/i, '35-plus'], [/^weet ik niet/i, 'weet-niet']];
 export const budgetVan = (tekst) => BUDGET.find(([re]) => re.test(veld(tekst, 'Wat mag een versie')))?.[1] || null;
+
+// De evaluatie na de pilot (/hulpverleners/pilot/): alleen vaste antwoorden tellen, vrije tekst blijft in het berichtenoverzicht
+const EVALUATIE = {
+  gevonden: ['Bij hoeveel cliënten vond je iets', { 'bij niemand': 'niemand', 'bij 1': '1', 'bij 2 tot 5': '2-5', 'bij meer dan 5': '5-plus' }],
+  klopte: ['Klopten de meldingen', { 'ja, bijna allemaal': 'ja', 'ongeveer de helft': 'half', 'meestal niet': 'nee', 'niet vergeleken': 'niet-vergeleken' }],
+  opnieuw: ['Gebruik je het volgend kwartaal', { ja: 'ja', misschien: 'misschien', nee: 'nee' }],
+};
+export function evaluaties(teksten) {
+  const uit = { aantal: teksten.length, budget: {} };
+  const tel = (o, k) => { if (k) o[k] = (o[k] || 0) + 1; };
+  for (const k of Object.keys(EVALUATIE)) uit[k] = {};
+  for (const t of teksten) {
+    for (const [k, [vraag, opties]] of Object.entries(EVALUATIE)) tel(uit[k], opties[veld(t, vraag).toLowerCase()]);
+    tel(uit.budget, budgetVan(t));
+  }
+  return uit;
+}
 
 export async function aanvragen({ opslag, nu }) {
   const rijen = await opslag.sql(`select b.id, b.soort, b.tekst, b.aangemaakt from public.berichten b
@@ -136,6 +154,7 @@ export async function opvolgen({ opslag }) {
   const n = stil.reduce((a, r) => a + r.n, 0);
   const pilots = Number((await opslag.sql(`select count(*)::int as n from agents.leads where status in ('pilot', 'klant')`))[0].n);
   const besluiten = pilots >= 3 ? [{ sleutel: 'kvk', soort: 'dienst', vraag: 'Drie of meer organisaties doen mee aan de pilot. Wil je een betaald abonnement aanbieden?', toelichting: 'Betaald aanbieden betekent inschrijven bij de KvK (eenmalig ongeveer € 85) en facturen sturen. Tot je ja zegt blijft alles gratis.', invoer: { bij_ja: [{ titel: 'Bereid het betaalde abonnement voor', reden: 'de eigenaar zei ja: maak een stappenplan voor KvK en facturen, voorwaarden en een prijs op basis van wat deelnemers zeiden; niets live voordat de inschrijving rond is' }], bij_nee: [{ titel: 'Zoek een andere inkomstenbron bij de deelnemers', reden: 'geen abonnement: onderzoek sponsoring of doorverwijzing zonder KvK' }] } }] : [];
-  await opslag.onthoud('opvolgen', { stil: Object.fromEntries(stil.map((r) => [r.status, r.n])), pilots });
+  const ev = evaluaties((await opslag.sql(`select tekst from public.berichten where soort = 'evaluatie-hulpverleners' and aangemaakt > now() - interval '90 days'`)).map((r) => r.tekst));
+  await opslag.onthoud('opvolgen', { stil: Object.fromEntries(stil.map((r) => [r.status, r.n])), pilots, evaluatie: ev });
   return { samenvatting: n ? `${n} kansen wachten op een volgende stap (${stil.map((r) => `${r.n}× ${r.status}`).join(', ')}).` : 'Geen kansen die blijven liggen.', nieuw: n, besluiten };
 }

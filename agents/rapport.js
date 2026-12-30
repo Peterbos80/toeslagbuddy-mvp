@@ -93,7 +93,7 @@ ${lijst(kansen.map((k) => `${k.nieuw ? 'Nieuw: ' : ''}${kort(k.titel, 90)}${k.kl
 ${lijst(nieuw.filter((n) => n.gevonden || n.goed).slice(0, 5).map((n) => `${n.segment}: ${n.gevonden} gevonden, ${n.goed} gekwalificeerd`))}
 3. Beste doelgroepen: ${kort(Object.entries(g.geleerd?.doelgroepen || {}).map(([k, x]) => `${k} ${pct(x.kans)} reactie (${x.soort}, ${x.n} contacten)`).join('; ') || 'nog geen contacten om van te leren', 300)}
 4. Zakelijke aanvragen: ${aanvragen}
-5. Demo's en deelnemers: ${fase.demo || 0} demo, ${fase.pilot || 0} doen mee, ${fase.klant || 0} klant. ${g.gebruik?.actief ? `${g.gebruik.actief} websites gebruiken de rekenhulp.` : 'Nog geen website gebruikt de rekenhulp.'}
+5. Demo's en deelnemers: ${fase.demo || 0} demo, ${fase.pilot || 0} doen mee, ${fase.klant || 0} klant. ${g.gebruik?.actief ? `${g.gebruik.actief} websites gebruiken de rekenhulp.` : 'Nog geen website gebruikt de rekenhulp.'}${g.opvolgen?.evaluatie?.aantal ? ` Evaluaties van hulpverleners: ${g.opvolgen.evaluatie.aantal}, waarvan ${['1', '2-5', '5-plus'].reduce((n, k) => n + (g.opvolgen.evaluatie.gevonden[k] || 0), 0)} iets nieuws vonden en ${g.opvolgen.evaluatie.opnieuw.ja || 0} het opnieuw willen gebruiken.` : ''}
 6. Verkoopkansen
 ${lijst(top.map((x) => `${kort(x.organisatie, 60)} (${x.segment}, score ${x.score})${x.brief ? ', alleen per brief' : ''}`))}${g.opvolgen?.stil && Object.keys(g.opvolgen.stil).length ? `\n- Blijft liggen: ${Object.entries(g.opvolgen.stil).map(([k, n]) => `${n}× ${k}`).join(', ')}` : ''}
 7. Partnerkansen: ${partner} organisaties. Partnerlinks voor ${(g.dekking?.heeft || []).join(', ') || 'nog niets'}; nog zonder ${(g.dekking?.mist || []).slice(0, 4).join(', ') || 'niets'}

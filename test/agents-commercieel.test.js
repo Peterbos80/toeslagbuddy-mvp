@@ -12,7 +12,7 @@ import { bronVan } from '../public/js/teller.js';
 import { metHerkomst } from '../public/js/widget-teller.js';
 import { maakZip } from '../scripts/zip.js';
 import { BUDGET } from '../src/site/organisaties.js';
-import { budgetVan } from '../agents/taken/verkoop.js';
+import { budgetVan, evaluaties } from '../agents/taken/verkoop.js';
 
 const lees = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const cfg = lees('data/agents/economie.json');
@@ -115,4 +115,13 @@ test('WordPress-plugin: versies gelijk, alles ontsnapt, zip klopt en is elke kee
   assert.deepEqual(zip, maakZip(bestanden));
   const uit = execFileSync('python3', ['-I', '-c', 'import sys,io,zipfile\nz=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))\nassert z.testzip() is None\nprint("\\n".join(z.namelist()))'], { input: zip }).toString().trim().split('\n');
   assert.deepEqual(uit, bestanden.map(([n]) => n));
+});
+
+test('evaluatie van hulpverleners: alleen vaste antwoorden tellen, en het formulier op de site heeft precies die antwoorden', async () => {
+  const { pilotPagina } = await import('../src/site/hulpverleners.js');
+  const html = pilotPagina.body();
+  const teksten = ['Bij niemand', 'Bij 1', 'Bij 2 tot 5', 'Bij meer dan 5'].map((x) => `Organisatie: Kantoor\nBij hoeveel cliënten vond je iets dat je nog niet wist?: ${x}\nKlopten de meldingen met Mijn toeslagen?: Ja, bijna allemaal\nGebruik je het volgend kwartaal weer?: Ja\nWat mag een versie voor je hele organisatie per maand kosten? Die is er nog niet: Tot € 15`);
+  const e = evaluaties([...teksten, 'Bij hoeveel cliënten vond je iets dat je nog niet wist?: mevrouw Jansen, 06-12345678']);
+  assert.deepEqual(e, { aantal: 5, budget: { 'tot-15': 4 }, gevonden: { niemand: 1, 1: 1, '2-5': 1, '5-plus': 1 }, klopte: { ja: 4 }, opnieuw: { ja: 4 } });
+  for (const t of ['Bij hoeveel cliënten vond je iets dat je nog niet wist?', 'Klopten de meldingen met Mijn toeslagen?', 'Gebruik je het volgend kwartaal weer?', 'Bij meer dan 5', 'Niet vergeleken', 'Misschien', 'Tot € 15']) assert.ok(html.includes(t), t);
 });

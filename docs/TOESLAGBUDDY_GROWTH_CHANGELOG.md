@@ -1,0 +1,16 @@
+# Wijzigingen voor groei
+
+_Gemaakt met `node scripts/backlog-groei.js` uit `docs/groei/backlog.json`. Pas de lijst aan, niet dit bestand._
+
+| Datum | Onderdeel | Wat er veranderde |
+| --- | --- | --- |
+| 2026-12-30 | Hulpverleners | Hele cliëntenlijst uit Excel controleren, nieuwe belofte, uitleg over kosten en software |
+| 2026-12-30 | Hulpverleners | Pilotpagina met vier weken en een evaluatieformulier; de verkoopagent telt de antwoorden |
+| 2026-12-30 | Hulpverleners | Hersteld: cliënten zonder inkomen kregen een onterecht oordeel, en Excel maakte van leeftijden een datum |
+| 2026-12-30 | Bewindvoerders | Nieuwe pagina over wat een bewindvoerder met toeslagen moet regelen, met twee uitspraken |
+| 2026-12-30 | Startpagina | Titel ‘Laat geen geld liggen’, twee ingangen en één startknop naar de ToeslagenRadar |
+| 2026-12-30 | ToeslagenRadar | Wat je nodig hebt en hoeveel vragen je hoogstens krijgt |
+| 2026-12-30 | BriefBuddy | Eerste zin zegt nu wat je eraan hebt |
+| 2026-12-30 | Meten | Gebruik van de controle door hulpverleners, met aangepaste privacytekst; beeldteller op die pagina uit |
+| 2026-12-30 | Agents | Prijsaanname verlaagd, drie leveranciers gevolgd, evaluaties in het weekrapport |
+| 2026-12-30 | Publiceren | Een toevallige lettercode in een nieuwslink houdt de publicatie niet meer tegen |

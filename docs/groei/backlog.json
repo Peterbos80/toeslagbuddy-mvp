@@ -1,0 +1,797 @@
+{
+ "items": [
+  {
+   "id": "GRO-01",
+   "prioriteit": "P1",
+   "batch": 0,
+   "onderdeel": "Commerciële nulmeting",
+   "probleem": "Niet op één plek te zien wat er commercieel klaar is en wat bewezen is",
+   "oplossing": "Nulmeting met per product het niveau: van code aanwezig tot commercieel resultaat bewezen",
+   "waarde": "Voorkomt bouwen aan iets waar niemand om vraagt",
+   "grond": "bewijs: inspectie van de code en de instellingen",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_GROWTH_STRATEGY.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elk product heeft een niveau met onderbouwing",
+   "tests": "nagelopen in code, instellingen en workflows",
+   "status": "DONE",
+   "bewijs": "Tabel in de groeistrategie"
+  },
+  {
+   "id": "GRO-02",
+   "prioriteit": "P1",
+   "batch": 1,
+   "onderdeel": "Marktonderzoek hulpverleners",
+   "probleem": "Onze prijs en propositie rustten op aannames",
+   "oplossing": "Prijzen, taken en uitspraken bij de bron gelezen: software voor bewindvoerders, beloning 2026, Rechtspraak, Belastingdienst",
+   "waarde": "Een aanbod dat past bij wat kantoren nu al betalen",
+   "grond": "bewijs: openbare bronnen, met link",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_MARKET_RESEARCH.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke bewering heeft een bron en een datum",
+   "tests": "bronnen gelezen op 30 december 2026",
+   "status": "DONE",
+   "bewijs": "Bronnenlijst in het marktonderzoek"
+  },
+  {
+   "id": "GRO-03",
+   "prioriteit": "P0",
+   "batch": 2,
+   "onderdeel": "Prijsaanname bewindvoerders",
+   "probleem": "De agents rekenden met € 948 per kantoor per jaar, terwijl complete software € 25 tot € 100 per maand kost",
+   "oplossing": "Aanname verlaagd naar € 120 per jaar per kantoor, met de bron erbij",
+   "waarde": "Een eerlijke rekensom: kleine kantoren alleen brengen het doel niet dichtbij",
+   "grond": "bewijs voor de markt, aanname voor onze prijs",
+   "bestanden": [
+    "data/agents/segmenten.json",
+    "supabase/functions/agents/code/data.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De agents rekenen met de nieuwe aanname",
+   "tests": "test/agents*.test.js (60 geslaagd)",
+   "status": "DONE",
+   "bewijs": "Waarde en bron in data/agents/segmenten.json"
+  },
+  {
+   "id": "GRO-04",
+   "prioriteit": "P1",
+   "batch": 2,
+   "onderdeel": "Betaald aanbieden",
+   "probleem": "Een abonnement verkopen kan niet zonder inschrijving bij de KvK, en die wil de eigenaar nu niet",
+   "oplossing": "Eerst gratis pilots. Pas als drie organisaties meedoen en een bedrag noemen, beslist de eigenaar over de KvK",
+   "waarde": "Zonder dit besluit is er geen omzet van organisaties mogelijk",
+   "grond": "hypothese",
+   "bestanden": [
+    "agents/taken/verkoop.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "De eigenaar krijgt de vraag vanzelf bij drie pilots",
+   "tests": "test/db/agents*.test.js",
+   "status": "BLOCKED",
+   "reden": "Besluit van de eigenaar; nu nog geen pilots"
+  },
+  {
+   "id": "GRO-05",
+   "prioriteit": "P1",
+   "batch": 3,
+   "onderdeel": "Propositie hulpverleners",
+   "probleem": "De pagina ging over één cliënt; de waarde zit in de hele lijst",
+   "oplossing": "Nieuwe belofte: controleer al je cliënten op gemiste toeslagen. Met een plek voor het kantoor zelf: naast je eigen software, vier vaste momenten per jaar",
+   "waarde": "Reden om elk kwartaal terug te komen",
+   "grond": "hypothese, te toetsen in de pilot",
+   "bestanden": [
+    "src/site/hulpverleners.js",
+    "src/site/thuis.js",
+    "data/foto-opdrachten.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Bezoeker ziet voor wie, wat het oplevert, wat het kost en hoe te beginnen",
+   "tests": "test/e2e/site.e2e.js, test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "Browsertests geslaagd op 30 december"
+  },
+  {
+   "id": "GRO-06",
+   "prioriteit": "P1",
+   "batch": 3,
+   "onderdeel": "Excel-bestand inlezen",
+   "probleem": "Een kantoor moest rijen kopiëren of zelf een CSV maken",
+   "oplossing": "Je kiest gewoon je .xlsx-bestand. De browser leest het zelf, zonder extra pakket en zonder iets te versturen",
+   "waarde": "Minder drempel om de eigen lijst te proberen",
+   "grond": "hypothese",
+   "bestanden": [
+    "src/calc/xlsx.js",
+    "public/js/pro-app.js",
+    "src/calc/pro.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een export uit Excel en LibreOffice wordt goed gelezen; er gaat niets naar buiten",
+   "tests": "test/lijst-excel.test.js, test/e2e/site.e2e.js",
+   "status": "DONE",
+   "bewijs": "Twee echte .xlsx-bestanden als test; netwerkverkeer in de browsertest is leeg"
+  },
+  {
+   "id": "GRO-07",
+   "prioriteit": "P0",
+   "batch": 3,
+   "onderdeel": "Cliënten zonder inkomen",
+   "probleem": "Ontbrak het inkomen in de lijst, dan leek elke cliënt geld te missen",
+   "oplossing": "Rijen zonder inkomen worden niet beoordeeld en apart gemeld",
+   "waarde": "Eén onterechte melding kost het vertrouwen van een kantoor",
+   "grond": "bewijs: gevonden bij het testen",
+   "bestanden": [
+    "src/calc/pro.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen oordeel zonder inkomen",
+   "tests": "test/lijst-excel.test.js, test/csv-privacy.test.js",
+   "status": "DONE",
+   "bewijs": "Test met een lijst zonder inkomen"
+  },
+  {
+   "id": "GRO-08",
+   "prioriteit": "P0",
+   "batch": 3,
+   "onderdeel": "Leeftijden die Excel in een datum verandert",
+   "probleem": "Excel maakt van 4/9 een datum; de kinderen werden dan verkeerd gelezen",
+   "oplossing": "De datum wordt herkend en teruggezet naar de leeftijden, met een melding",
+   "waarde": "Juiste bedragen voor gezinnen",
+   "grond": "bewijs: nagespeeld met een echt bestand",
+   "bestanden": [
+    "src/calc/pro.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "4/9 blijft 4 en 9, in elke schrijfwijze van Excel",
+   "tests": "test/lijst-excel.test.js",
+   "status": "DONE",
+   "bewijs": "Test met vier schrijfwijzen"
+  },
+  {
+   "id": "GRO-09",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Landingspagina hulpverleners",
+   "probleem": "Kosten, verschil met software en de eerste stap stonden er niet",
+   "oplossing": "Secties: naast je eigen software, wat kost het, zo begin je, waarom dit bij je taak hoort",
+   "waarde": "Een kantoor kan zelf beslissen zonder te bellen",
+   "grond": "hypothese",
+   "bestanden": [
+    "src/site/hulpverleners.js",
+    "src/site/css/hulpverleners.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alle negen vragen uit de opdracht worden beantwoord",
+   "tests": "test/seo-regels.test.js, test/e2e/site.e2e.js",
+   "status": "DONE",
+   "bewijs": "Pagina nagekeken op telefoon en laptop"
+  },
+  {
+   "id": "GRO-10",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Pilotpagina en evaluatie",
+   "probleem": "Een pilot was alleen een formulier; niemand wist wat er gebeurde",
+   "oplossing": "Pagina met vier weken, wat je krijgt, wat we vragen, wanneer het geslaagd is en een kort evaluatieformulier",
+   "waarde": "Pilots die een conclusie opleveren",
+   "grond": "hypothese",
+   "bestanden": [
+    "src/site/hulpverleners.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Pilotaanbod, testscenario, feedback en evaluatie staan op één pagina",
+   "tests": "test/agents-commercieel.test.js",
+   "status": "DONE",
+   "bewijs": "Formulier en telling horen bij dezelfde test"
+  },
+  {
+   "id": "GRO-11",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Antwoorden van pilots tellen",
+   "probleem": "Evaluaties zouden in de mailbox blijven liggen",
+   "oplossing": "De verkoopagent telt alleen de vaste antwoorden en zet ze in het weekrapport",
+   "waarde": "Besluiten op bewijs in plaats van gevoel",
+   "grond": "bewijs: werkt op een nagebootste database",
+   "bestanden": [
+    "agents/taken/verkoop.js",
+    "agents/rapport.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Vrije tekst of namen worden nooit geteld",
+   "tests": "test/agents-commercieel.test.js, test/db",
+   "status": "DONE",
+   "bewijs": "Tests geslaagd; op de server pas actief na GRO-28"
+  },
+  {
+   "id": "GRO-12",
+   "prioriteit": "P1",
+   "batch": 4,
+   "onderdeel": "Organisaties benaderen",
+   "probleem": "Zonder contact komen er geen pilots; de site heeft nog weinig bezoekers",
+   "oplossing": "Lijst van 10 tot 15 organisaties met een persoonlijk bericht klaarzetten. Versturen pas na toestemming van de eigenaar",
+   "waarde": "De snelste weg naar bewijs",
+   "grond": "hypothese",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_B2B_PLAN.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "middel",
+   "acceptatie": "Berichten liggen klaar en worden alleen met toestemming verstuurd",
+   "tests": "niet van toepassing",
+   "status": "BLOCKED",
+   "reden": "De opdracht verbiedt contact met organisaties zonder toestemming van de eigenaar"
+  },
+  {
+   "id": "GRO-13",
+   "prioriteit": "P2",
+   "batch": 5,
+   "onderdeel": "Radar: wat heb je nodig?",
+   "probleem": "Je wist vooraf niet hoeveel vragen je krijgt en wat je bij de hand moet hebben",
+   "oplossing": "Kort blok met het echte aantal vragen en de vier gegevens die helpen",
+   "waarde": "Minder afhakers halverwege",
+   "grond": "hypothese",
+   "bestanden": [
+    "src/site/radar-pages.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Het aantal vragen komt uit de code zelf",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "Aantal wordt berekend uit VRAGEN"
+  },
+  {
+   "id": "GRO-14",
+   "prioriteit": "P1",
+   "batch": 5,
+   "onderdeel": "Startknop zonder aannames",
+   "probleem": "Een startknop zonder antwoorden zou de Radar laten denken dat je geen kinderen hebt",
+   "oplossing": "De Radar krijgt alleen iets mee als de eerste twee vragen zijn beantwoord",
+   "waarde": "Juiste uitslag",
+   "grond": "bewijs: gevonden bij het bouwen",
+   "bestanden": [
+    "public/js/snelcheck.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Zonder antwoorden vraagt de Radar alles zelf",
+   "tests": "test/e2e/radar.e2e.js",
+   "status": "DONE",
+   "bewijs": "Eigen browsertest"
+  },
+  {
+   "id": "GRO-15",
+   "prioriteit": "P2",
+   "batch": 6,
+   "onderdeel": "Belofte BriefBuddy",
+   "probleem": "De eerste zin ging over hoe het werkt, niet over wat je eraan hebt",
+   "oplossing": "Eerste zin: begrijp wat erin staat en wat je moet doen",
+   "waarde": "Sneller begrijpen waarvoor je er bent",
+   "grond": "hypothese",
+   "bestanden": [
+    "src/site/hulpmiddelen.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De belofte staat in het eerste scherm op de telefoon",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "Schermafdruk op 390 pixels"
+  },
+  {
+   "id": "GRO-16",
+   "prioriteit": "P1",
+   "batch": 6,
+   "onderdeel": "Nieuwste afscherming op de server",
+   "probleem": "De ruimere afscherming van persoonsgegevens draait in de browser, maar nog niet op de server",
+   "oplossing": "Installeren zodra de sleutel van Supabase werkt, daarna de proef draaien",
+   "waarde": "Voorwaarde om BriefBuddy breder aan te bieden",
+   "grond": "bewijs: de sleutel wordt geweigerd",
+   "bestanden": [
+    "supabase/functions/brief-ai"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De proef slaagt op de server",
+   "tests": "briefbuddy-proef.yml",
+   "status": "BLOCKED",
+   "reden": "Wacht op een nieuwe toegangssleutel van Supabase"
+  },
+  {
+   "id": "GRO-17",
+   "prioriteit": "P1",
+   "batch": 7,
+   "onderdeel": "Startpagina: één belofte, twee ingangen",
+   "probleem": "De startpagina had een vraag als titel en een extra productnaam",
+   "oplossing": "Titel “Laat geen geld liggen”, twee ingangen (ToeslagenRadar en BriefBuddy) en één groene startknop. De drie vragen zijn nu het begin van de Radar",
+   "waarde": "Meer bezoekers die de Radar beginnen",
+   "grond": "hypothese, meetbaar met start-radar",
+   "bestanden": [
+    "src/site/thuis.js",
+    "src/site/pages.js",
+    "build.js",
+    "src/i18n/nl.js",
+    "src/site/css/thuis.css"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Beide ingangen in het eerste scherm; niets verdwenen",
+   "tests": "test/e2e/site.e2e.js, test/e2e/gewicht.e2e.js",
+   "status": "DONE",
+   "bewijs": "Browsertests op vijf schermmaten"
+  },
+  {
+   "id": "GRO-18",
+   "prioriteit": "P2",
+   "batch": 7,
+   "onderdeel": "Eigen route voor hulpverleners",
+   "probleem": "Hulpverleners stonden als kaart onderaan",
+   "oplossing": "Eigen plek in het menu, gescheiden van de consumentenroute, met nieuwe tekst op de kaart",
+   "waarde": "Zakelijke bezoekers vinden hun pagina direct",
+   "grond": "bewijs: menu gecontroleerd",
+   "bestanden": [
+    "src/i18n/nl.js",
+    "src/site/thuis.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De route is in één klik bereikbaar op elke pagina",
+   "tests": "test/e2e/site.e2e.js",
+   "status": "DONE",
+   "bewijs": "Menutest geslaagd"
+  },
+  {
+   "id": "GRO-19",
+   "prioriteit": "P2",
+   "batch": 8,
+   "onderdeel": "Actieve partnerlinks",
+   "probleem": "Onduidelijk welke links echt werken",
+   "oplossing": "Vastgelegd: vier vergelijkers van Daisycon zijn actief (energie, internet, sim only, boekhouden)",
+   "waarde": "Inkomsten per afgesloten contract",
+   "grond": "bewijs: goedgekeurd door het netwerk en eerder geladen in een echte browser",
+   "bestanden": [
+    "data/partners/daisycon.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke actieve link hoort bij een goedgekeurde campagne",
+   "tests": "test/partners*.test.js, test/e2e/vergelijker*.e2e.js",
+   "status": "DONE",
+   "bewijs": "Vier van vier vergelijkers laadden op 29 december"
+  },
+  {
+   "id": "GRO-20",
+   "prioriteit": "P1",
+   "batch": 8,
+   "onderdeel": "Ontbrekende partners",
+   "probleem": "Geen partner voor zorgverzekering, verhuizen, isolatie en laadpaal",
+   "oplossing": "Aanmeldingen lopen; de agent zet links vanzelf aan na goedkeuring",
+   "waarde": "Meer onderwerpen met koopintentie",
+   "grond": "bewijs: status bij de netwerken",
+   "bestanden": [
+    "scripts/partners"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een goedgekeurde partner staat dezelfde dag op de juiste pagina",
+   "tests": "partners.yml, dagelijks",
+   "status": "BLOCKED",
+   "reden": "Wacht op Awin, bol, AdSense en adverteerders bij Daisycon en TradeTracker"
+  },
+  {
+   "id": "GRO-21",
+   "prioriteit": "P2",
+   "batch": 8,
+   "onderdeel": "Verdiensten per partner",
+   "probleem": "Welke pagina levert echt iets op?",
+   "oplossing": "Klikken tellen we zelf; verkopen leest de agent bij het netwerk",
+   "waarde": "Alleen verder met wat werkt",
+   "grond": "bewijs nog leeg: te weinig klikken",
+   "bestanden": [
+    "agents/taken/cijfers.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Klik en verkoop zijn per onderwerp te zien",
+   "tests": "test/db",
+   "status": "DEFERRED",
+   "reden": "Pas zinvol als er klikken zijn; weer bekijken op 28 maart 2027"
+  },
+  {
+   "id": "GRO-22",
+   "prioriteit": "P1",
+   "batch": 9,
+   "onderdeel": "Pagina bewindvoerder en toeslagen",
+   "probleem": "Geen pagina over de vraag of een bewindvoerder toeslagen moet aanvragen",
+   "oplossing": "Nieuwe pagina op basis van de Rechtspraak, de Belastingdienst en twee uitspraken",
+   "waarde": "Gevonden worden door familie en kantoren met dit probleem",
+   "grond": "bewijs voor de inhoud, hypothese voor het bezoek",
+   "bestanden": [
+    "src/site/hulpverleners.js",
+    "src/site/stappen.js",
+    "build.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke bewering heeft een officiële bron; minstens drie links naar de pagina",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "Uitspraak ECLI:NL:RBLIM:2026:11699 zelf gelezen"
+  },
+  {
+   "id": "GRO-23",
+   "prioriteit": "P2",
+   "batch": 9,
+   "onderdeel": "Zoekgroepen zonder overlap",
+   "probleem": "Vier groepen gevraagd: toeslagen, brieven, professionals, besparen",
+   "oplossing": "Bestaande pagina’s verdeeld over de groepen; alleen het gat bij professionals gevuld",
+   "waarde": "Pagina’s concurreren niet met elkaar",
+   "grond": "bewijs: controle op dubbele titels",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_GROWTH_STRATEGY.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen twee pagina’s voor dezelfde zoekvraag",
+   "tests": "test/seo-regels.test.js (één hoofdpagina per zoekvraag)",
+   "status": "DONE",
+   "bewijs": "Test geslaagd"
+  },
+  {
+   "id": "GRO-24",
+   "prioriteit": "P3",
+   "batch": 9,
+   "onderdeel": "Meer pagina’s voor professionals",
+   "probleem": "Losse pagina’s voor budgetcoaches en schuldhulp zijn denkbaar",
+   "oplossing": "Pas maken als zoekcijfers laten zien dat er vraag is",
+   "waarde": "Mogelijk meer bezoek",
+   "grond": "hypothese",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Er is aantoonbaar zoekvraag",
+   "tests": "zoekcijfers",
+   "status": "DEFERRED",
+   "reden": "Anders ontstaan dunne pagina’s; beslissen op 15 februari 2027"
+  },
+  {
+   "id": "GRO-25",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Gebruik van de controle meten",
+   "probleem": "We zagen alleen bezoek, niet of iemand de controle gebruikte",
+   "oplossing": "Vier vaste tellingen: één cliënt, lijst, voorbeeld en actielijst. Nooit aantallen cliënten of iets uit de lijst",
+   "waarde": "Weten waar kantoren afhaken",
+   "grond": "bewijs: browsertest",
+   "bestanden": [
+    "public/js/pro-app.js",
+    "src/site/juridisch.js",
+    "src/site/juridisch-en.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De privacyverklaring zegt precies wat we tellen",
+   "tests": "test/meetplan.test.js, test/e2e/site.e2e.js",
+   "status": "DONE",
+   "bewijs": "Browsertest vergelijkt de telling met de vaste namen"
+  },
+  {
+   "id": "GRO-26",
+   "prioriteit": "P0",
+   "batch": 10,
+   "onderdeel": "Beeldteller op de pagina voor hulpverleners",
+   "probleem": "Een klik op de foto werd geteld, terwijl de privacyverklaring zei van niet",
+   "oplossing": "De beeldteller staat op die pagina uit",
+   "waarde": "Privacybelofte klopt",
+   "grond": "bewijs: gevonden bij het testen",
+   "bestanden": [
+    "public/js/beeld.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen telling van beelden op deze pagina",
+   "tests": "test/e2e/site.e2e.js",
+   "status": "DONE",
+   "bewijs": "Browsertest geslaagd"
+  },
+  {
+   "id": "GRO-27",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Meetplan",
+   "probleem": "KPI’s stonden verspreid",
+   "oplossing": "Eén overzicht: wat we meten, waar het staat en wat nog ontbreekt",
+   "waarde": "Sturen op gebruik en omzet",
+   "grond": "bewijs: per KPI nagekeken in de code",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_GROWTH_METRICS.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke KPI uit de opdracht heeft een meting of een reden waarom niet",
+   "tests": "test/meetplan.test.js",
+   "status": "DONE",
+   "bewijs": "Tabel in het meetplan"
+  },
+  {
+   "id": "GRO-28",
+   "prioriteit": "P1",
+   "batch": 10,
+   "onderdeel": "Cijfers en agents op de server",
+   "probleem": "Nieuwe versie van de agents en de bezoekcijfers per mail liggen stil",
+   "oplossing": "Nieuwe sleutel in GitHub zetten; daarna installeren en controleren",
+   "waarde": "Zonder cijfers geen beslissingen",
+   "grond": "bewijs: sleutel geweigerd (401)",
+   "bestanden": [
+    ".github/workflows/supabase-installeren.yml"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Installatie en controle zijn groen",
+   "tests": "supabase-installeren.yml",
+   "status": "BLOCKED",
+   "reden": "Wacht op een nieuwe toegangssleutel van Supabase"
+  },
+  {
+   "id": "GRO-29",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Concurrenten volgen",
+   "probleem": "Software voor bewindvoerders werd niet gevolgd",
+   "oplossing": "WARDN, Aigor en Fineaid toegevoegd aan de wekelijkse controle op prijzen",
+   "waarde": "Op tijd zien als iemand hetzelfde aanbiedt",
+   "grond": "bewijs: openbare prijspagina’s",
+   "bestanden": [
+    "data/agents/concurrenten.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "De marktagent bekijkt ze elke week",
+   "tests": "test/agents*.test.js",
+   "status": "DONE",
+   "bewijs": "Drie namen in de lijst"
+  },
+  {
+   "id": "GRO-30",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Zes agentrollen uit de opdracht",
+   "probleem": "Bestaan ze al?",
+   "oplossing": "Ja: vindbaarheid, markt, leads en verkoop, groei, product en rapport. Geen nieuwe agents gebouwd",
+   "waarde": "Geen dubbel werk",
+   "grond": "bewijs: register van taken",
+   "bestanden": [
+    "agents/register.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke gevraagde rol is aan een bestaande agent gekoppeld",
+   "tests": "test/agents*.test.js",
+   "status": "DONE",
+   "bewijs": "Tabel in de groeistrategie"
+  },
+  {
+   "id": "GRO-31",
+   "prioriteit": "P2",
+   "batch": 12,
+   "onderdeel": "Andere verdienmodellen",
+   "probleem": "Twaalf ideeën om te beoordelen",
+   "oplossing": "Elk idee langs tien vragen gelegd; niets gebouwd zonder bewijs dat iemand betaalt",
+   "waarde": "Focus",
+   "grond": "aannames, per idee vermeld",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_REVENUE_MODEL.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Per idee een besluit met reden",
+   "tests": "niet van toepassing",
+   "status": "DONE",
+   "bewijs": "Tabel in het verdienmodel"
+  },
+  {
+   "id": "GRO-32",
+   "prioriteit": "P1",
+   "batch": 12,
+   "onderdeel": "Licentie voor softwareleveranciers",
+   "probleem": "Kleine kantoren betalen weinig; een leverancier bereikt er veel tegelijk",
+   "oplossing": "Eén gesprek met een leverancier: zou je deze controle inbouwen, en wat is dat waard?",
+   "waarde": "De enige zakelijke route die het jaardoel met weinig klanten kan halen",
+   "grond": "hypothese",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_REVENUE_MODEL.md"
+   ],
+   "afhankelijkheden": "GRO-04",
+   "risico": "middel",
+   "acceptatie": "Eén leverancier geeft antwoord op prijs en vorm",
+   "tests": "niet van toepassing",
+   "status": "BLOCKED",
+   "reden": "Contact opnemen mag alleen met toestemming; betaald leveren vraagt een KvK-inschrijving"
+  },
+  {
+   "id": "GRO-33",
+   "prioriteit": "P0",
+   "batch": 13,
+   "onderdeel": "Publiceren hing van toeval af",
+   "probleem": "De nieuwsfeed werd afgekeurd als een link toevallig de letters NaN bevatte. Dan ging de hele dagelijkse publicatie niet door",
+   "oplossing": "De controle kijkt niet meer in de links zelf",
+   "waarde": "De site blijft elke dag bijgewerkt",
+   "grond": "bewijs: gebeurde op 30 december",
+   "bestanden": [
+    "scripts/seo-controle.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een toevallige code houdt niets tegen, een echte fout wel",
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "Zes gevallen in de test"
+  },
+  {
+   "id": "GRO-34",
+   "prioriteit": "P1",
+   "batch": 13,
+   "onderdeel": "Eindcontrole",
+   "probleem": "Is er niets verdwenen of kapot gegaan?",
+   "oplossing": "Alle tests, alle adressen en alle afbeeldingen vergeleken met het begin",
+   "waarde": "Vertrouwen in de publicatie",
+   "grond": "bewijs: testuitslag",
+   "bestanden": [
+    "docs/TOESLAGBUDDY_GROWTH_REPORT.md"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen adres of afbeelding verdwenen; alle tests groen",
+   "tests": "volledige testronde",
+   "status": "TESTING"
+  }
+ ],
+ "risicos": [
+  {
+   "id": "GR-01",
+   "risico": "Niemand wil betalen voor de controle",
+   "kans": "hoog",
+   "gevolg": "hoog",
+   "maatregel": "Eerst gratis pilots met een vraag naar een bedrag; pas daarna beslissen over een betaalde versie",
+   "status": "open"
+  },
+  {
+   "id": "GR-02",
+   "risico": "Een kantoor vertrouwt op een foute melding",
+   "kans": "laag",
+   "gevolg": "hoog",
+   "maatregel": "Geen oordeel zonder inkomen, overal ‘indicatie’, controleer in Mijn toeslagen, tests op echte bestanden",
+   "status": "beheerst"
+  },
+  {
+   "id": "GR-03",
+   "risico": "Betaald aanbieden zonder inschrijving bij de KvK",
+   "kans": "laag",
+   "gevolg": "hoog",
+   "maatregel": "Alles blijft gratis; betalen kan pas na een besluit van de eigenaar",
+   "status": "beheerst"
+  },
+  {
+   "id": "GR-04",
+   "risico": "Softwareleveranciers bouwen het zelf in",
+   "kans": "middel",
+   "gevolg": "hoog",
+   "maatregel": "De marktagent volgt drie leveranciers; een licentie bespreken in plaats van concurreren",
+   "status": "open"
+  },
+  {
+   "id": "GR-05",
+   "risico": "De overheid kent toeslagen straks zelf toe",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "Niet alleen toeslagen: ook gemeente, brieven en terugbetalen. Nieuws wordt dagelijks gevolgd",
+   "status": "open"
+  },
+  {
+   "id": "GR-06",
+   "risico": "Gegevens van cliënten komen bij ons terecht",
+   "kans": "laag",
+   "gevolg": "hoog",
+   "maatregel": "De controle draait in de browser; een test bewaakt dat er niets wordt verstuurd; namen en BSN worden weggelaten",
+   "status": "beheerst"
+  },
+  {
+   "id": "GR-07",
+   "risico": "Benaderen van organisaties wordt gezien als spam",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "Alleen met toestemming van de eigenaar, persoonlijk en in kleine aantallen; nooit in bulk",
+   "status": "beheerst"
+  },
+  {
+   "id": "GR-08",
+   "risico": "Partnerlinks beïnvloeden het vertrouwen",
+   "kans": "laag",
+   "gevolg": "hoog",
+   "maatregel": "Altijd het label ‘Partnerlink’, nooit in de uitslag van de Radar",
+   "status": "beheerst"
+  },
+  {
+   "id": "GR-09",
+   "risico": "De nieuwe titel op de startpagina scoort lager in Google",
+   "kans": "middel",
+   "gevolg": "middel",
+   "maatregel": "De paginatitel met ‘toeslagen berekenen’ is hetzelfde gebleven; herstelpunt aanwezig; cijfers na zes weken bekijken",
+   "status": "open"
+  },
+  {
+   "id": "GR-10",
+   "risico": "Zonder sleutel van Supabase geen cijfers en geen nieuwe agents",
+   "kans": "hoog",
+   "gevolg": "middel",
+   "maatregel": "De eigenaar zet een nieuwe sleutel; tot die tijd tellen de tellers wel door",
+   "status": "open"
+  }
+ ],
+ "changelog": [
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Hulpverleners",
+   "wat": "Hele cliëntenlijst uit Excel controleren, nieuwe belofte, uitleg over kosten en software"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Hulpverleners",
+   "wat": "Pilotpagina met vier weken en een evaluatieformulier; de verkoopagent telt de antwoorden"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Hulpverleners",
+   "wat": "Hersteld: cliënten zonder inkomen kregen een onterecht oordeel, en Excel maakte van leeftijden een datum"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Bewindvoerders",
+   "wat": "Nieuwe pagina over wat een bewindvoerder met toeslagen moet regelen, met twee uitspraken"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Startpagina",
+   "wat": "Titel ‘Laat geen geld liggen’, twee ingangen en één startknop naar de ToeslagenRadar"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "ToeslagenRadar",
+   "wat": "Wat je nodig hebt en hoeveel vragen je hoogstens krijgt"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "BriefBuddy",
+   "wat": "Eerste zin zegt nu wat je eraan hebt"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Meten",
+   "wat": "Gebruik van de controle door hulpverleners, met aangepaste privacytekst; beeldteller op die pagina uit"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Agents",
+   "wat": "Prijsaanname verlaagd, drie leveranciers gevolgd, evaluaties in het weekrapport"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "Publiceren",
+   "wat": "Een toevallige lettercode in een nieuwslink houdt de publicatie niet meer tegen"
+  }
+ ]
+}

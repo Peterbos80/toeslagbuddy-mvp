@@ -91,7 +91,7 @@ export function voorAnderen() {
 <h2 id="anderen-kop">Help je iemand anders?</h2>
 <div class="anderen-raster">
 ${kaart('familie-dochter-vader', '/familie/', 'Je ouders of je partner', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.')}
-${kaart('hulpverlener-gesprek', '/hulpverleners/', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: zie in een minuut of je cliënt geld mist of straks moet terugbetalen.')}
+${kaart('hulpverlener-gesprek', '/hulpverleners/', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: controleer je hele lijst in één keer op gemiste toeslagen en terugbetalingen.')}
 </div>
 </section>`;
 }
