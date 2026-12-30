@@ -90,6 +90,11 @@ jobs:
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         run: node scripts/brevo-ontvangen.js
+      - name: Werkt het eigen postvak?
+        env:
+          MAIL_ADRES: ${{ secrets.MAIL_ADRES }}
+          MAIL_WACHTWOORD: ${{ secrets.MAIL_WACHTWOORD }}
+        run: node agents/postvak.js
 
   # Bezoekcijfers en verwacht naast werkelijk, per mail aan de eigenaar. Het log noemt geen cijfers.
   verslag:
