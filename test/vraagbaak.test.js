@@ -57,6 +57,13 @@ test(`${CONTROLE.length} vragen in andere woorden`, () => {
   assert.ok(goed / CONTROLE.length >= 0.9, `${goed}/${CONTROLE.length}\n${fout.join('\n')}`);
 });
 
+test('synoniemen: elk woord staat er één keer (de laatste zou de eerste stil vervangen)', () => {
+  const bron = readFileSync('src/calc/vraagbaak.js', 'utf8').match(/^const SYNONIEMEN = \{([\s\S]*?)^\};/m)[1];
+  const woorden = [...bron.replace(/'[^']*'/g, '').matchAll(/([\w]+)\s*:/g)].map((m) => m[1]);
+  assert.ok(woorden.length > 100);
+  assert.deepEqual(woorden.filter((w, i) => woorden.indexOf(w) !== i), []);
+});
+
 test('buiten het onderwerp: geen stellig antwoord', () => {
   for (const q of BUITEN) assert.notEqual(beantwoord(q, zoeker).soort, 'antwoord', q);
 });

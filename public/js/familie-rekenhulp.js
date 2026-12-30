@@ -1,7 +1,7 @@
 // Rekenhulpen van /familie/rekenhulp/…: leest het formulier, rekent met de
 // kernen uit src/familie en toont de uitkomst met de berekening erbij.
 // Is een regel niet (meer) bevestigd, dan rekenen we niet en verwijzen we door.
-import { h, rauw, euro, getal, leesJson, icoon } from './familie-ui.js';
+import { h, euro, getal, leesJson } from './familie-ui.js';
 import { regelStatus, actueel } from './regels.js';
 import { lageBijdrage, hogeBijdrage } from './wlz.js';
 import { erfbelasting, overzicht, RELATIES } from './erfbelasting.js';

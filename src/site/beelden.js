@@ -53,7 +53,6 @@ const [ZORG] = MIS.toeslagen;
 const EEN_OP = Math.round(100 / ZORG.procent), PER_JAAR = Math.round((ZORG.miljoen * 1e6) / ZORG.mist / 10) * 10;
 const GEZINNEN = [['Alleen, kind van 4', { kinderen: [4] }, 22000], ['Alleen, kinderen van 8 en 13', { kinderen: [8, 13] }, 32000], ['Samen, kind van 2', { partner: true, kinderen: [2] }, 38000], ['Samen, kinderen van 6 en 9', { partner: true, kinderen: [6, 9] }, 45000], ['Samen, kinderen van 5, 9 en 14', { partner: true, kinderen: [5, 9, 14] }, 60000]]
   .map(([naam, g, i]) => ({ naam, inkomen: i, ...krijgt(g, i) }));
-const OFFICIEEL = `Uitgerekend met de officiële bedragen voor ${J}`;
 const VOORBEELD = `Voorbeelden met een kale huur van € ${HUUR} en weinig spaargeld`;
 
 const deur = (x, y, b, mis, r) => `${vak(x + b * 0.1, y, b * 0.8, b * r, '#fff', 8)}${vak(x + b * 0.17, y + b * 0.08, b * 0.66, b * (r - 0.08), mis ? '#ff9b7d' : '#0b7a5e', 5)}${vak(x + b * 0.28, y + b * 0.2, b * 0.44, b * (r - 1.16), mis ? '#fff1ec' : '#ffe7a3', 5)}${vak(x + b * 0.32, y + b * (r - 0.72), b * 0.36, b * 0.07, '#12283c', 3)}<circle cx="${x + b * 0.74}" cy="${y + b * (r - 0.55)}" r="${b * 0.035}" fill="#fff"/>${vak(x + b * 0.02, y + b * r, b * 0.96, b * 0.08, '#9fb7c9', 3)}

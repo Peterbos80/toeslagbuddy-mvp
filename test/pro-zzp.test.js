@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { leesCsv, checkClient, checkLijst, actielijstCsv, VOORBEELD_CSV, getal, oordeel, acties, dossiernotitie, controlemomenten } from '../src/calc/pro.js';
-import { zzpCheck, herinneringIcs } from '../src/calc/zzp.js';
+import { zzpCheck, herinneringIcs, schoneChecks } from '../src/calc/zzp.js';
 
 test('pro: CSV met puntkomma, aliassen en Nederlandse getallen', () => {
   const rijen = leesCsv('Cliëntnummer;Toetsingsinkomen;Huur\nA1;"18.500";690,50');
@@ -87,4 +87,13 @@ test('hulpverleners: vier vaste controlemomenten, altijd in de toekomst en op vo
     const vandaag = `${nu.getFullYear()}-${String(nu.getMonth() + 1).padStart(2, '0')}-${String(nu.getDate()).padStart(2, '0')}`;
     assert.ok(m.every((x, i) => x.datum >= vandaag && (!i || x.datum >= m[i - 1].datum)), m.map((x) => x.datum).join());
   }
+});
+
+test('zzp: uit een ingelezen bestand komen alleen datums en getallen', () => {
+  const x = '<img src=x onerror=alert(1)>';
+  const goed = { datum: '2026-06-01T10:00:00.000Z', maand: 6, winstTotNu: 18000, verwachtInkomen: 30000, opgegeven: 20000, verschil: -1200 };
+  assert.deepEqual(schoneChecks([goed]), [goed]);
+  assert.deepEqual(schoneChecks([{ datum: '2026-06-01T10:00:00.000Z', maand: x, winstTotNu: x, verwachtInkomen: { a: x }, opgegeven: [x], verschil: x, extra: x }]), [{ datum: '2026-06-01T10:00:00.000Z', maand: 1, winstTotNu: 0, verwachtInkomen: 0, opgegeven: 0, verschil: 0 }]);
+  assert.deepEqual(schoneChecks([null, 5, 'x', { datum: x }, { datum: 5 }, { maand: 1 }]), []);
+  assert.deepEqual(schoneChecks({ a: 1 }), []);
 });

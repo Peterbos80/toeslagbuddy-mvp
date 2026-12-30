@@ -67,3 +67,14 @@ Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand o
 | Briefmaker op 390 pixels breed bekeken: beroep en te laat bij de Belastingdienst | lokaal | `los script met een schermafbeelding` | geslaagd | geen fouten, niets buiten beeld; vóór de tweede commit |
 | Overige browsertests, Safari en Firefox | lokaal | – | niet uitgevoerd | zuinige ronde |
 
+## Techniek en veiligheid
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests en databasetests | automatisch | `npm test` | geslaagd | 780 van 781; de ene fout (stijl van de avatar) is hersteld en opnieuw getest |
+| Browsertests van geraakte delen | lokaal | `node --test test/e2e/{helder,familie,brief-maken,kansen,kluis,en,widget,gewicht,invoer-veilig}.e2e.js` | geslaagd | 48 van 48 |
+| Alle pagina’s, toegankelijkheid en fouten | lokaal | `node --test test/e2e/site.e2e.js test/e2e/rainy.e2e.js` | geslaagd | 47 van 47 |
+| Jaarcheck: alles met de klok op 12 januari 2027 | lokaal | `TB_KLOK=2027-01-12T20:00:00Z, zoals jaarcheck.yml` | KLOKUIT | KLOKTOE |
+| npm audit | extern | `npm audit` | geslaagd | 0 kwetsbaarheden |
+| Edge Functions en database in productie | productie (alleen lezen) | `–` | niet uitgevoerd | Alleen de code en de nagebootste database zijn getest |
+

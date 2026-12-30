@@ -9,7 +9,6 @@ import config from '../../site.config.js';
 import { esc, icoon, uitlegVideo, interesseBlok } from './layout.js';
 import { fotoKop } from './fotos.js';
 import { FASES } from '../familie/checklist.js';
-import { RELATIES } from '../familie/erfbelasting.js';
 import { euro, actueel, bruikbaar } from '../familie/regels.js';
 import { GIDSEN } from './familie-gidsen.js';
 
@@ -68,8 +67,6 @@ export const ILLU = {
 };
 
 const KRUIMEL = (slug, naam, tussen = []) => [['/', 'Home'], ['/familie/', 'Ouders en zorg'], ...tussen, [slug, naam]];
-const vinkLijst = (items) => `<ul>${items.map((i) => `<li>${icoon('vink')}<span>${i}</span></li>`).join('')}</ul>`;
-const avatar = (init, kleur, klasse = '') => `<span class="f-avatar${klasse ? ` ${klasse}` : ''}" style="--a:${kleur}" aria-hidden="true">${init}</span>`;
 
 function pagina(p) {
   return { taal: 'nl', css: ['familie'], bodyKlasse: 'familie-pagina', zonderHulp: true, ...p };
@@ -153,7 +150,6 @@ ${GIDSEN.map((g) => kaart([`/familie/gids/${g.slug}/`, g.icoon, esc(g.kort), esc
 
 // ── Rekenhulpen ──
 const veldEuro = (naam, label, hint = '', extra = '') => `<div class="f-veld"><label for="r-${naam}">${label}</label>${hint ? `<p class="hint" id="h-${naam}">${hint}</p>` : ''}<div class="f-euro"><input id="r-${naam}" name="${naam}" type="text" inputmode="decimal" autocomplete="off"${hint ? ` aria-describedby="h-${naam}"` : ''}${extra}></div></div>`;
-const veldGetal = (naam, label, hint = '', eenheid = '') => `<div class="f-veld"><label for="r-${naam}">${label}</label>${hint ? `<p class="hint" id="h-${naam}">${hint}</p>` : ''}<input id="r-${naam}" name="${naam}" type="text" inputmode="decimal" autocomplete="off" style="max-width:220px"${hint ? ` aria-describedby="h-${naam}"` : ''}>${eenheid ? ` <span class="f-klein">${eenheid}</span>` : ''}</div>`;
 const veldKeuze = (naam, legend, opties, { hint = '', gekozen = null, kaarten = false } = {}) => `<fieldset class="f-veld"><legend>${legend}</legend>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="f-keuze${kaarten ? ' kaarten' : ''}">${opties.map(([w, t]) => `<input type="radio" name="${naam}" id="r-${naam}-${w}" value="${w}"${w === gekozen ? ' checked' : ''}><label for="r-${naam}-${w}">${t}</label>`).join('')}</div></fieldset>`;
 
 /** Kop van een rekenhulp of gids; hoort er een foto bij deze pagina (data/foto-opdrachten.json), dan staat die ernaast. */

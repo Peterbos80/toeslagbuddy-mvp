@@ -2,7 +2,7 @@
 // Wachtwoord en sleutel blijven in deze browser; de sleutel staat alleen in
 // het geheugen zolang de kluis open is. Opslag in IndexedDB.
 import { nieuwId } from './hulp-gedeeld.js';
-import { CATEGORIEEN, MAX_BESTAND, nieuweKluis, openKluis, versleutel, ontsleutel, versleutelJson, ontsleutelJson, wachtwoordFout, bestandFout, bewaarTot, naarKopie, vanKopie, zelfdeKluis } from './kluis.js';
+import { CATEGORIEEN, MAX_BESTAND, TYPES, nieuweKluis, openKluis, versleutel, ontsleutel, versleutelJson, ontsleutelJson, wachtwoordFout, bestandFout, bewaarTot, naarKopie, vanKopie, zelfdeKluis } from './kluis.js';
 
 const app = document.querySelector('[data-kluis]');
 const DB = 'tb-kluis';
@@ -254,7 +254,7 @@ if (app) {
       if (!d) return;
       const info = await ontsleutelJson(sleutel, d.info.iv, d.info.data);
       const bytes = await ontsleutel(sleutel, d.inhoud.iv, d.inhoud.data);
-      const url = URL.createObjectURL(new Blob([bytes], { type: info.type }));
+      const url = URL.createObjectURL(new Blob([bytes], { type: TYPES.includes(info.type) ? info.type : 'application/octet-stream' }));
       const a = document.createElement('a');
       a.href = url;
       a.download = info.naam || `${info.titel}`;

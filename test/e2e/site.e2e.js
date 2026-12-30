@@ -3,6 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { start, open, axeBron, paginas } from './helpers.js';
+import { zzpCheck } from '../../src/calc/zzp.js';
 
 let s;
 // Tekst ophalen met alle soorten spaties (ook vaste spaties in bedragen) als één spatie
@@ -101,7 +102,9 @@ test('zzp-toeslagbewaker en agenda-herinnering', async () => {
   await f.locator('button[type=submit]').click();
   const uit = await tekst(p.locator('[data-result]'));
   assert.match(uit, /waarschijnlijk terugbetalen/);
-  assert.match(uit, /€ 34\.309/);
+  // Het bedrag hangt af van het jaar: elk jaar geldt een andere zelfstandigenaftrek
+  const verwacht = zzpCheck({ winstTotNu: 27000, maand: 8, urencriterium: true, opgegevenInkomen: 22000, huurt: true, kaleHuur: 780 }).verwachtInkomen;
+  assert.ok(verwacht > 34000 && verwacht < 35000 && uit.includes(`€ ${verwacht.toLocaleString('nl-NL')}`), `${verwacht}: ${uit}`);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-ics]')]);
   assert.equal(dl.suggestedFilename(), 'toeslagcheck-zzp.ics');
   await ctx.close();

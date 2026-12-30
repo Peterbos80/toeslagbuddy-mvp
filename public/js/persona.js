@@ -5,7 +5,7 @@
 // De realistische AI-video's zijn alleen Nederlands; op Engelse pagina's
 // spreekt altijd de getekende persona.
 import { kiesPersona, maakScript, personas } from './uitleg.js';
-import { videoPlan, planCompleet, SEGMENTEN } from './videoplan.js';
+import { videoPlan, planCompleet } from './videoplan.js';
 import { opnamesVoor } from './stem.js';
 import { teksten, paginaTaal } from './i18n.js';
 

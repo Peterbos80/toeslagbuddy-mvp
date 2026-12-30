@@ -1,0 +1,469 @@
+{
+ "onderdeel": "Techniek en veiligheid",
+ "items": [
+  {
+   "id": "TEC-01",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Invoer van bezoekers",
+   "probleem": "Een ingelezen bestand met bewaarde zzp-checks werd zonder controle op de pagina gezet.",
+   "oplossing": "Alleen een geldige datum en getallen worden overgenomen, ook uit de opslag van een oudere versie.",
+   "bestanden": [
+    "src/calc/zzp.js",
+    "public/js/zzp-dashboard.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "HTML uit een bestand of de opslag komt nooit als element op de pagina",
+   "tests": "test/pro-zzp.test.js, test/e2e/invoer-veilig.e2e.js",
+   "status": "DONE",
+   "commit": "9de998c",
+   "bewijs": "De nieuwe browsertest faalt met de oude code en slaagt met de nieuwe"
+  },
+  {
+   "id": "TEC-02",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Invoer van bezoekers",
+   "probleem": "Er was geen test die alle ingangen samen naliep: velden, geplakte brief, vraag aan Helder, webadres, bestand en opslag.",
+   "oplossing": "Alle plekken waar de browsercode HTML schrijft nagelopen (ongeveer 90). Eén browsertest zet dezelfde proef in velden op 15 pagina’s, in de brieven, in Helder, in tien webadressen, in drie soorten bestanden en in de opslag.",
+   "bestanden": [
+    "test/e2e/invoer-veilig.e2e.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Nergens een element uit invoer, en geen JavaScript-fout",
+   "tests": "test/e2e/invoer-veilig.e2e.js",
+   "status": "DONE",
+   "commit": "e270c33",
+   "bewijs": "7 van 7"
+  },
+  {
+   "id": "TEC-03",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Documentenkluis",
+   "probleem": "Een teruggezette kopie bepaalde zelf het bestandstype bij het openen.",
+   "oplossing": "Alleen pdf en foto’s houden hun type; al het andere wordt een gewoon bestand.",
+   "bestanden": [
+    "public/js/kluis-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Alleen toegestane typen",
+   "tests": "test/e2e/kluis.e2e.js",
+   "status": "DONE",
+   "commit": "9de998c",
+   "bewijs": "Kluistest slaagt"
+  },
+  {
+   "id": "TEC-04",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Kansencheck",
+   "probleem": "Een kapot webadres (#%) stopte het script van de kansencheck.",
+   "oplossing": "Het adres wordt gelezen zonder te ontcijferen; alleen bekende woorden tellen.",
+   "bestanden": [
+    "public/js/kansen-app.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "/kansen/#% geeft geen fout",
+   "tests": "test/e2e/invoer-veilig.e2e.js",
+   "status": "DONE",
+   "commit": "9de998c",
+   "bewijs": "Getest in de browser"
+  },
+  {
+   "id": "TEC-05",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Database",
+   "probleem": "De test op afgeschermde tabellen keek niet naar het schema van de agents en noemde tabellen met de hand.",
+   "oplossing": "Alle tabellen, functies en regels nagelopen in de nagebootste database. Drie controles bewaken nu ook elke tabel uit een nieuwe migratie: afscherming aan, niets voor bezoekers zonder account, ingelogd nooit een hele tabel schrijven.",
+   "bestanden": [
+    "test/db/rechten.test.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke tabel heeft RLS; anon heeft op geen tabel een recht; elke security definer-functie heeft een vaste search_path",
+   "tests": "test/db/rechten.test.js",
+   "status": "DONE",
+   "commit": "e270c33",
+   "bewijs": "77 van 77 databasetests; geen migratie nodig"
+  },
+  {
+   "id": "TEC-06",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Edge Functions",
+   "probleem": "Controle van invoer, limieten, herkomst (CORS) en foutmeldingen van alle zes functies.",
+   "oplossing": "Nagelezen. Alle openbare functies keuren de invoer, tellen per uur, antwoorden met een vaste foutcode en noemen geen gegevens in het log. CORS staat alleen open voor de eigen site. Geen wijziging nodig.",
+   "bestanden": [
+    "supabase/functions"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen functie geeft details van een fout of gegevens van een ander",
+   "tests": "test/beoordelingen.test.js, test/herinnering-aanmelden.test.js, test/brief-ai.test.js, test/bericht-mail.test.js",
+   "status": "DONE",
+   "commit": "",
+   "bewijs": "Gelezen en lokaal getest; niet aangeroepen in productie"
+  },
+  {
+   "id": "TEC-07",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Jaarcheck",
+   "probleem": "De proef ‘twee weken vooruit’ mislukte op 28 december. Helder beantwoordde 155 van de 160 vaste vragen goed en de grens is 97% (156). Teksten met een jaartal schuiven mee, dus de weging van woorden ook. Het log noemde alleen de naam van de test.",
+   "oplossing": "Vijf vragen herkennen hun onderwerp nu echt (pensioen, kinder bijslag, nog over vorig jaar, herinneringen). Het log toont voortaan waarom een test faalt.",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    "test/fixtures/helder-vragen.js",
+    ".github/workflows/jaarcheck.yml"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "160 van 160 met de klok op vandaag én twee weken later",
+   "tests": "test/vraagbaak.test.js en de hele proef met TB_KLOK",
+   "status": "DONE",
+   "commit": "ea9f536",
+   "bewijs": "KLOK"
+  },
+  {
+   "id": "TEC-08",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Helder",
+   "probleem": "Drie woorden stonden dubbel in de woordenlijst (uitkering, bijstand, studeren); de laatste wiste stil de eerste.",
+   "oplossing": "Samengevoegd, met een test die dubbele woorden tegenhoudt.",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    "test/vraagbaak.test.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elk woord staat er één keer",
+   "tests": "test/vraagbaak.test.js",
+   "status": "DONE",
+   "commit": "ea9f536",
+   "bewijs": "14 van 14"
+  },
+  {
+   "id": "TEC-09",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Codecontrole",
+   "probleem": "Er was geen lint. Een verkeerde naam in een import legt een pagina plat terwijl de bouw slaagt.",
+   "oplossing": "npm run lint controleert 446 bestanden in 3 seconden: syntax, imports die bestaan, ongebruikte namen en code die oude telefoons niet kennen. Zonder nieuw pakket. Draait mee in npm test.",
+   "bestanden": [
+    "scripts/lint.js",
+    "test/lint.test.js",
+    "package.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Nul meldingen, en de controle vindt fouten die er echt zijn",
+   "tests": "test/lint.test.js",
+   "status": "DONE",
+   "commit": "fb6b9a8",
+   "bewijs": "16 ongebruikte namen opgeruimd. ESLint eenmalig ernaast gedraaid, buiten de repository: geen onbekende namen"
+  },
+  {
+   "id": "TEC-10",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "DealBuddy op oude telefoons",
+   "probleem": "Drie bestanden gebruikten .at(), dat oudere telefoons niet kennen.",
+   "oplossing": "Vervangen door een gewone index.",
+   "bestanden": [
+    "src/deals/deals-weergave.js",
+    "src/deals/grafiek.js",
+    "src/deals/vluchten.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen .at() meer in browsercode",
+   "tests": "test/lint.test.js, test/deals-motor.test.js",
+   "status": "DONE",
+   "commit": "fb6b9a8",
+   "bewijs": "Lint slaagt"
+  },
+  {
+   "id": "TEC-11",
+   "prioriteit": "P3",
+   "batch": 11,
+   "onderdeel": "Typecontrole",
+   "probleem": "Typecontrole ontbreekt.",
+   "oplossing": "Eenmalig tsc gedraaid op src/calc: 76 meldingen, op de dubbele woorden na alleen over de vorm van objecten en geen echte fout.",
+   "bestanden": [
+    "src/calc"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Typecontrole zonder ruis",
+   "tests": "–",
+   "status": "DEFERRED",
+   "commit": "",
+   "bewijs": "tsc buiten de repository gedraaid",
+   "reden": "Vraagt een pakket en typebestanden voor alle rekenregels. De rekentests vangen hetzelfde beter af."
+  },
+  {
+   "id": "TEC-12",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Dependabot #11 (pglite)",
+   "probleem": "pglite 0.6.3 → 0.6.4.",
+   "oplossing": "Overgenomen, met bijgewerkt slotbestand.",
+   "bestanden": [
+    "package.json",
+    "package-lock.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Databasetests slagen met de nieuwe versie",
+   "tests": "test/db",
+   "status": "DONE",
+   "commit": "fb6b9a8",
+   "bewijs": "77 van 77. Na samenvoegen: npm ci in de hoofdmap"
+  },
+  {
+   "id": "TEC-13",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Dependabot #9 (GitHub Actions)",
+   "probleem": "Van de acht updates stonden er zeven al in de workflows; alleen actions/cache was nog versie 5.",
+   "oplossing": "Versie 6 overgenomen in foto-maken.yml.",
+   "bestanden": [
+    ".github/workflows/foto-maken.yml"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Volgende handmatige foto-run slaagt",
+   "tests": "–",
+   "status": "DONE",
+   "commit": "8fc22b1",
+   "bewijs": "Niet uitgevoerd: een workflow start alleen op GitHub"
+  },
+  {
+   "id": "TEC-14",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Kwetsbare pakketten",
+   "probleem": "npm audit.",
+   "oplossing": "Geen wijziging nodig.",
+   "bestanden": [
+    "package-lock.json"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "0 kwetsbaarheden",
+   "tests": "npm audit",
+   "status": "DONE",
+   "commit": "fb6b9a8",
+   "bewijs": "found 0 vulnerabilities"
+  },
+  {
+   "id": "TEC-15",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Geheimen",
+   "probleem": "Staan er sleutels in de openbare repository of in openbare logs?",
+   "oplossing": "Alle 672 commits en de laatste run van elf workflows doorzocht op bekende sleutelvormen. Alleen de openbare sleutel van Supabase staat in de geschiedenis, en die hoort openbaar te zijn.",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen treffer",
+   "tests": "eenmalig script, niet in de repository",
+   "status": "DONE",
+   "commit": "",
+   "bewijs": "Geen sleutel en geen mailadres van een persoon gevonden"
+  },
+  {
+   "id": "TEC-16",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Workflows",
+   "probleem": "instagram.yml had geen eigen rechten, en twee workflows zetten handmatige invoer direct in een opdracht.",
+   "oplossing": "Alleen leesrecht voor Instagram; de invoer loopt via de omgeving.",
+   "bestanden": [
+    ".github/workflows/instagram.yml",
+    ".github/workflows/foto-maken.yml"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Elke workflow noemt zijn rechten; geen vrije invoer in een opdracht",
+   "tests": "–",
+   "status": "DONE",
+   "commit": "8fc22b1",
+   "bewijs": "Nagelezen; volgende run op GitHub nog niet gezien"
+  },
+  {
+   "id": "TEC-17",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Fouten in de browser",
+   "probleem": "Controle op console- en paginafouten.",
+   "oplossing": "Bestond al en slaagt: site.e2e.js en rainy.e2e.js verzamelen elke fout. De nieuwe invoertest doet dat ook.",
+   "bestanden": [
+    "test/e2e/site.e2e.js"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Geen fouten",
+   "tests": "test/e2e/site.e2e.js, test/e2e/rainy.e2e.js",
+   "status": "DONE",
+   "commit": "e270c33",
+   "bewijs": "47 van 47"
+  },
+  {
+   "id": "TEC-18",
+   "prioriteit": "P2",
+   "batch": 11,
+   "onderdeel": "Snelheid",
+   "probleem": "Gewicht van de pagina’s.",
+   "oplossing": "Geen wijziging nodig.",
+   "bestanden": [],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Binnen de grenzen van de gewichtstest",
+   "tests": "test/e2e/gewicht.e2e.js",
+   "status": "DONE",
+   "commit": "",
+   "bewijs": "Slaagt"
+  }
+ ],
+ "changelog": [
+  {
+   "wat": "Ingelezen bestanden en oude opslag: alleen eigen soorten gegevens",
+   "waarom": "Tekst uit een bestand mag nooit als HTML op de pagina komen",
+   "bestanden": [
+    "src/calc/zzp.js",
+    "public/js/zzp-dashboard.js",
+    "public/js/kluis-app.js",
+    "public/js/kansen-app.js"
+   ],
+   "commit": "9de998c"
+  },
+  {
+   "wat": "Helder herkent pensioen, ‘kinder bijslag’ en ‘nog over vorig jaar’; jaarcheck hersteld",
+   "waarom": "De proef twee weken vooruit mislukte op 28 december",
+   "bestanden": [
+    "src/calc/vraagbaak.js",
+    ".github/workflows/jaarcheck.yml"
+   ],
+   "commit": "ea9f536"
+  },
+  {
+   "wat": "Tests op invoer en databaserechten",
+   "waarom": "Een nieuwe pagina of migratie kan niet ongemerkt iets openzetten",
+   "bestanden": [
+    "test/e2e/invoer-veilig.e2e.js",
+    "test/db/rechten.test.js"
+   ],
+   "commit": "e270c33"
+  },
+  {
+   "wat": "Workflows met minder rechten en veilige invoer",
+   "waarom": "Een workflow krijgt niet meer dan hij nodig heeft",
+   "bestanden": [
+    ".github/workflows/instagram.yml",
+    ".github/workflows/foto-maken.yml"
+   ],
+   "commit": "8fc22b1"
+  },
+  {
+   "wat": "Codecontrole in npm test, ongebruikte code weg, pglite 0.6.4",
+   "waarom": "Fouten in imports vallen op vóór publicatie",
+   "bestanden": [
+    "scripts/lint.js",
+    "test/lint.test.js",
+    "package.json",
+    "package-lock.json"
+   ],
+   "commit": "fb6b9a8"
+  },
+  {
+   "wat": "Ongebruikte stijl weg",
+   "waarom": "Hoorde bij een functie die nergens werd gebruikt",
+   "bestanden": [
+    "src/site/css/familie.css"
+   ],
+   "commit": "912d6bd"
+  }
+ ],
+ "tests": [
+  {
+   "wat": "Alle unittests en databasetests",
+   "soort": "automatisch",
+   "commando": "npm test",
+   "uitkomst": "geslaagd",
+   "toelichting": "780 van 781; de ene fout (stijl van de avatar) is hersteld en opnieuw getest"
+  },
+  {
+   "wat": "Browsertests van geraakte delen",
+   "soort": "lokaal",
+   "commando": "node --test test/e2e/{helder,familie,brief-maken,kansen,kluis,en,widget,gewicht,invoer-veilig}.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "48 van 48"
+  },
+  {
+   "wat": "Alle pagina’s, toegankelijkheid en fouten",
+   "soort": "lokaal",
+   "commando": "node --test test/e2e/site.e2e.js test/e2e/rainy.e2e.js",
+   "uitkomst": "geslaagd",
+   "toelichting": "47 van 47"
+  },
+  {
+   "wat": "Jaarcheck: alles met de klok op 12 januari 2027",
+   "soort": "lokaal",
+   "commando": "TB_KLOK=2027-01-12T20:00:00Z, zoals jaarcheck.yml",
+   "uitkomst": "KLOKUIT",
+   "toelichting": "KLOKTOE"
+  },
+  {
+   "wat": "npm audit",
+   "soort": "extern",
+   "commando": "npm audit",
+   "uitkomst": "geslaagd",
+   "toelichting": "0 kwetsbaarheden"
+  },
+  {
+   "wat": "Edge Functions en database in productie",
+   "soort": "productie (alleen lezen)",
+   "commando": "–",
+   "uitkomst": "niet uitgevoerd",
+   "toelichting": "Alleen de code en de nagebootste database zijn getest"
+  }
+ ],
+ "risicos": [
+  {
+   "risico": "De database is lokaal nagebootst; de rechten in productie zijn niet uitgelezen",
+   "kans": "laag",
+   "gevolg": "hoog",
+   "maatregel": "Na elke installatie draait de rooktest van supabase-installeren",
+   "status": "beheerst"
+  },
+  {
+   "risico": "GitHub Pages stuurt geen eigen veiligheidskoppen",
+   "kans": "laag",
+   "gevolg": "middel",
+   "maatregel": "Regels staan in de pagina zelf en een script houdt afgeschermde pagina’s uit een venster van een ander",
+   "status": "beheerst"
+  }
+ ],
+ "scores": [
+  {
+   "onderdeel": "Technische kwaliteit",
+   "voor": 8,
+   "na": 9,
+   "onderbouwing": "Codecontrole in de tests, jaarcheck hersteld, geen kwetsbare pakketten, geen overgeslagen tests"
+  },
+  {
+   "onderdeel": "Privacy en veiligheid",
+   "voor": 8,
+   "na": 9,
+   "onderbouwing": "Invoer en databaserechten worden nu bij elke publicatie getoetst; productie zelf niet bekeken"
+  }
+ ]
+}
