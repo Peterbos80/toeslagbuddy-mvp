@@ -21,6 +21,15 @@ const MATEN = [
   [1024, 768], [1366, 768], [1920, 1080], // tablet op zijn kant, laptop, groot scherm
 ];
 
+const binnen = (belofte, ms, wat) => { let t; return Promise.race([belofte, new Promise((_, nee) => { t = setTimeout(() => nee(new Error(`${wat}: geen antwoord binnen ${ms / 1000} s`)), ms); })]).finally(() => clearTimeout(t)); };
+const opnieuw = async (meet, vers, wat) => {
+  try { return await binnen(meet(), 15000, wat); } catch (e) {
+    console.log(`# ${e.message}; opnieuw in een vers tabblad`);
+    await vers();
+    return binnen(meet(), 15000, `${wat}, tweede keer`);
+  }
+};
+
 test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, async () => {
   const lijst = [...(await paginas()), '/afmelden/', '/widget/snelcheck/', '/widget/kinderopvang/'];
   const mis = [], fouten = [];
@@ -29,15 +38,16 @@ test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, asyn
     const ctx = await s.browser.newContext({ hasTouch: true, reducedMotion: 'reduce' });
     // Ook zonder afbreekwoordenboek (oude Android, sommige computers) moet het passen
     await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const e = document.createElement('style'); e.textContent = '*{hyphens:manual!important;-webkit-hyphens:manual!important}'; document.head.append(e); }));
-    const p = await ctx.newPage();
-    let pad;
-    p.on('pageerror', (e) => fouten.push(`${pad}: ${e.message}`));
+    let p, pad;
+    const nieuw = async () => { p = await ctx.newPage(); p.on('pageerror', (e) => fouten.push(`${pad}: ${e.message}`)); };
+    await nieuw();
     while (i < lijst.length) {
       pad = lijst[i++];
       await p.goto(s.basis + pad);
       for (const [width, height] of MATEN) {
-        await p.setViewportSize({ width, height });
-        const over = await p.evaluate(() => new Promise((r) => { const meet = () => {
+        // Een meting heeft zelf geen tijdslimiet: antwoordt het tabblad niet, dan één keer opnieuw in een vers tabblad.
+        // Blijft het stil, dan is dat een fout met de naam van de pagina en de maat, en geen test die eindeloos wacht.
+        const over = await opnieuw(async () => { await p.setViewportSize({ width, height }); return p.evaluate(() => new Promise((r) => { const meet = () => {
           const W = document.documentElement.clientWidth, d = document.documentElement.scrollWidth - W;
           // Een keuzelijst mag zelf nooit buiten beeld vallen, ook niet als iets eromheen de rest afsnijdt
           const lijst = [...document.querySelectorAll('select')].find((x) => { const b = x.getBoundingClientRect(); return b.width && b.right > W + 1; });
@@ -46,11 +56,11 @@ test(`geen enkele pagina valt buiten beeld op ${MATEN.length} schermmaten`, asyn
           const uit = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && Math.max(b.right, b.left + e.scrollWidth) > W + 1; });
           const e = uit.filter((x) => !uit.some((y) => y !== x && x.contains(y))).pop();
           return r(`${d} px te breed door ${e ? `<${e.tagName.toLowerCase()} class="${e.getAttribute('class') || ''}"> ${e.textContent.trim().slice(0, 40)}` : '?'}`);
-        }; requestAnimationFrame(meet); setTimeout(meet, 2000); })); // tekent de browser even niets, dan meten we toch
+        }; requestAnimationFrame(meet); setTimeout(meet, 2000); })); }, async () => { const oud = p; await nieuw(); oud.close().catch(() => {}); await p.goto(s.basis + pad); }, `${pad} op ${width} px`); // tekent de browser even niets, dan meten we toch
         if (over) mis.push(`${pad} op ${width} px: ${over}`);
       }
     }
-    await ctx.close();
+    await binnen(ctx.close(), 15000, 'sluiten').catch(() => {}); // een vastgelopen tabblad mag het sluiten niet tegenhouden
   }));
   assert.deepEqual([mis, fouten], [[], []]);
 });

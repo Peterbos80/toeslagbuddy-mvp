@@ -331,6 +331,26 @@
    "status": "DONE",
    "commit": "",
    "bewijs": "Slaagt"
+  },
+  {
+   "id": "TEC-19",
+   "prioriteit": "P1",
+   "batch": 11,
+   "onderdeel": "Automatische tests",
+   "probleem": "De schermmatentest liep op 30 december op GitHub vast en hield een publicatie drie kwartier op, zonder te zeggen waar.",
+   "oplossing": "Tijdslimiet per meting met één herkansing in een vers tabblad; tijdslimiet per test en per publicatie.",
+   "bestanden": [
+    "test/e2e/apparaten.e2e.js",
+    "package.json",
+    ".github/workflows/pages.yml"
+   ],
+   "afhankelijkheden": "",
+   "risico": "laag",
+   "acceptatie": "Een vastgelopen tabblad geeft een duidelijke fout en houdt de volgende publicatie niet op",
+   "tests": "test/e2e/apparaten.e2e.js",
+   "status": "DONE",
+   "commit": "",
+   "bewijs": "Proef met een tabblad dat echt vastloopt: één keer vast gaat door in een vers tabblad, altijd vast geeft een fout met pagina en maat. Elke test stopt na 7 minuten, de hele controle na 30."
   }
  ],
  "changelog": [

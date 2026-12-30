@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   bouwen:
+    timeout-minutes: 30 # normaal ongeveer 10 minuten; een hanger houdt zo nooit de volgende publicatie op
     runs-on: ubuntu-24.04 # Playwright 1.56 ondersteunt Ubuntu 26.04 (ubuntu-latest) nog niet
     steps:
       - uses: actions/checkout@v7

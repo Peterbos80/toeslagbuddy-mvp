@@ -70,6 +70,8 @@ test('vergelijker: komt hij laat, of is alleen een bijscript geblokkeerd, dan bl
     await ctx.route(/daisycon\.tools|whitelabeled\.nl/, (r) => (r.request().url().includes('statistiek') ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: `
       const bij = document.createElement('script'); bij.src = 'https://daisycon.tools/statistiek.js'; document.body.append(bij);
       setTimeout(() => { document.querySelector('.dc-tool').innerHTML = '<p id="uit" style="height:900px">aanbod</p>'; }, 20000);` })));
+    // Niets anders van buiten: we spoelen de klok vooruit, en dan moeten alleen onze eigen timers meelopen
+    await ctx.route((u) => !u.href.startsWith(s.basis) && !/daisycon\.tools|whitelabeled\.nl/.test(u.href), (r) => r.abort());
     const p = await ctx.newPage();
     await p.clock.install();
     await p.goto(`${s.basis}/energie-besparen/`);

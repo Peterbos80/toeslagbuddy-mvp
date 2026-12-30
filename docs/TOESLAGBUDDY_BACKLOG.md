@@ -9,10 +9,10 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | Prioriteit | Totaal | IN_PROGRESS | TESTING | OPEN | BLOCKED | DEFERRED | DONE |
 |---|---|---|---|---|---|---|---|
 | P0 | 23 | 0 | 2 | 1 | 0 | 0 | 20 |
-| P1 | 112 | 0 | 8 | 3 | 10 | 0 | 91 |
+| P1 | 113 | 0 | 8 | 3 | 10 | 0 | 92 |
 | P2 | 47 | 0 | 0 | 4 | 9 | 6 | 28 |
 | P3 | 10 | 0 | 0 | 1 | 1 | 8 | 0 |
-| **Totaal** | 192 | 0 | 10 | 9 | 20 | 14 | 139 |
+| **Totaal** | 193 | 0 | 10 | 9 | 20 | 14 | 140 |
 
 ## Waar elk hoofdstuk van de opdracht is gepland
 
@@ -331,6 +331,7 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | TEC-12 | P1 | Dependabot #11 (pglite) | pglite 0.6.3 → 0.6.4. | Overgenomen, met bijgewerkt slotbestand. | package.json, package-lock.json | – | laag | Databasetests slagen met de nieuwe versie | test/db | DONE | fb6b9a8 |
 | TEC-14 | P1 | Kwetsbare pakketten | npm audit. | Geen wijziging nodig. | package-lock.json | – | laag | 0 kwetsbaarheden | npm audit | DONE | fb6b9a8 |
 | TEC-15 | P1 | Geheimen | Staan er sleutels in de openbare repository of in openbare logs? | Alle 672 commits en de laatste run van elf workflows doorzocht op bekende sleutelvormen. Alleen de openbare sleutel van Supabase staat in de geschiedenis, en die hoort openbaar te zijn. | – | – | laag | Geen treffer | eenmalig script, niet in de repository | DONE | – |
+| TEC-19 | P1 | Automatische tests | De schermmatentest liep op 30 december op GitHub vast en hield een publicatie drie kwartier op, zonder te zeggen waar. | Tijdslimiet per meting met één herkansing in een vers tabblad; tijdslimiet per test en per publicatie. | test/e2e/apparaten.e2e.js, package.json, .github/workflows/pages.yml | – | laag | Een vastgelopen tabblad geeft een duidelijke fout en houdt de volgende publicatie niet op | test/e2e/apparaten.e2e.js | DONE | – |
 | TEC-03 | P2 | Documentenkluis | Een teruggezette kopie bepaalde zelf het bestandstype bij het openen. | Alleen pdf en foto’s houden hun type; al het andere wordt een gewoon bestand. | public/js/kluis-app.js | – | laag | Alleen toegestane typen | test/e2e/kluis.e2e.js | DONE | 9de998c |
 | TEC-04 | P2 | Kansencheck | Een kapot webadres (#%) stopte het script van de kansencheck. | Het adres wordt gelezen zonder te ontcijferen; alleen bekende woorden tellen. | public/js/kansen-app.js | – | laag | /kansen/#% geeft geen fout | test/e2e/invoer-veilig.e2e.js | DONE | 9de998c |
 | TEC-10 | P2 | DealBuddy op oude telefoons | Drie bestanden gebruikten .at(), dat oudere telefoons niet kennen. | Vervangen door een gewone index. | src/deals/deals-weergave.js, src/deals/grafiek.js, src/deals/vluchten.js | – | laag | Geen .at() meer in browsercode | test/lint.test.js, test/deals-motor.test.js | DONE | fb6b9a8 |
