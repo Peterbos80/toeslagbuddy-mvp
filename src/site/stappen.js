@@ -139,7 +139,7 @@ ${vergelijkerBlok('energie', 'energie-besparen')}
 </ul>
 <h2>Je maandbedrag: hetzelfde principe als je toeslag</h2>
 <p>Bij toeslagen voorkom je terugbetalen door je voorschot te laten kloppen met je inkomen. Bij energie werkt het net zo: kijk een paar keer per jaar naar je verbruik in de app van je leverancier. Verbruik je meer dan verwacht, verhoog dan je maandbedrag. Zo krijg je geen schrik bij de jaarafrekening.</p>
-<h2>Zonnepanelen: salderen stopt op 1 januari 2027</h2>
+<h2>Zonnepanelen: vanaf 1 januari 2027 niet meer salderen</h2>
 <p>Vanaf 1 januari 2027 mag je de stroom die je teruglevert niet meer wegstrepen tegen de stroom die je gebruikt. Wat je teruglevert, levert dan minder op, en sommige leveranciers rekenen terugleverkosten. Vergelijk daarom niet alleen de prijs per kWh, maar ook de terugleververgoeding en eventuele terugleverkosten. Gebruik je stroom zo veel mogelijk zelf als de zon schijnt. <a href="/einde-salderen-thuisbatterij/">Reken uit wat het einde van salderen jou kost</a>, en lees of een thuisbatterij slim is.</p>
 <h2>Besparen zonder over te stappen</h2>
 <ul>
@@ -166,9 +166,9 @@ ${eerlijk}`,
     slug: '/einde-salderen-thuisbatterij/',
     kort: 'Einde salderen',
     title: 'Einde salderen 2027: loont een thuisbatterij?',
-    description: 'Op 1 januari 2027 stopt salderen. Reken uit wat dat jou kost en wanneer een thuisbatterij of zelf meer stroom gebruiken loont. Met de officiële regels.',
+    description: 'Vanaf 1 januari 2027 mag je niet meer salderen. Reken uit wat dat jou kost en wanneer een thuisbatterij of zelf meer stroom gebruiken loont.',
     h1: 'Einde salderen: wat betekent het voor jou?',
-    intro: 'Op 1 januari 2027 stopt de salderingsregeling. Wat je met je zonnepanelen teruglevert, mag je dan niet meer wegstrepen tegen wat je gebruikt. Reken hier uit wat dat jou kost, en wat je eraan kunt doen.',
+    intro: 'Vanaf 1 januari 2027 geldt de salderingsregeling niet meer. Wat je met je zonnepanelen teruglevert, mag je dan niet meer wegstrepen tegen wat je gebruikt. Reken hier uit wat dat jou kost, en wat je eraan kunt doen.',
     script: ['salderen-app.js'],
     body: () => `
 <section class="helder-blok" data-salderen aria-labelledby="sal-kop">
@@ -230,7 +230,7 @@ ${partnerBlok('energie', 'einde-salderen')}
 ${buddyTip('de einddatum van je energiecontract')}
 ${eerlijk}`,
     faq: [
-      ['Wanneer stopt de salderingsregeling?', 'Op 1 januari 2027. Tot en met 31 december 2026 mag je de stroom die je teruglevert nog wegstrepen tegen de stroom die je gebruikt.'],
+      ['Wanneer stopt de salderingsregeling?', 'Op 1 januari 2027. Vanaf die dag mag je de stroom die je teruglevert niet meer wegstrepen tegen de stroom die je gebruikt.'],
       ['Wat krijg ik vanaf 2027 voor stroom die ik teruglever?', 'Een terugleververgoeding van je energieleverancier. Tot 2030 is die minimaal 50% van het kale leveringstarief (zonder belastingen). Je leverancier mag daar terugleverkosten van aftrekken, alleen voor kosten die hij echt maakt.'],
       ['Wat zijn terugleverkosten?', 'Kosten die je energieleverancier rekent voor het verwerken van de stroom die je teruglevert. Vanaf 2027 moet de leverancier uitleggen hoe ze worden berekend en ze per kWh op je factuur zetten. Zijn ze hoger dan je vergoeding, dan kost terugleveren je geld.'],
       ['Betaal ik met een thuisbatterij dubbele energiebelasting?', 'Dat kan, maar vanaf 1 januari 2027 kunnen energieleveranciers het voorkomen als ze met je slimme meter aantonen welke stroom alleen is opgeslagen en weer teruggeleverd. Vraag je leverancier of hij dat doet voordat je een batterij koopt.'],
@@ -272,7 +272,7 @@ ${eerlijk}`,
     css: 'verhuizen',
     kort: 'Verhuizen',
     title: 'Verhuischecklist: gemeente, toeslagen, energie en internet',
-    description: 'Vul je verhuisdatum in en zie wanneer je wat moet regelen: gemeente, huurtoeslag, energie, internet en meterstanden. Met agendalinks en een afvinklijst. Gratis.',
+    description: 'Vul je verhuisdatum in en zie wanneer je wat moet regelen: gemeente, huurtoeslag, energie, internet en meterstanden. Met agendalinks en een afvinklijst.',
     h1: 'Verhuizen: wat regel je wanneer?',
     intro: 'Vul je verhuisdatum in. Dan zie je de uiterste data voor de gemeente en Dienst Toeslagen, en wat je verder moet regelen. Alles blijft op je apparaat.',
     script: ['verhuizen-app.js', 'familie-checklist.js'],
@@ -502,8 +502,8 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
     slug: '/widget/',
     sectie: 'pro',
     kort: 'Widget voor je website',
-    title: 'Gratis toeslagen-snelcheck voor je eigen website (widget)',
-    description: 'Zet de gratis toeslagen-snelcheck van ToeslagBuddy op de website van je organisatie. Eén regel code, geen cookies, geen tracking, niets opgeslagen.',
+    title: 'Toeslagen-widget plaatsen: code en voorbeeld',
+    description: 'Kopieer één regel code en de toeslagen-snelcheck staat op je website. Met voorbeeld, hoogte en uitleg voor WordPress. Geen cookies, niets opgeslagen.',
     h1: 'De toeslagen-snelcheck op je eigen website',
     intro: 'Werk je bij een wijkteam, bibliotheek, schuldhulp, studentenvereniging of ouderenbond? Zet de snelcheck op je eigen website. Bezoekers zien in een paar klikken op welke toeslagen ze misschien recht hebben.',
     frameZelf: true,

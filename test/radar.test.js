@@ -104,7 +104,7 @@ test('elke pagina over geld leidt naar de Radar, precies één keer als blok', (
   }
   assert.equal(naarRadar('/toeslagen-aow/', '<a class="knop" href="/toeslagenradar/">'), '', 'geen tweede knop');
   assert.equal(naarRadar('/privacy/'), '');
-  assert.match(readFileSync(new URL('../dist/llms.txt', import.meta.url), 'utf8'), /## Begin hier: ToeslagenRadar[^\n]*\n+- \[[^\]]*\]\(https:\/\/www\.toeslagbuddy\.nl\/toeslagenradar\/\)/);
+  assert.match(readFileSync(new URL('../dist/llms.txt', import.meta.url), 'utf8'), /## Ingang 1: waar heb ik recht op\? De ToeslagenRadar[^\n]*\n+- \[[^\]]*\]\(https:\/\/www\.toeslagbuddy\.nl\/toeslagenradar\/\)/);
 });
 
 test('de spaargrenzen volgen het rekenjaar', () => {

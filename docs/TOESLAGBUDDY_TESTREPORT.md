@@ -67,6 +67,17 @@ Soorten: **automatisch** (draait bij elke publicatie), **lokaal** (met de hand o
 | Briefmaker op 390 pixels breed bekeken: beroep en te laat bij de Belastingdienst | lokaal | `los script met een schermafbeelding` | geslaagd | geen fouten, niets buiten beeld; vóór de tweede commit |
 | Overige browsertests, Safari en Firefox | lokaal | – | niet uitgevoerd | zuinige ronde |
 
+## Vindbaarheid
+
+| Wat | Soort | Opdracht | Uitkomst | Toelichting |
+|---|---|---|---|---|
+| Alle unittests | automatisch | `TB_ZONDER_SUPABASE=1 node --test --test-concurrency=2 test/*.test.js` | geslaagd | 714 van 714 |
+| Alle unittests met de klok twee weken vooruit | automatisch | `TB_KLOK=… NODE_OPTIONS=--import=scripts/klok.mjs` | geslaagd | 714 van 714, ook de lat van Helder |
+| Browser: site, Engels en paginagewicht | automatisch | `test/e2e/{site,en,gewicht}.e2e.js` | geslaagd | 30, 9 en 1 |
+| Site gebouwd op 2 januari 2027 | lokaal | `TB_KLOK=2027-01-02T10:00:00Z node --import ./scripts/klok.mjs build.js` | geslaagd | 0 bevindingen |
+| Links naar andere websites | extern | `node scripts/seo-extern.js` | geslaagd | 802 adressen: 771 goed, 1 stuk (hersteld op de site, zie SEO-10 en SEO-13), 0 na te kijken, 29 niet bereikbaar vanaf de testcomputer en dus niet beoordeeld, 1 overgeslagen om robots.txt |
+| Hoe Google en Bing het oppakken | extern | – | niet uitgevoerd | kan pas na publicatie; zichtbaar in Search Console |
+
 ## Techniek en veiligheid
 
 | Wat | Soort | Opdracht | Uitkomst | Toelichting |

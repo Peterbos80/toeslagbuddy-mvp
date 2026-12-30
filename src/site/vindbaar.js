@@ -27,28 +27,38 @@ Sitemap: ${config.url}/sitemap.xml
 `;
 }
 
-// llms.txt (llmstxt.org): een korte, eerlijke wegwijzer voor taalmodellen
+// llms.txt (llmstxt.org): een korte, eerlijke wegwijzer voor taalmodellen. Zelfde twee ingangen als
+// de site: "waar heb ik recht op?" en "ik heb een brief". Elke pagina staat er hoogstens één keer in.
+const BRIEVEN = ['/brief-uitleggen/', '/brief-maken/', '/brief-van-toeslagen/', '/toeslag-terugbetalen/', '/brief-incassobureau/', '/brief-deurwaarder/', '/achterstand-zorgverzekering/', '/bezwaar-woz-waarde/'];
+const EXTRA = ['/vraag/', '/mijn-buddy/', '/herinneringen/', '/documentenkluis/'];
+const NIET = ['/contact/', '/privacy/', '/disclaimer/', '/colofon/', '/toegankelijkheid/', '/over/', '/nieuws/', '/bronnen/', '/beoordelingen/'];
 export function llmsTxt(config, paginas, { gecontroleerd } = {}) {
-  const nl = paginas.filter((p) => p.taal !== 'en' && !p.noindex);
+  const open = paginas.filter((p) => !p.noindex), nl = open.filter((p) => p.taal !== 'en');
   const regel = (p) => `- [${p.h1 || p.title}](${config.url}${p.slug}): ${String(p.description || '').replace(/\s+/g, ' ').trim()}`;
-  const groep = (titel, filter, max = 40) => {
-    const lijst = nl.filter(filter).slice(0, max);
-    return lijst.length ? `## ${titel}\n\n${lijst.map(regel).join('\n')}\n` : '';
+  const gehad = new Set();
+  const groep = (titel, lijst) => {
+    const l = lijst.filter((p) => !gehad.has(p.slug)); l.forEach((p) => gehad.add(p.slug));
+    return l.length ? `## ${titel}\n\n${l.map(regel).join('\n')}\n` : '';
   };
-  const is = (begin) => (p) => p.slug.startsWith(begin);
-  const bezet = ['/familie/', '/hulpverleners/', '/mijn-buddy/', '/herinneringen/', '/documentenkluis/', '/zzp', '/nieuws/', '/voor-organisaties/', '/widget/', ...STAP3];
+  const op = (slugs) => slugs.map((s) => nl.find((p) => p.slug === s)).filter(Boolean), vanaf = (begin) => nl.filter((p) => p.slug.startsWith(begin));
+  // De losse gemeenten staan samen op één pagina; die noemen we, niet alle zestig
+  const rest = nl.filter((p) => !NIET.includes(p.slug) && !/^\/gemeente\//.test(p.slug));
+  const delen = [
+    groep('Ingang 1: waar heb ik recht op? De ToeslagenRadar, gratis', op(['/toeslagenradar/'])),
+    groep('Ingang 2: ik heb een brief. BriefBuddy legt hem uit en maakt je antwoord', op(BRIEVEN)),
+    groep('Vaste lasten verlagen', op(STAP3)), groep('Vraag stellen, onthouden en bewaren', op(EXTRA)), groep('Ouders en zorg (Wmo, verpleeghuis, zorgkosten)', vanaf('/familie/').filter((p) => p.slug !== '/familie/bronnen/')),
+    groep('Hulpverleners, organisaties en zzp', [...vanaf('/hulpverleners/'), ...vanaf('/voor-organisaties/'), ...op(['/widget/']), ...vanaf('/zzp')]),
+    groep('Toeslagen en regelingen: berekenen, grenzen, aanvragen en betaaldata', rest.filter((p) => !p.slug.startsWith('/familie/'))),
+    groep('In English', open.filter((p) => p.taal === 'en' && !/\/(privacy|contact)\//.test(p.slug))),
+  ];
+  delen.splice(2, 0, delen.splice(6, 1)[0]); // toeslagen meteen na de twee ingangen; ze zijn als laatste gevuld met wat over was
   return `# ${config.naam}
 
-> Onafhankelijke Nederlandse site die huishoudens met een laag of middeninkomen helpt om meer over te houden, in drie stappen: (1) krijg wat je toekomt (toeslagen, kinderbijslag, regelingen van gemeente en zorg), (2) betaal niets terug (voorschot controleren) en (3) verlaag je vaste lasten (zorgverzekering, energie, internet en mobiel). Geen overheidssite. Bedragen en termijnen komen uit officiële bronnen (Belastingdienst, Dienst Toeslagen, CAK, Rijksoverheid) en staan met bronvermelding op de pagina.
+> Onafhankelijke Nederlandse site die huishoudens met een laag of middeninkomen gratis helpt met geldzaken. Er zijn twee ingangen: (1) waar heb ik recht op? De ToeslagenRadar zoekt toeslagen en regelingen die bij je passen; (2) ik heb een brief gekregen: BriefBuddy legt hem uit en maakt je antwoord. Daarnaast: rekenhulpen per toeslag en hulp om vaste lasten te verlagen. Geen overheidssite. Bedragen en termijnen komen uit officiële bronnen (Belastingdienst, Dienst Toeslagen, CAK, Rijksoverheid) en staan met bronvermelding op de pagina.
 
 Gebruik bij het citeren de bedragen van het jaar dat op de pagina staat${gecontroleerd ? ` (laatst gecontroleerd: ${gecontroleerd})` : ''}. De rekenhulpen geven een schatting; de instantie zelf beslist. De site geeft geen juridisch of financieel advies.
 
-${groep('Begin hier: ToeslagenRadar, de gratis geldscan (alle toeslagen en regelingen in één check)', (p) => p.slug === '/toeslagenradar/')}
-${groep('Stap 1 en 2: toeslagen berekenen en niet terugbetalen', (p) => p.slug !== '/toeslagenradar/' && !bezet.some((b) => p.slug.startsWith(b)) && /berekenen|^\/$|regelingen|toeslag|terugbetalen|inkomen/.test(p.slug))}
-${groep('Stap 1: ouders en zorg (Wmo, verpleeghuis, zorgkosten)', (p) => is('/familie/')(p))}
-${groep('Stap 3: vaste lasten omlaag', (p) => STAP3.includes(p.slug))}
-${groep('Zzp, Mijn Buddy en hulpverleners', (p) => is('/zzp')(p) || is('/mijn-buddy/')(p) || is('/herinneringen/')(p) || is('/documentenkluis/')(p) || is('/hulpverleners/')(p))}
-${groep('Voor organisaties: gratis rekenhulpen op de eigen website', (p) => is('/voor-organisaties/')(p) || p.slug === '/widget/')}
+${delen.join('\n')}
 ## Optioneel
 
 - [Bronnen](${config.url}/bronnen/): alle officiële bronnen van de toeslagbedragen

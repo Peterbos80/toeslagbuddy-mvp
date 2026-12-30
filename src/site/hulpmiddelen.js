@@ -22,7 +22,7 @@ const BRON_ER = 'https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/
 
 const briefUitleg = (b) => `<details class="bh-brief" id="${b.id}"><summary><strong>${b.naam}</strong><span>${b.herken}</span></summary><div>
 <p>${b.betekenis}</p>
-<h4>Wat moet je doen?</h4>
+<p><strong>Wat moet je doen?</strong></p>
 <ol>${b.doen.map((d) => `<li>${d}</li>`).join('')}</ol>
 <p class="bh-termijn">${icoon('kalender', 'klein')} ${b.termijn === 'bezwaar' ? 'Bezwaar maken: binnen 6 weken na de datum op de brief.' : b.termijn === 'brief' ? `${b.termijnLabel} de datum in de brief.` : b.termijnTekst}</p>
 ${b.links.length ? `<p>${b.links.map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>` : ''}
@@ -114,7 +114,7 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
   {
     slug: '/brief-uitleggen/',
     kort: 'Brief begrijpen',
-    title: 'BriefBuddy: snap je brief en zie wat je moet doen (gratis)',
+    title: 'Brief laten uitleggen, gratis en direct | BriefBuddy',
     description: 'Plak je brief van de Belastingdienst, Dienst Toeslagen, CJIB, CAK, gemeente of incassobureau. Je ziet wat hij betekent en vóór wanneer je wat moet doen.',
     h1: 'Brief gekregen? Wij leggen hem uit',
     intro: 'Maak een foto of plak de tekst. Gratis, en je brief blijft op je eigen apparaat.',
@@ -186,7 +186,7 @@ ${interesseBlok('briefbuddy-overzicht', 'Zou je betalen voor BriefBuddy met al j
   {
     slug: '/brief-maken/',
     kort: 'Brief maken',
-    title: 'BriefBuddy: bezwaarbrief of betalingsregeling maken (gratis)',
+    title: 'Bezwaarbrief of betalingsregeling maken, gratis | BriefBuddy',
     description: 'Bezwaar maken of een betalingsregeling vragen? BriefBuddy maakt je brief aan Toeslagen, gemeente, energiebedrijf of incassobureau, met de juiste termijn.',
     h1: 'Maak je antwoord op een brief',
     intro: 'Kies van wie de brief is en wat je wilt. BriefBuddy zet een concept klaar, met de uiterste datum erbij. Jij leest het na en verstuurt het zelf.',
@@ -269,7 +269,7 @@ ${inklap(tabel(['Je situatie', 'Wat je doet'], [
     slug: '/eigen-risico-berekenen/',
     kort: 'Eigen risico',
     title: `Vrijwillig eigen risico ${JAAR_ER}: loont het? Reken het uit`,
-    description: `Verplicht eigen risico ${JAAR_ER}: € ${VERPLICHT}. Met vrijwillig eigen risico krijg je korting op je premie, maar betaal je meer als je zorg nodig hebt. Reken uit wat loont.`,
+    description: `Verplicht eigen risico ${JAAR_ER}: € ${VERPLICHT}. Kies je vrijwillig meer, dan krijg je korting op je premie, maar betaal je meer als je zorg nodig hebt. Loont dat?`,
     h1: `Vrijwillig eigen risico ${JAAR_ER}: loont het?`,
     intro: `Het verplichte eigen risico is in ${JAAR_ER} € ${VERPLICHT}. Kies je vrijwillig een hoger eigen risico, dan krijg je korting op je premie. Maar heb je zorg nodig, dan betaal je meer. Reken uit wat voor jou slim is.`,
     script: ['eigen-risico.js'],

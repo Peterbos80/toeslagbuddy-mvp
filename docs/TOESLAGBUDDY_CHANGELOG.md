@@ -70,6 +70,15 @@ _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de l
 | Twee eigen soorten met bezwaartermijn en verwijzing naar gratis hulp. | Brieven over bijstand werden niet herkend en een parkeernaheffing kreeg de uitleg van de gewone aanslag. | src/calc/brieflezer.js | 4139b20 |
 | Teksten genuanceerd en aangevuld uit de officiële bron. | Kwijtschelding ‘meestal binnen 3 maanden’ was niet te bevestigen; bij WOZ en energie ontbrak een voorwaarde. | src/site/pages.js, src/site/brief-soorten.js, src/site/kansen-pages.js | 4139b20 |
 
+## Vindbaarheid
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Regels voor vindbaarheid op alle pagina's en doorverwijzingen, met één controle en test | fouten vallen nu op vóór publicatie | scripts/seo-controle.js, test/seo-regels.test.js, build.js, src/site/layout.js | a1391a5 |
+| Eén hoofdpagina per zoekvraag en meer links ertussen | eigen pagina's zaten elkaar in de weg | build.js, src/site/kansen-pages.js, src/site/stappen.js, src/site/hulpmiddelen.js | a1391a5 |
+| Teksten kloppen ook na de jaarwisseling; antwoord op toeslag over vorig jaar | mensen zoeken hier nu en in januari op | src/site/pages.js, src/calc/nieuwsthemas.js, src/i18n/nl.js, src/i18n/en.js | a1391a5 |
+| llms.txt met twee ingangen en BriefBuddy | de helft van de site ontbrak | src/site/vindbaar.js | a1391a5 |
+
 ## Techniek en veiligheid
 
 | Wat | Waarom | Bestanden | Commit |

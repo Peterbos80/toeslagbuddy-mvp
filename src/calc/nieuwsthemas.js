@@ -11,14 +11,17 @@
 // Gelijk? Dan gaat het grootste officiële aantal (mensen, × 1.000) voor.
 // Berichten waar geen thema bij past, gaan naar de behoeftescanner (gaten()).
 
+// Toeslag vraag je aan tot en met 31 december van het jaar erna: dit thema schuift elk jaar vanzelf op
+const DIT_JAAR = new Date().getFullYear();
+
 export const THEMAS = [
   {
     // Staat vooraan: "zorgtoeslag mislopen" gaat over aanvragen, niet over pensioen of huur
-    id: 'mislopen', bereik: 2, geld: 3, van: '2026-12-01', tot: '2026-12-31', datum: ['2026-12-31'],
-    woorden: /(?=.*toeslag)(?=.*(misl(oop|open)|misgelopen|\bloo?p(t|en)?\b.*\bmis\b|laa?t(en)?\b.*\bliggen|niet[- ]gebruik|automatisch\w*\s+(uitbeta|uitgekeer|toegeken|toeken)))/i,
-    kop: 'Toeslag over 2025 kun je nog aanvragen tot en met 31 december', wie: 'Je had in 2025 recht op toeslag, maar kreeg hem niet',
-    wat: 'Zorgtoeslag en huurtoeslag krijg je niet automatisch, die vraag je zelf aan. Had je er in 2025 recht op, dan krijg je na je aanvraag alsnog het geld van dat jaar.',
-    doen: ['Maak de proefberekening van Dienst Toeslagen voor 2025.', 'Recht op toeslag? Vraag hem uiterlijk 31 december aan in Mijn toeslagen.', 'Doe ook de check voor 2027.'],
+    id: 'mislopen', bereik: 2, geld: 3, van: `${DIT_JAAR}-12-01`, tot: `${DIT_JAAR}-12-31`, datum: [`${DIT_JAAR}-12-31`],
+    woorden: /(?=.*toeslag)(?=.*(misl(oop|open)|misgelopen|\bloo?p(t|en)?\b.*\bmis\b|laa?t(en)?\b.*\bliggen|niet[- ]gebruik|geen \w*toeslag\w* (gehad|gekregen|ontvangen|aangevraagd)|nog aanvragen|terugwerkende kracht|\balsnog\b(?!.*(terug|compens))|automatisch\w*\s+(uitbeta|uitgekeer|toegeken|toeken)))/i,
+    kop: `Toeslag over ${DIT_JAAR - 1} kun je nog aanvragen tot en met 31 december`, wie: `Je had in ${DIT_JAAR - 1} recht op toeslag, maar kreeg hem niet`,
+    wat: `Zorgtoeslag en huurtoeslag krijg je niet automatisch, die vraag je zelf aan. Had je er in ${DIT_JAAR - 1} recht op, dan krijg je na je aanvraag alsnog het geld van dat jaar.`,
+    doen: [`Maak de proefberekening van Dienst Toeslagen voor ${DIT_JAAR - 1}.`, 'Recht op toeslag? Vraag hem uiterlijk 31 december aan in Mijn toeslagen.', 'Doe ook de check voor 2027.'],
     check: ['/toeslagen-aanvragen/#terug', 'Zo vraag je het aan'], bron: ['Dienst Toeslagen: tot wanneer kan ik een toeslag aanvragen?', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen'],
   },
   {
@@ -40,7 +43,7 @@ export const THEMAS = [
   {
     id: 'noodfonds', mensen: 500, bereik: 2, geld: 3, van: '2026-12-15', tot: '2027-05-07', datum: ['2027-01-04', '2027-05-07'],
     woorden: /noodfonds|energiearmoede|energietoeslag|energierekening|energiekosten|energieprij/i,
-    kop: 'Het Noodfonds Energie gaat open', wie: 'Je hebt een laag of middeninkomen en een hoge energierekening',
+    kop: 'Noodfonds Energie: aanvragen van 4 januari tot en met 7 mei', wie: 'Je hebt een laag of middeninkomen en een hoge energierekening',
     wat: 'Van 4 januari tot en met 7 mei 2027 kun je steun aanvragen: € 120 tot € 1.800. Ook als je student bent of stadsverwarming hebt.',
     doen: ['Doe de check met je inkomen en je maandbedrag.', 'Leg je energierekening en DigiD klaar.', 'Vraag het aan vóór 8 mei 2027.'],
     check: ['/noodfonds-energie/', 'Krijg ik steun?'], bron: ['Noodfonds Energie', 'https://www.noodfondsenergie.nl/hoe'],
@@ -56,7 +59,7 @@ export const THEMAS = [
   {
     id: 'subsidie', bereik: 2, geld: 3, van: '2026-12-15', tot: '2027-02-15', datum: ['2026-12-31', '2027-01-05'],
     woorden: /isde|isolatie|isoler|warmtepomp|verduurzam|warmtefonds|energiehuis|energiecoach|woningsubsidie/i,
-    kop: 'Subsidie voor isolatie en warmtepomp: nieuwe pot op 5 januari', wie: 'Je hebt een koopwoning en wilt verduurzamen',
+    kop: 'Subsidie voor isolatie en warmtepomp: nieuwe pot vanaf 5 januari', wie: 'Je hebt een koopwoning en wilt verduurzamen',
     wat: 'Het geld voor 2026 is op. Vanaf 5 januari 2027 kun je weer aanvragen. Voor de meeste warmtepompen en voor triple glas wordt het bedrag lager, voor HR++ glas hoger.',
     doen: ['Bekijk welke bedragen in 2027 gelden.', 'Zoek op je postcode of je gemeente ook subsidie geeft.', 'Bewaar je offerte, factuur en een foto van de klus.'],
     check: ['/energiesubsidie/', 'Waar heb ik recht op?'], bron: ['RVO: wat wijzigt er in 2027', 'https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027'],
@@ -64,7 +67,7 @@ export const THEMAS = [
   {
     id: 'salderen', bereik: 3, geld: 2, van: '2026-11-01', tot: '2027-02-28', datum: ['2027-01-01'],
     woorden: /salder|zonnepane|terugleve|thuisbatterij/i,
-    kop: 'Salderen stopt op 1 januari 2027', wie: 'Je hebt zonnepanelen',
+    kop: 'Vanaf 1 januari 2027 niet meer salderen', wie: 'Je hebt zonnepanelen',
     wat: 'Stroom die je teruglevert, streep je niet meer weg tegen stroom die je gebruikt. Je krijgt er een vergoeding voor.',
     doen: ['Reken uit wat het jou per jaar kost.', 'Vergelijk de terugleververgoeding en de terugleverkosten in je contract.', 'Gebruik je stroom zo veel mogelijk zelf.'],
     check: ['/einde-salderen-thuisbatterij/', 'Wat kost het mij?'], bron: ['Rijksoverheid: energie thuis', 'https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis'],
@@ -141,7 +144,7 @@ export const THEMAS = [
     woorden: /toeslag|kindgebonden|kinderbijslag/i,
     kop: 'De toeslagen van 2027 zijn bekend', wie: 'Je krijgt toeslag, of misschien heb je er recht op',
     wat: 'De bedragen en de inkomensgrenzen veranderen per 1 januari. Wie eerst net te veel verdiende, kan nu wel recht hebben.',
-    doen: ['Doe de check met de bedragen van 2027.', 'Klopt je voorschot niet? Pas het aan vóór januari.'],
+    doen: ['Doe de check met de bedragen van 2027.', 'Klopt je voorschot niet? Pas het meteen aan.'],
     check: ['/#check', 'Waar heb ik recht op?'], bron: ['Belastingdienst: toeslagen', 'https://www.belastingdienst.nl/toeslagen'],
   },
 ];
