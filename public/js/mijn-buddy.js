@@ -180,10 +180,16 @@ const toonMelding = () => {
   const nieuw = meldingHtml();
   if (el.dataset.soort !== toestand || !nieuw !== !el.innerHTML) { el.innerHTML = nieuw; el.dataset.soort = toestand; }
 };
+// Klik je vanuit een tekstveld meteen op een knop of vinkje, dan verandert het veld terwijl de muisknop nog ingedrukt is.
+// Zouden we dan al opnieuw tekenen, dan verdwijnt het vinkje onder je muis en gaat je klik verloren. Dus wachten tot je loslaat.
+let ingedrukt = false, uitgesteld = false;
 const tijdlijn = () => {
+  if (ingedrukt) { uitgesteld = true; return; }
+  const focus = document.activeElement?.id;
   app.querySelector('[data-mb-start]').innerHTML = startHtml();
   app.querySelector('[data-mb-tijdlijn]').innerHTML = tijdlijnHtml();
   toonMelding();
+  if (focus && document.activeElement?.id !== focus) document.getElementById(focus)?.focus();
 };
 
 if (app) {
@@ -222,11 +228,15 @@ if (app) {
     if (!t.dataset.gedaan) meet('begonnen');
     staat.profiel = schoonProfiel(p);
     bewaar();
-    const focus = document.activeElement?.id;
     tijdlijn();
     if (t.matches('input[type=radio]') && !uitRadar(radarLijst())) app.querySelector('[data-mb-radar]')?.remove();
-    if (focus) document.getElementById(focus)?.focus();
   });
+
+  app.addEventListener('mousedown', () => { ingedrukt = true; });
+  window.addEventListener('mouseup', () => setTimeout(() => {
+    ingedrukt = false;
+    if (uitgesteld) { uitgesteld = false; tijdlijn(); }
+  }));
 
   app.addEventListener('click', (e) => {
     const t = e.target.closest('button');

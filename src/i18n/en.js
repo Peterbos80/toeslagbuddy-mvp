@@ -130,6 +130,7 @@ export default {
       urls: { zorgtoeslag: '/en/healthcare-allowance/', huurtoeslag: '/en/rent-allowance/', kinderbijslag: '/en/child-benefit/', kindgebondenBudget: '/en/child-budget/', kinderopvangtoeslag: '/en/childcare-allowance/' },
       verder: 'Work out exactly how much',
       radarKnop: 'Continue in the ToeslagenRadar',
+      radarBegin: 'Start the free ToeslagenRadar',
       alleenBedrag: 'Or only calculate your allowances',
       voetRadar: 'A first estimate. The Radar continues with your answers and also shows amounts, energy support and money from your municipality.',
       voetWidget: 'A first estimate. The ToeslagenRadar also shows amounts, energy support and money from your municipality.',

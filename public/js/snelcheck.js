@@ -37,7 +37,7 @@ if (blok) {
     opvang.hidden = !a.kinderen;
     if (!a.kinderen) opvang.querySelector('input').checked = false;
     if (!a.partner || a.klasse === null) {
-      uit.innerHTML = `<p class="sc-leeg">${T.leeg}</p>`;
+      uit.innerHTML = `<p class="sc-leeg">${T.leeg}</p>${paginaTaal() === 'nl' && !widget ? `<p><a class="knop" href="/toeslagenradar/" data-sc-radar>${T.radarBegin}</a></p>` : ''}`;
       return;
     }
     const lijst = snelcheck({ ...a, partner: a.partner === 'ja', klasse: Number(a.klasse) });
@@ -77,8 +77,9 @@ ${paginaTaal() === 'nl' ? `<p><a class="knop" href="${naar('/toeslagenradar/')}"
   uit.addEventListener('click', async (e) => {
     if (e.target.closest('[data-sc-verder]')) vulIn();
     if (e.target.closest('[data-sc-radar]') && !widget) {
-      e.preventDefault();
       const a = antwoorden();
+      if (!a.partner || a.klasse === null) return; // nog niets te zeggen over kinderen of huur: de Radar vraagt alles zelf
+      e.preventDefault();
       try { sessionStorage.setItem('tb-radar-mee', JSON.stringify((await (route || import('./radar-route.js'))).uitSnelcheck(a))); } catch { /* opslag uit */ }
       location.href = '/toeslagenradar/';
     }

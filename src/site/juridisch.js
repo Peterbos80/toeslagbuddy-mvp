@@ -103,7 +103,7 @@ function privacyBody({ config }) {
         'Eigen bezoekersteller',
         'Alleen aantallen per dag: bekeken pagina, van welke website je komt (alleen het domein), telefoon of computer, of een rekenhulp is gestart en afgerond, of de pagina is gelezen, hoe snel hij laadde, foutmeldingen, kliks op partnerlinks en kliks naar een officiële instantie (alleen de naam, zoals Dienst Toeslagen). Bij Mijn Buddy en de ToeslagenRadar: dat je begon, iets afvinkte of in je agenda zette, en dat er al een lijst op je apparaat stond. Bij een formulier: alleen welk soort je verstuurde. Op de pagina waar je binnenkomt tellen we ook per website van herkomst hoe vaak een rekenhulp wordt gestart of afgerond, of de ToeslagenRadar een nieuwe kans laat zien en of een partnerlink wordt aangeklikt. Nooit wat je invult en nooit welke kans. Geen cookies en geen herkenning van personen',
         'Zien wat bezoekers helpt en de site verbeteren. Grondslag: gerechtvaardigd belang (f)',
-        'Supabase (Frankfurt). Je IP-adres is technisch nodig voor de verbinding; wij slaan het niet op bij de aantallen. Op de pagina voor hulpverleners tellen we alleen het bezoek en of er een aanvraag is verstuurd, nooit iets uit een cliëntenlijst. Niet op de beheerpagina',
+        'Supabase (Frankfurt). Je IP-adres is technisch nodig voor de verbinding; wij slaan het niet op bij de aantallen. Op de pagina voor hulpverleners tellen we alleen het bezoek, dat iemand de controle of het voorbeeld gebruikt of de actielijst downloadt, en of er een formulier is verstuurd. Nooit hoeveel cliënten en nooit iets uit een lijst. Niet op de beheerpagina',
         'Aantallen: 400 dagen',
       ], [
         'Onze rekenhulp op een andere website',

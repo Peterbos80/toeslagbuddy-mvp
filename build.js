@@ -172,7 +172,7 @@ function snelcheckHtml(taal) {
 <fieldset><legend><span class="sc-nr">3</span> <span>${T.situatie}</span></legend><div class="sc-rij">${keuze('huurt', 'ja', T.huurt, 'checkbox')}${keuze('kinderen', 'ja', T.kinderen, 'checkbox')}<span data-sc-opvang hidden>${keuze('opvang', 'ja', T.opvang, 'checkbox')}</span></div></fieldset>
 </form>
 </div>
-<div class="sc-uitkomst" aria-live="polite" data-sc-uitkomst><p class="sc-leeg">${T.leeg}</p></div>
+<div class="sc-uitkomst" aria-live="polite" data-sc-uitkomst><p class="sc-leeg">${T.leeg}</p>${taal === 'nl' ? `<p><a class="knop" href="/toeslagenradar/" data-sc-radar>${T.radarBegin}</a></p>` : ''}</div>
 </section>`;
 }
 
@@ -319,9 +319,11 @@ const LEES_OOK = {
   '/bezwaar-woz-waarde/': ['/regelingen-gemeente/', '/huurtoeslag-berekenen/', '/brief-uitleggen/'],
   '/achterstand-zorgverzekering/': ['/zorgtoeslag-berekenen/', '/brief-incassobureau/', '/eigen-risico-berekenen/'],
   '/mijn-buddy/': ['/herinneringen/', '/documentenkluis/', '/abonnementen-overzicht/'],
-  '/voor-organisaties/': ['/widget/', '/hulpverleners/'],
+  '/voor-organisaties/': ['/widget/', '/hulpverleners/', '/hulpverleners/pilot/'],
   '/voor-organisaties/kinderopvang/': ['/voor-organisaties/', '/hulpverleners/'],
-  '/hulpverleners/': ['/voor-organisaties/', '/brief-uitleggen/', '/regelingen-gemeente/'],
+  '/hulpverleners/': ['/bewindvoerder-toeslagen/', '/voor-organisaties/', '/brief-uitleggen/', '/regelingen-gemeente/'],
+  '/hulpverleners/pilot/': ['/hulpverleners/', '/bewindvoerder-toeslagen/', '/voor-organisaties/'],
+  '/bewindvoerder-toeslagen/': ['/toeslagen-mislopen/', '/hoger-inkomen-toeslag/', '/individuele-inkomenstoeslag/'],
   '/en/healthcare-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
   '/en/rent-allowance/': ['/en/payment-dates/', '/en/repaying-allowances/'],
   '/en/child-budget/': ['/en/payment-dates/', '/en/child-benefit/'],

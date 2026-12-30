@@ -346,6 +346,9 @@ document.addEventListener('click', (e) => {
 document.querySelector('.hero-check form')?.addEventListener('change', () => meet('snelcheck-start'), { once: true });
 
 // Met het toetsenbord: Safari legt een link of veld soms onder de vaste balk bovenaan. Dan schuiven we het in beeld
+let toets = false; // kwam je hier met het toetsenbord?
+addEventListener('keydown', (e) => { toets = /^(Tab|Enter| )$/.test(e.key); }, true);
+for (const s of ['mousedown', 'touchstart', 'wheel']) addEventListener(s, () => { toets = false; }, { capture: true, passive: true });
 document.addEventListener('focusin', ({ target: t }) => {
   if (!t.matches?.(':focus-visible') || t.closest('header.site, dialog, [role="dialog"]')) return;
   const bij = () => {
@@ -353,6 +356,7 @@ document.addEventListener('focusin', ({ target: t }) => {
     const kop = document.querySelector('header.site')?.getBoundingClientRect().bottom || 0;
     const b = (/^(radio|checkbox)$/.test(t.type) && t.labels?.[0] ? t.labels[0] : t).getBoundingClientRect();
     if (!b.height || b.height > innerHeight - kop - 40) return;
+    if (!toets && (b.bottom <= 0 || b.top >= innerHeight)) return; // je bent zelf al verder gescrold: niet terugspringen
     const op = b.top < kop ? b.top - kop - 16 : b.bottom > innerHeight ? b.bottom - innerHeight + 16 : 0;
     if (op) scrollBy({ top: op, behavior: 'instant' });
   };

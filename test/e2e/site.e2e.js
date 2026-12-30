@@ -165,6 +165,27 @@ test('hulpverleners: hele lijst met voorbeeld, filter en export', async () => {
   await ctx.close();
 });
 
+test('hulpverleners: knop bovenaan, Excel-bestand kiezen, en er wordt alleen geteld dát de controle is gebruikt', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await open(ctx, s.basis + '/hulpverleners/', fouten);
+  await p.evaluate(() => { window.gemeld = []; window.goatcounter = { count: (v) => window.gemeld.push(v) }; });
+  const buiten = []; p.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(s.basis)) buiten.push(r.url()); });
+  await p.locator('main a[href="#lijst"]').first().click();
+  assert.equal(await p.locator('#hv-lijst').isVisible(), true, 'de knop opent de lijst');
+  await p.setInputFiles('#pro-bestand', 'test/fixtures/lijst/export.xlsx');
+  await p.locator('.tegels').waitFor();
+  const gevonden = Number((await tekst(p.locator('.tegels'))).match(/Cliënten gecontroleerd (\d+)/)[1]);
+  assert.ok(gevonden >= 2, `${gevonden} cliënten uit Excel`);
+  await p.click('[data-hv-start=voorbeeld]');
+  assert.match(await tekst(p.locator('.tegels')), /Cliënten gecontroleerd 6/);
+  assert.deepEqual(await p.evaluate(() => window.gemeld), ['lijst', 'voorbeeld'].map((n) => ({ path: `hulpverleners-${n}`, title: 'Hulpverleners', event: true })));
+  assert.deepEqual(buiten, [], 'niets verlaat het apparaat');
+  // Geen Excel: een duidelijke melding met een uitweg
+  await p.setInputFiles('#pro-bestand', { name: 'kapot.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('geen excel') });
+  await p.getByText('kunnen dit Excel-bestand niet lezen').waitFor({ timeout: 3000 });
+  await ctx.close();
+});
+
 test('mobiel: menu werkt en geen horizontaal scrollen op alle pagina’s', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 360, height: 740 } });
   const p = await ctx.newPage();
@@ -466,13 +487,18 @@ test('startpagina: de vragen van de Snelcheck staan in het eerste scherm, met de
 });
 
 test('startpagina: de twee ingangen staan in het eerste scherm, en daaronder zie je hoe het werkt', async () => {
-  for (const [width, height] of [[1366, 768], [768, 1024], [390, 844], [360, 740]]) {
+  for (const [width, height] of [[1280, 900], [1366, 768], [768, 1024], [390, 844], [360, 740]]) {
     const ctx = await s.browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
     const p = await open(ctx, s.basis + '/', fouten);
     await p.evaluate(() => document.fonts.ready);
     const in1 = await p.locator('.ingangen a').evaluateAll((l) => l.map((e) => ({ t: e.textContent, u: e.getAttribute('href'), onder: e.getBoundingClientRect().bottom, past: e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight + 1 })));
-    assert.deepEqual(in1.map((x) => [x.t, x.u]), [['Waar heb ik recht op?', '#sc-kop'], ['Ik heb een brief gekregen', '/brief-uitleggen/']]);
+    assert.deepEqual(in1.map((x) => [x.t, x.u]), [['Waar heb ik recht op? ToeslagenRadar', '#sc-kop'], ['Een brief gekregen? BriefBuddy', '/brief-uitleggen/']]);
     assert.ok(in1.every((x) => x.onder < height && x.past), `${width}x${height}: ${JSON.stringify(in1)}`);
+    // De belofte en de knop naar de Radar: ook zonder een vraag te beantwoorden
+    assert.equal(await p.locator('h1').innerText(), 'Laat geen geld liggen');
+    const start = p.locator('[data-sc-uitkomst] .knop');
+    if (height >= 900 && width > 1000) assert.ok((await start.boundingBox()).y + 40 < height, `${width}: startknop in het eerste scherm`);
+    assert.deepEqual([await start.innerText(), await start.getAttribute('href')], ['Start de gratis ToeslagenRadar', '/toeslagenradar/']);
     assert.deepEqual(await p.locator('.zo-werkt h3').allTextContents(), ['Beantwoord een paar vragen', 'Zie waar je kans op maakt', 'Regel het met onze hulp']);
     // Het voorbeeld in elk plaatje past erin
     assert.ok(await p.locator('.zw-beeld').evaluateAll((l) => l.every((e) => e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth + 1)), `${width}: plaatje loopt over`);
@@ -526,6 +552,39 @@ test('drie manieren: home, de balk op de onderdelen en het menu vertellen hetzel
     await oud.waitForURL((u) => u.pathname === naar);
   }
   await ctx.close();
+});
+
+test('snel verder scrollen na een tik in een veld: de pagina springt niet terug', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const p = await open(ctx, s.basis + '/mijn-buddy/', fouten);
+  await p.locator('[data-kind-erbij]').click();
+  await p.locator('#mb-kind-0').focus();
+  await p.evaluate(() => scrollTo({ top: document.body.scrollHeight / 2, behavior: 'instant' }));
+  const y = await p.evaluate(() => scrollY);
+  await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(() => scrollY), y);
+  await ctx.close();
+});
+
+test('Mijn Buddy: na het typen van een naam meteen afvinken werkt, met muis en met vinger', async () => {
+  const over3 = new Date(); over3.setMonth(over3.getMonth() + 3, 1); // over drie maanden 12 jaar
+  const geboren = `${over3.getFullYear() - 12}-${String(over3.getMonth() + 1).padStart(2, '0')}`;
+  for (const vinger of [false, true]) {
+    const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', hasTouch: vinger });
+    const p = await open(ctx, s.basis + '/mijn-buddy/', fouten);
+    await p.locator('[data-kind-erbij]').click();
+    await p.locator('#mb-kind-0').fill(geboren);
+    await p.locator('[data-kindnaam]').first().pressSequentially('Sam');
+    const vak = p.locator('[data-gedaan]').first();
+    const id = await vak.getAttribute('id');
+    const label = p.locator('.mb-gedaan').first();
+    if (vinger) await label.tap(); else await label.click({ delay: 60 });
+    await p.locator('.mb-teller', { hasText: '1 gedaan' }).waitFor();
+    assert.equal(await p.locator('[data-gedaan]:checked').count(), 1);
+    assert.match(await p.locator('[data-mb-tijdlijn]').textContent(), /Sam wordt 12/, 'de naam staat bij de datums');
+    assert.equal(await p.evaluate(() => document.activeElement?.id), id, 'je blijft op het vinkje staan');
+    await ctx.close();
+  }
 });
 
 test('Mijn Buddy: profiel invullen geeft momenten, bewaard na herladen, agendabestand en wissen', async () => {

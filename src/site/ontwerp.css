@@ -603,12 +603,6 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .s2 { --st: var(--merk); --st-licht: var(--merk-licht); --st-tekst: var(--merk-donker); }
 .s3 { --st: var(--merk); --st-licht: var(--merk-licht); --st-tekst: var(--merk-donker); }
 
-.stap-buddy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 14px; padding: 18px 20px; border-radius: var(--radius); background: var(--merk-licht); border: 1px solid color-mix(in srgb, var(--merk) 22%, transparent); }
-.stap-buddy > div { flex: 1 1 280px; }
-.stap-buddy span:not(.o-ico) { color: var(--tekst); }
-.stap-buddy .o-ico { flex: none; width: 48px; height: 48px; border-radius: var(--radius-s); background: var(--vlak); color: var(--merk); display: grid; place-items: center; }
-.stap-buddy .o-ico svg { width: 26px; height: 26px; }
-
 /* Stappenbalk op de pagina's die bij een stap horen */
 .stappenbalk { margin: 36px 0 32px; }
 .inhoud > .stappenbalk:first-child { margin-top: 0; }
@@ -973,15 +967,14 @@ body.widget .snelcheck { margin: 0; }
 @media print { .beoordeel { display: none; } }
 
 /* ── Dit speelt nu, kansen en missie ── */
-.thema-raster { list-style: none; margin: 16px 0 14px; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 760px) { .thema-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 .thema { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--lijn); border-radius: var(--radius); background: var(--vlak); box-shadow: var(--schaduw); }
 .thema h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
 .thema p { margin: 0; }
 .thema-wie { font-size: .875rem; font-weight: 600; color: var(--zacht); }
 .thema-wie svg { width: 16px; height: 16px; vertical-align: -3px; }
 .thema-datum { display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; white-space: nowrap; padding: 3px 10px; border-radius: 999px; background: var(--goud-licht); color: var(--goud-tekst); }
-.thema-raster .thema-actie { margin-top: auto; padding-top: 6px; }
+
 .thema-lijst { list-style: none; margin: 8px 0 30px; padding: 0; display: grid; gap: 16px; }
 .thema.groot { padding: 24px; gap: 10px; }
 .thema.groot h3 { font-size: 1.5rem; }
@@ -1011,7 +1004,6 @@ body.widget .snelcheck { margin: 0; }
 .stappen-lijst { margin: 0 0 24px; padding-left: 24px; display: grid; gap: 10px; }
 
 .tabel-scroll caption { text-align: left; padding: 6px 12px 10px; font-weight: 600; }
-
 
 /* ── Helder als gids: gezicht, kaarten, 'dit heb ik van je nodig' en één vraag tegelijk ── */
 .chat-knop img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 255 255 / .6); flex: none; }
@@ -1325,20 +1317,9 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 .foto-rij h2, .visie > h2, .raster-thuis .inhoud > section > h2, .helder-blok h2, .missie h2 { margin: 0 0 10px; font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 .foto-rij > p { margin: 0 0 24px; color: var(--zacht); font-size: 1.125rem; }
 .foto-wacht .foto-rij img { display: none; } /* foto's pas laden als je er bijna bent; public/js/thema.js zet dit aan en uit. De plek staat vast, dus niets verspringt */
-.foto-kaarten { display: grid; gap: 14px; grid-auto-flow: column; grid-auto-columns: min(64%, 260px); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 10px; scroll-padding-inline: 20px; scrollbar-width: none; }
-.foto-kaarten::-webkit-scrollbar { display: none; }
-.foto-kaart { display: block; scroll-snap-align: start; color: var(--tekst); text-decoration: none; }
-.foto-kaart .foto-beeld { aspect-ratio: 4 / 5; border-radius: var(--radius); }
-.foto-kaart .foto-beeld img { object-position: var(--plek, 50%) center; transition: transform .5s var(--ease); }
-.foto-kaart:hover { color: var(--tekst); }
-.foto-kaart:hover .foto-beeld img { transform: scale(1.035); }
-.foto-kaart:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.foto-tekst { display: block; padding: 14px 2px 0; }
-.foto-tekst strong { display: block; font-family: var(--font-kop); font-weight: 560; font-size: 1.25rem; line-height: 1.2; }
-.foto-tekst > span { display: block; margin-top: 4px; color: var(--zacht); line-height: 1.4; }
-@media (min-width: 1000px) { .foto-kaarten { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; overflow: visible; margin-inline: 0; padding: 0; } }
+
 .foto-rij .snel { margin: 22px 0 0; }
-@media (prefers-reduced-motion: reduce) { .foto-kaart .foto-beeld img { transition: none; } .foto-kaart:hover .foto-beeld img { transform: none; } }
+
 /* Foto onder een invulscherm: op elk scherm een smalle kaart, zodat de hulp voorop blijft staan */
 .foto-naast { display: grid; grid-template-columns: 38% minmax(0, 1fr); margin: 0 0 28px; border-radius: var(--radius); box-shadow: none; }
 .foto-naast .foto-beeld { aspect-ratio: auto; min-height: 118px; }
@@ -1350,42 +1331,6 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 @media print { .foto, .foto-rij, .tafel, .beeld-acties, .beeld-code { display: none; } }
 
 /* Drie stappen: één verhaal, met bij elke stap één knop */
-.visie { margin: clamp(72px, 9.5vw, 128px) 0 0; }
-.visie-intro { margin: 0; max-width: 60ch; color: var(--zacht); font-size: 1.125rem; }
-.drie-stappen { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; gap: clamp(48px, 7vw, 88px); }
-.stap-deel { display: grid; gap: 24px; align-items: center; }
-.stap-woord h3 { margin: 0 0 12px; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -.01em; }
-.stap-woord > p { margin: 0 0 18px; max-width: 44ch; font-size: 1.125rem; }
-.stap-links { list-style: none; margin: 0; padding: 0; max-width: 460px; }
-.stap-links li + li { border-top: 1px solid var(--lijn); }
-.stap-links a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; font-weight: 600; }
-.stap-beeld { border-radius: var(--radius-l); overflow: hidden; background: var(--lucht); }
-.stap-beeld.is-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.stap-beeld.is-radar { position: relative; display: grid; place-items: center; padding: 24px; }
-.stap-beeld.is-radar .rd-beeld { width: min(100%, 372px); }
-.stap-beeld .rd-naam { position: absolute; left: var(--x); top: var(--y); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 11px; border-radius: 999px; background: var(--vlak); box-shadow: var(--schaduw-hoog); font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; }
-.stap-beeld .rd-naam::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--merk-vast); }
-.stap-beeld .rd-naam.lager::before { background: var(--goud); }
-.stap-beeld.is-brief { padding: 28px 22px 20px; }
-@media (min-width: 900px) {
-  .stap-deel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 72px; }
-  .stap-beeld.is-radar { min-height: 420px; }
-  .stap-beeld.is-brief { padding: 40px 44px 28px; }
-}
-.vs-voorbeeld { margin: 0; }
-.vs-voorbeeld figcaption { margin-top: 16px; color: var(--zacht); font-size: 1rem; text-align: center; }
-.vs-brief { width: 88%; padding: 20px 22px 48px; border: 1px solid #d9e7f2; border-radius: 6px; background: #fff; color: #12283c; transform: rotate(-1.2deg); }
-.vs-brief p { margin: 0 0 8px; }
-.vs-brief .vs-datum { font-size: .875rem; color: #3f5367; }
-.vs-brief mark { background: #ffe9a8; color: inherit; padding: 0 3px; border-radius: 3px; white-space: nowrap; }
-.vs-uitleg { position: relative; width: 92%; margin: -34px 0 0 auto; padding: 18px 22px 8px; border-radius: var(--radius); background: var(--vlak); box-shadow: var(--schaduw-hoog); }
-.vs-naam { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-weight: 800; color: var(--merk-donker); }
-.vs-uitleg dl { margin: 0; }
-.vs-uitleg dl > div { padding: 10px 0; }
-.vs-uitleg dl > div + div { border-top: 1px solid var(--lijn); }
-.vs-uitleg dt { font-weight: 700; }
-.vs-uitleg dd { margin: 2px 0 0; color: var(--zacht); }
-.visie .stap-buddy { margin-top: clamp(48px, 7vw, 80px); }
 
 /* De rest: één kolom, één boodschap per blok */
 .raster-thuis .inhoud > * { margin-block: 0; }
@@ -1403,10 +1348,9 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 .raster-thuis .kaarten a::before { left: 6px; top: 14px; }
 @media (min-width: 900px) { .raster-thuis .kaarten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .raster-thuis .thema { border: 0; border-top: 2px solid var(--tekst); border-radius: 0; padding: 16px 0 0; background: none; }
-.raster-thuis .thema-raster { gap: 32px; margin-top: 26px; }
+
 .raster-thuis .thema-datum { margin-left: 0; }
-.anderen-raster { display: grid; gap: 28px; margin-top: 22px; }
-@media (min-width: 701px) { .anderen-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
+
 .ander { display: block; color: var(--tekst); text-decoration: none; }
 .ander .foto-beeld { aspect-ratio: 16 / 9; border-radius: var(--radius); }
 .ander strong { display: block; margin: 14px 0 4px; font-family: var(--font-kop); font-weight: 560; font-size: 1.5rem; line-height: 1.2; }
@@ -1415,13 +1359,6 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 .ander:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .raster-thuis .helder-blok { padding: clamp(20px, 3.4vw, 40px); border: 0; border-radius: var(--radius-l); }
 @media (min-width: 900px) { .raster-thuis .helder-blok .hg-doelen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.missie { display: grid; gap: 28px; align-items: center; }
-.missie p { max-width: 58ch; }
-.missie .uitlegvideo { margin: 0; min-width: 0; }
-@media (min-width: 900px) { .missie { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 64px; } }
-.klopt-lijst { list-style: none; margin: 20px 0 24px; padding: 0; display: grid; gap: 18px 40px; }
-.klopt-lijst strong { display: block; }
-@media (min-width: 800px) { .klopt-lijst { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Lage laptopschermen: de vragen horen meteen in beeld te staan */
 @media (min-width: 900px) and (max-height: 740px) { .hero-thuis { padding-top: 24px; } .tafel { margin-top: 16px; } .tafel img { height: 270px; object-position: center 34%; } }
@@ -1435,10 +1372,10 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 }
 @media (max-width: 700px) {
   .hero-check fieldset:last-child .sc-rij { grid-template-columns: minmax(0, 1fr); }
-  .stap-beeld.is-radar { padding: 20px; }
-  .stap-beeld.is-radar .rd-beeld { width: 230px; }
-  .stap-beeld .rd-naam { font-size: .875rem; padding: 6px 11px 6px 9px; }
-  .stap-beeld.is-foto img { aspect-ratio: 3 / 2; }
+  
+  
+  
+  
   .hero-thuis { padding-top: 18px; }
   .hero-thuis .intro { font-size: 1.125rem; line-height: 1.45; }
   .tafel { margin: 16px -20px 0; }
@@ -1449,8 +1386,8 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 /* ── Telefoon: korter, zonder iets weg te halen ── */
 @media (max-width: 640px) {
   /* Actueel: opzij vegen in plaats van drie schermen onder elkaar */
-  .raster-thuis .thema-raster { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 6px; scroll-padding-inline: 20px; scrollbar-width: none; }
-  .raster-thuis .thema-raster::-webkit-scrollbar { display: none; }
+  
+  
   .raster-thuis .thema { scroll-snap-align: start; }
   .hero { padding-top: 28px; }
   .kaarten a { padding: 14px 16px 14px 68px; }

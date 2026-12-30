@@ -101,6 +101,7 @@ export default {
       pro: [
         ['/hulpverleners/', 'Voor hulpverleners'],
         ['/hulpverleners/#check', 'Toeslagen van je cliënt controleren'],
+        ['/bewindvoerder-toeslagen/', 'Bewindvoerder en toeslagen'],
         ['/voor-organisaties/', 'Voor organisaties'],
         ['/voor-organisaties/kinderopvang/', 'Kinderopvang'],
         ['/widget/', 'Widget voor je website'],
@@ -218,8 +219,8 @@ export default {
     vertrouwenLabel: 'Waarom ToeslagBuddy',
     vertrouwen: (jaar) => ['Gratis', 'Anoniem, zonder DigiD', 'Gegevens blijven op je telefoon', `Gebaseerd op de officiële regels ${jaar}`],
     snelcheck: {
-      kop: 'Snelcheck',
-      sub: 'Zie je kansen in drie vragen',
+      kop: 'Begin met drie vragen',
+      sub: 'Daarna zoekt de ToeslagenRadar verder',
       partner: 'Woon je samen met een partner?',
       inkomen: (p) => (p ? 'Wat verdienen jullie samen per jaar, vóór belasting?' : 'Wat verdien je per jaar, vóór belasting?'),
       klassen: ['Tot € 25.000', '€ 25.000 – € 35.000', '€ 35.000 – € 50.000', 'Meer dan € 50.000'],
@@ -234,6 +235,7 @@ export default {
       urls: { zorgtoeslag: '/zorgtoeslag-berekenen/', huurtoeslag: '/huurtoeslag-berekenen/', kinderbijslag: '/kinderbijslag-berekenen/', kindgebondenBudget: '/kindgebonden-budget-berekenen/', kinderopvangtoeslag: '/kinderopvangtoeslag-berekenen/' },
       verder: 'Reken precies uit hoeveel',
       radarKnop: 'Ga verder in de ToeslagenRadar',
+      radarBegin: 'Start de gratis ToeslagenRadar',
       alleenBedrag: 'Of reken alleen je toeslagen uit',
       voetRadar: 'Een eerste inschatting. De Radar gaat verder met je antwoorden. Daar zie je ook bedragen, hulp bij je energierekening en geld van je gemeente.',
       voetWidget: 'Een eerste inschatting. In de ToeslagenRadar zie je ook bedragen, hulp bij je energierekening en geld van je gemeente.',
