@@ -1,0 +1,1 @@
+{ "versturen": false, "uitleg": "Staat dit op true, dan stuurt agents/post.js op werkdagen nieuwsberichten aan redacties die daar zelf om vragen. Grenzen staan in de database (supabase/migrations/20270102_post.sql)." }

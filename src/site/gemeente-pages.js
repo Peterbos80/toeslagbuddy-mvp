@@ -179,7 +179,7 @@ ${spreiding([[`Het minst, in ${toonNaam(laagste.g)}`, laagste.bedrag], ['Het mid
 <h2 id="tabel">Alle bedragen per gemeente</h2>
 <p>Het bedrag is per jaar. Het teken ± betekent: uitgerekend, want de gemeente noemt een percentage. Een pijltje ↑ betekent: de regel is ouder en het bedrag stijgt elk jaar, dus nu is het waarschijnlijk hoger. Staat jouw gemeente er niet bij? Dan bestaat de toeslag daar wel, maar staat het bedrag niet duidelijk in de regel. Vraag het dan na.</p>
 ${inklap(tabel(['Gemeente', 'Alleen', 'Alleen met kinderen', 'Samen', 'Inkomensgrens', 'Bedrag van'], rijen, `Gelezen op ${BIJGEWERKT}`, 'gem-tabel'), 'nl', `Bekijk de tabel met ${alle.length} gemeenten`)}
-<p>Wil je deze cijfers gebruiken in een artikel of op je eigen website? Dat mag, met een link naar deze pagina. <a href="/data/individuele-inkomenstoeslag.csv" download>Download de tabel voor Excel (CSV)</a>.</p>
+<p>Wil je deze cijfers gebruiken in een artikel of op je eigen website? Dat mag, met een link naar deze pagina. <a href="/data/individuele-inkomenstoeslag.csv" download>Download de tabel voor Excel (CSV)</a>. Journalist? <a href="/pers/">Bekijk de cijfers voor de pers</a>.</p>
 ${bronregel([['Lokale wet- en regelgeving, overheid.nl', 'https://lokaleregelgeving.overheid.nl/'], ['Individuele inkomenstoeslag, Rijksoverheid', IIT], ['Bijstandsnorm', NORM.bron], ['Vermogensgrens', RECHT]])}`,
     faq: [
       ['Hoe hoog is de individuele inkomenstoeslag?', `Dat verschilt per gemeente. Voor iemand die alleen woont ligt het midden op ${euro(midden)} per jaar. Met kinderen of een partner is het bijna altijd meer.`],

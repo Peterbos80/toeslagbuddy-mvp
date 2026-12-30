@@ -9,7 +9,7 @@ import { maakApi } from './supabase-installeren.js';
 
 const ROOT = join(import.meta.dirname, '..');
 // Wat alleen op GitHub werkt, gaat niet mee
-const NIET = ['draai.js', 'controle.js', 'bezoek.js', 'terugdraaien.js', 'verslag.js', 'facebook.js', 'bedrijf.js', 'uitnodiging.js', 'uitnodigingen-tellen.js'];
+const NIET = ['draai.js', 'controle.js', 'bezoek.js', 'terugdraaien.js', 'verslag.js', 'facebook.js', 'bedrijf.js', 'uitnodiging.js', 'uitnodigingen-tellen.js', 'postvak.js', 'post.js', 'nieuwsbericht.js', 'antwoord.js'];
 
 export function bestanden(root = ROOT) {
   const in_ = (map) => readdirSync(join(root, map)).filter((f) => f.endsWith('.js')).sort().map((f) => `${map}/${f}`);

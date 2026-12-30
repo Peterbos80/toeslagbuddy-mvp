@@ -123,6 +123,12 @@ function privacyBody({ config }) {
         'Bepalen voor welke organisaties onze gratis hulpmiddelen nuttig zijn. Grondslag: gerechtvaardigd belang (f)',
         'Supabase (Frankfurt). Bronnen: onder meer het Landelijk Register Kinderopvang en het Register van Overheidsorganisaties',
         'Een jaar na het laatste onderzoek. Wil je niet in deze lijst staan? Mail privacy@toeslagbuddy.nl',
+      ], [
+        'Redacties die op hun website om nieuws of tips vragen',
+        'Naam, website en het redactieadres dat ze daarvoor zelf publiceren, en de berichten die we sturen. Van een antwoord noteren we alleen wat voor soort het is, zoals een vraag of een afmelding. De tekst blijft in ons postvak',
+        'Nieuws over regelingen sturen aan wie daarom vraagt, en antwoorden. Vaste teksten versturen we automatisch. Grondslag: gerechtvaardigd belang (f)',
+        'Google (Gmail, ons postvak voor de pers) en Supabase (Frankfurt)',
+        'In het postvak maximaal 12 maanden. Antwoordt een redactie met ‘stop’, dan onthouden we alleen dat we daar niet meer mogen mailen',
       ]]
       : []),
     [

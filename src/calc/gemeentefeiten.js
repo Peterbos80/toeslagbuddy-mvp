@@ -31,3 +31,10 @@ export const bedragJaar = (f, norm) => (f.s === 'euro' ? f.p || Number(String(f.
 
 /** Is het bedrag nog actueel, of is het sindsdien waarschijnlijk verhoogd? */
 export const isOud = (f, jaar) => f.s === 'euro' && !!f.i && (bedragJaar(f) || 0) < jaar - 1;
+
+/** Bedragen die nu gelden en dus gepubliceerd mogen worden: een recente regel, of een percentage van de norm van nu. Oplopend. */
+export function persFeiten({ gemeenten, norm }, wie = 'alleen') {
+  const jaar = Number(norm.vanaf.slice(0, 4));
+  return Object.entries(gemeenten).filter(([, f]) => f.b && f.n && !isOud(f, jaar) && (f.s !== 'euro' || (bedragJaar(f, norm) || 0) >= jaar - 3))
+    .map(([g, f]) => ({ g, ...bedragVoor(f, wie, norm), jaar: bedragJaar(f, norm), n: f.n })).filter((x) => x.bedrag >= 100).sort((a, b) => a.bedrag - b.bedrag || a.g.localeCompare(b.g, 'nl'));
+}

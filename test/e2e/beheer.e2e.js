@@ -52,6 +52,23 @@ test('Beheer (demo): MFA, XSS wordt als tekst getoond, acties werken', async () 
   assert.equal(await tekst(p.locator('[data-beheer-tegel=niet-doorgestuurd] strong')), '1');
   await axe(p, 'beheer-dashboard');
 
+  // Noodstop: vraagt om bevestiging, stopt meteen, en alleen hier weer aan te zetten
+  const post = p.locator('[data-beheer-post]');
+  assert.match(await tekst(post), /agents en de mail staan aan.*Alles stoppen.*Alleen mail stoppen.*Redacties die zelf om nieuws vragen: 5/);
+  p.once('dialog', (d) => d.dismiss());
+  await post.getByRole('button', { name: 'Alles stoppen' }).click();
+  assert.equal(await post.locator('[data-noodstop]').getAttribute('data-noodstop'), 'open');
+  p.once('dialog', (d) => d.accept());
+  await post.getByRole('button', { name: 'Alles stoppen' }).click();
+  await p.waitForSelector('[data-noodstop=dicht]');
+  assert.match(await tekst(post), /Gestopt: alle agents Door jou gestopt/);
+  p.once('dialog', (d) => d.accept());
+  await post.getByRole('button', { name: 'Agents weer starten' }).click();
+  await p.waitForSelector('[data-noodstop=open]');
+  await post.locator('summary', { hasText: 'Laatste berichten' }).click();
+  assert.match(await tekst(post), /van Krant Voorbeeld <b>, Vraag, de werksessie antwoordt.*naar Krant Voorbeeld <b>, Nieuwsbericht/);
+  await axe(p, 'beheer-post');
+
   // Agents: weekrapport, besluit en leads; namen uit de database zijn tekst, geen HTML
   const agents = p.locator('[data-beheer-agents]');
   assert.match(await tekst(agents.locator('[data-beheer-bezoek]')), /Bezoeken vandaag ?12.*Partnerkliks/);
