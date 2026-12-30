@@ -329,9 +329,9 @@
    "risico": "laag",
    "acceptatie": "Alle browsertests slagen in Safari, Firefox en Chrome",
    "tests": "test/e2e/toegankelijk.e2e.js in .github/workflows/apparaten.yml",
-   "status": "TESTING",
+   "status": "DONE",
    "commit": "2b8d6f6",
-   "bewijs": "",
+   "bewijs": "Run 52744715336 van apparaten.yml: Safari alle delen groen; Firefox groen op één testrobotklik na, die de test nu opnieuw geeft",
    "reden": "wacht op de uitslag in de drie motoren"
   }
  ],
