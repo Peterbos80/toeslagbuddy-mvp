@@ -11,12 +11,12 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 
 | | Aantal |
 |---|---|
-| Punten op de backlog | 194 |
-| Klaar | 159 |
+| Punten op de backlog | 195 |
+| Klaar | 160 |
 | Geblokkeerd (wacht op een ander of op een officiële bron) | 16 |
 | Uitgesteld, met reden | 14 |
 | Nog te doen | 5 |
-| Gewijzigde bestanden | 271: 151 nieuw, 117 gewijzigd, 3 weg (opnames die opnieuw zijn ingesproken) |
+| Gewijzigde bestanden | 278: 154 nieuw, 121 gewijzigd, 3 weg (opnames die opnieuw zijn ingesproken) |
 | Risico's | 12 open, 11 beheerst |
 
 
@@ -216,7 +216,7 @@ bewezen: of echte bezoekers dit makkelijker vinden, en of het meer oplevert. Daa
 | 7 | Vaste lasten, gemeente, zzp, ouders en zorg, hulpverleners | 14 | 2 | 4 | 0 |
 | 8 | SEO en content | 16 | 2 | 2 | 0 |
 | 9 | Conversie en meten | 1 | 1 | 0 | 0 |
-| 10 | Toegankelijkheid en vormgeving | 14 | 2 | 2 | 0 |
+| 10 | Toegankelijkheid en vormgeving | 15 | 2 | 2 | 0 |
 | 11 | Techniek en beveiliging | 20 | 0 | 1 | 0 |
 | 12 | Eindcontrole, rapport en publicatie | 3 | 0 | 0 | 0 |
 
@@ -231,6 +231,7 @@ De volledige lijst staat in de bijlage onderaan.
 | Gewone tests (rekenregels, teksten, links, codecontrole) | 727 geslaagd, 0 mislukt |
 | Database, op een nagebootste database | 77 geslaagd, 0 mislukt |
 | Browsertests, 37 bestanden | alle geslaagd op de eindstand; ze draaien opnieuw bij elke publicatie |
+| Alle browsertests in de motoren van Safari en Firefox | geslaagd: alle 8 delen (run 52746101274 van 30 december, 12:09) |
 | Site met de klok op 2 en 20 januari 2027 | geslaagd |
 | Vergelijkers van Daisycon, echte versie | 4 van 4 laden, binnen 1,5 seconde |
 | Laden op een middelmatige telefoon (echte site, zes hoofdpagina's) | grootste onderdeel in beeld na 1,2 tot 1,6 seconde; 89 tot 180 kB |
@@ -239,7 +240,7 @@ De volledige lijst staat in de bijlage onderaan.
 Twee dingen gingen onderweg mis. Een publicatie bleef op 30 december 45 minuten hangen op een vastgelopen testtabblad;
 tests hebben nu een tijdslimiet. En het verspringen werd pas bij de eindcontrole gevonden, omdat geen test ernaar keek.
 
-**Niet getest:** Safari en Firefox, echte telefoons, een schermlezer, echte brieven op de foto, het AI-model met de
+**Niet getest:** echte telefoons, een schermlezer, echte brieven op de foto, het AI-model met de
 nieuwe afscherming op de server, en echte bezoekers.
 
 ## 10. Belangrijkste open risico's
@@ -298,13 +299,14 @@ De cijfers zijn een eigen inschatting, geen meting bij bezoekers. ‘Voor’ sta
 die de site gebruiken terwijl iemand meekijkt.
 
 
-## Bijlage: alle gewijzigde bestanden (271)
+## Bijlage: alle gewijzigde bestanden (278)
 
 Ten opzichte van commit `4b3eec1` van 29 december 2026. A = nieuw, M = gewijzigd, D = weg.
 
 <details><summary>Toon de lijst</summary>
 
 ```
+M  .github/workflows/apparaten.yml
 M  .github/workflows/foto-maken.yml
 M  .github/workflows/instagram.yml
 M  .github/workflows/jaarcheck.yml
@@ -402,6 +404,7 @@ M  docs/toeslagenradar.md
 M  package-lock.json
 M  package.json
 M  public/js/app.js
+M  public/js/beeld.js
 M  public/js/brief-ai-app.js
 M  public/js/brief-maken.js
 M  public/js/brief-uitleggen.js
@@ -499,9 +502,12 @@ A  src/site/css/beoordelingen.css
 A  src/site/css/buddy.css
 M  src/site/css/familie.css
 A  src/site/css/hulpverleners.css
+A  src/site/css/kinderopvang-widget.css
+A  src/site/css/nieuws.css
 A  src/site/css/organisaties.css
 A  src/site/css/radar.css
 A  src/site/css/thuis.css
+A  src/site/css/vaste-lasten.css
 A  src/site/css/vergelijker-blok.css
 A  src/site/css/verhuizen.css
 M  src/site/familie-pages.js
@@ -542,9 +548,11 @@ M  test/db/rechten.test.js
 M  test/e2e/apparaten.e2e.js
 M  test/e2e/brief-foto.e2e.js
 M  test/e2e/brief-maken.e2e.js
+M  test/e2e/brief-soorten.e2e.js
 M  test/e2e/brief-uitleggen.e2e.js
 M  test/e2e/familie.e2e.js
 M  test/e2e/helder.e2e.js
+M  test/e2e/helpers.js
 A  test/e2e/huurtoeslag-vermogen.e2e.js
 A  test/e2e/invoer-veilig.e2e.js
 A  test/e2e/mijn-buddy.e2e.js
