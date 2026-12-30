@@ -24,6 +24,10 @@ const vervangen = (): Plugin => ({
 // Kleine aanpassingen in de tekst van een bestand. Past er één niet meer, dan stopt de bouw.
 const BEDRAG: [string, string][] = [['notation: "compact",\n', "maximumFractionDigits: 0,\n"], ["minimumSignificantDigits: 3,", ""]];
 const AANPASSEN: Record<string, [string, string][]> = {
+  // Leeg scherm van een nieuw kantoor: het plaatje van Atomic zit niet in onze map
+  "atomic-crm/contacts/ContactEmpty.tsx": [['src="./img/empty.svg"', 'src="/crm/logo.svg" width={72} height={72}']],
+  "atomic-crm/companies/CompanyEmpty.tsx": [['src="./img/empty.svg"', 'src="/crm/logo.svg" width={72} height={72}']],
+  "atomic-crm/deals/DealEmpty.tsx": [['src="./img/empty.svg"', 'src="/crm/logo.svg" width={72} height={72}']],
   "atomic-crm/contacts/ContactInputs.tsx": [
     ['      <TextInput\n        source="linkedin_url"\n        helperText={false}\n        validate={isLinkedinUrl}\n      />\n', ""],
     ['      <BooleanInput source="has_newsletter" helperText={false} />\n', ""],

@@ -20,6 +20,7 @@ Stand 30 december 2026. In de kolom “Gezien bij” staan alleen pakketten waar
 | Klachtenregister | WARDN | ja | Dossier, Klachten |
 | Cliënt kijkt mee of levert gegevens aan | OnView, WARDN, Fineaid (portaal of app met inlog) | een link zonder inlog om vragen in te vullen, en een overzicht in gewone taal | Toeslagen en Stukken |
 | Inloggen in twee stappen en een logboek | WARDN | ja, en versleuteld op het apparaat zelf | Kantoor |
+| Eerdere dag terugzetten na een fout | niet gelezen | ja, 14 dagen, versleuteld. Geen kopie op een andere plek: het kantoor downloadt zelf | Kantoor beheren |
 | Beloning innen | WARDN | nee, vraagt betaaldiensten | – |
 
 ## Waar behoefte aan is, maar wat we nergens vonden

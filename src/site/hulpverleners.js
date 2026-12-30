@@ -167,6 +167,7 @@ ${controle()}
 <li><strong>Rekening en verantwoording.</strong> Kies de bankbestanden van een jaar. Alles wordt opgeteld tot de posten van de rechtbank.</li>
 <li><strong>Stukken.</strong> Een concept voor de rechtbank, een overdracht aan een collega, of een overzicht in gewone taal voor je cliënt.</li>
 <li><strong>Startlijst en klachten.</strong> Bij een nieuwe cliënt staan de eerste stappen klaar. Klachten houd je bij in een register.</li>
+<li><strong>Iets per ongeluk gewist?</strong> Zet zelf een eerdere dag terug, tot 14 dagen.</li>
 </ul>
 <figure class="hv-crm"><a href="/crm/"><img src="/img/crm-dossier.webp" srcset="/img/crm-dossier-klein.webp 720w, /img/crm-dossier.webp 1360w" sizes="(max-width: 1200px) 92vw, 1120px" width="1360" height="850" loading="lazy" alt="Het dossier van een verzonnen cliënt: het budget per maand met een tekort, en daarnaast de huurtoeslag die nog niet is aangevraagd"></a><figcaption>Een dossier in de demo. Deze cliënt komt elke maand geld tekort, maar mist huurtoeslag.</figcaption></figure>
 <h3>Minder overtypen: het werkt met wat je al hebt</h3>

@@ -128,6 +128,19 @@ test('cliënt vult zelf in via een link: het kantoor ziet het en neemt het over,
   await p.getByText('Recht op', { exact: true }).waitFor(); await ctx.close();
 });
 
+test('per ongeluk weggegooid: de eigenaar zet zelf een eerdere dag terug', async () => {
+  const { ctx, p } = await apparaat(); await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'eigenaar@kantoor.nl', 'Verder'); await p.fill('#slot', WW); await klik(p, 'Openen'); await p.getByRole('button', { name: 'Mijn account' }).waitFor();
+  await db.sql('delete from private.crm_kopieen'); // de dag begint: alles staat goed
+  const rij = (await opgeslagen('contacts')).find((r) => r.data); await db.sql(`update public.crm_regels set versie = versie + 1, iv = null, data = null, gewijzigd = clock_timestamp() where soort = 'contacts' and id = $1`, [rij.id]);
+  await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().waitFor({ state: 'detached', timeout: 25000 });
+  await p.getByRole('button', { name: 'Mijn account' }).click(); await p.getByText('Kantoor beheren').click(); await klik(p, 'Bekijk wat er verandert'); const plan = p.locator('[data-terugplan]'); await plan.waitFor();
+  assert.match(await plan.innerText(), /Komt terug: 1 cliënt/); await axe(p, 'terugzetten'); await klik(p, 'Zet terug'); await p.locator('[data-teruggezet]').waitFor();
+  await klik(p, 'Terug naar je cliënten'); await p.getByText('Zonneveld-Smit').first().waitFor(); const nu = (await opgeslagen('contacts')).find((r) => r.id === rij.id); assert.ok(nu.data && nu.versie === rij.versie + 2 && !/Zonneveld/.test(nu.data));
+  // De cliënt verdween terwijl zijn naam nog in beeld stond: dat meldt het CRM in de console, en dat is hier de bedoeling
+  for (let i = fouten.length; i--;) if (fouten[i].includes(`No item with identifier ${rij.id}`)) fouten.splice(i, 1);
+  await ctx.close();
+});
+
 test('gratis maand voorbij: lezen mag, wijzigen niet, en niets lijkt opgeslagen wat dat niet is', async () => {
   await db.sql(`update public.organisaties set proef_eind = now() - interval '1 day' where naam = 'Bewind Voorbeeld'`);
   const voor = (await opgeslagen('contacts'))[0].versie, { ctx, p } = await apparaat();
