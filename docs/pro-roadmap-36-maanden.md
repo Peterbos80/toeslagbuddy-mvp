@@ -30,7 +30,7 @@ Valt er één weg, dan gaat de volgende fase niet open.
 
 | Datum | Mijlpaal | Besluit |
 |---|---|---|
-| 31 januari 2027 | de vier verbeteringen staan live | – |
+| 31 januari 2027 | de vier verbeteringen staan live (gebouwd en getest op 30 december 2026) | – |
 | 31 maart 2027 | 3 kantoren deden een ronde | doorgaan of bijsturen |
 | 30 september 2027 | 3 kantoren leggen een bedrag vast | eigenaar: inschrijven bij de KvK, ja of nee |
 | 30 juni 2028 | 26 betalende kantoren (€ 1.000) | groeien met kantoren of via een pakket |

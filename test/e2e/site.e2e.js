@@ -165,6 +165,43 @@ test('hulpverleners: hele lijst met voorbeeld, filter en export', async () => {
   await ctx.close();
 });
 
+test('hulpverleners: alleen netto bedragen, bewaren, en de volgende keer zien wat er is veranderd', async () => {
+  const ctx = await s.browser.newContext({ acceptDownloads: true, viewport: { width: 390, height: 844 } });
+  const p = await open(ctx, s.basis + '/hulpverleners/', fouten);
+  const verzoeken = []; p.on('request', (r) => verzoeken.push(r.method() + ' ' + r.url()));
+  await p.click('[data-hv=lijst]');
+  const kop = 'Dossiernummer;Leeftijd;Netto inkomen;Huurwoning;Kale huur;Zorgtoeslag;Huurtoeslag;Gemeente;langdurig_laag_inkomen';
+  await p.fill('#pro-invoer', `${kop}\nD-1;45;1300;ja;650;0;0;Enschede;ja\nD-2;61;1390;nee;;140;0;Utrecht;nee`);
+  await p.click('#pro-controleer');
+  await p.getByText('Enschede geeft ongeveer').waitFor();
+  assert.match(await tekst(p.locator('article.client').first()), /D-1.*Minstens € \d+ per maand.*Enschede geeft ongeveer € \d+ per jaar/);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#pro-bewaar')]);
+  assert.match(dl.suggestedFilename(), /^controle-toeslagen-\d{4}-\d{2}-\d{2}\.csv$/);
+  const vorige = await dl.path();
+  // De volgende keer: zorgtoeslag geregeld, en er is een cliënt bij
+  await p.fill('#pro-invoer', `${kop}\nD-1;45;1300;ja;650;140;0;Enschede;ja\nD-2;61;1390;nee;;140;0;Utrecht;nee\nD-3;30;1200;nee;;0;0;;`);
+  await p.click('#pro-controleer');
+  await p.locator('#pro-vorige').waitFor();
+  await p.setInputFiles('#pro-vorige-bestand', { name: dl.suggestedFilename(), mimeType: 'text/csv', buffer: (await import('node:fs')).readFileSync(vorige) });
+  const v = await tekst(p.locator('.hv-verschil'));
+  assert.match(v, /1 opgelost 1 nieuw 2 nog open.*€ 1\.680 per jaar meer/);
+  assert.equal(await p.locator('article.client').count(), 2, 'D-2 is niet veranderd en staat er dus niet bij');
+  assert.match(await tekst(p.locator('article.client').first()), /Opgelost: zorgtoeslag/);
+  await p.uncheck('#pro-anders');
+  await p.uncheck('#pro-filter');
+  assert.equal(await p.locator('article.client').count(), 3);
+  // Het verslag noemt iedereen, ook wie in orde is
+  assert.equal(await p.locator('.hv-verslag tbody tr').count(), 3);
+  assert.equal(await p.locator('.hv-verslag').isVisible(), false, 'alleen bij printen');
+  // Een verkeerd bestand: duidelijke melding, de lijst blijft staan
+  await p.setInputFiles('#pro-vorige-bestand', { name: 'x.csv', mimeType: 'text/csv', buffer: Buffer.from('clientnr;inkomen\nZ-9;1') });
+  assert.match(await tekst(p.locator('[data-hv-verschil]')), /beide lijsten/);
+  assert.equal(await p.locator('.hv-verslag tbody tr').count(), 3);
+  assert.ok(verzoeken.every((r) => r.startsWith(`GET ${s.basis}/`) && !/D-1|1300|Enschede/i.test(r)), 'er gaat niets over een cliënt over de lijn, ook de gemeente niet');
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await ctx.close();
+});
+
 test('hulpverleners: knop bovenaan, Excel-bestand kiezen, en er wordt alleen geteld dát de controle is gebruikt', async () => {
   const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
   const p = await open(ctx, s.basis + '/hulpverleners/', fouten);

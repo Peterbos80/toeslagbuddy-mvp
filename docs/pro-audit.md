@@ -30,6 +30,18 @@ De rekenkern is sterk, snel en getest. Pro is nu een **losse controle zonder geh
 | `docs/pro-accounts.md` en `docs/dpia-model.md` | 5. Technisch problematisch | beschrijven schermen die niet meer bestaan |
 | Trend over alle controles op de server | 6. Commercieel niet relevant | telt alleen bandbreedtes; geen gebruiker vroeg erom |
 
+## Verbeterd na deze audit (30 december 2026)
+
+| Punt | Nu | Bewijs |
+|---|---|---|
+| Lijst zonder bruto inkomen | netto per maand is genoeg. We rekenen met het laagste en hoogste bruto inkomen dat erbij kan horen, en noemen alleen zeker wat bij beide klopt | `src/calc/nettobruto.js`, `test/pro-ronde.test.js` |
+| Maandbedragen in de kolom inkomen | worden tegengehouden met uitleg; eerder leek dan iedereen recht te hebben op het hoogste bedrag | zelfde test |
+| Geen vergelijking met de vorige keer | bewaren en vergelijken: opgelost, nieuw, nog open, en hoeveel geld er is geregeld | zelfde test en `test/e2e/site.e2e.js` |
+| Gemeentebedragen niet gebruikt | de individuele inkomenstoeslag van 229 gemeenten staat bij de cliënt, met link naar de regel | zelfde test |
+| Geen verslag van de hele lijst | verslag met alle cliënten, ook wie in orde is | zelfde test |
+
+Er gaat nog steeds niets over een cliënt over de lijn; de browsertest controleert dat op cliëntnummer, bedrag en gemeente.
+
 ## Hypotheses
 
 - Kantoren haken af omdat ze het bruto inkomen niet in één lijst hebben. Niet gemeten; wel logisch uit de velden van OnView en WARDN.

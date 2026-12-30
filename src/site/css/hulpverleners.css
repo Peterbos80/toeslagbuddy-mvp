@@ -7,6 +7,16 @@
 .hv-uit { margin-top: auto !important; padding: 10px 12px; border-radius: var(--radius-s); background: var(--hv-licht); }
 .hv-uit .hv-label { display: block; font-size: .875rem; font-weight: 650; color: var(--hv); }
 .hv-uit strong { font-family: var(--font-kop); font-size: 1.5rem; font-weight: 560; color: var(--hv); }
+.hv-verschil, .hv-ronde { margin: 0 0 18px; padding: 18px 20px; border-radius: var(--radius); background: var(--vlak-2); }
+.hv-verschil h4, .hv-ronde h4 { margin: 0 0 8px; }
+.hv-verschil h4:focus { outline: none; }
+.hv-verschil ul { display: flex; flex-wrap: wrap; gap: 6px 28px; list-style: none; padding: 0; margin: 0 0 6px; }
+.hv-verschil li { margin: 0; }
+.hv-verschil li strong { font-family: var(--font-kop); font-size: 1.75rem; font-weight: 560; margin-right: 4px; }
+.hv-verschil p, .hv-ronde p { margin: 0 0 10px; }
+.hv-ronde .pro-knoppen, .hv-verschil p:last-child { margin-bottom: 0; }
+.hv-sinds { margin: 10px 0 4px; color: var(--zacht); }
+.hv-verslag { display: none; }
 .hv-doen { display: flex; gap: 6px; align-items: center; font-weight: 650; font-size: 1rem; }
 .hv-mist { --hv: var(--goud-tekst); --hv-licht: var(--goud-licht); }
 .hv-terug, .hv-beide { --hv: var(--rood); --hv-licht: var(--rood-licht); }
@@ -44,7 +54,7 @@
 .hv-momenten li { margin: 0; padding: 14px 16px; border-radius: var(--radius-s); background: var(--vlak-2); }
 .hv-momenten strong, .hv-momenten span { display: block; }
 .hv-momenten span { font-size: 1rem; color: var(--zacht); }
-@media print { [data-print='client'] .inhoud > :not(#hv-uitkomst), [data-print='lijst'] .inhoud > :not(#pro-uitkomst), .hv-dossier textarea { display: none !important; } .hv-print { display: block; white-space: pre-wrap; font: inherit; } }
+@media print { [data-print] .hulp { display: none; } [data-print='client'] .inhoud > :not(#hv-uitkomst), [data-print='lijst'] .inhoud > :not(#pro-uitkomst), [data-print='verslag'] .inhoud > :not(#pro-uitkomst), [data-print='verslag'] #pro-uitkomst > :not(.hv-verslag), .hv-dossier textarea { display: none !important; } [data-print='verslag'] .hv-verslag { display: block; } .hv-verslag table { width: 100%; border-collapse: collapse; } .hv-verslag th, .hv-verslag td { padding: 5px 6px; border-bottom: 1px solid #999; text-align: left; vertical-align: top; } .hv-verslag tr { break-inside: avoid; } .hv-verslag tbody th { white-space: nowrap; } .hv-print { display: block; white-space: pre-wrap; font: inherit; } }
 
 /* Op de telefoon staat de controle een paar schermen lager: laat hier de knop wel zien */
 @media (max-width: 899px) { .foto-breed .knop { display: inline-block; margin-top: 10px; } }
