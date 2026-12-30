@@ -655,6 +655,7 @@ aside.zij .blok-omlaag p { margin: 0 0 12px; }
 .mb-eerst { margin: 14px 0 6px; padding: 18px 20px; border-radius: var(--radius); background: var(--st-licht); border: 1px solid var(--st); }
 .mb-start { display: grid; gap: 14px; }
 .mb-start .mb-eerst { display: flex; gap: 16px; margin: 0; }
+.mb-start .mb-eerst > div:last-child { min-width: 0; overflow-wrap: anywhere; } /* lange woorden op een heel smal scherm */
 .mb-zo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
 .mb-zo a { display: flex; align-items: center; gap: 10px; height: 100%; padding: 10px 12px; border-radius: var(--radius-s); background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); font-weight: 600; text-decoration: none; line-height: 1.3; }
 .mb-later > summary { cursor: pointer; font-weight: 700; min-height: 44px; margin-top: 14px; display: flex; align-items: center; color: var(--merk); }

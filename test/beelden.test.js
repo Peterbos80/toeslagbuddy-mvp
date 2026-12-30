@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { BEELDEN, MATEN, beeldBlok, beeldHtml, beeldSchema, beeldVoorPagina, bestandVan } from '../src/site/beelden.js';
-import { FOTOS, fotoKop, fotoOg, fotoRij, fotoSchema } from '../src/site/fotos.js';
+import { FOTOS, fotoKop, fotoOg, fotoSchema } from '../src/site/fotos.js';
 import { uitsnede, VORMEN, VORMEN_BREED } from '../scripts/foto-ophalen.js';
 import { verouderd } from '../scripts/beelden.js';
 import { beeldScore, zwakBeeld } from '../agents/taken/vindbaar.js';

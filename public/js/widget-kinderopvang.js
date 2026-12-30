@@ -48,7 +48,7 @@ form.addEventListener('submit', (e) => {
   }
   if (meldFouten(form, uit, fouten)) return;
   const r = kinderopvangtoeslag({ inkomen, kinderen: lijst, jaar: JAAR });
-  const d = r.details || r, boven = [...new Set(lijst.filter((k) => k.uurprijs > P.maxUurprijs[k.soort]).map((k) => k.soort))];
+  const boven = [...new Set(lijst.filter((k) => k.uurprijs > P.maxUurprijs[k.soort]).map((k) => k.soort))];
   const urenOver = lijst.some((k) => k.uren > P.maxUrenPerMaand);
   const totaal = lijst.reduce((s, k) => s + k.uren * k.uurprijs, 0), toeslag = r.perMaand || 0;
   uit.innerHTML = `<div class="ko-uitkomst"><h2 tabindex="-1" data-kop>Je betaalt zelf ongeveer <strong>${eur(totaal - toeslag)}</strong> per maand</h2>

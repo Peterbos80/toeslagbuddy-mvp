@@ -112,7 +112,7 @@ export function prijsKalender(r, maand) {
   const grens = (q) => prijzen[Math.min(prijzen.length - 1, Math.floor(q * prijzen.length))];
   const grenzen = prijzen.length ? [grens(0.2), grens(0.4), grens(0.6), grens(0.8)] : [];
   for (const d of dagen) d.niveau = d.prijs === null ? null : grenzen.filter((g) => d.prijs > g).length;
-  return { maand, dagen, laagste: prijzen[0] ?? null, hoogste: prijzen.at(-1) ?? null, aantal: prijzen.length };
+  return { maand, dagen, laagste: prijzen[0] ?? null, hoogste: prijzen[prijzen.length - 1] ?? null, aantal: prijzen.length };
 }
 
 // Goedkoopste vertrekdagen; bij gelijke prijs de vroegste datum

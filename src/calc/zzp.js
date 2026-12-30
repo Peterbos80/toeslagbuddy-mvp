@@ -88,3 +88,18 @@ export function herinneringIcs(url, start = new Date()) {
     'END:VCALENDAR',
   ].join('\r\n');
 }
+
+/** Bewaarde checks (localStorage of een ingelezen bestand) terugbrengen tot wat de
+    pagina zelf bewaart: een geldige datum en alleen getallen. Al het andere valt weg,
+    zodat tekst uit een bestand nooit op de pagina komt. */
+export function schoneChecks(lijst) {
+  const getal = (v) => (['number', 'string'].includes(typeof v) && Number.isFinite(Number(v)) ? Number(v) : 0);
+  return (Array.isArray(lijst) ? lijst : [])
+    .filter((x) => x && typeof x.datum === 'string' && !Number.isNaN(Date.parse(x.datum)))
+    .slice(-500)
+    .map((x) => ({
+      datum: new Date(x.datum).toISOString(),
+      maand: Math.min(12, Math.max(1, Math.round(getal(x.maand)) || 1)),
+      winstTotNu: getal(x.winstTotNu), verwachtInkomen: getal(x.verwachtInkomen), opgegeven: getal(x.opgegeven), verschil: getal(x.verschil),
+    }));
+}

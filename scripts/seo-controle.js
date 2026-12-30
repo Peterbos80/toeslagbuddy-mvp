@@ -3,7 +3,7 @@
 //   node scripts/seo-controle.js --schrijf       schrijft ook docs/optimalisatie/seo-controle.md
 //   node scripts/seo-controle.js --extern=bestand.json  neemt de uitkomst van scripts/seo-extern.js mee in de tabel
 // test/seo-regels.test.js draait dezelfde regels bij elke publicatie.
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SITE = 'https://www.toeslagbuddy.nl';

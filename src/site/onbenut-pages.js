@@ -33,7 +33,6 @@ const radarBlok = (kop, tekst) => `<section class="helder-blok">
 const NU = new Date().getFullYear();
 const T = ONBENUT.toeslagen;
 const totaal = T.reduce((s, t) => s + t.miljoen, 0);
-const mensen = T.reduce((s, t) => s + t.mist, 0);
 const gemiddeld = (t) => Math.round((t.miljoen * 1e6) / t.mist / 10) * 10;
 const [ZT, HT] = T;
 

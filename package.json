@@ -8,18 +8,19 @@
     "build": "node build.js",
     "test": "TB_ZONDER_SUPABASE=1 node --test test/*.test.js test/db/*.test.js",
     "build:test": "TB_ZONDER_SUPABASE=1 node build.js",
+    "lint": "node scripts/lint.js",
     "serve": "node serve.js",
     "dev": "node build.js && node serve.js",
     "social": "node social/render.js",
     "post": "node social/post.js",
     "test:e2e": "TB_ZONDER_SUPABASE=1 node --test --test-concurrency=1 test/e2e/*.e2e.js",
-    "check": "node build.js && node scripts/og-paginas.js && node --test test/*.test.js test/db/*.test.js && node --test --test-concurrency=1 test/e2e/*.e2e.js"
+    "check": "node scripts/lint.js && node build.js && node scripts/og-paginas.js && node --test test/*.test.js test/db/*.test.js && node --test --test-concurrency=1 test/e2e/*.e2e.js"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite": "^0.6.4",
     "@tesseract.js-data/nld": "1.0.0",
     "axe-core": "^4.14.1",
     "playwright": "^1.66.1",

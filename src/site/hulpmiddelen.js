@@ -6,7 +6,7 @@
 // voor wie JavaScript uit heeft); het script voegt de keuzehulp toe.
 import { BRON as BB_BRON, DOELEN } from '../calc/briefbuddy.js';
 import { inklap } from './inkomensschuif.js';
-import { aiUitleg, metAi, metFotoLezer } from './briefbuddy-blok.js';
+import { aiUitleg, metFotoLezer } from './briefbuddy-blok.js';
 import { partnerBlok, icoon, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
 import { BRIEVEN, RENTE, MAX_MAANDEN } from '../calc/terugbetalen.js';
