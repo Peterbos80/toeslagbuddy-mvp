@@ -7,10 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { Contact } from "@/components/atomic-crm/types";
-import { actieSoort, alsActie, controleer, JAAR, notitie, samenvatting, VELDEN, wat, type Situatie } from "./controle";
+import { actieSoort, alsActie, controleer, JAAR, notitie, samenvatting, VELDEN } from "./controle";
+import type { Client } from "./dossier";
+import { Invulverzoek } from "./Verzoek";
 
-export type Client = Contact & { toeslag?: Situatie };
+export type { Client };
+
 const euro = (n: number) => `€ ${Math.round(n).toLocaleString("nl-NL")}`;
 const KLEUR: Record<string, string> = { mist: "bg-[#fff5d9] text-[#6f4e00]", klopt: "bg-[#ddf5ea] text-[#075a45]", risico: "bg-[#fde8e6] text-[#8c1c13]" };
 const TOESLAGEN = [["zorgtoeslag", "Zorgtoeslag"], ["huurtoeslag", "Huurtoeslag"], ["kindgebondenBudget", "Kindgebonden budget"]] as const;
@@ -28,7 +30,7 @@ export const Toeslagen = () => {
   const opslaan = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const toeslag = Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, String(v).trim()]));
-    bewaar("contacts", { id: c.id, data: { ...c, toeslag }, previousData: c }, { onSuccess: () => { setOpen(false); meld("Opgeslagen. De controle is opnieuw gedaan.", { type: "success" }); }, onError: fout });
+    bewaar("contacts", { id: c.id, data: { toeslag, company_id: c.company_id }, previousData: c }, { onSuccess: () => { setOpen(false); meld("Opgeslagen. De controle is opnieuw gedaan.", { type: "success" }); }, onError: fout });
   };
   const o = u && samenvatting(u);
   const actie = (s: NonNullable<typeof u>["signalen"][number]) => maak("deals", { data: alsActie(s, c, dienst?.[0]?.id) },
@@ -41,6 +43,7 @@ export const Toeslagen = () => {
     <Card className="mb-6 py-4" data-toeslagen={o?.soort || "leeg"}>
       <CardContent className="px-4 space-y-4 text-sm">
         <h2 className="text-lg font-semibold">Toeslagen {JAAR}</h2>
+        {c.verzoek ? <Invulverzoek c={c} /> : null}
         {!u || !o ? <p>Vul de leeftijd en het inkomen in. Dan zie je direct op welke toeslagen deze cliënt recht heeft.</p> : (
           <>
             <div className={`rounded-xl p-3 ${KLEUR[o.soort] || "bg-[#e3f1fd] text-[#12283c]"}`}><p className="font-semibold">{o.kop}</p><p>{o.tekst}</p></div>
@@ -60,6 +63,7 @@ export const Toeslagen = () => {
         <div className="flex flex-wrap gap-2">
           <Button type="button" size="sm" className="cursor-pointer" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Sluiten" : u ? "Gegevens aanpassen" : "Gegevens invullen"}</Button>
           {u ? <Button type="button" size="sm" variant="outline" className="cursor-pointer" onClick={schrijf}>Zet in het dossier</Button> : null}
+          {c.verzoek ? null : <Invulverzoek c={c} />}
         </div>
         {open ? (
           <form onSubmit={opslaan} className="space-y-3 border-t pt-4">

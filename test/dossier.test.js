@@ -1,7 +1,7 @@
 // Dossier van een cliënt: budget, schulden, termijnen, bankafschriften en stukken (src/calc/dossier.js, afschrift.js, stukken.js)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { budget, budgetSignalen, dagenTot, INKOMSTEN, isDatum, nuDoen, plusMaanden, schuldTotaal, teLaat, termijnen, toestemming, UITGAVEN, vulAan } from '../src/calc/dossier.js';
+import { budget, budgetSignalen, dagenTot, INKOMSTEN, isDatum, klachtenlijst, nuDoen, plusMaanden, schuldTotaal, startlijst, teLaat, termijnen, toestemming, UITGAVEN, vulAan } from '../src/calc/dossier.js';
 import { bedragCent, datumVan, leesAfschrift, postVan, sleutelVan, verantwoording, voegSamen } from '../src/calc/afschrift.js';
 import { brief, BRIEVEN, stuk, STUKKEN } from '../src/calc/stukken.js';
 import { checkClient } from '../src/calc/pro.js';
@@ -33,6 +33,14 @@ test('termijnen: vier maanden voor de boedelbeschrijving, ook aan het eind van d
   assert.ok(termijnen({ start: '2022-06-01' }, nu).some((x) => x.id === 'evaluatie-2027' && x.datum === '2027-06-01'));
   assert.deepEqual(termijnen({ start: '2027-01-15', maatregel: 'schuldhulp' }, nu), []); assert.deepEqual(termijnen({}, nu), []);
   const e = termijnen({ start: '2024-03-01', einde: '2027-03-31' }, nu); assert.equal(e.find((x) => x.id === 'eind').datum, '2027-05-31'); assert.ok(!e.some((x) => x.id === 'rv-2027'));
+});
+test('startlijst: bij bewind met schulden meer stappen, en alle stappen hebben een termijn', () => {
+  const a = startlijst({ maatregel: 'bewind', schulden: [{ status: 'nieuw' }] }), b = startlijst({ maatregel: 'bewind' }), c = startlijst({ maatregel: 'schuldhulp' });
+  assert.equal(a.length, b.length + 1); assert.ok(c.length < b.length); assert.ok([...a, ...c].every(([t, n]) => t.length > 8 && n >= 0 && n <= 30)); assert.doesNotMatch(JSON.stringify(c), /bewindregister|Kadaster/);
+});
+test('klachtenregister: alleen het gevraagde jaar, met dossiernummers en zonder namen', () => {
+  const r = klachtenlijst([{ title: 'D-1', first_name: 'Jan', dossier: { klachten: [{ datum: '2027-02-03', wat: 'A' }, { datum: '2026-02-03', wat: 'B' }] } }, { title: 'D-2' }], '2027');
+  assert.match(r.tekst, /Aantal klachten: 1\nNog open: 1/); assert.doesNotMatch(r.tekst, /Jan|Klacht: B/);
 });
 test('toestemming: grens van € 2.000 per doel', () => {
   assert.equal(toestemming({ bedrag: 2000 }).nodig, false); assert.equal(toestemming({ bedrag: 2001 }).van, 'rechter'); assert.equal(toestemming({ bedrag: 2001, wilsbekwaam: true }).van, 'client'); assert.equal(toestemming({ soort: 'huur' }).nodig, true);

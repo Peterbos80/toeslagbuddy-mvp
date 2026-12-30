@@ -1,6 +1,6 @@
 // De toeslagencontrole van /hulpverleners/, op één cliënt. Zelfde rekenmotor, dus dezelfde uitkomst.
 // @ts-expect-error gewone JavaScript uit src/calc
-import { MAX_BYTES, acties, checkClient, dossiernotitie, elfproef, importMeldingen, leesCsvVeilig, oordeel, rijenAlsCsv } from "@calc/pro.js";
+import { MAX_BYTES, acties, checkClient, dossiernotitie, elfproef, csvRijen, importMeldingen, leesCsvVeilig, oordeel, rijenAlsCsv } from "@calc/pro.js";
 
 export const JAAR = 2027;
 export type Situatie = Partial<Record<(typeof VELDEN)[number]["naam"], string>>;
@@ -9,11 +9,13 @@ export const VELDEN = [
   { naam: "leeftijd", vraag: "Leeftijd", soort: "getal" },
   { naam: "partner", vraag: "Heeft een toeslagpartner", soort: "jn" },
   { naam: "inkomen", vraag: "Bruto inkomen per jaar (samen)", soort: "geld" },
+  { naam: "netto_maand", vraag: "Of netto per maand, zonder toeslagen", soort: "geld" },
   { naam: "vermogen", vraag: "Spaargeld op 1 januari (samen)", soort: "geld" },
   { naam: "huurt", vraag: "Huurt een zelfstandige woning", soort: "jn" },
   { naam: "kale_huur", vraag: "Kale huur per maand", soort: "geld" },
   { naam: "personen", vraag: "Personen in huis", soort: "getal" },
   { naam: "volwassenen", vraag: "Volwassenen in huis", soort: "getal" },
+  { naam: "inkomen_medebewoners", vraag: "Inkomen van huisgenoten per jaar", soort: "geld" },
   { naam: "kinderen", vraag: "Leeftijd van de kinderen (6, 9)", soort: "tekst" },
   { naam: "voorschot_zorgtoeslag", vraag: "Krijgt nu zorgtoeslag, per maand", soort: "geld" },
   { naam: "voorschot_huurtoeslag", vraag: "Krijgt nu huurtoeslag, per maand", soort: "geld" },
@@ -31,7 +33,7 @@ export type Uitkomst = {
   risicoPerJaar: number;
 };
 
-export const controleer = (dossier: string, s?: Situatie | null): Uitkomst | null => (s?.leeftijd && s?.inkomen ? checkClient({ clientnr: dossier, ...s }, { jaar: JAAR }) : null);
+export const controleer = (dossier: string, s?: Situatie | null): Uitkomst | null => (s?.leeftijd && (s.inkomen || s.netto_maand) ? checkClient({ clientnr: dossier, ...s }, { jaar: JAAR }) : null);
 export const samenvatting = (u: Uitkomst): { soort: string; kop: string; tekst: string } => oordeel(u);
 export const wat = (u: Uitkomst): { soort: string; doen: string; redenen: string[] }[] => acties(u);
 export const notitie = (dossier: string, s: Situatie, u: Uitkomst): string => dossiernotitie({ clientnr: dossier, ...s }, u);
@@ -45,20 +47,48 @@ export const alsActie = (s: Uitkomst["signalen"][number], c: { id: unknown; comp
   expected_closing_date: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10), created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
 });
 
-export type Ingelezen = { fout: string | null; rijen: Record<string, string>[]; meldingen: string[] };
+export type Kolom = { i: number; kop: string; veld: string; voorbeeld: string };
+export type Ruw = { rijen: string[][]; kop: number; kolommen: Kolom[] };
+export type Ingelezen = { fout: string | null; rijen: Record<string, string>[]; meldingen: string[]; ruw?: Ruw; vraag?: boolean };
+type Kolommen = { DOELEN: [string, string][]; kolommenVan: (r: string[][]) => { kop: number; kolommen: Kolom[] }; vertaal: (r: string[][], kop: number, velden: Record<number, string>, o: object) => string[][] };
+// @ts-expect-error gewone JavaScript van de site
+const haalKolommen = (): Promise<Kolommen> => import("@calc/kolommen.js");
+export const doelen = async () => (await haalKolommen()).DOELEN;
+
 /** Een lijst uit Excel of CSV, op dit apparaat gelezen. Een kolom met burgerservicenummers gaat er meteen uit. */
 export async function leesLijst(bestand: File): Promise<Ingelezen> {
   try {
     if (bestand.size > MAX_BYTES) return { fout: "Dit bestand is groter dan 5 MB. Splits de lijst in kleinere bestanden.", rijen: [], meldingen: [] };
-    let tekst = "";
+    let rijen: string[][];
     if (/\.xlsx$/i.test(bestand.name)) {
       // @ts-expect-error gewone JavaScript van de site
       const { leesXlsx } = await import("@calc/xlsx.js");
-      tekst = rijenAlsCsv(await leesXlsx(await bestand.arrayBuffer()));
-    } else tekst = await bestand.text();
-    const r = leesCsvVeilig(tekst, { namen: true });
-    return { fout: r.fout || (r.rijen.length ? null : "We vinden geen cliënten in dit bestand."), rijen: r.rijen, meldingen: r.fout ? [] : importMeldingen(r) };
+      rijen = await leesXlsx(await bestand.arrayBuffer());
+    } else {
+      const tekst = await bestand.text();
+      if (tekst.startsWith("PK") || tekst.includes("\u0000")) throw new Error("geen tekst");
+      rijen = csvRijen(tekst);
+    }
+    const { kolommenVan } = await haalKolommen(), k = kolommenVan(rijen);
+    if (!k.kolommen.length || rijen.length < 2) return { fout: "We vinden geen cliënten in dit bestand.", rijen: [], meldingen: [] };
+    return zetOm({ rijen, ...k });
   } catch { return { fout: "Dit bestand kunnen we niet lezen. Sla het in Excel op als .xlsx of als CSV en probeer het opnieuw.", rijen: [], meldingen: [] }; }
+}
+/** Van kolommen naar cliënten. Verandert iemand een kolom, dan doen we dit opnieuw. */
+export async function zetOm(ruw: Ruw): Promise<Ingelezen> {
+  const { vertaal } = await haalKolommen(), velden = Object.fromEntries(ruw.kolommen.map((k) => [k.i, k.veld])), heeft = (...v: string[]) => ruw.kolommen.some((k) => v.includes(k.veld));
+  let gemeente = (_pc: string, plaats: string) => plaats;
+  if (heeft("postcode", "woonplaats") && !heeft("gemeente")) {
+    // @ts-expect-error gewone JavaScript van de site
+    const [tabel, L] = await Promise.all([fetch("/js/postcodes.json").then((r) => r.json()), import("@calc/lokaal.js")]);
+    gemeente = (pc, plaats) => L.postcodeGemeente(tabel, pc) || L.vindGemeente(tabel.namen, plaats) || "";
+  }
+  const r = leesCsvVeilig(rijenAlsCsv(vertaal(ruw.rijen, ruw.kop, velden, { gemeente })), { namen: true, ookZonderInkomen: true }), nooit = ruw.kolommen.filter((k) => k.veld === "nooit").map((k) => k.kop), over = ruw.kolommen.filter((k) => !k.veld).map((k) => k.kop), zonder: number = r.zonderInkomen?.length || 0;
+  const meldingen = [
+    ...(nooit.length ? [`Weggelaten, want dit hoort niet in het CRM: ${nooit.join(", ")}.`] : []), ...(over.length ? [`Niet herkend: ${over.join(", ")}.`] : []),
+    ...(zonder ? [`Bij ${zonder === 1 ? "1 cliënt" : `${zonder} cliënten`} ontbreekt het inkomen. Die kunnen het zelf invullen met een link.`] : []), ...importMeldingen({ ...r, verwijderdeKolommen: [], zonderInkomen: [] }),
+  ];
+  return { fout: r.fout || null, rijen: r.rijen, meldingen: r.fout ? [] : meldingen, ruw, vraag: !heeft("clientnr", "naam", "achternaam") || !r.rijen.length };
 }
 
 /** Staat er een burgerservicenummer in? Dan slaan we het niet op. */

@@ -26,7 +26,8 @@ export const Welcome = () => {
       <Card className="py-4 bg-[#ddf5ea] text-[#075a45] border-0">
         <CardContent className="px-4 text-sm space-y-2">
           <p><strong>Demo met verzonnen cliënten.</strong> Probeer alles uit. Vernieuw je de pagina, dan begint alles opnieuw.</p>
-          <p><a className="underline" href="/hulpverleners/#pilot">Hiermee werken met je eigen kantoor? Vraag een voorstel.</a></p>
+          <p>Begin met een cliënt: klik op <strong>Laat … het invullen</strong> en speel zelf de cliënt.</p>
+          <p><a className="underline" href="/crm/kantoor/">Hiermee werken met je eigen kantoor? Begin gratis.</a></p>
           <p><a className="underline" href="./LICENTIE-ATOMIC-CRM.txt">Gebouwd op Atomic CRM (open source)</a></p>
         </CardContent>
       </Card>

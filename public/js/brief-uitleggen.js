@@ -190,17 +190,17 @@ if (app) {
       fotoVak.querySelectorAll('input').forEach((i) => { i.disabled = true; });
       try {
         const { leesFotos } = await import('./brief-foto.js');
-        const { tekst, onscherp } = await leesFotos(bestanden, meld);
+        const { tekst, onscherp, uitFoto } = await leesFotos(bestanden, meld);
         tel(`briefbuddy-foto-${tekst ? 'gelezen' : 'onscherp'}`);
         if (tekst) {
           vak.value = tekst;
-          vanFoto = true;
+          vanFoto = uitFoto;
           form.requestSubmit();
-          meld(onscherp.length ? `Bladzijde ${onscherp.join(' en ')} was niet goed te lezen. ${TIP}` : 'Je foto is gelezen. De tekst staat hieronder.');
-        } else meld(`Deze foto is niet goed te lezen. We hebben niets overgenomen. ${TIP}`);
-      } catch {
+          meld(onscherp.length ? `Bladzijde ${onscherp.join(' en ')} was niet goed te lezen. ${TIP}` : 'Je brief is gelezen. De tekst staat hieronder.');
+        } else meld(`Je brief is niet goed te lezen. We hebben niets overgenomen. ${TIP}`);
+      } catch (f) {
         tel('briefbuddy-foto-fout');
-        meld(`Het lezen van de foto lukt niet op dit apparaat. ${TIP}`);
+        meld(f.uitleg || `Het lezen lukt niet op dit apparaat. ${TIP}`);
       }
       fotoVak.classList.remove('bezig');
       fotoVak.querySelectorAll('input').forEach((i) => { i.disabled = false; i.value = ''; });

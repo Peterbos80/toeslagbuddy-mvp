@@ -111,6 +111,23 @@ test('uitgenodigde collega zonder link: eigen e-mailadres is genoeg', async () =
   await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'tweede@kantoor.nl'); await kop(p, 'Werk mee bij Bewind Voorbeeld'); await axe(p, 'uitgenodigd'); await klik(p, 'Meedoen'); await kop(p, 'Open Bewind Voorbeeld'); await ctx.close();
 });
 
+test('cliënt vult zelf in via een link: het kantoor ziet het en neemt het over, de server leest niets', async () => {
+  const { ctx, p } = await apparaat(); await p.goto(`${s.basis}/crm/kantoor/`); await tot(p, 'eigenaar@kantoor.nl', 'Verder'); await p.fill('#slot', WW); await klik(p, 'Openen'); await p.getByRole('button', { name: 'Mijn account' }).waitFor();
+  await p.evaluate(() => { location.hash = '#/contacts'; }); await p.getByText('Zonneveld-Smit').first().click({ timeout: 8000 }); await p.getByRole('button', { name: 'Laat Anna het invullen' }).click(); await p.locator('[data-verzoek]').waitFor();
+  assert.equal(await p.getByRole('link', { name: 'Vul zelf in als cliënt' }).count(), 0, 'die knop is alleen voor de demo'); const link = decodeURIComponent(await p.getByRole('link', { name: 'Mail', exact: true }).getAttribute('href')).match(/http\S+\/invullen\/#\S+/)[0];
+  // De cliënt, op een eigen telefoon en zonder account
+  const c = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
+  await c.route(/\/invullen\/$/, async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace(/(id="tb-config">)(\{.*?\})(<)/, (_, a1, x, b) => a1 + JSON.stringify({ ...JSON.parse(x), supabaseUrl: s.basis, supabaseAnonKey: 'x' }) + b) }); });
+  await c.route('**/rest/v1/rpc/*', async (r) => { const naam = r.request().url().split('/').pop(); if (naam === 'tel_bezoek') return r.fulfill({ status: 204, body: '' }); const a = Object.fromEntries(Object.entries(r.request().postDataJSON()).map(([k, v]) => [k, v && typeof v === 'object' ? JSON.stringify(v) : v])); try { await r.fulfill({ json: await db.rpc(null, naam, a) }); } catch (e) { await r.fulfill({ status: 400, json: { message: e.message } }); } });
+  const q = await c.newPage(); q.on('pageerror', (e) => fouten.push(e.message)); await q.goto(link); await q.locator('[data-invullen] form').waitFor(); assert.match(await q.locator('.iv-wie').innerText(), /Bewind Voorbeeld/);
+  await q.fill('#iv-leeftijd', '52'); await q.locator('[data-veld=partner] .bh-keuze', { hasText: 'Nee' }).click(); await q.locator('[data-veld=wonen] .bh-keuze', { hasText: 'Ik huur' }).click(); await q.fill('#iv-kale_huur', '590'); await q.fill('#iv-inkomen', '18.500'); await q.fill('#iv-opmerking', 'Bel mij na vijf uur');
+  await q.getByRole('button', { name: 'Verstuur naar mijn hulpverlener' }).click(); await q.getByRole('heading', { name: 'Klaar. Je antwoorden zijn verstuurd' }).waitFor(); await c.close();
+  const rij = JSON.stringify(await db.sql('select * from public.crm_formulieren')); assert.ok(!/Bel mij|18500|590"/.test(rij), 'op de server staat alleen onleesbare tekst');
+  await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); const vak = p.locator('[data-ingevuld]'); await vak.waitFor({ timeout: 25000 }); assert.match(await vak.innerText(), /18500[\s\S]*Bel mij na vijf uur/); await axe(p, 'antwoord binnen');
+  await vak.getByRole('button', { name: 'Neem over' }).click(); await vak.waitFor({ state: 'detached' }); await wacht(async () => (await db.sql('select count(*)::int as n from public.crm_formulieren'))[0].n === 0, 'na overnemen is het van de server gewist');
+  await p.getByText('Recht op', { exact: true }).waitFor(); await ctx.close();
+});
+
 test('gratis maand voorbij: lezen mag, wijzigen niet, en niets lijkt opgeslagen wat dat niet is', async () => {
   await db.sql(`update public.organisaties set proef_eind = now() - interval '1 day' where naam = 'Bewind Voorbeeld'`);
   const voor = (await opgeslagen('contacts'))[0].versie, { ctx, p } = await apparaat();

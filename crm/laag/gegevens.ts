@@ -1,5 +1,6 @@
 // De cliënten van de demo. Allemaal verzonnen; de bedragen komen uit de rekenmotor.
 import { controleer, notitie, samenvatting, type Situatie } from "./controle";
+import type { Dossier } from "./dossier";
 import { defaultConfiguration } from "./instellingen";
 import type { Db } from "@/components/atomic-crm/providers/fakerest/dataGenerator/types";
 
@@ -33,6 +34,17 @@ const MENSEN: [string, string, string, number, Situatie, string][] = [
 ];
 const COLLEGAS = [["Test", "Gebruiker", "test@example.com", true], ["Iris", "Collega", "iris@example.com", false], ["Tom", "Collega", "tom@example.com", false]] as const;
 const DOSSIER = (i: number) => `D-${101 + i}`;
+// Budget, schulden en termijnen: zo zie je in de demo hoe een dossier er na een paar maanden uitziet
+const op = (n: number) => dag(n).slice(0, 10), P = (post: string, bedrag: number, per = "maand") => ({ post, bedrag, per });
+const JAAR_NU = new Date().getFullYear(), EERDER = Object.fromEntries([1, 2].flatMap((n) => [[`rv-${JAAR_NU - n}`, true], [`aangifte-${JAAR_NU - n}`, true]]));
+const VAST = [P("energie", 145), P("water", 14), P("internet", 42.5), P("mobiel", 12), P("zorgverzekering", 158), P("inboedel", 9.5), P("gemeente", 38)];
+const DOSSIERS: Record<number, Dossier> = {
+  0: { maatregel: "bewind", bm: "BM 20001", start: op(-103), leefgelddag: "vrijdag", budget: [P("uitkering", 1480), P("huur", 640), P("leefgeld", 90, "week"), P("bewindvoerder", 133), ...VAST],
+    schulden: [{ wie: "Energiebedrijf Voorbeeld", kenmerk: "E-4410", bedrag: 1285.4, aflossing: 0, status: "bekend" }, { wie: "Webwinkel Voorbeeld", kenmerk: "", bedrag: 0, aflossing: 0, status: "nieuw" }, { wie: "Zorgverzekeraar Voorbeeld", kenmerk: "Z-99", bedrag: 612, aflossing: 25, status: "regeling" }], klaar: { banken: true } },
+  1: { maatregel: "bewind", bm: "BM 20002", start: op(-1795), leefgelddag: "donderdag", budget: [P("salaris", 1920), P("huur", 598), P("leefgeld", 100, "week"), P("sparen", 60), ...VAST], schulden: [], klaar: { banken: true, boedel: true, ...EERDER } },
+  3: { maatregel: "schuldhulp", start: op(-40), budget: [P("salaris", 2110), P("huur", 702), P("leefgeld", 480), P("schulden", 150), P("auto", 95), ...VAST], schulden: [{ wie: "Bank Voorbeeld", kenmerk: "L-7", bedrag: 4300, aflossing: 150, status: "regeling" }] },
+  5: { maatregel: "bewind", bm: "BM 20006", start: op(-20), budget: [], schulden: [{ wie: "Verhuurder Voorbeeld", kenmerk: "H-31", bedrag: 1890, aflossing: 0, status: "gevraagd" }], klaar: { banken: true } },
+};
 
 export default function demoGegevens(): Db {
   const leeg = { linkedin_url: "", website: "", phone_number: "", address: "", zipcode: "", state_abbr: "", revenue: "", tax_identifier: "", country: "Nederland", context_links: [] as string[], nb_contacts: 0, nb_deals: 0, size: 50 as const, sales_id: 0 };
@@ -45,7 +57,7 @@ export default function demoGegevens(): Db {
     const title = DOSSIER(id), toeslag = { ...ruw, gemeente: GEMEENTEN[g] }, u = controleer(title, toeslag)!, o = samenvatting(u), sales_id = id % 3;
     const status = o.soort === "mist" ? "hot" : o.soort === "klopt" ? "in-contract" : "warm";
     contacts.push({ id, first_name, last_name, gender, title, company_id: g, company_name: companies[g].name, email_jsonb: [{ email: `${first_name.toLowerCase()}@example.com`, type: "Home" }], phone_jsonb: [], background, avatar: undefined,
-      first_seen: dag(-150 + id * 7), last_seen: dag(-(id % 9)), has_newsletter: false, status, tags: [id % 2, ...(toeslag.kinderen ? [2] : []), ...(id > 11 ? [3] : [])], sales_id, nb_tasks: 0, linkedin_url: null, toeslag });
+      first_seen: dag(-150 + id * 7), last_seen: dag(-(id % 9)), has_newsletter: false, status, tags: [id % 2, ...(toeslag.kinderen ? [2] : []), ...(id > 11 ? [3] : [])], sales_id, nb_tasks: 0, linkedin_url: null, toeslag, dossier: DOSSIERS[id] });
     companies[g].nb_contacts++;
     contact_notes.push({ id, contact_id: id, date: dag(-(id % 9) - 0.2), sales_id, status, attachments: [], text: id % 4 ? `${o.kop}. ${o.tekst}` : notitie(title, toeslag, u) });
     u.signalen.filter((s) => s.soort === "gemist").forEach((s) => {
