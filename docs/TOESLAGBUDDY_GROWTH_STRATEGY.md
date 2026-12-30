@@ -74,6 +74,6 @@ Er zijn geen nieuwe agents gebouwd.
 
 ## 6. De drie acties met het meeste effect
 
-1. **Sleutel van Supabase vernieuwen.** Zonder cijfers en zonder de nieuwste agents sturen we blind.
+1. **Sleutel van Supabase vernieuwen.** Gedaan op 30 december 2026.
 2. **Tien organisaties bellen voor de pilot.** Script en mail (pas na een ja) liggen klaar in het [plan](TOESLAGBUDDY_B2B_PLAN.md).
 3. **Eén softwareleverancier spreken.** Dat is de enige zakelijke route die het jaardoel met weinig klanten kan halen.

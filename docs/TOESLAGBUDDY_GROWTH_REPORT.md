@@ -144,7 +144,7 @@ Er is geen pagina, functie of afbeelding verdwenen: alle 864 bestanden van de vo
 ## 11. Openstaande risico's
 
 Tien risico's staan in het [register](TOESLAGBUDDY_COMMERCIAL_RISK_REGISTER.md). De grootste: niemand wil betalen, leveranciers bouwen het zelf in, en
-zonder sleutel van Supabase zijn er geen cijfers.
+er is nog geen organisatie die meedoet. De bezoekcijfers komen sinds 30 december 2026 weer binnen.
 
 ## 12. KPI's
 
@@ -172,7 +172,7 @@ Zie het [meetplan](TOESLAGBUDDY_GROWTH_METRICS.md). Nieuw is dat we zien of een 
 
 ## 16. Volgende acties
 
-1. Eigenaar: nieuwe sleutel van Supabase in GitHub.
+1. Gedaan op 30 december 2026: nieuwe sleutel van Supabase; nieuwste versie staat op de server.
 2. Eigenaar: tien kantoren bellen; lijst, script en mail zijn klaar.
 3. Automatisch: na zes weken de startpagina en de pagina voor hulpverleners beoordelen (twee experimenten staan klaar bij de agents).
 4. Bij drie deelnemers die een bedrag noemen: besluit over de KvK.

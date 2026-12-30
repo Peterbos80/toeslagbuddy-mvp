@@ -14,11 +14,11 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | 3 | Propositie hulpverleners | 4 | – | – | – | – | 4 |
 | 4 | Landingspagina en pilot | 4 | – | – | 1 | – | 3 |
 | 5 | ToeslagenRadar | 2 | – | – | – | – | 2 |
-| 6 | BriefBuddy | 2 | – | – | 1 | – | 1 |
+| 6 | BriefBuddy | 2 | – | – | – | – | 2 |
 | 7 | Startpagina en navigatie | 2 | – | – | – | – | 2 |
 | 8 | Partnerlinks en vervolgstappen | 3 | – | – | 1 | 1 | 1 |
 | 9 | Vindbaarheid | 3 | – | – | – | 1 | 2 |
-| 10 | Meten | 4 | – | – | 1 | – | 3 |
+| 10 | Meten | 4 | – | – | – | – | 4 |
 | 11 | Agents | 2 | – | – | – | – | 2 |
 | 12 | Andere verdienmodellen | 2 | – | – | 1 | – | 1 |
 | 13 | Eindcontrole | 4 | – | – | – | – | 4 |
@@ -29,11 +29,9 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | --- | --- | --- | --- | --- |
 | GRO-04 | P1 | Betaald aanbieden | BLOCKED | De eigenaar koos op 30 december: eerst gratis pilots, daarna opnieuw beslissen |
 | GRO-12 | P1 | Organisaties benaderen | BLOCKED | Lijst en script zijn klaar en goedgekeurd; wacht op de telefoontjes van de eigenaar |
-| GRO-16 | P1 | Nieuwste afscherming op de server | BLOCKED | Wacht op een nieuwe toegangssleutel van Supabase |
 | GRO-20 | P1 | Ontbrekende partners | BLOCKED | Wacht op Awin, bol, AdSense en adverteerders bij Daisycon en TradeTracker |
 | GRO-21 | P2 | Verdiensten per partner | DEFERRED | Pas zinvol als er klikken zijn; weer bekijken op 28 maart 2027 |
 | GRO-24 | P3 | Meer pagina’s voor professionals | DEFERRED | Anders ontstaan dunne pagina’s; beslissen op 15 februari 2027 |
-| GRO-28 | P1 | Cijfers en agents op de server | BLOCKED | Wacht op een nieuwe toegangssleutel van Supabase |
 | GRO-32 | P1 | Licentie voor softwareleveranciers | BLOCKED | Wacht op één gesprek door de eigenaar; betaald leveren vraagt een KvK-inschrijving |
 
 ## Alle punten
@@ -282,7 +280,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 
 | Veld | Inhoud |
 | --- | --- |
-| Prioriteit, batch, status | P1, batch 6, BLOCKED |
+| Prioriteit, batch, status | P1, batch 6, DONE |
 | Probleem | De ruimere afscherming van persoonsgegevens draait in de browser, maar nog niet op de server |
 | Oplossing | Installeren zodra de sleutel van Supabase werkt, daarna de proef draaien |
 | Verwachte commerciële waarde | Voorwaarde om BriefBuddy breder aan te bieden |
@@ -292,7 +290,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Risico | laag |
 | Acceptatie | De proef slaagt op de server |
 | Tests | briefbuddy-proef.yml |
-| Reden | Wacht op een nieuwe toegangssleutel van Supabase |
+| Bewijs | Geïnstalleerd op 30 december 2026; proef met het hoofdmodel 15 van 15 |
 
 ### GRO-17 · Startpagina: één belofte, twee ingangen
 
@@ -474,7 +472,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 
 | Veld | Inhoud |
 | --- | --- |
-| Prioriteit, batch, status | P1, batch 10, BLOCKED |
+| Prioriteit, batch, status | P1, batch 10, DONE |
 | Probleem | Nieuwe versie van de agents en de bezoekcijfers per mail liggen stil |
 | Oplossing | Nieuwe sleutel in GitHub zetten; daarna installeren en controleren |
 | Verwachte commerciële waarde | Zonder cijfers geen beslissingen |
@@ -484,7 +482,7 @@ Hoort bij de [groeistrategie](TOESLAGBUDDY_GROWTH_STRATEGY.md). De technische ba
 | Risico | laag |
 | Acceptatie | Installatie en controle zijn groen |
 | Tests | supabase-installeren.yml |
-| Reden | Wacht op een nieuwe toegangssleutel van Supabase |
+| Bewijs | Installatie en rooktest groen op 30 december 2026; bezoekcijfers opgehaald, agents draaien weer |
 
 ### GRO-29 · Concurrenten volgen
 
