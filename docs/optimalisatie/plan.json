@@ -254,8 +254,8 @@
    "risico": "laag",
    "acceptatie": "Vergoeding en voorwaarden staan bij elke vergelijking; teksten kloppen ook op 1 januari",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 9"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-07b",
@@ -269,8 +269,8 @@
    "risico": "laag",
    "acceptatie": "Elke pagina zegt in het eerste scherm wat je eraan hebt",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 9"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-07c",
@@ -284,8 +284,8 @@
    "risico": "laag",
    "acceptatie": "Geen claim zonder werkende functie; volgende stap is duidelijk",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 9"
+   "status": "IN_PROGRESS",
+   "reden": "Loopt nu"
   },
   {
    "id": "PLAN-08",
@@ -301,9 +301,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Regels voor titel, omschrijving, h1, canonical, taal, sitemap en links worden bij elke publicatie getest",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/seo-regels.test.js",
+   "status": "DONE",
+   "bewijs": "docs/optimalisatie/seo-controle.md: 0 bevindingen op 146 pagina’s en 41 doorverwijzingen"
   },
   {
    "id": "PLAN-09",
