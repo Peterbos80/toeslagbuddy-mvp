@@ -28,6 +28,8 @@ export async function start() {
   const soort = { webkit, firefox }[process.env.TB_BROWSER];
   const opties = !soort && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
   const browser = await (soort || chromium).launch(opties);
+  // In een verse Firefox komt de allereerste nagebootste muisklik niet aan (gemeten op 30-12-2026): die geven we hier weg
+  if (soort === firefox) { const p = await browser.newPage(); await p.setContent('<button>x</button>'); await p.click('button'); await p.close(); }
   // Statistieken (GoatCounter) nooit echt laden in tests: geen telling, geen netwerk
   const nieuw = browser.newContext.bind(browser);
   browser.newContext = async (o = {}) => {

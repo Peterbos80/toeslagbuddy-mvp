@@ -7,8 +7,7 @@ let s;
 const fouten = [];
 before(async () => (s = await start()));
 after(async () => { await s.stop(); assert.deepEqual(fouten, [], 'geen JavaScript-fouten'); });
-// Zonder soepel schuiven: in Firefox komt de nagebootste muisklik anders niet aan (de rekenhulp zelf werkt daar)
-const telefoon = () => s.browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+const telefoon = () => s.browser.newContext({ viewport: { width: 390, height: 844 } });
 
 test('incassokosten narekenen: te hoog, goed en leeg', async () => {
   const p = await open(await telefoon(), `${s.basis}/brief-incassobureau/`, fouten);

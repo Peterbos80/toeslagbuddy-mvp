@@ -423,7 +423,7 @@ ${page.zonderZij ? '' : zijbalk(page.slug, S)}
 const cspWidget = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${config.pro.supabaseUrl ? ` ${new URL(config.pro.supabaseUrl).origin}` : ''}; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'`;
 for (const w of [
   { pad: 'snelcheck', titel: 'Toeslagen-snelcheck', canoniek: '/widget/', script: 'snelcheck.js', html: snelcheckHtml('nl').replace('data-snelcheck hidden', 'data-snelcheck data-widget hidden'), noot: 'Je antwoorden blijven op je apparaat.' },
-  { pad: 'kinderopvang', titel: 'Rekenhulp kinderopvangtoeslag', canoniek: '/voor-organisaties/kinderopvang/', script: 'widget-kinderopvang.js', html: kinderopvangWidget, noot: 'Wat je invult, blijft op je apparaat.' },
+  { pad: 'kinderopvang', titel: 'Rekenhulp kinderopvangtoeslag', canoniek: '/voor-organisaties/kinderopvang/', script: 'widget-kinderopvang.js', html: kinderopvangWidget, css: 'kinderopvang-widget', noot: 'Wat je invult, blijft op je apparaat.' },
 ]) {
   mkdirSync(join(DIST, 'widget', w.pad), { recursive: true });
   writeFileSync(join(DIST, 'widget', w.pad, 'index.html'), `<!doctype html>
@@ -435,7 +435,7 @@ for (const w of [
 <meta name="robots" content="noindex">
 <title>${w.titel} | ${config.naam}</title>
 <link rel="canonical" href="${config.url}${w.canoniek}">
-<link rel="stylesheet" href="/css/site.css?v=${versie}">
+<link rel="stylesheet" href="/css/site.css?v=${versie}">${w.css ? `\n<link rel="stylesheet" href="/css/${w.css}.css?v=${versie}">` : ''}
 </head>
 <body class="widget">
 <main id="main">

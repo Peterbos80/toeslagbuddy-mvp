@@ -88,6 +88,7 @@ const buddyTip = (wat) => `<aside class="kruis o-buddy" aria-label="Herinnering"
 export const stappenPaginas = [
   {
     slug: '/besparen/',
+    css: 'vaste-lasten',
     kort: 'Vaste lasten omlaag',
     title: 'Vaste lasten verlagen: zorgverzekering, energie en internet',
     description: 'Verlaag je vaste lasten: wanneer je kunt overstappen van zorgverzekering, energie, internet en mobiel, en waar je op let en wanneer wij iets verdienen.',

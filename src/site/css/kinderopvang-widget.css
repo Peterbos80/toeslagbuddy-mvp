@@ -1,0 +1,11 @@
+/* Alleen voor de widget kinderopvang (/widget/kinderopvang/) */
+.ko-widget { padding: 22px; }
+.ko-widget h1 { margin: 0 0 14px; font-size: clamp(1.4rem, 5vw, 1.8rem); line-height: 1.2; }
+.ko-widget fieldset { margin: 16px 0 0; padding: 14px 16px 16px; border: 1px solid var(--lijn); border-radius: var(--radius); min-width: 0; }
+.ko-widget p { margin: 10px 0 0; }
+.ko-uitkomst { margin-top: 18px; padding: 18px; border-radius: var(--radius); background: var(--merk-licht); }
+.ko-uitkomst h2 { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.3; }
+.ko-uitkomst h2 strong { white-space: nowrap; color: var(--merk-donker); font-size: 1.5rem; }
+.ko-uitkomst dl { margin: 0; }
+.ko-uitkomst dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--lijn-sterk); }
+.ko-uitkomst dd { margin: 0; font-weight: 700; white-space: nowrap; }
