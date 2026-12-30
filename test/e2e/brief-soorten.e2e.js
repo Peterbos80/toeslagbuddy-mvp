@@ -11,9 +11,10 @@ const telefoon = () => s.browser.newContext({ viewport: { width: 390, height: 84
 
 test('incassokosten narekenen: te hoog, goed en leeg', async () => {
   const p = await open(await telefoon(), `${s.basis}/brief-incassobureau/`, fouten);
-  // Eerst helemaal klaar met laden: anders verschuift de knop in Firefox nog tijdens de eerste klik van de test
+  // Zoals een mens: eerst naar de knop scrollen, dan pas klikken. In Firefox schuift de pagina anders nog tijdens de eerste klik
+  const knop = p.getByRole('button', { name: 'Reken na' });
   await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready);
-  const reken = async (a, b) => { await p.fill('#ic-rekening', a); await p.fill('#ic-kosten', b); await p.getByRole('button', { name: 'Reken na' }).click(); return p.locator('[data-incasso-uitkomst]').innerText(); };
+  const reken = async (a, b) => { await p.fill('#ic-rekening', a); await p.fill('#ic-kosten', b); await knop.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await knop.click(); return p.locator('[data-incasso-uitkomst]').innerText(); };
   assert.match(await reken('250', '75'), /hoogstens €\s?40[\s\S]*€\s?35 te veel/);
   assert.match(await reken('250', '40,00'), /Dit bedrag mag/);
   assert.match(await reken('3500', ''), /€\s?475/);
