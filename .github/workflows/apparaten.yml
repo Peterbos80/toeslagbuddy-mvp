@@ -14,6 +14,9 @@ on:
       alleen:
         description: 'Alleen deze browser (leeg = Safari en Firefox)'
         required: false
+      bestand:
+        description: 'Alleen dit testbestand, bijvoorbeeld toegankelijk (leeg = alles)'
+        required: false
 
 permissions:
   contents: read
@@ -31,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: ${{ fromJSON(inputs.alleen && format('["{0}"]', inputs.alleen) || '["webkit","firefox"]') }}
-        deel: [apparaten, 1/3, 2/3, 3/3]
+        deel: ${{ fromJSON(inputs.bestand && '["bestand"]' || '["apparaten","1/3","2/3","3/3"]') }}
     env:
       TB_BROWSER: ${{ matrix.browser }}
       TB_ZONDER_SUPABASE: 1
@@ -48,5 +51,12 @@ jobs:
         if: matrix.deel == 'apparaten'
         run: node --test --test-reporter=tap --test-concurrency=1 --test-timeout=1800000 test/e2e/apparaten.e2e.js
       - name: Alle andere browsertests
-        if: matrix.deel != 'apparaten'
+        if: matrix.deel != 'apparaten' && matrix.deel != 'bestand'
         run: node --test --test-reporter=tap --test-concurrency=2 --test-timeout=1800000 --test-shard=${{ matrix.deel }} $(ls test/e2e/*.e2e.js | grep -v apparaten)
+      - name: Eén testbestand
+        if: matrix.deel == 'bestand'
+        env:
+          BESTAND: ${{ inputs.bestand }}
+        run: |
+          [[ "$BESTAND" =~ ^[a-z0-9-]+$ ]] || { echo "Onbekend bestand"; exit 1; }
+          node --test --test-reporter=tap --test-concurrency=1 --test-timeout=600000 "test/e2e/$BESTAND.e2e.js"

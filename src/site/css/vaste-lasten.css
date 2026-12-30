@@ -1,0 +1,17 @@
+/* Alleen voor /besparen/ en /regelingen-gemeente/: kaarten per onderwerp */
+.vl-raster { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin: 6px 0 24px; }
+@media (min-width: 720px) { .vl-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vl-kaart { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius); background: var(--vlak); border: 1px solid var(--lijn); box-shadow: var(--schaduw); color: var(--tekst); text-decoration: none; transition: border-color .15s var(--ease), transform .2s var(--ease); }
+.vl-kaart:hover { border-color: var(--merk); transform: translateY(-3px); color: var(--tekst); }
+.vl-kaart .o-ico { width: 48px; height: 48px; border-radius: var(--radius-s); background: var(--merk-licht); color: var(--merk-donker); display: grid; place-items: center; }
+.vl-kaart .o-ico svg { width: 26px; height: 26px; }
+.vl-kaart strong { font-family: var(--font-kop); font-size: 1.25rem; font-weight: 560; }
+.vl-kaart > span:not(.o-ico):not(.vl-wanneer) { color: var(--zacht); }
+.vl-wanneer { margin-top: auto; display: inline-flex; gap: 6px; align-items: center; font-size: .875rem; font-weight: 700; color: var(--goud-tekst); }
+.vl-kaart.plat:hover { transform: none; border-color: var(--lijn); }
+@media (max-width: 640px) {
+  .vl-kaart { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 16px; }
+  .vl-kaart .o-ico { grid-row: 1 / span 3; width: 44px; height: 44px; }
+  .vl-kaart > :not(.o-ico) { grid-column: 2; }
+  .vl-wanneer { margin-top: 6px; }
+}

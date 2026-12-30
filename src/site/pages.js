@@ -1077,6 +1077,7 @@ ${alleCheckLink}`,
 
   {
     slug: '/nieuws/',
+    css: 'nieuws',
     kort: 'Nieuws',
     title: 'Nieuws over toeslagen, energie en geld: wat betekent het?',
     description: 'Elke dag het nieuws over toeslagen, energie en regelingen, met bij elk onderwerp de vraag die telt: geldt dit voor mij, en wat moet ik nu doen?',

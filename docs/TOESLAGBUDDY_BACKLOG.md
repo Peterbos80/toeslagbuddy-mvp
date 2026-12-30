@@ -10,9 +10,9 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 |---|---|---|---|---|---|---|---|
 | P0 | 23 | 0 | 0 | 0 | 0 | 0 | 23 |
 | P1 | 114 | 0 | 0 | 0 | 7 | 0 | 107 |
-| P2 | 47 | 0 | 0 | 4 | 8 | 6 | 29 |
+| P2 | 48 | 0 | 0 | 4 | 8 | 6 | 30 |
 | P3 | 10 | 0 | 0 | 1 | 1 | 8 | 0 |
-| **Totaal** | 194 | 0 | 0 | 5 | 16 | 14 | 159 |
+| **Totaal** | 195 | 0 | 0 | 5 | 16 | 14 | 160 |
 
 ## Waar elk hoofdstuk van de opdracht is gepland
 
@@ -297,6 +297,7 @@ Deze lijst is leidend. Oudere besluiten en geschiedenis staan in [backlog.md](ba
 | TOE-08 | P2 | Hele site | De code vroeg op vier plekken om vloeiend scrollen, ook als iemand minder beweging had ingesteld. | De code volgt nu de stijl van de pagina, en die staat uit bij minder beweging. | public/js/app.js, public/js/helder.js, public/js/gids-ui.js, public/js/familie-rekenhulp.js, src/site/ontwerp.css | – | laag | Geen vloeiend scrollen bij prefers-reduced-motion. | test/e2e/toegankelijk.e2e.js: minder beweging | DONE | 46887e9 |
 | TOE-11 | P2 | Koppen | Bij de uitslag van een rekenhulp, bij Brief maken en in de uitleg per regeling van de Radar sloeg de kopvolgorde een niveau over. | Een kop voor de schermlezer boven de rekenhulp en de briefmaker; in de Radar h4 in plaats van h5. | build.js, src/site/hulpmiddelen.js, public/js/radar-app.js, src/site/css/radar.css | – | laag | axe meldt geen fout in de kopvolgorde in deze drie uitslagen. | test/e2e/toegankelijk.e2e.js: koppen lopen door | DONE | 09ac914 |
 | TOE-12 | P2 | Gewicht | /brief-uitleggen/ en /en/ gingen door de extra stijl 1 kB over hun grens. | Stijl die alleen op /hulpverleners/ en /verhuizen-checklist/ nodig is, staat nu in een eigen bestand. | src/site/css/hulpverleners.css, src/site/css/verhuizen.css, src/site/ontwerp.css | – | laag | Alle pagina's binnen hun budget. | test/e2e/gewicht.e2e.js, site.e2e.js, verhuizen.e2e.js | DONE | 46887e9 |
+| TOE-18 | P2 | Toetsenbord in Firefox | In Firefox raakte je de plek kwijt als de vergelijker openging: de focus viel terug naar het begin van de pagina. Gevonden in de wekelijkse test op 30 december. | De focus gaat terug naar het venster zodra de inhoud er is, tenzij je al verder bent. | public/js/vergelijker.js, test/e2e/toegankelijk.e2e.js | – | laag | Alle browsertests slagen in Safari, Firefox en Chrome | test/e2e/toegankelijk.e2e.js in .github/workflows/apparaten.yml | DONE | 2b8d6f6 |
 
 ## Batch 11: Techniek en beveiliging
 

@@ -11,11 +11,16 @@ const telefoon = () => s.browser.newContext({ viewport: { width: 390, height: 84
 
 test('incassokosten narekenen: te hoog, goed en leeg', async () => {
   const p = await open(await telefoon(), `${s.basis}/brief-incassobureau/`, fouten);
-  const reken = async (a, b) => { await p.fill('#ic-rekening', a); await p.fill('#ic-kosten', b); await p.getByRole('button', { name: 'Reken na' }).click(); return p.locator('[data-incasso-uitkomst]').innerText(); };
-  assert.match(await reken('250', '75'), /hoogstens €\s?40[\s\S]*€\s?35 te veel/);
-  assert.match(await reken('250', '40,00'), /Dit bedrag mag/);
-  assert.match(await reken('3500', ''), /€\s?475/);
-  assert.match(await reken('', ''), /Vul het bedrag/);
+  // Firefox verwerkt een klik iets later dan de testrobot leest: wacht op het antwoord, hoogstens 3 seconden
+  const reken = async (a, b, verwacht) => {
+    await p.fill('#ic-rekening', a); await p.fill('#ic-kosten', b); await p.getByRole('button', { name: 'Reken na' }).click();
+    await p.waitForFunction((re) => new RegExp(re).test(document.querySelector('[data-incasso-uitkomst]').innerText), verwacht.source, { timeout: 3000 }).catch(() => {});
+    assert.match(await p.locator('[data-incasso-uitkomst]').innerText(), verwacht);
+  };
+  await reken('250', '75', /hoogstens €\s?40[\s\S]*€\s?35 te veel/);
+  await reken('250', '40,00', /Dit bedrag mag/);
+  await reken('3500', '', /€\s?475/);
+  await reken('', '', /Vul het bedrag/);
   await p.context().close();
 });
 

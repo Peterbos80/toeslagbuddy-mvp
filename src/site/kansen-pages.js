@@ -85,6 +85,7 @@ ${welkeCheck('kansen')}
   },
   {
     slug: '/regelingen-gemeente/',
+    css: 'vaste-lasten',
     kort: 'Hulp van je gemeente',
     title: 'Regelingen van je gemeente: zoek hulp op postcode',
     description: 'Vul je postcode in en zie de regelingen van jouw gemeente: isolatiesubsidie, inkomenstoeslag, bijzondere bijstand, stadspas en kwijtschelding.',

@@ -43,7 +43,11 @@ const open = (blok, { focus = true } = {}) => {
     if (e.data?.soort !== 'vergelijker-hoogte') return;
     f.style.height = `${Math.min(9000, Math.max(420, Number(e.data.hoogte) || 0))}px`;
   });
-  if (focus) f.focus();
+  if (focus) {
+    f.focus();
+    // Firefox laat de focus los zodra de inhoud van het venster er is; zet hem terug, tenzij je al verder bent
+    f.addEventListener('load', () => { if (!document.activeElement || document.activeElement === document.body) f.focus(); });
+  }
   tel(`vergelijker-${blok.dataset.vergelijker}`, 'Vergelijker geopend');
 };
 
