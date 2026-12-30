@@ -71,14 +71,14 @@ test('alleen info@, privacy@ en security@toeslagbuddy.nl staan in de site', { sk
   const gevonden = [];
   for (const f of tekst) {
     for (const [adres] of lees(f).matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g)) {
-      // Voorbeeldadressen in de demo (voorbeeld.nl, example.*) zijn geen echte adressen
-      if (!toegestaan.has(adres.toLowerCase()) && !/@(voorbeeld\.nl|example\.(nl|com|org))$/i.test(adres)) gevonden.push(`${pad(f)}: ${adres}`);
+      // 'archived_at@not.is' is een zoekfilter in het CRM. Voorbeeldadressen in de demo (voorbeeld.nl, example.*) zijn geen echte adressen
+      if (!toegestaan.has(adres.toLowerCase()) && !/@(voorbeeld\.nl|example\.(nl|com|org))$/i.test(adres) && adres !== 'archived_at@not.is') gevonden.push(`${pad(f)}: ${adres}`);
     }
   }
   assert.deepEqual(gevonden, []);
   // En de footer toont info@ op elke pagina
-  // (behalve de widgets en de vergelijker: losse vensters voor in een iframe, zonder kop en voet)
-  for (const f of html.filter((x) => !/^\/(widget\/[^/]+|vergelijker)\//.test(pad(x)))) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
+  // (behalve de widgets, de vergelijker en het CRM: losse vensters zonder kop en voet)
+  for (const f of html.filter((x) => !/^\/(widget\/[^/]+|vergelijker|crm)\//.test(pad(x)))) assert.match(lees(f), /<p class="bedrijf">[\s\S]*mailto:info@toeslagbuddy\.nl/, pad(f));
 });
 
 test('geen geheime Supabase-sleutel (service_role) in de site', { skip }, () => {

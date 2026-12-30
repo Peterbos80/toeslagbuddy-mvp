@@ -152,6 +152,17 @@ ${controle()}
 <li><strong>Bewaar de controle</strong> bij je dossiers. Kies dat bestand de volgende keer, dan zie je meteen wat is opgelost, wat nieuw is en wat nog open staat.</li>
 </ol>
 
+<h2 id="crm">Met je hele kantoor: het CRM</h2>
+<p>Werk je met collega’s? In het CRM van ToeslagBuddy staat per cliënt welke toeslag mist, wat je hebt aangevraagd en wat er nog moet gebeuren.</p>
+<figure class="hv-crm"><a href="/crm/"><img src="/img/crm.webp" srcset="/img/crm-klein.webp 720w, /img/crm.webp 1360w" sizes="(max-width: 1200px) 92vw, 1120px" width="1360" height="850" loading="lazy" alt="Het overzicht van het CRM: hoeveel toeslag er ontbreekt, bij welke cliënten, en de taken van deze week"></a><figcaption>Het overzicht in de demo. De cliënten zijn verzonnen.</figcaption></figure>
+<ul>
+<li><strong>Zelfde rekenregels.</strong> Elke cliënt wordt nagerekend zoals in de controle hierboven.</li>
+<li><strong>Eén bord met acties.</strong> Van gevonden en aangevraagd tot toegekend of bezwaar.</li>
+<li><strong>Taken met een datum.</strong> Zo weet iedereen wie wat doet, en wanneer.</li>
+</ul>
+<p><a class="knop" href="/crm/">Bekijk het CRM</a></p>
+<p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#pilot">Vraag een voorstel</a>.</p>
+
 <h2>Vier vaste momenten per jaar</h2>
 <p>Met deze vier controles zie je de meeste problemen op tijd.</p>
 <ul class="hv-momenten">
@@ -207,7 +218,7 @@ ${aanmelden()}`,
   faq: [
     ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],
     ['Kost dit iets?', 'Nee. Je hebt geen account of abonnement nodig.'],
-    ['Vervangt dit mijn software voor bewindvoering?', 'Nee. Je dossiers, betalingen en de rekening en verantwoording blijven in je eigen software. Hier reken je alleen na of de toeslagen kloppen.'],
+    ['Vervangt dit mijn software voor bewindvoering?', 'Nee. Je dossiers, betalingen en de rekening en verantwoording blijven in je eigen software. Hier reken je na of de toeslagen kloppen. In het CRM houd je bij wat er met die toeslagen gebeurt.'],
     ['Kan ik een Excel-bestand gebruiken?', 'Ja, een .xlsx- of CSV-bestand. Je computer leest het zelf, er wordt niets verstuurd. Staat er boven de kolomnamen nog een titel, dan slaan we die over.'],
     ['Ik heb alleen het netto inkomen. Kan dat?', 'Ja. Vul het netto bedrag per maand in, zonder toeslagen en vakantiegeld. We rekenen dan met het laagste en het hoogste bruto inkomen dat erbij kan horen. Je ziet wat zeker is, en bij wie je het bruto inkomen nog moet opzoeken.'],
     ['Hoe zie ik wat er is veranderd sinds de vorige keer?', 'Klik na de controle op ‘Bewaar deze controle’. De volgende keer kies je dat bestand bij ‘Vergelijk met de vorige keer’. Gebruik in beide lijsten hetzelfde cliëntnummer.'],

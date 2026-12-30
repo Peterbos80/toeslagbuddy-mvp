@@ -63,3 +63,7 @@
 .hv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .hv-mail { margin-top: 24px; }
 .hv-mail h3 { margin-top: 0; }
+.hv-crm { margin: 18px 0; }
+.hv-crm a { display: block; }
+.hv-crm img { display: block; width: 100%; height: auto; border: 1px solid var(--lijn); border-radius: var(--radius-s); }
+.hv-crm figcaption { margin-top: 8px; font-size: .92rem; color: var(--zacht); }
