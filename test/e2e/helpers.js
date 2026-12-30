@@ -28,13 +28,20 @@ export async function start() {
   const soort = { webkit, firefox }[process.env.TB_BROWSER];
   const opties = !soort && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
   const browser = await (soort || chromium).launch(opties);
-  // Een vers gestarte Firefox levert de eerste muisklik van de testrobot niet af op een adres (gemeten op 30-12-2026: geen enkel
-  // muissignaal, ook geen mousedown). Die eerste klik geven we hier weg: we klikken tot er echt een signaal aankomt.
+  // Een vers gestarte Firefox levert een van de eerste muisklikken van de testrobot niet af op een adres (gemeten op 30-12-2026:
+  // geen enkel muissignaal, ook geen mousedown), vooral na het invullen van een veld. Daarom eerst opwarmen zoals een test het doet:
+  // veld invullen en klikken, tot drie klikken achter elkaar aankomen.
   if (soort === firefox) {
-    const p = await browser.newPage(); await p.goto(`${basis}/404.html`);
-    await p.evaluate(() => { window.gehoord = 0; addEventListener('click', () => { window.gehoord++; }, true); });
-    for (let i = 0; i < 20 && !(await p.evaluate(() => window.gehoord)); i++) { await p.mouse.click(5, 5 + i); await p.waitForTimeout(100); }
-    await p.close();
+    const c = await browser.newContext(); const p = await c.newPage(); await p.goto(`${basis}/404.html`);
+    await p.evaluate(() => { document.body.innerHTML = '<form><input id="v" type="email" autocomplete="email"><input id="w" inputmode="numeric"><button type="button" id="k">Klik</button></form>'; window.n = 0; document.getElementById('k').addEventListener('click', () => { window.n++; }); });
+    let goed = 0, kwijt = 0;
+    for (let k = 0; k < 20 && goed < 3; k++) {
+      const voor = await p.evaluate(() => window.n);
+      await p.fill(k % 2 ? '#w' : '#v', k % 2 ? '12' : 'a@b.nl'); await p.click('#k'); await p.waitForTimeout(80);
+      if (await p.evaluate(() => window.n) > voor) goed++; else { goed = 0; kwijt++; }
+    }
+    console.log(`# Firefox opgewarmd, ${kwijt} klik(ken) kwijt`);
+    await c.close();
   }
   // Statistieken (GoatCounter) nooit echt laden in tests: geen telling, geen netwerk
   const nieuw = browser.newContext.bind(browser);
