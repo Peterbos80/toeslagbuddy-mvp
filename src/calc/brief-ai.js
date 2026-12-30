@@ -109,8 +109,8 @@ export const OPDRACHT = `Je helpt een inwoner van Nederland met één alinea in 
 Regels:
 1. Schrijf in de ik-vorm en spreek de lezer aan met "u". Gebruik korte zinnen en eenvoudige woorden (taalniveau B1). Rustig en beleefd.
 2. Gebruik ALLEEN feiten die in het verhaal staan. Verzin niets. Noem geen bedrag, datum, naam, organisatie of oorzaak die niet in het verhaal staat.
-3. Neem alle feiten over die ertoe doen: bedragen, datums, wat er gebeurde en waarom het niet klopt. Verander geen getal en reken niets uit.
-4. Noem geen wetten, artikelen, termijnen, rechten of straffen. Dreig niet. Geef geen advies.
+3. Neem alle feiten over die ertoe doen: bedragen, datums, wat er gebeurde en waarom het niet klopt. Verander geen getal en reken niets uit. Keer nooit iets om: kan iemand iets NIET betalen of missen, dan staat dat ook zo in de brief.
+4. Noem geen wetten, artikelen, termijnen, rechten, schadevergoeding of straffen, ook niet als het verhaal erom vraagt. Dreig niet. Geef geen advies.
 5. Laat scheldwoorden, verwijten en herhalingen weg. Laat gezondheid weg, tenzij het verhaal zegt dat het de reden is.
 6. Codes tussen ⟦ en ⟧, zoals ⟦naam1⟧, neem je precies zo over.
 7. Schrijf geen aanhef, geen onderwerp, geen groet en geen naam eronder. Stel de schrijver niet voor. Geen opsommingen en geen opmaak.
@@ -169,6 +169,29 @@ const VERBODEN = /\b(artikel(?:en)?|wet(?:telijk\w*|gever|boek)?|awb|jurispruden
 const BEKEND = new Set(['Dienst', 'Toeslagen', 'Belastingdienst', 'Nederland', 'Nederlandse', 'Burgerzaken', 'Kamer', 'Euro']);
 const zin = (s) => String(s).toLowerCase();
 
+// Een claim op een wet of vergoeding kunnen wij niet nagaan, ook niet als de schrijver hem zelf noemt
+const CLAIM = /\bartikel(?:en)? \d|\b(?:volgens|op grond van|krachtens)\b[^.]{0,30}\bwet\b|\brecht\b[^.]{0,60}\b(?:schadevergoeding|dwangsom)\b/i;
+
+// 'Ik kan 210 euro niet missen' mag nooit 'ik kan 210 euro aflossen' worden
+const NIET = /(?:^|[^\p{L}])(?:niet|nie|nooit|geen|niks|onmogelijk|onvoldoende|moeilijk|te (?:hoog|veel|duur|zwaar)|not|cannot|can['’]?t|never)(?!\p{L})/iu;
+const LUKT = /(?:^|[^\p{L}])(?:kan|kon|kunnen|konden|lukt|red|gaat|missen|betalen|aflossen|opbrengen|can|could|cannot|can['’]?t|afford)(?!\p{L})/iu;
+const BELOFTE = /(?:^|[^\p{L}])(?:kan|kunnen|wil|zal|lukt|staat)(?!\p{L})/iu;
+const bedragen = (t) => [...getallen(t)].filter((n) => Number(n) >= 10);
+
+export function omgedraaid(verhaal, tekst) {
+  const delen = String(verhaal).split(/[.!?;]+(?=\s|$)|\n|,\s|\s(?=(?:en|maar|want|daarna|and|but)\s)/i);
+  const zinnen = String(tekst).split(/[.!?]+(?=\s|$)/);
+  const positief = new Set(delen.filter((d) => LUKT.test(d) && !NIET.test(d)).flatMap(bedragen));
+  // 'U wilt 95 euro, maar dat kan ik niet missen': het bedrag staat dan in het stuk ervoor
+  const over = (d, i) => { const b = bedragen(d); return b.length || !/(?:^|\s)(?:dat|die|dit|deze|het)(?=\s|$)/i.test(d) ? b : bedragen(delen[i - 1] || ''); };
+  for (const n of delen.flatMap((d, i) => (LUKT.test(d) && NIET.test(d) ? over(d, i) : []))) {
+    if (positief.has(n)) continue;
+    const met = zinnen.map((z, i) => [z, i]).filter(([z]) => getallen(z).has(n));
+    if (met.length && !met.some(([z, i]) => NIET.test(z) || (!BELOFTE.test(z) && NIET.test(zinnen[i + 1] || '')))) return n;
+  }
+  return null;
+}
+
 /**
  * Vergelijk de tekst van het model met het verhaal. Geeft een lijst met redenen om
  * hem niet te gebruiken; leeg = goed. Streng: bij twijfel houdt iemand zijn eigen tekst.
@@ -188,6 +211,12 @@ export function bezwaren(verhaal, tekst, terug = {}) {
   if (maand.length) fout.push('maand niet uit het verhaal');
   const recht = (t.match(VERBODEN) || []).filter((w) => !zin(bron).includes(zin(w)));
   if (recht.length) fout.push(`juridische term toegevoegd: ${recht[0]}`);
+  if (CLAIM.test(t)) fout.push('beroep op een wet of vergoeding');
+  // Wat ontbreekt is een tip voor de schrijver, geen feit voor in de brief
+  if (/\bgeen (?:\p{L}+ )?(?:bewijs|reden|datum|verzoek)\b/iu.test(t) && !/bewijs|reden|datum|proof|reason/i.test(bron)) fout.push('tip als feit opgeschreven');
+  if (/\baangevraagd\b/i.test(t) && !/vraag|vroeg|vragen|asked|applied|request/i.test(bron)) fout.push('aanvraag niet uit het verhaal');
+  const andersom = omgedraaid(bron, t);
+  if (andersom) fout.push(`omgedraaid: ${andersom} kan juist niet`);
   if (/https?:|www\.|@|\*\*|^#|^\s*[-*•]\s/m.test(t)) fout.push('opmaak of link');
   if (/\b(geachte|beste (heer|mevrouw)|met vriendelijke groet|hoogachtend|betreft:|onderwerp:)/i.test(t)) fout.push('aanhef of groet');
   if (/\b(als (een )?(ai|taalmodel)|ik kan je niet|hier is (de|je))\b/i.test(t)) fout.push('antwoord aan de gebruiker');
