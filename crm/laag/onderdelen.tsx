@@ -52,6 +52,12 @@ export function Tekst({ stuk, naam }: { stuk: Stuk; naam: string }) {
     const vak = document.createElement("div"); vak.id = "tb-print"; vak.textContent = tekst; document.body.append(vak);
     window.addEventListener("afterprint", () => vak.remove(), { once: true }); window.print();
   };
+  // Een lange brief past niet in een maillink: dan staat hij klaar om te plakken
+  const mail = () => {
+    const kort = `mailto:?subject=${encodeURIComponent(stuk.titel)}`, heel = `${kort}&body=${encodeURIComponent(tekst.replace(/\n/g, "\r\n"))}`;
+    if (heel.length < 1900) { location.href = heel; return; }
+    navigator.clipboard.writeText(tekst).then(() => { meld("De brief is gekopieerd. Plak hem in de mail.", { type: "success" }); location.href = kort; }, () => meld("Kopiëren lukt niet. Selecteer de tekst en kopieer hem zelf.", { type: "error" }));
+  };
   const bewaar = () => {
     const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>${veilig(stuk.titel)}</title></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${tekst.split("\n").map((r) => `<p style="margin:0">${veilig(r) || "&nbsp;"}</p>`).join("")}</body></html>`;
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff", html], { type: "application/msword" })); a.download = `${naam}.doc`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -63,6 +69,7 @@ export function Tekst({ stuk, naam }: { stuk: Stuk; naam: string }) {
       {/\[[^\]]+\]/.test(tekst) ? <p className="text-muted-foreground">Vul zelf nog in wat tussen [haken] staat.</p> : null}
       <div className="flex flex-wrap gap-2">
         <Button type="button" size="sm" className="cursor-pointer" onClick={() => navigator.clipboard.writeText(tekst).then(() => meld("Gekopieerd.", { type: "success" }), () => meld("Kopiëren lukt niet. Selecteer de tekst en kopieer hem zelf.", { type: "error" }))}>Kopieer</Button>
+        <Button type="button" size="sm" variant="outline" className="cursor-pointer" onClick={mail}>Mail</Button>
         <Button type="button" size="sm" variant="outline" className="cursor-pointer" onClick={print}>Print of maak pdf</Button>
         <Button type="button" size="sm" variant="outline" className="cursor-pointer" onClick={bewaar}>Download voor Word</Button>
       </div>

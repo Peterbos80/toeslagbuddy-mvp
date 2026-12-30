@@ -54,3 +54,24 @@ test('onscherpe foto: we nemen niets over en zeggen hoe het beter kan', async ()
   assert.match(await p.locator('[data-bu-foto-melding]').innerText(), /Bladzijde 2 was niet goed/);
   await ctx.close();
 });
+
+test('pdf: gewone brief zonder fotolezer, scan met fotolezer, en niets verstuurd', async () => {
+  const PDF = (n) => new URL(`../fixtures/briefpdf/${n}.pdf`, import.meta.url).pathname;
+  const ctx = await s.browser.newContext({ viewport: { width: 1280, height: 900 } }), naar = [];
+  ctx.on('request', (r) => naar.push([r.method(), r.url()]));
+  const p = await open(ctx, `${s.basis}/brief-uitleggen/`, fouten);
+  await p.setInputFiles('[data-bu-foto] input[multiple]', PDF('incasso'));
+  await p.locator('.bu-uitkomst h2').waitFor({ timeout: 60000 });
+  const uit = await p.locator('.bu-uitkomst').innerText();
+  assert.match(uit, /412,75/);
+  assert.match(uit, /11 januari 2027/);
+  assert.equal(await p.locator('[data-van-foto]').count(), 0, 'de tekst komt letterlijk uit de pdf: niets te vergelijken');
+  assert.ok(!naar.some(([, u]) => /tesseract|traineddata/.test(u)), 'de fotolezer is voor een gewone pdf niet nodig');
+  await p.setInputFiles('[data-bu-foto] input[multiple]', PDF('scan'));
+  await p.locator('[data-van-foto]').waitFor({ timeout: 90000 });
+  assert.match(await p.inputValue('#bu-tekst'), /[Gg]emeente/);
+  await p.setInputFiles('[data-bu-foto] input[multiple]', { name: 'kapot.pdf', mimeType: 'application/pdf', buffer: Buffer.from('geen pdf') });
+  await p.locator('[data-bu-foto-melding]', { hasText: 'lukt niet' }).waitFor({ timeout: 30000 });
+  assert.ok(naar.every(([m, u]) => m === 'GET' && (u.startsWith(s.basis) || /^(blob|data):/.test(u) || u === 'https://gc.zgo.at/count.js')), JSON.stringify(naar));
+  await ctx.close();
+});

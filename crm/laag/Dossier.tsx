@@ -48,7 +48,7 @@ export const Dossier = () => {
             {TABS.map(([t, naam]) => <TabsTrigger key={t} value={t} className="h-9 flex-none px-3 cursor-pointer">{naam}{t === "termijnen" && dringend ? <span className="ml-1 rounded-full bg-[#8c1c13] px-1.5 text-xs text-white" aria-label={`${dringend} nu te doen`}>{dringend}</span> : null}</TabsTrigger>)}
           </TabsList>
           <TabsContent value="geld" className="mt-4"><Geld {...deel} /></TabsContent>
-          <TabsContent value="schulden" className="mt-4"><Schulden {...deel} /></TabsContent>
+          <TabsContent value="schulden" className="mt-4"><Schulden key={JSON.stringify(vooraf)} {...deel} /></TabsContent>
           <TabsContent value="termijnen" className="mt-4"><Termijnen {...deel} /></TabsContent>
           <TabsContent value="post" className="mt-4"><Post key={JSON.stringify(vooraf)} {...deel} /></TabsContent>
           <TabsContent value="gemeente" className="mt-4"><Gemeente {...deel} /></TabsContent>

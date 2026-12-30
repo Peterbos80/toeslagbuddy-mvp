@@ -1,1 +1,0 @@
-import{Qt as e,Zt as t,_t as n,a as r,d as i,en as a,gt as o,i as s,n as c,nn as l,o as u,qt as d,t as f}from"./bron-B_qp44bw.js";var p=l(a(),1),m=e(),h=t();n({locale:o}),i();var g=f(s(),c);m.createRoot(document.getElementById(`root`)).render(h.jsx(p.StrictMode,{children:h.jsx(r,{dataProvider:g,authProvider:c,i18nProvider:u,store:d(),disableTelemetry:!0})}));

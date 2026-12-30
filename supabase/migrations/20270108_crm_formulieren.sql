@@ -26,7 +26,7 @@ declare
   v_tot timestamptz;
 begin
   if (select count(*) from public.crm_formulieren f where f.organisatie_id = v_org and f.vervalt > now()) >= 1000
-    or (select count(*) from public.crm_formulieren f where f.organisatie_id = v_org and f.gemaakt > now() - interval '1 hour') >= 200 then
+    or (select count(*) from public.crm_formulieren f where f.organisatie_id = v_org and f.gemaakt > now() - interval '1 hour') >= 1000 then
     raise exception 'limiet' using errcode = '54000';
   end if;
   insert into public.crm_formulieren (id, organisatie_id, code_afdruk) values (p_id, v_org, p_afdruk) returning vervalt into v_tot;

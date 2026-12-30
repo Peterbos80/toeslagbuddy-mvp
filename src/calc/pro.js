@@ -54,6 +54,8 @@ export function leesCsv(tekst) {
 // Leest de hele tekst in één keer, zodat velden tussen aanhalingstekens ook
 // een puntkomma, komma of regeleinde mogen bevatten ("" = één aanhalingsteken).
 // Geeft [{regel, cellen}] terug; regel = regelnummer in het bestand (1 = kop).
+/** Tekst met puntkomma's, komma's of tabs → rijen met cellen. */
+export const csvRijen = (tekst) => { const t = String(tekst).replace(/^\ufeff/, ''); return records(t, kiesScheiding(t)).map((r) => r.cellen); };
 function records(tekst, scheiding) {
   const uit = [];
   let cellen = [];
@@ -120,7 +122,7 @@ const ALIASSEN = {
 
 // Kleine letters, zonder accenten (ë → e), spaties en streepjes als _
 const zonderAccent = (k) => String(k).normalize('NFD').replace(/[̀-ͯ]/g, '');
-function normaliseerKop(k) {
+export function normaliseerKop(k) {
   const s = zonderAccent(k).trim().toLowerCase().replace(/[\s-]+/g, '_').replace(/[^a-z0-9_]/g, '');
   return ALIASSEN[s] || s;
 }
@@ -510,7 +512,8 @@ const nl = (n) => n.toLocaleString('nl-NL');
  * @returns {{rijen: object[], verwijderdeKolommen: string[], geweigerd: {regel: number, reden: string}[], fout: string|null}}
  */
 const NAAMKOLOM = /^(voornaam|tussenvoegsel|achternaam|naam|naam_client|client_naam|clientnaam)$/;
-export function leesCsvVeilig(tekst, { namen = false } = {}) {
+// ookZonderInkomen: voor het CRM. Een cliënt zonder inkomen komt er wel in; we rekenen dan nog niet.
+export function leesCsvVeilig(tekst, { namen = false, ookZonderInkomen = false } = {}) {
   const verboden = (k) => isVerbodenKolom(k) && !(namen && NAAMKOLOM.test(normaliseerKop(k)));
   const leeg = (fout = null) => ({ rijen: [], verwijderdeKolommen: [], geweigerd: [], fout });
   const t = String(tekst ?? '');
@@ -531,7 +534,7 @@ export function leesCsvVeilig(tekst, { namen = false } = {}) {
   const verwijderdeKolommen = koppen.filter((k) => k && verboden(k));
   const houden = koppen.map((k, i) => [normaliseerKop(k), i]).filter(([, i]) => koppen[i] && !verboden(koppen[i]));
   // Zonder inkomen zou iedereen recht lijken te hebben op het hoogste bedrag
-  if (data.length && !houden.some(([k]) => k === 'inkomen' || k === 'netto_maand')) {
+  if (!ookZonderInkomen && data.length && !houden.some(([k]) => k === 'inkomen' || k === 'netto_maand')) {
     return { ...leeg(`We vinden geen kolom met het inkomen. Noem die kolom ‘inkomen’ (bruto per jaar) of ‘netto_maand’ (netto per maand, zonder toeslagen). Dit zijn de kolommen die we zien: ${koppen.filter((k) => k && !isVerbodenKolom(k)).slice(0, 12).join(', ') || 'geen'}.`), verwijderdeKolommen };
   }
   const geweigerd = [], zonderInkomen = [], datums = [];
@@ -543,7 +546,7 @@ export function leesCsvVeilig(tekst, { namen = false } = {}) {
       geweigerd.push({ regel, reden: 'Het cliëntnummer lijkt op een BSN. Gebruik een eigen cliëntnummer, bijvoorbeeld C-001.' });
       continue;
     }
-    if (!/\d/.test(rij.inkomen || '') && !/\d/.test(rij.netto_maand || '')) { zonderInkomen.push(rij.clientnr || `regel ${regel}`); continue; }
+    if (!/\d/.test(rij.inkomen || '') && !/\d/.test(rij.netto_maand || '')) { zonderInkomen.push(rij.clientnr || `regel ${regel}`); if (!ookZonderInkomen) continue; }
     const d = excelDatum(rij.kinderen);
     if (d) { datums.push(`${rij.clientnr || `regel ${regel}`}: ${d.join(' en ')}`); rij.kinderen = d.join('/'); }
     rijen.push(rij);

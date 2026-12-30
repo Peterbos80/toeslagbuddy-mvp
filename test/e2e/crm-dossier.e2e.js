@@ -156,3 +156,35 @@ test('telefoon: hetzelfde dossier, zonder opzij schuiven', async () => {
   await axe(p, 'telefoon');
   await ctx.close();
 });
+
+test('brief als pdf: gelezen op dit apparaat, en met één klik bij schulden en taken', async () => {
+  const { ctx, p, d } = await open('/contacts/0/show?d=post');
+  await d.locator('input[type=file]').setInputFiles(new URL('../fixtures/briefpdf/incasso.pdf', import.meta.url).pathname);
+  await d.getByText('De pdf is gelezen.').waitFor({ timeout: 60000 }); await d.getByText('11 januari 2027').first().waitFor(); assert.match(await tekst(d), /11 januari 2027/); await axe(p, 'brief gelezen');
+  await d.getByRole('button', { name: 'Zet bij schulden' }).click(); await d.locator('[data-uit-brief]').waitFor();
+  assert.equal(await d.getByLabel('Bedrag (mag leeg)').inputValue(), '412,75'); assert.match(await d.getByLabel('Kenmerk (mag leeg)').inputValue(), /55512/); await axe(p, 'schuld uit brief');
+  const was = Number(await d.locator('[data-schuld]').getAttribute('data-schuld')); if (!(await d.getByLabel('Schuldeiser').inputValue())) await d.getByLabel('Schuldeiser').fill('Incassobureau Voorbeeld');
+  await d.getByRole('button', { name: 'Voeg schuld toe' }).click(); await p.waitForFunction((w) => Number(document.querySelector('[data-schuld]').dataset.schuld) > w, was);
+  assert.equal(await d.getByLabel('Bedrag (mag leeg)').inputValue(), '', 'het formulier is weer leeg'); await ctx.close();
+});
+
+test('foto van een brief in het dossier: gelezen, met de waarschuwing om te vergelijken', async () => {
+  const { ctx, d } = await open('/contacts/0/show?tab=details&d=post', { viewport: { width: 390, height: 844 } });
+  await d.locator('input[type=file]').setInputFiles(new URL('../fixtures/brieffotos/foto-cjib-gewoon.jpg', import.meta.url).pathname);
+  await d.getByText('Gelezen van een foto. Vergelijk de datum en de bedragen met de brief.').waitFor({ timeout: 90000 }); assert.match(await tekst(d), /CJIB[\s\S]*11 januari 2027/); await ctx.close();
+});
+
+test('lijst uit een ander pakket: kolommen herkend, zelf aan te passen, en voor elke cliënt een link', async () => {
+  const { ctx, p } = await open('/'); await p.getByRole('link', { name: 'Cliënten' }).first().click(); await p.getByRole('button', { name: 'Lijst uit Excel inlezen' }).waitFor();
+  const csv = 'DossierNumber;FirstName;LastName;Bsn;DateOfBirth;PostalCode;EmailAddress;Startdatum;Vrij veld 1\nX-1;Ada;Overstap;111222333;3-4-1980;3511 AB;ada@voorbeeld.nl;1-10-2026;650\nX-2;Bo;Overstap;123456782;5-6-1950;2611 AA;;;480\n', dlg = p.getByRole('dialog');
+  await p.locator('input[data-lijst]').setInputFiles({ name: 'export.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) }); await dlg.getByRole('heading', { name: '2 cliënten gevonden' }).waitFor();
+  const t = await tekst(dlg); assert.match(t, /Weggelaten[^.]*Bsn/); assert.match(t, /Niet herkend: Vrij veld 1/); assert.match(t, /Bij 2 cliënten ontbreekt het inkomen/); assert.doesNotMatch(t, /111222333/);
+  await dlg.getByText('Zo lezen we de 9 kolommen').click(); await axe(p, 'kolommen'); await dlg.getByLabel(/Vrij veld 1/).selectOption('kale_huur'); await dlg.getByText('Niet herkend').waitFor({ state: 'detached' });
+  await dlg.getByRole('button', { name: /in het CRM/ }).click(); await dlg.locator('[data-lijst-zonder="2"]').waitFor(); await axe(p, 'lijst zonder inkomen');
+  const [bestand] = await Promise.all([p.waitForEvent('download'), dlg.getByRole('button', { name: 'Maak 2 links' }).click()]), { readFile } = await import('node:fs/promises'), regels = (await readFile(await bestand.path(), 'utf8')).trim().split('\r\n');
+  assert.equal(regels.length, 3); assert.match(regels[1], /^X-1;Ada;Overstap;ada@voorbeeld\.nl;http.*\/invullen\/#[0-9a-f-]{36}\./); await dlg.getByRole('button', { name: 'Klaar' }).click();
+  await p.getByText('Ada Overstap').first().click(); await p.locator('[data-dossier]').waitFor(); await p.locator('[data-verzoek]').waitFor(); assert.match(await tekst(p.locator('body')), /ada@voorbeeld\.nl/);
+  await p.locator('[data-dossier]').getByRole('tab', { name: /Termijnen/ }).click(); const [agenda] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Zet in mijn agenda' }).click()]), ics = await readFile(await agenda.path(), 'utf8');
+  assert.match(ics, /SUMMARY:X-1: Boedelbeschrijving indienen/); assert.match(ics, /DTSTART;VALUE=DATE:20270201/); assert.doesNotMatch(ics, /Overstap|Ada/, 'geen naam in de agenda');
+  await ctx.close();
+});

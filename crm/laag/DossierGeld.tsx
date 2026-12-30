@@ -44,11 +44,11 @@ export function Geld({ c, d, bewaar, bezig }: Deel) {
   );
 }
 
-export function Schulden({ d, bewaar, bezig, ga }: Deel) {
+export function Schulden({ d, bewaar, bezig, ga, vooraf }: Deel) {
   const lijst = d.schulden || [], t = schuldTotaal(lijst), form = useRef<HTMLFormElement>(null);
   const erbij = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); const f = formulier(e.currentTarget);
-    bewaar({ schulden: [...lijst, { wie: f.wie, kenmerk: f.kenmerk, bedrag: getal(f.bedrag), aflossing: getal(f.aflossing), status: getal(f.bedrag) > 0 ? "bekend" : "nieuw" }] }, `${f.wie} toegevoegd.`); form.current?.reset();
+    bewaar({ schulden: [...lijst, { wie: f.wie, kenmerk: f.kenmerk, bedrag: getal(f.bedrag), aflossing: getal(f.aflossing), status: getal(f.bedrag) > 0 ? "bekend" : "nieuw" }] }, `${f.wie} toegevoegd.`); if (vooraf.schuld) ga("schulden"); else form.current?.reset();
   };
   const pas = (i: number, nieuw: object) => bewaar({ schulden: lijst.map((s, j) => (j === i ? { ...s, ...nieuw } : s)) });
   return (
@@ -65,8 +65,9 @@ export function Schulden({ d, bewaar, bezig, ga }: Deel) {
         </>
       ) : <Zacht>Nog geen schulden. Weet je het bedrag nog niet? Vul dan alleen de naam in. Je kunt daarna meteen een brief maken om het op te vragen.</Zacht>}
       <form ref={form} onSubmit={erbij} className="grid gap-3 border-t pt-4 sm:grid-cols-2">
-        <Veld naam="wie" label="Schuldeiser" verplicht /><Veld naam="kenmerk" label="Kenmerk (mag leeg)" />
-        <Veld naam="bedrag" label="Bedrag (mag leeg)" soort="geld" /><Veld naam="aflossing" label="Aflossing per maand (mag leeg)" soort="geld" />
+        {vooraf.schuld ? <p className="sm:col-span-2" data-uit-brief><strong>Uit de brief overgenomen.</strong> Controleer het en klik op Voeg schuld toe.</p> : null}
+        <Veld naam="wie" label="Schuldeiser" waarde={vooraf.schuld && vooraf.wie} verplicht /><Veld naam="kenmerk" label="Kenmerk (mag leeg)" waarde={vooraf.schuld && vooraf.kenmerk} />
+        <Veld naam="bedrag" label="Bedrag (mag leeg)" soort="geld" waarde={vooraf.schuld && vooraf.bedrag} /><Veld naam="aflossing" label="Aflossing per maand (mag leeg)" soort="geld" />
         <Button type="submit" className="h-10 cursor-pointer sm:justify-self-start" disabled={bezig}>Voeg schuld toe</Button>
       </form>
     </div>

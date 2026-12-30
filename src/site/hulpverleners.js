@@ -162,14 +162,24 @@ ${controle()}
 <li><strong>Budget.</strong> Wat komt erin, wat gaat eruit en is er een tekort? Een toeslag die ontbreekt, valt meteen op.</li>
 <li><strong>Schulden.</strong> Alle schuldeisers op een rij, met een brief om het bedrag op te vragen of een regeling voor te stellen.</li>
 <li><strong>Termijnen van de rechtbank.</strong> Boedelbeschrijving, plan van aanpak en rekening en verantwoording. Je ziet op tijd wat eraan komt.</li>
-<li><strong>Brieven.</strong> Plak een ontvangen brief. Je ziet wat het is, wat je moet doen en vóór welke datum.</li>
+<li><strong>Brieven.</strong> Kies een foto of pdf van een ontvangen brief. Je ziet wat het is, wat je moet doen en vóór welke datum. Een antwoord maak je er meteen bij.</li>
 <li><strong>Regelingen van de gemeente.</strong> Per woonplaats, met een link naar de officiële regels.</li>
 <li><strong>Rekening en verantwoording.</strong> Kies de bankbestanden van een jaar. Alles wordt opgeteld tot de posten van de rechtbank.</li>
 <li><strong>Stukken.</strong> Een concept voor de rechtbank, een overdracht aan een collega, of een overzicht in gewone taal voor je cliënt.</li>
+<li><strong>Startlijst en klachten.</strong> Bij een nieuwe cliënt staan de eerste stappen klaar. Klachten houd je bij in een register.</li>
 </ul>
 <figure class="hv-crm"><a href="/crm/"><img src="/img/crm-dossier.webp" srcset="/img/crm-dossier-klein.webp 720w, /img/crm-dossier.webp 1360w" sizes="(max-width: 1200px) 92vw, 1120px" width="1360" height="850" loading="lazy" alt="Het dossier van een verzonnen cliënt: het budget per maand met een tekort, en daarnaast de huurtoeslag die nog niet is aangevraagd"></a><figcaption>Een dossier in de demo. Deze cliënt komt elke maand geld tekort, maar mist huurtoeslag.</figcaption></figure>
+<h3>Minder overtypen: het werkt met wat je al hebt</h3>
+<ul class="hv-momenten hv-koppel">
+<li>${icoon('gebruiker')}<strong>Je cliënt vult zelf in</strong><span>Stuur een link. De antwoorden komen in het dossier. Je kijkt ze na en neemt ze met één klik over.</span></li>
+<li>${icoon('camera')}<strong>Foto of pdf van een brief</strong><span>Het bedrag, het kenmerk en de datum worden gelezen. Zet de brief met één klik bij je taken of bij de schulden.</span></li>
+<li>${icoon('bank')}<strong>Bestanden van je bank</strong><span>Een heel jaar wordt opgeteld tot de posten van de rechtbank. De bestanden blijven op je computer.</span></li>
+<li>${icoon('document')}<strong>Je lijst uit een ander pakket</strong><span>Kies de export voor Excel. De kolommen worden herkend. Een BSN nemen we nooit over.</span></li>
+<li>${icoon('kalender')}<strong>Je agenda en je mail</strong><span>Zet de termijnen in Outlook, Google of Apple. Een brief open je in je eigen mailprogramma.</span></li>
+<li>${icoon('huis')}<strong>De regels van de gemeente</strong><span>Per woonplaats uit de officiële verordeningen, met een link naar de bron.</span></li>
+</ul>
 <h3>Dit zit er niet in</h3>
-<p>Betalingen doen kan niet, en er is geen koppeling met je bank of met Mijn CBM. Bestanden bewaren kan ook niet. Heb je dat nodig? Dan houd je daarvoor je eigen software.</p>
+<p>Betalingen doen kan niet, en er is geen rechtstreekse koppeling met je bank of met Mijn CBM. Bestanden bewaren kan ook niet. Heb je dat nodig? Dan houd je daarvoor je eigen software.</p>
 <p><a class="knop" href="/crm/" data-ev="start-crm-demo">Bekijk het CRM</a></p>
 <p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#prijs">Bekijk de prijs</a>.</p>
 
@@ -236,7 +246,7 @@ ${uitlegVideo('pro')}
 <ol class="kort">
 <li><strong>Maak een account.</strong> Je krijgt een code per e-mail. Daarna koppel je een app op je telefoon, zodat niemand anders erin kan.</li>
 <li><strong>Teken de overeenkomst.</strong> Dat gaat online. Je kunt hem <a href="/hulpverleners/overeenkomst/">eerst rustig lezen</a>.</li>
-<li><strong>Zet je cliënten erin.</strong> Lees je lijst uit Excel in. Je ziet meteen wie een toeslag mist.</li>
+<li><strong>Zet je cliënten erin.</strong> Lees je lijst in, ook als die uit een ander pakket komt. Je ziet meteen wie een toeslag mist. Weet je een inkomen niet? Dan laat je de cliënt het invullen.</li>
 </ol>
 <p class="bh-acties"><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Maak je kantoor aan</a> <a class="knop-licht" href="/crm/" data-ev="start-crm-demo">Bekijk eerst de demo</a></p>
 

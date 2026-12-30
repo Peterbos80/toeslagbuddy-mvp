@@ -2,14 +2,16 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useNotify } from "ra-core";
+import { agendaMelding, naarAgenda } from "./agenda";
 import type { Deel } from "./Dossier";
 import { datumTekst, getal, startlijst, MAATREGELEN, teLaat, termijnen, toestemming, type Termijn } from "./dossier";
 import { Bron, formulier, Kies, Kop, Melding, Veld, Zacht } from "./onderdelen";
 
 const wanneer = (t: Termijn) => (t.klaar ? "Klaar" : teLaat(t) ? `Was ${datumTekst(t.datum)}` : t.vanaf ? (t.dagen <= 0 ? "Kan nu" : `Kan vanaf ${datumTekst(t.datum)}`) : `Uiterlijk ${datumTekst(t.datum)}`);
 
-export function Termijnen({ d, bewaar, bezig, taak, taken }: Deel) {
-  const alle = termijnen(d), lijst = [...alle.filter((t) => !t.klaar), ...alle.filter((t) => t.klaar)], [open, setOpen] = useState(!d.start), [vraag, setVraag] = useState({ bedrag: "", soort: "aankoop", wilsbekwaam: "nee" });
+export function Termijnen({ c, d, bewaar, bezig, taak, taken }: Deel) {
+  const meld = useNotify(), alle = termijnen(d), lijst = [...alle.filter((t) => !t.klaar), ...alle.filter((t) => t.klaar)], [open, setOpen] = useState(!d.start), [vraag, setVraag] = useState({ bedrag: "", soort: "aankoop", wilsbekwaam: "nee" });
   const opslaan = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); bewaar(formulier(e.currentTarget), "Opgeslagen. De termijnen zijn bijgewerkt."); setOpen(false); };
   const antwoord = getal(vraag.bedrag) > 0 || vraag.soort !== "aankoop" ? toestemming({ bedrag: getal(vraag.bedrag), soort: vraag.soort, wilsbekwaam: vraag.wilsbekwaam === "ja" }) : null;
   return (
@@ -17,6 +19,7 @@ export function Termijnen({ d, bewaar, bezig, taak, taken }: Deel) {
       <div className="flex flex-wrap items-center gap-3">
         <p className="flex-1 min-w-48"><strong>{MAATREGELEN[d.maatregel || "bewind"]}</strong>{d.start ? ` sinds ${datumTekst(d.start)}` : ""}{d.einde ? `, tot ${datumTekst(d.einde)}` : ""}{d.bm ? `. Nummer van de rechtbank: ${d.bm}` : ""}</p>
         <Button type="button" size="sm" variant="outline" className="cursor-pointer" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Sluiten" : "Aanpassen"}</Button>
+        {alle.length ? <Button type="button" size="sm" variant="outline" className="cursor-pointer" onClick={() => naarAgenda([c]).then((n) => meld(agendaMelding(n), { type: n ? "success" : "info" }))}>Zet in mijn agenda</Button> : null}
       </div>
       {open ? (
         <form onSubmit={opslaan} className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2">

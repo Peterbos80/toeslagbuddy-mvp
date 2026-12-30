@@ -131,8 +131,8 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
 <div class="bu-invoer">
 ${metFotoLezer() ? `<div class="bu-foto" data-bu-foto hidden>
 <p class="mb-knoppen"><label class="knop bu-camera">${icoon('camera')} Maak een foto van je brief<input type="file" accept="image/*" capture="environment"></label>
-<label class="knop-licht bu-kies">${icoon('upload')} Kies een foto<span class="bu-lang">&nbsp;van je brief</span><input type="file" accept="image/*" multiple></label></p>
-<p class="subtiel">We lezen je foto op je eigen apparaat. Hij wordt niet verstuurd en niet bewaard.</p>
+<label class="knop-licht bu-kies">${icoon('upload')} Kies een foto of pdf<input type="file" accept="image/*,application/pdf,.pdf" multiple></label></p>
+<p class="subtiel">We lezen je brief op je eigen apparaat. De foto of pdf wordt niet verstuurd en niet bewaard.</p>
 <p class="bu-foto-melding" data-bu-foto-melding role="status" aria-live="polite"></p>
 </div>
 ` : ''}<div class="mb-veld"><label for="bu-tekst">${metFotoLezer() ? 'Of plak de tekst van je brief' : 'Tekst van je brief'}</label>
@@ -175,7 +175,7 @@ ${inklap(tabel(['Van', 'Brieven'], [
 <p class="let-op"><strong>Geen persoonlijk advies.</strong> BriefBuddy is een automatische hulp, geen mens en geen jurist. Twijfel je, bel dan de afzender of vraag gratis hulp bij het Informatiepunt Digitale Overheid in de bibliotheek, je gemeente (schuldhulp) of Het Juridisch Loket.</p>
 ${interesseBlok('briefbuddy-overzicht', 'Zou je betalen voor BriefBuddy met al je brieven op een rij?', 'Je bewaart je brieven en antwoorden, ziet elke uiterste datum in één overzicht en krijgt een herinnering per e-mail, een paar dagen van tevoren.')}`,
     faq: [
-      ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst en de foto van je brief worden op je eigen apparaat gelezen en gaan nergens naartoe, ook niet naar een AI-model. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
+      ['Is het veilig om mijn brief hier te plakken?', 'Ja. De tekst, de foto en de pdf van je brief worden op je eigen apparaat gelezen en gaan nergens naartoe, ook niet naar een AI-model. We tellen alleen welke soort brief het was, uit een vaste lijst. Je BSN is niet nodig.'],
       ...(metFotoLezer() ? [['Waar moet een foto van mijn brief aan voldoen?', 'Leg de brief plat op tafel, zorg voor veel licht en houd je telefoon er recht boven. De hele bladzijde moet in beeld zijn. Is de foto niet scherp genoeg, dan zegt BriefBuddy dat en nemen we niets over. Vergelijk de datum en de bedragen altijd met je brief.']] : []),
       ['Welke brieven kan BriefBuddy uitleggen?', 'Brieven van Dienst Toeslagen, de Belastingdienst (voorlopige aanslag, aanslag, aangifte), het CJIB, het CAK, de SVB, DUO, UWV, je gemeente of waterschap, je zorgverzekeraar, je energieleverancier, je verhuurder, incassobureaus, deurwaarders en pensioenfondsen. Herkent BriefBuddy je brief niet zeker, dan zegt hij dat en zie je wat je veilig kunt doen.'],
       ['Hoe lang heb ik om bezwaar te maken?', 'Tegen een besluit van de overheid maak je bezwaar binnen 6 weken na de datum op de brief. Tegen een verkeersboete stel je binnen 6 weken beroep in bij de officier van justitie. Bij een zorgverzekeraar of bedrijf is er geen bezwaar; je dient dan een klacht in.'],
