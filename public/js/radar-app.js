@@ -9,6 +9,7 @@ import { download } from './dom.js';
 import { esc, eur, getal, tel, kopieer } from './hulp-gedeeld.js';
 import { VRAGEN, weetAl, naarRekenhulp } from './radar-route.js';
 import { KLASSEN } from './snelcheck-motor.js';
+import { meekijkBlok } from './meekijken.js';
 
 const SLEUTEL = 'toeslagbuddy-radar-v1';
 const BEZIG = 'tb-radar-bezig'; // alleen dit tabblad: per ongeluk weg of herladen kost geen werk
@@ -281,6 +282,7 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
     vak.innerHTML = `<h3>${bewaard ? 'Je lijst staat op dit apparaat' : 'Kom terug als er iets verandert'}</h3>
 <p>${bewaard ? 'Open de Radar later opnieuw, dan zie je meteen wat er is veranderd. Wat je afvinkt, wordt ook bewaard.' : 'Bewaar je lijst in deze browser. De volgende keer zie je meteen of je meer of minder krijgt. Er gaat niets naar ons.'}</p>
 <p class="rd-acties">${bewaard ? '<button type="button" class="knop-licht" data-wis>Wis mijn lijst</button>' : '<button type="button" class="knop" data-bewaar>Bewaar op dit apparaat</button>'} <button type="button" class="knop-licht" data-tekst>Kopieer mijn lijst</button> <button type="button" class="knop-licht" data-agenda>Zet de jaarlijkse check in mijn agenda</button> <button type="button" class="knop-licht" data-deel>Stuur de Radar naar iemand</button></p>
+${meekijkBlok()}
 <p class="rd-klein"><a href="/herinneringen/">Liever een mail</a> op vaste momenten? Dat kan ook. Je deadlines staan in <a href="/mijn-buddy/">Mijn Buddy</a>.</p>
 <p role="status" data-meld>${melding}</p>`;
     kopieer(vak.querySelector('[data-tekst]'), () => { een('radar-gekopieerd'); return alsTekst(uitslag, { gedaan }); });

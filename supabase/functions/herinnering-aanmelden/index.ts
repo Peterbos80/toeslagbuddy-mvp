@@ -8,7 +8,7 @@
 //
 // Geheimen (gezet door scripts/supabase-installeren.js):
 //   BREVO_API_KEY         API-sleutel van Brevo
-//   BREVO_LIJSTEN         {"toeslagen": id, "zorg": id, "vastelasten": id}
+//   BREVO_LIJSTEN         {"toeslagen": id, "zorg": id, "vastelasten": id, "vak": id}
 //   BREVO_DOI_SJABLOON    id van het bevestigingssjabloon
 //   DEALS_SITE_URL        https://www.toeslagbuddy.nl
 // SUPABASE_URL en SUPABASE_SERVICE_ROLE_KEY zet Supabase zelf.

@@ -1,7 +1,7 @@
 // Pure hulpfuncties voor herinnering-aanmelden (los getest in
 // test/herinnering-aanmelden.test.js). Geen netwerk, geen opslag.
 
-export const ONDERWERPEN = ['toeslagen', 'zorg', 'vastelasten'];
+export const ONDERWERPEN = ['toeslagen', 'zorg', 'vastelasten', 'vak'];
 export const HERKOMST = ['https://www.toeslagbuddy.nl', 'https://toeslagbuddy.nl'];
 const EMAIL = /^[^@\s<>"',;]+@[^@\s<>"',;]+\.[^@\s<>"',;]{2,}$/;
 
