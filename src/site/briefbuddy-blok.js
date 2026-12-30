@@ -4,6 +4,17 @@ import { existsSync } from 'node:fs';
 import config from '../../site.config.js';
 import { icoon } from './layout.js';
 
+// Zijbalk bij een brief: wie hier komt, zoekt hulp bij een brief en geen rekenhulp
+export const BRIEF_LINKS = [
+  ['/brief-uitleggen/', 'Laat je brief uitleggen'],
+  ['/brief-maken/', 'Maak je antwoord'],
+  ['/brief-van-toeslagen/', 'Brief van Dienst Toeslagen'],
+  ['/toeslag-terugbetalen/', 'Toeslag terugbetalen'],
+  ['/brief-incassobureau/', 'Brief van een incassobureau'],
+  ['/brief-deurwaarder/', 'Brief van een deurwaarder'],
+  ['/achterstand-zorgverzekering/', 'Achterstand zorgverzekering'],
+  ['/bezwaar-woz-waarde/', 'Bezwaar tegen je WOZ-waarde'],
+];
 export const BB_PAGINAS = { '/brief-uitleggen/': 1, '/brief-van-toeslagen/': 1, '/brief-maken/': 2 };
 const STAPPEN = [
   ['/brief-uitleggen/', 'Begrijp je brief', 'Van wie, wat en vóór wanneer'],

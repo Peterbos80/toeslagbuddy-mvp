@@ -27,3 +27,12 @@ test('verweven: Radar, Mijn Buddy, Helder, kluis en hulpverleners wijzen naar Br
   assert.match(bb, /href="\/brief-maken\//);
   assert.match(bb, /href="\/mijn-buddy\//);
 });
+
+test('bij een brief wijst de zijbalk naar hulp bij brieven, niet naar rekenhulpen', { skip: !existsSync('dist/index.html') }, () => {
+  for (const pad of ['/brief-uitleggen/', '/brief-maken/', '/brief-incassobureau/', '/bezwaar-woz-waarde/']) {
+    const zij = pagina(pad).match(/<aside class="zij">[\s\S]*?<\/aside>/)[0];
+    assert.match(zij, /Hulp bij je brief/, pad);
+    assert.ok(!zij.includes(`href="${pad}"`), `${pad}: geen link naar zichzelf`);
+    for (const [, u] of zij.matchAll(/href="(\/[a-z-]+\/)"/g)) assert.ok(existsSync(`dist${u}index.html`), u);
+  }
+});
