@@ -2,6 +2,7 @@
 // Lukt dat niet, dan draaien we hem terug. Zo zie je nooit iets staan dat niet bewaard is.
 // In de demo is er geen server; dan doet dit bestand niets.
 import type { DataProvider, Identifier } from "ra-core";
+import { heeftBsn } from "./controle";
 
 type Rij = { id: Identifier } & Record<string, unknown>;
 export type Wijziging = { soort: string; id: number; inhoud: Rij | null };
@@ -18,6 +19,16 @@ export const nieuwNummer = () => { const [a, b] = crypto.getRandomValues(new Uin
 
 /** Eén regel uit het geheugen, of null als hij er niet is. */
 export const vindRegel = (soort: string, id: Identifier) => geheugen.getList(soort, { filter: { id }, pagination: { page: 1, perPage: 1 }, sort: { field: "id", order: "ASC" } }).then((r) => (r.data[0] as Rij) || null);
+
+/** Veel regels tegelijk (een lijst uit Excel): eerst allemaal veilig op de server, dan pas in beeld. */
+export async function zetVeel(soort: string, rijen: Rij[]) {
+  if (rijen.some(heeftBsn)) throw new Error("In deze lijst staat een burgerservicenummer. Haal het weg en lees de lijst opnieuw in.");
+  if (server && rijen.length) await server.schrijf(rijen.map((r) => ({ soort, id: Number(r.id), inhoud: r })));
+  for (const data of rijen) {
+    const nu = await vindRegel(soort, data.id);
+    if (nu) await geheugen.update(soort, { id: data.id, data, previousData: nu }); else await geheugen.create(soort, { data });
+  }
+}
 
 export function omhul(basis: DataProvider): DataProvider {
   geheugen = basis;

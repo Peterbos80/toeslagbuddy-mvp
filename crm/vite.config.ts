@@ -10,7 +10,7 @@ const VERVANG: Record<string, string> = {
   "login/StartPage.tsx": "StartPage.tsx", "dashboard/Welcome.tsx": "Welcome.tsx", "contacts/ContactAside.tsx": "ContactAside.tsx", "root/defaultConfiguration.ts": "instellingen.ts",
   "providers/commons/getContactAvatar.ts": "geenAfbeeldingen.ts", "providers/commons/getCompanyAvatar.ts": "geenAfbeeldingen.ts", "providers/commons/getFaviconUrl.ts": "geenAfbeeldingen.ts",
   "providers/commons/i18nProvider.ts": "nl.ts", "providers/fakerest/dataGenerator/index.ts": "gegevens.ts", "providers/fakerest/authProvider.ts": "inlog.ts", "providers/supabase/index.ts": "geenServer.ts",
-  "misc/ChangelogPage.tsx": "GeenVersienieuws.tsx", "contacts/contacts_export.csv?raw": "voorbeeld.csv?raw",
+  "misc/ChangelogPage.tsx": "GeenVersienieuws.tsx", "dataImport/DataImportButton.tsx": "LijstKnop.tsx", "contacts/contacts_export.csv?raw": "voorbeeld.csv?raw",
 };
 const vervangen = (): Plugin => ({
   name: "tb-vervangen", enforce: "pre",

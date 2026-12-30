@@ -90,3 +90,18 @@ test('telefoon: inloggen, cliënt openen, controle bovenaan bij Gegevens, niets 
   await axe(p, 'telefoon');
   await ctx.close();
 });
+
+test('lijst uit Excel: inlezen, bijwerken, acties klaarzetten; een burgerservicenummer komt er niet in', async () => {
+  const { ctx, p } = await open(); await inloggen(p);
+  await p.getByRole('link', { name: 'Cliënten' }).first().click(); await p.getByRole('button', { name: 'Lijst uit Excel inlezen' }).waitFor();
+  const kies = (f) => p.locator('input[data-lijst]').setInputFiles(f), dialoog = p.getByRole('dialog');
+  await kies(new URL('../fixtures/lijst/export.xlsx', import.meta.url).pathname); await dialoog.getByRole('heading', { name: /cliënten gevonden/ }).waitFor(); await axe(p, 'lijst gevonden');
+  await dialoog.getByRole('button', { name: /in het CRM/ }).click(); await dialoog.locator('[data-lijst-mist]').waitFor(); await axe(p, 'lijst ingelezen');
+  await dialoog.getByRole('button', { name: 'Zet de acties klaar' }).click(); await dialoog.getByRole('status').filter({ hasText: 'klaar bij Acties' }).waitFor(); await dialoog.getByRole('button', { name: 'Klaar' }).click();
+  // Met namen, een BSN-kolom en een cliënt die er al staat: die wordt bijgewerkt, niet dubbel gemaakt
+  const csv = 'Clientnr;Voornaam;Achternaam;BSN;Leeftijd;Inkomen;Gemeente\nN-1;Ada;Lijstman;111222333;44;19000;Delft\nD-102;Henk;Testman;123456782;61;19200;Enschede\n';
+  await kies({ name: 'lijst.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) }); await dialoog.getByRole('heading', { name: '2 cliënten gevonden' }).waitFor(); assert.match(await tekst(dialoog), /weggelaten[^.]*BSN/i);
+  await dialoog.getByRole('button', { name: /in het CRM/ }).click(); await dialoog.getByText('1 cliënt toegevoegd. 1 cliënt bijgewerkt.').waitFor(); await dialoog.getByRole('button', { name: /^(Nu niet|Klaar)$/ }).click();
+  await p.goto(`${s.basis}/crm/#/contacts`); await p.getByText('Ada Lijstman').first().waitFor(); assert.equal(await p.getByRole('link', { name: /Henk Testman/ }).count(), 1); assert.doesNotMatch(await p.locator('body').innerText(), /111222333/);
+  await kies({ name: 'foto.xlsx', mimeType: 'application/zip', buffer: Buffer.from('geen excel') }); await dialoog.getByRole('heading', { name: 'Dit lukt nog niet' }).waitFor(); await ctx.close();
+});
