@@ -8,7 +8,7 @@
 // bezoeker ziet waarom een onderdeel op de site staat.
 import { icoon, partnerBlok, vergelijkerBlok, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
-import { hulpverlenersPagina, bewindvoerderPagina, pilotPagina } from './hulpverleners.js';
+import { hulpverlenersPagina, bewindvoerderPagina, overeenkomstPagina, pilotPagina } from './hulpverleners.js';
 import { JAAR } from '../calc/params.js';
 import { overstapMoment } from './overstap.js';
 import { vergelijkFeiten } from './vergelijkers.js';
@@ -512,6 +512,7 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
   hulpverlenersPagina,
   bewindvoerderPagina,
   pilotPagina,
+  overeenkomstPagina,
   {
     slug: '/widget/',
     sectie: 'pro',

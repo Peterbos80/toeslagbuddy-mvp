@@ -98,6 +98,8 @@ export function startTeller({ url, sleutel }, w = window) {
     if (bericht) daad(`bericht-${bericht}`);
   };
   extra(w, daad);
+  // Knoppen met een vaste naam in de pagina zelf (data-ev), zoals 'Begin gratis' bij het CRM
+  w.document.addEventListener('click', (e) => { const n = e.target.closest?.('[data-ev]')?.dataset.ev; if (/^[a-z][a-z0-9-]{1,60}$/.test(n || '')) daad(n); }, { capture: true });
   if (w.document.prerendering) w.document.addEventListener('prerenderingchange', bekeken, { once: true });
   else bekeken();
 }

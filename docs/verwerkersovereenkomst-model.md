@@ -27,25 +27,13 @@ Te sturen aan een kantoor dat om een verwerkersovereenkomst vraagt (op briefpapi
 | Geen BSN in de import | Kolommen `bsn`, `burgerservicenummer`, `naam`, `geboortedatum`, `adres`, `iban`, `email`, `telefoon` (ook deelnamen) worden weggelaten; cliëntnummers die de elfproef doorstaan worden geweigerd | `test/csv-privacy.test.js` |
 | Export veilig in Excel | Formule-injectie geneutraliseerd | `test/csv-privacy.test.js` (R6) |
 
-## Deel B — Model-verwerkersovereenkomst (alleen als cliëntgegevens ooit op de server komen)
+## Deel B — De overeenkomst voor het CRM (geldt sinds januari 2027)
 
-*Nu niet van toepassing. Gebruik dit als startpunt, samen met een volledige DPIA en een herziene beveiligingsfactsheet. Overweeg dan een EU-eigen hostingpartij (CLOUD Act).*
+In het CRM (`/crm/kantoor/`) bewaart een kantoor wél gegevens van cliënten. Daarom hoort er een verwerkersovereenkomst bij.
 
-**Partijen:** [Kantoor] ("Verwerkingsverantwoordelijke") en [onderneming] h.o.d.n. ToeslagBuddy ("Verwerker").
+- **De tekst** staat op één plek: `src/calc/overeenkomst.js`. Dezelfde tekst staat op [/hulpverleners/overeenkomst/](https://www.toeslagbuddy.nl/hulpverleners/overeenkomst/), in het CRM en in het beheer. `test/overeenkomst.test.js` loopt alle verplichte punten van artikel 28 AVG na en bewaakt dat de tekst niet ongemerkt verandert.
+- **De eigenaar tekent één keer** in [/beheer/](https://www.toeslagbuddy.nl/beheer/), bij 'Overeenkomst voor kantoren'. Hij kan het altijd intrekken; dan komen er geen nieuwe kantoren bij.
+- **Elk kantoor tekent zelf, online.** De database bewaart welke tekst, wie, welke functie, welk e-mailadres en wanneer (`private.overeenkomsten`), en laat dat niet meer wijzigen. Artikel 28 lid 9 staat een elektronische overeenkomst toe.
+- **Tekst wijzigen?** Verhoog `VERSIE` en zet de nieuwe afdruk in de test. Nieuwe kantoren wachten tot de eigenaar de nieuwe versie tekent. Bestaande kantoren houden hun eigen versie.
 
-1. **Onderwerp en duur.** Verwerker verwerkt persoonsgegevens uitsluitend ten behoeve van de dienst ToeslagBuddy Pro zoals beschreven in Bijlage 1, zolang de hoofdovereenkomst loopt.
-2. **Instructies.** Verwerker verwerkt alleen op schriftelijke instructie van Verwerkingsverantwoordelijke (art. 28 lid 3 a), ook bij doorgifte buiten de EER, tenzij een wettelijke plicht anders vereist (dan melden vooraf, tenzij verboden).
-3. **Geheimhouding.** Iedereen die bij Verwerker toegang heeft, is tot geheimhouding verplicht (lid 3 b).
-4. **Beveiliging.** Verwerker neemt de maatregelen uit Bijlage 2 (art. 32), waaronder versleuteling, RLS, MFA, logging, back-ups en jaarlijkse toetsing (OWASP ASVS L1; pentest bij opslag van cliëntgegevens).
-5. **Subverwerkers.** Toegestaan: Bijlage 3 (bijv. Supabase, regio Frankfurt; Brevo). Nieuwe subverwerkers worden minimaal 30 dagen vooraf gemeld; Verwerkingsverantwoordelijke mag bezwaar maken en dan kosteloos opzeggen (lid 2 en 4).
-6. **Rechten van betrokkenen.** Verwerker helpt binnen 5 werkdagen bij verzoeken (lid 3 e).
-7. **Bijstand.** Verwerker helpt bij DPIA's, voorafgaande raadpleging en art. 32–36 (lid 3 f).
-8. **Datalekken.** Verwerker meldt een inbreuk **binnen 24 uur** na ontdekking, met de informatie van art. 33 lid 3, en houdt Verwerkingsverantwoordelijke op de hoogte (zie `docs/datalekprocedure.md`).
-9. **Einde.** Na afloop verwijdert of retourneert Verwerker alle persoonsgegevens binnen 30 dagen, naar keuze van Verwerkingsverantwoordelijke, tenzij bewaring wettelijk verplicht is (lid 3 g); back-ups worden binnen de back-uptermijn overschreven.
-10. **Audit.** Verwerker stelt alle informatie beschikbaar die nodig is om naleving aan te tonen en werkt mee aan audits, maximaal één keer per jaar op kosten van Verwerkingsverantwoordelijke, tenzij er aanwijzingen voor niet-naleving zijn (lid 3 h).
-11. **Aansprakelijkheid.** Conform de hoofdovereenkomst, met inachtneming van art. 82 AVG.
-12. **Recht en forum.** Nederlands recht; rechtbank [arrondissement].
-
-**Bijlage 1:** categorieën betrokkenen en gegevens, doelen, bewaartermijnen.
-**Bijlage 2:** beveiligingsmaatregelen (uit `docs/beveiligingsbeleid.md` en de factsheet).
-**Bijlage 3:** subverwerkers met locatie en doorgiftemechanisme.
+De tekst is geschreven langs artikel 28 AVG en is niet door een jurist nagekeken. De standaardbepalingen van de Europese Commissie (besluit 2021/915) zijn een alternatief; EUR-Lex was vanuit deze omgeving niet te lezen.

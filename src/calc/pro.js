@@ -506,9 +506,12 @@ const nl = (n) => n.toLocaleString('nl-NL');
 /**
  * Veilig inlezen: laat kolommen met persoonsgegevens weg, weigert een BSN als
  * cliëntnummer en weigert te grote of binaire bestanden (xlsx).
+ * Alleen het CRM van een kantoor vraagt met `namen` ook om de naam van de cliënt; de andere kolommen blijven weg.
  * @returns {{rijen: object[], verwijderdeKolommen: string[], geweigerd: {regel: number, reden: string}[], fout: string|null}}
  */
-export function leesCsvVeilig(tekst) {
+const NAAMKOLOM = /^(voornaam|tussenvoegsel|achternaam|naam|naam_client|client_naam|clientnaam)$/;
+export function leesCsvVeilig(tekst, { namen = false } = {}) {
+  const verboden = (k) => isVerbodenKolom(k) && !(namen && NAAMKOLOM.test(normaliseerKop(k)));
   const leeg = (fout = null) => ({ rijen: [], verwijderdeKolommen: [], geweigerd: [], fout });
   const t = String(tekst ?? '');
   if (bytes(t) > MAX_BYTES) {
@@ -525,8 +528,8 @@ export function leesCsvVeilig(tekst) {
   }
   const [kopRecord, ...data] = alle;
   const koppen = kopRecord.cellen.map((k) => k.trim());
-  const verwijderdeKolommen = koppen.filter((k) => k && isVerbodenKolom(k));
-  const houden = koppen.map((k, i) => [normaliseerKop(k), i]).filter(([, i]) => koppen[i] && !isVerbodenKolom(koppen[i]));
+  const verwijderdeKolommen = koppen.filter((k) => k && verboden(k));
+  const houden = koppen.map((k, i) => [normaliseerKop(k), i]).filter(([, i]) => koppen[i] && !verboden(koppen[i]));
   // Zonder inkomen zou iedereen recht lijken te hebben op het hoogste bedrag
   if (data.length && !houden.some(([k]) => k === 'inkomen' || k === 'netto_maand')) {
     return { ...leeg(`We vinden geen kolom met het inkomen. Noem die kolom ‘inkomen’ (bruto per jaar) of ‘netto_maand’ (netto per maand, zonder toeslagen). Dit zijn de kolommen die we zien: ${koppen.filter((k) => k && !isVerbodenKolom(k)).slice(0, 12).join(', ') || 'geen'}.`), verwijderdeKolommen };

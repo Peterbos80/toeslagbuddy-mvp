@@ -12,10 +12,7 @@ const EXTRA = [
   { id: 'herinneringen', naam: 'Herinneringen per e-mail', paginas: ['/herinneringen/', '/afmelden/'], extern: 'Brevo (e-mail)' },
   { id: 'abonnementen', naam: 'Abonnementenoverzicht', paginas: ['/abonnementen-overzicht/'] },
   { id: 'zzp', naam: 'Zzp-check', paginas: ['/zzp-toeslagen/'] },
-  { id: 'verhuizen', naam: 'Verhuischecklist', paginas: ['/verhuizen-checklist/'] },
   { id: 'beoordelen', naam: 'Beoordeling geven', paginas: ['/beoordelingen/'], extern: 'Supabase' },
-  { id: 'contact', naam: 'Contactformulier', paginas: ['/contact/'], extern: 'Supabase en Brevo' },
-  { id: 'engels', naam: 'Engelse pagina’s', paginas: ['/en/*'] },
   { id: 'beheer', naam: 'Beheeroverzicht voor de eigenaar', paginas: ['/beheer/'], extern: 'Supabase' },
 ];
 const EXTERN = { 'brief-maken': 'Cloudflare Workers AI via Supabase, alleen na toestemming', 'vaste-lasten': 'Daisycon (vergelijkers en partnerlinks)', energie: 'Daisycon (vergelijker)', nieuws: 'nieuwsfeeds, elke dag opgehaald', gemeente: 'overheid.nl (verordeningen), automatisch bijgewerkt', gemeentepaginas: 'overheid.nl (verordeningen)' };
