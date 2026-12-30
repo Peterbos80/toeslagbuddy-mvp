@@ -331,6 +331,7 @@ ${kgbGrensTabel('nl', KJ)}
 <p>Krijg je al kinderbijslag én zorgtoeslag, huurtoeslag of kinderopvangtoeslag? Dan krijg je het kindgebonden budget meestal automatisch. Anders vraag je het aan via Mijn toeslagen. Het hogere bedrag voor een kind van 12 of 16 gaat in op de eerste dag van de maand na de verjaardag.</p>
 ${alleCheckLink}`,
     faq: [
+      ['Kan ik mijn kindgebonden budget stopzetten?', 'Niet online. Vaak hoeft het ook niet: geef een wijziging door in Mijn toeslagen, bijvoorbeeld een hoger inkomen. Wordt je inkomen te hoog, dan stopt Dienst Toeslagen de uitbetaling zelf. Wil je toch stoppen, bel dan de BelastingTelefoon: 0800 0543.'],
       [`Hoeveel kindgebonden budget krijg ik per kind in ${KJ}?`, `Maximaal ${euro(KN.bedragPerKind)} per jaar voor een kind jonger dan 12. Voor kinderen van 12 tot 16 is het maximaal ${euro(KN.bedragPerKind + KN.extra12tot15)} en voor 16- en 17-jarigen ${euro(KN.bedragPerKind + KN.extra16tot17)}.`],
       ['Wat is de alleenstaande-ouderkop?', `Alleenstaande ouders krijgen maximaal ${euro(KN.alleenstaandeOuderkop)} per jaar extra bovenop het kindgebonden budget.`],
       ['Telt kinderalimentatie mee als inkomen?', 'Nee, kinderalimentatie telt niet mee voor je toetsingsinkomen. Partneralimentatie telt wel mee.'],

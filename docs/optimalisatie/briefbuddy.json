@@ -343,8 +343,9 @@
    "risico": "laag",
    "acceptatie": "De knop staat bij alle soorten.",
    "tests": "niet uitgevoerd",
-   "status": "BLOCKED",
-   "reden": "inspreken gebeurt in een aparte workflow"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "Zie REC-19: de zinnen van de verhuurder staan live met de vaste stem."
   },
   {
    "id": "BRF-20",

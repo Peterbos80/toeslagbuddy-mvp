@@ -22,7 +22,7 @@ import { teksten } from './src/i18n/i18n.js';
 import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
 import { kinderopvangWidget } from './src/site/organisaties.js';
 import { metTerugval } from './src/site/css-terugval.js';
-import { BB_PAGINAS, bbStappen, metFotoLezer } from './src/site/briefbuddy-blok.js';
+import { BB_PAGINAS, BRIEF_LINKS, bbStappen, metFotoLezer } from './src/site/briefbuddy-blok.js';
 import { STAP_OP, stappenbalk } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { naarRadar } from './src/site/radar-pages.js';
@@ -117,10 +117,11 @@ const zijbalk = (slug, S) => {
   const bijSchuld = ['/brief-incassobureau/', '/brief-deurwaarder/', '/achterstand-zorgverzekering/'].includes(slug);
   // Bij een brief ook niet: daar leidt het alleen af van wat je moet doen
   const metBesparen = z.besparenKop && STAP_OP[slug] !== 3 && !bijSchuld && !(slug in BB_PAGINAS);
-  const links = z.links.filter(([u]) => u !== slug);
+  const bijBrief = slug in BB_PAGINAS || bijSchuld || slug === '/bezwaar-woz-waarde/';
+  const links = (bijBrief ? BRIEF_LINKS : z.links).filter(([u]) => u !== slug);
   return `<aside class="zij">
 ${metBesparen ? `<div class="blok blok-omlaag"><h2>${z.besparenKop}</h2><p>${z.besparenTekst}</p><a class="knop-licht" href="/besparen/">${z.besparenKnop} →</a></div>` : ''}
-<div class="blok"><h2>${z.meer}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
+<div class="blok"><h2>${bijBrief ? 'Hulp bij je brief' : z.meer}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
 <div class="zij-stil"><h2>${z.bijgewerkt(NIEUWSTE_JAAR)}</h2><p>${z.bronnen}</p></div>
 <div class="zij-stil"><h2>${z.nieuw(params.JAAR + 1)}</h2><p>${z.nieuwTekst(params.JAAR + 1)}</p></div>
 </aside>`;

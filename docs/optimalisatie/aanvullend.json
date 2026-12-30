@@ -221,7 +221,7 @@
    "batch": 7,
    "onderdeel": "Advertenties en partnerlinks bij geldzorgen",
    "probleem": "/toeslag-terugbetalen/ heeft advertenties. /regelingen-laag-inkomen/ en /noodfonds-energie/ hebben advertenties en een partnerlink. Deze pagina's gaan deels over schulden of geldnood, en de vaste wens is: geen reclame bij schulden.",
-   "oplossing": "Advies: advertenties en partnerlink weghalen op deze drie pagina's (zonderAds bij de pagina, en de regel in PARTNER_OP in build.js).",
+   "oplossing": "Voorgelegd aan de eigenaar op 30-12-2026. Keuze: laten zoals het is.",
    "bestanden": [
     "src/site/pages.js",
     "src/site/kansen-pages.js",
@@ -229,12 +229,12 @@
    ],
    "afhankelijkheden": "",
    "risico": "laag",
-   "acceptatie": "Keuze van de eigenaar uitgevoerd.",
+   "acceptatie": "Keuze van de eigenaar vastgelegd en uitgevoerd",
    "tests": "test/monetization.test.js",
-   "status": "OPEN",
+   "status": "DONE",
    "commit": "",
-   "bewijs": "",
-   "reden": "Keuze voor de eigenaar: het kan inkomsten schelen, en het is niet zeker of hij deze pagina's tot schulden rekent."
+   "bewijs": "Nagekeken op de live site op 30-12-2026: twee pagina’s hebben een gelabelde partnerlink voor energie, geen van drie heeft een zichtbaar advertentievak. De pagina’s over deurwaarder, incasso en zorgschuld hebben geen reclame.",
+   "reden": ""
   },
   {
    "id": "AAN-13",
@@ -373,10 +373,10 @@
   },
   {
    "wat": "De echte vergelijkers van Daisycon",
-   "soort": "extern",
-   "commando": "",
-   "uitkomst": "niet uitgevoerd",
-   "toelichting": "Laadt van een ander; alleen op de echte site te controleren"
+   "soort": "productie (alleen lezen)",
+   "commando": "eenmalig script op telefoonformaat",
+   "uitkomst": "geslaagd",
+   "toelichting": "30-12-2026: energie, internet, mobiel en boekhouden laadden binnen 1,5 seconde"
   },
   {
    "wat": "Aankomst van de mail aan organisaties",
@@ -391,8 +391,8 @@
    "risico": "De melding \"laadt nu niet\" verschijnt onterecht als de vergelijker langer dan 15 seconden nodig heeft of zijn inhoud anders opbouwt",
    "kans": "laag",
    "gevolg": "middel",
-   "maatregel": "Na het live zetten één keer met de hand openen; opnieuw proberen kan altijd",
-   "status": "open"
+   "maatregel": "Het venster blijft staan als de melding verschijnt, en de melding verdwijnt zodra het alsnog laadt; de vier echte vergelijkers zijn op 30-12-2026 bekeken",
+   "status": "beheerst"
   },
   {
    "risico": "Teksten wisselen alleen als de site die ochtend opnieuw is gebouwd",

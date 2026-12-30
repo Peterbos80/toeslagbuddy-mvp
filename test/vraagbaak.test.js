@@ -133,3 +133,11 @@ test('elk antwoord heeft een werkende link op de site', () => {
     assert.ok(existsSync(`dist${pad}index.html`), `${q} → ${pad} bestaat`);
   }
 });
+
+test('Helder: een toeslag stopzetten hoeft meestal niet, en zo doe je het wel', () => {
+  for (const [q, moet] of [['hoe zet ik mijn toeslag stop', /geef eerst een wijziging door[\s\S]*Toeslag stoppen/i], ['hoe stop ik huurtoeslag', /wijziging door/i], ['ik wil mijn zorgtoeslag stopzetten', /Meestal niet|wijziging door/i], ['kindgebonden budget stopzetten', /0800 0543/]]) {
+    const r = beantwoord(q, zoeker);
+    assert.equal(r.soort, 'antwoord', q);
+    assert.match(JSON.stringify(r.beste), moet, q);
+  }
+});

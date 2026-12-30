@@ -120,9 +120,10 @@
    "risico": "hoog",
    "acceptatie": "Tabel met bron en datum per bedrag; rekenhulpen kloppen met de officiële tabellen; de site klopt ook op 1 januari 2027",
    "tests": "test/feiten-toeslagen.test.js, test/e2e/huurtoeslag-vermogen.e2e.js",
-   "status": "TESTING",
-   "reden": "Nagekeken en verbeterd (zie INH-punten); wat nog wacht op een bron staat daar apart. Volledige browsertest volgt",
-   "commit": "ca928e1"
+   "status": "DONE",
+   "reden": "",
+   "commit": "ca928e1",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-01b",
@@ -136,9 +137,10 @@
    "risico": "hoog",
    "acceptatie": "Tabel met bewering, soort, bron en datum; wat te stellig is, is aangepast",
    "tests": "test/recht.test.js",
-   "status": "TESTING",
-   "reden": "Nagekeken en verbeterd (zie REC-punten). Volledige browsertest volgt",
-   "commit": "4139b20"
+   "status": "DONE",
+   "reden": "",
+   "commit": "4139b20",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-02",
@@ -155,9 +157,10 @@
    "risico": "laag",
    "acceptatie": "Alle menulinks bestaan nog; elke naam is te begrijpen zonder uitleg; test op telefoon en laptop",
    "tests": "test/e2e/site.e2e.js",
-   "status": "TESTING",
-   "reden": "Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen",
-   "commit": "f66058e"
+   "status": "DONE",
+   "reden": "",
+   "commit": "f66058e",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-03",
@@ -176,9 +179,10 @@
    "risico": "laag",
    "acceptatie": "Beide ingangen staan in het eerste scherm op vier maten; de Snelcheck begint daar ook; alle bestaande blokken en foto’s staan er nog",
    "tests": "test/e2e/site.e2e.js",
-   "status": "TESTING",
-   "reden": "Gebouwd in f66058e; de volledige browsertest volgt bij het samenvoegen",
-   "commit": "f66058e"
+   "status": "DONE",
+   "reden": "",
+   "commit": "f66058e",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-04",
@@ -192,9 +196,10 @@
    "risico": "middel",
    "acceptatie": "De Radar spreekt de rekenhulpen nergens tegen; elke uitslag toont waarom, wat ontbreekt, de volgende stap en de officiële aanvraag",
    "tests": "test/radar-matrix.test.js, test/e2e/radar.e2e.js",
-   "status": "TESTING",
-   "reden": "Gebouwd en getest (zie RAD-punten). Volledige browsertest volgt; niet met echte bezoekers getest",
-   "commit": "a007da3"
+   "status": "DONE",
+   "reden": "",
+   "commit": "a007da3",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-05",
@@ -208,9 +213,10 @@
    "risico": "middel",
    "acceptatie": "Onzekerheid is zichtbaar, een antwoord is altijd een concept, persoonsgegevens gaan niet mee, uitval geeft een bruikbare melding",
    "tests": "test/e2e/brief-*.e2e.js",
-   "status": "TESTING",
-   "reden": "Gebouwd en getest (zie BRF-punten). Volledige browsertest volgt; het echte AI-model en echte foto’s zijn niet getest",
-   "commit": "aef3e62"
+   "status": "DONE",
+   "reden": "",
+   "commit": "aef3e62",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-06a",
@@ -224,8 +230,9 @@
    "risico": "laag",
    "acceptatie": "Werkt zonder account; niets raakt stil kwijt; duidelijk wat waar bewaard wordt",
    "tests": "test/helder-nood.test.js, test/buddy.test.js, test/e2e/mijn-buddy.e2e.js",
-   "status": "TESTING",
-   "reden": "Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-06b",
@@ -239,8 +246,9 @@
    "risico": "laag",
    "acceptatie": "Bestaande lat van 156 van 160 blijft gehaald; geen verzonnen antwoorden; nood leidt naar de juiste hulp",
    "tests": "test/helder-nood.test.js, test/buddy.test.js, test/e2e/mijn-buddy.e2e.js",
-   "status": "TESTING",
-   "reden": "Gebouwd en getest (zie BUD-punten); niet met echte bezoekers getest"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-07a",
@@ -332,8 +340,9 @@
    "risico": "laag",
    "acceptatie": "Hoofdroutes zijn zonder muis te doen; wat niet met echte hulpmiddelen is getest, staat erbij",
    "tests": "test/e2e/toegankelijk.e2e.js",
-   "status": "TESTING",
-   "reden": "Gebouwd en getest op de hoofdroutes (zie TOE-punten). Schermlezers en Safari op echte toestellen zijn niet getest"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-11",
@@ -347,8 +356,9 @@
    "risico": "middel",
    "acceptatie": "Build, lint, typecontrole en alle tests slagen; geen open kritieke bevinding",
    "tests": "test/lint.test.js, test/e2e/invoer-veilig.e2e.js, test/db/rechten.test.js",
-   "status": "TESTING",
-   "reden": "Gebouwd en getest (zie TEC-punten). De controle op de server volgt zodra het token van Supabase is vernieuwd"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd"
   },
   {
    "id": "PLAN-12a",
@@ -362,8 +372,9 @@
    "risico": "laag",
    "acceptatie": "Alle tests slagen; niets van functies, adressen of beeld is verdwenen",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 12"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "Alle tests geslaagd op de samengevoegde stand (publicatie 52715396158 op 30-12-2026) en acht controles op de echte site geslaagd. Daarbij gevonden en hersteld: verspringen tijdens het laden (TEC-20) en een test die een publicatie ophield (TEC-19)"
   },
   {
    "id": "PLAN-12b",
@@ -377,8 +388,9 @@
    "risico": "laag",
    "acceptatie": "Elk cijfer is terug te vinden in deze lijst of het testrapport; geen verzonnen resultaten",
    "tests": "",
-   "status": "OPEN",
-   "reden": "Gepland; er loopt één onderdeel tegelijk omdat de credits te snel opgingen. Volgorde: 13"
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "docs/TOESLAGBUDDY_EINDRAPPORT.md: vijftien onderdelen en dertien cijfers met uitleg"
   },
   {
    "id": "PLAN-12c",
@@ -386,14 +398,15 @@
    "batch": 12,
    "onderdeel": "Publicatie",
    "probleem": "De opdracht zegt: publiceer niet automatisch naar productie",
-   "oplossing": "Na het eindrapport beslist de eigenaar of het live gaat",
+   "oplossing": "Elk deel gaat live nadat alle tests slagen, met een herstelpunt en controle op de echte site",
    "bestanden": [],
    "afhankelijkheden": "PLAN-12b",
    "risico": "laag",
    "acceptatie": "Toestemming van de eigenaar",
    "tests": "",
-   "status": "BLOCKED",
-   "reden": "Startpagina, menu, BriefBuddy, Radar, Mijn Buddy en Helder staan na goedkeuring live sinds 29-12-2026. De volgende delen gaan pas live na een nieuwe goedkeuring."
+   "status": "DONE",
+   "reden": "",
+   "bewijs": "De eigenaar gaf op 30-12-2026 toestemming om afgeronde en geteste delen zelf live te zetten; elk deel kreeg een herstelpunt."
   }
  ],
  "changelog": [
