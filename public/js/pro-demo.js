@@ -383,6 +383,23 @@ const FUNCTIES = {
     };
     return kopie(db.agents);
   },
+  beheer_post(db) {
+    beheerder(db);
+    db.post ||= {
+      schakelaars: ['alles', 'mail'].map((naam) => ({ naam, dicht: false, reden: null, sinds: new Date().toISOString() })),
+      contacten: { zoeken: 3, klaar: 4, benaderd: 1 },
+      post: [
+        { op: new Date().toISOString(), naam: 'Krant Voorbeeld <b>', richting: 'in', klasse: 'anders', status: 'open', bewijs: 'https://voorbeeld.nl/contact' },
+        { op: new Date().toISOString(), naam: 'Krant Voorbeeld <b>', richting: 'uit', klasse: 'nieuws', status: 'verstuurd', onderwerp: 'Voorbeeld van een nieuwsbericht', tekst: 'Beste redactie,\n\nDit is een voorbeeld.', bewijs: 'https://voorbeeld.nl/contact' },
+      ],
+    };
+    return kopie(db.post);
+  },
+  beheer_noodstop(db, { wat, stoppen }) {
+    FUNCTIES.beheer_post(db);
+    Object.assign(db.post.schakelaars.find((s) => s.naam === wat), { dicht: stoppen, reden: stoppen ? 'Door jou gestopt.' : null });
+    return kopie(db.post);
+  },
   beheer_agents_besluit(db, { besluit, antwoord }) {
     const d = FUNCTIES.beheer_agents(db) && db.agents;
     if (antwoord !== 'later') d.besluiten = d.besluiten.filter((b) => b.id !== besluit);

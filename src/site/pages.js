@@ -48,6 +48,7 @@ import { voorAnderen, missieHome } from './thuis.js';
 import { radarPaginas } from './radar-pages.js';
 import { belastingPaginas } from './belasting-pages.js';
 import { gemeentePaginas } from './gemeente-pages.js';
+import { persPagina } from './pers.js';
 import { onbenutPaginas } from './onbenut-pages.js';
 import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
@@ -895,6 +896,9 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
 <section data-beheer-scherm="dashboard" hidden>
 <div class="pro-balk"><p class="pro-welkom">Ingelogd als <strong data-beheer-wie></strong></p>
 <p class="pro-knoppen"><button type="button" class="knop-licht" data-beheer-vernieuwen>Vernieuwen</button> <button type="button" class="knop-licht" data-beheer-uitloggen>Uitloggen</button></p></div>
+<h2>Noodstop en post</h2>
+<p class="subtiel">Berichten die de agents zelf sturen aan redacties die om nieuws vragen, en wat er terugkomt. Met de noodstop stopt alles meteen.</p>
+<div data-beheer-post></div>
 <h2>Agents</h2>
 <p class="subtiel">Wat de AI-agents vonden en wat jij deze week doet. Bel of schrijf alleen; mail een organisatie pas als die daar ja op zei.</p>
 <div data-beheer-agents></div>
@@ -1136,6 +1140,7 @@ ${bronnen}
 <h2>Wie zit erachter?</h2>
 <p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
 <p>Er zijn meer websites met ‘Buddy’ in de naam. Daar horen wij niet bij: ToeslagBuddy staat op zichzelf. Je herkent ons aan het groene €-teken en het adres <strong>www.toeslagbuddy.nl</strong>.</p>
+<p>Ben je journalist? <a href="/pers/">Hier staan onze cijfers met de bron erbij</a>.</p>
 <h2>Wat maakt ToeslagBuddy anders?</h2>
 <p>Een bedrag uitrekenen is het begin. Wij helpen ook met wat daarna komt: <a href="/toeslagen-aanvragen/">aanvragen</a>, <a href="/brief-uitleggen/">een brief begrijpen</a>, <a href="/brief-maken/">bezwaar maken of in delen terugbetalen</a> en <a href="/herinneringen/">op tijd aan alles denken</a>. Alles draait om één vraag: hoe hou jij meer over?</p>
 <h2>Wat kost het? Niets.</h2>
@@ -1189,6 +1194,7 @@ ${tabel(['Wat', 'Prijs'], [
     body: () => `
 <p class="helder-link"><a href="/vraag/" data-helder><img src="/img/helder.svg" alt="" width="36" height="36"><span>Vraag over toeslagen, een brief of je vaste lasten? <strong>Helder antwoordt meteen</strong></span></a></p>
 ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', true, 'name'], ['email', 'E-mail (om je te kunnen antwoorden)', 'email', true, 'email'], ['bericht', 'Je bericht', 'textarea', true]], 'Verstuur bericht')}
+<p>Werk je bij een krant of omroep? <a href="/pers/">Bekijk de cijfers voor de pers</a>.</p>
 <p class="let-op"><strong>Let op:</strong> wij kunnen niet in je persoonlijke toeslagdossier kijken. Voor vragen over je eigen toeslag bel je gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>. Stuur ons nooit je BSN of DigiD-gegevens.</p>`,
   },
   {
@@ -1222,6 +1228,7 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   ...radarPaginas,
   ...belastingPaginas,
   ...gemeentePaginas,
+  persPagina,
   ...onbenutPaginas,
   ...kansenPaginas,
   ...momentPaginas,

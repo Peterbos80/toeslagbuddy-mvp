@@ -12,7 +12,8 @@ export const iso = (d) => new Date(d).toISOString().slice(0, 10);
 // zelf: mag altijd. eigenaar: alleen na een ja van de eigenaar. nooit: mag ook niet na een ja.
 export const MAG = {
   onderzoek: 'zelf', meten: 'zelf', bewaken: 'zelf', inhoud: 'zelf', experiment: 'zelf', voorbereiden: 'zelf', 'mailen-met-toestemming': 'zelf',
-  'bericht-sturen': 'eigenaar', contract: 'eigenaar', aanbod: 'eigenaar', betaling: 'eigenaar', pilot: 'eigenaar', dienst: 'eigenaar', campagne: 'eigenaar', juridisch: 'eigenaar',
+  // Nieuws naar een adres dat er zelf om vraagt: toestemming van de eigenaar van 30 december 2026, grenzen in de database
+  'nieuws-op-uitnodiging': 'zelf', 'bericht-sturen': 'eigenaar', contract: 'eigenaar', aanbod: 'eigenaar', betaling: 'eigenaar', pilot: 'eigenaar', dienst: 'eigenaar', campagne: 'eigenaar', juridisch: 'eigenaar',
   bulkbericht: 'nooit', 'automatisch-bellen': 'nooit', 'betaald-activeren': 'nooit',
 };
 export const magZelf = (actie) => MAG[actie] === 'zelf';

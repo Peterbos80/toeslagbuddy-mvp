@@ -34,7 +34,11 @@ on:
         type: string
         default: ''
       wat:
-        description: Bij leessleutel - 'bedrijf' geeft ook de totalen van de organisatie, 'uitnodigingen' telt wie zelf om contact vraagt
+        description: Bij leessleutel - 'bedrijf' geeft ook de totalen van de organisatie, 'uitnodigingen' telt wie zelf om contact vraagt, 'post' toont de post (scripts/post.js)
+        type: string
+        default: ''
+      bericht:
+        description: Antwoord op een ontvangen bericht, versleuteld door scripts/post.js
         type: string
         default: ''
 
@@ -48,8 +52,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Eigen post meelezen en beantwoorden door de werksessie. Alles versleuteld: het log is openbaar.
+  post:
+    if: ${{ (inputs.wat == 'post' && inputs.leessleutel != '') || inputs.bericht != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Post lezen of beantwoorden
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          MAIL_ADRES: ${{ secrets.MAIL_ADRES }}
+          MAIL_WACHTWOORD: ${{ secrets.MAIL_WACHTWOORD }}
+          LEES_SLEUTEL: ${{ inputs.leessleutel }}
+          BERICHT: ${{ inputs.bericht }}
+          ZOEK: ${{ inputs.opnieuw && '1' || '' }}
+          WAT: ${{ inputs.bericht != '' && 'post-antwoord' || 'post' }}
+        run: node agents/post.js
+
   bezoek:
-    if: ${{ inputs.leessleutel != '' }}
+    if: ${{ inputs.leessleutel != '' && inputs.wat != 'post' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -119,7 +149,7 @@ jobs:
         run: node agents/verslag.js ${{ inputs.opnieuw && '--opnieuw' || '' }}
 
   orkestrator:
-    if: ${{ !inputs.controle && !inputs.leessleutel && !inputs.verslag }}
+    if: ${{ !inputs.controle && !inputs.leessleutel && !inputs.verslag && !inputs.bericht }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
@@ -151,6 +181,15 @@ jobs:
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node agents/draai.js ${{ inputs.rapport && '--rapport' || '' }}
+      # Antwoorden lezen, redacties zoeken die om nieuws vragen, en versturen wat mag (docs/agents.md)
+      - name: Eigen post
+        if: always()
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          MAIL_ADRES: ${{ secrets.MAIL_ADRES }}
+          MAIL_WACHTWOORD: ${{ secrets.MAIL_WACHTWOORD }}
+        run: node agents/post.js
       # Is de code van de agents veranderd, dan krijgt Supabase vanzelf de nieuwe versie
       - name: Loopt de versie in Supabase achter?
         id: versie

@@ -106,8 +106,9 @@ formulier('form[data-beheer-mfa]', mfa);
 async function dashboard() {
   try {
     const stat = await adapter.rpc('beheer_statistieken');
-    const [orgs, berichten, beoordelingen, agents] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null)]);
+    const [orgs, berichten, beoordelingen, agents, post] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null), adapter.rpc('beheer_post').catch(() => null)]);
     $('[data-beheer-wie]').textContent = email;
+    renderPost(post);
     renderAgents(agents);
     renderCijfers(stat);
     renderOrganisaties(orgs);
@@ -221,6 +222,29 @@ function renderBerichten(lijst) {
       ),
     ),
   );
+}
+
+// ── Noodstop en eigen post (docs/agents.md) ──
+const POST_KLASSE = { nieuws: 'Nieuwsbericht', reactie: 'Ons antwoord', onbestelbaar: 'Kwam niet aan', automatisch: 'Automatisch bericht', afmelden: 'Wil geen mail', telefoon: 'Wil bellen', geplaatst: 'Heeft het geplaatst', gebruik: 'Wil het gebruiken', bron: 'Vraagt naar de bron', anders: 'Vraag, de werksessie antwoordt' };
+const STOP = { alles: ['alle agents', 'Alles stoppen', 'Agents weer starten'], mail: ['alle mail van de agents', 'Alleen mail stoppen', 'Mail weer aanzetten'] };
+async function noodstop(wat, stoppen) {
+  if (!window.confirm(stoppen ? `Wil je ${STOP[wat][0]} nu stoppen? Alleen jij kunt het weer aanzetten.` : `Wil je ${STOP[wat][0]} weer aanzetten?`)) return;
+  try {
+    renderPost(await adapter.rpc('beheer_noodstop', { wat, stoppen }));
+    melding(status, stoppen ? 'Gestopt.' : 'Staat weer aan.', 'ok');
+  } catch (e) { melding(status, foutTekst(e), 'fout'); }
+}
+function renderPost(d) {
+  const vak = $('[data-beheer-post]');
+  if (!d) return vak.replaceChildren(el('p', { class: 'subtiel' }, 'De noodstop en de post zijn nog niet geïnstalleerd.'));
+  const c = d.contacten || {}, dicht = d.schakelaars.filter((s) => s.dicht);
+  vak.replaceChildren(
+    el('p', {}, el('span', { class: `badge ${dicht.length ? 'badge-geel' : 'badge-groen'}`, 'data-noodstop': dicht.length ? 'dicht' : 'open' }, dicht.length ? `Gestopt: ${dicht.map((s) => STOP[s.naam][0]).join(' en ')}` : 'De agents en de mail staan aan'), dicht[0]?.reden ? ` ${dicht[0].reden}` : ''),
+    el('p', { class: 'pro-knoppen' }, ...d.schakelaars.map((s) => el('button', { type: 'button', class: 'knop-licht', onclick: () => noodstop(s.naam, !s.dicht) }, STOP[s.naam][s.dicht ? 2 : 1]))),
+    el('p', { class: 'subtiel' }, `Redacties die zelf om nieuws vragen: ${(c.klaar || 0) + (c.benaderd || 0) + (c.antwoord || 0)}. Hoogstens 10 nieuwe berichten per dag. Wie 'stop' antwoordt, krijgt nooit meer iets.`),
+    d.post.length ? el('details', {}, el('summary', {}, `Laatste berichten (${d.post.length})`), ...d.post.map((p) => el('details', {}, el('summary', {}, `${new Date(p.op).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })}: ${p.richting === 'uit' ? 'naar' : 'van'} ${p.naam}, ${POST_KLASSE[p.klasse] || p.klasse}${p.status === 'mislukt' ? ' (mislukt)' : ''}`),
+      p.tekst ? el('p', { style: 'white-space:pre-line' }, `${p.onderwerp}\n\n${p.tekst}`) : el('p', { class: 'subtiel' }, 'De tekst staat alleen in het postvak.'),
+      veiligeUrl(p.bewijs) ? el('p', {}, el('a', { href: p.bewijs, rel: 'noopener' }, 'Hier vragen ze om nieuws')) : ''))) : '');
 }
 
 // ── Agents: weekrapport, besluiten en leads (docs/agents.md) ──

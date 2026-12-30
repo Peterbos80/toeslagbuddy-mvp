@@ -20,16 +20,16 @@ export const nieuweRun = (voor, na) => na.find((id) => !voor.includes(id)) || nu
 /** De versleutelde regel uit het log, niet het script dat hem afdrukt. */
 export const regelUit = (log) => [...log.matchAll(/VERSLEUTELD ([A-Za-z0-9+/=]+(?:\.[A-Za-z0-9+/=]+){3})/g)].pop()?.[1] || null;
 
-export async function haalOp({ gh, pauze = wacht, wat = '', tak = TAK }) {
+export async function haalOp({ gh, pauze = wacht, wat = '', tak = TAK, taak = 'bezoek', extra = {} }) {
   const runs = () => gh(`${REPO}/workflows/agents.yml/runs?per_page=10&event=workflow_dispatch`).workflow_runs.map((r) => r.id);
   const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 3072 });
   const voor = runs();
-  gh(`${REPO}/workflows/agents.yml/dispatches`, { ref: tak, inputs: { ...(wat ? { wat } : {}), leessleutel: publicKey.export({ type: 'spki', format: 'der' }).toString('base64') } });
+  gh(`${REPO}/workflows/agents.yml/dispatches`, { ref: tak, inputs: { ...(wat ? { wat } : {}), ...extra, leessleutel: publicKey.export({ type: 'spki', format: 'der' }).toString('base64') } });
   let id = null;
   for (let i = 0; i < 10 && !id; i++) { await pauze(3); id = nieuweRun(voor, runs()); }
   if (!id) throw new Error('De run is niet gestart.');
   for (let i = 0; i < (wat === 'uitnodigingen' ? 420 : 40); i++) {
-    const job = gh(`${REPO}/runs/${id}/jobs`).jobs.find((j) => j.name === 'bezoek');
+    const job = gh(`${REPO}/runs/${id}/jobs`).jobs.find((j) => j.name === taak);
     if (job?.status === 'completed') {
       const regel = regelUit(gh(`${REPO}/jobs/${job.id}/logs`, null, true));
       if (job.conclusion !== 'success' || !regel) throw new Error(`Geen cijfers in run ${id} (${job.conclusion}).`);

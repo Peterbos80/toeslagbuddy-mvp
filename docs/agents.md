@@ -59,6 +59,26 @@ Reclame per e-mail mag alleen met toestemming vooraf (Telecommunicatiewet, artik
 4. Zet een organisatie de rekenhulp op de eigen website, dan zien we dat aan de domeinnaam (nooit wie de bezoekers zijn). Bij echt gebruik wordt die organisatie vanzelf een lead.
 5. Openbare aanbestedingen (TenderNed) laten zien wie nu betaalt voor hulp met geld en regelingen. Inschrijven doen we niet; het is een teken van vraag.
 
+## Zelf berichten sturen
+
+De eigenaar gaf hier op 30 december 2026 toestemming voor. De wet (Telecommunicatiewet 11.7) staat een bericht zonder voorafgaande toestemming alleen toe naar een adres dat iemand zélf voor zulke berichten heeft gepubliceerd. Een gewoon info@-adres is dat niet. `agents/post.js` benut precies die ruimte:
+
+1. **Zoeken.** `data/agents/media.json` is een openbare lijst van kranten en omroepen met hun gemeenten. De agent leest hun website, volgt robots.txt, en bewaart een redactieadres alleen als er letterlijk om nieuws, tips of persberichten wordt gevraagd. Die zin en de pagina zijn het bewijs. Adressen staan alleen in de afgeschermde database.
+2. **Schrijven.** `agents/nieuwsbericht.js` maakt een bericht met de cijfers van de eigen regio, uit `data/gemeente-feiten.json`. Vaste zinnen, geen AI. Zijn er geen cijfers over de eigen plaats, dan gaat er niets uit. De bron staat op [/pers/](https://www.toeslagbuddy.nl/pers/).
+3. **Versturen.** Op werkdagen tussen 8 en 17 uur, vanuit een eigen Gmail-postvak (`MAIL_ADRES`, `MAIL_WACHTWOORD`). Niet via Brevo: dat staat adressen van websites niet toe.
+4. **Lezen en antwoorden.** `agents/antwoord.js` herkent 'stop', een automatisch bericht, een onbestelbaar bericht en vier gewone vragen. Alleen op die vier volgt een vast antwoord. De rest is voor de werksessie: `node scripts/post.js`.
+
+| Grens | Waar |
+|---|---|
+| Hoogstens 10 nieuwe berichten per 24 uur, één per organisatie per 90 dagen | database, `agents.post_pakken` |
+| Geen adres zonder bewijs van een uitnodiging van de laatste 60 dagen | database |
+| Na 'stop' of onbestelbaar nooit meer iets | database |
+| Hoogstens drie automatische antwoorden per organisatie per 30 dagen | database, `agents.post_reactie` |
+| Drie onbestelbare berichten in een week: alle mail stopt | database, `agents.post_binnen` |
+| Aan of uit | `data/agents/post.json` |
+
+**Noodstop.** In /beheer/ staan twee knoppen: alles stoppen, of alleen de mail. De agents mogen de noodstop zelf indrukken, maar alleen de eigenaar kan hem weer openen (trigger `schakelaar_wacht`). Hij geldt ook voor de mail via Brevo en voor alle taken.
+
 ## Meten en verbeteren
 
 De eigen teller (`public/js/teller.js` → `agents.teller`) bewaart dagtotalen: pagina, herkomst (alleen de domeinnaam), telefoon of computer, rekenhulp begonnen en afgerond, partnerklik, fouten, laadsnelheid. Geen cookies, geen IP-adres, nooit wat iemand invult. Totalen blijven 400 dagen staan.
@@ -146,7 +166,7 @@ De volledige opdracht staat in [werksessie.md](werksessie.md). Kort:
 
 ## Testen
 
-`node --test test/agents*.test.js test/db/agents*.test.js` test de regels en de hele keten in een echte Postgres-database.
+`node --test test/agents*.test.js test/post*.test.js test/db/agents*.test.js test/db/post.test.js` test de regels en de hele keten in een echte Postgres-database.
 
 ## Inkomsten
 

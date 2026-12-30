@@ -69,3 +69,49 @@ export async function bekijk(website, haal) {
   // Wie ergens schrijft geen acquisitie te willen, benaderen we niet met een voorstel; de pers- of aanmeldroute blijft wat hij is
   return { stand: 'gelezen', niet, uit: [...uniek.values()].filter((x) => !niet || ['pers', 'sociale-kaart'].includes(x.soort)) };
 }
+
+// ── Redacties: vraagt een krant of omroep zelf om nieuws of tips? ─────────
+const REDACTIE = /^(redactie|nieuws|nieuwsredactie|nieuwsdienst|nieuwstips?|tips?|tipderedactie|pers|persberichten|newsroom|info|studio)([._-]?[a-z0-9]{0,20})?@/;
+const VRAAGT = /\b(nieuws ?tips?|tips?|tip ons|tippen|persberichten?|nieuws (door|insturen|melden|aanleveren|voor ons|te melden))\b/i;
+const STUUR = /\b(mail(en)?|e-?mail|stuur|sturen|insturen|aanleveren|geef|meld(en)?|via|naar|laat (het )?(ons )?weten|neem contact|tip (ons|de redactie))\b/i;
+const GEEN_PERS = /\bgeen (persberichten|ongevraagde)\b|\bpersberichten? (worden|wordt|nemen we|plaatsen we) niet\b/i;
+
+/** Adres met de letterlijke uitnodiging eromheen, of null. Een algemeen adres zonder die uitnodiging telt niet. */
+export function leesRedactie(html, url) {
+  const t = tekst(html), eigen = domein(url).split('.').slice(-2).join('.');
+  if (GEEN_PERS.test(t)) return null;
+  let best = null;
+  for (const m of t.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
+    const adres = m[0].toLowerCase().replace(/\.$/, '');
+    if (!REDACTIE.test(adres) || !adres.endsWith(eigen)) continue;
+    const vak = t.slice(Math.max(0, m.index - 170), m.index + m[0].length + 90);
+    if (!VRAAGT.test(vak) || !STUUR.test(vak)) continue;
+    // Een redactie- of tipadres gaat voor het algemene adres
+    const punten = /^(info|studio)/.test(adres) ? 1 : 2;
+    if (!best || punten > best.punten) best = { adres, punten, url, bewijs: vak.trim().replace(/[\w.+-]+@[\w.-]+/g, (a) => (REDACTIE.test(a.toLowerCase()) ? a : '[adres]')).slice(0, 380) };
+  }
+  return best;
+}
+const REDACTIE_PAGINA = /\btip|redactie|contact|nieuws (insturen|melden|aanleveren)|persbericht|colofon|over ons/i;
+export async function zoekRedactie(website, haal) {
+  const robots = await haal(new URL('/robots.txt', website).href, { ms: 8000, max: 2e5 });
+  const regels = robots.status === 200 && !/<html/i.test(robots.tekst) ? robots.tekst : '';
+  if (regels && !magLezen(regels)) return { stand: 'robots' };
+  const start = await haal(website, { ms: 15000 });
+  if (start.status !== 200) return { stand: 'onbereikbaar' };
+  let best = leesRedactie(start.tekst, start.url || website);
+  const basis = start.url || website, eigen = domein(basis).split('.').slice(-2).join('.'), adressen = new Map();
+  for (const [, h, naam] of start.tekst.matchAll(/<a\b[^>]*href="([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const n = naam.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (n.length > 50 || !(REDACTIE_PAGINA.test(n) || /\/(contact|tip|redactie|colofon)[^/]*\/?$/i.test(h))) continue;
+    try { const u = new URL(h.replace(/&amp;/g, '&'), basis); if (/^https?:$/.test(u.protocol) && u.hostname.endsWith(eigen) && !/\.(pdf|docx?|jpe?g|png)$/i.test(u.pathname)) adressen.set(u.origin + u.pathname, /tip|redactie|insturen|persbericht/i.test(n + h) ? 0 : 1); } catch { /* geen geldig adres */ }
+  }
+  for (const [u] of [...adressen].sort((a, b) => a[1] - b[1]).slice(0, 5)) {
+    if (best?.punten === 2) break;
+    if (!magLezen(regels, new URL(u).pathname)) continue;
+    const p = await haal(u, { ms: 12000 });
+    const r = p.status === 200 ? leesRedactie(p.tekst, p.url || u) : null;
+    if (r && (!best || r.punten > best.punten)) best = r;
+  }
+  return best ? { stand: 'gevonden', adres: best.adres, bewijs: best.bewijs, bewijs_url: best.url } : { stand: 'geen' };
+}
