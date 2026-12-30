@@ -1,13 +1,14 @@
 // Knop 'Open de vergelijker': zet pas na de klik het afgeschermde venster op de pagina.
 import { tel } from './hulp-gedeeld.js';
 
-// Zo lang wachten we op de vergelijker; daarna staat er wat je wel kunt doen in plaats van een leeg vlak
+// Zo lang wachten we op de vergelijker; daarna staat er wat je wel kunt doen. Komt hij toch nog, dan verdwijnt die melding
 const WACHT = 15000;
 
 const open = (blok, { focus = true } = {}) => {
   const venster = blok.querySelector('[data-vg-venster]');
   const knop = blok.querySelector('[data-vg-open]');
-  if (!venster || !venster.hidden) return;
+  if (!venster || (!venster.hidden && blok.querySelector('[data-vg-mis]').hidden)) return;
+  venster.querySelector('iframe')?.remove();
   const f = document.createElement('iframe');
   f.title = venster.dataset.titel;
   f.src = venster.dataset.src;
@@ -18,11 +19,9 @@ const open = (blok, { focus = true } = {}) => {
   const status = blok.querySelector('[data-vg-status]');
   const mis = blok.querySelector('[data-vg-mis]');
   let klaar = false;
-  const mislukt = () => {
-    if (klaar) return;
-    klaar = true;
-    f.remove();
-    venster.hidden = true;
+  const mislukt = (weg) => {
+    if (klaar || !f.isConnected) return;
+    if (weg) { f.remove(); venster.hidden = true; }
     status.textContent = '';
     mis.hidden = false;
   };
@@ -34,11 +33,12 @@ const open = (blok, { focus = true } = {}) => {
   knop.hidden = true;
   addEventListener('message', (e) => {
     if (e.source !== f.contentWindow) return;
-    if (e.data?.soort === 'vergelijker-mis') mislukt();
+    if (e.data?.soort === 'vergelijker-mis') mislukt(true);
     if (e.data?.soort === 'vergelijker-klaar' && !klaar) {
       klaar = true;
       clearTimeout(timer);
       status.textContent = '';
+      mis.hidden = true;
     }
     if (e.data?.soort !== 'vergelijker-hoogte') return;
     f.style.height = `${Math.min(9000, Math.max(420, Number(e.data.hoogte) || 0))}px`;

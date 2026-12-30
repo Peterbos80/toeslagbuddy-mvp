@@ -253,9 +253,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Vergoeding en voorwaarden staan bij elke vergelijking; teksten kloppen ook op 1 januari",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/overstap.test.js, test/e2e/vergelijkers.e2e.js, test/e2e/familie.e2e.js, test/e2e/organisaties.e2e.js",
+   "status": "DONE",
+   "bewijs": "docs/optimalisatie/aanvullend.json"
   },
   {
    "id": "PLAN-07b",
@@ -268,9 +268,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Elke pagina zegt in het eerste scherm wat je eraan hebt",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/overstap.test.js, test/e2e/vergelijkers.e2e.js, test/e2e/familie.e2e.js, test/e2e/organisaties.e2e.js",
+   "status": "DONE",
+   "bewijs": "docs/optimalisatie/aanvullend.json"
   },
   {
    "id": "PLAN-07c",
@@ -283,9 +283,9 @@
    "afhankelijkheden": "",
    "risico": "laag",
    "acceptatie": "Geen claim zonder werkende functie; volgende stap is duidelijk",
-   "tests": "",
-   "status": "IN_PROGRESS",
-   "reden": "Loopt nu"
+   "tests": "test/overstap.test.js, test/e2e/vergelijkers.e2e.js, test/e2e/familie.e2e.js, test/e2e/organisaties.e2e.js",
+   "status": "DONE",
+   "bewijs": "docs/optimalisatie/aanvullend.json"
   },
   {
    "id": "PLAN-08",

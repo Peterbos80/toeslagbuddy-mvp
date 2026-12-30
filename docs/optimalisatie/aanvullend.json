@@ -99,7 +99,7 @@
    "tests": "test/e2e/vergelijkers.e2e.js (nieuwe test), test/vergelijkers.test.js",
    "status": "DONE",
    "commit": "d46c923",
-   "bewijs": "Twee browsertests geslaagd met een nagebootste vergelijker"
+   "bewijs": "Twee browsertests geslaagd met een nagebootste vergelijker Na nakijken: een geblokkeerd bijscript of een trage vergelijker haalt het venster niet meer weg (test/e2e/vergelijkers.e2e.js)."
   },
   {
    "id": "AAN-05",

@@ -2,6 +2,19 @@
 
 _Gemaakt met `node scripts/backlog.js` uit `docs/optimalisatie/*.json`. Pas de lijsten aan, niet dit bestand._
 
+## Aanvullende producten en doelgroepen (batch 7)
+
+| Wat | Waarom | Bestanden | Commit |
+|---|---|---|---|
+| Drie perioden die elke ochtend vanzelf wisselen: open (12 november t/m 31 december), januari en wachten. Titel, intro, een blok bovenaan, de veelgestelde vraag, de kaart en de tabel op /besparen/ gebruiken dezelfde tekst. Bron: Rijksoverheid, overstappen naar een andere zorgverzekeraar. | Vanaf 1 januari 2027 stond er "Overstappen kan tot en met 31 december 2027", terwijl het voor 2027 dan te laat is. Wie zelf had opgezegd, zag pas onderaan dat hij tot en met 31 januari een nieuwe verzekering moet kiezen. | src/site/overstap.js, src/site/pages.js, src/site/stappen.js, src/site/fotos.js | d46c923, 1e36a93 |
+| Na 1 januari: titel en intro met de grenzen van 2027. De uitkomst zet eerst de grenzen van 2027 en een knop naar de rekenhulp van het CAK, daarna de berekening met "Let op: dit is de bijdrage van 2026". | Titel en tekst gingen na 1 januari nog over 2026 en zeiden dat de bedragen "omhoog gaan". De rekenhulp liet mensen zes velden invullen en rekende daarna niet. | src/site/familie-pages.js, public/js/familie-rekenhulp.js, test/e2e/familie.e2e.js | d46c923, 1e36a93 |
+| Bij elke vergelijker en op /besparen/: wie vergelijkt, verdienen wij eraan, kloppen de prijzen, en waar je gegevens heen gaan. Laadt hij niet, dan komt er een melding met "Probeer opnieuw" en een link naar de ACM. | Niet duidelijk wie vergelijkt en of de prijzen kloppen. Laadde de vergelijker niet, dan zag je een leeg vlak zonder uitleg. | src/site/vergelijkers.js, public/js/vergelijker.js, public/js/vergelijker-venster.js, src/site/ontwerp.css | d46c923 |
+| Twee groepen: vergelijken en overstappen, en hulp bij hoge energiekosten. De uitleg over Daisycon en onze vergoeding staat boven de partnerkaarten. De omschrijving noemt dat wij soms verdienen. | De intro sprak over drie vaste lasten, eronder stonden acht kaarten door elkaar. Uitleg over onze verdiensten stond pas onder de partnerkaarten, en de omschrijving zei "Onafhankelijk uitgelegd". | src/site/stappen.js | d46c923 |
+| Aangepast naar "wij krijgen een vergoeding als je iets afsluit", zonder volgorde en zonder "alle". Label Partnerlink blijft. | Beweringen die we niet kunnen waarmaken: "kleine vergoeding", "de goedkoopste eerst" en, zodra er een partner voor zorgverzekeringen komt, "vergelijk alle zorgverzekeringen". | public/js/partnerkaart.js, src/site/vergelijkers.js, site.config.js | d46c923 |
+| De zinnen wisselen op de dag zelf. | Zinnen die na 1 of 5 januari niet meer kloppen, zoals "Wat verandert er op 1 januari 2027?" en "Aanvragen vanaf 5 januari". | src/site/stappen.js, src/site/kansen-pages.js | d46c923 |
+| Zes kaarten met de vraag van de bezoeker en de link. Bij het formulier staat dat de mail meestal binnen een werkdag komt en dat je de code ook meteen kunt kopiëren. | Op de telefoon viel de kolom met de links buiten beeld. De tekst zei dat de code per mail komt, niet dat dat even duurt, en noemde een verkeerde bestandsgrootte. | src/site/organisaties.js, src/site/css/organisaties.css | d46c923 |
+| Knop "Controleer een cliënt" zichtbaar op de telefoon, sociaal raadslieden genoemd, en bij de pilot staat dat de controle nu al werkt. | Op de telefoon stond er op het eerste scherm geen knop. Sociaal raadslieden werden niet genoemd en het verschil tussen de werkende controle en de pilot was onduidelijk. | src/site/hulpverleners.js, src/site/css/hulpverleners.css | d46c923 |
+
 ## briefbuddy
 
 | Wat | Waarom | Bestanden | Commit |

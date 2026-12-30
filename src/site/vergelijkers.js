@@ -135,7 +135,7 @@ export function vergelijkerPagina(k, { media, versie, naam }) {
 <main>
 <div class="dc-tool ${v.klasse}" data-config="${esc(JSON.stringify(config))}"></div>
 </main>
-<script src="https://daisycon.tools/${v.tool}/app.js" charset="utf-8" defer></script>
+<script src="https://daisycon.tools/${v.tool}/app.js" charset="utf-8" defer data-hoofd></script>
 </body>
 </html>
 `;
