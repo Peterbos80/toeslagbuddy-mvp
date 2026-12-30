@@ -203,7 +203,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const open = await antwoorden({ opslag, mails: await ophalen(await client()), post, van: g.adres });
       await zoeken({ opslag, haal });
       if (new Date().getUTCDate() === 1) await opruimen(await client()).catch(() => {});
-      const mag = lees('data/agents/post.json').versturen === true && kantoortijd(new Date());
+      const plan = lees('data/agents/post.json');
+      const mag = plan.versturen === true && new Date().toISOString().slice(0, 10) >= (plan.vanaf || '') && kantoortijd(new Date());
       const r = mag ? await versturen({ opslag, post, van: g.adres }) : { goed: 0, fout: null };
       await opslag.log('verkoop', `Post: ${r.goed} nieuwsberichten verstuurd, ${open} antwoorden wachten op de werksessie.${r.fout ? ' Versturen lukte even niet.' : ''}`, { niveau: r.fout ? 'let-op' : 'info' });
       console.log(`✓ Post: gelezen${mag ? ' en verstuurd wat mocht' : ', er gaat nu niets uit'}`);

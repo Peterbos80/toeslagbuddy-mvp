@@ -31,7 +31,8 @@ export function nieuwsbericht(m, { feiten, provincies }) {
   const gebied = gebiedVan(m, provincies);
   const hier = gebied ? alle.filter((x) => gebied.includes(x.g)) : alle;
   if (!hier.length) return null;
-  const regel = (x) => `- ${naamVan(x.g)}: ${geld(x)}${!x.geschat && x.jaar < jaar ? ` (bedrag van ${x.jaar})` : ''}`;
+  const vanJaar = (x) => (!x.geschat && x.jaar < jaar ? ` (bedrag van ${x.jaar})` : '');
+  const regel = (x) => `- ${naamVan(x.g)}: ${geld(x)}${vanJaar(x)}`;
   let [een, ander] = [hier[0], hier[hier.length - 1]];
   // Weinig verschil in de eigen regio? Dan is het verschil met de rest van het land het nieuws
   if (ander.bedrag - een.bedrag < 40) ander = een.bedrag - alle[0].bedrag > alle[alle.length - 1].bedrag - een.bedrag ? alle[0] : alle[alle.length - 1];
@@ -40,7 +41,7 @@ export function nieuwsbericht(m, { feiten, provincies }) {
   const kop = `${veel ? 'De vijf laagste en de vijf hoogste bedragen' : 'De bedragen'} die we ${gebied ? 'in uw regio ' : ''}vonden, per jaar voor iemand die alleen woont:`;
   const tekst = `Beste redactie,
 
-Wie al jaren van een laag inkomen leeft, kan van de gemeente elk jaar een extra bedrag krijgen: de individuele inkomenstoeslag. Hoeveel dat is, hangt af van waar je woont. ${zin(een)}. ${plek(ander).replace(/^./, (c) => c.toUpperCase())} is dat ${geld(ander)}. Ook mensen met een baan kunnen het krijgen. Meestal moet je het zelf aanvragen.
+Wie al jaren van een laag inkomen leeft, kan van de gemeente elk jaar een extra bedrag krijgen: de individuele inkomenstoeslag. Hoeveel dat is, hangt af van waar je woont. ${zin(een)}${vanJaar(een)}. ${plek(ander).replace(/^./, (c) => c.toUpperCase())} is dat ${geld(ander)}${vanJaar(ander)}. Ook mensen met een baan kunnen het krijgen. Meestal moet je het zelf aanvragen.
 ${hier.length > 1 ? `\n${kop}\n${rij.map(regel).join('\n')}\n` : ''}
 Hoe we dit weten: we lazen de regels die gemeenten op overheid.nl publiceren. Van ${alle.length} gemeenten konden we het bedrag van nu goed vaststellen.${[...rij, een, ander].some((x) => x.geschat) ? ` 'Ongeveer' betekent dat de gemeente een percentage van de bijstandsnorm noemt. Wij rekenden dat om naar ${jaar}.` : ''}
 
