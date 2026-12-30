@@ -212,6 +212,9 @@ export function bezwaren(verhaal, tekst, terug = {}) {
   const recht = (t.match(VERBODEN) || []).filter((w) => !zin(bron).includes(zin(w)));
   if (recht.length) fout.push(`juridische term toegevoegd: ${recht[0]}`);
   if (CLAIM.test(t)) fout.push('beroep op een wet of vergoeding');
+  // Wat ontbreekt is een tip voor de schrijver, geen feit voor in de brief
+  if (/\bgeen (?:\p{L}+ )?(?:bewijs|reden|datum|verzoek)\b/iu.test(t) && !/bewijs|reden|datum|proof|reason/i.test(bron)) fout.push('tip als feit opgeschreven');
+  if (/\baangevraagd\b/i.test(t) && !/vraag|vroeg|vragen|asked|applied|request/i.test(bron)) fout.push('aanvraag niet uit het verhaal');
   const andersom = omgedraaid(bron, t);
   if (andersom) fout.push(`omgedraaid: ${andersom} kan juist niet`);
   if (/https?:|www\.|@|\*\*|^#|^\s*[-*•]\s/m.test(t)) fout.push('opmaak of link');

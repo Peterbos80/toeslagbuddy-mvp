@@ -18,3 +18,4 @@ _Gemaakt met `node scripts/backlog-groei.js` uit `docs/groei/backlog.json`. Pas 
 | 2026-12-30 | Hele site | Hersteld: snel doorscrollen na een tik in een veld springt niet meer terug |
 | 2026-12-30 | Marktonderzoek | Aantal kantoren gemeten bij Aegis; belscript in plaats van mail, omdat ongevraagde reclame per mail niet mag |
 | 2026-12-30 | Hele site | Live gezet na akkoord van de eigenaar; 13 van 13 controles op de echte site geslaagd |
+| 2026-12-30 | BriefBuddy | Hersteld: het AI-model kon omdraaien wat iemand niet kan betalen. Zo’n brief wordt nu geweigerd; proef met echte modellen 15 van 15 |

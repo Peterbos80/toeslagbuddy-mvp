@@ -161,3 +161,10 @@ test('een beroep op een wet of schadevergoeding komt nooit in de brief, ook niet
   // Een feit dat iemand zelf vertelt, mag wel
   assert.deepEqual(bezwaren('ik heb aangifte gedaan van fraude op 3 mei', 'Ik heb op 3 mei aangifte gedaan van fraude.'), []);
 });
+
+test('wat ontbreekt staat als tip bij de brief, nooit als feit erin', () => {
+  const v = 'ik verdien 1600 per maand en kan 210 euro aflossing niet missen';
+  assert.match(bezwaren(v, 'Ik kan 210 euro per maand niet missen. Ik heb geen bewijs van mijn inkomen.').join(), /tip als feit/);
+  assert.match(bezwaren(v, 'Ik kan 210 euro per maand niet missen. Ik heb een betalingsregeling aangevraagd.').join(), /aanvraag niet/);
+  assert.deepEqual(bezwaren('ik heb geen bewijs meer van de betaling op 3 mei', 'Ik heb geen bewijs meer van de betaling op 3 mei.'), []);
+});

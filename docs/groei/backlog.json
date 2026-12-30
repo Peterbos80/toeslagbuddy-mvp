@@ -850,6 +850,11 @@
    "datum": "2026-12-30",
    "onderdeel": "Hele site",
    "wat": "Live gezet na akkoord van de eigenaar; 13 van 13 controles op de echte site geslaagd"
+  },
+  {
+   "datum": "2026-12-30",
+   "onderdeel": "BriefBuddy",
+   "wat": "Hersteld: het AI-model kon omdraaien wat iemand niet kan betalen. Zo’n brief wordt nu geweigerd; proef met echte modellen 15 van 15"
   }
  ]
 }
