@@ -71,6 +71,9 @@ const bron = (lijst) => `<p class="bron">Bronnen: ${lijst.map(([t, u]) => `<a hr
 const twee = (partners) => samenOfApart({ a: { inkomen: 24000, huur: 650 }, b: { inkomen: 28000, huur: 700 }, huurSamen: 700, partners });
 const ouder = () => samenOfApart({ a: { inkomen: 26000, huur: 700, kinderen: [6] }, b: { inkomen: 38000, huur: 750 }, huurSamen: 700, partners: true });
 
+// De storing bij de BNG Bank (vanaf 28 december 2026). Na 15 januari verdwijnt dit deel vanzelf; het algemene advies blijft staan.
+const storing = () => new Date() < new Date('2027-01-16T00:00:00+01:00');
+
 export const momentPaginas = [
   {
     slug: '/uitbetaaldatum-toeslagen/',
@@ -95,6 +98,15 @@ ${beeldBlok('betaaldagen')}
 <li><strong>Klopt het nog steeds niet?</strong> Bel gratis de BelastingTelefoon: <a href="tel:08000543">0800 0543</a>.</li>
 </ol>
 <p><a class="knop-licht" href="/#check">Reken na hoeveel je hoort te krijgen</a> <a class="knop-licht" href="/brief-uitleggen/">Brief gekregen? Laat hem uitleggen</a></p>
+<h2 id="gemeente-later">Geen bijstand of leefgeld gekregen van je gemeente?</h2>
+${storing() ? `<p class="let-op"><strong>Storing bij de BNG Bank.</strong> Sommige gemeenten kunnen sinds 28 december niet op tijd betalen. Dat melden bijvoorbeeld <a href="https://sudwestfryslan.nl/publicatie/mogelijke-vertraging-betaling-uitkeringen-door-storing-bng-bank/" rel="noopener">Súdwest-Fryslân</a>, <a href="https://www.bergenopzoom.nl/betalingen-gemeente-vertraagd-door-storing-bij-bng-bank" rel="noopener">Bergen op Zoom</a> en <a href="https://www.weststellingwerf.nl/storing-bij-bng-bank-betalingen-mogelijk-later" rel="noopener">Weststellingwerf</a>. Dit kan elke dag veranderen: op de website van je eigen gemeente staat hoe het nu is.</p>` : ''}
+<ol>
+<li><strong>Kijk op de website van je gemeente</strong> of bel. Vraag wanneer je geld komt.</li>
+<li><strong>Heb je geen geld voor eten of medicijnen?</strong> Bel je gemeente meteen en zeg dat het dringend is. Vraag wat ze vandaag voor je kunnen doen. Lukt dat niet, bel dan gratis Geldfit: <a href="tel:08008115">0800 8115</a>.</li>
+<li><strong>Kun je een rekening niet op tijd betalen?</strong> Bel het bedrijf vóór de uiterste datum. Leg uit dat je geld later komt en vraag om uitstel. <a href="/brief-maken/">BriefBuddy zet een brief voor je klaar</a>.</li>
+<li><strong>Krijg je een sms of mail met een link over je betaling?</strong> Klik er niet op. Typ zelf het adres van je gemeente in.</li>
+</ol>
+<p>Heb je een bewindvoerder of budgetbeheerder? Bel die eerst: hij of zij betaalt je leefgeld. Zorgtoeslag, huurtoeslag en kindgebonden budget krijg je van Dienst Toeslagen, op de dagen hierboven.</p>
 <h2 id="ander-bedrag">Waarom is je toeslag van januari anders?</h2>
 <p>Je krijgt de toeslag van januari al in december. Het bedrag is bijna altijd anders dan de maand ervoor. Dat komt door twee dingen:</p>
 <ul>
@@ -116,6 +128,7 @@ ${bron([['Dienst Toeslagen, betaaldatums', BETAALDATA.bron], ['Dienst Toeslagen,
       ['Wanneer wordt zorgtoeslag uitbetaald?', `Rond de 20e van elke maand, voor de maand erna. ${BETAALDATA.data.slice(0, 3).map((x) => `${dagNaam(x.datum)} voor ${maandNaam(x.voor)}`).join(', ')}.`.replace(/, ([^,]*)$/, ' en $1')],
       ['Wanneer wordt de toeslag van januari betaald?', `In december. Je krijgt toeslag altijd vooraf: rond de 20e van de maand, voor de maand erna. ${eerstvolgende()}`],
       ['Waarom is mijn toeslag van januari anders dan die van december?', 'Op 1 januari gelden er nieuwe bedragen. En Dienst Toeslagen rekent met een schatting van je inkomen voor het nieuwe jaar. Controleer die schatting in Mijn toeslagen, bij Meldingen. Klopt hij niet, geef dan zelf een betere door. Je krijgt binnen 5 weken een nieuwe berekening.'],
+      ['Mijn uitkering, bijstand of leefgeld is niet gestort. Wat nu?', `${storing() ? 'Door een storing bij de BNG Bank betalen sommige gemeenten nu later. ' : ''}Kijk op de website van je gemeente of bel wanneer je geld komt. Heb je geen geld voor eten of medicijnen? Zeg dan dat het dringend is. Kun je een rekening niet op tijd betalen, vraag dan meteen om uitstel.`],
       ['Hoe laat staat mijn toeslag op mijn rekening?', 'Uiterlijk om 24.00 uur op de betaaldag. Het precieze tijdstip hangt af van je bank.'],
       ['Waarom heb ik deze maand minder toeslag gekregen?', 'Meestal omdat er iets is veranderd, zoals je inkomen of wie er bij je woont. Dienst Toeslagen rekent dan het hele jaar opnieuw uit en verdeelt wat er overblijft over de resterende maanden. In Mijn toeslagen zie je bij Meldingen wat er is veranderd.'],
       ['Worden huurtoeslag en zorgtoeslag op dezelfde dag betaald?', 'Ja, alle toeslagen hebben dezelfde betaaldag. Ze kunnen wel op verschillende momenten van die dag binnenkomen.'],

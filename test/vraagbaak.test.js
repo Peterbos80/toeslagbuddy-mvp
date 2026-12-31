@@ -141,3 +141,11 @@ test('Helder: een toeslag stopzetten hoeft meestal niet, en zo doe je het wel', 
     assert.match(JSON.stringify(r.beste), moet, q);
   }
 });
+
+test('index: de paginatitel staat er één keer in en de zoeker zet hem terug', async () => {
+  const { maakZoeker } = await import('../src/calc/vraagbaak.js');
+  const index = JSON.parse(readFileSync('dist/js/vraagbaak-index.json', 'utf8'));
+  assert.ok(index.docs.every((d) => d.s === 'pagina' || (d.s === 'faq' ? !d.t : !d.pt)), 'geen herhaalde titels in het bestand');
+  const { docs } = maakZoeker(index);
+  assert.ok(docs.every((d) => (d.s === 'sectie' ? d.pt : d.t)), 'elk antwoord weet bij welke pagina het hoort');
+});
