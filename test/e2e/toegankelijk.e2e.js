@@ -283,7 +283,10 @@ test('raakvlakken van 44 px op de telefoon; 320 px met grote letters en ruime te
       await p.evaluate((g) => document.documentElement.classList.toggle('groot', g), groot);
       const over = await p.evaluate(() => {
         const W = document.documentElement.clientWidth;
-        if (document.documentElement.scrollWidth > W + 1) return `${document.documentElement.scrollWidth} px breed`;
+        if (document.documentElement.scrollWidth > W + 1) {
+          const uit = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > W + 1 && !e.closest('nav')).slice(-3).map((e) => `${e.tagName}.${e.className?.baseVal ?? e.className} "${(e.innerText || '').slice(0, 24)}"`);
+          return `${document.documentElement.scrollWidth} px breed door ${uit.join(' en ')}`;
+        }
         const af = [...document.querySelectorAll('main button, main label, main a.knop, main h1, main h2, main h3')].find((e) => e.checkVisibility() && getComputedStyle(e).overflow === 'hidden' && !e.closest('.skip') && e.clientWidth > 5 && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4));
         return af ? `afgesneden: ${af.innerText.slice(0, 40)}` : null;
       });

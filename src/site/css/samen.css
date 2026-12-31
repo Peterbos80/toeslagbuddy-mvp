@@ -1,6 +1,6 @@
 /* Samen regelen: het beeld met twee kanten, de vier stappen en het delen vanuit de ToeslagenRadar */
 .tweekant { margin: 0; }
-.tk-rij { display: grid; gap: 0; }
+.tk-rij { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .tk-kaart { padding: 18px 20px; border-radius: var(--radius); background: var(--vlak); border: 1px solid var(--lijn); box-shadow: var(--schaduw-hoog); }
 .tk-wie { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 700; }
 .tk-wie .ico { flex: none; color: var(--merk-donker); }
@@ -41,7 +41,7 @@
 .samen-start span { color: var(--zacht); }
 /* Twee sporen: zelfde stap, twee kanten. Op de telefoon onder elkaar, met steeds wie het doet */
 .sporen { list-style: none; max-width: none; margin: 22px 0 0; padding: 0; counter-reset: sp; }
-.sporen li { margin: 0; padding: 20px 0; display: grid; gap: 12px 40px; border-top: 1px solid var(--lijn-sterk); counter-increment: sp; }
+.sporen li { margin: 0; padding: 20px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 40px; border-top: 1px solid var(--lijn-sterk); counter-increment: sp; }
 .sporen h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
 .sporen h3::before { content: counter(sp) '. '; color: var(--merk-donker); }
 .sporen p { margin: 0; }
