@@ -102,6 +102,7 @@ test('lijst uit Excel: inlezen, bijwerken, acties klaarzetten; een burgerservice
   const csv = 'Clientnr;Voornaam;Achternaam;BSN;Leeftijd;Inkomen;Gemeente\nN-1;Ada;Lijstman;111222333;44;19000;Delft\nD-102;Henk;Testman;123456782;61;19200;Enschede\n';
   await kies({ name: 'lijst.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) }); await dialoog.getByRole('heading', { name: '2 cliënten gevonden' }).waitFor(); assert.match(await tekst(dialoog), /weggelaten[^.]*BSN/i);
   await dialoog.getByRole('button', { name: /in het CRM/ }).click(); await dialoog.getByText('1 cliënt toegevoegd. 1 cliënt bijgewerkt.').waitFor(); await dialoog.getByRole('button', { name: /^(Nu niet|Klaar)$/ }).click();
-  await p.goto(`${s.basis}/crm/#/contacts`); await p.getByText('Ada Lijstman').first().waitFor(); assert.equal(await p.getByRole('link', { name: /Henk Testman/ }).count(), 1); assert.doesNotMatch(await p.locator('body').innerText(), /111222333/);
+  // Klikken, niet p.goto: Safari herlaadt dan de pagina, en de demo onthoudt niets
+  await p.getByRole('link', { name: 'Overzicht' }).first().click(); await p.getByRole('link', { name: 'Cliënten' }).first().click(); await p.getByRole('button', { name: 'Lijst uit Excel inlezen' }).waitFor(); await p.getByText('Ada Lijstman').first().waitFor(); assert.equal(await p.getByRole('link', { name: /Henk Testman/ }).count(), 1); assert.doesNotMatch(await p.locator('body').innerText(), /111222333/);
   await kies({ name: 'foto.xlsx', mimeType: 'application/zip', buffer: Buffer.from('geen excel') }); await dialoog.getByRole('heading', { name: 'Dit lukt nog niet' }).waitFor(); await ctx.close();
 });

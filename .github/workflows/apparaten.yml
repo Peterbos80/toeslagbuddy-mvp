@@ -57,6 +57,7 @@ jobs:
         if: matrix.deel == 'bestand'
         env:
           BESTAND: ${{ inputs.bestand }}
+          DEBUG: pw:api # elke stap van de browser in het logboek: zo zie je waar een test blijft hangen
         run: |
           [[ "$BESTAND" =~ ^[a-z0-9-]+$ ]] || { echo "Onbekend bestand"; exit 1; }
           node --test --test-reporter=tap --test-concurrency=1 --test-timeout=600000 "test/e2e/$BESTAND.e2e.js"

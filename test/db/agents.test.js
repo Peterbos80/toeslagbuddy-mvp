@@ -169,6 +169,8 @@ test('mailreeks: alleen met toestemming, hoogstens drie, elke stap één keer, e
   assert.equal((await voerUit({ soort: 'verkoop.mailen', agent: 'verkoop', invoer: {} }, ctx())).nieuw, 0, 'zonder sleutel gebeurt er niets');
 });
 
+// De teller rekent met de Nederlandse dag. Met current_date (UTC) faalde deze test elk eerste uur na middernacht.
+const VANDAAG = `(now() at time zone 'Europe/Amsterdam')::date`;
 test('teller en verbetercirkel: tellen, kans zien, verbeteren, effect meten en terugdraaien', async () => {
   const tel = (d) => db.als(null, `select public.tel_bezoek('${JSON.stringify(d)}')`);
   await tel({ p: '/zorg/', b: 'google', a: 'm' });
@@ -181,9 +183,9 @@ test('teller en verbetercirkel: tellen, kans zien, verbeteren, effect meten en t
   await assert.rejects(db.als(null, 'select * from agents.teller'), /permission denied/);
 
   // Vier weken bezoek: velen beginnen, weinig ronden af → precies één opdracht voor die pagina
-  await db.sql(`insert into agents.teller (dag, soort, naam, pagina, aantal) select current_date - d, x.soort, x.naam, x.pagina, x.n from generate_series(1, 27) d,
+  await db.sql(`insert into agents.teller (dag, soort, naam, pagina, aantal) select ${VANDAAG} - d, x.soort, x.naam, x.pagina, x.n from generate_series(1, 27) d,
     (values ('pagina', '/huur/', '', 40), ('bron', 'google', '/huur/', 30), ('gebeurtenis', 'start-huur', '/huur/', 20), ('gebeurtenis', 'event-huur', '/huur/', 4), ('gebeurtenis', 'partner-energie', '/huur/', 2), ('pagina', '/weg/', '', 40)) x (soort, naam, pagina, n)`);
-  await db.sql(`insert into agents.teller values (current_date - 1, 'gebeurtenis', 'niet-gevonden', '/oud-adres/', 9)`);
+  await db.sql(`insert into agents.teller values (${VANDAAG} - 1, 'gebeurtenis', 'niet-gevonden', '/oud-adres/', 9)`);
   // De lus: meten → kiezen → (bouwen) → effect meten → terugdraaien → leren
   const nu = () => ctx({ nu: new Date() });
   let u = await inzichten(nu());
