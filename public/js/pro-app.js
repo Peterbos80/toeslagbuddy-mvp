@@ -129,6 +129,10 @@ ${puntenHtml(c)}
 <div class="hv-dossier"><h4>Voor het dossier</h4><textarea id="hv-notitie" rows="9" readonly aria-label="Notitie voor het dossier">${esc(notitie)}</textarea><pre class="hv-print">${esc(notitie)}</pre>
 <div class="pro-knoppen geen-print"><button type="button" class="knop" data-hv-kopieer>Kopieer de notitie</button><button type="button" class="knop-licht" data-hv-print>Printen of PDF</button><button type="button" class="knop-licht" data-hv-volgende>Volgende cliënt</button></div>
 <p class="hint geen-print">Met ‘Volgende cliënt’ bewaar je deze uitkomst in een lijst op dit scherm. Die lijst kun je straks downloaden.</p></div>
+<div class="hv-verder geen-print"><h4>En je andere cliënten?</h4>
+<p>Je kunt je hele lijst in één keer nakijken. Een nummer per cliënt is genoeg.</p>
+<div class="pro-knoppen"><button type="button" class="knop-licht" data-hv-naar-lijst>Controleer je hele lijst</button></div>
+<p><a href="#samen">Laat een cliënt het zelf invullen</a> of <a href="#hv-mail-kop">krijg vier keer per jaar een seintje</a>.</p></div>
 </section>`;
   uitEen.querySelector('[data-hv-kopieer]').addEventListener('click', async (e) => {
     const vak = $('#hv-notitie');
@@ -142,6 +146,13 @@ ${puntenHtml(c)}
     }
   });
   uitEen.querySelector('[data-hv-print]').addEventListener('click', () => print('client'));
+  // Van één cliënt naar het hele kantoor. Kwam de cliënt via een gedeelde link, dan tellen we dat apart (alleen dát, niet wie)
+  uitEen.querySelector('[data-hv-naar-lijst]').addEventListener('click', () => {
+    if (gedeeld) tel('delen-naar-lijst');
+    toon('lijst');
+    $('#check').scrollIntoView({ block: 'start' });
+    $('#pro-kies').focus({ preventScroll: true });
+  });
   uitEen.querySelector('[data-hv-volgende]').addEventListener('click', () => {
     rijen = rijen.filter((r) => r.clientnr !== huidig.rij.clientnr).concat(huidig.rij);
     huidig = null;

@@ -1,6 +1,6 @@
 # Verdienmodel
 
-> **Prijzen voor organisaties** staan nu in [pro-verdienmodel.md](pro-verdienmodel.md) (drie maten: € 15, € 39 en € 99 per maand, als hypothese). Dit document blijft gelden voor de andere inkomsten.
+> **Prijzen voor organisaties** staan nu in [pro-verdienmodel.md](pro-verdienmodel.md): de controle gratis, het CRM € 9 of € 19 per maand (besluit eigenaar, 30 december). Tabel 2 en 3 hieronder zijn van vóór dat besluit. Dit document blijft gelden voor de andere inkomsten.
 
 Stand 30 december 2026. **Er is nog geen betalende klant.** Bedragen zonder bron zijn aannames en staan zo benoemd. Werkelijke omzet en
 bezoekcijfers staan niet hier, omdat deze map openbaar is; die staan in het afgeschermde weekrapport.

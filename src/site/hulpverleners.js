@@ -261,11 +261,11 @@ ${uitlegVideo('pro')}
 <p>Je betaalt niet per collega en niet per dossier. Werk je met tien mensen? Dan blijft de prijs gelijk.</p>
 <ul class="hv-prijzen">
 <li><h3>Controle</h3><p class="hv-prijs"><strong>Gratis</strong></p><p>Eén cliënt of je hele lijst nakijken op deze pagina. Zonder account.</p><p><a class="knop-licht" href="#check">Begin met controleren</a></p></li>
-<li><h3>CRM klein</h3><p class="hv-prijs"><strong>€ ${PRIJS.klein}</strong> per maand</p><p>Tot ${PRIJS.tot} cliënten. Al je collega’s erbij.</p><p><a class="knop-licht" href="/crm/kantoor/" data-ev="start-crm">Begin gratis</a></p></li>
-<li class="hv-beste"><h3>CRM heel kantoor</h3><p class="hv-prijs"><strong>€ ${PRIJS.kantoor}</strong> per maand</p><p>Zoveel cliënten als je wilt. Al je collega’s erbij.</p><p><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Begin gratis</a></p></li>
+<li><h3>CRM klein</h3><p class="hv-prijs"><strong>€ ${PRIJS.klein}</strong> per maand</p><p>Tot ${PRIJS.tot} cliënten. Al je collega’s erbij.</p><p><a class="knop-licht" href="/crm/kantoor/" data-ev="start-crm">Maak je kantoor aan</a></p></li>
+<li class="hv-beste"><h3>CRM heel kantoor</h3><p class="hv-prijs"><strong>€ ${PRIJS.kantoor}</strong> per maand</p><p>Zoveel cliënten als je wilt. Al je collega’s erbij.</p><p><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Maak je kantoor aan</a></p></li>
 </ul>
 <ul>
-<li><strong>De eerste maand is gratis.</strong> Zeg je daarna niets, dan stopt het vanzelf. Je betaalt alleen als je zelf ja zegt.</li>
+<li><strong>De eerste maand is gratis.</strong> Die begint pas als je CRM opengaat. Zeg je daarna niets, dan stopt het vanzelf. Je betaalt alleen als je zelf ja zegt.</li>
 <li><strong>Geen opstartkosten.</strong> Je kunt elke maand opzeggen.</li>
 <li><strong>Waarom zo goedkoop?</strong> Alles gaat online en je zet je cliënten er zelf in. Er komt geen verkoper langs.</li>
 </ul>
@@ -273,7 +273,7 @@ ${uitlegVideo('pro')}
 <h2 id="pilot">Begin gratis met je kantoor</h2>
 <ol class="kort">
 <li><strong>Maak een account.</strong> Je krijgt een code per e-mail. Daarna koppel je een app op je telefoon, zodat niemand anders erin kan.</li>
-<li><strong>Teken de overeenkomst.</strong> Dat gaat online. Je kunt hem <a href="/hulpverleners/overeenkomst/">eerst rustig lezen</a>.</li>
+<li><strong>Teken de overeenkomst.</strong> Je krijgt een mail zodra hij voor je klaarstaat. Tekenen gaat online en daarna gaat je CRM open. Je kunt hem <a href="/hulpverleners/overeenkomst/">nu al rustig lezen</a>.</li>
 <li><strong>Zet je cliënten erin.</strong> Lees je lijst in, ook als die uit een ander pakket komt. Je ziet meteen wie een toeslag mist. Weet je een inkomen niet? Dan laat je de cliënt het invullen.</li>
 </ol>
 <p class="bh-acties"><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Maak je kantoor aan</a> <a class="knop-licht" href="/crm/" data-ev="start-crm-demo">Bekijk eerst de demo</a></p>
@@ -284,8 +284,9 @@ ${aanmelden()}`,
   faq: [
     ['Ik ben budgetcoach of bewindvoerder. Wat heb ik hieraan?', 'Je ziet per cliënt of er een toeslag mist of een terugbetaling dreigt, wat je moet doen en wat je in het dossier zet. Dat scheelt opzoeken en narekenen.'],
     ['Kost dit iets?', `De controle is gratis en zonder account. Het CRM kost € ${PRIJS.klein} per maand tot ${PRIJS.tot} cliënten, of € ${PRIJS.kantoor} per maand voor je hele kantoor. De eerste maand is gratis.`],
+    ['Kan ik meteen beginnen?', 'Met de controle en de demo wel. Voor het CRM maak je eerst een account. Je krijgt een mail zodra de overeenkomst voor je klaarstaat. Na het tekenen gaat je CRM open en begint je gratis maand.'],
     ['Betaal ik per collega?', 'Nee. Al je collega’s werken mee voor dezelfde prijs.'],
-    ['Heb ik een verwerkersovereenkomst nodig?', 'Voor de controle op deze pagina niet: die draait in je eigen browser. Voor het CRM wel, want daar bewaar je gegevens van cliënten. Je tekent hem online als je een account maakt.'],
+    ['Heb ik een verwerkersovereenkomst nodig?', 'Voor de controle op deze pagina niet: die draait in je eigen browser. Voor het CRM wel, want daar bewaar je gegevens van cliënten. Je maakt eerst een account en tekent hem daarna online.'],
     ['Loopt het CRM na de gratis maand vanzelf door?', 'Nee. Zeg je niets, dan stopt het en betaal je niets. Je kunt je gegevens eerst downloaden.'],
     ['Vervangt dit mijn software voor bewindvoering?', 'Voor een deel. Budget, schulden, termijnen, brieven en de optelling voor de rekening en verantwoording zitten in het CRM. Betalingen doen kan niet, en er is geen koppeling met je bank of met Mijn CBM. Heb je dat nodig? Dan houd je je eigen software ernaast.'],
     ['Kan ik een Excel-bestand gebruiken?', 'Ja, een .xlsx- of CSV-bestand. Je computer leest het zelf, er wordt niets verstuurd. Staat er boven de kolomnamen nog een titel, dan slaan we die over.'],
@@ -372,7 +373,7 @@ export const overeenkomstPagina = {
   title: 'Verwerkersovereenkomst voor het CRM van ToeslagBuddy',
   description: 'Lees vooraf wat we afspreken over de gegevens van je cliënten in het CRM. In gewone taal, volgens artikel 28 van de AVG. Je tekent online.',
   h1: 'De overeenkomst voor je CRM',
-  intro: 'Zet je gegevens van cliënten in het CRM? Dan maken we hier afspraken over. Je leest hem hier en tekent hem online als je een account maakt.',
+  intro: 'Zet je gegevens van cliënten in het CRM? Dan maken we hier afspraken over. Je leest hem hier en tekent hem online, nadat je een account hebt gemaakt.',
   body: () => `
 <p><strong>Kort gezegd:</strong> de gegevens blijven van jou. Ze gaan versleuteld naar de server en wij kunnen ze niet lezen. Je kunt altijd stoppen, alles downloaden en alles wissen.</p>
 <p class="bh-acties"><a class="knop" href="/crm/kantoor/" data-ev="start-crm">Maak je kantoor aan</a> <a class="knop-licht" href="/crm/" data-ev="start-crm-demo">Bekijk eerst de demo</a></p>

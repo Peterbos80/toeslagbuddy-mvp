@@ -29,6 +29,8 @@
 .samen-wegen li { margin: 0; }
 .samen-wegen li + li { border-top: 1px solid var(--lijn); }
 .samen-wegen a { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 0; color: var(--tekst); text-decoration: none; }
+/* Op de telefoon blijft rechts plaats voor de knop van Helder */
+@media (max-width: 600px) { .samen-wegen a { grid-template-columns: 92px minmax(0, 1fr); padding-right: 26px; } }
 .samen-wegen .foto-beeld { aspect-ratio: 3 / 2; border-radius: var(--radius-s); }
 .samen-wegen strong, .samen-wegen strong + span { display: block; }
 .samen-wegen strong + span { color: var(--zacht); line-height: 1.4; }
