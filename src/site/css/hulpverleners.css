@@ -45,7 +45,8 @@
 .hv-print { display: none; }
 .hv-antwoord .signalen li, .client .signalen li { max-width: none; padding: 10px 0; }
 .hv-dossier { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--lijn); }
-.hv-dossier h4 { margin: 0 0 8px; }
+.hv-dossier h4, .hv-verder h4 { margin: 0 0 8px; }
+.hv-verder { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--lijn); }
 .hv-dossier textarea { min-height: 220px; margin-bottom: 12px; background: var(--vlak-2); }
 .client.hv-mist, .client.hv-terug, .client.hv-beide, .client.hv-klopt, .client.hv-let-op { border-left: 5px solid var(--hv); }
 .hv-oordeel { margin: 0; flex: 1 1 260px; }
@@ -78,3 +79,21 @@
 .hv-prijzen .hv-beste { border: 2px solid var(--merk); }
 .hv-prijs { margin: 6px 0; }
 .hv-prijs strong { font-size: 2.1rem; line-height: 1.1; }
+
+/* De vier stappen die ook de cliënt doorloopt; tegelijk de weg door deze pagina */
+.hv-vier ol { list-style: none; max-width: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); counter-reset: hv4; }
+.hv-vier li { margin: 0; counter-increment: hv4; }
+.hv-vier a { display: block; height: 100%; padding: 14px 16px; border-radius: var(--radius-s); background: var(--vlak-2); color: var(--tekst); text-decoration: none; }
+.hv-vier strong { display: block; font-family: var(--font-kop); font-size: 1.25rem; font-weight: 560; }
+.hv-vier strong::before { content: counter(hv4) '. '; color: var(--merk-donker); }
+.hv-vier span { display: block; color: var(--zacht); font-size: 1rem; line-height: 1.4; }
+.hv-vier a:hover { background: var(--merk-licht); }
+.hv-vier a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) { .hv-vier ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Wat een cliënt zelf deelde, boven het ingevulde formulier */
+.hv-gedeeld { margin: 8px 0 24px; padding: 18px 20px; border-radius: var(--radius); background: var(--merk-licht); }
+.hv-gedeeld h3 { margin: 0 0 6px; }
+.hv-gedeeld h3:focus { outline: none; }
+.hv-gedeeld p { margin: 0 0 8px; }
+.hv-gedeeld ul { margin: 0 0 12px; }
+#hv-bericht { width: 100%; background: var(--vlak-2); }

@@ -131,9 +131,9 @@
       "product": "Cliëntenlijst controleren op gemiste toeslagen en te hoge voorschotten",
       "pagina": "/hulpverleners/",
       "waarde": {
-        "bedrag": 120,
+        "bedrag": 204,
         "soort": "aanname",
-        "uitleg": "€ 10 per maand per kantoor. Complete software kost € 24,90 tot € 100 per maand, dus een losse controle kan niet veel meer kosten. Nog door niemand betaald"
+        "uitleg": "gemiddeld € 17 per maand per kantoor, bij € 9 tot 25 cliënten en € 19 voor een heel kantoor. Nog door niemand betaald"
       },
       "beslissnelheid": 0.5,
       "route": "branche",

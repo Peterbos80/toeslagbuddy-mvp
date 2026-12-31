@@ -3,6 +3,7 @@
 import { momenten, ics, googleAgendaUrl, schoonProfiel, datumTekst, maandTekst, dagenTot } from './buddy.js';
 import { tel } from './hulp-gedeeld.js';
 import { overzicht } from './overzicht.js';
+import { deelBlok, toonDelen } from './deel-antwoorden.js';
 import { SLEUTEL, KAPOT, lees, schrijf, schoon, leeg, isBuddy } from './buddy-opslag.js';
 
 const app = document.querySelector('[data-mijn-buddy]');
@@ -169,6 +170,7 @@ ${contractenHtml()}
 <p class="formulier-status" data-mb-status role="status" aria-live="polite"></p>
 </section>
 ${radar ? '' : radarHtml(null)}
+${overzicht() ? deelBlok() : ''}
 </div>`;
 }
 
@@ -246,6 +248,7 @@ if (app) {
   app.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
+    if (t.matches('[data-deel-maak]')) { toonDelen(t.closest('[data-delen]'), overzicht().antwoorden); return; }
     if (t.matches('[data-kind-erbij]')) {
       staat.profiel.kinderen.push({ geboren: '', naam: '' });
       bewaar();

@@ -45,7 +45,7 @@ import { hulpPaginas } from './hulpmiddelen.js';
 import { briefSoorten } from './brief-soorten.js';
 import { organisatiePaginas } from './organisaties.js';
 import { kansenPaginas, speeltNuHome, themaKaart } from './kansen-pages.js';
-import { voorAnderen, missieHome } from './thuis.js';
+import { missieHome } from './thuis.js';
 import { radarPaginas } from './radar-pages.js';
 import { belastingPaginas } from './belasting-pages.js';
 import { gemeentePaginas } from './gemeente-pages.js';
@@ -125,7 +125,7 @@ export const pages = [
     title: `Toeslagen berekenen ${NIEUWSTE_JAAR} én regelen | ToeslagBuddy`,
     description: `Bereken gratis al je toeslagen voor ${NIEUWSTE_JAAR} en regel het meteen: aanvragen, je brief laten uitleggen, bezwaar maken of in delen terugbetalen. Zonder DigiD.`,
     h1: 'Laat geen geld liggen',
-    css: 'thuis',
+    css: ['thuis', 'samen'],
     intro: `Ontdek welke toeslagen en regelingen in ${NIEUWSTE_JAAR} bij jouw situatie passen.`,
     calc: 'alles',
     anker: 'check',
@@ -143,7 +143,6 @@ ${speeltNuHome(themas, nieuwsKort(nieuws.items))}
 <h2 id="alle-kop">Alle toeslagen en regelingen op een rij</h2>
 ${kaartenAlle}
 </section>
-${voorAnderen()}
 ${missieHome()}
 <section class="klopt" aria-labelledby="klopt-kop">
 <h2 id="klopt-kop">Zo weet je dat het klopt</h2>

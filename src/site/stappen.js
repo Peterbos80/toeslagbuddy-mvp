@@ -9,6 +9,7 @@
 import { icoon, partnerBlok, vergelijkerBlok, interesseBlok } from './layout.js';
 import { tabel } from './tabellen.js';
 import { invullenPagina } from './invullen.js';
+import { samenPagina } from './samen-regelen.js';
 import { hulpverlenersPagina, bewindvoerderPagina, overeenkomstPagina, pilotPagina } from './hulpverleners.js';
 import { JAAR } from '../calc/params.js';
 import { overstapMoment } from './overstap.js';
@@ -391,7 +392,7 @@ ${eerlijk}`,
   },
   {
     slug: '/mijn-buddy/',
-    css: 'buddy',
+    css: ['buddy', 'samen'],
     kort: 'Mijn Buddy',
     title: 'Mijn Buddy: je deadlines voor toeslagen en vaste lasten',
     description: 'Al je geldmomenten op één rij: toeslag aanvragen, voorschot, aangifte, zorgverzekering en aflopende contracten. In je eigen agenda, gratis en zonder account.',
@@ -510,6 +511,7 @@ ${interesseBlok('kluis', 'Zou je betalen voor een kluis die op al je apparaten w
       ['Hoe lang moet ik mijn toeslagpapieren bewaren?', 'Ons advies is minstens 5 jaar na het jaar waar ze over gaan. Je kunt Dienst Toeslagen tot 5 jaar na het einde van het toeslagjaar vragen een beslissing te herzien, en de Belastingdienst kan tot 5 jaar terug een navorderingsaanslag opleggen.'],
     ],
   },
+  samenPagina,
   hulpverlenersPagina,
   bewindvoerderPagina,
   pilotPagina,

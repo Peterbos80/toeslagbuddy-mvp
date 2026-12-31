@@ -101,8 +101,6 @@
 .vs-uitleg dd { margin: 2px 0 0; color: var(--zacht); }
 .visie .stap-buddy { margin-top: clamp(48px, 7vw, 80px); }
 .raster-thuis .thema-raster { gap: 32px; margin-top: 26px; }
-.anderen-raster { display: grid; gap: 28px; margin-top: 22px; }
-@media (min-width: 701px) { .anderen-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
 .missie { display: grid; gap: 28px; align-items: center; }
 .missie p { max-width: 58ch; }
 .missie .uitlegvideo { margin: 0; min-width: 0; }

@@ -55,3 +55,4 @@ Waarom een register, ondanks minder dan 250 medewerkers: de uitzondering van art
 | 2026-09-29 | Eerste versie; Web3Forms vervangen door Supabase + Brevo (V5) | Bouwagent B |
 | 2026-12-30 | V12 en V13 (CRM voor kantoren, wij zijn verwerker) en V14 (redacties) toegevoegd | Werksessie |
 | 2026-12-30 | V15 (cliënt vult zelf in via een link) toegevoegd; overeenkomst naar versie 2027-02 | Werksessie |
+| 2026-12-31 | Bekeken: antwoorden delen met een hulpverlener (`/samen-regelen/`). Geen verwerking door ons: de antwoorden staan in de link achter het #, de bezoeker verstuurt hem zelf. Wel genoemd in de privacyverklaring | Werksessie |

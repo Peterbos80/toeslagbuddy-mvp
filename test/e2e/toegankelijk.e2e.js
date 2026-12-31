@@ -12,7 +12,7 @@ const fouten = [];
 before(async () => (s = await start()));
 after(async () => { await s.stop(); assert.deepEqual(fouten, [], 'geen JavaScript-fouten'); });
 
-const ROUTES = ['/', '/toeslagenradar/', '/brief-uitleggen/', '/brief-maken/', '/mijn-buddy/', '/vraag/', '/huurtoeslag-berekenen/', '/energie-besparen/'];
+const ROUTES = ['/samen-regelen/', '/', '/toeslagenradar/', '/brief-uitleggen/', '/brief-maken/', '/mijn-buddy/', '/vraag/', '/huurtoeslag-berekenen/', '/energie-besparen/'];
 const TELEFOON = { viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce', bypassCSP: true };
 const ctxVoor = (o = {}) => s.browser.newContext({ ...TELEFOON, ...o });
 

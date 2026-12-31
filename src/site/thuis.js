@@ -2,6 +2,7 @@
 //  1. de keukentafel: een brede foto met de eerste drie vragen (de Snelcheck) erop, die doorgaan in de ToeslagenRadar, precies waar anders de brieven liggen
 //     erboven de twee vragen waarmee mensen komen: waar heb ik recht op, en ik heb een brief gekregen
 //  2. zo werkt het: vragen beantwoorden, je kansen zien, regelen
+//     daarna: je hoeft het niet alleen te doen. Delen met je hulpverlener, of zelf iemand helpen (samen-regelen.js)
 //  3. vijf herkenbare situaties met een foto (src/site/fotos.js)
 //  4. waar we bij helpen: drie soorten hulp, met elk één knop en wat daar verder bij hoort
 //  5. de volledige check, Helder, wat er nu speelt, en waarom we dit doen
@@ -78,21 +79,6 @@ ${stap('Betaal niets terug', 'Een brief gekregen, of verandert er iets in je lev
 ${stap('Verlaag je vaste lasten', 'Een toeslag is geld erbij. Wat je overhoudt, hangt ook af van wat er elke maand afgaat. Wij leggen uit wanneer je kunt overstappen en waar je op let.', ['/besparen/', 'Bekijk je vaste lasten'], [['/zorgverzekering-overstappen/', 'Zorgverzekering'], ['/energie-besparen/', 'Energie'], ['/internet-en-mobiel-besparen/', 'Internet en mobiel']], tocht ? img(tocht, '(max-width: 899px) 92vw, 560px', true) : '', 'is-foto')}
 </ol>
 <div class="stap-buddy"><span class="o-ico">${icoon('kalender', 'groot')}</span><div><strong>Vergeet geen datum.</strong> <span>Mijn Buddy zet alle deadlines in je eigen agenda, zonder account. Krijg je liever een mail? Dan sturen we een <a href="/herinneringen/">herinnering op de vaste momenten</a>.</span></div><a class="knop-licht" href="/mijn-buddy/">Open Mijn Buddy</a></div>
-</section>`;
-}
-
-/** Help je iemand anders? Twee ingangen met een foto. */
-export function voorAnderen() {
-  const kaart = (id, url, titel, tekst) => {
-    const f = foto(id);
-    return `<a class="ander" href="${url}">${f ? `<span class="foto-beeld">${img(f, '(max-width: 700px) 92vw, 540px', true)}</span>` : ''}<strong>${titel}</strong><span>${tekst}</span></a>`;
-  };
-  return `<section class="anderen" aria-labelledby="anderen-kop">
-<h2 id="anderen-kop">Help je iemand anders?</h2>
-<div class="anderen-raster">
-${kaart('familie-dochter-vader', '/familie/', 'Je ouders of je partner', 'Eigen bijdrage voor de Wmo en het verpleeghuis, aftrek van zorgkosten en een checklist na een overlijden.')}
-${kaart('hulpverlener-gesprek', '/hulpverleners/', 'Je cliënten', 'Voor bewindvoerders en budgetcoaches: controleer je hele lijst in één keer op gemiste toeslagen en terugbetalingen.')}
-</div>
 </section>`;
 }
 

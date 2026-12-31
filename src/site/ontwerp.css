@@ -210,6 +210,7 @@ footer.site .voet-merk p { margin: 14px 0 0; max-width: 30ch; color: var(--voet-
 footer.site .kolommen { grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 28px 24px; }
 footer.site h2 { font-family: var(--font); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--voet-zacht); margin: 0 0 12px; }
 footer.site li { margin: 0; }
+@media (min-width: 900px) { footer.site .kolommen > div:last-child { grid-column: 1 / -1; } footer.site .kolommen > div:last-child ul { display: flex; flex-wrap: wrap; columns: auto; gap: 0 28px; } }
 footer.site a { color: var(--voet-tekst); text-decoration: none; display: inline-block; padding: 5px 0; }
 footer.site a:hover { color: var(--merk-donker); text-decoration: underline; }
 footer.site .bedrijf, footer.site .disclaimer { border-top: 1px solid var(--voet-lijn); margin-top: 32px; padding-top: 20px; color: var(--voet-zacht); font-size: .875rem; }
@@ -1348,12 +1349,6 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 
 .raster-thuis .thema-datum { margin-left: 0; }
 
-.ander { display: block; color: var(--tekst); text-decoration: none; }
-.ander .foto-beeld { aspect-ratio: 16 / 9; border-radius: var(--radius); }
-.ander strong { display: block; margin: 14px 0 4px; font-family: var(--font-kop); font-weight: 560; font-size: 1.5rem; line-height: 1.2; }
-.ander > span:last-child { color: var(--zacht); }
-.ander:hover { color: var(--tekst); }
-.ander:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .raster-thuis .helder-blok { padding: clamp(20px, 3.4vw, 40px); border: 0; border-radius: var(--radius-l); }
 @media (min-width: 900px) { .raster-thuis .helder-blok .hg-doelen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 

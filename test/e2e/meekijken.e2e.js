@@ -27,10 +27,10 @@ test('na een uitgelegde brief kan iemand zijn hulpverlener laten meekijken; we t
   await p.goto(`${s.basis}/brief-uitleggen/`);
   await p.locator('textarea').first().fill('Dienst Toeslagen. Datum: 20 december 2026. Definitieve berekening zorgtoeslag 2025. U moet € 312 terugbetalen. Betaal vóór 31 januari 2027.');
   await p.locator('form button[type=submit], [data-bu-lees]').first().click();
-  const link = p.locator('.meekijken a');
+  const link = p.locator('.meekijken [data-meekijken]');
   await link.waitFor();
   assert.doesNotMatch(decodeURIComponent(await link.getAttribute('href')), /312|zorgtoeslag/);
-  await p.evaluate(() => { window.geteld = []; window.goatcounter = { count: (v) => window.geteld.push(v.path) }; document.querySelector('.meekijken a').addEventListener('click', (e) => e.preventDefault()); });
+  await p.evaluate(() => { window.geteld = []; window.goatcounter = { count: (v) => window.geteld.push(v.path) }; document.querySelector('.meekijken [data-meekijken]').addEventListener('click', (e) => e.preventDefault()); });
   await link.click();
   assert.deepEqual(await p.evaluate(() => window.geteld), ['meekijken-mail']);
   await p.close();
