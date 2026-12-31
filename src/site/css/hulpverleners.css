@@ -45,7 +45,8 @@
 .hv-print { display: none; }
 .hv-antwoord .signalen li, .client .signalen li { max-width: none; padding: 10px 0; }
 .hv-dossier { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--lijn); }
-.hv-dossier h4 { margin: 0 0 8px; }
+.hv-dossier h4, .hv-verder h4 { margin: 0 0 8px; }
+.hv-verder { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--lijn); }
 .hv-dossier textarea { min-height: 220px; margin-bottom: 12px; background: var(--vlak-2); }
 .client.hv-mist, .client.hv-terug, .client.hv-beide, .client.hv-klopt, .client.hv-let-op { border-left: 5px solid var(--hv); }
 .hv-oordeel { margin: 0; flex: 1 1 260px; }

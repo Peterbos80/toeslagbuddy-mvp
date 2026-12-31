@@ -1,0 +1,1 @@
+import{Qt as e,W as t,Zt as n,_t as r,a as i,en as a,gt as o,i as s,n as c,nn as l,o as u,qt as d,t as f}from"./bron-C7de61Ds.js";var p=l(a(),1),m=e(),h=n();r({locale:o}),t();var g=f(s(),c);m.createRoot(document.getElementById(`root`)).render(h.jsx(p.StrictMode,{children:h.jsx(i,{dataProvider:g,authProvider:c,i18nProvider:u,store:d(),disableTelemetry:!0})}));

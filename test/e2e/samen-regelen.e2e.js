@@ -8,7 +8,8 @@ const past = (p) => p.evaluate(() => document.documentElement.scrollWidth <= inn
 
 // De Radar invullen zoals iemand dat doet: huurt, alleen, krijgt alleen zorgtoeslag
 async function vulRadar(p) {
-  const kies = async (naam, w) => { await p.locator(`[name=${naam}][value="${w}"]`).check({ force: true }); };
+  // Op het label klikken, zoals een mens: Playwright wacht dan tot de stap niet meer schuift
+  const kies = async (naam, w) => { const v = p.locator(`[name=${naam}][value="${w}"]`); await p.locator('label').filter({ has: v }).click(); assert.ok(await v.isChecked(), `${naam}=${w}`); };
   const verder = () => p.locator('[data-radar-form] button[type=submit]:visible').click();
   await kies('partner', 'nee'); await p.fill('[name=leeftijd]', '42'); await verder();
   await kies('wonen', 'huur'); await p.fill('[name=kaleHuur]', '690'); await verder();
@@ -60,6 +61,9 @@ for (const [naam, breed] of [['telefoon', 390], ['laptop', 1280]]) {
     await p.locator('.hv-mist').first().waitFor();
     assert.match(await p.locator('#hv-uitkomst').innerText(), /416/);
     assert.ok(await past(p), 'niets steekt uit');
+    // Van deze ene cliënt naar de hele lijst van het kantoor
+    await p.locator('[data-hv-naar-lijst]').click();
+    assert.ok(await p.locator('#pro-invoer').isVisible(), 'de lijst staat open');
     // Wat iemand invulde, gaat nooit naar een server
     assert.deepEqual(verzoeken.filter((u) => /overzicht=|18500|kaleHuur/.test(u.split('#')[0])), []);
     assert.deepEqual(fout, []);
