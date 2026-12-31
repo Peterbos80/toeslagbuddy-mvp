@@ -647,7 +647,8 @@ test('Mijn Buddy: profiel invullen geeft momenten, bewaard na herladen, agendabe
   await p.locator('#mb-kind-0').dispatchEvent('change');
   const met = await app.locator('.mb-moment').count();
   assert.ok(met > zonder, `${met} momenten met huur en kind, ${zonder} zonder`);
-  assert.match(await tekst(app.locator('[data-mb-tijdlijn]')), /huur/i);
+  // textContent: verderop in het jaar staat een moment ingeklapt onder 'Toon ook de … datums daarna'
+  assert.match(await app.locator('[data-mb-tijdlijn]').textContent(), /Huur veranderd per 1 juli/);
   // Elk moment heeft een stapkleur en een knop naar de rekenhulp
   assert.equal(await app.locator('.mb-moment:not(.s1):not(.s2):not(.s3)').count(), 0);
   assert.equal(await app.locator('.mb-moment a[href^="https://calendar.google.com/"]').count(), met);
@@ -827,5 +828,17 @@ test('licht is de standaard, ook als het apparaat donker staat; donker is een ei
   await p.getByRole('button', { name: 'Donkere weergave' }).click();
   await p.reload();
   assert.equal(await achtergrond(), 'rgb(255, 255, 255)');
+  await ctx.close();
+});
+
+test('een melding met een laatste dag verdwijnt de dag erna, ook zonder nieuwe bouw', async () => {
+  const ctx = await s.browser.newContext(), p = await ctx.newPage();
+  await p.route('**/contact/', async (r) => {
+    const a = await r.fetch();
+    await r.fulfill({ response: a, body: (await a.text()).replace(/<main[^>]*>/, (m) => `${m}<p id="oud" data-tot="2020-12-31">voorbij</p><p id="nog" data-tot="2099-12-31">geldt nog</p>`) });
+  });
+  await p.goto(`${s.basis}/contact/`);
+  await p.locator('#oud').waitFor({ state: 'hidden' });
+  assert.equal(await p.locator('#nog').isVisible(), true);
   await ctx.close();
 });

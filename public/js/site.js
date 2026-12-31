@@ -5,6 +5,10 @@ import { CONFIG } from './config.js';
 // Los geladen: een adblocker die de teller tegenhoudt, mag de rest van de site nooit stilleggen
 import('./teller.js').then((t) => t.startTeller({ url: CONFIG.supabaseUrl, sleutel: CONFIG.supabaseAnonKey })).catch(() => {});
 
+// Meldingen met een laatste dag (data-tot="2026-12-31") verdwijnen de dag erna, ook als de site die ochtend nog niet opnieuw is gebouwd
+const vandaag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+document.querySelectorAll('[data-tot]').forEach((e) => { if (e.dataset.tot < vandaag) e.hidden = true; });
+
 // Wachtrij voor Plausible-events tot het script geladen is (voorheen inline)
 window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
 

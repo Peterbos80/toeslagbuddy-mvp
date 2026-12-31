@@ -272,7 +272,7 @@ const ZONDER_SEIZOEN = ['/privacy/', '/disclaimer/', '/colofon/', '/contact/', '
 function seizoenHtml(page) {
   const z = seizoen();
   if (!z || page.taal === 'en' || afgeschermd(page) || !['toeslagen', 'zzp'].includes(sectieVan(page)) || ZONDER_SEIZOEN.includes(page.slug) || z.url.replace(/#.*/, '') === page.slug) return '';
-  return `<aside class="seizoen" aria-label="Nu belangrijk"><div class="wrap"><p>${z.tekst}${z.knop ? ` <a href="${z.url}${z.anker || ''}">${z.knop}</a>` : ''}</p></div></aside>\n`;
+  return `<aside class="seizoen"${z.tot ? ` data-tot="${z.tot}"` : ''} aria-label="Nu belangrijk"><div class="wrap"><p>${z.tekst}${z.knop ? ` <a href="${z.url}${z.anker || ''}">${z.knop}</a>` : ''}</p></div></aside>\n`;
 }
 
 // Stap 3 (vaste lasten): deze pagina's horen bij het onderdeel Besparen
