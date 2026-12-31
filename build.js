@@ -29,6 +29,7 @@ import { naarRadar } from './src/site/radar-pages.js';
 import { naarBrief } from './src/site/naar-brief.js';
 import { FOTOS, fotoKop, fotoRij } from './src/site/fotos.js';
 import { ingangen, tafelFoto, stappenHome, zoWerktHet } from './src/site/thuis.js';
+import { samenHome } from './src/site/samen-regelen.js';
 import { beeldVoorPagina, bestandVan } from './src/site/beelden.js';
 import { weegThemas, themaVan } from './src/calc/nieuwsthemas.js';
 import { ics as agendaIcs } from './src/calc/buddy.js';
@@ -328,10 +329,11 @@ const LEES_OOK = {
   '/brief-deurwaarder/': ['/brief-incassobureau/', '/regelingen-laag-inkomen/', '/toeslagen-mislopen/'],
   '/bezwaar-woz-waarde/': ['/regelingen-gemeente/', '/huurtoeslag-berekenen/', '/brief-uitleggen/'],
   '/achterstand-zorgverzekering/': ['/zorgtoeslag-berekenen/', '/brief-incassobureau/', '/eigen-risico-berekenen/'],
-  '/mijn-buddy/': ['/herinneringen/', '/documentenkluis/', '/abonnementen-overzicht/'],
+  '/mijn-buddy/': ['/samen-regelen/', '/herinneringen/', '/documentenkluis/', '/abonnementen-overzicht/'],
   '/voor-organisaties/': ['/widget/', '/hulpverleners/', '/hulpverleners/pilot/'],
   '/voor-organisaties/kinderopvang/': ['/voor-organisaties/', '/hulpverleners/'],
-  '/hulpverleners/': ['/bewindvoerder-toeslagen/', '/hulpverleners/overeenkomst/', '/voor-organisaties/', '/brief-uitleggen/', '/regelingen-gemeente/'],
+  '/samen-regelen/': ['/toeslagenradar/', '/brief-uitleggen/', '/mijn-buddy/', '/toeslagen-aanvragen/'],
+  '/hulpverleners/': ['/samen-regelen/', '/bewindvoerder-toeslagen/', '/hulpverleners/overeenkomst/', '/voor-organisaties/', '/brief-uitleggen/', '/regelingen-gemeente/'],
   '/hulpverleners/pilot/': ['/hulpverleners/', '/hulpverleners/overeenkomst/', '/bewindvoerder-toeslagen/', '/voor-organisaties/'],
   '/hulpverleners/overeenkomst/': ['/hulpverleners/', '/privacy/', '/hulpverleners/pilot/'],
   '/bewindvoerder-toeslagen/': ['/toeslagen-mislopen/', '/hoger-inkomen-toeslag/', '/individuele-inkomenstoeslag/'],
@@ -370,7 +372,7 @@ const heroThuis = (page, S) => `<div class="hero hero-thuis">
 ${tafelFoto(page.taal)}
 <div class="hero-check">${page.taal === 'nl' ? ingangen() : ''}${snelcheckHtml(page.taal)}</div>
 <div class="hero-meer">${vertrouwenHtml(page, S)}
-<p class="hero-knoppen"><a href="#check">${S.startCheck}</a></p>
+<p class="hero-knoppen"><a href="#check">${S.startCheck}</a>${page.taal === 'nl' ? '<a href="#samen">Samen met een hulpverlener</a>' : ''}</p>
 ${page.taal === 'nl' ? '' : snelHtml(S)}${voorlees(S)}</div>
 </div>`;
 
@@ -402,7 +404,7 @@ ${voorlees(S)}
 </div>${foto}
 </div>
 </div>`}
-${home && page.taal === 'nl' ? `${zoWerktHet(S.snelcheck)}${fotoRij(snelHtml(S))}${stappenHome()}` : ''}
+${home && page.taal === 'nl' ? `${zoWerktHet(S.snelcheck)}${samenHome()}${fotoRij(snelHtml(S))}${stappenHome()}` : ''}
 <div class="raster${page.zonderZij ? ' raster-breed' : ''}${home && page.zonderZij ? ' raster-thuis' : ''}">
 <div class="inhoud">
 ${home ? `<div class="check-band"><h2>${S.checkKop}</h2><p>${S.checkTekst}</p>` : ''}

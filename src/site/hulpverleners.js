@@ -13,6 +13,7 @@ import { REKENJAREN, euro } from '../calc/toeslagen.js';
 import { GRATIS_TEKST, PLANNEN, PLANVRAAG, PRIJS } from '../../agents/prijzen.js';
 import { aanvraagTot } from '../calc/jaarstrook.js';
 import { DELEN, TITEL, VERSIE } from '../calc/overeenkomst.js';
+import { vraagAanClient } from '../calc/delen.js';
 
 const NIEUW = REKENJAREN[0];
 
@@ -37,6 +38,20 @@ const VOORBEELDEN = [
     doen: 'Niets. Notitie in het dossier',
   },
 ];
+
+/** Het voorbeeld dat ook op de startpagina en op /samen-regelen/ staat: overal dezelfde persoon en hetzelfde bedrag. */
+export const VOORBEELD = VOORBEELDEN[0];
+export const voorbeeldUitkomst = () => euro(checkClient(VOORBEELD.rij, { jaar: NIEUW }).gemistPerJaar / 12);
+
+/** Dezelfde vier stappen voor bezoeker en hulpverlener. */
+export const STAPPEN4 = [
+  { id: 'samen', naam: 'Invullen', jij: 'Je beantwoordt de vragen van de ToeslagenRadar. Weet je iets niet? Dan sla je het over.', hulp: 'Hoeft niets over te typen. Vraagt het jou, of vult het zelf in.', kort: 'Door je cliënt of door jou' },
+  { id: 'check', naam: 'Controleren', jij: 'Je ziet waar je kans op maakt. Met ‘Deel met mijn hulpverlener’ stuur je je antwoorden mee.', hulp: 'Opent je link. Ziet welke toeslag je mist en welke te hoog is.', kort: 'Wat mist er, wat is te hoog?' },
+  { id: 'regelen', naam: 'Regelen', jij: 'Een brief gekregen? BriefBuddy legt hem uit.', hulp: 'Vraagt aan wat je mist en maakt met BriefBuddy een bezwaar of een betalingsregeling.', kort: 'Aanvragen en brieven' },
+  { id: 'bijhouden', naam: 'Bijhouden', jij: 'Mijn Buddy zet je datums in je agenda. Verandert er iets? Deel je antwoorden opnieuw.', hulp: 'Bewaart de notitie in het dossier en controleert op vaste momenten opnieuw.', kort: 'Eén cliënt of je hele kantoor' },
+];
+// De vier stappen als kleine navigatie boven aan de pagina
+const vierStappen = () => `<nav class="hv-vier" aria-label="Zo werk je samen met je cliënt"><ol>${STAPPEN4.map((x) => `<li><a href="#${x.id}"><strong>${x.naam}</strong><span>${x.kort}</span></a></li>`).join('')}</ol></nav>`;
 
 function voorbeelden() {
   return VOORBEELDEN.map((v) => {
@@ -64,8 +79,9 @@ function controle() {
 </div>
 <p class="hv-jaar"><label for="hv-jaar">Toeslagjaar</label><select id="hv-jaar">${REKENJAREN.map((j) => `<option value="${j}">${j}</option>`).join('')}</select></p>
 </div>
+<div data-hv-gedeeld aria-live="polite"></div>
 <form id="hv-een" novalidate>
-<h3>1. De situatie</h3>
+<h3>De situatie</h3>
 <div class="hv-velden">
 ${kort('leeftijd', 'Leeftijd van je cliënt', '', cijfer)}
 ${janee('partner', 'Is er een toeslagpartner?')}
@@ -81,7 +97,7 @@ ${kort('volwassenen', 'Hoeveel volwassenen wonen er?', 'Je cliënt telt mee.', `
 ${geld('inkomen_medebewoners', 'Inkomen van andere bewoners per jaar', 'Zonder je cliënt en de toeslagpartner. Niemand? Laat leeg.')}
 ${janee('aow', 'Heeft iemand in huis de AOW-leeftijd?')}
 </div>
-<h3>2. Wat krijgt je cliënt nu per maand?</h3>
+<h3>Wat krijgt je cliënt nu per maand?</h3>
 <p class="hint">Het staat in Mijn toeslagen en in de brief ‘Voorschotbeschikking’. Krijgt je cliënt het niet? Laat leeg.</p>
 <div class="hv-velden hv-drie">
 ${geld('voorschot_zorgtoeslag', 'Zorgtoeslag')}
@@ -141,10 +157,19 @@ ${voorbeelden()}
 </ul>
 <p class="subtiel">Voorbeelden, berekend met de regels van ${NIEUW}.</p>
 
-<h2 id="check">Controleer je cliënt</h2>
+<h2>Zo werk je samen met je cliënt</h2>
+<p>Je cliënt doorloopt <a href="/samen-regelen/">dezelfde vier stappen</a>, vanaf de eigen kant. Eén link verbindt jullie.</p>
+${vierStappen()}
+
+<h2 id="samen">1. Invullen: dat kan je cliënt zelf</h2>
+<p>Stuur je cliënt een bericht dat al klaarstaat. Je cliënt vult de ToeslagenRadar in en stuurt je een link terug. Open je die, dan staan de antwoorden hieronder in de controle. Heb je de gegevens al? Ga dan meteen naar <a href="#check">stap 2</a>.</p>
+<details class="faq"><summary>Lees het bericht</summary><div><textarea id="hv-bericht" rows="13" readonly aria-label="Bericht voor je cliënt">${esc(vraagAanClient)}</textarea></div></details>
+<p><button type="button" class="knop-licht" data-hv-vraag>Kopieer het bericht voor je cliënt</button></p>
+
+<h2 id="check">2. Controleren: zie wat er mist</h2>
 ${controle()}
 
-<h2>Het past naast je eigen software</h2>
+<h3>Het past naast je eigen software</h3>
 <p>Je dossiersoftware houdt betalingen en verslagen bij. Deze controle doet één ding: narekenen of de toeslagen kloppen. Je hoeft niets te koppelen of over te zetten.</p>
 <ol class="kort">
 <li><strong>Maak een export</strong> uit je software, met per cliënt het inkomen, de huur en wat er nu binnenkomt. Alleen netto bedragen? Dat kan ook. Namen zijn niet nodig.</li>
@@ -153,45 +178,25 @@ ${controle()}
 <li><strong>Bewaar de controle</strong> bij je dossiers. Kies dat bestand de volgende keer, dan zie je meteen wat is opgelost, wat nieuw is en wat nog open staat.</li>
 </ol>
 
-<h2 id="crm">Met je hele kantoor: het CRM</h2>
-<p>Werk je met collega’s? In het CRM van ToeslagBuddy staat alles van een cliënt bij elkaar: de toeslagen, het geld, de schulden en wat er nog moet gebeuren. Op het overzicht zie je wie vandaag aandacht nodig heeft.</p>
-<figure class="hv-crm"><a href="/crm/"><img src="/img/crm.webp" srcset="/img/crm-klein.webp 720w, /img/crm.webp 1360w" sizes="(max-width: 1200px) 92vw, 1120px" width="1360" height="850" loading="lazy" alt="Het overzicht van het CRM: hoeveel toeslag er ontbreekt, bij welke cliënten, en de taken van deze week"></a><figcaption>Het overzicht in de demo. De cliënten zijn verzonnen.</figcaption></figure>
-<h3>Dit zit erin</h3>
+<h2 id="regelen">3. Regelen: wat doe je met de uitkomst?</h2>
 <ul>
-<li><strong>Toeslagen.</strong> Elke cliënt wordt nagerekend zoals in de controle hierboven. Van een toeslag die mist maak je met één klik een actie.</li>
-<li><strong>Budget.</strong> Wat komt erin, wat gaat eruit en is er een tekort? Een toeslag die ontbreekt, valt meteen op.</li>
-<li><strong>Schulden.</strong> Alle schuldeisers op een rij, met een brief om het bedrag op te vragen of een regeling voor te stellen.</li>
-<li><strong>Termijnen van de rechtbank.</strong> Boedelbeschrijving, plan van aanpak en rekening en verantwoording. Je ziet op tijd wat eraan komt.</li>
-<li><strong>Brieven.</strong> Kies een foto of pdf van een ontvangen brief. Je ziet wat het is, wat je moet doen en vóór welke datum. Een antwoord maak je er meteen bij.</li>
-<li><strong>Regelingen van de gemeente.</strong> Per woonplaats, met een link naar de officiële regels.</li>
-<li><strong>Rekening en verantwoording.</strong> Kies de bankbestanden van een jaar. Alles wordt opgeteld tot de posten van de rechtbank.</li>
-<li><strong>Stukken.</strong> Een concept voor de rechtbank, een overdracht aan een collega, of een overzicht in gewone taal voor je cliënt.</li>
-<li><strong>Startlijst en klachten.</strong> Bij een nieuwe cliënt staan de eerste stappen klaar. Klachten houd je bij in een register.</li>
-<li><strong>Iets per ongeluk gewist?</strong> Zet zelf een eerdere dag terug, tot 14 dagen.</li>
+<li><strong>Moet je cliënt terugbetalen of klopt een beslissing niet?</strong> <a href="/brief-maken/">Maak een brief met BriefBuddy</a>: bezwaar, een betalingsregeling of uitstel bij schuldhulp.</li>
+<li><strong>Een brief die je cliënt niet begrijpt?</strong> <a href="/brief-uitleggen/">Laat BriefBuddy de brief uitleggen</a>: wat staat er, wat moet je doen en vóór welke datum. Met <strong>Druk deze uitleg af</strong> geef je die mee op één A4, met vakjes om af te vinken. Handig aan de balie of bij een inloopspreekuur. Er staan geen kenmerken of andere nummers op.</li>
+<li><strong>Laag inkomen?</strong> Bekijk de <a href="/regelingen-gemeente/">regelingen van de gemeente</a>, zoals bijzondere bijstand en kwijtschelding.</li>
+<li><strong>Kinderopvang?</strong> Die zit niet in deze controle. Gebruik de <a href="/kinderopvangtoeslag-berekenen/">rekenhulp voor kinderopvangtoeslag</a>.</li>
+<li><strong>Willen cliënten zelf iets nakijken?</strong> Zet de <a href="/widget/">snelcheck op de website van je organisatie</a>.</li>
 </ul>
-<figure class="hv-crm"><a href="/crm/"><img src="/img/crm-dossier.webp" srcset="/img/crm-dossier-klein.webp 720w, /img/crm-dossier.webp 1360w" sizes="(max-width: 1200px) 92vw, 1120px" width="1360" height="850" loading="lazy" alt="Het dossier van een verzonnen cliënt: het budget per maand met een tekort, en daarnaast de huurtoeslag die nog niet is aangevraagd"></a><figcaption>Een dossier in de demo. Deze cliënt komt elke maand geld tekort, maar mist huurtoeslag.</figcaption></figure>
-<h3>Minder overtypen: het werkt met wat je al hebt</h3>
-<ul class="hv-momenten hv-koppel">
-<li>${icoon('gebruiker')}<strong>Je cliënt vult zelf in</strong><span>Stuur een link. De antwoorden komen in het dossier. Je kijkt ze na en neemt ze met één klik over.</span></li>
-<li>${icoon('camera')}<strong>Foto of pdf van een brief</strong><span>Het bedrag, het kenmerk en de datum worden gelezen. Zet de brief met één klik bij je taken of bij de schulden.</span></li>
-<li>${icoon('bank')}<strong>Bestanden van je bank</strong><span>Een heel jaar wordt opgeteld tot de posten van de rechtbank. De bestanden blijven op je computer.</span></li>
-<li>${icoon('document')}<strong>Je lijst uit een ander pakket</strong><span>Kies de export voor Excel. De kolommen worden herkend. Een BSN nemen we nooit over.</span></li>
-<li>${icoon('kalender')}<strong>Je agenda en je mail</strong><span>Zet de termijnen in Outlook, Google of Apple. Een brief open je in je eigen mailprogramma.</span></li>
-<li>${icoon('huis')}<strong>De regels van de gemeente</strong><span>Per woonplaats uit de officiële verordeningen, met een link naar de bron.</span></li>
-</ul>
-<h3>Dit zit er niet in</h3>
-<p>Betalingen doen kan niet, en er is geen rechtstreekse koppeling met je bank of met Mijn CBM. Bestanden bewaren kan ook niet. Heb je dat nodig? Dan houd je daarvoor je eigen software.</p>
-<p><a class="knop" href="/crm/" data-ev="start-crm-demo">Bekijk het CRM</a></p>
-<p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#prijs">Bekijk de prijs</a>.</p>
 
-<h2>Vier vaste momenten per jaar</h2>
+<h2 id="bijhouden">4. Bijhouden: één cliënt of je hele kantoor</h2>
+<p>Heb je een paar cliënten? Zet dan vier momenten in je agenda. Werk je met collega’s? Dan houdt het CRM alles bij.</p>
+<h3>Vier vaste momenten per jaar</h3>
 <p>Met deze vier controles zie je de meeste problemen op tijd.</p>
 <ul class="hv-momenten">
 ${['januari', 'juni', 'november', 'december'].map((m) => controlemomenten(new Date()).find((x) => x.maand.toLowerCase() === m)).map((x) => `<li><strong>${x.maand}</strong><span>${x.titel}</span></li>`).join('\n')}
 </ul>
 <p><button type="button" class="knop-licht" data-hv-agenda>${icoon('kalender', 'klein')} Zet ze in mijn agenda</button></p>
 <form class="bm-app hv-mail" data-herinneringen novalidate aria-labelledby="hv-mail-kop">
-<h3 id="hv-mail-kop">Of krijg ze per mail</h3>
+<h4 id="hv-mail-kop">Of krijg ze per mail</h4>
 <div data-hr-velden>
 <p>Vier korte mails per jaar: wat controleer je nu, met de link naar deze gratis controle. Geen reclame van anderen. Afmelden kan in elke mail.</p>
 <div class="mb-veld"><label for="hv-email">Je e-mailadres</label><input id="hv-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
@@ -203,6 +208,37 @@ ${['januari', 'juni', 'november', 'december'].map((m) => controlemomenten(new Da
 <div data-hr-status aria-live="polite"></div>
 </form>
 
+<h3 id="crm">Met je hele kantoor: het CRM</h3>
+<p>Werk je met collega’s? In het CRM van ToeslagBuddy staat alles van een cliënt bij elkaar: de toeslagen, het geld, de schulden en wat er nog moet gebeuren. Op het overzicht zie je wie vandaag aandacht nodig heeft.</p>
+<figure class="hv-crm"><a href="/crm/"><img src="/img/crm.webp" srcset="/img/crm-klein.webp 720w, /img/crm.webp 1360w" sizes="(max-width: 1200px) 92vw, 1120px" width="1360" height="850" loading="lazy" alt="Het overzicht van het CRM: hoeveel toeslag er ontbreekt, bij welke cliënten, en de taken van deze week"></a><figcaption>Het overzicht in de demo. De cliënten zijn verzonnen.</figcaption></figure>
+<details class="faq"><summary>Bekijk alles wat erin zit</summary><div>
+<ul>
+<li><strong>Toeslagen.</strong> Elke cliënt wordt nagerekend zoals in de controle hierboven. Van een toeslag die mist maak je met één klik een actie.</li>
+<li><strong>Budget.</strong> Wat komt erin, wat gaat eruit en is er een tekort? Een toeslag die ontbreekt, valt meteen op.</li>
+<li><strong>Schulden.</strong> Alle schuldeisers op een rij, met een brief om het bedrag op te vragen of een regeling voor te stellen.</li>
+<li><strong>Termijnen van de rechtbank.</strong> Boedelbeschrijving, plan van aanpak en rekening en verantwoording. Je ziet op tijd wat eraan komt.</li>
+<li><strong>Brieven.</strong> Kies een foto of pdf van een ontvangen brief. Je ziet wat het is, wat je moet doen en vóór welke datum. Een antwoord maak je er meteen bij.</li>
+<li><strong>Regelingen van de gemeente.</strong> Per woonplaats, met een link naar de officiële regels.</li>
+<li><strong>Rekening en verantwoording.</strong> Kies de bankbestanden van een jaar. Alles wordt opgeteld tot de posten van de rechtbank.</li>
+<li><strong>Stukken.</strong> Een concept voor de rechtbank, een overdracht aan een collega, of een overzicht in gewone taal voor je cliënt.</li>
+<li><strong>Startlijst en klachten.</strong> Bij een nieuwe cliënt staan de eerste stappen klaar. Klachten houd je bij in een register.</li>
+<li><strong>Iets per ongeluk gewist?</strong> Zet zelf een eerdere dag terug, tot 14 dagen.</li>
+</ul></div></details>
+<figure class="hv-crm"><a href="/crm/"><img src="/img/crm-dossier.webp" srcset="/img/crm-dossier-klein.webp 720w, /img/crm-dossier.webp 1360w" sizes="(max-width: 1200px) 92vw, 1120px" width="1360" height="850" loading="lazy" alt="Het dossier van een verzonnen cliënt: het budget per maand met een tekort, en daarnaast de huurtoeslag die nog niet is aangevraagd"></a><figcaption>Een dossier in de demo. Deze cliënt komt elke maand geld tekort, maar mist huurtoeslag.</figcaption></figure>
+<h4>Minder overtypen: het werkt met wat je al hebt</h4>
+<ul class="hv-momenten hv-koppel">
+<li>${icoon('gebruiker')}<strong>Je cliënt vult zelf in</strong><span>Stuur een link. De antwoorden komen in het dossier. Je kijkt ze na en neemt ze met één klik over.</span></li>
+<li>${icoon('camera')}<strong>Foto of pdf van een brief</strong><span>Het bedrag, het kenmerk en de datum worden gelezen. Zet de brief met één klik bij je taken of bij de schulden.</span></li>
+<li>${icoon('bank')}<strong>Bestanden van je bank</strong><span>Een heel jaar wordt opgeteld tot de posten van de rechtbank. De bestanden blijven op je computer.</span></li>
+<li>${icoon('document')}<strong>Je lijst uit een ander pakket</strong><span>Kies de export voor Excel. De kolommen worden herkend. Een BSN nemen we nooit over.</span></li>
+<li>${icoon('kalender')}<strong>Je agenda en je mail</strong><span>Zet de termijnen in Outlook, Google of Apple. Een brief open je in je eigen mailprogramma.</span></li>
+<li>${icoon('huis')}<strong>De regels van de gemeente</strong><span>Per woonplaats uit de officiële verordeningen, met een link naar de bron.</span></li>
+</ul>
+<h4>Dit zit er niet in</h4>
+<p>Betalingen doen kan niet, en er is geen rechtstreekse koppeling met je bank of met Mijn CBM. Bestanden bewaren kan ook niet. Heb je dat nodig? Dan houd je daarvoor je eigen software.</p>
+<p><a class="knop" href="/crm/" data-ev="start-crm-demo">Bekijk het CRM</a></p>
+<p>Log in met gebruikersnaam <strong>test</strong> en wachtwoord <strong>test</strong>. De demo onthoudt niets, dus vul geen echte cliënten in. Wil je ermee werken met je eigen kantoor? <a href="#prijs">Bekijk de prijs</a>.</p>
+
 <h2>Waarom deze controle helpt</h2>
 <ul>
 <li><strong>Toeslagen horen bij bewind.</strong> De Rechtspraak noemt het een taak van de bewindvoerder om toeslagen aan te vragen als iemand er recht op heeft. Wie dat vergeet, kan de schade moeten vergoeden. <a href="/bewindvoerder-toeslagen/">Lees wat een bewindvoerder moet regelen</a>.</li>
@@ -212,15 +248,6 @@ ${['januari', 'juni', 'november', 'december'].map((m) => controlemomenten(new Da
 </ul>
 
 ${uitlegVideo('pro')}
-
-<h2>Hulp bij wat eruit komt</h2>
-<ul>
-<li><strong>Moet je cliënt terugbetalen of klopt een beslissing niet?</strong> <a href="/brief-maken/">Maak een brief met BriefBuddy</a>: bezwaar, een betalingsregeling of uitstel bij schuldhulp.</li>
-<li><strong>Een brief die je cliënt niet begrijpt?</strong> <a href="/brief-uitleggen/">Laat BriefBuddy de brief uitleggen</a>: wat staat er, wat moet je doen en vóór welke datum. Met <strong>Druk deze uitleg af</strong> geef je die mee op één A4, met vakjes om af te vinken. Handig aan de balie of bij een inloopspreekuur. Er staan geen kenmerken of andere nummers op.</li>
-<li><strong>Laag inkomen?</strong> Bekijk de <a href="/regelingen-gemeente/">regelingen van de gemeente</a>, zoals bijzondere bijstand en kwijtschelding.</li>
-<li><strong>Kinderopvang?</strong> Die zit niet in deze controle. Gebruik de <a href="/kinderopvangtoeslag-berekenen/">rekenhulp voor kinderopvangtoeslag</a>.</li>
-<li><strong>Willen cliënten zelf iets nakijken?</strong> Zet de <a href="/widget/">snelcheck op de website van je organisatie</a>.</li>
-</ul>
 
 <h2>Privacy</h2>
 <ul>

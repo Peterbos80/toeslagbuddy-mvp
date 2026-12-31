@@ -20,6 +20,7 @@ let verschil = null; // wat er anders is sinds de vorige controle
 let huidig = null; // de cliënt die nu op het scherm staat
 let feiten = null; // bedragen per gemeente; pas opgehaald als er een gemeente in de lijst staat
 let vorige = null; // de lijst van de vorige controle, als iemand die kiest
+let gedeeld = null; // antwoorden die een cliënt zelf deelde (delen.js): wat er nog bij moet
 
 // De gemeente zelf gaat niet mee in het verzoek: we halen altijd hetzelfde bestand op
 async function haalFeiten(lijst) {
@@ -97,6 +98,8 @@ function leesFormulier() {
   for (const [k, naam] of [['vermogen', 'het vermogen'], ['inkomen_medebewoners', 'het inkomen van andere bewoners'], ['voorschot_zorgtoeslag', 'de zorgtoeslag'], ['voorschot_huurtoeslag', 'de huurtoeslag'], ['voorschot_kgb', 'het kindgebonden budget']]) {
     if (String(v[k] || '').trim() && (getal(v[k]) === null || getal(v[k]) < 0)) fouten[k] = `Vul bij ${naam} een bedrag in.`;
   }
+  // Je cliënt zei dat hij deze toeslag krijgt: zonder bedrag zou de controle 'niet aangevraagd' zeggen
+  for (const [k, naam] of gedeeld?.moet || []) if (k.startsWith('voorschot_') && !String(v[k] || '').trim()) fouten[k] = `Vul in ${naam}. Krijgt je cliënt het toch niet? Vul 0 in.`;
   if (elfproef(rij.clientnr)) fouten.clientnr = 'Dit nummer lijkt op een BSN. Gebruik een eigen cliëntnummer.';
   return { rij, fouten };
 }
@@ -146,12 +149,48 @@ ${puntenHtml(c)}
     meldingen = '';
     toonLijst();
     een.reset();
+    gedeeld = null;
+    $('[data-hv-gedeeld]').innerHTML = '';
     huurAan();
     een.elements.leeftijd.focus();
     een.scrollIntoView({ block: 'start' });
   });
   naarKop(uitEen);
 }
+
+// ── Je cliënt deelde zijn antwoorden: ze staan achter het # en zijn dus alleen hier te lezen ──
+async function neemOver() {
+  const { leesDeel, naarControle } = await import('./delen.js');
+  const d = leesDeel(location.hash);
+  history.replaceState(null, '', location.pathname + location.search); // eenmaal overgenomen hoort het niet meer in het adres
+  toon('een');
+  const vak = $('[data-hv-gedeeld]');
+  if (!d) {
+    vak.innerHTML = '<div class="hv-gedeeld" role="alert"><h3 tabindex="-1" data-kop>Deze link is niet compleet</h3><p>Vraag je cliënt om de hele link te kopiëren, tot en met het laatste teken. Of vul het hieronder zelf in.</p></div>';
+  } else {
+    gedeeld = naarControle(d.antwoorden);
+    een.reset();
+    for (const [k, w] of Object.entries(gedeeld.velden)) if (een.elements[k] && w !== '') een.elements[k].value = w;
+    huurAan();
+    const lijst = (kop, l) => (l.length ? `<p><strong>${kop}</strong></p><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+    const hoofd = (x) => x[0].toUpperCase() + x.slice(1);
+    vak.innerHTML = `<div class="hv-gedeeld"><h3 tabindex="-1" data-kop>Je cliënt heeft dit ingevuld</h3>
+<p>${d.datum ? `Op ${new Date(`${d.datum}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. ` : ''}De antwoorden staan hieronder. Kijk ze na en klik dan op ‘Controleer deze cliënt’.</p>
+${lijst('Vul dit nog in:', gedeeld.moet.map((x) => `${hoofd(x[1])}.`))}${lijst('Vraag dit nog na:', gedeeld.vraag)}
+<p class="subtiel">De antwoorden staan alleen in je eigen browser. Sluit je de pagina, dan zijn ze weg.</p></div>`;
+    tel('delen-geopend');
+  }
+  $('#check').scrollIntoView({ block: 'start' });
+  vak.querySelector('[data-kop]').focus({ preventScroll: true });
+}
+if (location.hash.startsWith('#overzicht=')) neemOver();
+addEventListener('hashchange', () => { if (location.hash.startsWith('#overzicht=')) neemOver(); });
+// Het bericht waarmee je een cliënt vraagt om het zelf in te vullen
+$('[data-hv-vraag]')?.addEventListener('click', async (e) => {
+  const vak = $('#hv-bericht');
+  try { await navigator.clipboard.writeText(vak.value); e.target.textContent = 'Gekopieerd ✓'; } catch { vak.focus(); vak.select(); e.target.textContent = 'Geselecteerd: kopieer met Ctrl+C'; }
+  tel('delen-uitgenodigd');
+});
 
 // ── Een hele lijst ──
 $('#pro-kies')?.addEventListener('click', () => $('#pro-bestand').click());

@@ -9,7 +9,6 @@ import { euro } from './toeslagen.js';
 import { beoordeelBlok } from './beoordelen.js';
 import { stapVoor } from './briefbuddy.js';
 import { bladHtml, drukBladAf } from './brief-blad.js';
-import { meekijkBlok } from './meekijken.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const bedrag = (n) => euro(n, Number.isInteger(n) ? 0 : 2);
@@ -114,7 +113,7 @@ ${termijnen || (r.zoekBriefdatum ? '' : `<p>${esc(r.soort?.termijnTekst || 'We v
 <div data-bu-keuze></div>
 <div data-bu-vervolg>${vervolgHtml(r)}</div>
 <p class="mb-knoppen"><button type="button" class="knop-licht" data-bu-print>Druk deze uitleg af</button></p>
-${meekijkBlok()}
+<div data-bu-meekijk></div>
 <p class="subtiel">Dit is een automatische uitleg met vaste teksten, geen persoonlijk advies. Twijfel je? Bel de afzender; het nummer staat op de brief.</p>
 </div>`;
 }
@@ -140,6 +139,8 @@ if (app) {
     stil = () => {};
     zetDoelVak(null);
     uit.innerHTML = uitkomst(laatste);
+    // Pas laden als er een uitleg is: wie de pagina opent, hoeft hier niet op te wachten
+    import('./meekijken.js').then(({ meekijkBlok }) => { const v = uit.querySelector('[data-bu-meekijk]'); if (v) v.innerHTML = meekijkBlok(); }).catch(() => {});
     zetDoelVak(uit.querySelector('[data-bu-keuze]'));
     const knop = uit.querySelector('[data-bu-luister]');
     if (knop) opnamesVoor(voorleesZinnen(laatste.soort)).then((urls) => { if (urls && knop.isConnected) stil = speelKnop(knop, urls, () => tel('briefbuddy-stap-beluisterd')); });

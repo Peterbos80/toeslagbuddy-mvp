@@ -63,10 +63,11 @@ vijf startpunten die om aandacht vroegen, geen mens in het eerste scherm en éé
 | Van boven naar beneden | Waarom |
 |---|---|
 | De vraag, een brede foto van een gezin aan de keukentafel, met de Snelcheck erop | Eén groot beeld. De check ligt waar anders de brieven liggen |
+| "Je hoeft het niet alleen te doen": links de uitleg, rechts een foto met twee kaarten die door één link verbonden zijn (31 december) | Laat in één beeld zien hoe bezoeker en hulpverlener samenhangen. Vervangt het blok "Help je iemand anders?" lager op de pagina; beide wegen en de foto's zijn meegegaan |
 | Vijf staande foto's: "Herken je dit?" | Zonder kader, zodat de mensen opvallen. Op de telefoon veeg je opzij |
 | Eén verhaal in drie stappen, met per stap één groene knop | Radar, BriefBuddy, vaste lasten en Mijn Buddy waren losse blokken; nu zie je waarom ze er zijn |
 | De volledige check op een lichtblauwe strook | Het enige grote kleurvlak op de pagina, dus vindbaar als je scrolt |
-| Helder, wat er nu speelt, alle toeslagen, iemand anders helpen, missie met video, zo weet je dat het klopt | Tekst op wit, weinig randen |
+| Helder, wat er nu speelt, alle toeslagen, missie met video, zo weet je dat het klopt | Tekst op wit, weinig randen |
 
 Er is geen functie of link weg. "Wat is er veranderd" staat ingeklapt. Op de computer is de pagina ongeveer even lang gebleven en op de telefoon ruim een tiende korter.
 De kopletter is voor de hele site teruggebracht van 31 naar 17 kB, zodat de foto de pagina niet trager maakt.

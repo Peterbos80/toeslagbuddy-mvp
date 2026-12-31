@@ -9,7 +9,7 @@ import { download } from './dom.js';
 import { esc, eur, getal, tel, kopieer } from './hulp-gedeeld.js';
 import { VRAGEN, weetAl, naarRekenhulp, vulAan, weetUit, uitHash } from './radar-route.js';
 import { KLASSEN } from './snelcheck-motor.js';
-import { meekijkBlok } from './meekijken.js';
+import { deelBlok, toonDelen } from './deel-antwoorden.js';
 import { GEMEENTE } from './overzicht.js';
 
 const SLEUTEL = 'toeslagbuddy-radar-v1';
@@ -17,6 +17,12 @@ const BEZIG = 'tb-radar-bezig'; // alleen dit tabblad: per ongeluk weg of herlad
 const app = document.querySelector('[data-radar]');
 const $ = (s, el = app) => el.querySelector(s);
 const alle = (s, el = app) => [...el.querySelectorAll(s)];
+const SAMEN = 'tb-samen'; // een hulpverlener vroeg om dit in te vullen (link met #samen)
+let gevraagd = false;
+try {
+  if (location.hash === '#samen') { sessionStorage.setItem(SAMEN, '1'); history.replaceState(history.state, '', location.pathname + location.search); }
+  gevraagd = sessionStorage.getItem(SAMEN) === '1';
+} catch { gevraagd = location.hash === '#samen'; }
 const geteld = new Set();
 const een = (naam, titel = 'ToeslagenRadar') => { if (!geteld.has(naam)) { geteld.add(naam); tel(naam, titel); } };
 
@@ -258,7 +264,9 @@ ${u.opvang ? `<p>Daarnaast ongeveer ${eur(u.opvang.perMaand)} per maand kinderop
 <div aria-hidden="true">${$('.rd-rechts svg').outerHTML}</div></div>
 ${u.klopt.length ? `<div class="rd-welkom"><p><strong>Let op: je krijgt nu ${esc(opsom(u.klopt.map((x) => x.naam.toLowerCase())))}, maar dat past niet bij wat je invulde.</strong> ${esc([...new Set(u.klopt.map((x) => x.reden))].join(' '))} Controleer je gegevens in <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen<span class="skip"> (opent in nieuw tabblad)</span></a>. Zo voorkom je dat je later moet terugbetalen.</p></div>` : ''}
 ${u.ontbreekt.length ? `<div class="rd-mist"><p><strong>Dit weten we nog niet:</strong> ${esc(opsom(u.ontbreekt.map((x) => x.tekst)))}. Vul het aan, dan klopt je lijst beter.</p><button type="button" class="knop-licht" data-aanvul>Vul aan</button></div>` : '<p class="rd-compleet"><strong>Je overzicht is compleet.</strong> Wat je op andere pagina’s invult, komt er vanzelf bij.</p>'}
+${gevraagd ? deelBlok(true) : ''}
 ${u.eerst.length ? `<h3>Doe dit eerst</h3><ol class="rd-eerste">${u.eerst.map(eersteKaart).join('')}</ol>` : ''}
+${gevraagd ? '' : deelBlok()}
 ${groep('Geld erbij', 'Klik op een regel voor de stappen en de papieren.', erbij)}
 ${u.antwoorden.gemeente && u.themas.length ? `<div class="rd-gemeente"><h3>Vraag het in één keer aan gemeente ${esc(u.antwoorden.gemeente)}</h3><p>Deze vraag past bij jouw uitslag. Kopieer hem en stuur hem via het contactformulier van je gemeente.</p><details><summary>Bekijk de tekst</summary><pre>${esc(vraagAanGemeente(u.antwoorden.gemeente, u.themas))}</pre></details><p class="rd-acties"><button type="button" class="knop-licht" data-brief>Kopieer de vraag</button> <a class="rd-link" href="/regelingen-gemeente/">Alle regels van je gemeente</a></p></div>` : ''}
 ${groep('Lagere rekeningen', '', u.items.filter((x) => x.soort === 'lager'))}
@@ -291,7 +299,6 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
     vak.innerHTML = `<h3>${bewaard ? 'Je lijst staat op dit apparaat' : 'Kom terug als er iets verandert'}</h3>
 <p>${bewaard ? 'Open de Radar later opnieuw, dan zie je meteen wat er is veranderd. Wat je afvinkt, wordt ook bewaard.' : 'Bewaar je lijst in deze browser. De volgende keer zie je meteen of je meer of minder krijgt. Er gaat niets naar ons.'}</p>
 <p class="rd-acties">${bewaard ? '<button type="button" class="knop-licht" data-wis>Wis mijn lijst</button>' : '<button type="button" class="knop" data-bewaar>Bewaar op dit apparaat</button>'} <button type="button" class="knop-licht" data-tekst>Kopieer mijn lijst</button> <button type="button" class="knop-licht" data-agenda>Zet de jaarlijkse check in mijn agenda</button> <button type="button" class="knop-licht" data-deel>Stuur de Radar naar iemand</button></p>
-${meekijkBlok()}
 <p class="rd-klein"><a href="/herinneringen/">Liever een mail</a> op vaste momenten? Dat kan ook. Je deadlines staan in <a href="/mijn-buddy/">Mijn Buddy</a>.</p>
 <p role="status" data-meld>${melding}</p>`;
     kopieer(vak.querySelector('[data-tekst]'), () => { een('radar-gekopieerd'); return alsTekst(uitslag, { gedaan }); });
@@ -383,6 +390,7 @@ ${meekijkBlok()}
     if (l) { een(l.dataset.verderId ? `radar-verder-${l.dataset.verderId}` : `radar-aanvraag-${l.dataset.aanvraagId}`); return; }
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.matches('[data-deel-maak]')) { toonDelen(b.closest('[data-delen]'), uitslag.antwoorden); return; }
     if (b.matches('[data-hier]')) { bij = b.dataset.bij; vulHierAan([b.dataset.hier]); return; }
     if (b.matches('[data-bewaar-boven]')) {
       bewaard = slaOp();
@@ -438,6 +446,8 @@ ${meekijkBlok()}
     alle('[data-leeftijden] input').forEach((x, i) => { x.value = a.geschat.includes(i) ? '' : a.kinderen[i] ?? ''; });
     if (a.gemeente) { gemeente = a.gemeente; form.elements.plaats.value = a.gemeente; }
   }
+
+  if (gevraagd) { vragen.insertAdjacentHTML('afterbegin', '<p class="delen-vraag"><strong>Je hulpverlener vroeg je dit in te vullen.</strong> Weet je iets niet? Sla het over. Aan het eind stuur je je antwoorden zelf.</p>'); een('delen-gevraagd', 'Samen regelen'); }
 
   const vorige = lees();
   let mee = null;

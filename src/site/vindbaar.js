@@ -47,7 +47,7 @@ export function llmsTxt(config, paginas, { gecontroleerd } = {}) {
     groep('Ingang 1: waar heb ik recht op? De ToeslagenRadar, gratis', op(['/toeslagenradar/'])),
     groep('Ingang 2: ik heb een brief. BriefBuddy legt hem uit en maakt je antwoord', op(BRIEVEN)),
     groep('Vaste lasten verlagen', op(STAP3)), groep('Vraag stellen, onthouden en bewaren', op(EXTRA)), groep('Ouders en zorg (Wmo, verpleeghuis, zorgkosten)', vanaf('/familie/').filter((p) => p.slug !== '/familie/bronnen/')),
-    groep('Hulpverleners, organisaties en zzp', [...vanaf('/hulpverleners/'), ...vanaf('/voor-organisaties/'), ...op(['/widget/']), ...vanaf('/zzp')]),
+    groep('Hulpverleners, organisaties en zzp', [...op(['/samen-regelen/']), ...vanaf('/hulpverleners/'), ...vanaf('/voor-organisaties/'), ...op(['/widget/']), ...vanaf('/zzp')]),
     groep('Toeslagen en regelingen: berekenen, grenzen, aanvragen en betaaldata', rest.filter((p) => !p.slug.startsWith('/familie/'))),
     groep('In English', open.filter((p) => p.taal === 'en' && !/\/(privacy|contact)\//.test(p.slug))),
   ];

@@ -102,7 +102,7 @@ export const radarPaginas = [
     h1: 'Waar heb jij recht op?',
     intro: `Zes korte stappen. Dan zie je welke toeslagen en regelingen mogelijk bij je passen, hoeveel het ongeveer is en waar je ze aanvraagt.`,
     script: ['radar-app.js'],
-    css: 'radar',
+    css: ['radar', 'samen'],
     zonderZij: true,
     body: () => `
 <section class="rd" data-radar aria-labelledby="rd-kop">
