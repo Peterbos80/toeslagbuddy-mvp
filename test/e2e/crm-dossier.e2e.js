@@ -75,15 +75,17 @@ test('termijnen: afvinken, bij taken zetten, datum aanpassen en de grens van €
 
 test('brieven: een ontvangen brief lezen geeft de soort, de termijn en een taak', async () => {
   const { ctx, p, d } = await open('/contacts/0/show?d=post');
-  const jaar = new Date().getFullYear() + 1;
-  await d.getByLabel('Plak de tekst van de brief').fill(`Centraal Justitieel Incassobureau\nLeeuwarden, 4 januari ${jaar}\nVerkeersboete. U heeft een beschikking ontvangen voor een verkeersovertreding. Het bedrag is € 149. CJIB-nummer 1234 5678 9012 3456. Bent u het niet eens met de boete, dan kunt u binnen zes weken beroep instellen bij de officier van justitie.`);
+  // Een brief van tien dagen oud: met een vaste datum loopt deze test vast bij de jaarwisseling
+  const dag = (n) => { const x = new Date(Date.now() + n * 864e5), d = (o) => x.toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam', ...o }); return { lang: d({ day: 'numeric', month: 'long', year: 'numeric' }), iso: x.toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' }) }; };
+  const brief = dag(-10), uiterlijk = [32, 33, 34].map((n) => dag(n).lang); // zes weken, en na een weekend de maandag
+  await d.getByLabel('Plak de tekst van de brief').fill(`Centraal Justitieel Incassobureau\nLeeuwarden, ${brief.lang}\nVerkeersboete. U heeft een beschikking ontvangen voor een verkeersovertreding. Het bedrag is € 149. CJIB-nummer 1234 5678 9012 3456. Bent u het niet eens met de boete, dan kunt u binnen zes weken beroep instellen bij de officier van justitie.`);
   await d.getByRole('button', { name: 'Lees de brief' }).click();
   const uit = d.locator('[data-lees]'); await uit.getByRole('button', { name: 'Zet bij taken' }).waitFor();
-  assert.match(await tekst(uit), new RegExp(`februari ${jaar}`));
+  assert.match(await tekst(uit), new RegExp(uiterlijk.join('|')));
   await uit.getByRole('button', { name: 'Zet bij taken' }).click(); await p.getByText('Toegevoegd aan je taken.').waitFor();
   await axe(p, 'brief gelezen');
   await uit.getByRole('button', { name: 'Schrijf terug' }).click();
-  assert.equal(await d.getByLabel('Datum van het besluit').inputValue(), `${jaar}-01-04`);
+  assert.equal(await d.getByLabel('Datum van het besluit').inputValue(), brief.iso);
   await ctx.close();
 });
 

@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '15 5 * * *' # elke ochtend rond 07:15: nieuws ophalen en opnieuw publiceren
+    # Net na middernacht: datums en nieuws kloppen dan de hele dag. GitHub start geplande taken vaak uren later (gemeten: 7 tot 9 uur).
+    - cron: '35 23 * * *'
   workflow_run:
     workflows: ["AI-video's maken", "Uitlegvideo's maken", "Partneragent (campagnes kiezen en aanmelden)", "Supabase installeren (één klik)"]
     types: [completed]

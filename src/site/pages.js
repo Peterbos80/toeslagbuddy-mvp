@@ -95,7 +95,7 @@ export const netVoorbij = (nu = new Date()) => {
   const j = nu.getFullYear() - 2;
   return nu.getMonth() < 6 ? [[`Kan ik toeslag over ${j} nog aanvragen?`, `Meestal niet meer: dat kon tot en met ${aanvraagTot(j)}. Alleen als jij, je toeslagpartner of (bij huurtoeslag) een medebewoner uitstel heeft voor de belastingaangifte over ${j}, kan het nog tot de datum waarop dat uitstel afloopt. Bel dan de BelastingTelefoon: 0800 0543. Over ${j + 1} kan iedereen het nog wel aanvragen, tot en met ${aanvraagTot(j + 1)}.`]] : [];
 };
-export const laatsteKans = (nu = new Date()) => (nu.getMonth() === 11 ? `<div class="let-op"><p><strong>Nog tot en met 31 december: toeslag over ${nu.getFullYear() - 1}.</strong> Vroeg je toen geen zorgtoeslag, huurtoeslag of kindgebonden budget aan, maar had je er wel recht op? Dan kun je het nu nog aanvragen, voor het hele jaar.</p>
+export const laatsteKans = (nu = new Date()) => (nu.getMonth() === 11 ? `<div class="let-op" data-tot="${nu.getFullYear()}-12-31"><p><strong>Nog tot en met 31 december: toeslag over ${nu.getFullYear() - 1}.</strong> Vroeg je toen geen zorgtoeslag, huurtoeslag of kindgebonden budget aan, maar had je er wel recht op? Dan kun je het nu nog aanvragen, voor het hele jaar.</p>
 <p class="mb-knoppen"><a class="knop" href="https://www.toeslagen.nl" rel="noopener">Naar Mijn toeslagen</a> <a href="#terug">Zo werkt het</a></p></div>
 ` : '');
 

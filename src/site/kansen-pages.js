@@ -30,7 +30,7 @@ const kansLijst = (lijst) => lijst.map((k) => `<li><strong><a href="${k.url}">${
 export function themaKaart(t, { groot = false } = {}) {
   const datum = t.volgende ? new Date(`${t.volgende}T12:00:00Z`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', timeZone: 'UTC' }) : '';
   const wanneer = t.dagen === null || t.dagen === undefined ? '' : t.dagen === 0 ? 'Vandaag' : t.dagen <= 60 ? `Let op ${datum}` : '';
-  return `<li class="thema${groot ? ' groot' : ''}" id="thema-${t.id}">
+  return `<li class="thema${groot ? ' groot' : ''}" id="thema-${t.id}"${t.tot ? ` data-tot="${t.tot}"` : ''}>
 <p class="thema-wie">${icoon('gebruiker', 'klein')} ${t.wie}${wanneer ? ` <span class="thema-datum">${icoon('klok', 'klein')} ${wanneer}</span>` : ''}</p>
 <h3>${t.kop}</h3>
 <p>${t.wat}</p>
