@@ -26,7 +26,9 @@ export async function start() {
   const basis = `http://localhost:${server.address().port}`;
   // TB_BROWSER=webkit (Safari, iPhone, iPad) of firefox: zie .github/workflows/apparaten.yml
   const soort = { webkit, firefox }[process.env.TB_BROWSER];
-  const opties = !soort && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
+  // Chrome haalt foto's op een trage verbinding veel eerder op. Zelf schat hij die snelheid per computer anders in, dus een
+  // te zware pagina viel pas op GitHub op (31-12-2026). Daarom altijd meten zoals op een trage telefoon.
+  const opties = soort ? {} : { args: ['--force-effective-connection-type=3G'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) };
   const browser = await (soort || chromium).launch(opties);
   // Een vers gestarte Firefox levert soms een van de eerste muisklikken van de testrobot niet af (gemeten op 30-12-2026:
   // geen enkel muissignaal, ook geen mousedown), vooral na het invullen van een veld. Daarom eerst opwarmen zoals een test het doet:

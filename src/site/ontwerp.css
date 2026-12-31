@@ -1314,7 +1314,7 @@ tr[data-datum] td:first-child::first-letter { text-transform: uppercase; }
 .foto-rij { margin: clamp(64px, 8.5vw, 112px) 0 0; }
 .foto-rij h2, .visie > h2, .raster-thuis .inhoud > section > h2, .helder-blok h2, .missie h2 { margin: 0 0 10px; font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 .foto-rij > p { margin: 0 0 24px; color: var(--zacht); font-size: 1.125rem; }
-.foto-wacht .foto-rij img { display: none; } /* foto's pas laden als je er bijna bent; public/js/thema.js zet dit aan en uit. De plek staat vast, dus niets verspringt */
+.foto-wacht :is(.samen, .foto-rij):not(.nabij) img { display: none; } /* foto's pas laden als je er bijna bent; public/js/thema.js zet dit aan en uit. De plek staat vast, dus niets verspringt */
 
 .foto-rij .snel { margin: 22px 0 0; }
 
