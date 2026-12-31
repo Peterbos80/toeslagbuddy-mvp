@@ -126,7 +126,9 @@ export function schrijfIndex(dist) {
   // verwijzen met een nummer. maakZoeker (src/calc/vraagbaak.js) zet het terug.
   const bronnen = [];
   const nummer = new Map();
-  const docs = index.docs.map((d) => {
+  // De titel van de pagina staat al bij de pagina zelf: niet herhalen bij elke vraag en elk kopje
+  const kort = (d) => { const { t, pt, ...rest } = d; return d.s === 'faq' ? rest : d.s === 'sectie' ? { ...rest, t } : d; };
+  const docs = index.docs.map(kort).map((d) => {
     if (!d.b) return d;
     return { ...d, b: d.b.map((b) => {
       const sleutel = JSON.stringify(b);

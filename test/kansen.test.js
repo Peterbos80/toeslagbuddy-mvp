@@ -153,3 +153,17 @@ test('nieuws-sitemap van Rijksoverheid', () => {
   assert.deepEqual(leesNieuwsSitemap(xml, 'Rijksoverheid').map((i) => [i.titel, i.link, i.datum]), [['Noodfonds & energie', 'https://www.rijksoverheid.nl/a', '2026-12-23T09:00:00.000Z']]);
 });
 
+
+test('storing bij de bank van gemeenten: eigen thema, met een antwoord op de site', () => {
+  for (const titel of ['Storing bij BNG Bank treft toeslagen en leefgeld', 'Bijstand later door storing bij gemeente', 'Betaalproblemen bij uitkeringen, toeslagen en leefgeld']) assert.equal(themaVan({ titel })?.id, 'bankstoring', titel);
+  for (const titel of ['Storing bij DigiD opgelost', 'Zorgtoeslag stijgt in 2027', 'Bijstand gaat omhoog']) assert.notEqual(themaVan({ titel })?.id, 'bankstoring', titel);
+  const thema = THEMAS.find((t) => t.id === 'bankstoring');
+  const [pad, anker] = thema.check[0].split('#');
+  assert.match(readFileSync(new URL(`../dist${pad}index.html`, import.meta.url), 'utf8'), new RegExp(`id="${anker}"`));
+  assert.ok(thema.tot <= '2027-01-15', 'een storing is tijdelijk: het bericht verdwijnt vanzelf');
+  const items = [1, 2, 3, 4].map((n) => ({ titel: `Storing bij BNG Bank, deel ${n}`, datum: '2026-12-30' }));
+  const [eerste] = weegThemas(items, new Date('2026-12-31T10:00:00+01:00'));
+  assert.equal(eerste.id, 'bankstoring', 'staat bovenaan zolang het nieuws is');
+  assert.equal(eerste.volgende, null, 'geen verzonnen datum');
+  assert.ok(!weegThemas(items, new Date('2027-01-16T10:00:00+01:00')).some((t) => t.id === 'bankstoring'));
+});

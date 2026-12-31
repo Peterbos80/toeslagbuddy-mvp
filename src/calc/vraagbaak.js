@@ -154,7 +154,10 @@ function verschil(a, b, max) {
 /** Zoekindex klaarmaken uit de documenten van de bouw (vraagbaak-index.json). */
 export function maakZoeker(index) {
   const metBron = (d) => (d.b ? { ...d, b: d.b.map((b) => (typeof b === 'number' ? index.bronnen[b] : b)) } : d);
-  const docs = index.docs.map(metBron).map((d) => {
+  // De titel van de pagina staat in het bestand maar één keer (schrijfIndex)
+  const titels = new Map(index.docs.filter((d) => d.s === 'pagina').map((d) => [d.u, d.t]));
+  const metTitel = (d) => { const t = titels.get(d.u.split('#')[0]); return d.s === 'faq' && !d.t ? { ...d, t } : d.s === 'sectie' && !d.pt ? { ...d, pt: t } : d; };
+  const docs = index.docs.map(metBron).map(metTitel).map((d) => {
     // De vraag of titel telt zwaarder dan de tekst
     const kop = woorden(`${d.v || ''} ${d.t || ''}`);
     const lijf = woorden(`${d.a || ''} ${d.p || ''}`);

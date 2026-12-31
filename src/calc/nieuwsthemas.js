@@ -6,7 +6,7 @@
 // Het gewicht (0-100) is een optelsom:
 //   bereik  1 = minder dan 200.000 huishoudens · 2 = tot 1 miljoen · 3 = meer
 //   geld    1 = tot € 150 per jaar · 2 = tot € 750 · 3 = meer
-//   haast   een datum binnen 60 dagen telt extra mee
+//   haast   een datum binnen 60 dagen telt extra mee; 'dringend' ook, zonder datum
 //   nieuws  aantal berichten in de laatste 14 dagen
 // Gelijk? Dan gaat het grootste officiële aantal (mensen, × 1.000) voor.
 // Berichten waar geen thema bij past, gaan naar de behoeftescanner (gaten()).
@@ -15,6 +15,15 @@
 const DIT_JAAR = new Date().getFullYear();
 
 export const THEMAS = [
+  {
+    // Vooraan: "storing treft toeslagen en leefgeld" gaat over geld van de gemeente, niet over de bedragen van 2027
+    id: 'bankstoring', bereik: 2, geld: 3, van: '2026-12-28', tot: '2027-01-15', dringend: true,
+    woorden: /\bbng\b|bankstoring|(?=.*(storing|betaalprobleem|betaalproblemen))(?=.*(bank|gemeente|uitkering|bijstand|leefgeld))/i,
+    kop: 'Storing bij de BNG Bank: sommige gemeenten betalen later', wie: 'Je krijgt bijstand, leefgeld of ander geld van je gemeente',
+    wat: 'Door een storing bij de BNG Bank kunnen sommige gemeenten nu niet op tijd betalen. Zorgtoeslag en huurtoeslag krijg je niet van je gemeente, maar van Dienst Toeslagen.',
+    doen: ['Kijk op de website van je gemeente wanneer je geld komt, of bel.', 'Geen geld voor eten of medicijnen? Bel je gemeente meteen en zeg dat het dringend is.', 'Kun je een rekening niet op tijd betalen? Vraag nu al om uitstel.'],
+    check: ['/uitbetaaldatum-toeslagen/#gemeente-later', 'Wat kan ik nu doen?'], bron: ['Gemeente Súdwest-Fryslân: mogelijke vertraging door storing BNG Bank', 'https://sudwestfryslan.nl/publicatie/mogelijke-vertraging-betaling-uitkeringen-door-storing-bng-bank/'],
+  },
   {
     // Staat vooraan: "zorgtoeslag mislopen" gaat over aanvragen, niet over pensioen of huur
     id: 'mislopen', bereik: 2, geld: 3, van: `${DIT_JAAR}-12-01`, tot: `${DIT_JAAR}-12-31`, datum: [`${DIT_JAAR}-12-31`],
@@ -174,7 +183,7 @@ export function weegThemas(items = [], nu = new Date()) {
     const verlopen = !!(t.tot && t.tot < vandaag);
     const volgende = (t.datum || []).filter((d) => d >= vandaag).sort()[0] || null;
     const dagen = volgende ? Math.round((new Date(volgende) - new Date(vandaag)) / DAG) : null;
-    const haast = dagen === null ? 0 : dagen <= 14 ? 20 : dagen <= 60 ? 12 : 0;
+    const haast = t.dringend ? 20 : dagen === null ? 0 : dagen <= 14 ? 20 : dagen <= 60 ? 12 : 0;
     const gewicht = Math.min(100, t.bereik * 8 + t.geld * 10 + haast + (actueel ? 10 : 0) + Math.min(16, berichten.length * 4));
     return { ...t, berichten, actueel, verlopen, volgende, dagen, gewicht };
   }).filter((t) => !t.verlopen && (t.actueel || t.berichten.length))
