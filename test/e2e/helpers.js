@@ -10,7 +10,7 @@ import { verschoven } from '../../scripts/klok.mjs';
 const DIST = join(import.meta.dirname, '../../dist');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.vtt': 'text/vtt' };
 
-export async function start() {
+export async function start({ traag = false } = {}) {
   const server = createServer(async (req, res) => {
     let bestand = join(DIST, normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, ''));
     try {
@@ -27,8 +27,8 @@ export async function start() {
   // TB_BROWSER=webkit (Safari, iPhone, iPad) of firefox: zie .github/workflows/apparaten.yml
   const soort = { webkit, firefox }[process.env.TB_BROWSER];
   // Chrome haalt foto's op een trage verbinding veel eerder op. Zelf schat hij die snelheid per computer anders in, dus een
-  // te zware pagina viel pas op GitHub op (31-12-2026). Daarom altijd meten zoals op een trage telefoon.
-  const opties = soort ? {} : { args: ['--force-effective-connection-type=3G'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) };
+  // te zware pagina viel pas op GitHub op (31-12-2026). Tests over gewicht en foto's meten daarom met { traag: true }.
+  const opties = soort ? {} : { ...(traag ? { args: ['--force-effective-connection-type=3G'] } : {}), ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) };
   const browser = await (soort || chromium).launch(opties);
   // Een vers gestarte Firefox levert soms een van de eerste muisklikken van de testrobot niet af (gemeten op 30-12-2026:
   // geen enkel muissignaal, ook geen mousedown), vooral na het invullen van een veld. Daarom eerst opwarmen zoals een test het doet:

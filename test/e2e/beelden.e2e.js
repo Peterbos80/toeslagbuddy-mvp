@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { start } from './helpers.js';
 
 let s;
-before(async () => { s = await start(); });
+before(async () => { s = await start({ traag: true }); });
 after(async () => { await s.stop(); });
 const open = async (pad, maat) => {
   const c = await s.browser.newContext({ viewport: maat }), p = await c.newPage();
