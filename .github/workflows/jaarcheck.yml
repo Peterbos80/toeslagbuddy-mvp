@@ -67,7 +67,7 @@ jobs:
           export NODE_OPTIONS="--import $PWD/scripts/klok.mjs"
           echo "klok=$TB_KLOK" >> "$GITHUB_OUTPUT"
           set -o pipefail
-          { npm run build:test && node --test test/*.test.js && node --test --test-concurrency=1 test/e2e/*.e2e.js; } > /tmp/proef.txt 2>&1 || { grep -E -A14 "^not ok" /tmp/proef.txt | grep -vE "duration_ms|^ +(---|type:|location:)" | head -60; grep -E "rror:" /tmp/proef.txt | head -10; exit 1; }
+          { npm run build:test && node --test test/*.test.js test/db/*.test.js && node --test --test-concurrency=1 test/e2e/*.e2e.js; } > /tmp/proef.txt 2>&1 || { grep -E -A14 "^not ok" /tmp/proef.txt | grep -vE "duration_ms|^ +(---|type:|location:)" | head -60; grep -E "rror:" /tmp/proef.txt | head -10; exit 1; }
           grep -E "^# (pass|fail)" /tmp/proef.txt
       - name: Melding als er iets vastloopt
         if: failure() && steps.proef.outcome == 'failure'
