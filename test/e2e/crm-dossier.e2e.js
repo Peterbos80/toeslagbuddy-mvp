@@ -18,6 +18,8 @@ async function open(pad, opties = {}) {
 }
 async function axe(p, waar) {
   await p.waitForTimeout(400);
+  // Een melding die net vervaagt, heeft heel even te weinig contrast: eerst laten verdwijnen
+  await p.waitForFunction(() => !document.querySelector('[data-sonner-toast][data-removed="true"]') && document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
   if (!(await p.evaluate(() => !!window.axe))) await p.evaluate(axeBron);
   const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
   assert.deepEqual(r.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 160)}`), [], waar);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { start } from './helpers.js';
 
 let s;
-before(async () => { s = await start(); });
+before(async () => { s = await start({ traag: true }); });
 after(async () => { await s.stop(); });
 const open = async (pad, maat) => {
   const c = await s.browser.newContext({ viewport: maat }), p = await c.newPage();
@@ -77,9 +77,10 @@ test('startpagina op een trage telefoon: niets verspringt door de check, en alle
   assert.ok(Math.abs((await plek()) - eerst) < 20, `verspringt van ${eerst} naar ${await plek()}`);
   // Bovenaan staat één foto, in de kleine uitsnede voor de telefoon; de rest wacht tot je er bijna bent
   assert.ok(fotos.every((f) => /-breed-klein\.webp$/.test(f)), `te vroeg geladen: ${fotos}`);
-  if (await p.locator('.foto-rij').count()) {
-    await p.locator('.foto-rij').scrollIntoViewIfNeeded();
-    await p.waitForFunction(() => { const i = document.querySelector('.foto-rij img'); return i.complete && i.naturalWidth > 0; }, null, { timeout: 8000 });
+  // Kom je in de buurt, dan staan de foto's er allemaal, eerst bij 'samen' en daarna in de rij
+  for (const blok of ['.samen', '.foto-rij']) {
+    await p.locator(blok).scrollIntoViewIfNeeded();
+    await p.waitForFunction((b) => [...document.querySelectorAll(`${b} img`)].every((i) => i.offsetWidth > 0 && i.complete && i.naturalWidth > 0), blok, { timeout: 8000 });
     assert.ok(fotos.some((f) => !/-breed/.test(f)));
   }
   await c.close();

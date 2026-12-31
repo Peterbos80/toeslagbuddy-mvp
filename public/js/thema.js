@@ -15,8 +15,12 @@ try {
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('foto-wacht');
   addEventListener('DOMContentLoaded', () => {
-    const rij = document.querySelector('.foto-rij'), toon = () => document.documentElement.classList.remove('foto-wacht');
-    if (!rij) return toon();
-    new IntersectionObserver((l, o) => { if (l.some((x) => x.isIntersecting)) { o.disconnect(); toon(); rij.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); } }, { rootMargin: '400px 0px' }).observe(rij);
+    const o = new IntersectionObserver((l) => l.forEach((x) => {
+      if (!x.isIntersecting) return;
+      o.unobserve(x.target);
+      x.target.classList.add('nabij');
+      x.target.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; });
+    }), { rootMargin: '400px 0px' });
+    document.querySelectorAll('.samen, .foto-rij').forEach((b) => o.observe(b));
   });
 }

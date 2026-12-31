@@ -6,7 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { start } from './helpers.js';
 
 let s;
-before(async () => { s = await start(); });
+before(async () => { s = await start({ traag: true }); });
 after(() => s.stop());
 
 const BUDGET = { '/': 200, '/zorgtoeslag-berekenen/': 180, '/huurtoeslag-berekenen/': 180, '/kansen/': 170, '/brief-uitleggen/': 170, '/brief-maken/': 170, '/regelingen-gemeente/': 170, '/besparen/': 170, '/nieuws/': 190, '/en/': 180, '/vraag/': 240 };
