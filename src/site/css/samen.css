@@ -47,8 +47,8 @@
 .sporen p { margin: 0; }
 .sp-wie { font-weight: 700; }
 @media (min-width: 760px) { .sporen li { grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr); padding: 24px 0; } }
-.samen-wel-niet { display: grid; gap: 16px; margin: 16px 0; }
-.samen-wel-niet > div { padding: 20px 22px; border-radius: var(--radius); background: var(--vlak-2); }
+.samen-wel-niet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 16px 0; overflow-wrap: break-word; }
+.samen-wel-niet > div { padding: 20px clamp(14px, 5vw, 22px); border-radius: var(--radius); background: var(--vlak-2); }
 .samen-wel-niet h3 { margin: 0 0 8px; font-size: 1.25rem; }
 .samen-wel-niet ul { margin: 0; }
 @media (min-width: 700px) { .samen-wel-niet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
