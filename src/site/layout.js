@@ -136,7 +136,11 @@ function analytics(page) {
 // afgeschermde apps.
 // Ook niet waar iemand een brief leest of schrijft: daar laden we geen code van een advertentiebedrijf
 const metBrief = (page) => [page.script || []].flat().some((s) => /^brief-/.test(s));
-export const zonderAdvertenties = (page) => afgeschermd(page) || sectieVan(page) === 'familie' || metBrief(page) || !!page.zonderAds;
+// En niet op pagina's die vooral een hulpmiddel, een regelpagina of een contactpagina zijn, of die
+// zoekmachines niet hoeven te zien: daar staat Google geen advertenties toe. Pagina's met te
+// weinig eigen tekst vallen bij het bouwen vanzelf af (eigen-tekst.js, build.js).
+const GEEN_INHOUD = /^\/(en\/)?(contact|privacy|disclaimer|colofon|toegankelijkheid|bronnen|widget|herinneringen|mijn-buddy|documentenkluis|voor-organisaties|pers|gemeente)\//;
+export const zonderAdvertenties = (page) => afgeschermd(page) || sectieVan(page) === 'familie' || metBrief(page) || !!page.zonderAds || !!page.noindex || GEEN_INHOUD.test(page.slug || '');
 
 function adsenseHead(page) {
   if (!config.adsense.client || zonderAdvertenties(page)) return '';
@@ -439,7 +443,7 @@ ${actie && !page.zonderKopActie ? `<a class="kop-actie" href="${actie[0]}">${act
 ${seizoenHtml(page)}<div class="wrap">
 ${!page.calc && (afgeschermd(page) || page.script) && !page.leesbaarZonderJs ? `<noscript><p class="geen-js">${S.geenJsAlgemeen}</p></noscript>\n` : ''}${kruimel.length ? `<nav class="kruimel" aria-label="${S.kruimelpad}">${kruimel.map(([u, n], i) => (i < kruimel.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n))).join('')}</nav>` : ''}
 ${body}
-${page.zonderHulp ? '' : `<aside class="hulp" aria-label="${S.hulpLabel}">
+${page.zonderHulp || page.noindex || afgeschermd(page) ? '' : `<p class="redactie">${S.redactie(new Date(LAATSTE_CONTROLE).toLocaleDateString(T.locale, { day: 'numeric', month: 'long', year: 'numeric' }))}</p>\n`}${page.zonderHulp ? '' : `<aside class="hulp" aria-label="${S.hulpLabel}">
 ${S.hulp}
 </aside>`}
 </div>

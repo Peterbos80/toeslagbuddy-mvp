@@ -19,6 +19,7 @@ export default {
     kruimelpad: 'Breadcrumb',
     home: 'Home',
     hulpLabel: 'Help',
+    redactie: (datum) => `Made by <a href="/over/" hreflang="nl">Peter Bos of ToeslagBuddy</a>. Amounts last checked against the official source on ${datum}. <a href="/over/#controle" hreflang="nl">How we check (Dutch)</a>.`,
     besturingssysteem: 'Any',
     rss: 'News about allowances (Dutch)',
     secties: [

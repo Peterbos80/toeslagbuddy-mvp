@@ -74,6 +74,8 @@ export function maakIndex(dist) {
     const omschrijving = ((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     // 'Dit speelt nu' wisselt elke dag: niet in de antwoorden van Helder
     const main = ((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '').replace(/<section class="speelt-nu"[\s\S]*?<\/section>/, '')
+      // Bedachte rekenvoorbeelden en de maker onder de pagina zijn geen antwoord op een vraag
+      .replace(/<section class="voorbeelden"[\s\S]*?<\/section>/g, '').replace(/<p class="redactie">[\s\S]*?<\/p>/g, '')
       // Vragen en velden van een rekenhulp zijn geen antwoord; eruit vóór het knippen op kopjes
       .replace(/<form\b[\s\S]*?<\/form>/gi, ' ');
     const paginaBronnen = bronlinks(main);

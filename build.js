@@ -17,6 +17,7 @@ import { pagesEn } from './src/site/pages-en.js';
 import { koppel } from './src/site/talen.js';
 import { forms } from './src/site/forms.js';
 import { layout, configJson, advertentie, nieuwsbrief, esc, icoon, partnerBlok, uitlegVideo } from './src/site/layout.js';
+import { eigenTekst, heeftAdvertentie, zonderAdvertentie, MIN_ADVERTENTIE } from './src/site/eigen-tekst.js';
 import { robotsTxt, llmsTxt, vingerafdruk, sleutelGeldig, inhoudAfdruk, wijzigingsdatums } from './src/site/vindbaar.js';
 import { teksten } from './src/i18n/i18n.js';
 import { leesBeoordelingen, score, scoreRegel } from './src/site/beoordelingen.js';
@@ -492,6 +493,13 @@ ${stappenbalk(0)}
 <p lang="en">Page not found. <a href="/en/">Go to the English allowances check</a>.</p></div>`,
   ),
 );
+
+// Advertentiecode alleen op pagina's met genoeg eigen tekst (regel van Google, zie eigen-tekst.js)
+if (config.adsense.client) {
+  const alle = Object.fromEntries(sitemap.map((p) => [p.slug, readFileSync(join(DIST, p.slug, 'index.html'), 'utf8')]));
+  const maat = eigenTekst(alle);
+  for (const [slug, html] of Object.entries(alle)) if (heeftAdvertentie(html) && maat[slug].eigen < MIN_ADVERTENTIE) writeFileSync(join(DIST, slug, 'index.html'), zonderAdvertentie(html));
+}
 
 // Sitemap en robots. De wijzigingsdatum komt uit een vergelijking met de site die nu
 // live staat (TB_VORIGE = opgehaalde inhoud.json, zie pages.yml). Zonder die stand: geen datum.

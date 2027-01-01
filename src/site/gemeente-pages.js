@@ -17,6 +17,8 @@ const tabel = (kop, rijen, bijschrift, klasse = '') => `<div class="tabel-scroll
 const lees = (naam) => JSON.parse(readFileSync(new URL(`../../data/${naam}.json`, import.meta.url), 'utf8'));
 const FEITEN = lees('gemeente-feiten');
 const LOKAAL = lees('lokaal').gemeenten;
+const DETAILS = lees('gemeente-details');
+const PROVINCIES = lees('agents/media').provincies;
 const NORM = FEITEN.norm;
 const JAAR = Number(NORM.vanaf.slice(0, 4));
 // Hoogste vermogen voor bijstand (Rijksoverheid, tabel 'Vermogensgrens bijstand 2026 en 2027')
@@ -71,6 +73,42 @@ const buren = (g) => {
   return GROEP.slice(van, van + 5).filter((x) => x !== g);
 };
 
+// Regionale dienst die de toeslag uitvoert, alleen als de officiële regel hem zelf noemt
+const UITVOERDER = {
+  Houten: 'Werk en Inkomen Lekstroom (WIL)', Nieuwegein: 'Werk en Inkomen Lekstroom (WIL)',
+  'Etten-Leur': 'Werkplein Hart van West-Brabant', Roosendaal: 'Werkplein Hart van West-Brabant',
+  Schiedam: 'Stroomopwaarts', Vlaardingen: 'Stroomopwaarts', Middelburg: 'Orionis Walcheren',
+};
+const veilig = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Alleen wat letterlijk in de regel van deze gemeente staat (scripts/verordening-details.js)
+const ANDERS = {
+  vanzelf: (n) => ['Soms krijg je het vanzelf', `In ${n} kan de gemeente de toeslag ook geven zonder nieuwe aanvraag. Dat geldt vooral als je al langer bijstand krijgt, of de toeslag al eens kreeg. Krijg je niets? Vraag hem dan gewoon aan.`],
+  student: (n, z) => ['Studeer je?', `Dan krijg je de toeslag in ${n} meestal niet. De gemeente verwacht dat je na je studie meer gaat verdienen.${/referte|gedurende|heeft gevolgd|hebben genoten/i.test(z) ? ' Dit geldt ook als je in de jaren vóór je aanvraag studeerde.' : ''}${/tenzij/i.test(z) ? ' Er is een uitzondering als je in die tijd een uitkering had.' : ''}`],
+  maatregel: (n) => ['Kreeg je minder uitkering als straf?', `Werd je uitkering verlaagd omdat je je niet aan de afspraken over werk hield? Dat telt in ${n} mee. De gemeente kan de toeslag dan weigeren.`],
+  uitschieter: (n) => ['Had je één keer wat meer inkomen?', `Dat hoeft in ${n} geen probleem te zijn. De regel laat een kleine of eenmalige overschrijding toe. Leg bij je aanvraag uit waar het geld vandaan kwam.`],
+  aflopend: (n) => ['Verdien je net iets te veel?', `Dan krijg je in ${n} niet meteen niets. Van de toeslag gaat de helft af van wat je boven de grens verdient.`],
+  uitzondering: (n) => ['Pakt de regel heel oneerlijk uit?', `${n} mag dan van de regel afwijken. Dat heet de hardheidsclausule. Schrijf bij je aanvraag op waarom jouw situatie anders is.`],
+};
+function anders(f, naam) {
+  const d = DETAILS[f.n] || {};
+  const punten = Object.entries(ANDERS).filter(([k]) => d[k]).map(([k, maak]) => [...maak(naam, d[k][1]), d[k]]);
+  const bewijs = [...(d.hoogte ? [['Het bedrag', d.hoogte]] : []), ...punten.map(([kop, , b]) => [kop, b])];
+  return { d, punten, html: `${punten.length ? `<h2>Waar ${naam} op let</h2>
+<ul class="gem-anders">${punten.map(([kop, t]) => `<li><strong>${kop}</strong> ${t}</li>`).join('\n')}</ul>` : ''}
+${bewijs.length ? `<details class="gem-bewijs"><summary>Zo staat het in de regel van ${naam}</summary>${bewijs.map(([kop, [art, z]]) => `<p><strong>${kop.replace(/\?$/, '')}${art ? ` (artikel ${art})` : ''}:</strong> <q>${veilig(z)}</q></p>`).join('')}<p class="subtiel">De regel gebruikt ‘gehuwden’ ook voor mensen die samenwonen.</p></details>` : ''}` };
+}
+
+/** Hoe doet deze gemeente het in de eigen provincie? Alleen met bedragen van nu. */
+function inProvincie(g, naam) {
+  const p = Object.keys(PROVINCIES).find((x) => PROVINCIES[x].includes(g));
+  const rij = p ? reeks.filter((x) => PROVINCIES[p].includes(x.g)).reverse() : [];
+  const plek = rij.findIndex((x) => x.g === g) + 1;
+  if (!plek || rij.length < 4) return '';
+  const [meest, minst] = [rij[0], rij[rij.length - 1]];
+  const gelijk = rij.filter((x) => x.bedrag === rij[plek - 1].bedrag).length > 1;
+  return `<p><strong>In ${p}</strong> vonden we ${rij.length} gemeenten met een bedrag van nu. ${plek === 1 ? `${naam} geeft ${gelijk ? 'samen met een andere gemeente ' : ''}het meest aan wie alleen woont.` : plek === rij.length ? `${naam} geeft het minst aan wie alleen woont. Het meest krijg je in ${toonNaam(meest.g)}: ${euro(meest.bedrag)}.` : `${naam} staat voor wie alleen woont op plaats ${plek}. Het meest krijg je in ${toonNaam(meest.g)} (${euro(meest.bedrag)}), het minst in ${toonNaam(minst.g)} (${euro(minst.bedrag)}).`}</p>`;
+}
+
 function gemeentePagina(g) {
   const f = FEITEN.gemeenten[g];
   const naam = toonNaam(g);
@@ -89,6 +127,9 @@ function gemeentePagina(g) {
     : `De gemeente werkt met een percentage van de bijstandsnorm. Wij hebben het uitgerekend met de norm vanaf ${datum(NORM.vanaf)}.`;
   const plek = !oud && midden ? alleen.bedrag > midden * 1.03 ? `Dat is meer dan in de meeste gemeenten. Het midden ligt op ${euro(midden)}.` : alleen.bedrag < midden * 0.97 ? `Dat is minder dan in de meeste gemeenten. Het midden ligt op ${euro(midden)}.` : `Dat is ongeveer evenveel als in de meeste gemeenten. Het midden ligt op ${euro(midden)}.` : '';
   const hash = `#gemeente=${encodeURIComponent(naam)}`;
+  const extra = anders(f, naam);
+  const dienst = UITVOERDER[g];
+  const samen = dienst ? GROEP.filter((x) => x !== g && UITVOERDER[x] === dienst && JSON.stringify(FEITEN.gemeenten[x].b) === JSON.stringify(f.b)) : [];
   return {
     slug,
     gemeente: g,
@@ -109,10 +150,11 @@ ${f.k ? '<p><strong>Heb je kinderen?</strong> Dan geldt vaak een ander bedrag. H
 </section>
 <h2>Wanneer krijg je het?</h2>
 ${voorwaarden(f, naam)}
-<p>Woon je met andere volwassenen in één huis, of heb je een uitkering met een lagere norm? Dan kan de grens anders zijn.</p>
+<p>Woon je met andere volwassenen in één huis? Dan kan de grens anders zijn.</p>
+${extra.html}
 <h2>Zo vraag je het aan</h2>
-<ol>
-<li><strong>Zoek op de website van gemeente ${naam}</strong> naar ‘individuele inkomenstoeslag’. Of bel de gemeente en vraag om het formulier.</li>
+${dienst ? `<p>In ${naam} regel je dit bij <strong>${dienst}</strong>, niet bij de gemeente zelf.${samen.length ? ` Die dienst werkt ook voor ${samen.map((x) => `<a href="/gemeente/${slugVan(x)}/">${toonNaam(x)}</a>`).join(' en ')}. Verhuis je van ${naam} naar ${toonNaam(samen[0])}, dan blijft het bedrag gelijk.` : ''}</p>\n` : ''}<ol>
+<li><strong>Zoek op de website van ${dienst || `gemeente ${naam}`}</strong> naar ‘individuele inkomenstoeslag’.${extra.d.formulier ? ' Gebruik het formulier van de gemeente zelf. Dat staat zo in de regel.' : ' Of bel de gemeente en vraag hoe je het aanvraagt.'}</li>
 <li><strong>Leg klaar:</strong> je identiteitsbewijs, je loonstroken of uitkeringsspecificaties, en je bankafschriften.</li>
 <li><strong>Vraag het elk jaar opnieuw aan.</strong> Het gaat meestal niet vanzelf.</li>
 </ol>
@@ -122,15 +164,16 @@ ${voorwaarden(f, naam)}
 ${zonder.length ? `<p>Ook ${zonder.map((id) => LOKALE_THEMAS[id].naam.toLowerCase()).join(' en ')} ${zonder.length > 1 ? 'bestaan' : 'bestaat'} in ${naam}, want dat staat in de wet. Wij vonden er geen aparte regel van.</p>` : ''}
 <h2>Vergelijk met andere gemeenten</h2>
 ${tabel(['Gemeente', 'Alleenstaand', 'Samen', 'Inkomensgrens'], [g, ...buren(g)].map((b) => { const h = FEITEN.gemeenten[b]; return [b === g ? naam : `<a href="/gemeente/${slugVan(b)}/">${toonNaam(b)}</a>`, `${kort(bedragVoor(h, 'alleen', NORM))}${isOud(h, JAAR) ? ' ↑' : ''}`, `${kort(bedragVoor(h, 'samen', NORM))}${isOud(h, JAAR) ? ' ↑' : ''}`, `${h.g}%`]; }), 'Bedrag per jaar. ↑ betekent: ouder bedrag, nu waarschijnlijk hoger')}
+${inProvincie(g, naam)}
 <p><a href="/individuele-inkomenstoeslag/#tabel">Bekijk de bedragen van alle gemeenten</a></p>
 <p>${icoon('gebruiker', 'klein')} <strong>Vergeet de landelijke toeslagen niet.</strong> <a href="/zorgtoeslag-berekenen/">Zorgtoeslag</a>, <a href="/huurtoeslag-berekenen/">huurtoeslag</a> en <a href="/kindgebonden-budget-berekenen/">kindgebonden budget</a> krijg je hiernaast. Deze inkomenstoeslag telt daarvoor niet mee als inkomen.</p>
 ${bronregel([[`Regel van gemeente ${naam}, geldig sinds ${datum(f.d)}`, regel], ...(f.gn ? [['Regel met de inkomensgrens', lokaalUrl(f.gn)]] : []), ['Individuele inkomenstoeslag, Rijksoverheid', IIT], ['Bijstandsnorm', NORM.bron], ['Vermogensgrens', RECHT]])}
 <p class="subtiel">ToeslagBuddy is niet van de gemeente. De gemeente beslist over je aanvraag.</p>
 <details class="gem-werk"><summary>Werk je bij gemeente ${naam}?</summary><p>Klopt hier iets niet meer? <a href="mailto:info@toeslagbuddy.nl?subject=${encodeURIComponent(`Correctie op de pagina over ${toonNaam(g)}`)}">Mail ons de juiste regel</a>, dan passen we hem aan. Jullie mogen de <a href="/voor-organisaties/">toeslagen-snelcheck gratis op de eigen website</a> zetten: één regel code, zonder cookies of advertenties.</p></details>`,
+    // Alleen vragen waarop het antwoord per gemeente anders is; de algemene staan op het overzicht
     faq: [
-      [`Hoeveel is de individuele inkomenstoeslag in ${naam}?`, `${per.filter(([, x]) => x).map(([w, x]) => `${HUISHOUDENS[w]}: ${geld(x)}`).join('. ')}. Dat is per jaar. ${uitleg}`],
-      [`Tot welk inkomen krijg je het in ${naam}?`, `Tot ${f.g}% van de bijstandsnorm. In ${JAAR} is dat ongeveer ${euro(grensVoor(f, false, NORM))} netto per maand als je alleen bent, en ${euro(grensVoor(f, true, NORM))} als je samenwoont.${f.j ? ` Je inkomen moet al ${JAREN[f.j]} zo laag zijn.` : ''}`],
-      ['Kan ik het ook krijgen als ik werk?', 'Ja. Het gaat om de hoogte van je inkomen, niet om waar het vandaan komt. Je hoeft geen uitkering te hebben.'],
+      [`Hoeveel is de individuele inkomenstoeslag in ${naam}?`, `${per.filter(([, x]) => x).map(([w, x]) => `${HUISHOUDENS[w]}: ${geld(x)}`).join('. ')}. Dat is per jaar.`],
+      [`Ik verdien € 1.600 netto per maand en woon alleen. Krijg ik het in ${naam}?`, grensVoor(f, false, NORM) >= 1600 ? `Ja, dat kan. De grens in ${naam} ligt op ongeveer ${euro(grensVoor(f, false, NORM))} netto per maand, met vakantiegeld erbij. Je moet ook aan de andere voorwaarden voldoen.` : `Nee. De grens in ${naam} ligt op ongeveer ${euro(grensVoor(f, false, NORM))} netto per maand, met vakantiegeld erbij. Kijk wel of je zorgtoeslag of huurtoeslag krijgt: daarvoor mag je meer verdienen.`],
     ],
   };
 }
