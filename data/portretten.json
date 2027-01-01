@@ -1,6 +1,6 @@
 {
  "uitleg": "Portretten bij de verhalen (docs/verhalen.md). De personen bestaan niet: de foto's zijn gemaakt met een open AI-model. 'persoon' en 'voor' zeggen bij welk verhaal het portret hoort; staat 'voor' leeg, dan is het voorraad voor een volgend verhaal. Pas te gebruiken als de foto is bekeken: zet dan 'gekozen' op het zaad en draai scripts/foto-ophalen.js met --lijst data/portretten.json.",
- "stijl": "Editorial environmental portrait for a Dutch weekly magazine, half length, eyes sharp, shot on a full-frame camera with a 50mm lens at f/2.8, soft natural daylight, realistic skin texture with small imperfections, ordinary clothes, natural colours, fine film grain. Realistic hands. No readable text, no logos, no watermark anywhere.",
+ "stijl": "Real unretouched photograph taken by a newspaper photographer during a home visit. An ordinary-looking person, not a model, no make-up look, natural asymmetrical face, visible pores, fine lines, slightly uneven skin tone, a few stray hairs, everyday worn clothes with creases. Half length, eyes sharp, full-frame camera, 50mm lens at f/2.8, available window light with natural shadows, slightly imperfect framing, true-to-life colours, fine film grain. The home is lived-in, not styled. Realistic hands. No readable text, no logos, no watermark anywhere.",
  "opdrachten": [
   {
    "id": "nadia",
