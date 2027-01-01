@@ -1502,3 +1502,14 @@ nav.hoofd small { display: none; }
   :is(.balk, .rd-balk) i { forced-color-adjust: none; background: Highlight; }
   .icoon-mask, .privacy-noot::before, .voorlees::before { forced-color-adjust: none; background: CanvasText; }
 }
+
+/* Rekenvoorbeelden: rustige rijen met één som, geen kaarten */
+.voorbeeld { border-top: 1px solid var(--lijn); padding: 20px 0 8px; }
+.voorbeeld h3 { margin-top: 0; }
+.voorbeeld ul { list-style: none; padding: 0; margin: 12px 0; max-width: 26rem; }
+.voorbeeld li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.voorbeeld-som { border-top: 1px solid var(--lijn); margin-top: 4px; }
+.redactie { margin: 48px 0 0; font-size: 1rem; color: var(--zacht); }
+.redactie + .hulp { margin-top: 20px; }
+.gem-anders li { margin: 10px 0; }
+.gem-bewijs { margin: 16px 0 8px; } .gem-bewijs summary { cursor: pointer; padding: 10px 0; color: var(--merk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .gem-bewijs q { overflow-wrap: anywhere; }

@@ -49,6 +49,7 @@ import { briefSoorten } from './brief-soorten.js';
 import { organisatiePaginas } from './organisaties.js';
 import { kansenPaginas, speeltNuHome, themaKaart } from './kansen-pages.js';
 import { missieHome } from './thuis.js';
+import { afbouwTabel, voorAlleenstaandeOuders, voorInkomen, voorKinderbijslag, voorLaagInkomen, voorOuderen, voorStudenten, voorVermogen, voorZzp } from './rekenvoorbeelden.js';
 import { radarPaginas } from './radar-pages.js';
 import { belastingPaginas } from './belasting-pages.js';
 import { gemeentePaginas } from './gemeente-pages.js';
@@ -434,6 +435,7 @@ ${tabel(['Betaaldag', 'Voor welke maanden'], B.betaaldagen.dagen.map(([dag, waar
 </ul>
 <h2>Kinderbijslag aanvragen</h2>
 <p>Na de geboorte van je kind stuurt de SVB je meestal automatisch een aanvraagformulier. Krijg je niets? Vraag dan aan via <a href="https://www.svb.nl/kinderbijslag" rel="noopener">svb.nl</a>. Naast de kinderbijslag heb je misschien ook recht op <a href="/kindgebonden-budget-berekenen/">kindgebonden budget</a>.</p>
+${voorKinderbijslag()}
 ${alleCheckLink}`,
     faq: [
       ['Is kinderbijslag afhankelijk van mijn inkomen?', 'Nee, iedereen met kinderen tot 18 jaar krijgt hetzelfde bedrag, ongeacht het inkomen.'],
@@ -468,7 +470,8 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
 <li>In je belastingaanslag: het verzamelinkomen.</li>
 <li>In Mijn toeslagen: daar zie je welk inkomen Dienst Toeslagen nu gebruikt.</li>
 </ul>
-<p class="let-op"><strong>Schat liever iets te hoog dan te laag.</strong> Is je inkomen achteraf hoger dan je hebt doorgegeven, dan moet je toeslag terugbetalen. <a href="/toeslag-terugbetalen/">Zo voorkom je dat</a>.</p>`,
+<p class="let-op"><strong>Schat liever iets te hoog dan te laag.</strong> Is je inkomen achteraf hoger dan je hebt doorgegeven, dan moet je toeslag terugbetalen. <a href="/toeslag-terugbetalen/">Zo voorkom je dat</a>.</p>
+${voorInkomen()}`,
     faq: [
       ['Is toetsingsinkomen bruto of netto?', 'Bruto. Het is je inkomen vóór aftrek van loonheffing, inclusief vakantiegeld.'],
       ['Telt het inkomen van mijn partner mee?', 'Ja, als je een toeslagpartner hebt, tellen jullie inkomens bij elkaar op. Voor huurtoeslag telt ook het inkomen van medebewoners mee.'],
@@ -492,7 +495,8 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
 <h2>Let op in het jaar dat je afstudeert</h2>
 <p class="let-op">Ga je na je studie fulltime werken? Dan stijgt je jaarinkomen snel. Geef je nieuwe inkomen meteen door in Mijn toeslagen, anders moet je later honderden euro’s terugbetalen.</p>
 <h2>Studieschuld en vermogen</h2>
-<p>Een studieschuld bij DUO telt als schuld voor je vermogen in box 3. Spaargeld is voor de meeste studenten geen probleem: de vermogensgrens voor zorgtoeslag is ${euro(ZV.vermogensgrensAlleen)} in ${HJ}.</p>`,
+<p>Een studieschuld bij DUO telt als schuld voor je vermogen in box 3. Spaargeld is voor de meeste studenten geen probleem: de vermogensgrens voor zorgtoeslag is ${euro(ZV.vermogensgrensAlleen)} in ${HJ}.</p>
+${voorStudenten()}`,
     faq: [
       ['Telt studiefinanciering mee voor zorgtoeslag?', 'Nee. Studiefinanciering (basisbeurs, aanvullende beurs en lening) telt niet mee als inkomen.'],
       ['Krijg ik huurtoeslag voor mijn studentenkamer?', 'Alleen als het een zelfstandige woonruimte is met eigen voordeur, keuken, wc en douche of bad.'],
@@ -520,7 +524,8 @@ ${tabel(['Telt mee', 'Telt niet mee'], [
 <p>Kinderalimentatie die je ontvangt telt <strong>niet</strong> mee als inkomen. Partneralimentatie telt wel mee.</p>
 <h2>Kindgebonden budget voor alleenstaande ouders</h2>
 ${kgbTabel('nl', KJ)}
-<p>Ook bij je gemeente kun je vaak extra hulp krijgen, zoals een bijdrage voor schoolspullen of sport. <a href="/regelingen-laag-inkomen/">Bekijk alle regelingen</a>.</p>`,
+<p>Ook bij je gemeente kun je vaak extra hulp krijgen, zoals een bijdrage voor schoolspullen of sport. <a href="/regelingen-laag-inkomen/">Bekijk alle regelingen</a>.</p>
+${voorAlleenstaandeOuders()}`,
     faq: [
       ['Hoeveel is de alleenstaande-ouderkop?', `In ${KJ} maximaal ${euro(KN.alleenstaandeOuderkop)} per jaar, bovenop het gewone kindgebonden budget.`],
       ['Word ik toeslagpartner als ik ga samenwonen?', 'Vaak wel, bijvoorbeeld als je samen een kind krijgt of een samenlevingscontract hebt. Dan vervalt de alleenstaande-ouderkop. Geef het meteen door.'],
@@ -543,7 +548,8 @@ ${kgbTabel('nl', KJ)}
 <h2>AIO-aanvulling</h2>
 <p>Heb je geen volledige AOW, omdat je niet altijd in Nederland woonde? En heb je weinig ander inkomen? Dan kan de SVB je inkomen aanvullen tot het sociaal minimum met de AIO-aanvulling. <a href="/regelingen-laag-inkomen/#aio">Meer over de AIO</a>.</p>
 <h2>Vermogen</h2>
-<p>Op 1 januari ${HJ} mag je vermogen voor huurtoeslag niet hoger zijn dan ${euro(HN.vermogensgrensPerPersoon)} per persoon. Voor zorgtoeslag is de grens ${euro(ZV.vermogensgrensAlleen)} (alleen) of ${euro(ZV.vermogensgrensPartner)} (samen). Een eigen huis telt niet mee voor zorgtoeslag, maar met een eigen huis krijg je ook geen huurtoeslag.</p>`,
+<p>Op 1 januari ${HJ} mag je vermogen voor huurtoeslag niet hoger zijn dan ${euro(HN.vermogensgrensPerPersoon)} per persoon. Voor zorgtoeslag is de grens ${euro(ZV.vermogensgrensAlleen)} (alleen) of ${euro(ZV.vermogensgrensPartner)} (samen). Een eigen huis telt niet mee voor zorgtoeslag, maar met een eigen huis krijg je ook geen huurtoeslag.</p>
+${voorOuderen()}`,
     faq: [
       ['Krijg ik zorgtoeslag met alleen AOW?', 'Meestal wel. Een AOW-uitkering met een klein aanvullend pensioen blijft vaak onder de inkomensgrens.'],
       ['Wat is de AIO-aanvulling?', 'Een aanvulling van de SVB voor mensen met een onvolledige AOW en weinig ander inkomen of vermogen.'],
@@ -582,6 +588,7 @@ ${kgbTabel('nl', KJ)}
 <p>Heeft je partner weinig of geen inkomen en is die geboren vóór 1 januari 1963? Dan kan die partner een deel van de algemene heffingskorting laten uitbetalen via de belastingaangifte. Voor jongere partners is deze regeling afgeschaft.</p>
 <h2 id="schulden">Hulp bij geldzorgen</h2>
 <p>Heb je betalingsachterstanden? Iedere gemeente biedt gratis schuldhulpverlening. Hoe eerder je hulp vraagt, hoe makkelijker het op te lossen is. Kijk ook op <a href="https://www.geldfit.nl" rel="noopener">geldfit.nl</a> voor een gratis geldcheck.</p>
+${voorLaagInkomen()}
 ${alleCheckLink}`,
     faq: [
       ['Waar vraag ik bijzondere bijstand aan?', 'Bij de afdeling werk en inkomen (sociale dienst) van je eigen gemeente.'],
@@ -615,6 +622,7 @@ ${KJ < HJ ? `<p class="subtiel">De bedragen voor het kindgebonden budget ${HJ} z
 ${kgbGrensTabel('nl', KJ)}
 <h2>Kinderopvangtoeslag en kinderbijslag</h2>
 <p>Voor kinderopvangtoeslag en kinderbijslag is er <strong>geen</strong> inkomensgrens. Bij kinderopvangtoeslag krijg je met een hoger inkomen wel een lager percentage vergoed.</p>
+${afbouwTabel(tabel)}
 ${alleCheckLink}`,
     faq: [
       [`Wat is de inkomensgrens voor zorgtoeslag in ${HJ}?`, `${euro(maxInkomenZorg(HJ, false))} voor alleenstaanden en ${euro(maxInkomenZorg(HJ, true))} voor partners samen. In ${HJ - 1} was dat ${euro(Z.maxInkomenAlleen)} en ${euro(Z.maxInkomenPartner)}.`],
@@ -661,6 +669,7 @@ ${ZV.vermogensgrensAlleen < Z.vermogensgrensAlleen ? `<p class="let-op"><strong>
 <p>Dienst Toeslagen kijkt naar je vermogen in box 3 op <strong>1 januari</strong>: spaargeld, beleggingen, een tweede huis en andere bezittingen, min je schulden. Je eigen woning waarin je woont telt niet mee. Er geldt een drempel voor schulden: kleine schulden mag je niet aftrekken. Het vermogen van je kinderen onder de 18 telt bij jou mee.</p>
 <p class="let-op">Zit je vermogen op 1 januari boven de grens, dan heb je dat <strong>hele jaar</strong> geen recht op die toeslag. Ook niet als je later in het jaar minder hebt.</p>
 <p class="bron">Bronnen: Belastingdienst, maximaal vermogen voor <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-vermogen-zorgtoeslag" rel="noopener">zorgtoeslag</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag" rel="noopener">huurtoeslag</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/maximaal-vermogen-kindgebonden-budget" rel="noopener">kindgebonden budget</a>. Automatisch gecontroleerd.</p>
+${voorVermogen()}
 ${alleCheckLink}`,
     faq: [
       [`Hoeveel spaargeld mag je hebben voor zorgtoeslag in ${HJ}?`, `${euro(ZV.vermogensgrensAlleen)} als je alleen bent, ${euro(ZV.vermogensgrensPartner)} samen met je toeslagpartner. Het gaat om je vermogen op 1 januari ${HJ}.${ZV.vermogensgrensAlleen < Z.vermogensgrensAlleen ? ` In ${HJ - 1} was dat nog ${euro(Z.vermogensgrensAlleen)}.` : ''}`],
@@ -966,6 +975,7 @@ ${vergelijkerBlok('boekhouden', 'zzp')}
 <h2 id="wachtlijst">Binnenkort: automatisch vanuit je boekhouding</h2>
 <p>We werken aan een koppeling met boekhoudpakketten zoals Moneybird en e-Boekhouden, zodat je automatisch een seintje krijgt als je voorschot niet meer klopt.</p>
 ${formulier('zzp-wachtlijst', 'Wachtlijst toeslagbewaker zzp', [['email', 'E-mail', 'email', true, 'email'], ['boekhoudpakket', 'Welk boekhoudpakket gebruik je?', 'text']], 'Zet me op de wachtlijst')}
+${voorZzp()}
 ${alleCheckLink}`,
     faq: [
       ['Telt mijn omzet of mijn winst voor toeslagen?', 'Je winst, na aftrek van de ondernemersaftrek en de mkb-winstvrijstelling. Niet je omzet.'],
@@ -1183,8 +1193,15 @@ ${tabel(['Wat', 'Prijs'], [
 <li><strong>Advertenties</strong> van Google AdSense, herkenbaar als advertentie. Niet op de pagina's voor ouders en zorg.</li>
 </ul>
 <p>Partners hebben <strong>geen invloed</strong> op de berekeningen, op de uitleg of op welke tips je krijgt. We kiezen partners eerst op onderwerp, en een vergelijker met meer aanbieders gaat voor. Pas tussen partners die even goed passen, telt de vergoeding mee. Onder een berekening kan een partnerlink staan over bijvoorbeeld energie of internet, nooit voor het aanvragen van je toeslag: dat is altijd gratis via Dienst Toeslagen.</p>
-<h2>Hoe controleren we de bedragen?</h2>
+<h2 id="controle">Hoe controleren we de bedragen?</h2>
 <p>De officiële bedragen halen we automatisch op bij Dienst Toeslagen, de Rijksoverheid en het Ministerie van VRO, en we controleren ze elke 6 uur. Elke rekenregel is getest met voorbeelden uit de officiële tabellen. Bij elke berekening staat de bron. Alle bronnen staan op de pagina <a href="/bronnen/">bronnen</a>.</p>
+<h3>Zo ontstaat een pagina</h3>
+<ol>
+<li><strong>Eerst de bron.</strong> We lezen de wet, de Staatscourant of de uitleg van de dienst zelf. Nieuwsberichten zijn een seintje, geen bron.</li>
+<li><strong>Dan gewone taal.</strong> We schrijven op wat het voor jou betekent, met een voorbeeld in euro’s. Bij het schrijven en bouwen gebruiken we AI als hulpmiddel. Een bedrag of regel komt pas online als die bij de bron is nagekeken.</li>
+<li><strong>Dan narekenen.</strong> De rekenvoorbeelden komen uit dezelfde rekenmotor als de check. Zo kan de uitleg nooit iets anders zeggen dan je uitkomst.</li>
+<li><strong>Daarna bijhouden.</strong> Verandert een bedrag, dan past de site zich aan. Ging er iets mis, dan zeggen we dat. Zo waren sommige bedragen voor het kindgebonden budget te laag, tot we dat op 25 december 2026 herstelden. Dat staat bij de <a href="/bronnen/">bronnen</a>.</li>
+</ol>
 <h2>Klopt er iets niet, of heb je een klacht?</h2>
 <ol>
 <li>Meld het via het <a href="/contact/">contactformulier</a>. We reageren meestal binnen één werkdag en passen fouten zo snel mogelijk aan.</li>

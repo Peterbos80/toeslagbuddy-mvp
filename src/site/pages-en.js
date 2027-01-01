@@ -16,6 +16,7 @@ import { zorgSchuif, huurSchuif, kgbSchuif, inklap } from './inkomensschuif.js';
 import { zorgtoeslagTabel, huurtoeslagTabel, huurtoeslagGrensTabel, kgbTabel, kgbGrensTabel, tabel, maxInkomen, maxInkomenZorg } from './tabellen.js';
 import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbParams, KGB_JAAR as KJ } from '../calc/params-officieel.js';
 import { formulier } from './layout.js';
+import { enInkomen, enKinderbijslag, enKinderen, enOpvang } from './rekenvoorbeelden.js';
 import { BETAALDATA, betaaldataBlok } from './moment-pages.js';
 import { privacyBodyEn } from './juridisch-en.js';
 
@@ -297,6 +298,7 @@ ${kgbGrensTabel('en', KJ)}
 <li>You are Dutch, an EU, EEA or Swiss citizen, or you have a valid residence permit.</li>
 </ul>
 <p>Do you already get child benefit and healthcare, rent or childcare allowance? Then you usually get the child budget automatically. Otherwise you apply in Mijn toeslagen. Does your child live outside the Netherlands? Then different amounts may apply; check <a href="https://www.toeslagen.nl" rel="noopener">toeslagen.nl</a>.</p>
+${enKinderen()}
 ${checkLink}`,
     faq: [
       [`How much child budget do I get per child in ${KJ}?`, `Up to ${euro(KN.bedragPerKind)} per year for a child under 12, up to ${euro(KN.bedragPerKind + KN.extra12tot15)} for children aged 12 to 15, and ${euro(KN.bedragPerKind + KN.extra16tot17)} for children aged 16 and 17.`],
@@ -346,6 +348,7 @@ ${tabel(['Joint income', 'First child', 'Second and next child'], [
 <li>There is no asset limit for childcare allowance.</li>
 </ul>
 <p class="let-op"><strong>Apply on time:</strong> apply within 3 months after childcare starts. If it starts on 1 May, apply by 31 July. Otherwise you miss out on allowance.</p>
+${enOpvang()}
 ${checkLink}`,
     faq: [
       [`How much childcare allowance do I get in ${HJ}?`, `Up to a joint income of ${euro(ON.inkomenMaximaalPercentage)} you get 96% of the maximum hourly rate. For day care that is ${e2(ON.maxUurprijs.dagopvang * 0.96)} per hour.`],
@@ -386,6 +389,7 @@ ${KBJ > JAAR ? tabel(['Age of child', `Per quarter from 1 January ${KBJ}`, `Per 
 <p class="let-op"><strong>Child living abroad?</strong> You may still get child benefit if you work in the Netherlands, but the amount can depend on the country where your child lives, and for some countries you get none. Check the rules on <a href="https://www.svb.nl/en/child-benefit" rel="noopener">svb.nl</a>.</p>
 <h2>How to apply</h2>
 <p>After your child is born in the Netherlands, the SVB usually sends you an application form automatically. Did you move here with children, or did you not get anything? Apply through <a href="https://www.svb.nl/en/child-benefit" rel="noopener">svb.nl</a>. Next to child benefit you may also be able to get the <a href="/en/child-budget/">child budget</a>.</p>
+${enKinderbijslag()}
 ${checkLink}`,
     faq: [
       ['Does child benefit depend on my income?', 'No, everyone with children under 18 gets the same amount, whatever their income.'],
@@ -424,7 +428,8 @@ ${tabel(['Counts', 'Does not count'], [
 <li>In your tax assessment: the aggregate income (verzamelinkomen).</li>
 <li>In Mijn toeslagen: there you see which income Dienst Toeslagen currently uses.</li>
 </ul>
-<p class="let-op"><strong>Better to estimate a little too high than too low.</strong> If your income turns out higher than you reported, you have to pay back allowance. <a href="/en/repaying-allowances/">How to avoid that</a>.</p>`,
+<p class="let-op"><strong>Better to estimate a little too high than too low.</strong> If your income turns out higher than you reported, you have to pay back allowance. <a href="/en/repaying-allowances/">How to avoid that</a>.</p>
+${enInkomen()}`,
     faq: [
       ['Is the assessment income gross or net?', 'Gross: your income before wage tax is deducted, including holiday pay.'],
       ['Does my partner’s income count?', 'Yes, if you have an allowance partner, your incomes are added together. For rent allowance, the income of co-residents counts too.'],

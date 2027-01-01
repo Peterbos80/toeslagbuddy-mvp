@@ -13,6 +13,7 @@
     "dev": "node build.js && node serve.js",
     "social": "node social/render.js",
     "post": "node social/post.js",
+    "keuring": "node scripts/proefkeuring.js dist",
     "test:e2e": "TB_ZONDER_SUPABASE=1 node --test --test-timeout=420000 --test-concurrency=1 test/e2e/*.e2e.js",
     "check": "node scripts/lint.js && node build.js && node scripts/og-paginas.js && node --test test/*.test.js test/db/*.test.js && node --test --test-concurrency=1 test/e2e/*.e2e.js"
   },

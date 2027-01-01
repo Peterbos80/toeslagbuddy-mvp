@@ -20,6 +20,7 @@ export default {
     kruimelpad: 'Kruimelpad',
     home: 'Home',
     hulpLabel: 'Hulp',
+    redactie: (datum) => `Gemaakt door <a href="/over/">Peter Bos van ToeslagBuddy</a>. Bedragen voor het laatst nagekeken bij de officiële bron op ${datum}. <a href="/over/#controle">Zo controleren we</a>.`,
     besturingssysteem: 'Alle',
     rss: 'Nieuws over toeslagen',
     // Hoofdmenu: de onderdelen van de site. [sleutel, url, tekst]

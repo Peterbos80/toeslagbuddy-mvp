@@ -7,10 +7,12 @@
 // verdacht, dan blijft het vorige bestand staan.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { leesDetails } from './verordening-details.js';
 import { leesInkomenstoeslag, leesNorm, voegSamen, controleerFeiten } from './verordening-lib.js';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const DOEL = join(ROOT, 'data/gemeente-feiten.json');
+const DETAILS = join(ROOT, 'data/gemeente-details.json');
 const NORM_URL = 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering';
 const MAX = 120;
 const vandaag = new Date().toISOString().slice(0, 10);
@@ -33,6 +35,7 @@ async function haal(url) {
 const { gemeenten } = JSON.parse(readFileSync(join(ROOT, 'data/lokaal.json'), 'utf8'));
 const oud = existsSync(DOEL) ? JSON.parse(readFileSync(DOEL, 'utf8')) : { regels: {} };
 const regels = {};
+const details = existsSync(DETAILS) ? JSON.parse(readFileSync(DETAILS, 'utf8')) : {};
 let gehaald = 0;
 let mislukt = 0;
 for (const g of Object.values(gemeenten)) {
@@ -46,7 +49,7 @@ for (const g of Object.values(gemeenten)) {
       html = await haal(`https://lokaleregelgeving.overheid.nl/CVDR${nr}`).catch(() => (mislukt++, null));
       await new Promise((k) => setTimeout(k, 1000));
     }
-    if (html) regels[nr] = { d: sinds, ...leesInkomenstoeslag(html) };
+    if (html) { regels[nr] = { d: sinds, ...leesInkomenstoeslag(html) }; details[nr] = leesDetails(html); }
     else if (bekend) regels[nr] = bekend; // volgende week opnieuw
   }
 }
@@ -60,5 +63,7 @@ const fout = controleerFeiten(nieuw, oud);
 if (fout) { console.error(`✗ Niet opgeslagen: ${fout}`); process.exit(1); }
 const perRegel = (o) => Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n');
 writeFileSync(DOEL, `{"bijgewerkt":"${nieuw.bijgewerkt}","norm":${JSON.stringify(nieuw.norm)},\n"gemeenten":{\n${perRegel(nieuw.gemeenten)}\n},\n"regels":{\n${perRegel(regels)}\n}}\n`);
+const inGebruik = new Set(Object.values(nieuw.gemeenten).map((f) => f.n));
+writeFileSync(DETAILS, `{\n${perRegel(Object.fromEntries(Object.entries(details).filter(([nr]) => inGebruik.has(nr)).sort(([a], [b]) => a - b)))}\n}\n`);
 const met = Object.values(nieuw.gemeenten);
 console.log(`✓ ${met.filter((f) => f.b).length} gemeenten met bedrag, ${met.filter((f) => f.g).length} met inkomensgrens (${Object.keys(regels).length} regels, ${gehaald} opgehaald, ${mislukt} mislukt); norm vanaf ${norm.vanaf}: ${norm.alleen} / ${norm.samen}`);
