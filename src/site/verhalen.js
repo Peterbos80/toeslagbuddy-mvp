@@ -8,6 +8,7 @@ import { allesCheck, kinderbijslag, euro as euroNl } from '../calc/toeslagen.js'
 import { zzpCheck } from '../calc/zzp.js';
 import { NIEUWSTE_JAAR as RJ } from '../calc/params-officieel.js';
 import { FOTOS, img } from './fotos.js';
+import config from '../../site.config.js';
 
 export const RUW = JSON.parse(readFileSync(new URL('../../data/verhalen.json', import.meta.url), 'utf8')).verhalen;
 const OP_PAGINA = 12; // daarna gaan de oudste naar /verhalen/eerder/
@@ -46,27 +47,38 @@ export function maakVerhaal(v) {
 export const verhalen = () => [...RUW].reverse().sort((a, b) => b.datum.localeCompare(a.datum)).map(maakVerhaal);
 const plekVan = (i) => (i < OP_PAGINA ? '/verhalen/' : '/verhalen/eerder/');
 
-const regels = (l) => l.map(([naam, n]) => `<tr><th scope="row">${naam}</th><td>${eur(n)}</td></tr>`).join('');
-const boekje = (m) => `<table class="verhaal-boek"><caption>De maand van ${m.naam}</caption>
-<tbody><tr class="vb-kop"><th scope="rowgroup" colspan="2">Erin</th></tr>${regels(m.in)}</tbody>
-<tbody><tr class="vb-kop"><th scope="rowgroup" colspan="2">Eruit</th></tr>${regels(m.uit)}</tbody>
+const fotoVan = (v) => FOTOS.find((x) => x.id === v.foto);
+const Hoofd = (s) => s[0].toUpperCase() + s.slice(1);
+const regels = (l, meest) => l.map(([naam, n]) => `<tr><th scope="row">${naam}<i style="--b:${Math.max(1, Math.round((n / meest) * 100))}%"></i></th><td>${eur(n)}</td></tr>`).join('');
+const boekje = (m) => {
+  const meest = Math.max(...m.in.map((r) => r[1]), ...m.uit.map((r) => r[1]));
+  return `<table class="verhaal-boek"><caption>De maand van ${m.naam}</caption>
+<tbody><tr class="vb-kop"><th scope="rowgroup" colspan="2">Erin</th></tr>${regels(m.in, meest)}</tbody>
+<tbody><tr class="vb-kop"><th scope="rowgroup" colspan="2">Eruit</th></tr>${regels(m.uit, meest)}</tbody>
 <tfoot><tr><th scope="row">Blijft over</th><td>${eur(m.over)}</td></tr></tfoot></table>`;
+};
 
 // Praat een stel, dan krijgt elke spreker een eigen regel
 const alinea = (a) => a.split(/ (?=[A-Z][a-zà-ÿ]+: ‘)/).map((z) => `<p>${z.replace(/^([A-Z][a-zà-ÿ]+):(?= ‘)/, '<strong>$1:</strong>')}</p>`).join('\n');
 
-const blok = (v, i) => {
-  const f = FOTOS.find((x) => x.id === v.foto);
+const blok = (v) => {
+  const f = fotoVan(v);
+  // Het uitgelichte citaat staat op afstand van de plek waar het gezegd wordt
+  const waar = v.gesprek.findIndex(([, a]) => a.includes(v.citaat)), plek = waar >= 2 ? 0 : 2;
+  const praat = v.gesprek.map(([q, a], n) => `<h3>${q}</h3>\n${alinea(a)}${n === plek ? `\n<p class="verhaal-citaat" aria-hidden="true">${v.citaat}</p>` : ''}`).join('\n');
   return `<article class="verhaal" id="${v.id}" aria-labelledby="v-${v.id}">
 <h2 id="v-${v.id}">${v.kop}</h2>
 <p class="verhaal-wie">${v.onder}</p>
-${f ? `<div class="verhaal-foto">${img(f, '(max-width: 760px) 92vw, 700px', i > 0)}</div>\n` : ''}${v.gesprek.map(([q, a]) => `<h3>${q}</h3>\n${alinea(a)}`).join('\n')}
+${f ? `<div class="verhaal-foto">${img(f, '(max-width: 760px) 92vw, 790px', true)}</div>\n` : ''}${praat}
 ${boekje(v.maand)}
-<div class="verhaal-les"><h3>Zo zit het</h3><p>${v.les}</p><p><a href="${v.link[0]}">${v.link[1]}</a></p></div>
+<div class="verhaal-les"><h3>En jij?</h3><p>${v.les}</p><p><a class="knop-licht" href="${v.link[0]}">${v.link[1]}</a></p></div>
 </article>`;
 };
 // Helder mag uit een verzonnen verhaal geen antwoord halen: de vraagbaak slaat .voorbeelden over
-const lijst = (l, begin = 0) => `<section class="voorbeelden" aria-label="Verhalen">\n${l.map((v, i) => blok(v, i + begin)).join('\n')}\n</section>`;
+const lijst = (l) => `<section class="voorbeelden" aria-label="Verhalen">\n${l.map(blok).join('\n')}\n</section>`;
+const kaart = (v, i) => `<li><a href="#${v.id}">${fotoVan(v) ? img(fotoVan(v), i < 2 ? '(max-width: 760px) 92vw, 390px' : '(max-width: 760px) 46vw, 250px', i > 0) : ''}<small>${Hoofd(v.onderwerp)}</small><strong>${v.kop}</strong></a></li>`;
+// Voor zoekmachines: elk verhaal met onderwerp, foto en datum, als kort verhaal (fictie) en niet als nieuws of interview
+const schemas = (l) => [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Verhalen over geld', itemListElement: l.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ShortStory', name: v.kop.replace(/[‘’]/g, ''), description: v.onder, about: v.onderwerp, genre: 'fictie', inLanguage: 'nl-NL', datePublished: v.datum, url: `${config.url}${plekVan(i)}#${v.id}`, ...(fotoVan(v) ? { image: `${config.url}/foto/${fotoVan(v).bestand}.webp` } : {}), author: { '@type': 'Person', name: config.bedrijf.naam, url: `${config.url}/over/` } } })) }];
 
 /** Op de pagina waar het verhaal over gaat: één regel die ernaartoe wijst. */
 export const naarVerhaal = (slug) => {
@@ -77,13 +89,14 @@ export const naarVerhaal = (slug) => {
 const voorkant = {
   slug: '/verhalen/',
   kort: 'Verhalen over geld',
-  title: 'Verhalen over geld: wat kwam erin, wat ging eruit?',
-  description: 'Gesprekken en dagboeken over terugbetalen, scheiden, schulden en besparen, met een huishoudboekje erbij. De personen zijn fictie, de toeslagen kloppen.',
-  h1: 'Praten over geld',
-  intro: 'Wat komt erin, wat gaat eruit, en waar ging het mis? Elke week twee nieuwe verhalen. De personen zijn fictie, de regels en toeslagbedragen kloppen.',
+  schemas: schemas(verhalen().slice(0, OP_PAGINA)),
+  title: 'Verhalen over toeslag, schulden en rondkomen',
+  description: 'Toeslag terugbetalen, scheiden, schulden of rondkomen met AOW: gesprekken met een huishoudboekje erbij. De personen zijn fictie, de toeslagen kloppen.',
+  h1: 'Verhalen over geld',
+  intro: 'Wat komt erin, wat gaat eruit, en waar ging het mis? De personen zijn fictie, de situaties komen echt voor. Elke week twee nieuwe.',
   body: () => {
     const l = verhalen().slice(0, OP_PAGINA), ouder = verhalen().length > OP_PAGINA;
-    return `<nav class="verhaal-keuze" aria-label="Kies een verhaal"><ul>${l.map((v) => `<li><a href="#${v.id}">${v.kop}</a></li>`).join('')}</ul></nav>
+    return `<nav class="verhaal-keuze voorbeelden" aria-label="Kies een verhaal"><ul>${l.map(kaart).join('')}</ul></nav>
 ${lijst(l)}
 ${ouder ? '<p><a href="/verhalen/eerder/">Lees ook de eerdere verhalen</a></p>\n' : ''}<h2 id="jouw-verhaal">Heb jij zelf iets meegemaakt?</h2>
 <p>Een echt verhaal helpt anderen het meest. Wil je het vertellen? <a href="/contact/">Stuur ons een bericht</a>. Wij schrijven het op en jij leest het eerst. Het komt alleen op de site als jij ja zegt, en je naam hoeft er niet bij. Stuur nooit je BSN of foto’s van brieven mee.</p>
@@ -99,8 +112,8 @@ const eerder = {
   title: 'Eerdere verhalen over geld en toeslag',
   description: 'Alle eerdere gesprekken en dagboeken over toeslag, rekeningen en besparen. De personen zijn fictie, de regels en toeslagbedragen kloppen.',
   h1: 'Eerdere verhalen over geld',
-  intro: 'De verhalen van de afgelopen tijd. De personen zijn fictie, de regels en toeslagbedragen kloppen.',
-  body: () => `${lijst(verhalen().slice(OP_PAGINA), 1)}
+  intro: 'De verhalen van de afgelopen tijd. De personen zijn fictie, de situaties komen echt voor.',
+  body: () => `${lijst(verhalen().slice(OP_PAGINA))}
 <p><a href="/verhalen/">Terug naar de nieuwste verhalen</a></p>`,
 };
 export const verhalenPaginas = RUW.length > OP_PAGINA ? [voorkant, eerder] : [voorkant];

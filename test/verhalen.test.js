@@ -13,6 +13,8 @@ test('de inleiding boven de verhalen zegt duidelijk dat de personen fictie zijn'
     assert.match(p.description, /De personen zijn fictie/);
   }
   assert.match(html, /verzonnen/);
+  // Ook zoekmachines krijgen te horen dat het fictie is, niet nieuws of een interview
+  for (const { item } of verhalenPaginas[0].schemas[0].itemListElement) assert.deepEqual([item['@type'], item.genre], ['ShortStory', 'fictie']);
   // Nooit doen alsof er een echte persoon achter zit, en niemand die de site aanprijst
   assert.doesNotMatch(html, /bekend bij de redactie|waargebeurd|gefingeerd/i);
   assert.doesNotMatch(l.map((v) => v.gesprek.flat().join(' ')).join(' '), /toeslagbuddy/i);

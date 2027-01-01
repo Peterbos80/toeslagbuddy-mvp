@@ -102,7 +102,8 @@
     "€ 31.000": "verzonnen",
     "€ 600": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Ik heb die brief een week of drie laten liggen, daar ben ik niet trots op."
   },
   {
    "id": "willem",
@@ -198,7 +199,8 @@
    "vast": {
     "€ 27.000": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Mijn dochter begon te rekenen en toen heb ik gezegd: hou maar op."
   },
   {
    "id": "joyce",
@@ -317,7 +319,8 @@
     "€ 760": "verzonnen",
     "€ 27.000": "verzonnen"
    },
-   "vorm": "dagboek"
+   "vorm": "dagboek",
+   "citaat": "De oudste vroeg waarom ik zat te huilen en ik zei dat het goed nieuws was. Dat geloofde ze niet."
   },
   {
    "id": "marieke",
@@ -416,7 +419,8 @@
     "€ 23.000": "verzonnen",
     "€ 41.000": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Alleen hier had ik geen potje voor."
   },
   {
    "id": "fatima",
@@ -521,7 +525,8 @@
     "€ 450": "verzonnen",
     "€ 200": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Mijn broer schoot het voor. Hij vond dat niet erg. Ik wel."
   },
   {
    "id": "sanne",
@@ -615,7 +620,8 @@
    "vast": {
     "€ 9.500": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Je wordt achttien en dan komt alles tegelijk."
   },
   {
    "id": "ans-en-rob",
@@ -728,7 +734,8 @@
     "€ 840": "verzonnen",
     "€ 70": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Ik deed hem open en ik heb hem meteen weer dichtgedaan."
   },
   {
    "id": "lotte-en-daan",
@@ -852,7 +859,8 @@
     "€ 550": "verzonnen",
     "€ 320": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Samenwonen wel. Maar ik had het van tevoren willen uitrekenen."
   },
   {
    "id": "dennis",
@@ -953,7 +961,8 @@
     "€ 290": "verzonnen",
     "€ 1.900": "verzonnen"
    },
-   "vorm": "dagboek"
+   "vorm": "dagboek",
+   "citaat": "Ik hoorde de la opengaan en ik wist het al."
   },
   {
    "id": "karin-en-paul",
@@ -1049,7 +1058,8 @@
     "€ 47": "verzonnen",
     "€ 75": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Hij was een kwartier bezig, waarvan tien minuten in de wacht."
   },
   {
    "id": "youssef",
@@ -1151,7 +1161,8 @@
     "€ 500": "verzonnen",
     "€ 35": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Een collega vroeg waarom ik het niet gespreid had betaald."
   },
   {
    "id": "greet-en-henk",
@@ -1260,7 +1271,8 @@
    "vast": {
     "€ 200": "verzonnen"
    },
-   "vorm": "gesprek"
+   "vorm": "gesprek",
+   "citaat": "Dus je krijgt er wat bij en je levert weer wat in."
   }
  ]
 }

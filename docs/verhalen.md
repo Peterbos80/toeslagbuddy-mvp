@@ -10,6 +10,7 @@ bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst of persone
   eigenaar, 1-1-2027). Daarom mag die zin nooit weg, kleiner of vager, ook niet vervangen door een woord dat mensen niet kennen. Links vanaf
   andere pagina's gaan naar de bovenkant van /verhalen/, zodat iedereen de zin eerst ziet. Een verhaal los delen of ergens anders plaatsen
   kan alleen met die zin erbij.
+- 'De situaties komen echt voor' mag, want daar kiezen we ze op. 'De verhalen zijn echt' mag niet: de gesprekken zijn verzonnen.
 - Nooit: 'bekend bij de redactie', 'waargebeurd', 'namen gefingeerd', of een vage melding in de voorwaarden. Belangrijke informatie
   verbergen of dubbelzinnig opschrijven is een misleidende omissie (artikel 6:193d lid 3 BW). De regels van Google voor sites met
   advertenties verbieden verbergen wat de inhoud is.
@@ -40,12 +41,16 @@ bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst of persone
 - `onder`: één zin met naam, leeftijd en het bedrag of de situatie. 'Nadia (36) ging een dag meer werken en moest {..} terugbetalen'.
 - `vorm`: `gesprek` (korte vraag, antwoord in de ik-vorm tussen ‘ ’, bij een stel 'Ans: ‘…’ Rob: ‘…’') of `dagboek` (dag als kop, ik-vorm zonder aanhalingstekens). Van elke twee verhalen mag er één een dagboek zijn.
 - `gesprek`: 3 tot 6 stukjes, samen 110 tot 300 woorden.
+- `citaat`: de zin die blijft hangen, letterlijk uit het gesprek, hoogstens 110 tekens. Die staat groot in het verhaal.
+- `onderwerp`: zoals mensen het in Google typen ('zorgtoeslag met een koophuis'). Het staat op de kaart boven aan de pagina. Ook in `onder` staan de woorden waarop mensen zoeken.
+- Alles blijft op één pagina. Twaalf losse pagina's van 150 woorden zijn voor Google dunne inhoud; samen zijn ze één rijke pagina.
 - `maand`: het huishoudboekje. Bedragen netto per maand, passend bij loon, huur en gezin. Wat overblijft rekent de site uit en moet passen bij het verhaal.
 - `les`: wat de lezer doet, met de uiterste datum. `link`: één pagina van de site. Alleen feiten die daar al staan.
 
 ## Zo klinkt het als een mens, niet als een schrijver
 
 - Schrijf op hoe iemand praat. 'Nee dus.' 'Dat vond ik verschrikkelijk.' Korte en lange antwoorden door elkaar.
+- Begin met iets dat gebeurt, niet met uitleg. Het eerste antwoord maakt benieuwd naar het tweede.
 - Mensen geven niet precies antwoord, zijn het oneens, schamen zich een beetje of weten iets niet meer.
 - Laat gewone details staan: in de wacht hangen, het formulier kwijt zijn, geld lenen van je moeder.
 - Weg ermee: mooie slotzinnen bij elke alinea, beeldspraak, alles in drieën, levenslessen, iedereen die 'opgelucht ademhaalt'.
