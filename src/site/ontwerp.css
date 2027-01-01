@@ -1504,6 +1504,15 @@ nav.hoofd small { display: none; }
 }
 
 /* Rekenvoorbeelden: rustige rijen met één som, geen kaarten */
+.verhaal { border-top: 1px solid var(--lijn); padding: 32px 0 8px; scroll-margin-top: 120px; }
+.verhaal > p:not([class]) { font-size: 1.125rem; line-height: 1.7; }
+.verhaal h2 { margin-top: 0; }
+.verhaal-label { margin: 0 0 6px; font-size: .875rem; color: var(--zacht); }
+.verhaal-wie { margin: 4px 0 16px; color: var(--zacht); }
+.verhaal-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+.verhaal-gevolg { margin: 20px 0 0; } .verhaal-gevolg dt { color: var(--zacht); } .verhaal-gevolg dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.verhaal-les { margin: 16px 0 24px; padding: 18px 20px; background: var(--merk-licht); border-radius: var(--radius); } .verhaal-les h3 { margin: 0 0 6px; } .verhaal-les p:last-child { margin-bottom: 0; }
+.verhaal-keuze ul { list-style: none; padding: 0; margin: 0 0 24px; } .verhaal-keuze a { display: inline-block; padding: 10px 0; }
 .voorbeeld { border-top: 1px solid var(--lijn); padding: 20px 0 8px; }
 .voorbeeld h3 { margin-top: 0; }
 .voorbeeld ul { list-style: none; padding: 0; margin: 12px 0; max-width: 26rem; }
@@ -1513,12 +1522,12 @@ nav.hoofd small { display: none; }
 .redactie + .hulp { margin-top: 20px; }
 .gem-anders li { margin: 10px 0; }
 .gem-belasting { list-style: none; padding: 0; margin: 16px 0; max-width: 30rem; }
-.gem-belasting li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--lijn); }
+.gem-belasting li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--lijn); }
 .gem-belasting strong { white-space: nowrap; }
 .gem-belasting .gb-ja strong { color: var(--merk); }
 .gem-belasting .gb-nee strong { color: var(--zacht); }
 .gem-balken { list-style: none; padding: 0; margin: 16px 0; max-width: 38rem; }
-.gem-balken li { display: grid; grid-template-columns: minmax(7.5rem, 11rem) minmax(0, 1fr) 2.5rem; gap: 12px; align-items: center; padding: 6px 0; }
+.gem-balken li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 2.5rem; gap: 12px; align-items: center; padding: 6px 0; }
 .gem-balken i { display: block; height: 14px; width: var(--b); background: var(--merk); border-radius: 0 4px 4px 0; }
 .gem-balken strong { text-align: right; }
 .gem-bewijs { margin: 16px 0 8px; } .gem-bewijs summary { cursor: pointer; padding: 10px 0; color: var(--merk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .gem-bewijs q { overflow-wrap: anywhere; }

@@ -208,6 +208,7 @@ export default {
         ['/over/', 'Over ons'],
         ['/beoordelingen/', 'Beoordelingen'],
         ['/nieuws/', 'Nieuws over toeslagen'],
+        ['/verhalen/', 'Verhalen over geld'],
         ['/bronnen/', 'Bronnen en rekenregels'],
         ['/contact/', 'Contact'],
         ['/privacy/', 'Privacy en cookies'],

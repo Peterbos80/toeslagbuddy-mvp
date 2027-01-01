@@ -29,6 +29,7 @@ import { STAP_OP, stappenbalk } from './src/site/stappen.js';
 import { bouwFamilie } from './src/site/familie-pages.js';
 import { naarRadar } from './src/site/radar-pages.js';
 import { naarBrief } from './src/site/naar-brief.js';
+import { naarVerhaal } from './src/site/verhalen.js';
 import { FOTOS, fotoKop, fotoRij } from './src/site/fotos.js';
 import { ingangen, tafelFoto, stappenHome, zoWerktHet } from './src/site/thuis.js';
 import { samenHome } from './src/site/samen-regelen.js';
@@ -420,7 +421,7 @@ ${advertentie('slotInhoud', page)}
 ${hulpEerst || page.slug === '/mijn-buddy/' ? '' : balk}
 ${VIDEO_OP[page.slug] ? uitlegVideo(VIDEO_OP[page.slug]) : ''}
 ${hulpEerst ? body.replace(NA_HULP, `${balk}\n${kopFoto.replace('class="foto', 'class="foto foto-naast')}`) : page.slug === '/mijn-buddy/' ? body.replace('<h2>Waarom Mijn Buddy?</h2>', `${balk}\n<h2>Waarom Mijn Buddy?</h2>`) : body}
-${page.taal === 'nl' ? `${page.calc ? '' : naarBrief(page.slug, body)}${naarRadar(page.slug, body)}` : ''}
+${page.taal === 'nl' ? `${naarVerhaal(page.slug)}${page.calc ? '' : naarBrief(page.slug, body)}${naarRadar(page.slug, body)}` : ''}
 ${leesOok(page)}
 ${verdienHtml(page, body)}
 ${faqHtml(page.faq, S)}
