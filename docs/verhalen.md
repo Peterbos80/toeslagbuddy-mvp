@@ -6,7 +6,7 @@ bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst of persone
 
 ## De grens: fictie mag, doen alsof niet
 
-- Bij elk verhaal staat het woord **Fictie** achter de namen, in de kleinste letter van de site (.8rem, goed leesbare kleur), en in de inleiding van de pagina dat de personages fictie zijn. Dat is het minimum.
+- Bij elk verhaal staat het woord **fictie** achter de namen, heel klein (.57rem met een goed leesbare kleur: de letter x is dan 1,2 mm hoog, de ondergrens die Europa voor etiketten gebruikt; kleiner of lichter mag niet), en in de inleiding van de pagina dat de personages fictie zijn. Dat is het minimum.
 - Nooit: 'bekend bij de redactie', 'waargebeurd', 'namen gefingeerd', of een vage melding in de voorwaarden. Belangrijke informatie
   verbergen of dubbelzinnig opschrijven is een misleidende omissie (artikel 6:193d lid 3 BW). De regels van Google voor sites met
   advertenties verbieden verbergen wat de inhoud is.

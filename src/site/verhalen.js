@@ -8,7 +8,7 @@ import { zzpCheck } from '../calc/zzp.js';
 import { NIEUWSTE_JAAR as RJ } from '../calc/params-officieel.js';
 import { FOTOS, img } from './fotos.js';
 
-export const LABEL = 'Fictie';
+export const LABEL = 'fictie';
 export const RUW = JSON.parse(readFileSync(new URL('../../data/verhalen.json', import.meta.url), 'utf8')).verhalen;
 const OP_PAGINA = 12; // daarna gaan de oudste naar /verhalen/eerder/
 
