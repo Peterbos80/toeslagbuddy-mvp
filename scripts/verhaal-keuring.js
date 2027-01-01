@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { RUW, maakVerhaal, verhalen } from '../src/site/verhalen.js';
-import { FOTOS } from '../src/site/fotos.js';
+import { PORTRETTEN } from '../src/site/fotos.js';
 
 const VELDEN = ['id', 'datum', 'vorm', 'onderwerp', 'waarom', 'foto', 'kop', 'onder', 'maand', 'gesprek', 'citaat', 'vraag', 'les', 'link'];
 const praat = (v) => v.gesprek.map(([, a]) => a).join(' ');
@@ -26,7 +26,11 @@ export function keurVerhaal(v, alle = []) {
   if (!/\?$/.test(v.vraag || '')) f.push('vraag is een vraag aan de lezer');
   if (v.feit && !(v.feit.getal && v.feit.tekst && v.feit.bron?.[0] && /^https:\/\//.test(v.feit.bron[1]))) f.push('feit heeft een getal, een tekst en een bron met link nodig');
   if (!['gesprek', 'dagboek'].includes(v.vorm)) f.push('vorm is gesprek of dagboek');
-  if (!FOTOS.some((x) => x.id === v.foto)) f.push(`foto bestaat niet: ${v.foto}`);
+  // Het portret hoort bij deze persoon: naam en leeftijd moeten letterlijk in de regel onder de kop staan
+  const foto = PORTRETTEN.find((x) => x.id === v.foto);
+  if (!foto) f.push(`foto bestaat niet: ${v.foto}`);
+  else if (!(foto.persoon.match(/[A-ZÀ-Ý][\wà-ÿ-]+ \(\d+\)/g) || ['?']).every((n) => v.onder.includes(n))) f.push(`foto hoort bij ${foto.persoon}`);
+  if (alle.some((x) => x.id !== v.id && x.foto === v.foto)) f.push(`foto al gebruikt: ${v.foto}`);
   if (!/^\/[a-z0-9/-]+\/$/.test(v.link[0])) f.push('link ongeldig');
   try {
     const m = maakVerhaal(v).maand;
@@ -41,7 +45,6 @@ export function keurVerhaal(v, alle = []) {
 export function keurNieuw(v, alle = verhalen(), dist = new URL('../dist/', import.meta.url).pathname) {
   const f = [], rest = alle.filter((x) => x.id !== v.id), pagina = `${dist}${v.link[0].slice(1)}index.html`;
   for (const x of rest) if (overlap(praat(v), praat(x)) > 0.45) f.push(`lijkt te veel op ${x.id}`);
-  if (rest.slice(0, 8).some((x) => x.foto === v.foto)) f.push('deze foto stond pas nog bij een verhaal');
   if (rest.slice(0, 6).some((x) => x.link[0] === v.link[0])) f.push('over dit onderwerp ging het pas nog');
   if (!existsSync(pagina)) return [...f, `pagina bestaat niet: ${v.link[0]} (draai eerst npm run build:test)`];
   for (const [b, bron] of Object.entries(v.vast || {})) {
@@ -52,7 +55,17 @@ export function keurNieuw(v, alle = verhalen(), dist = new URL('../dist/', impor
   return f;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+/** Portretten die klaarstaan voor een volgend verhaal, en portretten die nog gemaakt of gekozen moeten worden. */
+export function voorraad(alle = RUW) {
+  const lijst = JSON.parse(readFileSync(new URL('../data/portretten.json', import.meta.url), 'utf8')).opdrachten, vrij = lijst.filter((x) => !alle.some((v) => v.foto === x.id));
+  return { klaar: vrij.filter((x) => PORTRETTEN.some((p) => p.id === x.id)), wacht: vrij.filter((x) => !PORTRETTEN.some((p) => p.id === x.id)) };
+}
+
+if (process.argv.includes('--voorraad')) {
+  const { klaar, wacht } = voorraad();
+  console.log(`Klaar voor een verhaal (${klaar.length}):`); for (const x of klaar) console.log(`- ${x.id}: ${x.persoon}. ${x.alt}`);
+  console.log(`Nog te maken of te kiezen (${wacht.length}): ${wacht.map((x) => x.id).join(', ') || 'geen'}`);
+} else if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const laatste = [...RUW].reverse().sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 2);
   let mis = 0;
   for (const v of RUW) for (const x of [...keurVerhaal(v, RUW), ...(laatste.includes(v) ? keurNieuw(v) : [])]) { mis++; console.log(`✗ ${v.id}: ${x}`); }

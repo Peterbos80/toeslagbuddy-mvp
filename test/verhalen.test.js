@@ -2,6 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RUW, maakVerhaal, naarVerhaal, verhalen, verhalenPaginas } from '../src/site/verhalen.js';
+import { existsSync, statSync } from 'node:fs';
+import { PORTRETTEN } from '../src/site/fotos.js';
 import { keurNieuw, keurVerhaal } from '../scripts/verhaal-keuring.js';
 
 const html = verhalenPaginas.map((p) => p.body()).join('');
@@ -37,10 +39,22 @@ test('keuring houdt verzonnen echtheid, losse bedragen en herhaling tegen', () =
   assert.match(met({ onder: 'Jan, naam bekend bij de redactie' }), /mag niet/);
   assert.match(met({ onder: 'Jan betaalde € 999' }), /zonder herkomst/);
   assert.match(met({ foto: 'bestaat-niet' }), /foto/);
+  // Een portret hoort bij één persoon: andere naam of leeftijd, of twee keer dezelfde foto, mag niet
+  assert.match(met({ onder: v.onder.replace(/\(\d+\)/, '(99)') }), /foto hoort bij/);
+  assert.match(keurVerhaal(v, [v, { ...RUW[1], foto: v.foto }]).join(' '), /foto al gebruikt/);
   assert.match(met({ vraag: 'Doe dit.' }), /vraag aan de lezer/);
   assert.match(met({ feit: { getal: '9 op de 10', tekst: 'mensen', bron: ['Iemand', ''] } }), /bron met link/);
   assert.match(met({ les: 'Je krijgt {nu.bestaatniet}.' }), /uit te rekenen/);
   assert.match(met({ maand: { ...v.maand, in: [['Loon', 100]] } }), /huishoudboekje/);
   assert.match(keurNieuw({ ...v, id: 'kopie' }, verhalen()).join(' '), /lijkt te veel/);
   assert.equal(maakVerhaal({ ...v, les: '{JAAR}' }).les.length, 4);
+});
+
+test('portretten: drie maten, licht genoeg voor de telefoon, en elke persoon één keer', () => {
+  for (const f of PORTRETTEN) for (const [eind, max] of [['', 130_000], ['-midden', 90_000], ['-klein', 45_000]]) {
+    const b = new URL(`../public/foto/${f.bestand}${eind}.webp`, import.meta.url);
+    assert.ok(existsSync(b) && statSync(b).size < max, f.bestand + eind);
+  }
+  assert.equal(new Set(PORTRETTEN.map((f) => f.persoon)).size, PORTRETTEN.length);
+  for (const f of PORTRETTEN) assert.ok(f.alt.length > 20 && !/\bAI\b/.test(f.alt), f.id);
 });

@@ -219,3 +219,9 @@ Dat vertrouwen toeneemt, is een aanname. We meten per foto hoe vaak hij is gezie
 | Engelse pagina's | Eerst meten of de foto's op de Nederlandse pagina's iets opleveren |
 | Overige pagina's bij Ouders en zorg: checklist na overlijden, zorgkosten aftrekken, rekenhulp verpleeghuis, overzicht van de gidsen, geld verantwoorden, bronnen | De overzichtspagina en drie gidsen laten de situatie al zien; hier vul je iets in of zoek je iets op |
 | Rekenhulp voor kinderopvangorganisaties | De pagina voor organisaties ervoor heeft al een foto |
+
+## Portretten bij de verhalen (1 januari 2027)
+
+Elk verhaal op `/verhalen/` heeft een eigen portret dat past bij naam, leeftijd en situatie. De lijst met personen, opdrachten en gekozen foto's staat in
+`data/portretten.json`; de werkwijze staat in `docs/verhalen.md`. De stijl is een krantenfoto: gewone mensen, geen modellen, echte huid, daglicht.
+Portretten worden minder sterk samengeperst dan andere foto's (`VORMEN_PORTRET`), want een gladde huid oogt nep.

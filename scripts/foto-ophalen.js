@@ -20,6 +20,8 @@ export function uitsnede(W, H, b, h, [mx, my] = [0.5, 0.5]) {
 export const VORMEN = [['', 960, 640, 'webp', 0.76], ['-midden', 720, 480, 'webp', 0.74], ['-klein', 330, 220, 'webp', 0.74], ['-delen', 1200, 675, 'jpeg', 0.86], ['-staand', 1080, 1350, 'jpeg', 0.86]];
 
 // Alleen voor een foto met "breed": true (de startpagina): over de volle breedte, en een lagere voor de telefoon
+// Portretten bij de verhalen: minder sterk samengeperst, anders wordt huid glad en oogt een gezicht nep
+export const VORMEN_PORTRET = [['', 960, 640, 'webp', 0.86], ['-midden', 720, 480, 'webp', 0.88], ['-klein', 330, 220, 'webp', 0.86]];
 export const VORMEN_BREED = [['-breed', 1536, 640, 'webp', 0.72], ['-breed-klein', 720, 352, 'webp', 0.62]];
 
 async function main() {
@@ -40,7 +42,7 @@ async function main() {
     for (const o of lijst.filter((x) => x.gekozen)) {
       const bron = join(map, `${o.id}-${o.gekozen}.jpg`);
       if (!existsSync(bron)) { console.log(`– ${o.id}: niet in de map, de foto op de site blijft staan`); continue; }
-      for (const [eind, b, h, soort, q] of o.breed ? [...VORMEN, ...VORMEN_BREED] : VORMEN) {
+      for (const [eind, b, h, soort, q] of vlag === '--lijst' ? VORMEN_PORTRET : o.breed ? [...VORMEN, ...VORMEN_BREED] : VORMEN) {
         const maat = await p.evaluate(async ([src, wazig, licht]) => { const i = new Image(); i.src = src; await i.decode();
           // Onleesbare letters op een scherm of papier: dat vlak wordt wazig
           const c = Object.assign(document.createElement('canvas'), { width: i.naturalWidth, height: i.naturalHeight }), x = c.getContext('2d'); x.drawImage(i, 0, 0);

@@ -6,7 +6,7 @@
    "datum": "2027-01-01",
    "onderwerp": "meer uren werken",
    "waarom": "Veruit de bekendste reden om toeslag terug te moeten betalen.",
-   "foto": "terugbetalen-bellen",
+   "foto": "nadia",
    "kop": "‘Ik dacht: dat regelen ze onderling wel’",
    "onder": "Nadia (36) ging een dag meer werken en moest {nu.jaar-later.jaar} toeslag terugbetalen",
    "maand": {
@@ -119,7 +119,7 @@
    "datum": "2027-01-01",
    "onderwerp": "zorgtoeslag met een koophuis",
    "waarom": "Veel ouderen met een eigen huis denken dat ze geen recht hebben.",
-   "foto": "familie-dochter-vader",
+   "foto": "willem",
    "kop": "‘Ik heb een eigen huis, dus ik dacht dat het niet voor mij was’",
    "onder": "Willem (74) had al jaren zorgtoeslag kunnen krijgen",
    "maand": {
@@ -225,9 +225,9 @@
    "datum": "2027-01-01",
    "onderwerp": "uit elkaar met kinderen",
    "waarom": "Na een breuk verandert elke toeslag, en het gaat niet vanzelf.",
-   "foto": "eenouder-telefoon",
+   "foto": "joyce",
    "kop": "‘De kinderen sliepen al en ik zat weer te rekenen’",
-   "onder": "Joyce (41) kon met haar kinderen in haar huis blijven toen ze alleen kwam te staan",
+   "onder": "Joyce (35) kon met haar kinderen in haar huis blijven toen ze alleen kwam te staan",
    "maand": {
     "naam": "Joyce",
     "in": [
@@ -320,7 +320,7 @@
       7,
       13
      ],
-     "leeftijd": 41
+     "leeftijd": 35
     },
     "alleen": {
      "inkomen": 27000,
@@ -330,7 +330,7 @@
       7,
       13
      ],
-     "leeftijd": 41
+     "leeftijd": 35
     }
    },
    "vast": {
@@ -354,7 +354,7 @@
    "datum": "2027-01-01",
    "onderwerp": "goed jaar als zzp’er",
    "waarom": "Zzp’ers schatten in januari en vergeten het daarna.",
-   "foto": "zzp-werkplaats",
+   "foto": "marieke",
    "kop": "‘Ik had overal een potje voor, behalve hiervoor’",
    "onder": "Marieke (38), timmervrouw, had een goed jaar en moest {m.verschil} toeslag terugbetalen",
    "maand": {
@@ -463,7 +463,7 @@
    "datum": "2027-01-01",
    "onderwerp": "kwijtschelding als je werkt",
    "waarom": "In februari komen de aanslagen van de gemeente.",
-   "foto": "mislopen-gang",
+   "foto": "fatima",
    "kop": "‘Ik dacht dat kwijtschelding alleen voor de bijstand was’",
    "onder": "Fatima (47) betaalt nu € 160 gemeentebelasting in plaats van € 450",
    "maand": {
@@ -570,7 +570,7 @@
    "datum": "2027-01-01",
    "onderwerp": "18 worden en zorgtoeslag",
    "waarom": "Studenten missen dit vaak, en het jaar waarin je 18 wordt is zo voorbij.",
-   "foto": "student-kamer",
+   "foto": "sanne",
    "kop": "‘Ik zei: welke toeslag?’",
    "onder": "Sanne (20) studeert verpleegkunde en wist twee jaar niet dat ze zorgtoeslag kon krijgen",
    "maand": {
@@ -674,7 +674,7 @@
    "datum": "2027-01-01",
    "onderwerp": "stadswarmte niet kunnen betalen",
    "waarom": "Jaarafrekeningen van warmte vallen in de winter.",
-   "foto": "warmte-woonkamer",
+   "foto": "ans-en-rob",
    "kop": "‘We durfden de verwarming bijna niet meer aan te zetten’",
    "onder": "Ans (63) en Rob (66) moesten € 840 bijbetalen voor stadswarmte",
    "maand": {
@@ -797,7 +797,7 @@
    "datum": "2027-01-01",
    "onderwerp": "samenwonen en huurtoeslag",
    "waarom": "Bij de huurtoeslag telt iedereen mee die er woont, en dat verrast mensen.",
-   "foto": "starters-verhuisdozen",
+   "foto": "lotte-en-daan",
    "kop": "‘Ik wist niet eens dat ze huurtoeslag had’",
    "onder": "Lotte (27) raakte {alleen.huur-samen.huur} per maand kwijt toen Daan (28) bij haar introk",
    "maand": {
@@ -923,9 +923,9 @@
    "datum": "2027-01-01",
    "onderwerp": "post niet openmaken",
    "waarom": "Uit schaamte laten mensen brieven liggen, en dan komen er kosten bij.",
-   "foto": "huurder-brief",
+   "foto": "dennis",
    "kop": "‘Ik heb de la weer dichtgeduwd’",
-   "onder": "Dennis (44) had acht brieven liggen die hij niet openmaakte",
+   "onder": "Dennis (39) had acht brieven liggen die hij niet openmaakte",
    "maand": {
     "naam": "Dennis",
     "in": [
@@ -1009,7 +1009,7 @@
      "inkomen": 30000,
      "huurt": true,
      "kaleHuur": 650,
-     "leeftijd": 44
+     "leeftijd": 39
     }
    },
    "vast": {
@@ -1034,7 +1034,7 @@
    "datum": "2027-01-01",
    "onderwerp": "te veel betalen voor internet",
    "waarom": "Na de eerste contractperiode verdwijnt de korting, en bijna niemand belt.",
-   "foto": "besparen-tafel",
+   "foto": "karin-en-paul",
    "kop": "‘Twee salarissen, en € 300 op de spaarrekening’",
    "onder": "Karin (52) en Paul (55) zochten uit waar hun geld bleef en besparen nu € 216 per jaar op internet",
    "maand": {
@@ -1140,7 +1140,7 @@
    "datum": "2027-01-01",
    "onderwerp": "eigen risico in januari",
    "waarom": "Op 1 januari begint het eigen risico opnieuw.",
-   "foto": "zorgverzekering-avond",
+   "foto": "youssef",
    "kop": "‘Ik wist niet dat je het gespreid mag betalen’",
    "onder": "Youssef (31) was op één dag € 380 kwijt aan een scan van zijn knie",
    "maand": {
@@ -1244,7 +1244,7 @@
    "datum": "2027-01-01",
    "onderwerp": "pensioen omhoog",
    "waarom": "Eind december waarschuwde Dienst Toeslagen gepensioneerden met een toeslag.",
-   "foto": "ouderen-tafel",
+   "foto": "greet-en-henk",
    "kop": "‘Mijn zus heeft ooit moeten terugbetalen, dus ik ben voorzichtig’",
    "onder": "Greet (71) en Henk (73) krijgen meer pensioen, en daardoor minder toeslag",
    "maand": {

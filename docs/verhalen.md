@@ -70,6 +70,20 @@ bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst, foto's of
   In `maand.in` en `maand.uit` staat zo'n som zonder accolades.
 - Elk ander bedrag met een € staat onder `vast`: `"verzonnen"` (hoort bij de persoon) of de pagina waar het staat (een regel).
 
+## Foto: eerst de persoon, dan het verhaal
+
+Elk verhaal heeft een eigen portret dat past bij naam, leeftijd en situatie. Ze staan in `data/portretten.json`; de foto's zijn met een open AI-model
+gemaakt op de gratis computers van GitHub. Een foto maken duurt ruim een uur, daarom is er een voorraad.
+
+1. `node scripts/verhaal-keuring.js --voorraad` laat zien welke personen nog geen verhaal hebben. Kies er een die past bij het onderwerp van deze week
+   en schrijf het verhaal bij die persoon. Neem naam en leeftijd precies over, zet `foto` op het id, en vul in de portrettenlijst `voor` in.
+2. Zijn er minder dan acht personen over? Zet er dan vier nieuwe bij in `data/portretten.json` (zelfde velden, zonder `gekozen`) en start na het pushen
+   `foto-maken.yml` met `lijst=portretten` en hun id's. Zorg voor variatie: leeftijd, achtergrond, werk, gezin, binnen en buiten. Nooit een bestaand persoon,
+   een bekend gezicht of een kind als hoofdpersoon.
+3. Foto's van vorige week die klaar zijn: `git fetch origin foto-gemaakt-<run> && git archive FETCH_HEAD | tar -x -C <lege map>`, en bekijk ze echt. Kies per persoon de
+   foto die lijkt op een krantenfoto. Afkeuren: vreemde handen of ogen, een pop-achtig gezicht, letters, een leeftijd die niet klopt. Zet `gekozen` op het zaad en draai
+   `CHROMIUM_PATH=/opt/pw-browsers/chromium node scripts/foto-ophalen.js <map> --lijst data/portretten.json`. Niets goed? Ander zaad en opnieuw laten maken.
+
 ## Controle
 
 `npm run build:test && node scripts/verhaal-keuring.js && npm test && npm run keuring`. Alles groen, anders niets plaatsen. Liever een week zonder verhaal dan een slecht verhaal.

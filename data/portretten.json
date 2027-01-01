@@ -11,7 +11,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-nadia"
+   "bestand": "portret-nadia",
+   "gekozen": 51
   },
   {
    "id": "willem",
@@ -22,18 +23,20 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-willem"
+   "bestand": "portret-willem",
+   "gekozen": 51
   },
   {
    "id": "joyce",
-   "persoon": "Joyce (41)",
+   "persoon": "Joyce (35)",
    "voor": "joyce",
    "alt": "Portret van een vrouw op de bank in haar woonkamer.",
    "prompt": "Portrait of a forty-one-year-old woman with shoulder-length blonde hair in a loose ponytail, a few freckles and tired but warm eyes, in a dark green sweater, sitting sideways on a sofa in a lived-in Dutch rental living room with a school bag and a folded blanket beside her, looking straight into the camera, calm and a little proud.",
    "zaden": [
     51
    ],
-   "bestand": "portret-joyce"
+   "bestand": "portret-joyce",
+   "gekozen": 51
   },
   {
    "id": "marieke",
@@ -44,7 +47,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-marieke"
+   "bestand": "portret-marieke",
+   "gekozen": 51
   },
   {
    "id": "fatima",
@@ -55,7 +59,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-fatima"
+   "bestand": "portret-fatima",
+   "gekozen": 51
   },
   {
    "id": "sanne",
@@ -66,7 +71,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-sanne"
+   "bestand": "portret-sanne",
+   "gekozen": 51
   },
   {
    "id": "ans-en-rob",
@@ -78,7 +84,8 @@
     51,
     52
    ],
-   "bestand": "portret-ans-en-rob"
+   "bestand": "portret-ans-en-rob",
+   "gekozen": 52
   },
   {
    "id": "lotte-en-daan",
@@ -90,18 +97,20 @@
     51,
     52
    ],
-   "bestand": "portret-lotte-en-daan"
+   "bestand": "portret-lotte-en-daan",
+   "gekozen": 51
   },
   {
    "id": "dennis",
-   "persoon": "Dennis (44)",
+   "persoon": "Dennis (39)",
    "voor": "dennis",
    "alt": "Portret van een man aan zijn eettafel met zijn jas nog aan.",
    "prompt": "Portrait of a forty-four-year-old Dutch man with short dark hair, three-day stubble and tired eyes, still wearing his dark work jacket, sitting at a small dining table in a plain apartment in the evening, a few closed plain white envelopes lie in front of him, forearms on the table, looking straight into the camera, vulnerable and honest.",
    "zaden": [
     51
    ],
-   "bestand": "portret-dennis"
+   "bestand": "portret-dennis",
+   "gekozen": 51
   },
   {
    "id": "karin-en-paul",
@@ -113,7 +122,8 @@
     51,
     52
    ],
-   "bestand": "portret-karin-en-paul"
+   "bestand": "portret-karin-en-paul",
+   "gekozen": 51
   },
   {
    "id": "youssef",
@@ -124,7 +134,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-youssef"
+   "bestand": "portret-youssef",
+   "gekozen": 51
   },
   {
    "id": "greet-en-henk",
@@ -136,7 +147,8 @@
     51,
     52
    ],
-   "bestand": "portret-greet-en-henk"
+   "bestand": "portret-greet-en-henk",
+   "gekozen": 51
   },
   {
    "id": "ruud",
