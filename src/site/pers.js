@@ -36,6 +36,8 @@ ${spreiding([[`Het minst, in ${toonNaam(laag.g)}`, laag.bedrag], ['Het midden', 
 ${tabel(['Provincie', 'Gemeenten in de lijst', 'Laagste bedrag', 'Hoogste bedrag'], perProvincie.map(([p, r]) => [p, r.length, `${toonNaam(r[0].g)}: ${bedrag(r[0])}`, r.length > 1 ? `${toonNaam(r[r.length - 1].g)}: ${bedrag(r[r.length - 1])}` : '–']), 'Per jaar, voor iemand die alleen woont')}
 <h2 id="bedragen">Alle bedragen met de bron</h2>
 ${inklap(tabel(['Gemeente', 'Per jaar', 'Bedrag van', 'Officiële regel'], lijst.map((x) => [toonNaam(x.g), bedrag(x), x.jaar, `<a href="${lokaalUrl(x.n)}" rel="noopener">Bekijk<span class="skip"> de regel van ${toonNaam(x.g)}</span></a>`]), `Van laag naar hoog, voor iemand die alleen woont. Gelezen op ${gelezen}`), 'nl', `Bekijk de tabel met ${lijst.length} gemeenten`)}
+<h2>Ook vergeleken: kwijtschelding en bijzondere bijstand</h2>
+<p>We legden ook de regels voor kwijtschelding van gemeentebelasting en voor bijzondere bijstand naast elkaar. Vooral voor mensen met een eigen huis zijn de verschillen groot. <a href="/gemeenten-vergelijken/">Bekijk de vergelijking per provincie en per gemeente</a>.</p>
 <h2>Zo zijn de cijfers gemaakt</h2>
 <ul>
 <li>We lazen de verordeningen en beleidsregels die gemeenten publiceren op <a href="https://lokaleregelgeving.overheid.nl/" rel="noopener">lokaleregelgeving.overheid.nl</a>.</li>

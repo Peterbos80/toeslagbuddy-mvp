@@ -37,6 +37,8 @@ export const STAP_OP = {
   '/toeslagen-aow/': 1,
   '/kansen/': 1,
   '/individuele-inkomenstoeslag/': 1,
+  '/kwijtschelding-gemeentebelasting/': 1,
+  '/gemeenten-vergelijken/': 1,
   '/toeslagen-mislopen/': 1,
   '/toeslagen-met-kinderen/': 1,
   '/toeslagen-per-inkomen/': 1,

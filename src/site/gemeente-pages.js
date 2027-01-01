@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { icoon } from './layout.js';
 import { euro } from '../calc/toeslagen.js';
 import { HUISHOUDENS, bedragVoor, grensVoor, bedragJaar, isOud } from '../calc/gemeentefeiten.js';
+import { hulpBlok } from './hulp-blok.js';
 import { LOKALE_THEMAS, ALTIJD, lokaalUrl } from '../calc/lokaal.js';
 
 // Zelfde opmaak als de tabellen met bedragen: schuift op een smal scherm binnen zijn eigen vak
@@ -128,6 +129,7 @@ function gemeentePagina(g) {
   const plek = !oud && midden ? alleen.bedrag > midden * 1.03 ? `Dat is meer dan in de meeste gemeenten. Het midden ligt op ${euro(midden)}.` : alleen.bedrag < midden * 0.97 ? `Dat is minder dan in de meeste gemeenten. Het midden ligt op ${euro(midden)}.` : `Dat is ongeveer evenveel als in de meeste gemeenten. Het midden ligt op ${euro(midden)}.` : '';
   const hash = `#gemeente=${encodeURIComponent(naam)}`;
   const extra = anders(f, naam);
+  const hulp = hulpBlok(g, naam);
   const dienst = UITVOERDER[g];
   const samen = dienst ? GROEP.filter((x) => x !== g && UITVOERDER[x] === dienst && JSON.stringify(FEITEN.gemeenten[x].b) === JSON.stringify(f.b)) : [];
   return {
@@ -159,13 +161,15 @@ ${dienst ? `<p>In ${naam} regel je dit bij <strong>${dienst}</strong>, niet bij 
 <li><strong>Vraag het elk jaar opnieuw aan.</strong> Het gaat meestal niet vanzelf.</li>
 </ol>
 <p>Krijg je een afwijzing die niet klopt? <a href="/brief-maken/">Maak met BriefBuddy een bezwaarbrief</a>. Dat kan binnen 6 weken.</p>
+${hulp.bijzonder}
+${hulp.kwijt}
 <h2>Welke hulp geeft ${naam} nog meer?</h2>
 <ul class="kansen-raster">${themas.map(([id, t]) => `<li class="kans k-erbij"><h3>${t.naam}</h3><p>${t.uitleg}</p><ul class="gem-regels">${LOKAAL[g][id].map(([titel, nr, sinds]) => `<li><a href="${lokaalUrl(nr)}" rel="noopener">${titel.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a>${sinds ? ` <span class="subtiel">(sinds ${sinds.slice(0, 4)})</span>` : ''}</li>`).join('')}</ul></li>`).join('\n')}</ul>
 ${zonder.length ? `<p>Ook ${zonder.map((id) => LOKALE_THEMAS[id].naam.toLowerCase()).join(' en ')} ${zonder.length > 1 ? 'bestaan' : 'bestaat'} in ${naam}, want dat staat in de wet. Wij vonden er geen aparte regel van.</p>` : ''}
 <h2>Vergelijk met andere gemeenten</h2>
 ${tabel(['Gemeente', 'Alleenstaand', 'Samen', 'Inkomensgrens'], [g, ...buren(g)].map((b) => { const h = FEITEN.gemeenten[b]; return [b === g ? naam : `<a href="/gemeente/${slugVan(b)}/">${toonNaam(b)}</a>`, `${kort(bedragVoor(h, 'alleen', NORM))}${isOud(h, JAAR) ? ' ↑' : ''}`, `${kort(bedragVoor(h, 'samen', NORM))}${isOud(h, JAAR) ? ' ↑' : ''}`, `${h.g}%`]; }), 'Bedrag per jaar. ↑ betekent: ouder bedrag, nu waarschijnlijk hoger')}
 ${inProvincie(g, naam)}
-<p><a href="/individuele-inkomenstoeslag/#tabel">Bekijk de bedragen van alle gemeenten</a></p>
+<p><a href="/individuele-inkomenstoeslag/#tabel">Bekijk de bedragen van alle gemeenten</a>, of <a href="/gemeenten-vergelijken/">vergelijk ook de andere hulp</a>.</p>
 <p>${icoon('gebruiker', 'klein')} <strong>Vergeet de landelijke toeslagen niet.</strong> <a href="/zorgtoeslag-berekenen/">Zorgtoeslag</a>, <a href="/huurtoeslag-berekenen/">huurtoeslag</a> en <a href="/kindgebonden-budget-berekenen/">kindgebonden budget</a> krijg je hiernaast. Deze inkomenstoeslag telt daarvoor niet mee als inkomen.</p>
 ${bronregel([[`Regel van gemeente ${naam}, geldig sinds ${datum(f.d)}`, regel], ...(f.gn ? [['Regel met de inkomensgrens', lokaalUrl(f.gn)]] : []), ['Individuele inkomenstoeslag, Rijksoverheid', IIT], ['Bijstandsnorm', NORM.bron], ['Vermogensgrens', RECHT]])}
 <p class="subtiel">ToeslagBuddy is niet van de gemeente. De gemeente beslist over je aanvraag.</p>

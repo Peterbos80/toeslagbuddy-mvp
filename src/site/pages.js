@@ -54,6 +54,8 @@ import { radarPaginas } from './radar-pages.js';
 import { belastingPaginas } from './belasting-pages.js';
 import { gemeentePaginas } from './gemeente-pages.js';
 import { persPagina } from './pers.js';
+import { verhalenPaginas } from './verhalen.js';
+import { gemeenteHulpPaginas } from './hulp-pages.js';
 import { onbenutPaginas } from './onbenut-pages.js';
 import { themaVan } from '../calc/nieuwsthemas.js';
 import { partnerBlok, vergelijkerBlok, formulier } from './layout.js';
@@ -567,7 +569,7 @@ ${voorOuderen()}`,
     body: () => `
 <p class="let-op"><strong>Wat heeft jouw gemeente?</strong> <a href="/regelingen-gemeente/">Zoek op je postcode</a> en zie de regels van je eigen gemeente. Wil je alles in één lijst, met bedragen? Doe de <a href="/toeslagenradar/">ToeslagenRadar</a>.</p>
 <h2 id="kwijtschelding">Kwijtschelding gemeentelijke belastingen</h2>
-<p>Met een laag inkomen en weinig vermogen hoef je gemeentelijke belastingen (zoals afvalstoffenheffing en rioolheffing) en waterschapsbelasting soms niet te betalen. Vraag kwijtschelding aan bij je gemeente of via de belastingsamenwerking in je regio. Doe dat meteen als je de aanslag krijgt. Op de aanslag of de site van je gemeente staat tot wanneer het kan.</p>
+<p>Met een laag inkomen en weinig vermogen hoef je gemeentelijke belastingen (zoals afvalstoffenheffing en rioolheffing) en waterschapsbelasting soms niet te betalen. Voor welke belastingen het kan, verschilt per gemeente. <a href="/kwijtschelding-gemeentebelasting/">Zoek jouw gemeente op en zie hoe je het aanvraagt</a>.</p>
 <h2 id="bijzondere-bijstand">Bijzondere bijstand</h2>
 <p>Heb je onverwachte, noodzakelijke kosten die je niet zelf kunt betalen? Denk aan een kapotte koelkast, het eigen risico van je zorgverzekering of kosten van een bewindvoerder. Dan kun je bijzondere bijstand aanvragen bij je gemeente, ook als je werkt.</p>
 <h2 id="individuele-inkomenstoeslag">Individuele inkomenstoeslag</h2>
@@ -1161,9 +1163,11 @@ ${bronnen}
 <li><strong>Regelen:</strong> we zetten brieven en vragen klaar en rekenen je uiterste datum uit.</li>
 <li><strong>Houden:</strong> we helpen je wijzigingen op tijd door te geven, zodat je niets hoeft terug te betalen.</li>
 </ul>
-<h2>Wie zit erachter?</h2>
-<p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
+<h2 id="maker">Wie zit erachter?</h2>
+${config.bedrijf?.particulier ? `<p><strong>${config.bedrijf.naam}</strong> begon in september 2026 met ToeslagBuddy. ${config.bedrijf.naam.split(' ')[0]} kreeg zelf toeslag en hielp ook anderen op weg. ${config.bedrijf.naam.split(' ')[0]} bepaalt wat er op de site komt en is ervoor verantwoordelijk.</p>
+` : ''}<p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
 <p>Er zijn meer websites met ‘Buddy’ in de naam. Daar horen wij niet bij: ToeslagBuddy staat op zichzelf. Je herkent ons aan het groene €-teken en het adres <strong>www.toeslagbuddy.nl</strong>.</p>
+<p>Liever een verhaal dan regels? Lees <a href="/verhalen/">onze korte verhalen over gedoe met geld</a>, en hoe het te voorkomen was.</p>
 <p>Ben je journalist? <a href="/pers/">Hier staan onze cijfers met de bron erbij</a>.</p>
 <h2 id="mail">Mail van ons gekregen? Zo zie je of hij echt is</h2>
 <p>Oplichters doen zich vaak voor als Dienst Toeslagen of een site over toeslagen. Zo herken je onze mail:</p>
@@ -1273,6 +1277,8 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
   ...belastingPaginas,
   ...gemeentePaginas,
   persPagina,
+  ...verhalenPaginas,
+  ...gemeenteHulpPaginas,
   ...onbenutPaginas,
   ...kansenPaginas,
   ...momentPaginas,
