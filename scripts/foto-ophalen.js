@@ -1,6 +1,7 @@
 // Maakt van de gekozen foto's de bestanden voor de site (public/foto/):
 //   git fetch origin foto-gemaakt-<nummer van de run> && git archive FETCH_HEAD | tar -x -C <map>
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map>     alle opdrachten met "gekozen"
+//   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map> --lijst data/portretten.json   de portretten bij de verhalen
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map> --vel vel.jpg   overzicht om te beoordelen
 // Per foto: 960, 720 en 330 breed (3:2) voor de pagina, 1200×675 en 1080×1350 (jpg) om te delen.
 // "licht": 1.3 maakt een te donkere foto lichter. "midden": [x, y] in data/foto-opdrachten.json zegt waar het onderwerp zit (0 tot 1) bij het bijsnijden.
@@ -24,7 +25,7 @@ export const VORMEN_BREED = [['-breed', 1536, 640, 'webp', 0.72], ['-breed-klein
 async function main() {
   const [map, vlag, vel] = process.argv.slice(2);
   if (!map || !existsSync(map)) { console.log('✗ Geef de map met foto’s op'); process.exit(1); }
-  const lijst = JSON.parse(readFileSync(join(ROOT, 'data/foto-opdrachten.json'), 'utf8')).opdrachten;
+  const lijst = JSON.parse(readFileSync(join(ROOT, vlag === '--lijst' ? vel : 'data/foto-opdrachten.json'), 'utf8')).opdrachten;
   const { chromium } = await import('playwright');
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const p = await browser.newPage();

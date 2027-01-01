@@ -11,6 +11,11 @@ on:
       alleen:
         description: "Alleen deze opdrachten (id's met komma's, leeg = alles)"
         default: ''
+      lijst:
+        description: 'Uit welke lijst: foto-opdrachten of portretten (bij de verhalen)'
+        type: choice
+        options: [foto-opdrachten, portretten]
+        default: foto-opdrachten
       breedte:
         description: 'Breedte in beeldpunten'
         default: '1088'
@@ -29,10 +34,11 @@ permissions:
   actions: read
 
 concurrency:
-  group: foto-maken-${{ inputs.alleen }}${{ inputs.uit_run && '-bewaren' }}
+  group: foto-maken-${{ inputs.lijst }}-${{ inputs.alleen }}${{ inputs.uit_run && '-bewaren' }}
   cancel-in-progress: false
 
 env:
+  LIJST: ${{ inputs.lijst || 'foto-opdrachten' }}
   # Vastgezet op één versie: een nieuwe versie eerst bekijken
   SD_TAG: master-1339-75c49f8
   # Per onderdeel een of meer adressen op huggingface.co; het eerste dat werkt, telt
@@ -54,7 +60,7 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
-          d = json.load(open('data/foto-opdrachten.json')); alleen = [x.strip() for x in os.environ['ALLEEN'].split(',') if x.strip()]
+          d = json.load(open('data/' + os.environ['LIJST'] + '.json')); alleen = [x.strip() for x in os.environ['ALLEEN'].split(',') if x.strip()]
           print('taken=' + json.dumps([{'id': o['id'], 'zaad': z} for o in d['opdrachten'] if not alleen or o['id'] in alleen for z in o['zaden']]))
           PY
       - name: Zijn de modelbestanden er nog?
@@ -117,7 +123,7 @@ jobs:
           mkdir -p uit
           python3 - <<'PY'
           import json, os
-          d = json.load(open('data/foto-opdrachten.json')); o = next(x for x in d['opdrachten'] if x['id'] == os.environ['ID'])
+          d = json.load(open('data/' + os.environ['LIJST'] + '.json')); o = next(x for x in d['opdrachten'] if x['id'] == os.environ['ID'])
           open('prompt.txt', 'w').write(o['prompt'] + ' ' + d['stijl'])
           PY
           ls sd/build/bin

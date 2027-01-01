@@ -1,0 +1,276 @@
+{
+ "uitleg": "Portretten bij de verhalen (docs/verhalen.md). De personen bestaan niet: de foto's zijn gemaakt met een open AI-model. 'persoon' en 'voor' zeggen bij welk verhaal het portret hoort; staat 'voor' leeg, dan is het voorraad voor een volgend verhaal. Pas te gebruiken als de foto is bekeken: zet dan 'gekozen' op het zaad en draai scripts/foto-ophalen.js met --lijst data/portretten.json.",
+ "stijl": "Editorial environmental portrait for a Dutch weekly magazine, half length, eyes sharp, shot on a full-frame camera with a 50mm lens at f/2.8, soft natural daylight, realistic skin texture with small imperfections, ordinary clothes, natural colours, fine film grain. Realistic hands. No readable text, no logos, no watermark anywhere.",
+ "opdrachten": [
+  {
+   "id": "nadia",
+   "persoon": "Nadia (36)",
+   "voor": "nadia",
+   "alt": "Portret van een vrouw met donker haar aan haar keukentafel.",
+   "prompt": "Portrait of a thirty-six-year-old woman with long dark brown hair and brown eyes, olive skin, in a mustard yellow cardigan over a white T-shirt, sitting at her kitchen table with both hands around a mug, looking straight into the camera with an open, slightly wry expression. Behind her a small Dutch rental kitchen with a child drawing on the fridge, out of focus.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-nadia"
+  },
+  {
+   "id": "willem",
+   "persoon": "Willem (74)",
+   "voor": "willem",
+   "alt": "Portret van een oudere man in de deuropening van zijn rijtjeshuis.",
+   "prompt": "Portrait of a seventy-four-year-old man with thin white hair, weathered hands and a kind lined face, in a checked shirt and a dark blue knitted vest, standing in the open doorway of his modest Dutch brick terraced house, one hand on the door frame, looking straight into the camera with a friendly half smile. A pot with winter heather next to the door.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-willem"
+  },
+  {
+   "id": "joyce",
+   "persoon": "Joyce (41)",
+   "voor": "joyce",
+   "alt": "Portret van een vrouw op de bank in haar woonkamer.",
+   "prompt": "Portrait of a forty-one-year-old woman with shoulder-length blonde hair in a loose ponytail, a few freckles and tired but warm eyes, in a dark green sweater, sitting sideways on a sofa in a lived-in Dutch rental living room with a school bag and a folded blanket beside her, looking straight into the camera, calm and a little proud.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-joyce"
+  },
+  {
+   "id": "marieke",
+   "persoon": "Marieke (38)",
+   "voor": "marieke",
+   "alt": "Portret van een timmervrouw in haar werkplaats.",
+   "prompt": "Portrait of a thirty-eight-year-old female carpenter with short light brown hair, sawdust on her navy work shirt and a pencil behind her ear, leaning with one arm on a workbench in her small workshop, a table saw and stacked planks behind her out of focus, looking straight into the camera with a confident relaxed smile.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-marieke"
+  },
+  {
+   "id": "fatima",
+   "persoon": "Fatima (47)",
+   "voor": "fatima",
+   "alt": "Portret van een vrouw in haar woonkamer bij het raam.",
+   "prompt": "Portrait of a forty-seven-year-old Moroccan-Dutch woman with dark wavy shoulder-length hair with a few grey strands, small gold earrings and a burgundy blouse, sitting upright on a chair next to the window in a tidy Dutch apartment, hands folded on her lap, looking straight into the camera, dignified and friendly.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-fatima"
+  },
+  {
+   "id": "sanne",
+   "persoon": "Sanne (20)",
+   "voor": "sanne",
+   "alt": "Portret van een studente in haar kamer.",
+   "prompt": "Portrait of a twenty-year-old Dutch female student with straight light blonde hair, no make-up, in a grey oversized hoodie, sitting cross-legged on the bed in a small student room with fairy lights, a clothes rack and a stack of textbooks, looking straight into the camera with an amused smile.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-sanne"
+  },
+  {
+   "id": "ans-en-rob",
+   "persoon": "Ans (63) en Rob (66)",
+   "voor": "ans-en-rob",
+   "alt": "Portret van een ouder echtpaar met dikke truien op de bank.",
+   "prompt": "Portrait of a Dutch married couple in their mid sixties sitting close together on a sofa, both in thick knitted sweaters. The woman has short grey hair and glasses, the man has a grey beard and a balding head. A radiator and a window with condensation behind them, a plaid blanket over the armrest. Both look straight into the camera, serious but warm.",
+   "zaden": [
+    51,
+    52
+   ],
+   "bestand": "portret-ans-en-rob"
+  },
+  {
+   "id": "lotte-en-daan",
+   "persoon": "Lotte (27) en Daan (28)",
+   "voor": "lotte-en-daan",
+   "alt": "Portret van een jong stel tussen de verhuisdozen.",
+   "prompt": "Portrait of a young Dutch couple in their late twenties standing side by side in an almost empty living room with a few moving boxes. The woman has long brown hair and a striped shirt, the man has short dark blond hair, stubble and a plain blue T-shirt, his arm around her shoulder. Both look straight into the camera and try not to laugh.",
+   "zaden": [
+    51,
+    52
+   ],
+   "bestand": "portret-lotte-en-daan"
+  },
+  {
+   "id": "dennis",
+   "persoon": "Dennis (44)",
+   "voor": "dennis",
+   "alt": "Portret van een man aan zijn eettafel met zijn jas nog aan.",
+   "prompt": "Portrait of a forty-four-year-old Dutch man with short dark hair, three-day stubble and tired eyes, still wearing his dark work jacket, sitting at a small dining table in a plain apartment in the evening, a few closed plain white envelopes lie in front of him, forearms on the table, looking straight into the camera, vulnerable and honest.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-dennis"
+  },
+  {
+   "id": "karin-en-paul",
+   "persoon": "Karin (52) en Paul (55)",
+   "voor": "karin-en-paul",
+   "alt": "Portret van een echtpaar in hun keuken.",
+   "prompt": "Portrait of a Dutch married couple in their early fifties standing in their family kitchen. The woman has chin-length reddish brown hair and a denim blouse, arms crossed, the man is tall with grey temples and reading glasses pushed up on his head, in a dark polo shirt, leaning on the counter. Both look straight into the camera, she slightly amused, he a bit sheepish.",
+   "zaden": [
+    51,
+    52
+   ],
+   "bestand": "portret-karin-en-paul"
+  },
+  {
+   "id": "youssef",
+   "persoon": "Youssef (31)",
+   "voor": "youssef",
+   "alt": "Portret van een man op de bank in zijn woonkamer.",
+   "prompt": "Portrait of a thirty-one-year-old Moroccan-Dutch man with short black curly hair and a neat short beard, in a plain white T-shirt under an open dark blue overshirt, sitting on the edge of a sofa in a simple modern Dutch apartment, elbows on his knees, looking straight into the camera with a calm friendly look.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-youssef"
+  },
+  {
+   "id": "greet-en-henk",
+   "persoon": "Greet (71) en Henk (73)",
+   "voor": "greet-en-henk",
+   "alt": "Portret van een ouder echtpaar aan de eettafel.",
+   "prompt": "Portrait of an elderly Dutch couple in their early seventies sitting next to each other at a dining table with an oilcloth and a pot of tea. The woman has short curly white hair and a lilac cardigan, the man has grey hair, a moustache and a checked shirt with braces. Her hand rests on his arm. Both look straight into the camera, she alert, he cheerful.",
+   "zaden": [
+    51,
+    52
+   ],
+   "bestand": "portret-greet-en-henk"
+  },
+  {
+   "id": "ruud",
+   "persoon": "Ruud (61)",
+   "voor": "",
+   "alt": "Portret van een man voor zijn huis met zonnepanelen.",
+   "prompt": "Portrait of a sixty-one-year-old Dutch man with short grey hair and a ruddy face, in a dark green bodywarmer, standing in front of his brick terraced house with solar panels on the roof behind him, hands in his pockets, overcast winter light, looking straight into the camera, sceptical but good-humoured.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-ruud"
+  },
+  {
+   "id": "hatice",
+   "persoon": "Hatice (39)",
+   "voor": "",
+   "alt": "Portret van een vrouw met hoofddoek in haar keuken.",
+   "prompt": "Portrait of a thirty-nine-year-old Turkish-Dutch woman wearing a soft blue headscarf and a cream coloured blouse, leaning against the counter of a bright family kitchen with lunch boxes lined up behind her, looking straight into the camera with a warm confident smile.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-hatice"
+  },
+  {
+   "id": "marlon",
+   "persoon": "Marlon (48)",
+   "voor": "",
+   "alt": "Portret van een buschauffeur aan zijn eettafel.",
+   "prompt": "Portrait of a forty-eight-year-old Surinamese-Dutch man with a shaved head and a short greying beard, in a light blue uniform shirt without any logo, sitting at his dining table with a thermos flask in front of him, relaxed, looking straight into the camera with a broad friendly smile.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-marlon"
+  },
+  {
+   "id": "ria",
+   "persoon": "Ria (68)",
+   "voor": "",
+   "alt": "Portret van een vrouw alleen aan de keukentafel.",
+   "prompt": "Portrait of a sixty-eight-year-old Dutch woman with short silver hair and a navy turtleneck, a thin gold chain with a wedding ring around her neck, sitting alone at a kitchen table with two chairs, soft morning light, looking straight into the camera, quiet and strong.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-ria"
+  },
+  {
+   "id": "kevin-en-priya",
+   "persoon": "Kevin (33) en Priya (31)",
+   "voor": "",
+   "alt": "Portret van een stel op de bank in hun woonkamer.",
+   "prompt": "Portrait of a couple in their early thirties on a sofa with toys and a folded pram in the background. The man is Dutch with reddish blond hair and a beard, in a green shirt, the woman is Surinamese-Hindustani Dutch with long black hair and a white sweater. Both look tired but happy, straight into the camera.",
+   "zaden": [
+    51,
+    52
+   ],
+   "bestand": "portret-kevin-en-priya"
+  },
+  {
+   "id": "esmee",
+   "persoon": "Esmee (24)",
+   "voor": "",
+   "alt": "Portret van een jonge vrouw in haar eerste eigen woning.",
+   "prompt": "Portrait of a twenty-four-year-old Dutch woman with a brown bob haircut and a nose stud, in paint-stained dungarees, sitting on the floor of her first empty rental apartment with a paint roller next to her, looking straight into the camera with a proud grin.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-esmee"
+  },
+  {
+   "id": "jan-willem",
+   "persoon": "Jan-Willem (58)",
+   "voor": "",
+   "alt": "Portret van een man aan een bureau op zolder.",
+   "prompt": "Portrait of a fifty-eight-year-old Dutch man with greying hair combed back and rectangular glasses, in a light shirt with rolled-up sleeves, sitting at a small desk in an attic room under a sloping roof, one hand on his chin, looking straight into the camera, thoughtful.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-jan-willem"
+  },
+  {
+   "id": "ingrid",
+   "persoon": "Ingrid (55)",
+   "voor": "",
+   "alt": "Portret van een vrouw in de hal met haar jas aan.",
+   "prompt": "Portrait of a fifty-five-year-old Dutch woman with wavy grey-blonde hair and a red winter coat, standing in a narrow hallway with a walking frame folded against the wall behind her, keys in her hand, looking straight into the camera, tired but determined.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-ingrid"
+  },
+  {
+   "id": "truus",
+   "persoon": "Truus (79)",
+   "voor": "",
+   "alt": "Portret van een oude vrouw in haar stoel bij het raam.",
+   "prompt": "Portrait of a seventy-nine-year-old Dutch woman with white permed hair and large glasses, in a flowered blouse, sitting in a high-backed armchair by the window with orchids on the sill, looking straight into the camera with a mischievous smile.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-truus"
+  },
+  {
+   "id": "piotr-en-ania",
+   "persoon": "Piotr (35) en Ania (34)",
+   "voor": "",
+   "alt": "Portret van een stel aan de keukentafel.",
+   "prompt": "Portrait of a Polish couple in their mid thirties at a small kitchen table. The man has very short light brown hair, broad shoulders and a grey work sweater, the woman has dark blond hair in a braid and a knitted red sweater. A pan on the stove behind them. Both look straight into the camera, friendly and a little reserved.",
+   "zaden": [
+    51,
+    52
+   ],
+   "bestand": "portret-piotr-en-ania"
+  },
+  {
+   "id": "linh",
+   "persoon": "Linh (29)",
+   "voor": "",
+   "alt": "Portret van een kapster in haar eigen kapsalon.",
+   "prompt": "Portrait of a twenty-nine-year-old Vietnamese-Dutch female hairdresser with a black bob haircut and a black apron, standing in her own small hair salon with one chair and a mirror, arms loosely crossed, holding a comb, looking straight into the camera with a cheerful look.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-linh"
+  },
+  {
+   "id": "bram",
+   "persoon": "Bram (26)",
+   "voor": "",
+   "alt": "Portret van een fietskoerier bij zijn fiets.",
+   "prompt": "Portrait of a twenty-six-year-old Dutch bicycle courier with messy dark blond hair, a helmet under his arm and a plain orange rain jacket without any logo, standing next to his cargo bike in a wet Dutch street, looking straight into the camera, out of breath and smiling.",
+   "zaden": [
+    51
+   ],
+   "bestand": "portret-bram"
+  }
+ ]
+}
