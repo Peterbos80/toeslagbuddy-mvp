@@ -79,6 +79,8 @@ const RADAR_OP = {
   '/einde-salderen-thuisbatterij/': ['Zoek ook je andere regelingen op', 'De Radar zet subsidies, toeslagen en hulp van je gemeente in één lijst.', 'speelt=zon'],
   '/regelingen-gemeente/': ['Krijg je ook alles van het Rijk?', 'De Radar zet je gemeente en je toeslagen in één lijst, met bedragen.'],
   '/individuele-inkomenstoeslag/': ['Al jaren weinig geld? Er is vaak meer', 'Kijk ook naar je toeslagen, kwijtschelding en bijzondere bijstand.', 'speelt=lang'],
+  '/kwijtschelding-gemeentebelasting/': ['Een laag inkomen? Er is vaak meer', 'Kijk in één keer naar je toeslagen en de hulp van je gemeente.'],
+  '/gemeenten-vergelijken/': ['Wat krijg jij in jouw gemeente?', 'De Radar zet je gemeente en je toeslagen in één lijst, met bedragen.'],
   '/eigen-risico-berekenen/': ['Betaal je veel aan zorg?', 'Kijk of je zorgtoeslag, belasting of hulp van je gemeente mist.', 'speelt=zorgkosten'],
   '/brief-uitleggen/': ['Is je brief duidelijk? Kijk dan of je alles krijgt', 'Wie één regeling mist, mist er vaak meer.'],
   '/brief-van-toeslagen/': ['Is je brief duidelijk? Kijk dan of je alles krijgt', 'Wie één regeling mist, mist er vaak meer.'],

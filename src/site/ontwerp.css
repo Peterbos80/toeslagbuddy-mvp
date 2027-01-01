@@ -1512,4 +1512,13 @@ nav.hoofd small { display: none; }
 .redactie { margin: 48px 0 0; font-size: 1rem; color: var(--zacht); }
 .redactie + .hulp { margin-top: 20px; }
 .gem-anders li { margin: 10px 0; }
+.gem-belasting { list-style: none; padding: 0; margin: 16px 0; max-width: 30rem; }
+.gem-belasting li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--lijn); }
+.gem-belasting strong { white-space: nowrap; }
+.gem-belasting .gb-ja strong { color: var(--merk); }
+.gem-belasting .gb-nee strong { color: var(--zacht); }
+.gem-balken { list-style: none; padding: 0; margin: 16px 0; max-width: 38rem; }
+.gem-balken li { display: grid; grid-template-columns: minmax(7.5rem, 11rem) minmax(0, 1fr) 2.5rem; gap: 12px; align-items: center; padding: 6px 0; }
+.gem-balken i { display: block; height: 14px; width: var(--b); background: var(--merk); border-radius: 0 4px 4px 0; }
+.gem-balken strong { text-align: right; }
 .gem-bewijs { margin: 16px 0 8px; } .gem-bewijs summary { cursor: pointer; padding: 10px 0; color: var(--merk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .gem-bewijs q { overflow-wrap: anywhere; }

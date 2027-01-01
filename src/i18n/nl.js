@@ -159,6 +159,8 @@ export default {
         ['/kansen/', 'Kansencheck: waar maak je kans op?'],
         ['/regelingen-gemeente/', 'Hulp van je gemeente op postcode'],
         ['/individuele-inkomenstoeslag/', 'Inkomenstoeslag per gemeente'],
+        ['/kwijtschelding-gemeentebelasting/', 'Kwijtschelding gemeentebelasting'],
+        ['/gemeenten-vergelijken/', 'Gemeenten vergeleken: wie helpt het meest?'],
         ['/regelingen-laag-inkomen/', 'Regelingen bij een laag inkomen'],
         ['/familie/', 'Ouders en zorg: Wmo, verpleeghuis, zorgkosten'],
       ]],

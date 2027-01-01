@@ -26,6 +26,7 @@ export const NAAR_BRIEF = {
   '/zzp-toeslagen/': ['Aanslag of brief over je toeslag gekregen?', 'belastingdienst'],
   '/regelingen-gemeente/': ['Heeft je gemeente je aanvraag afgewezen?', 'gemeente'],
   '/individuele-inkomenstoeslag/': ['Heeft je gemeente je aanvraag afgewezen?', 'gemeente'],
+  '/kwijtschelding-gemeentebelasting/': ['Is je aanvraag afgewezen?', 'gemeente'],
   '/kansen/': ['Is je aanvraag afgewezen?', 'gemeente'],
   '/alle-regelingen/': ['Is je aanvraag afgewezen?', 'gemeente'],
   '/noodfonds-energie/': ['Brief over een onbetaalde energierekening?', 'energie'],

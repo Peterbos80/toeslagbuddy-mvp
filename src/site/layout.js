@@ -393,7 +393,14 @@ export function layout(page, body) {
         }]
       : []),
     ...(page.schemas || []),
-    ...(beeld ? [beeldSchema(beeld, config.url, page.slug)] : foto ? [fotoSchema(foto, config.url, page.slug)] : []),
+    // Eén WebPage per pagina: wie maakt hem, wanneer is hij nagekeken, en het beeld als dat er is
+    ...(page.noindex && !beeld && !foto ? [] : [{
+      '@context': 'https://schema.org', '@type': 'WebPage', url,
+      ...(beeld ? beeldSchema(beeld, config.url, page.slug) : foto ? fotoSchema(foto, config.url, page.slug) : {}),
+      name: (page.h1 || page.title).replace(/<[^>]+>/g, ''), inLanguage: T.inLanguage, lastReviewed: LAATSTE_CONTROLE,
+      author: { '@type': 'Person', name: config.bedrijf.naam, url: `${config.url}/over/` },
+      publisher: { '@type': 'Organization', name: config.naam, url: `${config.url}/` },
+    }]),
   ];
   // Een plaatje met het antwoord of een foto van de situatie gaat vóór het deelplaatje met alleen tekst
   const deel = beeld ? bestandVan(beeld, 'breed', 'jpg') : foto ? fotoOg(foto) : null;

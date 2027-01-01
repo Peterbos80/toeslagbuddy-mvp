@@ -13,6 +13,7 @@ const partnersGekoppeld = koppelPartners(config);
 import * as params from './src/calc/params.js';
 import { pages as pagesNl, nieuws } from './src/site/pages.js';
 import { gemeenteLinks, inkomenstoeslagCsv } from './src/site/gemeente-pages.js';
+import { hulpCsv, hulpJson } from './src/site/hulp-pages.js';
 import { pagesEn } from './src/site/pages-en.js';
 import { koppel } from './src/site/talen.js';
 import { forms } from './src/site/forms.js';
@@ -114,6 +115,8 @@ for (const naam of ['lokaal', 'postcodes']) cpSync(join(ROOT, 'data', `${naam}.j
   writeFileSync(join(DIST, 'js/gemeente-feiten.json'), JSON.stringify({ bijgewerkt: d.bijgewerkt, norm: d.norm, gemeenten: d.gemeenten, paginas: gemeenteLinks }));
   mkdirSync(join(DIST, 'data'), { recursive: true });
   writeFileSync(join(DIST, 'data/individuele-inkomenstoeslag.csv'), inkomenstoeslagCsv());
+  writeFileSync(join(DIST, 'data/hulp-per-gemeente.csv'), hulpCsv());
+  writeFileSync(join(DIST, 'js/gemeente-hulp.json'), JSON.stringify(hulpJson()));
 }
 const lokaalInfo = (() => {
   const d = JSON.parse(readFileSync(join(ROOT, 'data/lokaal.json'), 'utf8'));
