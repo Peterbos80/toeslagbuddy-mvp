@@ -1,7 +1,8 @@
 // Gedrag per route: eerlijke tellingen, te weinig is te weinig, en na een aanpassing telt alleen het nieuwe gedrag.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { gedragTekst, oordelen, reizen, zwakste } from '../agents/gedrag.js';
 import { mailRegels, maakVerslag, techniekRegels } from '../agents/verslag.js';
 import { teltNiet, zetMeetellen } from '../public/js/teller.js';
@@ -76,4 +77,18 @@ test('voorbeeldbrief: BriefBuddy herkent hem zeker, met een datum die nog komt, 
     assert.deepEqual([r.soort?.id, r.zekerheid, r.twijfel.length], ['toeslagen-definitief', 'hoog', 0], nu.toISOString());
     assert.ok(r.termijnen.length && r.termijnen.every((t) => t.dagenOver > 0));
   }
+});
+
+test('de gebouwde scripts zijn geldig en bevatten geen uitleg voor ons meer', { skip: !existsSync(new URL('../dist/js/site.js', import.meta.url)) }, () => {
+  const map = new URL('../dist/js/', import.meta.url), bron = new Set();
+  const regels = (t) => t.replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, '').split('\n').filter((r) => r.trim() && !/^\s*(\/\/|\/\*|\*)/.test(r)).length;
+  for (const f of readdirSync(map).filter((x) => x.endsWith('.js'))) {
+    const js = readFileSync(new URL(f, map), 'utf8');
+    assert.doesNotMatch(js, /^\s*\/\/(?!#)/m, f);
+    execFileSync(process.execPath, ['--input-type=module', '--check'], { input: js, stdio: ['pipe', 'ignore', 'pipe'] });
+    // Er mag geen regel code verdwijnen
+    const b = ['../public/js/', '../src/calc/', '../src/i18n/', '../src/familie/', '../src/deals/'].map((m) => new URL(m + f, import.meta.url)).find((u) => existsSync(u));
+    if (b) { bron.add(f); assert.equal(regels(js), regels(readFileSync(b, 'utf8')), f); }
+  }
+  assert.ok(bron.size > 100, `${bron.size} bestanden vergeleken`);
 });

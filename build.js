@@ -103,7 +103,7 @@ for (let [naam, code] of Object.entries(js)) {
     code = code.replace("import en from './en.js';", 'const en = globalThis.tbEn || nl;');
   }
   const metVersie = code.replace(/(from |import\()'(?:\.\.\/[\w-]+\/|\.\/)([\w-]+)\.js'/g, `$1'./$2.js?v=${versie}'`);
-  writeFileSync(join(DIST, 'js', naam), metVersie);
+  writeFileSync(join(DIST, 'js', naam), zonderUitleg(metVersie));
 }
 
 // Lokale regels en postcodetabel: pas geladen als iemand ze nodig heeft
@@ -633,6 +633,11 @@ console.log(`✓ ${pages.length} pagina's gebouwd in dist/ (versie ${versie}), p
     if (!b.naam) console.warn('⚠ WAARSCHUWING: site.config.js → bedrijf.naam (naam van de beheerder) ontbreekt. Nodig in de privacyverklaring (AVG art. 13).');
   } else if (!b.kvk) console.warn(`⚠ WAARSCHUWING: bedrijfsgegevens niet compleet in site.config.js → bedrijf (ontbreekt: ${mist.join(', ')}). Verplicht vóór livegang (art. 3:15d BW).`);
   else if (mist.length) console.warn(`⚠ WAARSCHUWING: in site.config.js → bedrijf ontbreekt nog: ${mist.join(', ')}.`);
+}
+
+/** Uitleg voor ons hoeft de bezoeker niet te downloaden: hele regels commentaar gaan eruit, de code zelf verandert niet. */
+function zonderUitleg(js) {
+  return js.replace(/^[ \t]*(\/\/(?!#).*|\/\*\*?[^*]*(\*(?!\/)[^*]*)*\*\/[ \t]*)\n/gm, '');
 }
 
 function minifyCss(s) {
