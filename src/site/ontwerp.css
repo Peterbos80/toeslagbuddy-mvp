@@ -1504,14 +1504,15 @@ nav.hoofd small { display: none; }
 }
 
 /* Rekenvoorbeelden: rustige rijen met één som, geen kaarten */
-.verhaal { border-top: 1px solid var(--lijn); padding: 32px 0 8px; scroll-margin-top: 120px; }
-.verhaal > p:not([class]) { font-size: 1.125rem; line-height: 1.7; }
-.verhaal h2 { margin-top: 0; }
-.verhaal-wie small { margin-left: 4px; font-size: .8rem; }
-.verhaal-wie { margin: 4px 0 16px; color: var(--zacht); }
+.verhaal { border-top: 1px solid var(--lijn); padding: 36px 0 12px; scroll-margin-top: 110px; }
+.verhaal h2 { margin: 0; } .verhaal h3 { margin: 26px 0 4px; font-size: 1.125rem; }
+.verhaal-wie { margin: 8px 0 18px; font-size: 1.125rem; } .verhaal-wie small, .naar-verhaal small { margin-left: 4px; font-size: .8rem; color: var(--zacht); }
 .verhaal-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
-.verhaal-gevolg { margin: 20px 0 0; } .verhaal-gevolg dt { color: var(--zacht); } .verhaal-gevolg dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
-.verhaal-les { margin: 16px 0 24px; padding: 18px 20px; background: var(--merk-licht); border-radius: var(--radius); } .verhaal-les h3 { margin: 0 0 6px; } .verhaal-les p:last-child { margin-bottom: 0; }
+.verhaal-boek { width: 100%; max-width: 30rem; margin: 32px 0 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.verhaal-boek caption { text-align: left; padding: 0 0 6px; font-size: 1.25rem; font-weight: 700; }
+.verhaal-boek th, .verhaal-boek td { padding: 7px 14px; border-bottom: 1px solid var(--lijn); background: none; font-size: 1rem; } .verhaal-boek th { text-align: left; font-weight: 400; } .verhaal-boek td { text-align: right; white-space: nowrap; }
+.verhaal-boek .vb-kop th { padding-top: 14px; color: var(--merk); font-weight: 700; } .verhaal-boek tfoot th, .verhaal-boek tfoot td { border-bottom: 0; font-weight: 700; }
+.verhaal-les { margin: 20px 0 24px; padding: 18px 20px; background: var(--merk-licht); border-radius: var(--radius); } .verhaal-les h3 { margin: 0 0 6px; } .verhaal-les p:last-child { margin-bottom: 0; }
 .verhaal-keuze ul { list-style: none; padding: 0; margin: 0 0 24px; } .verhaal-keuze a { display: inline-block; padding: 10px 0; }
 .voorbeeld { border-top: 1px solid var(--lijn); padding: 20px 0 8px; }
 .voorbeeld h3 { margin-top: 0; }

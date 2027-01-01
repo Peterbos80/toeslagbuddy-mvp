@@ -1,14 +1,1244 @@
 {
- "uitleg": "Weekverhalen voor /verhalen/. Regels en werkwijze: docs/verhalen.md. Controle: node scripts/verhaal-keuring.js",
+ "uitleg": "Verhalen voor /verhalen/, nieuwste onderaan. Vorm, toon en werkwijze: docs/verhalen.md. Controle: node scripts/verhaal-keuring.js",
  "verhalen": [
+  {
+   "id": "nadia",
+   "datum": "2027-01-01",
+   "onderwerp": "meer uren werken",
+   "waarom": "Veruit de bekendste reden om toeslag terug te moeten betalen.",
+   "foto": "terugbetalen-bellen",
+   "kop": "‘Ik dacht: dat regelen ze onderling wel’",
+   "onder": "Nadia (36) ging een dag meer werken en moest {nu.jaar-later.jaar} toeslag terugbetalen",
+   "maand": {
+    "naam": "Nadia",
+    "in": [
+     [
+      "Loon",
+      2080
+     ],
+     [
+      "Zorgtoeslag en huurtoeslag",
+      "later.maand"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      690
+     ],
+     [
+      "Boodschappen",
+      360
+     ],
+     [
+      "Auto",
+      320
+     ],
+     [
+      "Kleding, sport en uitjes",
+      280
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Energie en water",
+      140
+     ],
+     [
+      "Verzekeringen en gemeente",
+      75
+     ],
+     [
+      "Terugbetalen",
+      "nu.jaar-later.jaar/24"
+     ],
+     [
+      "Internet en telefoon",
+      55
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Wat was er gebeurd?",
+     "‘Bij ons op het kinderdagverblijf ging iemand weg en toen kon ik een dag erbij krijgen. Van drie naar vier. Dan zeg je geen nee. Ik zat op € 25.000 per jaar en dat werd € 31.000. Aan toeslag heb ik toen niet gedacht. Echt helemaal niet.’"
+    ],
+    [
+     "Wanneer kwam je erachter?",
+     "‘Toen de brief kwam, een jaar later. {nu.jaar-later.jaar}. Mijn zus zei: dat moet je zelf doorgeven, dat wist je toch? Nee dus. Ik dacht dat ze mijn loon gewoon zien en dat het dan vanzelf goedkomt.’"
+    ],
+    [
+     "Kon je dat betalen?",
+     "‘Niet in één keer, ik had misschien € 600 gespaard. Ik heb die brief een week of drie laten liggen, daar ben ik niet trots op. Daarna heb ik gevraagd of het in delen mocht. Dat kan in 24 maanden, dus nu is het {nu.jaar-later.jaar/24} per maand. Je merkt het, maar het gaat.’"
+    ],
+    [
+     "Wat doe je nu anders?",
+     "‘Als er iets verandert, geef ik het dezelfde week door. Dat is vijf minuten werk. Liever elke maand iets minder dan nog een keer zo’n brief.’"
+    ]
+   ],
+   "les": "Geef meer uren of een ander loon binnen 4 weken door. Moet je toch terugbetalen? Dan mag het in maximaal 24 maanden. Klopt het bedrag niet, dan heb je 6 weken om bezwaar te maken.",
+   "link": [
+    "/toeslag-terugbetalen/",
+    "Zo betaal je in delen terug"
+   ],
+   "reken": {
+    "nu": {
+     "inkomen": 25000,
+     "huurt": true,
+     "kaleHuur": 690,
+     "leeftijd": 36
+    },
+    "later": {
+     "inkomen": 31000,
+     "huurt": true,
+     "kaleHuur": 690,
+     "leeftijd": 36
+    }
+   },
+   "vast": {
+    "€ 25.000": "verzonnen",
+    "€ 31.000": "verzonnen",
+    "€ 600": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "willem",
+   "datum": "2027-01-01",
+   "onderwerp": "zorgtoeslag met een koophuis",
+   "waarom": "Veel ouderen met een eigen huis denken dat ze geen recht hebben.",
+   "foto": "familie-dochter-vader",
+   "kop": "‘Ik heb een eigen huis, dus ik dacht dat het niet voor mij was’",
+   "onder": "Willem (74) had al jaren zorgtoeslag kunnen krijgen",
+   "maand": {
+    "naam": "Willem",
+    "in": [
+     [
+      "AOW en pensioen",
+      2050
+     ],
+     [
+      "Zorgtoeslag",
+      "nu.zorg"
+     ]
+    ],
+    "uit": [
+     [
+      "Boodschappen",
+      380
+     ],
+     [
+      "Kleinkinderen, krant en uitjes",
+      260
+     ],
+     [
+      "Auto",
+      240
+     ],
+     [
+      "Energie en water",
+      215
+     ],
+     [
+      "Onderhoud huis",
+      200
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Verzekeringen, internet en telefoon",
+      140
+     ],
+     [
+      "Gemeente en waterschap",
+      95
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Hoe kwam je erachter?",
+     "‘Via mijn dochter. Die helpt me met de bankzaken sinds mijn vrouw er niet meer is. Ze vroeg waar mijn zorgtoeslag stond. Ik zei: die krijg ik niet, ik heb een koophuis. Nou, dat klopt dus niet. Voor de huurtoeslag wel natuurlijk, maar voor de zorg maakt het niks uit.’"
+    ],
+    [
+     "Om hoeveel gaat het?",
+     "‘{nu.zorg} per maand. Met mijn AOW en het pensioen van de bouw kom ik op € 27.000 per jaar. Over vorig jaar konden we het ook nog aanvragen, dat was {vorig.zorgJaar}.’"
+    ],
+    [
+     "En de jaren daarvoor?",
+     "‘Weg. Dat kan niet meer. Mijn dochter begon te rekenen en toen heb ik gezegd: hou maar op. Ik ben acht jaar met pensioen, dus reken maar uit.’"
+    ],
+    [
+     "Wat doe je ermee?",
+     "‘Niks bijzonders. De dakgoot moest gedaan worden. En ik haal mijn vlees weer bij de slager, dat deed ik eigenlijk niet meer.’"
+    ]
+   ],
+   "les": "Een koophuis maakt voor de zorgtoeslag niet uit. Zorgtoeslag over {VORIG} kun je nog aanvragen tot en met 31 december {JAAR}.",
+   "link": [
+    "/toeslagen-mislopen/",
+    "Kijk of jij toeslag mist"
+   ],
+   "reken": {
+    "nu": {
+     "inkomen": 27000,
+     "aow": true,
+     "leeftijd": 74
+    },
+    "vorig": {
+     "inkomen": 27000,
+     "aow": true,
+     "leeftijd": 73,
+     "vorigJaar": true
+    }
+   },
+   "vast": {
+    "€ 27.000": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "joyce",
+   "datum": "2027-01-01",
+   "onderwerp": "uit elkaar met kinderen",
+   "waarom": "Na een breuk verandert elke toeslag, en het gaat niet vanzelf.",
+   "foto": "eenouder-telefoon",
+   "kop": "‘De kinderen sliepen al en ik zat weer te rekenen’",
+   "onder": "Joyce (41) kon met haar kinderen in haar huis blijven toen ze alleen kwam te staan",
+   "maand": {
+    "naam": "Joyce",
+    "in": [
+     [
+      "Loon",
+      1880
+     ],
+     [
+      "Zorgtoeslag, huurtoeslag en kindgebonden budget",
+      "alleen.maand"
+     ],
+     [
+      "Kinderbijslag",
+      "alleen.kinderbijslag"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      760
+     ],
+     [
+      "Boodschappen",
+      700
+     ],
+     [
+      "Kinderen: school, kleding, sport",
+      450
+     ],
+     [
+      "Auto",
+      340
+     ],
+     [
+      "Energie en water",
+      210
+     ],
+     [
+      "Uitjes en cadeaus",
+      200
+     ],
+     [
+      "Meubels afbetalen",
+      180
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Verzekeringen en gemeente",
+      110
+     ],
+     [
+      "Internet en telefoons",
+      95
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Maandag",
+     "Kinderen op bed, laptop open. Ik heb alles in een lijstje gezet. De huur is € 760 en die is nu van mij alleen. Ik verdien € 27.000 bruto per jaar. Het komt niet uit, ook niet als ik de auto wegdoe. Ik heb me ingeschreven voor een appartement aan de andere kant van de stad. Twee slaapkamers. Dan moeten ze op één kamer, dertien en zeven."
+    ],
+    [
+     "Woensdag",
+     "Op het werk verteld dat we uit elkaar zijn. Ik had het nog tegen niemand gezegd. Anouk is ook alleen met kinderen en vroeg meteen naar mijn toeslag. Ik zei dat ik die al had, {samen.maand} kindgebonden budget. Nee, zei ze, je moet alles opnieuw aanvragen. Je bent nu alleen."
+    ],
+    [
+     "Donderdag",
+     "Ingevuld. {alleen.maand} per maand, zorgtoeslag en huurtoeslag en voor de kinderen bij elkaar. Ik dacht dat ik een nul te veel had getypt, dus nog een keer gedaan. En nog een keer."
+    ],
+    [
+     "Drie weken later",
+     "Het gaat pas in vanaf de maand nadat hij zijn eigen adres heeft. Deze maand heeft mijn moeder bijgelegd, dat vond ik moeilijk om te vragen. Het appartement heb ik afgezegd. De oudste vroeg waarom ik zat te huilen en ik zei dat het goed nieuws was. Dat geloofde ze niet."
+    ]
+   ],
+   "les": "Ga je uit elkaar? Vraag dan zelf alles opnieuw aan, want het gaat niet vanzelf. Je toeslag begint op de eerste van de maand nadat jullie apart wonen. Was je getrouwd, dan moet de scheiding ook zijn aangevraagd.",
+   "link": [
+    "/uit-elkaar-toeslagen/",
+    "Reken uit wat je alleen krijgt"
+   ],
+   "reken": {
+    "samen": {
+     "inkomen": 58000,
+     "partner": true,
+     "huurt": true,
+     "kaleHuur": 760,
+     "kinderen": [
+      7,
+      13
+     ],
+     "leeftijd": 41
+    },
+    "alleen": {
+     "inkomen": 27000,
+     "huurt": true,
+     "kaleHuur": 760,
+     "kinderen": [
+      7,
+      13
+     ],
+     "leeftijd": 41
+    }
+   },
+   "vast": {
+    "€ 760": "verzonnen",
+    "€ 27.000": "verzonnen"
+   },
+   "vorm": "dagboek"
+  },
+  {
+   "id": "marieke",
+   "datum": "2027-01-01",
+   "onderwerp": "goed jaar als zzp’er",
+   "waarom": "Zzp’ers schatten in januari en vergeten het daarna.",
+   "foto": "zzp-werkplaats",
+   "kop": "‘Ik had overal een potje voor, behalve hiervoor’",
+   "onder": "Marieke (38), timmervrouw, had een goed jaar en moest {m.verschil} toeslag terugbetalen",
+   "maand": {
+    "naam": "Marieke",
+    "in": [
+     [
+      "Van de zaak naar privé",
+      2100
+     ],
+     [
+      "Zorgtoeslag en huurtoeslag",
+      "m.maand"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      720
+     ],
+     [
+      "Boodschappen",
+      340
+     ],
+     [
+      "Kleding, sport en uitjes",
+      300
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Energie en water",
+      150
+     ],
+     [
+      "Potje voor toeslag",
+      150
+     ],
+     [
+      "Verzekering bij ziekte",
+      120
+     ],
+     [
+      "Internet en telefoon",
+      60
+     ],
+     [
+      "Andere verzekeringen",
+      60
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Hoe kon het zo oplopen?",
+     "‘In januari moet je een bedrag invullen en dan weet je nog niks. Het jaar ervoor was slecht, dus ik deed € 23.000. In maart kreeg ik een grote klus via een aannemer en daarna bleef het komen. Uiteindelijk had ik € 41.000 winst. Hartstikke mooi, dacht ik.’"
+    ],
+    [
+     "Wanneer dacht je aan je toeslag?",
+     "‘Niet. Ja, in november, toen mijn boekhouder ernaar vroeg. Er gaat nog van alles van je winst af, maar dan hou ik {m.inkomen} over als inkomen. Dus ik had {m.verschil} te veel gehad.’"
+    ],
+    [
+     "Had je dat geld nog?",
+     "‘Deels. Ik had net een zaagtafel gekocht. Ik zet altijd geld weg voor de belasting, ik ben best netjes. Alleen hier had ik geen potje voor.’"
+    ],
+    [
+     "Wat raad je andere zzp’ers aan?",
+     "‘Zet het in je agenda. Ik kijk nu eind maart, eind juni en eind september. En pas het ook aan als het tegenzit, want dan krijg je juist meer. Dat vergeet iedereen.’"
+    ]
+   ],
+   "les": "Kijk elk kwartaal of je schatting nog klopt en pas hem meteen aan. Dan hoef je later niets terug te geven.",
+   "link": [
+    "/zzp-toeslagen/",
+    "Controleer je schatting"
+   ],
+   "reken": {
+    "m": {
+     "zzp": true,
+     "verwachteJaarwinst": 41000,
+     "opgegevenInkomen": 23000,
+     "urencriterium": true,
+     "leeftijd": 38,
+     "huurt": true,
+     "kaleHuur": 720
+    }
+   },
+   "vast": {
+    "€ 23.000": "verzonnen",
+    "€ 41.000": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "fatima",
+   "datum": "2027-01-01",
+   "onderwerp": "kwijtschelding als je werkt",
+   "waarom": "In februari komen de aanslagen van de gemeente.",
+   "foto": "mislopen-gang",
+   "kop": "‘Ik dacht dat kwijtschelding alleen voor de bijstand was’",
+   "onder": "Fatima (47) betaalt nu € 160 gemeentebelasting in plaats van € 450",
+   "maand": {
+    "naam": "Fatima",
+    "in": [
+     [
+      "Loon",
+      1590
+     ],
+     [
+      "Zorgtoeslag en huurtoeslag",
+      "nu.maand"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      610
+     ],
+     [
+      "Boodschappen",
+      330
+     ],
+     [
+      "Studie van haar zoon",
+      220
+     ],
+     [
+      "Kleding en verjaardagen",
+      180
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Familie",
+      150
+     ],
+     [
+      "Energie en water",
+      145
+     ],
+     [
+      "Openbaar vervoer",
+      85
+     ],
+     [
+      "Internet en telefoon",
+      50
+     ],
+     [
+      "Verzekeringen",
+      30
+     ],
+     [
+      "Gemeente",
+      13
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Hoe zag je maand eruit?",
+     "‘Ik maak schoon op twee scholen, ’s ochtends vroeg en dan weer aan het eind van de middag. Ik red me, maar er moet niks tussendoor komen. En elk jaar kwam er wel iets tussendoor, namelijk die aanslag. € 450.’"
+    ],
+    [
+     "Hoe loste je dat op?",
+     "‘Mijn broer schoot het voor. Hij vond dat niet erg. Ik wel.’"
+    ],
+    [
+     "En toen hoorde je over kwijtschelding?",
+     "‘Van de buurvrouw, die heeft het al jaren. Ik zei: maar ik werk gewoon. Maakt niet uit, zei ze, het gaat om wat je overhoudt. Ik heb het formulier ingevuld, met loonstrook en huurcontract en bankafschriften. Dat was wel even zoeken allemaal.’"
+    ],
+    [
+     "Wat was de uitkomst?",
+     "‘Ze rekenden uit dat ik € 200 per jaar kon missen. Daar betaal je dan 80% van, dus € 160. De rest hoeft niet. Ik heb mijn broer gebeld dat hij zijn geld dit jaar mocht houden.’"
+    ]
+   ],
+   "les": "Kwijtschelding is er ook als je werkt, AOW hebt of een klein eigen bedrijf. Voor welke belastingen het kan, kiest elke gemeente zelf.",
+   "link": [
+    "/kwijtschelding-gemeentebelasting/",
+    "Zoek jouw gemeente op"
+   ],
+   "reken": {
+    "nu": {
+     "inkomen": 21000,
+     "huurt": true,
+     "kaleHuur": 610,
+     "leeftijd": 47
+    }
+   },
+   "vast": {
+    "€ 160": "verzonnen",
+    "€ 450": "verzonnen",
+    "€ 200": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "sanne",
+   "datum": "2027-01-01",
+   "onderwerp": "18 worden en zorgtoeslag",
+   "waarom": "Studenten missen dit vaak, en het jaar waarin je 18 wordt is zo voorbij.",
+   "foto": "student-kamer",
+   "kop": "‘Ik zei: welke toeslag?’",
+   "onder": "Sanne (20) studeert verpleegkunde en wist twee jaar niet dat ze zorgtoeslag kon krijgen",
+   "maand": {
+    "naam": "Sanne",
+    "in": [
+     [
+      "Bijbaan supermarkt",
+      735
+     ],
+     [
+      "Studiefinanciering en lening",
+      620
+     ],
+     [
+      "Zorgtoeslag",
+      "nu.zorg"
+     ]
+    ],
+    "uit": [
+     [
+      "Kamer",
+      510
+     ],
+     [
+      "Boodschappen",
+      230
+     ],
+     [
+      "Collegegeld",
+      215
+     ],
+     [
+      "Uitgaan en kleding",
+      190
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Boeken en spullen voor stage",
+      30
+     ],
+     [
+      "Telefoon",
+      15
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Hoe hoorde je ervan?",
+     "‘In de trein, van iemand uit mijn klas. Ik zat te klagen dat mijn zorgverzekering weer duurder was geworden. Zij zei: ja, maar dat krijg je toch bijna allemaal terug via de toeslag. Ik zei: welke toeslag?’"
+    ],
+    [
+     "Had niemand dat verteld?",
+     "‘Mijn moeder zegt van wel. Ik weet het niet meer. Je wordt achttien en dan komt alles tegelijk. Ik heb die verzekering geregeld en toen dacht ik: klaar.’"
+    ],
+    [
+     "Wat heb je gekregen?",
+     "‘{nu.zorg} per maand, met een bijbaan van ongeveer € 9.500 per jaar. En over vorig jaar kon het ook nog, dat was {vorig.zorgJaar}. Het jaar dat ik achttien werd, daar was ik te laat voor.’"
+    ],
+    [
+     "Wat heb je met dat geld gedaan?",
+     "‘Een laptop gekocht, want die van mij viel steeds uit. De rest staat op mijn rekening. Mijn broertje wordt in april achttien, dus die krijgt dit verhaal nu elke week te horen.’"
+    ]
+   ],
+   "les": "Word je 18, dan heb je een eigen zorgverzekering nodig en kun je zorgtoeslag aanvragen. Dat gaat niet vanzelf.",
+   "link": [
+    "/toeslagen-student/",
+    "Dit kun je als student krijgen"
+   ],
+   "reken": {
+    "nu": {
+     "inkomen": 9500,
+     "leeftijd": 20
+    },
+    "vorig": {
+     "inkomen": 9500,
+     "leeftijd": 19,
+     "vorigJaar": true
+    }
+   },
+   "vast": {
+    "€ 9.500": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "ans-en-rob",
+   "datum": "2027-01-01",
+   "onderwerp": "stadswarmte niet kunnen betalen",
+   "waarom": "Jaarafrekeningen van warmte vallen in de winter.",
+   "foto": "warmte-woonkamer",
+   "kop": "‘We durfden de verwarming bijna niet meer aan te zetten’",
+   "onder": "Ans (63) en Rob (66) moesten € 840 bijbetalen voor stadswarmte",
+   "maand": {
+    "naam": "Ans en Rob",
+    "in": [
+     [
+      "Loon Rob",
+      1950
+     ],
+     [
+      "Loon Ans",
+      1050
+     ],
+     [
+      "Toeslag",
+      "nu.maand"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      695
+     ],
+     [
+      "Boodschappen",
+      560
+     ],
+     [
+      "Zorgverzekeringen",
+      324
+     ],
+     [
+      "Auto",
+      310
+     ],
+     [
+      "Cadeaus, kleding en uitjes",
+      290
+     ],
+     [
+      "Hun zoon helpen",
+      200
+     ],
+     [
+      "Tandarts en brillen",
+      140
+     ],
+     [
+      "Stadswarmte",
+      185
+     ],
+     [
+      "Stroom en water",
+      95
+     ],
+     [
+      "Verzekeringen en gemeente",
+      150
+     ],
+     [
+      "Internet en tv",
+      80
+     ],
+     [
+      "Regeling warmtebedrijf",
+      70
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Hoe was het om die rekening te krijgen?",
+     "Ans: ‘Ik deed hem open en ik heb hem meteen weer dichtgedaan. € 840. Terwijl we de hele winter op achttien graden hebben gezeten.’ Rob: ‘Ik dacht dat het een fout was. Dat was niet zo.’"
+    ],
+    [
+     "Wat deden jullie?",
+     "Rob: ‘Ik wilde even afwachten.’ Ans: ‘En toen kwam er een herinnering. Ik lag wakker, ik dacht dat ze ons gingen afsluiten. Dus ik heb gebeld. Ik had op een papiertje gezet wat ik wilde zeggen, want aan de telefoon vergeet ik alles.’"
+    ],
+    [
+     "Hoe ging dat gesprek?",
+     "Ans: ‘Best goed eigenlijk. Die mevrouw begon zelf over een regeling. Twaalf keer € 70. En zolang je daarover in gesprek bent, mogen ze je niet afsluiten. Dat had ik graag een maand eerder geweten.’"
+    ],
+    [
+     "En nu?",
+     "Rob: ‘We betalen per maand wat meer vooruit. Dan zitten we hier volgend jaar niet weer.’ Ans: ‘En hij staat op negentien.’"
+    ]
+   ],
+   "les": "Bel meteen, ook als je nog niets kunt betalen. Je warmtebedrijf moet een passende regeling aanbieden. Zolang jullie daarover in overleg zijn, mag het je niet afsluiten.",
+   "link": [
+    "/warmterekening-niet-betalen/",
+    "Dit doe je nu, stap voor stap"
+   ],
+   "reken": {
+    "nu": {
+     "inkomen": 44000,
+     "partner": true,
+     "huurt": true,
+     "kaleHuur": 695,
+     "leeftijd": 63
+    }
+   },
+   "vast": {
+    "€ 840": "verzonnen",
+    "€ 70": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "lotte-en-daan",
+   "datum": "2027-01-01",
+   "onderwerp": "samenwonen en huurtoeslag",
+   "waarom": "Bij de huurtoeslag telt iedereen mee die er woont, en dat verrast mensen.",
+   "foto": "starters-verhuisdozen",
+   "kop": "‘Ik wist niet eens dat ze huurtoeslag had’",
+   "onder": "Lotte (27) raakte {alleen.huur-samen.huur} per maand kwijt toen Daan (28) bij haar introk",
+   "maand": {
+    "naam": "Lotte en Daan",
+    "in": [
+     [
+      "Loon Daan",
+      1990
+     ],
+     [
+      "Loon Lotte",
+      1840
+     ],
+     [
+      "Zorgtoeslag Lotte",
+      "alleen.zorg"
+     ],
+     [
+      "Zorgtoeslag Daan",
+      "daan.zorg"
+     ]
+    ],
+    "uit": [
+     [
+      "Sparen voor een eigen huis",
+      900
+     ],
+     [
+      "Huur",
+      640
+     ],
+     [
+      "Boodschappen",
+      480
+     ],
+     [
+      "Uit eten, kleding, weekendjes",
+      420
+     ],
+     [
+      "Zorgverzekeringen",
+      324
+     ],
+     [
+      "Auto Daan",
+      290
+     ],
+     [
+      "Vakantiepotje",
+      200
+     ],
+     [
+      "Energie en water",
+      170
+     ],
+     [
+      "Studieschuld Daan",
+      95
+     ],
+     [
+      "Internet en telefoons",
+      90
+     ],
+     [
+      "Verzekeringen en gemeente",
+      85
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Waarom gingen jullie samenwonen?",
+     "Lotte: ‘Daan was er toch altijd al. Hij had een kamer van € 550 waar hij nooit was. We dachten, dat is zonde van het geld.’"
+    ],
+    [
+     "Wat hadden jullie niet bedacht?",
+     "Lotte: ‘Ik kreeg {alleen.huur} huurtoeslag per maand. Zodra hij hier stond ingeschreven, telde zijn loon ook mee. Toen bleef er {samen.huur} over.’ Daan: ‘Ik wist niet eens dat ze huurtoeslag had. Daar hebben we het nooit over gehad.’"
+    ],
+    [
+     "Hoe hebben jullie dat opgelost?",
+     "Daan: ‘We zouden eerst alles door de helft doen, dus ik € 320 huur. Maar dan schiet zij er niks mee op. Nu betaal ik meer.’ Lotte: ‘Dat heeft wel een avondje geduurd, hoor, voordat we daar waren.’"
+    ],
+    [
+     "Zouden jullie het weer zo doen?",
+     "Lotte: ‘Samenwonen wel. Maar ik had het van tevoren willen uitrekenen. En je moet zelf doorgeven wat de ander verdient, dat wist ik ook niet.’"
+    ]
+   ],
+   "les": "Bij de huurtoeslag telt het inkomen van iedereen die bij je woont mee, ook als jullie geen toeslagpartners zijn. Reken het uit vóór je iemand inschrijft.",
+   "link": [
+    "/samenwonen-toeslagen/",
+    "Reken uit wat samenwonen doet"
+   ],
+   "reken": {
+    "alleen": {
+     "inkomen": 26000,
+     "huurt": true,
+     "kaleHuur": 640,
+     "leeftijd": 27
+    },
+    "samen": {
+     "inkomen": 26000,
+     "huurt": true,
+     "kaleHuur": 640,
+     "medebewoners": 1,
+     "inkomenMedebewoners": 29000,
+     "leeftijd": 27
+    },
+    "daan": {
+     "inkomen": 29000,
+     "leeftijd": 28
+    }
+   },
+   "vast": {
+    "€ 550": "verzonnen",
+    "€ 320": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "dennis",
+   "datum": "2027-01-01",
+   "onderwerp": "post niet openmaken",
+   "waarom": "Uit schaamte laten mensen brieven liggen, en dan komen er kosten bij.",
+   "foto": "huurder-brief",
+   "kop": "‘Ik heb de la weer dichtgeduwd’",
+   "onder": "Dennis (44) had acht brieven liggen die hij niet openmaakte",
+   "maand": {
+    "naam": "Dennis",
+    "in": [
+     [
+      "Loon",
+      2040
+     ],
+     [
+      "Zorgtoeslag en huurtoeslag",
+      "nu.maand"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      650
+     ],
+     [
+      "Boodschappen",
+      310
+     ],
+     [
+      "Auto",
+      290
+     ],
+     [
+      "Alimentatie",
+      250
+     ],
+     [
+      "Kleding, roken, voetbal",
+      210
+     ],
+     [
+      "Regeling schulden",
+      170
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Energie en water",
+      150
+     ],
+     [
+      "Verzekeringen en gemeente",
+      80
+     ],
+     [
+      "Internet en telefoon",
+      60
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Dinsdag",
+     "Weer twee enveloppen. Ik heb ze in de la gelegd, bij de rest. Hij gaat bijna niet meer dicht. Het begon met een rekening van € 250, in de maand dat de auto door de keuring moest. Volgende maand, dacht ik toen. Dat is nu een half jaar geleden."
+    ],
+    [
+     "Zaterdag",
+     "Mijn zoon was er en zocht een schaar. Ik hoorde de la opengaan en ik wist het al. Pap, hier staat incassobureau op. Hij is zeventien. Ik wist niet wat ik moest zeggen. Hij is koffie gaan zetten en toen hebben we ze allemaal opengemaakt. Acht brieven, vier bedrijven. Die € 250 is € 290 geworden. Alles bij elkaar € 1.900. Ik had in mijn hoofd al tienduizend."
+    ],
+    [
+     "Maandag",
+     "In de pauze de gemeente gebeld, in de auto, want ik wilde niet dat iemand het hoorde. Die vrouw deed er heel gewoon over. Schuldhulp kost niks. Donderdag mag ik langskomen, met alle brieven en mijn loonstroken."
+    ],
+    [
+     "Een maand later",
+     "Er is een regeling. Nog elf maanden. Ik maak de post nu open als ik binnenkom, met mijn jas nog aan, anders stel ik het toch weer uit. Vandaag was het een folder."
+    ]
+   ],
+   "les": "Maak elke brief open op de dag dat hij komt. Snap je hem niet? <a href=\"/brief-uitleggen/\">BriefBuddy legt uit wat erin staat</a>. Je krijgt eerst 14 dagen om zonder extra kosten te betalen. Schuldhulp van je gemeente is gratis, en bij Geldfit kun je anoniem bellen: <a href=\"tel:08008115\">0800 8115</a>.",
+   "link": [
+    "/brief-incassobureau/",
+    "Brief van een incassobureau? Zo controleer je hem"
+   ],
+   "reken": {
+    "nu": {
+     "inkomen": 30000,
+     "huurt": true,
+     "kaleHuur": 650,
+     "leeftijd": 44
+    }
+   },
+   "vast": {
+    "€ 250": "verzonnen",
+    "€ 290": "verzonnen",
+    "€ 1.900": "verzonnen"
+   },
+   "vorm": "dagboek"
+  },
+  {
+   "id": "karin-en-paul",
+   "datum": "2027-01-01",
+   "onderwerp": "te veel betalen voor internet",
+   "waarom": "Na de eerste contractperiode verdwijnt de korting, en bijna niemand belt.",
+   "foto": "besparen-tafel",
+   "kop": "‘Twee salarissen, en € 300 op de spaarrekening’",
+   "onder": "Karin (52) en Paul (55) zochten uit waar hun geld bleef en besparen nu € 216 per jaar op internet",
+   "maand": {
+    "naam": "Karin en Paul",
+    "in": [
+     [
+      "Loon Paul",
+      2150
+     ],
+     [
+      "Loon Karin",
+      1700
+     ]
+    ],
+    "uit": [
+     [
+      "Hypotheek",
+      1050
+     ],
+     [
+      "Boodschappen",
+      690
+     ],
+     [
+      "Twee auto’s",
+      540
+     ],
+     [
+      "Uitjes, kleding, sport",
+      340
+     ],
+     [
+      "Zorgverzekeringen",
+      324
+     ],
+     [
+      "Energie en water",
+      240
+     ],
+     [
+      "Verzekeringen en gemeente",
+      230
+     ],
+     [
+      "Studie van hun dochter",
+      200
+     ],
+     [
+      "Internet en telefoons",
+      92
+     ],
+     [
+      "Potje voor als er iets stukgaat",
+      75
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Waardoor begonnen jullie te zoeken?",
+     "Karin: ‘De wasmachine ging kapot en er stond € 300 op de spaarrekening. Met twee salarissen. Ik schaamde me rot. Toen heb ik gezegd: waar blijft het dan?’"
+    ],
+    [
+     "Wat vonden jullie?",
+     "Paul: ‘Ik ben door de afschriften gegaan. Internet was € 65. Dat hadden we al zes jaar, en de korting van het begin was er allang af. Nieuwe klanten betaalden € 47 voor precies hetzelfde.’"
+    ],
+    [
+     "Hoe heb je dat aangepakt?",
+     "Paul: ‘Gewoon gebeld. Ik zei dat ik weg wilde en toen kon het opeens ook voor € 47.’ Karin: ‘Hij was een kwartier bezig, waarvan tien minuten in de wacht. Dat is € 216 per jaar.’"
+    ],
+    [
+     "Hebben jullie nog meer gedaan?",
+     "Karin: ‘Twee streamingdiensten eruit. En we zetten nu € 75 per maand weg voor als er iets stukgaat. Dat hadden we twintig jaar eerder moeten doen.’"
+    ]
+   ],
+   "les": "Is je eerste contractperiode voorbij? Dan kun je internet en mobiel elke maand opzeggen. Vraag ook je eigen aanbieder om een lagere prijs.",
+   "link": [
+    "/internet-en-mobiel-besparen/",
+    "Zo pak je internet en mobiel aan"
+   ],
+   "reken": {},
+   "vast": {
+    "€ 300": "verzonnen",
+    "€ 216": "verzonnen",
+    "€ 65": "verzonnen",
+    "€ 47": "verzonnen",
+    "€ 75": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
+  {
+   "id": "youssef",
+   "datum": "2027-01-01",
+   "onderwerp": "eigen risico in januari",
+   "waarom": "Op 1 januari begint het eigen risico opnieuw.",
+   "foto": "zorgverzekering-avond",
+   "kop": "‘Ik wist niet dat je het gespreid mag betalen’",
+   "onder": "Youssef (31) was op één dag € 380 kwijt aan een scan van zijn knie",
+   "maand": {
+    "naam": "Youssef",
+    "in": [
+     [
+      "Loon",
+      2330
+     ],
+     [
+      "Zorgtoeslag en huurtoeslag",
+      "nu.maand"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      680
+     ],
+     [
+      "Auto",
+      390
+     ],
+     [
+      "Uitjes, kleding, sportschool",
+      340
+     ],
+     [
+      "Boodschappen",
+      330
+     ],
+     [
+      "Zorgverzekering",
+      162
+     ],
+     [
+      "Energie en water",
+      130
+     ],
+     [
+      "Geld naar familie",
+      100
+     ],
+     [
+      "Verzekeringen en gemeente",
+      70
+     ],
+     [
+      "Internet en telefoon",
+      55
+     ],
+     [
+      "Potje eigen risico",
+      35
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Wat was er met je knie?",
+     "‘Ik stapte op mijn werk van een trap en het schoot erin. De huisarts stuurde me door voor een scan. Ik dacht: daar ben ik voor verzekerd. Maar in januari begint je eigen risico weer bij nul. Dus ik kreeg een rekening van € 380.’"
+    ],
+    [
+     "Had je dat geld?",
+     "‘Net. Ik had € 500 gespaard. Ik hou niet van openstaande rekeningen, dus ik heb het meteen overgemaakt. De week erna ging de koppeling van mijn auto stuk.’"
+    ],
+    [
+     "En toen?",
+     "‘Toen moest ik bij mijn vader aankloppen. Op mijn leeftijd, dat is niet leuk. Een collega vroeg waarom ik het niet gespreid had betaald. Dat bleek bij mijn verzekeraar gewoon te kunnen. Had ik het maar gevraagd.’"
+    ],
+    [
+     "Hoe doe je het nu?",
+     "‘Ik zet elke maand € 35 apart. Dan heb ik aan het eind van het jaar mijn eigen risico bij elkaar. Heb ik het niet nodig, dan ga ik er lekker van uit eten.’"
+    ]
+   ],
+   "les": "De eerste € 400 aan zorg betaal je in 2027 zelf. De huisarts telt daarvoor niet mee, een scan wel. Je kunt het bij je verzekeraar meestal in termijnen betalen. Vraag ernaar voordat je de rekening betaalt.",
+   "link": [
+    "/eigen-risico-berekenen/",
+    "Zie wat jij aan eigen risico betaalt"
+   ],
+   "reken": {
+    "nu": {
+     "inkomen": 36000,
+     "huurt": true,
+     "kaleHuur": 680,
+     "leeftijd": 31
+    }
+   },
+   "vast": {
+    "€ 380": "verzonnen",
+    "€ 400": "/eigen-risico-berekenen/",
+    "€ 500": "verzonnen",
+    "€ 35": "verzonnen"
+   },
+   "vorm": "gesprek"
+  },
   {
    "id": "greet-en-henk",
    "datum": "2027-01-01",
    "onderwerp": "pensioen omhoog",
-   "waarom": "Eind december waarschuwde Dienst Toeslagen gepensioneerden met een toeslag; in januari komt de eerste hogere uitbetaling.",
+   "waarom": "Eind december waarschuwde Dienst Toeslagen gepensioneerden met een toeslag.",
    "foto": "ouderen-tafel",
-   "wie": "Greet, 71, en Henk, 73, leven van AOW en pensioen",
-   "kop": "Goed nieuws van het pensioenfonds",
+   "kop": "‘Mijn zus heeft ooit moeten terugbetalen, dus ik ben voorzichtig’",
+   "onder": "Greet (71) en Henk (73) krijgen meer pensioen, en daardoor minder toeslag",
+   "maand": {
+    "naam": "Greet en Henk",
+    "in": [
+     [
+      "AOW en pensioen",
+      2690
+     ],
+     [
+      "Zorgtoeslag en huurtoeslag",
+      "straks.maand"
+     ]
+    ],
+    "uit": [
+     [
+      "Huur",
+      700
+     ],
+     [
+      "Boodschappen",
+      560
+     ],
+     [
+      "Zorgverzekeringen",
+      324
+     ],
+     [
+      "Uitjes en kleinkinderen",
+      310
+     ],
+     [
+      "Sparen",
+      300
+     ],
+     [
+      "Auto",
+      230
+     ],
+     [
+      "Energie en water",
+      210
+     ],
+     [
+      "Verzekeringen en gemeente",
+      140
+     ],
+     [
+      "Hulp in huis",
+      120
+     ],
+     [
+      "Internet, tv en telefoon",
+      80
+     ]
+    ]
+   },
+   "gesprek": [
+    [
+     "Wat veranderde er?",
+     "Henk: ‘Er kwam een brief van het pensioenfonds. € 200 per maand erbij, bruto. Dat is jaren niet gebeurd, dus wij waren blij.’ Greet: ‘Jij was blij. Ik dacht meteen aan de toeslag.’"
+    ],
+    [
+     "Waarom dacht je daaraan?",
+     "Greet: ‘Mijn zus heeft ooit moeten terugbetalen en daar is ze twee jaar mee bezig geweest. Dat wil ik niet. Dus ik heb het nieuwe bedrag per jaar uitgerekend en ingevuld.’"
+    ],
+    [
+     "Wat gebeurde er met jullie toeslag?",
+     "Greet: ‘Die ging van {nu.maand} naar {straks.maand} per maand.’ Henk: ‘Dus je krijgt er wat bij en je levert weer wat in. Dat is jammer.’ Greet: ‘Maar als we niks hadden gezegd, hadden we volgend jaar {nu.jaar-straks.jaar} moeten terugbetalen.’"
+    ],
+    [
+     "Houden jullie er nog iets aan over?",
+     "Henk: ‘Ja, dat wel. We hebben een kleinzoon in Groningen, daar gaan we nu wat vaker heen met de trein.’"
+    ]
+   ],
+   "les": "Gaat je AOW of pensioen omhoog? Geef je nieuwe jaarinkomen in januari door. Dan wordt je toeslag meteen aangepast en krijg je later geen rekening.",
+   "link": [
+    "/hoger-inkomen-toeslag/",
+    "Reken uit wat jouw verhoging doet"
+   ],
    "reken": {
     "nu": {
      "inkomen": 32000,
@@ -28,53 +1258,9 @@
     }
    },
    "vast": {
-    "€ 200": "verzonnen",
-    "€ 2.400": "verzonnen"
+    "€ 200": "verzonnen"
    },
-   "tekst": [
-    "Henk las de brief van het pensioenfonds hardop voor, met zijn nette stem. Vanaf januari € 200 per maand erbij, voor het eerst in jaren. Greet sneed die middag de cake aan die eigenlijk voor het bezoek van zondag was.",
-    "Bij het tweede stuk zei ze: ‘Moeten we dat niet ergens doorgeven?’ Henk vond van niet. Die instanties weten toch alles al van elkaar? Greet pakte de tablet erbij. Per jaar werd het € 2.400 extra. Dienst Toeslagen rekende nog met hun oude inkomen.",
-    "Ze vulde het nieuwe bedrag in. Hun toeslag ging omlaag, van {nu.maand} naar {straks.maand} per maand. Henk keek alsof iemand een stuk van zijn cake had gepakt. ‘Nu weten we het tenminste,’ zei Greet. ‘Anders hadden we dit volgend jaar allemaal moeten terugbetalen.’"
-   ],
-   "gevolg": [
-    "Wat ze niet hoeven terug te betalen",
-    "{nu.jaar-straks.jaar}"
-   ],
-   "goed": true,
-   "les": "Gaat je AOW of pensioen omhoog? Geef je nieuwe jaarinkomen in januari door. Dan wordt je toeslag meteen aangepast en krijg je later geen rekening.",
-   "link": [
-    "/hoger-inkomen-toeslag/",
-    "Reken uit wat jouw verhoging doet"
-   ]
-  },
-  {
-   "id": "youssef",
-   "datum": "2027-01-01",
-   "onderwerp": "eigen risico",
-   "waarom": "Op 1 januari begint het eigen risico opnieuw; de eerste rekeningen komen in het voorjaar.",
-   "foto": "zorgverzekering-avond",
-   "wie": "Youssef, 31, werkt als monteur",
-   "kop": "Eén foto van zijn knie, en zijn spaargeld was weg",
-   "reken": {},
-   "vast": {
-    "€ 400": "/eigen-risico-berekenen/",
-    "€ 380": "verzonnen"
-   },
-   "tekst": [
-    "Youssef was op zijn werk van een trapje gestapt zoals hij dat elke dag doet, alleen stond er nu een emmer. De huisarts stuurde hem door voor een scan. ‘Daar ben je voor verzekerd,’ zei zijn moeder. Dat dacht hij zelf ook.",
-    "Zes weken later kwam de rekening van de verzekeraar: € 380. Zijn eigen risico was in januari weer bij nul begonnen. Hij betaalde alles in één keer, op dezelfde dag, omdat hij niet van schulden houdt. De week erna ging de koppeling van zijn auto stuk.",
-    "Een collega hoorde het aan de koffieautomaat. ‘Waarom heb je het niet gespreid betaald?’ Youssef wist niet dat dat kon. Hij heeft daarna twee weken bij die collega in de auto gezeten, en elke ochtend wist die er weer een grap over te maken."
-   ],
-   "gevolg": [
-    "Wat het kostte",
-    "al zijn spaargeld in één middag"
-   ],
-   "goed": false,
-   "les": "De eerste € 400 aan zorg betaal je in 2027 zelf. De huisarts telt daarvoor niet mee, een scan wel. Je kunt het bij je verzekeraar meestal in termijnen betalen. Vraag ernaar voordat je de rekening betaalt.",
-   "link": [
-    "/eigen-risico-berekenen/",
-    "Zie wat jij aan eigen risico betaalt"
-   ]
+   "vorm": "gesprek"
   }
  ]
 }

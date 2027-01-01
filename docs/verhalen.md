@@ -1,11 +1,12 @@
-# Korte verhalen op /verhalen/
+# Verhalen op /verhalen/
 
-Elke week komen er twee bij, in `data/verhalen.json`. De eerste tien staan in `src/site/verhalen.js`.
-De weektaak (maandag) schrijft ze. Doel: mensen herkennen hun situatie, lezen het uit en weten wat ze moeten doen.
+Elke week komen er twee bij, onderaan in `data/verhalen.json`. De weektaak (maandag) schrijft ze.
+Het voorbeeld zijn de geldrubrieken in kranten en weekbladen: een citaat als kop, namen met leeftijd, echte
+bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst of personen uit zulke artikelen overnemen.
 
 ## De grens: fictie mag, doen alsof niet
 
-- Bij elk verhaal staat het woord **Fictie** achter de naam, in de kleinste letter van de site (.8rem, goed leesbare kleur), en in de inleiding van de pagina dat de personages fictie zijn. Dat is het minimum.
+- Bij elk verhaal staat het woord **Fictie** achter de namen, in de kleinste letter van de site (.8rem, goed leesbare kleur), en in de inleiding van de pagina dat de personages fictie zijn. Dat is het minimum.
 - Nooit: 'bekend bij de redactie', 'waargebeurd', 'namen gefingeerd', of een vage melding in de voorwaarden. Belangrijke informatie
   verbergen of dubbelzinnig opschrijven is een misleidende omissie (artikel 6:193d lid 3 BW). De regels van Google voor sites met
   advertenties verbieden verbergen wat de inhoud is.
@@ -30,20 +31,32 @@ De weektaak (maandag) schrijft ze. Doel: mensen herkennen hun situatie, lezen he
 | september, oktober | plannen voor volgend jaar, zzp-schatting, energiecontract |
 | november, december | zorgverzekering, laatste kans op toeslag over vorig jaar, cadeaus en schulden |
 
-## Schrijven
+## Vorm
 
-- Drie alinea's, samen 110 tot 230 woorden, gewone taal (B1), derde persoon.
-- Begin in een moment, niet met uitleg. Eén klein detail dat blijft hangen. Mensen praten zoals ze echt praten. Lichte humor mag, zielig doen niet.
+- `kop`: een citaat tussen ‘ ’ dat iemand echt zou zeggen. Geen woordspeling.
+- `onder`: één zin met naam, leeftijd en het bedrag of de situatie. 'Nadia (36) ging een dag meer werken en moest {..} terugbetalen'.
+- `vorm`: `gesprek` (korte vraag, antwoord in de ik-vorm tussen ‘ ’, bij een stel 'Ans: ‘…’ Rob: ‘…’') of `dagboek` (dag als kop, ik-vorm zonder aanhalingstekens). Van elke twee verhalen mag er één een dagboek zijn.
+- `gesprek`: 3 tot 6 stukjes, samen 110 tot 300 woorden.
+- `maand`: het huishoudboekje. Bedragen netto per maand, passend bij loon, huur en gezin. Wat overblijft rekent de site uit en moet passen bij het verhaal.
+- `les`: wat de lezer doet, met de uiterste datum. `link`: één pagina van de site. Alleen feiten die daar al staan.
+
+## Zo klinkt het als een mens, niet als een schrijver
+
+- Schrijf op hoe iemand praat. 'Nee dus.' 'Dat vond ik verschrikkelijk.' Korte en lange antwoorden door elkaar.
+- Mensen geven niet precies antwoord, zijn het oneens, schamen zich een beetje of weten iets niet meer.
+- Laat gewone details staan: in de wacht hangen, het formulier kwijt zijn, geld lenen van je moeder.
+- Weg ermee: mooie slotzinnen bij elke alinea, beeldspraak, alles in drieën, levenslessen, iedereen die 'opgelucht ademhaalt'.
+- De uitkomst is niet altijd goed. Soms is het geld gewoon weg.
 - De persoon is nooit dom. De regels zijn ingewikkeld.
-- Geen echte bedrijven, merken, gemeenten of bekende mensen. Wissel leeftijd, werk, achtergrond en gezin af.
-- Daarna: `gevolg` (wat het kostte of opleverde), `les` (wat je doet, met de uiterste datum), `link` (één pagina van de site).
-- `les` en regels alleen met feiten die al op de gelinkte pagina staan.
+- Geen echte bedrijven, merken of bekende mensen. Wissel leeftijd, werk, achtergrond, streek en gezin af.
+- Lees het hardop. Zou je oom dit zo zeggen? Anders opnieuw.
 
 ## Bedragen
 
-- Toeslag: `{nu.maand}`, `{nu.jaar-straks.jaar}` of `{nu.jaar-straks.jaar/24}`, met de invoer onder `reken` (zelfde invoer als `allesCheck`).
-  Velden: `maand`, `jaar`, `zorg`, `zorgJaar`, `huur`.
-- Elk ander bedrag met een € staat onder `vast`: `"verzonnen"` (een rekening in het verhaal) of de pagina waar het staat.
+- Toeslag: `{nu.maand}`, `{nu.jaar-straks.jaar}` of `{nu.jaar-straks.jaar/24}`, met de invoer onder `reken` (zelfde invoer als `allesCheck`;
+  `vorigJaar: true` voor vorig jaar, `zzp: true` voor `zzpCheck`). Velden: `maand`, `jaar`, `zorg`, `zorgJaar`, `huur`, `kinderbijslag`, bij zzp `inkomen`, `verschil`, `maand`.
+  In `maand.in` en `maand.uit` staat zo'n som zonder accolades.
+- Elk ander bedrag met een € staat onder `vast`: `"verzonnen"` (hoort bij de persoon) of de pagina waar het staat (een regel).
 
 ## Controle
 
