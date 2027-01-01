@@ -208,3 +208,30 @@ test('luisteren naar de uitleg: alleen als alle zinnen zijn ingesproken; nog een
     await ctx.close();
   }
 });
+
+test('voorbeeld: in één tik een uitleg van een verzonnen brief, die nergens in meetelt', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage();
+  const fouten = []; p.on('pageerror', (e) => fouten.push(e.message));
+  await p.addInitScript(() => { window.geteld = []; window.goatcounter = { count: (x) => window.geteld.push(x.path) }; });
+  await p.goto(`${s.basis}/brief-uitleggen/`);
+  await p.click('[data-bu-voorbeeld]');
+  await p.waitForSelector('.is-voorbeeld');
+  assert.match(await p.innerText('.bu-uitkomst'), /Dit is een voorbeeld met een verzonnen brief[\s\S]*Definitieve berekening/);
+  assert.equal(await p.locator('[data-bu-print], [data-bu-buddy], [data-bu-ics]').filter({ visible: true }).count(), 0, 'niets om te bewaren of af te drukken');
+  await p.evaluate(() => document.querySelector('[data-bu-vervolg] a[href^="/brief-maken/"]')?.addEventListener('click', (e) => e.preventDefault()));
+  const naar = p.locator('[data-bu-vervolg] a[href^="/brief-maken/"]').first();
+  if (await naar.count()) await naar.click();
+  assert.equal(await p.evaluate(() => sessionStorage.getItem('tb-brief')), null, 'verzonnen gegevens gaan niet mee naar je eigen brief');
+  await p.click('[data-bu-eigen]');
+  assert.deepEqual(await p.evaluate(() => [document.querySelector('#bu-tekst').value, !!document.querySelector('.bu-uitkomst')]), ['', false]);
+  // Daarna telt een echte brief gewoon
+  await p.fill('#bu-tekst', 'CJIB\nDatum 1 december 2026\nVerkeersboete\nU moet € 109,00 betalen vóór 26 januari 2027.\nCJIB-nummer 1234 5678 9012 3456');
+  await p.click('.bu-app button[type=submit]');
+  await p.waitForSelector('.bu-uitkomst:not(.is-voorbeeld)');
+  const paden = (await p.evaluate(() => window.geteld)).filter((x) => x.startsWith('briefbuddy-'));
+  assert.equal(paden.filter((x) => x === 'briefbuddy-stap-voorbeeld').length, 1);
+  assert.equal(paden.filter((x) => /^briefbuddy-(?!stap-)/.test(x)).length, 1, `alleen de echte brief telt: ${paden}`);
+  assert.deepEqual(fouten, []);
+  await ctx.close();
+});

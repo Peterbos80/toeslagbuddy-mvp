@@ -195,6 +195,15 @@ jobs:
           MAIL_ADRES: ${{ secrets.MAIL_ADRES }}
           MAIL_WACHTWOORD: ${{ secrets.MAIL_WACHTWOORD }}
         run: node agents/post.js
+      # Elke ochtend het verslag aan de eigenaar. Was het er vandaag al, dan gebeurt er niets
+      - name: Dagverslag
+        if: always() && github.event_name == 'schedule'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node agents/verslag.js
       # Is de code van de agents veranderd, dan krijgt Supabase vanzelf de nieuwe versie
       - name: Loopt de versie in Supabase achter?
         id: versie

@@ -25,6 +25,18 @@ export function bronVan({ verwijzer = '', zoek = '', host = '', soort = 'navigat
 /** Een robot die zich bekendmaakt (zoekmachines, AI, voorvertoningen, snelheidstests) of een testbrowser. Cubot is een telefoonmerk. */
 export const isRobot = (n) => !!n.webdriver || /bot\b|bot[/;_-]|crawl|spider|slurp|headless|lighthouse|pagespeed|google-inspectiontool|googleother|mediapartners|externalhit|externalagent|bingpreview|prerender|phantomjs|puppeteer|playwright|pingdom|uptime|gptbot|chatgpt-user|claude-user|perplexity-user/i.test(String(n.userAgent || '').replace(/cubot/gi, ''));
 
+// Wie niet wil meetellen (of de eigenaar zelf), zet dat op zijn eigen apparaat aan: /privacy/#niet-meetellen.
+// Een IP-adres is daarvoor onbruikbaar: dat slaan we niet op, en op een telefoon wisselt het steeds.
+const UIT = 'tb-niet-meetellen';
+export const teltNiet = (w = window) => { try { return w.localStorage.getItem(UIT) === 'ja'; } catch { return false; } };
+export function zetMeetellen(aan, w = window) {
+  try {
+    // skipgc is de naam die de statistiekdienst GoatCounter zelf gebruikt voor 'dit apparaat niet'
+    for (const [k, v] of [[UIT, 'ja'], ['skipgc', 't']]) if (aan) w.localStorage.removeItem(k); else w.localStorage.setItem(k, v);
+    return true;
+  } catch { return false; }
+}
+
 export const schoonPad = (pad) => (String(pad).toLowerCase().replace(/index\.html$/, '').match(/^\/[a-z0-9/-]{0,90}$/) || [null])[0];
 
 /** Luister mee met de bestaande tellingen, ook als de statistiekdienst (nog) niet geladen is. */
@@ -57,8 +69,8 @@ export function officieelNaar(href) {
   return o ? `naar-${o[0]}` : null;
 }
 
-// Vijf signalen om de site te verbeteren, elk hoogstens één keer per pagina: een rekenhulp
-// begonnen, naar de officiële instantie, echt gelezen, laadsnelheid (LCP) en een fout in onze eigen code.
+// Zes signalen om de site te verbeteren, elk hoogstens één keer per pagina: een rekenhulp
+// begonnen, naar de officiële instantie, echt gelezen, een partnerlink in beeld, laadsnelheid (LCP) en een fout in onze eigen code.
 function extra(w, meld) {
   const d = w.document, gemeld = new Set();
   const een = (naam) => { if (!gemeld.has(naam)) { gemeld.add(naam); meld(naam); } };
@@ -72,7 +84,10 @@ function extra(w, meld) {
   w.addEventListener('scroll', () => { diep ||= w.scrollY + w.innerHeight > d.documentElement.scrollHeight / 2; }, { passive: true });
   const klok = w.setInterval(() => {
     if (d.visibilityState !== 'visible') return;
-    if (++tijd >= 30 && diep) { een('gelezen'); w.clearInterval(klok); }
+    if (++tijd >= 30 && diep) een('gelezen');
+    // Zag iemand de partnerlink wel? Anders zegt 'niemand klikt' niets. Ook als hij pas na een berekening verschijnt
+    for (const p of gemeld.has('partnerplek-gezien') ? [] : d.querySelectorAll('[data-partner]')) { const r = p.getBoundingClientRect(); if (r.height && r.top < w.innerHeight * 0.8 && r.bottom > 0) een('partnerplek-gezien'); }
+    if (tijd > 900 || (gemeld.has('gelezen') && gemeld.has('partnerplek-gezien'))) w.clearInterval(klok);
   }, 1000);
   let lcp = 0;
   try { new w.PerformanceObserver((l) => { for (const x of l.getEntries()) lcp = x.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch { /* oude browser */ }
@@ -82,7 +97,7 @@ function extra(w, meld) {
 export function startTeller({ url, sleutel }, w = window) {
   const pagina = schoonPad(w.location.pathname);
   // Robots en testen niet meetellen; /beheer/ is geen bezoek
-  if (!url || !sleutel || !pagina || isRobot(w.navigator) || pagina.startsWith('/beheer/')) return;
+  if (!url || !sleutel || !pagina || isRobot(w.navigator) || pagina.startsWith('/beheer/') || teltNiet(w) || w.location.hash === '#niet-meetellen') return;
   const stuur = (d) => {
     try {
       w.fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/tel_bezoek`, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: sleutel, 'Content-Type': 'application/json' }, body: JSON.stringify({ d }) }).catch(() => {});

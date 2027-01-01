@@ -18,12 +18,20 @@ import { mailfouten, NEPMAIL, pauze } from './veiligemail.js';
 const lees = (pad) => JSON.parse(readFileSync(new URL(`../${pad}`, import.meta.url), 'utf8'));
 export const MEDIA = lees('data/agents/media.json');
 const FEITEN = lees('data/gemeente-feiten.json');
-/** Op werkdagen tussen 8 en 17 uur Nederlandse tijd: dan zit er iemand op de redactie. */
-export function kantoortijd(nu) {
-  const d = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', weekday: 'short', hour: '2-digit', hour12: false, day: '2-digit', month: '2-digit' }).formatToParts(nu).map((x) => [x.type, x.value]));
-  const uur = Number(d.hour);
-  return !['Sat', 'Sun'].includes(d.weekday) && uur >= 8 && uur < 17 && !['01-01', '25-12', '26-12', '27-04'].includes(`${d.day}-${d.month}`);
+/** Elke dag tussen 8 en 17 uur Nederlandse tijd (wens van de eigenaar: ook in het weekend). */
+export function overdag(nu) {
+  const uur = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', hour12: false }).format(nu));
+  return uur >= 8 && uur < 17;
 }
+
+/** Hoeveel nieuwe berichten in deze ronde? Is het aanbod klein, dan precies het doel per dag: zo is er langer elke dag iets te versturen. */
+export const ronde = ({ aanbod, vandaag, doel }) => (aanbod < doel * 30 ? Math.max(0, doel - vandaag) : 15);
+/** Hoeveel redacties kunnen nu een bericht krijgen, en hoeveel gingen er vandaag al uit? */
+export const AANBOD = `select (select count(*)::int from agents.contacten c where c.status in ('klaar', 'benaderd', 'antwoord') and c.adres is not null and c.gezien > now() - interval '60 days'
+    and not exists (select 1 from agents.post o where o.contact = c.id and o.richting = 'uit' and o.klasse = 'nieuws')) as aanbod,
+  (select count(*)::int from agents.post where richting = 'uit' and klasse = 'nieuws' and status <> 'mislukt' and (op at time zone 'Europe/Amsterdam')::date = (now() at time zone 'Europe/Amsterdam')::date) as vandaag`;
+/** Raakt het aanbod op, dan krijgt de werksessie één opdracht per maand om nieuwe te vinden. */
+export const aanvulTaak = ({ aanbod, doel, nu }) => (aanbod >= doel * 7 ? [] : [{ sleutel: `mailaanbod:${nu.toISOString().slice(0, 7)}`, soort: 'verkoop.aanbod', agent: 'verkoop', uitvoerder: 'claude', prioriteit: 9, invoer: { titel: 'Vind meer redacties en organisaties die zelf om nieuws vragen, en maak een nieuw persthema', reden: 'er zijn te weinig adressen met een uitnodiging voor het doel per dag', openbaar: 'nieuwe openbare bronnen met redacties toevoegen in agents/media.js en een tweede onderwerp met echte cijfers in agents/nieuwsbericht.js; nooit een adres zonder uitnodiging' } }]);
 
 /** Zou dit bewijs vandaag nog steeds dit adres opleveren? */
 export const bewijsKlopt = (c) => leesRedactie(c.bewijs || '', c.bewijs_url || 'https://x.invalid')?.adres === c.adres;
@@ -224,8 +232,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       await zoeken({ opslag, haal, max: 60 });
       if (new Date().getUTCDate() === 1) await opruimen(await client()).catch(() => {});
       const plan = lees('data/agents/post.json');
-      const mag = plan.versturen === true && new Date().toISOString().slice(0, 10) >= (plan.vanaf || '') && kantoortijd(new Date());
-      const r = mag ? await versturen({ opslag, post, van: g.adres, lijst: await alleBerichten(opslag), max: 15 }) : { goed: 0, tegen: 0, fout: null };
+      const mag = plan.versturen === true && new Date().toISOString().slice(0, 10) >= (plan.vanaf || '') && overdag(new Date());
+      const doel = plan.doel_per_dag || 5, [stand] = await opslag.sql(AANBOD);
+      await opslag.taken(aanvulTaak({ aanbod: stand.aanbod, doel, nu: new Date() }));
+      const r = mag ? await versturen({ opslag, post, van: g.adres, lijst: await alleBerichten(opslag), max: ronde({ ...stand, doel }) }) : { goed: 0, tegen: 0, fout: null };
       if (r.tegen) console.log('✗ Post: de phishingtoets hield een bericht tegen');
       await opslag.log('verkoop', `Post: ${r.goed} nieuwsberichten verstuurd, ${open} antwoorden wachten op de werksessie.${r.fout ? ' Versturen lukte even niet.' : ''}`, { niveau: r.fout ? 'let-op' : 'info' });
       console.log(`✓ Post: gelezen${mag ? ' en verstuurd wat mocht' : ', er gaat nu niets uit'}`);

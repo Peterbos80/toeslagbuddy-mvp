@@ -520,6 +520,8 @@ ${betaaldataBlok({ taal: 'en' })}
     description: 'Privacy at ToeslagBuddy: calculations stay on your device and there are no tracking cookies. Which data we do process, why, for how long, and your rights.',
     h1: 'Privacy statement',
     intro: 'What you enter in the calculators stays on your own device. Below you can read exactly which data we do process, why and for how long.',
+    script: ['meetellen.js'],
+    leesbaarZonderJs: true,
     body: privacyBodyEn,
   },
   {

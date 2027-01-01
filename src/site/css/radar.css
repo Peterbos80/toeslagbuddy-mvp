@@ -1,6 +1,6 @@
 /* ToeslagenRadar en het overzicht van de vier checks. Alleen geladen op de pagina's die het gebruiken (page.css). */
 .rd { margin: 0 0 40px; }
-.rd, .rd-vak, [data-radar-uit] { scroll-margin-top: calc(var(--kop-hoogte) + 66px); }
+.rd, .rd-vak, .rd-eerst, [data-radar-uit] { scroll-margin-top: calc(var(--kop-hoogte) + 66px); }
 .rd-mits { font-size: 1rem; color: var(--zacht); }
 .rd-vak { display: grid; border: 1px solid var(--lijn); border-radius: var(--radius-l); background: var(--vlak); box-shadow: var(--schaduw-hoog); overflow: hidden; }
 .rd-vak[hidden] { display: none; }

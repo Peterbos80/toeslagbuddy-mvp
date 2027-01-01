@@ -4,6 +4,7 @@
 // scherm is alleen gemak, geen beveiliging.
 // Alles uit de database komt van gebruikers en wordt daarom alleen als tekst
 // getoond (textContent via dom.js), nooit als HTML (spec §9 B4).
+import { zetMeetellen } from './teller.js';
 import { CONFIG } from './config.js';
 import { supabaseAdapter, heeftServer, foutTekst } from './pro-server.js';
 import { demoAdapter } from './pro-demo.js';
@@ -107,6 +108,7 @@ formulier('form[data-beheer-mfa]', mfa);
 async function dashboard() {
   try {
     const stat = await adapter.rpc('beheer_statistieken');
+    zetMeetellen(false); // de eigenaar is geen bezoeker: dit apparaat telt vanaf nu niet meer mee
     const [orgs, berichten, beoordelingen, agents, controle, post, standaard] = await Promise.all([adapter.rpc('beheer_organisaties'), adapter.rpc('beheer_berichten'), adapter.rpc('beheer_beoordelingen'), adapter.rpc('beheer_agents').catch(() => null), adapter.rpc('beheer_controle').catch(() => null), adapter.rpc('beheer_post').catch(() => null), adapter.rpc('beheer_overeenkomst_tekst').catch(() => false)]);
     $('[data-beheer-wie]').textContent = email;
     renderPost(post);

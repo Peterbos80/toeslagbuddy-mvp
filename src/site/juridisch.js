@@ -102,7 +102,7 @@ function privacyBody({ config }) {
     ...(config.pro.supabaseUrl
       ? [[
         'Eigen bezoekersteller',
-        'Alleen aantallen per dag: bekeken pagina, van welke website je komt (alleen het domein), telefoon of computer, of een rekenhulp is gestart en afgerond, of de pagina is gelezen, hoe snel hij laadde, foutmeldingen, kliks op partnerlinks en kliks naar een officiële instantie (alleen de naam, zoals Dienst Toeslagen). Bij Mijn Buddy en de ToeslagenRadar: dat je begon, iets afvinkte of in je agenda zette, en dat er al een lijst op je apparaat stond. Bij een formulier: alleen welk soort je verstuurde. Op de pagina waar je binnenkomt tellen we ook per website van herkomst hoe vaak een rekenhulp wordt gestart of afgerond, of de ToeslagenRadar een nieuwe kans laat zien en of een partnerlink wordt aangeklikt. Nooit wat je invult en nooit welke kans. Geen cookies en geen herkenning van personen',
+        'Alleen aantallen per dag: bekeken pagina, van welke website je komt (alleen het domein), telefoon of computer, of een rekenhulp is gestart en afgerond, of de pagina is gelezen, hoe snel hij laadde, foutmeldingen, of een partnerlink in beeld kwam, kliks op partnerlinks en kliks naar een officiële instantie (alleen de naam, zoals Dienst Toeslagen). Bij Mijn Buddy en de ToeslagenRadar: dat je begon, iets afvinkte of in je agenda zette, en dat er al een lijst op je apparaat stond. Bij een formulier: alleen welk soort je verstuurde. Op de pagina waar je binnenkomt tellen we ook per website van herkomst hoe vaak een rekenhulp wordt gestart of afgerond, of de ToeslagenRadar een nieuwe kans laat zien en of een partnerlink wordt aangeklikt. Nooit wat je invult en nooit welke kans. Geen cookies en geen herkenning van personen. Wil je niet meetellen, dan zet je dat onder ‘Niet meetellen’ uit',
         'Zien wat bezoekers helpt en de site verbeteren. Grondslag: gerechtvaardigd belang (f)',
         'Supabase (Frankfurt). Je IP-adres is technisch nodig voor de verbinding; wij slaan het niet op bij de aantallen. Op de pagina voor hulpverleners tellen we alleen het bezoek, dat iemand de controle of het voorbeeld gebruikt, de actielijst downloadt, een gedeelde link opent of het bericht voor een cliënt kopieert, en of er een formulier is verstuurd. Nooit hoeveel cliënten en nooit iets uit een lijst. Niet op de beheerpagina',
         'Aantallen: 400 dagen',
@@ -193,7 +193,12 @@ ${tabel(['Onderdeel', 'Welke gegevens', 'Waarom (doel en grondslag)', 'Wie helpt
 <li><strong>BriefBuddy:</strong> de datum, het kenmerk en het bedrag uit je brief, zodat je ze niet opnieuw hoeft in te vullen. Dit verdwijnt als je het tabblad sluit.</li>
 <li><strong>Checklist na een overlijden:</strong> welke stappen je hebt afgevinkt.</li>
 <li><strong>Groter lezen:</strong> of je de grotere letters hebt aangezet.</li>
+<li><strong>Niet meetellen:</strong> dat je niet meegeteld wilt worden, alleen als je dat hieronder kiest.</li>
 </ul>
+
+<h2>Niet meetellen</h2>
+<p>We tellen alleen aantallen en herkennen niemand. Wil je daar niet in staan? Zet het tellen dan uit op dit apparaat. Je browser onthoudt alleen die keuze. Wis je de gegevens van je browser, dan kies je opnieuw.</p>
+<div data-meetellen hidden><p role="status"></p><p><button type="button" class="knop-licht">Tel dit apparaat niet mee</button></p></div>
 
 <h2>Voorlezen en video’s</h2>
 <p>De voorleesknop gebruikt alleen een stem die op je eigen apparaat draait en die natuurlijk klinkt. Is die er niet, dan zie je de knop niet. De persoonlijke uitleg bij je uitkomst is tekst, zonder stem. Zo gaat er geen tekst met jouw bedragen naar een spraakdienst. De AI-video’s zijn vooraf gemaakt met HeyGen. Jouw gegevens gaan niet naar HeyGen: je persoonlijke bedragen staan alleen in de ondertiteling op je eigen apparaat.</p>

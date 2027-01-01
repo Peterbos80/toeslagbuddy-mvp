@@ -100,7 +100,7 @@ export const radarPaginas = [
     title: `Waar heb ik recht op? Doe de ToeslagenRadar ${J}`,
     description: `In zes korte stappen zie je welke toeslagen en regelingen bij je passen in ${J}: met bedragen, papieren en uitleg. Gratis, zonder account of DigiD.`,
     h1: 'Waar heb jij recht op?',
-    intro: `Zes korte stappen. Dan zie je welke toeslagen en regelingen mogelijk bij je passen, hoeveel het ongeveer is en waar je ze aanvraagt.`,
+    intro: 'Zes korte stappen. Je ziet meteen waar je misschien recht op hebt, en ongeveer hoeveel.',
     script: ['radar-app.js'],
     css: ['radar', 'samen'],
     zonderZij: true,

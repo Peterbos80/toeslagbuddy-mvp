@@ -1,5 +1,7 @@
 {
   "versturen": true,
-  "vanaf": "2027-01-04",
-  "uitleg": "Staat dit op true, dan stuurt agents/post.js vanaf de datum bij 'vanaf' op werkdagen nieuwsberichten aan redacties die daar zelf om vragen. Voorbeelden en adressen nagekeken op 30 december 2026. Grenzen staan in de database (supabase/migrations/20270102_post.sql). Stoppen kan met de noodstop in /beheer/."
+  "vanaf": "2027-01-02",
+  "doel_per_dag": 5,
+  "doel_tot": "2028-12-31",
+  "uitleg": "Staat dit op true, dan stuurt agents/post.js vanaf de datum bij 'vanaf' elke dag nieuwsberichten aan redacties die daar zelf om vragen. Doel van de eigenaar (1 januari 2027): minstens 'doel_per_dag' per dag tot en met 'doel_tot'. Zijn er te weinig adressen met een uitnodiging, dan gaan er minder uit; een adres zonder uitnodiging krijgt nooit iets. Voorbeelden en adressen nagekeken op 30 december 2026. Grenzen staan in de database (supabase/migrations/20270102_post.sql). Stoppen kan met de noodstop in /beheer/."
 }

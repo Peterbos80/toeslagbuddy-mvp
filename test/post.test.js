@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { berichten, hoortBij, kantoortijd, MEDIA, openAntwoord } from '../agents/post.js';
+import { aanvulTaak, berichten, hoortBij, overdag, ronde, MEDIA, openAntwoord } from '../agents/post.js';
 import { VOET } from '../agents/nieuwsbericht.js';
 import { metSlot, nieuwDeel, reactie, soortVan } from '../agents/antwoord.js';
 import { leesRedactie, zoekRedactie } from '../agents/uitnodiging.js';
@@ -98,8 +98,13 @@ test('uitnodiging: alleen een redactieadres waar letterlijk om nieuws wordt gevr
   assert.equal((await zoekRedactie('https://www.krant.nl/', async (url) => ({ status: 200, tekst: /robots/.test(url) ? 'User-agent: *\nDisallow: /' : goed[0][0], url }))).stand, 'robots');
 });
 
-test('kantoortijd: nooit in het weekend, de nacht of op een feestdag', () => {
-  for (const [t, v] of [['2026-12-30T10:00:00Z', true], ['2026-12-30T06:30:00Z', false], ['2026-12-30T16:30:00Z', false], ['2027-01-02T10:00:00Z', false], ['2027-01-01T10:00:00Z', false], ['2027-01-04T07:10:00Z', true]]) assert.equal(kantoortijd(new Date(t)), v, t);
+test('elke dag overdag versturen, en zuinig zolang er weinig adressen zijn', () => {
+  for (const [t, v] of [['2026-12-30T10:00:00Z', true], ['2026-12-30T06:30:00Z', false], ['2026-12-30T16:30:00Z', false], ['2027-01-02T10:00:00Z', true], ['2027-07-04T06:10:00Z', true]]) assert.equal(overdag(new Date(t)), v, t);
+  assert.deepEqual([ronde({ aanbod: 10, vandaag: 0, doel: 5 }), ronde({ aanbod: 10, vandaag: 3, doel: 5 }), ronde({ aanbod: 10, vandaag: 9, doel: 5 }), ronde({ aanbod: 400, vandaag: 9, doel: 5 })], [5, 2, 0, 15]);
+  assert.equal(aanvulTaak({ aanbod: 35, doel: 5, nu: new Date('2027-01-02') }).length, 0);
+  const [t] = aanvulTaak({ aanbod: 4, doel: 5, nu: new Date('2027-01-02') });
+  assert.equal(t.sleutel, 'mailaanbod:2027-01');
+  assert.doesNotMatch(t.invoer.openbaar, /\d/, 'geen aantallen op het openbare bord');
 });
 
 test('antwoord van de werksessie gaat versleuteld heen, en het log verklapt niets', () => {
