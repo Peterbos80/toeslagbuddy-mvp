@@ -46,5 +46,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const uit = execFileSync('gh', ['api', pad, ...(invoer ? ['-X', 'POST', '--input', '-'] : [])], { input: invoer ? JSON.stringify(invoer) : undefined, encoding: 'utf8', maxBuffer: 5e7, stdio: ['pipe', 'pipe', 'inherit'] });
     return tekst ? uit : uit.trim() ? JSON.parse(uit) : null;
   };
-  console.log(JSON.stringify(await haalOp({ gh, wat: ['bedrijf', 'uitnodigingen'].includes(process.argv[2]) ? process.argv[2] : '', tak: process.env.TAK || TAK }), null, 1));
+  console.log(JSON.stringify(await haalOp({ gh, wat: ['bedrijf', 'uitnodigingen', 'gedrag'].includes(process.argv[2]) ? process.argv[2] : '', tak: process.env.TAK || TAK }), null, 1));
 }

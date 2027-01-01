@@ -7,7 +7,7 @@ import { opnamesVoor, speelKnop } from './stem.js';
 import { ics, googleAgendaUrl, datumTekst } from './buddy.js';
 import { euro } from './toeslagen.js';
 import { beoordeelBlok } from './beoordelen.js';
-import { stapVoor } from './briefbuddy.js';
+import { stapVoor, voorbeeldBrief } from './briefbuddy.js';
 import { bladHtml, drukBladAf } from './brief-blad.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -32,7 +32,9 @@ function download(naam, inhoud, type) {
 }
 
 let laatste = null;
+let voorbeeldTekst = null;
 let stap = null;
+let voorbeeld = false; // de verzonnen brief, om te laten zien hoe het werkt
 let vanFoto = false; // tekst uit een foto: vraag om datum en bedragen te vergelijken
 const doel = () => app.querySelector('input[name="doel"]:checked')?.value || 'begrijpen';
 // Welke keuze op /brief-maken/ hoort bij een link?
@@ -97,7 +99,8 @@ function uitkomst(r) {
   for (const k of r.kenmerken) feiten.push([k.soort[0].toUpperCase() + k.soort.slice(1), k.waarde]);
   const termijnen = r.termijnen.map((t) => `<div class="bh-datum${t.dagenOver <= 3 ? ' dringend' : ''}"><p>${esc(t.label)} <strong>${datumTekst(t.datum)}</strong>. ${wanneer(t.dagenOver)}</p>
 ${t.dagenOver >= 0 ? `<p class="mb-knoppen"><a class="knop-licht" href="${esc(googleAgendaUrl(moment(r, t), location.origin))}" target="_blank" rel="noopener">In Google Agenda<span class="skip"> (opent nieuw venster)</span></a> <button type="button" class="knop-licht" data-bu-ics="${esc(t.datum)}">Agenda-bestand (.ics)</button> <button type="button" class="knop-licht" data-bu-buddy="${esc(t.datum)}">Zet in Mijn Buddy</button></p>` : ''}</div>`).join('');
-  return `<div class="bu-uitkomst${r.soort?.spoed ? ' spoed' : ''}">
+  return `<div class="bu-uitkomst${r.soort?.spoed ? ' spoed' : ''}${voorbeeld ? ' is-voorbeeld' : ''}">
+${voorbeeld ? '<p class="bu-dit-is"><strong>Dit is een voorbeeld met een verzonnen brief.</strong> Zo ziet de uitleg van jouw brief er ook uit. <button type="button" class="link-knop" data-bu-eigen>Nu mijn eigen brief</button></p>' : ''}
 <h2 tabindex="-1" data-bu-kop>${titel}</h2>
 ${twijfelHtml(r)}
 ${twijfel}
@@ -140,7 +143,7 @@ if (app) {
     zetDoelVak(null);
     uit.innerHTML = uitkomst(laatste);
     // Pas laden als er een uitleg is: wie de pagina opent, hoeft hier niet op te wachten
-    import('./meekijken.js').then(({ meekijkBlok }) => { const v = uit.querySelector('[data-bu-meekijk]'); if (v) v.innerHTML = meekijkBlok(); }).catch(() => {});
+    if (!voorbeeld) import('./meekijken.js').then(({ meekijkBlok }) => { const v = uit.querySelector('[data-bu-meekijk]'); if (v) v.innerHTML = meekijkBlok(); }).catch(() => {});
     zetDoelVak(uit.querySelector('[data-bu-keuze]'));
     const knop = uit.querySelector('[data-bu-luister]');
     if (knop) opnamesVoor(voorleesZinnen(laatste.soort)).then((urls) => { if (urls && knop.isConnected) stil = speelKnop(knop, urls, () => tel('briefbuddy-stap-beluisterd')); });
@@ -154,14 +157,15 @@ if (app) {
   };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    voorbeeld = vak.value === voorbeeldTekst;
     laatste = leesBrief(vak.value);
     toon();
     const goed = !laatste.leeg && !geenBrief(laatste);
     foutBijVak(!goed);
     (uit.querySelector('[data-bu-kop]') || vak).focus();
-    const beoordeel = goed && beoordeelBlok('brief-uitleggen');
+    const beoordeel = goed && !voorbeeld && beoordeelBlok('brief-uitleggen');
     if (beoordeel) uit.after(beoordeel);
-    if (goed) tel(`briefbuddy-${laatste.afzender?.id || 'onbekend'}-${laatste.soort?.id || 'onbekend'}`);
+    if (goed && !voorbeeld) tel(`briefbuddy-${laatste.afzender?.id || 'onbekend'}-${laatste.soort?.id || 'onbekend'}`);
   });
   // Wat wil je? De keuze bepaalt de stap bovenaan; zonder brief kun je meteen door naar je antwoord
   const direct = app.querySelector('[data-bu-direct]');
@@ -207,6 +211,14 @@ if (app) {
       fotoVak.querySelectorAll('input').forEach((i) => { i.disabled = false; i.value = ''; });
     });
   }
+  // Geen brief bij de hand? Eén tik laat zien wat je krijgt
+  app.querySelector('[data-bu-voorbeeld]')?.addEventListener('click', () => {
+    tel('briefbuddy-stap-voorbeeld');
+    vanFoto = false;
+    vak.value = voorbeeldTekst = voorbeeldBrief();
+    form.requestSubmit();
+  });
+  uit.addEventListener('click', (e) => { if (e.target.closest('[data-bu-eigen]')) { app.querySelector('[data-bu-wis]').click(); app.scrollIntoView({ block: 'start' }); } });
   let begonnen = false;
   vak.addEventListener('input', () => { vanFoto = false; if (!begonnen) { begonnen = true; tel('briefbuddy-stap-begonnen'); } });
   app.querySelector('[data-bu-wis]')?.addEventListener('click', () => {
@@ -222,6 +234,7 @@ if (app) {
   uit.addEventListener('click', (e) => {
     if (e.target.closest('a[href^="https://"]')) tel('briefbuddy-stap-officieel');
     if (!laatste || !e.target.closest('a[href^="/brief-maken/"]')) return;
+    if (voorbeeld) return; // verzonnen gegevens horen niet in je eigen brief
     tel('briefbuddy-stap-naar-antwoord');
     const teBetalen = laatste.bedragen.find((b) => b.label === 'te betalen') || laatste.bedragen[0];
     try {

@@ -260,7 +260,7 @@ ${welkom ? `<div class="rd-welkom"><p>${welkom.nu ? '<strong>Je uitslag is bijge
 <p><strong>Dit is een indicatie, geen toezegging.</strong> De instantie die het geld uitkeert, beslist.</p>
 ${u.opvang ? `<p>Daarnaast ongeveer ${eur(u.opvang.perMaand)} per maand kinderopvangtoeslag. Dat geld is voor je opvangkosten.</p>` : ''}
 <p class="rd-tel">${Object.keys(ZEKERHEID).map((z) => [z, erbij.filter((x) => x.zeker === z).length]).filter(([, c]) => c).map(([z, c]) => `<span>${merk(z)} ${c}</span>`).join('')}</p>
-<p class="rd-acties">${bewaard ? '' : '<button type="button" class="knop" data-bewaar-boven>Bewaar mijn overzicht</button> '}<button type="button" class="knop-licht" data-wijzig>Antwoorden aanpassen</button>${bewaard ? '' : ' <button type="button" class="rd-link" data-opnieuw>Begin opnieuw</button>'}</p></div>
+<p class="rd-acties">${u.eerst.length && !gevraagd ? `<button type="button" class="knop" data-naar-eerst>Begin met ${esc(u.eerst[0].naam.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()))}</button> ` : ''}${bewaard ? '' : `<button type="button" class="${u.eerst.length && !gevraagd ? 'knop-licht' : 'knop'}" data-bewaar-boven>Bewaar mijn overzicht</button> `}<button type="button" class="knop-licht" data-wijzig>Antwoorden aanpassen</button>${bewaard ? '' : ' <button type="button" class="rd-link" data-opnieuw>Begin opnieuw</button>'}</p></div>
 <div aria-hidden="true">${$('.rd-rechts svg').outerHTML}</div></div>
 ${u.klopt.length ? `<div class="rd-welkom"><p><strong>Let op: je krijgt nu ${esc(opsom(u.klopt.map((x) => x.naam.toLowerCase())))}, maar dat past niet bij wat je invulde.</strong> ${esc([...new Set(u.klopt.map((x) => x.reden))].join(' '))} Controleer je gegevens in <a href="https://www.toeslagen.nl" rel="noopener" target="_blank">Mijn toeslagen<span class="skip"> (opent in nieuw tabblad)</span></a>. Zo voorkom je dat je later moet terugbetalen.</p></div>` : ''}
 ${u.ontbreekt.length ? `<div class="rd-mist"><p><strong>Dit weten we nog niet:</strong> ${esc(opsom(u.ontbreekt.map((x) => x.tekst)))}. Vul het aan, dan klopt je lijst beter.</p><button type="button" class="knop-licht" data-aanvul>Vul aan</button></div>` : '<p class="rd-compleet"><strong>Je overzicht is compleet.</strong> Wat je op andere pagina’s invult, komt er vanzelf bij.</p>'}
@@ -299,7 +299,7 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
     vak.innerHTML = `<h3>${bewaard ? 'Je lijst staat op dit apparaat' : 'Kom terug als er iets verandert'}</h3>
 <p>${bewaard ? 'Open de Radar later opnieuw, dan zie je meteen wat er is veranderd. Wat je afvinkt, wordt ook bewaard.' : 'Bewaar je lijst in deze browser. De volgende keer zie je meteen of je meer of minder krijgt. Er gaat niets naar ons.'}</p>
 <p class="rd-acties">${bewaard ? '<button type="button" class="knop-licht" data-wis>Wis mijn lijst</button>' : '<button type="button" class="knop" data-bewaar>Bewaar op dit apparaat</button>'} <button type="button" class="knop-licht" data-tekst>Kopieer mijn lijst</button> <button type="button" class="knop-licht" data-agenda>Zet de jaarlijkse check in mijn agenda</button> <button type="button" class="knop-licht" data-deel>Stuur de Radar naar iemand</button></p>
-<p class="rd-klein"><a href="/herinneringen/">Liever een mail</a> op vaste momenten? Dat kan ook. Je deadlines staan in <a href="/mijn-buddy/">Mijn Buddy</a>.</p>
+<p class="rd-klein">Je deadlines staan in <a href="/mijn-buddy/">Mijn Buddy</a>. Wil je geen termijn missen? <a href="/herinneringen/" data-verder-id="herinnering">Krijg een mail op het goede moment</a>. Gratis, en afmelden kan altijd.</p>
 <p role="status" data-meld>${melding}</p>`;
     kopieer(vak.querySelector('[data-tekst]'), () => { een('radar-gekopieerd'); return alsTekst(uitslag, { gedaan }); });
   }
@@ -390,6 +390,7 @@ ${u.af.length ? `<details class="rd-af"><summary>Dit past nu niet (${u.af.length
     if (l) { een(l.dataset.verderId ? `radar-verder-${l.dataset.verderId}` : `radar-aanvraag-${l.dataset.aanvraagId}`); return; }
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.matches('[data-naar-eerst]')) { een('radar-naar-eerst'); const k = uit.querySelector('.rd-eerst h4'); k.tabIndex = -1; k.focus({ preventScroll: true }); k.closest('.rd-eerst').scrollIntoView({ block: 'start' }); return; }
     if (b.matches('[data-deel-maak]')) { toonDelen(b.closest('[data-delen]'), uitslag.antwoorden); return; }
     if (b.matches('[data-hier]')) { bij = b.dataset.bij; vulHierAan([b.dataset.hier]); return; }
     if (b.matches('[data-bewaar-boven]')) {

@@ -3,10 +3,12 @@
 // De uitkomst wordt versleuteld met die sleutel; alleen wie de geheime helft heeft
 // (de werksessie die erom vroeg) kan hem openen. Zonder geldige sleutel: geen cijfers.
 // Leest de eigen teller en, met WAT=bedrijf, totalen van de organisatie (agents/bedrijf.js). Nooit namen of personen.
+import { readFileSync } from 'node:fs';
 import { constants, createCipheriv, createDecipheriv, createPublicKey, privateDecrypt, publicEncrypt, randomBytes } from 'node:crypto';
 import { maakApi } from '../scripts/supabase-installeren.js';
 import { maakOpslag } from './opslag.js';
 import { VRAAG_BEDRIJF } from './bedrijf.js';
+import { VRAAG_RIJEN, dagen, gedragTekst, oordelen, reizen } from './gedrag.js';
 
 const DAG = `(now() at time zone 'Europe/Amsterdam')::date`;
 const som = (soort, waar) => `coalesce(sum(aantal) filter (where soort = '${soort}' and ${waar}), 0)::int`;
@@ -22,6 +24,14 @@ export const VRAAG = `select to_char(now() at time zone 'Europe/Amsterdam', 'YYY
   -- Welk bericht op Facebook of Pinterest leverde bezoek op?
   (select coalesce(jsonb_agg(jsonb_build_array(naam, n) order by n desc, naam), '[]') from (select substr(naam, 9) as naam, sum(aantal)::int as n from agents.teller where soort = 'gebeurtenis' and naam like 'bericht-%' and dag > ${DAG} - 28 group by 1 order by 2 desc, 1 limit 10) q) as per_post,
   ${top('pagina')} as paginas, ${top('bron')} as bronnen from agents.teller`;
+
+/** Alles over gedrag in één keer: routes, oordelen en de drukste pagina's en daden van 28 dagen. */
+async function gedrag(opslag) {
+  const def = JSON.parse(readFileSync(new URL('../data/agents/reizen.json', import.meta.url), 'utf8')).reizen, rijen = await opslag.sql(VRAAG_RIJEN);
+  const vandaag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' }), van = dagen(vandaag, -27), t = {};
+  for (const r of rijen) if (r.dag >= van) { const k = `${r.soort === 'pagina' ? 'p' : r.soort === 'bron' ? 'b' : 'g'} ${r.naam}${r.soort === 'gebeurtenis' ? ` ${r.pagina}` : ''}`; t[k] = (t[k] || 0) + Number(r.aantal); }
+  return { gedrag: { ...gedragTekst(def, rijen, vandaag), reizen28: reizen(def, rijen, van, vandaag), oordelen: oordelen(def, rijen, vandaag).map(({ reis, naar, k, n, doel, uitkomst, zeker, voor }) => ({ reis, naar, k, n, doel, uitkomst, zeker, voor })), top: Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 150) } };
+}
 
 const oaep = (key) => ({ key, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' });
 
@@ -47,5 +57,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } catch { console.log('Geen geldige leessleutel: er worden geen cijfers getoond.'); process.exit(1); }
   const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
   const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
-  console.log(`VERSLEUTELD ${versleutel({ ...(await opslag.sql(VRAAG))[0], ...(process.env.WAT === 'bedrijf' ? (await opslag.sql(VRAAG_BEDRIJF))[0] : {}) }, process.env.LEES_SLEUTEL)}`);
+  console.log(`VERSLEUTELD ${versleutel({ ...(await opslag.sql(VRAAG))[0], ...(process.env.WAT === 'bedrijf' ? (await opslag.sql(VRAAG_BEDRIJF))[0] : process.env.WAT === 'gedrag' ? await gedrag(opslag) : {}) }, process.env.LEES_SLEUTEL)}`);
 }

@@ -268,7 +268,7 @@ export function partnersJson() {
 // Bij welk onderdeel van de site hoort een pagina? Bepaalt het actieve
 // menu-item, het sectiemenu en de accentkleur (body.sectie-…).
 // Seizoensbalk (src/site/seizoen.js) op de toeslag- en zzp-pagina's in het Nederlands
-const ZONDER_SEIZOEN = ['/privacy/', '/disclaimer/', '/colofon/', '/contact/', '/toegankelijkheid/', '/over/', '/stijl/', '/bronnen/'];
+const ZONDER_SEIZOEN = ['/privacy/', '/disclaimer/', '/colofon/', '/contact/', '/toegankelijkheid/', '/over/', '/stijl/', '/bronnen/', '/toeslagenradar/', '/'];
 function seizoenHtml(page) {
   const z = seizoen();
   if (!z || page.taal === 'en' || afgeschermd(page) || !['toeslagen', 'zzp'].includes(sectieVan(page)) || ZONDER_SEIZOEN.includes(page.slug) || z.url.replace(/#.*/, '') === page.slug) return '';
@@ -437,7 +437,7 @@ ${actie && !page.zonderKopActie ? `<a class="kop-actie" href="${actie[0]}">${act
 </header>
 <main id="main">
 ${seizoenHtml(page)}<div class="wrap">
-${!page.calc && (afgeschermd(page) || page.script) ? `<noscript><p class="geen-js">${S.geenJsAlgemeen}</p></noscript>\n` : ''}${kruimel.length ? `<nav class="kruimel" aria-label="${S.kruimelpad}">${kruimel.map(([u, n], i) => (i < kruimel.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n))).join('')}</nav>` : ''}
+${!page.calc && (afgeschermd(page) || page.script) && !page.leesbaarZonderJs ? `<noscript><p class="geen-js">${S.geenJsAlgemeen}</p></noscript>\n` : ''}${kruimel.length ? `<nav class="kruimel" aria-label="${S.kruimelpad}">${kruimel.map(([u, n], i) => (i < kruimel.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n))).join('')}</nav>` : ''}
 ${body}
 ${page.zonderHulp ? '' : `<aside class="hulp" aria-label="${S.hulpLabel}">
 ${S.hulp}

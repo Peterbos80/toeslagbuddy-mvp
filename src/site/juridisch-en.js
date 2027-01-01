@@ -60,7 +60,7 @@ export function privacyBodyEn({ config }) {
     ['Email to info@, privacy@ or security@', 'Your email address and your message', 'Answering your question. Legal basis: legitimate interest (f)', 'Our email provider (forwarding to our mailbox)', 'Up to 12 months'],
     ['Visiting the website (hosting)', 'IP address, requested page, browser and time in the server log', 'Keeping the website running safely. Legal basis: legitimate interest (f)', `${hosting[0]}. ${hosting[1]}`, 'Decided by the hosting provider; we do not use these logs'],
     ...(config.pro?.supabaseUrl
-      ? [['Our own visitor counter', 'Daily totals only: page viewed, the website you came from (domain only), phone or computer, whether a calculator was started and finished, loading speed, errors and clicks on partner links. Never what you enter. On the page for social workers: only the visit, that the check or example was used and that a form was sent, never the number of clients or anything from a list. No cookies and no recognition of individuals', 'Seeing what helps visitors and improving the site. Legal basis: legitimate interest (f)', 'Supabase (Frankfurt). Your IP address is technically needed for the connection; we do not store it with the totals. Not on the admin page', 'Totals: 400 days']]
+      ? [['Our own visitor counter', 'Daily totals only: page viewed, the website you came from (domain only), phone or computer, whether a calculator was started and finished, loading speed, errors, whether a partner link came into view and clicks on partner links. Never what you enter. On the page for social workers: only the visit, that the check or example was used and that a form was sent, never the number of clients or anything from a list. No cookies and no recognition of individuals', 'Seeing what helps visitors and improving the site. Legal basis: legitimate interest (f)', 'Supabase (Frankfurt). Your IP address is technically needed for the connection; we do not store it with the totals. Not on the admin page', 'Totals: 400 days']]
       : []),
     [
       'Visitor statistics',
@@ -106,6 +106,10 @@ ${tabel(['Part', 'Which data', 'Why (purpose and legal basis)', 'Who helps us (w
 <li><strong>Checklist after a death:</strong> which steps you ticked off.</li>
 <li><strong>Larger text:</strong> whether you turned on the larger letters.</li>
 </ul>
+
+<h2>Not being counted</h2>
+<p>We only count totals and do not recognise anyone. Do you not want to be counted? Switch it off on this device. Your browser only remembers that choice.</p>
+<div data-meetellen hidden><p role="status"></p><p><button type="button" class="knop-licht">Do not count this device</button></p></div>
 
 <h2>Reading aloud and videos</h2>
 <p>The read-aloud button and the explanation by a persona only use a voice that runs on your own device. If there is none, you only see the subtitles. That way no text with your amounts goes to a speech service. The AI videos (Dutch only) were made in advance with HeyGen. Your data does not go to HeyGen: your personal amounts are only in the subtitles on your own device.</p>

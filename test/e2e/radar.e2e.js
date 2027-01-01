@@ -299,3 +299,17 @@ test('van de Kansencheck naar de Radar, met je keuzes', async () => {
   assert.equal(await p.locator('[name=speelt][value=energie]').isChecked(), true);
   await p.close();
 });
+
+test('na de uitslag is de eerste stap de groene knop, en die brengt je er meteen heen', async () => {
+  const ctx = await s.browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
+  const p = await open(ctx, `${s.basis}/toeslagenradar/`, fouten);
+  await p.waitForSelector('[data-radar-vragen][data-klaar]');
+  await vulGezin(p); await verder(p); await p.locator('.rd-uitslag').waitFor();
+  const knop = p.locator('[data-naar-eerst]');
+  assert.match(await knop.innerText(), /^Begin met \S/);
+  await knop.click();
+  await p.waitForTimeout(600);
+  const plek = await p.evaluate(() => { const r = document.querySelector('.rd-eerst h4').getBoundingClientRect(), k = document.querySelector('header').getBoundingClientRect(); return { boven: r.top, kop: k.bottom, focus: document.activeElement === document.querySelector('.rd-eerst h4') }; });
+  assert.ok(plek.boven >= plek.kop && plek.boven < 400 && plek.focus, JSON.stringify(plek));
+  await ctx.close();
+});

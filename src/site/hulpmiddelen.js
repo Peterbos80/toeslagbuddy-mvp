@@ -132,7 +132,8 @@ ${tabel(['Brief', 'Hoeveel tijd je nog hebt', 'Wat er gebeurt als je niet betaal
 ${metFotoLezer() ? `<div class="bu-foto" data-bu-foto hidden>
 <p class="mb-knoppen"><label class="knop bu-camera">${icoon('camera')} Maak een foto van je brief<input type="file" accept="image/*" capture="environment"></label>
 <label class="knop-licht bu-kies">${icoon('upload')} Kies een foto of pdf<input type="file" accept="image/*,application/pdf,.pdf" multiple></label></p>
-<p class="subtiel">We lezen je brief op je eigen apparaat. De foto of pdf wordt niet verstuurd en niet bewaard.</p>
+<p class="bu-proef"><button type="button" class="link-knop" data-bu-voorbeeld>Eerst kijken? Bekijk een voorbeeld</button></p>
+<p class="subtiel">De foto of pdf wordt niet verstuurd en niet bewaard.</p>
 <p class="bu-foto-melding" data-bu-foto-melding role="status" aria-live="polite"></p>
 </div>
 ` : ''}<div class="mb-veld"><label for="bu-tekst">${metFotoLezer() ? 'Of plak de tekst van je brief' : 'Tekst van je brief'}</label>

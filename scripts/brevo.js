@@ -44,6 +44,16 @@ async function alle(roep, pad, sleutel) {
   return uit;
 }
 
+/** Hoeveel mensen gaven zich zelf op voor herinneringen, per onderwerp? Maakt niets aan. */
+export async function aanmeldingen(roep) {
+  const bestaand = await alle(roep, '/contacts/lists', 'lists'), uit = [];
+  for (const l of Object.values(LIJSTEN)) {
+    const id = bestaand.find((x) => x.name === l.lijst)?.id, d = id && await roep('GET', `/contacts/lists/${id}`);
+    uit.push([l.naam, Number(d?.uniqueSubscribers ?? d?.totalSubscribers ?? 0)]);
+  }
+  return uit;
+}
+
 export async function zorgVoorLijsten(roep) {
   const mappen = await alle(roep, '/contacts/folders', 'folders');
   const map = mappen.find((m) => m.name === MAP)?.id ?? (await roep('POST', '/contacts/folders', { name: MAP })).id;

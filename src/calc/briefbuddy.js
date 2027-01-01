@@ -349,3 +349,9 @@ export function antwoordenBij(afzender, soort) {
   }
   return uit.slice(0, 2);
 }
+
+/** Een verzonnen brief om te laten zien wat BriefBuddy doet. De datums schuiven mee, zodat het voorbeeld nooit verlopen is. */
+export function voorbeeldBrief(nu = new Date()) {
+  const dag = (n) => new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + n).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  return `Dienst Toeslagen\nDatum ${dag(-6)}\n\nDefinitieve berekening zorgtoeslag ${nu.getFullYear() - 2}\n\nU hebt te veel zorgtoeslag gekregen. U moet € 312 terugbetalen vóór ${dag(36)}.`;
+}

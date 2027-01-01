@@ -845,3 +845,23 @@ test('een melding met een laatste dag verdwijnt de dag erna, ook zonder nieuwe b
   assert.equal(await p.locator('#nog').isVisible(), true);
   await ctx.close();
 });
+
+test('niet meetellen: de link zet het tellen uit op dit apparaat, en weer aan als je dat wilt', async () => {
+  const ctx = await s.browser.newContext();
+  const geteld = [];
+  await ctx.route(/rpc\/tel_bezoek/, (r) => { geteld.push(r.request().postData()); return r.fulfill({ status: 200, body: '' }); });
+  await ctx.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); const u = navigator.userAgent.replace('Headless', ''); Object.defineProperty(navigator, 'userAgent', { get: () => u }); });
+  const p = await ctx.newPage();
+  await p.goto(`${s.basis}/privacy/#niet-meetellen`);
+  await p.waitForFunction(() => /telt niet mee/.test(document.querySelector('[data-meetellen]')?.innerText || ''));
+  await p.waitForTimeout(400);
+  assert.ok(await p.locator('[data-meetellen]').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'de bevestiging staat in beeld');
+  await p.goto(`${s.basis}/over/`);
+  await p.waitForTimeout(600);
+  assert.deepEqual(geteld, [], 'geen enkele telling');
+  await p.goto(`${s.basis}/privacy/`);
+  await p.click('[data-meetellen] button');
+  assert.match(await p.innerText('[data-meetellen]'), /Dit apparaat telt mee/);
+  assert.equal(await p.evaluate(() => localStorage.length), 0, 'er blijft niets achter');
+  await ctx.close();
+});

@@ -1229,6 +1229,8 @@ ${formulier('contact', 'Bericht via ToeslagBuddy', [['naam', 'Naam', 'text', tru
     description: 'Privacy bij ToeslagBuddy: berekeningen blijven op je apparaat, geen trackingcookies. Welke gegevens we wel verwerken, hoe lang, en wat je rechten zijn.',
     h1: 'Privacyverklaring',
     intro: 'Wat je invult in de rekenhulpen, blijft op je eigen apparaat. Hieronder staat precies welke gegevens we wél verwerken, waarom en hoe lang.',
+    script: ['meetellen.js'],
+    leesbaarZonderJs: true,
     body: privacyBody,
   },
   {

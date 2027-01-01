@@ -1,0 +1,38 @@
+{
+  "uitleg": "De weg die een bezoeker aflegt, per onderdeel. agents/gedrag.js telt elke stap in de eigen teller (alleen aantallen) en wijst aan waar mensen afhaken. 'doel' is een aanname: welk deel van de vorige stap verdergaat. Bij 'verbeterd' staat vanaf welke dag een aanpassing live is; vanaf dan telt alleen het nieuwe gedrag. Geen bezoekcijfers in dit bestand: het is openbaar.",
+  "reizen": [
+    { "id": "start", "naam": "Startpagina", "stappen": [
+      { "naam": "bekeken", "paginas": ["/"] },
+      { "naam": "iets begonnen", "daad": "^(start-alles|funnel-snelcheck-start|funnel-naar-radar|funnel-naar-briefbuddy)$", "doel": 0.3, "aanpak": "Maak de eerste vraag zichtbaar zonder scrollen en haal weg wat ervan afleidt.",
+        "verbeterd": { "dag": "2027-01-02", "wat": "Geen balk meer boven de startpagina die naar een andere check leidt, zodat de eerste vraag hoger staat" } }
+    ] },
+    { "id": "radar", "naam": "ToeslagenRadar", "stappen": [
+      { "naam": "bekeken", "paginas": ["/toeslagenradar/"] },
+      { "naam": "begonnen", "daad": "^start-radar$", "doel": 0.4, "aanpak": "Zorg dat de eerste vraag en de antwoorden op een telefoon meteen in beeld staan.",
+        "verbeterd": { "dag": "2027-01-02", "wat": "Kortere uitleg en geen balk meer die naar een andere check leidt, zodat de eerste vraag hoger staat" } },
+      { "naam": "uitslag gezien", "daad": "^radar-klaar$", "doel": 0.7, "aanpak": "Zoek de stap waar mensen stoppen (radar-stap-1 tot en met 6) en maak die vraag makkelijker of overslaanbaar." },
+      { "naam": "volgende stap gezet", "daad": "^radar-(verder-|aanvraag-|naar-eerst$|bewaard$|gekopieerd$|agenda|geregeld$|gemeentevraag$)", "doel": 0.5, "aanpak": "Maak de eerste stap na de uitslag de duidelijkste knop.",
+        "verbeterd": { "dag": "2027-01-02", "wat": "De groene knop na de uitslag is nu de eerste stap, bijvoorbeeld 'Begin met zorgtoeslag'" } }
+    ] },
+    { "id": "rekenhulp", "naam": "Rekenhulpen per toeslag", "stappen": [
+      { "naam": "bekeken", "paginas": ["/zorgtoeslag-berekenen/", "/huurtoeslag-berekenen/", "/kindgebonden-budget-berekenen/", "/kinderopvangtoeslag-berekenen/", "/en/healthcare-allowance/", "/en/rent-allowance/", "/en/child-budget/", "/en/childcare-allowance/"] },
+      { "naam": "begonnen", "daad": "^start-", "doel": 0.3, "aanpak": "Zet het eerste invulveld hoger en vraag eerst iets wat iedereen weet." },
+      { "naam": "uitgerekend", "daad": "^event-", "doel": 0.7, "aanpak": "Laat de uitkomst al zien na de verplichte vragen." }
+    ] },
+    { "id": "inkomenstoeslag", "naam": "Inkomenstoeslag per gemeente", "stappen": [
+      { "naam": "bekeken", "paginas": ["/individuele-inkomenstoeslag/"] },
+      { "naam": "gemeente opgezocht", "daad": "^start-iit$", "doel": 0.5, "aanpak": "Zet het zoekveld bovenaan." },
+      { "naam": "door naar de Radar", "daad": "^funnel-naar-radar$", "doel": 0.25, "aanpak": "Laat zien wat iemand met dit inkomen nog meer kan krijgen." }
+    ] },
+    { "id": "briefbuddy", "naam": "BriefBuddy", "stappen": [
+      { "naam": "bekeken", "paginas": ["/brief-uitleggen/"] },
+      { "naam": "begonnen", "daad": "^briefbuddy-(stap-begonnen$|stap-voorbeeld$|foto-)", "doel": 0.25, "aanpak": "Laat in één tik zien wat je krijgt, ook zonder brief bij de hand.",
+        "verbeterd": { "dag": "2027-01-02", "wat": "Knop 'Bekijk een voorbeeld': in één tik zie je de uitleg van een verzonnen brief" } },
+      { "naam": "uitleg van eigen brief", "daad": "^briefbuddy-(?!stap-|foto-|doel-|ai-)", "doel": 0.5, "aanpak": "Maak de stap van voorbeeld naar eigen brief korter." }
+    ] },
+    { "id": "partner", "naam": "Partnerlinks", "stappen": [
+      { "naam": "in beeld", "daad": "^partnerplek-gezien$" },
+      { "naam": "geklikt", "daad": "^partner-", "doel": 0.01, "aanpak": "Zet de partnerlink bij de vraag waar hij bij past en zeg wat iemand ermee bespaart." }
+    ] }
+  ]
+}
