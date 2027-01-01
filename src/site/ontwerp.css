@@ -1507,7 +1507,7 @@ nav.hoofd small { display: none; }
 .verhaal { border-top: 1px solid var(--lijn); padding: 32px 0 8px; scroll-margin-top: 120px; }
 .verhaal > p:not([class]) { font-size: 1.125rem; line-height: 1.7; }
 .verhaal h2 { margin-top: 0; }
-.verhaal-label { margin: 0 0 6px; font-size: .875rem; color: var(--zacht); }
+.verhaal-wie small { margin-left: 4px; font-size: .8rem; }
 .verhaal-wie { margin: 4px 0 16px; color: var(--zacht); }
 .verhaal-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
 .verhaal-gevolg { margin: 20px 0 0; } .verhaal-gevolg dt { color: var(--zacht); } .verhaal-gevolg dd { margin: 0; font-size: 1.25rem; font-weight: 700; }

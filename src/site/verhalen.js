@@ -1,7 +1,8 @@
-// Verhalen: herkenbare situaties als kort verhaal. De mensen zijn bedacht en dat staat bij élk
-// verhaal. We zeggen dus nooit dat een naam 'bekend is bij de redactie' en niemand prijst de site aan.
+// Verhalen: herkenbare situaties als kort verhaal. Het is fictie en dat staat bij élk verhaal, in
+// één woord, en in de inleiding. Kleiner of verstopt mag niet: artikel 6:193d BW, docs/verhalen.md. We zeggen dus nooit dat een naam 'bekend is bij de redactie' en niemand prijst de site aan.
 // De toeslagbedragen komen uit de rekenmotor en gaan in januari vanzelf mee; de regels staan
 // met hun bron op de pagina waar elk verhaal naar verwijst.
+import { readFileSync } from 'node:fs';
 import { allesCheck, euro as euroNl } from '../calc/toeslagen.js';
 import { zzpCheck } from '../calc/zzp.js';
 import { NIEUWSTE_JAAR as RJ } from '../calc/params-officieel.js';
@@ -15,9 +16,24 @@ const per = (i) => {
   return { maand: som('perMaand'), jaar: som('perJaar'), zorg: k('zorgtoeslag', 'perMaand'), zorgJaar: k('zorgtoeslag', 'perJaar'), huur: k('huurtoeslag', 'perMaand') };
 };
 
-export const LABEL = 'Voorbeeldverhaal, de personen zijn bedacht';
+// Elke week komen er twee bij (docs/verhalen.md). Bedragen staan er als {naam.maand} of
+// {a.jaar-b.jaar}: ze worden uitgerekend met de invoer onder "reken" en nooit overgetypt.
+export const WEEKVERHALEN = JSON.parse(readFileSync(new URL('../../data/verhalen.json', import.meta.url), 'utf8')).verhalen;
+const OP_PAGINA = 12; // daarna gaan de oudste naar /verhalen/eerder/
 
-export const verhalen = () => {
+export function vulBedragen(tekst, reken = {}) {
+  const uit = Object.fromEntries(Object.entries(reken).map(([naam, invoer]) => [naam, per(invoer)]));
+  return tekst.replace(/\{(\w+)\.(\w+)(?:-(\w+)\.(\w+))?(?:\/(\d+))?\}/g, (heel, a, x, b, y, deel) => {
+    const een = uit[a]?.[x], twee = b ? uit[b]?.[y] : 0;
+    if (!Number.isFinite(een) || !Number.isFinite(twee)) throw new Error(`Verhaal: ${heel} is niet uit te rekenen`);
+    return eur(Math.abs(een - twee) / (deel || 1));
+  });
+}
+const weekverhaal = (v) => ({ ...v, tekst: v.tekst.map((t) => vulBedragen(t, v.reken)), gevolg: v.gevolg.map((t) => vulBedragen(t, v.reken)), les: vulBedragen(v.les, v.reken) });
+
+export const LABEL = 'Fictie';
+
+const eerste = () => {
   const nadia = { nu: per({ inkomen: 25000, huurt: true, kaleHuur: 690, leeftijd: 36 }), later: per({ inkomen: 31000, huurt: true, kaleHuur: 690, leeftijd: 36 }) };
   const terug = nadia.nu.jaar - nadia.later.jaar;
   const willem = { nu: per({ inkomen: 27000, aow: true, leeftijd: 74 }), vorig: per({ inkomen: 27000, aow: true, leeftijd: 73, jaar: RJ - 1 }) };
@@ -102,12 +118,15 @@ export const verhalen = () => {
   ];
 };
 
+/** Alle verhalen, nieuwste eerst. */
+export const verhalen = () => [...[...WEEKVERHALEN].reverse().sort((a, b) => b.datum.localeCompare(a.datum)).map(weekverhaal), ...eerste()];
+const plekVan = (i) => (i < OP_PAGINA ? '/verhalen/' : '/verhalen/eerder/');
+
 const blok = (v, i) => {
   const f = FOTOS.find((x) => x.id === v.foto);
   return `<section class="voorbeelden verhaal" id="${v.id}" aria-labelledby="v-${v.id}">
-<p class="verhaal-label">${LABEL}</p>
 <h2 id="v-${v.id}">${v.kop}</h2>
-<p class="verhaal-wie">${v.wie}</p>
+<p class="verhaal-wie">${v.wie} <small>${LABEL}</small></p>
 ${f ? `<div class="verhaal-foto">${img(f, '(max-width: 760px) 92vw, 700px', i > 0)}</div>\n` : ''}${v.tekst.map((t) => `<p>${t}</p>`).join('\n')}
 <dl class="verhaal-gevolg"><dt>${v.gevolg[0]}</dt><dd>${v.gevolg[1]}</dd></dl>
 <div class="verhaal-les"><h3>${v.goed ? 'Zo regel je dit' : 'Zo was het te voorkomen'}</h3><p>${v.les}</p><p><a href="${v.link[0]}">${v.link[1]}</a></p></div>
@@ -116,24 +135,37 @@ ${f ? `<div class="verhaal-foto">${img(f, '(max-width: 760px) 92vw, 700px', i > 
 
 /** Op de pagina waar het verhaal over gaat: één regel die ernaartoe wijst. */
 export const naarVerhaal = (slug) => {
-  const v = verhalen().find((x) => x.link[0] === slug);
-  return v ? `<p class="naar-verhaal">Liever een verhaal? <a href="/verhalen/#${v.id}">${v.kop}</a> <span class="subtiel">(voorbeeldverhaal)</span></p>` : '';
+  const l = verhalen(), i = l.findIndex((x) => x.link[0] === slug), v = l[i];
+  return v ? `<p class="naar-verhaal">Liever een verhaal? <a href="${plekVan(i)}#${v.id}">${v.kop}</a> <span class="subtiel">(fictie)</span></p>` : '';
 };
 
 export const verhalenPagina = {
   slug: '/verhalen/',
   kort: 'Verhalen over geld',
-  title: 'Verhalen over geld en toeslag: herken je dit?',
-  description: 'Tien verhalen over terugbetalen, scheiden, schulden en besparen. De mensen zijn bedacht, de regels en toeslagbedragen echt. Met hoe je het voorkomt.',
-  h1: 'Verhalen over geld',
-  intro: 'Tien keer gedoe met geld, en hoe het te voorkomen was. De mensen zijn bedacht, de regels en toeslagbedragen zijn echt. Dus je kunt er zelf iets mee.',
+  title: 'Korte verhalen over geld en toeslag: herken je dit?',
+  description: 'Korte verhalen over terugbetalen, scheiden, schulden en besparen. De personages zijn fictie, de regels en toeslagbedragen kloppen. Met hoe je het voorkomt.',
+  h1: 'Korte verhalen over geld',
+  intro: 'Elke week twee nieuwe. De personages zijn fictie. Wat ze meemaken, kan iedereen overkomen, en de regels en toeslagbedragen kloppen.',
   body: () => {
-    const l = verhalen();
+    const l = verhalen().slice(0, OP_PAGINA), ouder = verhalen().length > OP_PAGINA;
     return `<nav class="verhaal-keuze" aria-label="Kies een verhaal"><ul>${l.map((v) => `<li><a href="#${v.id}">${v.kop}</a></li>`).join('')}</ul></nav>
 ${l.map(blok).join('\n')}
-<h2 id="jouw-verhaal">Heb jij zelf iets meegemaakt?</h2>
+${ouder ? '<p><a href="/verhalen/eerder/">Lees ook de eerdere verhalen</a></p>\n' : ''}<h2 id="jouw-verhaal">Heb jij zelf iets meegemaakt?</h2>
 <p>Een echt verhaal helpt anderen het meest. Wil je het vertellen? <a href="/contact/">Stuur ons een bericht</a>. Wij schrijven het op en jij leest het eerst. Het komt alleen op de site als jij ja zegt, en je naam hoeft er niet bij. Stuur nooit je BSN of foto’s van brieven mee.</p>
 <h2>Zo zijn deze verhalen gemaakt</h2>
-<p>We schreven ze met hulp van AI, op basis van situaties die vaak misgaan. De namen, de gesprekken en de rekeningen zijn verzonnen. De toeslagbedragen rekenden we uit met onze eigen rekenhulpen, met de regels van ${RJ}. Bij elk verhaal staat een link naar de pagina met de officiële bron.</p>`;
+<p>We schreven ze met hulp van AI, op basis van situaties die vaak misgaan. De namen, de gesprekken en de rekeningen zijn verzonnen. Ook de foto’s zijn met AI gemaakt. De toeslagbedragen rekenden we uit met onze eigen rekenhulpen, met de regels van ${RJ}. Bij elk verhaal staat een link naar de pagina met de officiële bron.</p>`;
   },
 };
+
+const eerder = {
+  slug: '/verhalen/eerder/',
+  kort: 'Eerdere verhalen',
+  kruimel: [['/', 'Home'], ['/verhalen/', 'Verhalen over geld'], ['/verhalen/eerder/', 'Eerdere verhalen']],
+  title: 'Eerdere verhalen over geld en toeslag',
+  description: 'Alle eerdere korte verhalen over toeslag, rekeningen en besparen. De personages zijn fictie, de regels en toeslagbedragen kloppen.',
+  h1: 'Eerdere verhalen over geld',
+  intro: 'De verhalen van de afgelopen tijd. De personages zijn fictie, de regels en toeslagbedragen kloppen.',
+  body: () => `${verhalen().slice(OP_PAGINA).map((v) => blok(v, 1)).join('\n')}
+<p><a href="/verhalen/">Terug naar de nieuwste verhalen</a></p>`,
+};
+export const verhalenPaginas = verhalen().length > OP_PAGINA ? [verhalenPagina, eerder] : [verhalenPagina];

@@ -1,0 +1,80 @@
+{
+ "uitleg": "Weekverhalen voor /verhalen/. Regels en werkwijze: docs/verhalen.md. Controle: node scripts/verhaal-keuring.js",
+ "verhalen": [
+  {
+   "id": "greet-en-henk",
+   "datum": "2027-01-01",
+   "onderwerp": "pensioen omhoog",
+   "waarom": "Eind december waarschuwde Dienst Toeslagen gepensioneerden met een toeslag; in januari komt de eerste hogere uitbetaling.",
+   "foto": "ouderen-tafel",
+   "wie": "Greet, 71, en Henk, 73, leven van AOW en pensioen",
+   "kop": "Goed nieuws van het pensioenfonds",
+   "reken": {
+    "nu": {
+     "inkomen": 32000,
+     "partner": true,
+     "huurt": true,
+     "kaleHuur": 700,
+     "aow": true,
+     "leeftijd": 73
+    },
+    "straks": {
+     "inkomen": 34400,
+     "partner": true,
+     "huurt": true,
+     "kaleHuur": 700,
+     "aow": true,
+     "leeftijd": 73
+    }
+   },
+   "vast": {
+    "€ 200": "verzonnen",
+    "€ 2.400": "verzonnen"
+   },
+   "tekst": [
+    "Henk las de brief van het pensioenfonds hardop voor, met zijn nette stem. Vanaf januari € 200 per maand erbij, voor het eerst in jaren. Greet sneed die middag de cake aan die eigenlijk voor het bezoek van zondag was.",
+    "Bij het tweede stuk zei ze: ‘Moeten we dat niet ergens doorgeven?’ Henk vond van niet. Die instanties weten toch alles al van elkaar? Greet pakte de tablet erbij. Per jaar werd het € 2.400 extra. Dienst Toeslagen rekende nog met hun oude inkomen.",
+    "Ze vulde het nieuwe bedrag in. Hun toeslag ging omlaag, van {nu.maand} naar {straks.maand} per maand. Henk keek alsof iemand een stuk van zijn cake had gepakt. ‘Nu weten we het tenminste,’ zei Greet. ‘Anders hadden we dit volgend jaar allemaal moeten terugbetalen.’"
+   ],
+   "gevolg": [
+    "Wat ze niet hoeven terug te betalen",
+    "{nu.jaar-straks.jaar}"
+   ],
+   "goed": true,
+   "les": "Gaat je AOW of pensioen omhoog? Geef je nieuwe jaarinkomen in januari door. Dan wordt je toeslag meteen aangepast en krijg je later geen rekening.",
+   "link": [
+    "/hoger-inkomen-toeslag/",
+    "Reken uit wat jouw verhoging doet"
+   ]
+  },
+  {
+   "id": "youssef",
+   "datum": "2027-01-01",
+   "onderwerp": "eigen risico",
+   "waarom": "Op 1 januari begint het eigen risico opnieuw; de eerste rekeningen komen in het voorjaar.",
+   "foto": "zorgverzekering-avond",
+   "wie": "Youssef, 31, werkt als monteur",
+   "kop": "Eén foto van zijn knie, en zijn spaargeld was weg",
+   "reken": {},
+   "vast": {
+    "€ 400": "/eigen-risico-berekenen/",
+    "€ 380": "verzonnen"
+   },
+   "tekst": [
+    "Youssef was op zijn werk van een trapje gestapt zoals hij dat elke dag doet, alleen stond er nu een emmer. De huisarts stuurde hem door voor een scan. ‘Daar ben je voor verzekerd,’ zei zijn moeder. Dat dacht hij zelf ook.",
+    "Zes weken later kwam de rekening van de verzekeraar: € 380. Zijn eigen risico was in januari weer bij nul begonnen. Hij betaalde alles in één keer, op dezelfde dag, omdat hij niet van schulden houdt. De week erna ging de koppeling van zijn auto stuk.",
+    "Een collega hoorde het aan de koffieautomaat. ‘Waarom heb je het niet gespreid betaald?’ Youssef wist niet dat dat kon. Hij heeft daarna twee weken bij die collega in de auto gezeten, en elke ochtend wist die er weer een grap over te maken."
+   ],
+   "gevolg": [
+    "Wat het kostte",
+    "al zijn spaargeld in één middag"
+   ],
+   "goed": false,
+   "les": "De eerste € 400 aan zorg betaal je in 2027 zelf. De huisarts telt daarvoor niet mee, een scan wel. Je kunt het bij je verzekeraar meestal in termijnen betalen. Vraag ernaar voordat je de rekening betaalt.",
+   "link": [
+    "/eigen-risico-berekenen/",
+    "Zie wat jij aan eigen risico betaalt"
+   ]
+  }
+ ]
+}
