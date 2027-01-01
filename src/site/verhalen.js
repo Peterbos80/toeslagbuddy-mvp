@@ -1,6 +1,7 @@
 // Korte verhalen over geld: een gesprek of een dagboek, met een huishoudboekje erbij (docs/verhalen.md).
-// Het is fictie en dat staat bij élk verhaal, in één woord achter de namen, en in de inleiding.
-// Kleiner of verstopt mag niet: artikel 6:193d BW. Nooit 'bekend bij de redactie' bij een verzonnen persoon.
+// De personen zijn fictie. Dat staat in gewone letters in de inleiding, boven het eerste verhaal, en die zin blijft staan:
+// weglaten, verstoppen of onduidelijk opschrijven mag niet (artikel 6:193d BW). Links vanaf andere pagina's komen daarom
+// bovenaan uit, niet midden in een verhaal. Nooit 'bekend bij de redactie' bij een verzonnen persoon.
 // Toeslagbedragen komen uit de rekenmotor en gaan in januari vanzelf mee.
 import { readFileSync } from 'node:fs';
 import { allesCheck, kinderbijslag, euro as euroNl } from '../calc/toeslagen.js';
@@ -8,7 +9,6 @@ import { zzpCheck } from '../calc/zzp.js';
 import { NIEUWSTE_JAAR as RJ } from '../calc/params-officieel.js';
 import { FOTOS, img } from './fotos.js';
 
-export const LABEL = 'fictie';
 export const RUW = JSON.parse(readFileSync(new URL('../../data/verhalen.json', import.meta.url), 'utf8')).verhalen;
 const OP_PAGINA = 12; // daarna gaan de oudste naar /verhalen/eerder/
 
@@ -59,7 +59,7 @@ const blok = (v, i) => {
   const f = FOTOS.find((x) => x.id === v.foto);
   return `<article class="verhaal" id="${v.id}" aria-labelledby="v-${v.id}">
 <h2 id="v-${v.id}">${v.kop}</h2>
-<p class="verhaal-wie">${v.onder} <small>${LABEL}</small></p>
+<p class="verhaal-wie">${v.onder}</p>
 ${f ? `<div class="verhaal-foto">${img(f, '(max-width: 760px) 92vw, 700px', i > 0)}</div>\n` : ''}${v.gesprek.map(([q, a]) => `<h3>${q}</h3>\n${alinea(a)}`).join('\n')}
 ${boekje(v.maand)}
 <div class="verhaal-les"><h3>Zo zit het</h3><p>${v.les}</p><p><a href="${v.link[0]}">${v.link[1]}</a></p></div>
@@ -71,7 +71,7 @@ const lijst = (l, begin = 0) => `<section class="voorbeelden" aria-label="Verhal
 /** Op de pagina waar het verhaal over gaat: één regel die ernaartoe wijst. */
 export const naarVerhaal = (slug) => {
   const l = verhalen(), i = l.findIndex((x) => x.link[0] === slug), v = l[i];
-  return v ? `<p class="naar-verhaal">Liever een verhaal? <a href="${plekVan(i)}#${v.id}">${v.kop}</a> <small>${LABEL}</small></p>` : '';
+  return v ? `<p class="naar-verhaal">Liever een verhaal? <a href="${plekVan(i)}">${v.kop}</a></p>` : '';
 };
 
 const voorkant = {

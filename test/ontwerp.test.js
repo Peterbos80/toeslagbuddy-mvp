@@ -9,7 +9,7 @@ const regels = (patroon) => css.flatMap(([p, s]) => s.split('\n').flatMap((r, i)
 
 test('ontwerp: vaste trap van lettergroottes', () => {
   const trap = new Set(['.8', '.875', '1', '1.125', '1.25', '1.5', '1.8', '2.1']);
-  const klein = new Set(['.7', '.68', '.57']); // kleine letters in de disclaimer, één getal in een icoon, 'fictie' bij een verhaal
+  const klein = new Set(['.7', '.68']); // de kleine letters in de disclaimer en één getal in een icoon
   const fout = regels(/font-size: ?(\d*\.?\d+)rem/g).filter(([m]) => !trap.has(m) && !klein.has(m) && Number(m) < 2.4);
   assert.deepEqual(fout, [], 'gebruik een maat uit docs/ontwerp.md');
 });

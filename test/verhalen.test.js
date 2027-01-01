@@ -1,16 +1,18 @@
 // Verhalen: eerlijk dat het fictie is, toeslag uit de rekenmotor, geen verzonnen lof.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LABEL, RUW, maakVerhaal, naarVerhaal, verhalen, verhalenPaginas } from '../src/site/verhalen.js';
+import { RUW, maakVerhaal, naarVerhaal, verhalen, verhalenPaginas } from '../src/site/verhalen.js';
 import { keurNieuw, keurVerhaal } from '../scripts/verhaal-keuring.js';
 
 const html = verhalenPaginas.map((p) => p.body()).join('');
-test('elk verhaal zegt zelf dat het fictie is', () => {
+test('de inleiding boven de verhalen zegt duidelijk dat de personen fictie zijn', () => {
   const l = verhalen();
   assert.ok(l.length >= 12);
-  assert.match(LABEL, /fictie/i);
-  assert.equal(html.split(`<small>${LABEL}</small></p>\n`).length - 1, l.length);
-  for (const p of verhalenPaginas) assert.match(p.intro, /fictie/);
+  for (const p of verhalenPaginas) {
+    assert.match(p.intro, /De personen zijn fictie/);
+    assert.match(p.description, /De personen zijn fictie/);
+  }
+  assert.match(html, /verzonnen/);
   // Nooit doen alsof er een echte persoon achter zit, en niemand die de site aanprijst
   assert.doesNotMatch(html, /bekend bij de redactie|waargebeurd|gefingeerd/i);
   assert.doesNotMatch(l.map((v) => v.gesprek.flat().join(' ')).join(' '), /toeslagbuddy/i);
@@ -21,8 +23,8 @@ test('verhalen: niets onuitgerekend, het huishoudboekje telt op en de volgende s
   for (const v of verhalen()) {
     const som = (l) => l.reduce((s, [, n]) => s + n, 0);
     assert.equal(som(v.maand.in) - som(v.maand.uit), v.maand.over, v.id);
-    assert.match(naarVerhaal(v.link[0]), /\/verhalen\/(eerder\/)?#[a-z0-9-]+"/);
-    assert.ok(naarVerhaal(v.link[0]).includes(LABEL));
+    // Bovenaan uitkomen, zodat de lezer eerst de inleiding ziet
+    assert.match(naarVerhaal(v.link[0]), /href="\/verhalen\/(eerder\/)?"/);
   }
   assert.equal(naarVerhaal('/contact/'), '');
 });

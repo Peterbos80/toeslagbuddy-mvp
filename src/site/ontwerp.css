@@ -1506,7 +1506,7 @@ nav.hoofd small { display: none; }
 /* Rekenvoorbeelden: rustige rijen met één som, geen kaarten */
 .verhaal { border-top: 1px solid var(--lijn); padding: 36px 0 12px; scroll-margin-top: 110px; }
 .verhaal h2 { margin: 0; } .verhaal h3 { margin: 26px 0 4px; font-size: 1.125rem; }
-.verhaal-wie { margin: 8px 0 18px; font-size: 1.125rem; } .verhaal-wie small, .naar-verhaal small { margin-left: 3px; font-size: .57rem; color: var(--zacht); }
+.verhaal-wie { margin: 8px 0 18px; font-size: 1.125rem; }
 .verhaal-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
 .verhaal-boek { width: 100%; max-width: 30rem; margin: 32px 0 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .verhaal-boek caption { text-align: left; padding: 0 0 6px; font-size: 1.25rem; font-weight: 700; }
