@@ -123,3 +123,14 @@ test('alleen de eigenaar ziet het, met de tweede stap; gelezen is niet opgelost'
   assert.deepEqual([d.inkomsten.betaald, d.inkomsten.doel, d.pro.bewaard], [0, 5000, 2]);
   assert.ok(d.besluiten.length >= 3 && !('meet' in d.besluiten[0]));
 });
+
+test('persoonsgegevens: een datum is geen telefoonnummer, een echt nummer wel', async () => {
+  const db = await nieuweDb();
+  await db.pg.exec(`reset role; insert into agents.leads (sleutel, organisatie, segment, bron) values ('voorbeeld.nl', 'Gemeente Voorbeeld', 'gemeenten', 'register')`);
+  const mis = async (tekst) => {
+    await db.pg.query(`update agents.leads set kenmerken = jsonb_build_object('aanbesteding', $1::text)`, [tekst]);
+    return (await db.pg.query(`select mis from private.controles() where sleutel = 'persoonsgegevens'`)).rows[0].mis;
+  };
+  for (const goed of ['Hulp bij schulden (2026-06-12)', 'Gepubliceerd 2027-06-30, nummer 2026-060123', 'KvK 06123456']) assert.equal(await mis(goed), false, goed);
+  for (const fout of ['bel 0612345678', 'bel 06-12345678', 'bel 06 12 34 56 78', '+31 6 12345678', '0031612345678', 'mail naar jan@voorbeeld.nl']) assert.equal(await mis(fout), true, fout);
+});
