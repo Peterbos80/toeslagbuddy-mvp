@@ -1,10 +1,16 @@
 {
- "bijgewerkt": "2026-12-31",
+ "bijgewerkt": "2027-01-01",
  "links": {
   "energie": {
    "url": "https://partner.energiek.nl/c?c=39778&m=0&a=494102&r=&u=",
    "campagne": "Energiek.nl",
    "id": 39778,
+   "vergelijker": false
+  },
+  "internet": {
+   "url": "https://deals.fritzshop.nl/c?c=39445&m=0&a=494102&r=&u=",
+   "campagne": "Fritzshop.nl",
+   "id": 39445,
    "vergelijker": false
   }
  }
