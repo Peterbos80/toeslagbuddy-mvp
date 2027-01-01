@@ -1162,8 +1162,9 @@ ${bronnen}
 <li><strong>Regelen:</strong> we zetten brieven en vragen klaar en rekenen je uiterste datum uit.</li>
 <li><strong>Houden:</strong> we helpen je wijzigingen op tijd door te geven, zodat je niets hoeft terug te betalen.</li>
 </ul>
-<h2>Wie zit erachter?</h2>
-<p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
+<h2 id="maker">Wie zit erachter?</h2>
+${config.bedrijf?.particulier ? `<p><strong>${config.bedrijf.naam}</strong> begon in september 2026 met ToeslagBuddy. ${config.bedrijf.naam.split(' ')[0]} kreeg zelf toeslag en hielp ook anderen op weg. ${config.bedrijf.naam.split(' ')[0]} bepaalt wat er op de site komt en is ervoor verantwoordelijk.</p>
+` : ''}<p>ToeslagBuddy is een particulier initiatief${config.bedrijf?.naam ? ` van ${config.bedrijf.naam}` : ''}, geen bedrijf en geen onderdeel van de overheid, de Belastingdienst of Dienst Toeslagen.</p>
 <p>Er zijn meer websites met ‘Buddy’ in de naam. Daar horen wij niet bij: ToeslagBuddy staat op zichzelf. Je herkent ons aan het groene €-teken en het adres <strong>www.toeslagbuddy.nl</strong>.</p>
 <p>Ben je journalist? <a href="/pers/">Hier staan onze cijfers met de bron erbij</a>.</p>
 <h2 id="mail">Mail van ons gekregen? Zo zie je of hij echt is</h2>
