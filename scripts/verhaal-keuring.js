@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { RUW, maakVerhaal, verhalen } from '../src/site/verhalen.js';
 import { FOTOS } from '../src/site/fotos.js';
 
-const VELDEN = ['id', 'datum', 'vorm', 'onderwerp', 'waarom', 'foto', 'kop', 'onder', 'maand', 'gesprek', 'citaat', 'les', 'link'];
+const VELDEN = ['id', 'datum', 'vorm', 'onderwerp', 'waarom', 'foto', 'kop', 'onder', 'maand', 'gesprek', 'citaat', 'vraag', 'les', 'link'];
 const praat = (v) => v.gesprek.map(([, a]) => a).join(' ');
 // Doen alsof het echt is gebeurd, de site aanprijzen of iets beloven: dat kan niet
 const FOUT = /bekend bij de redactie|waargebeurd|waar gebeurd|echt gebeurd|gefingeerd|toeslagbuddy|gegarandeerd|je krijgt zeker|altijd recht op/i;
@@ -23,6 +23,8 @@ export function keurVerhaal(v, alle = []) {
   const n = praat(v).split(/\s+/).length;
   if (v.gesprek.length < 3 || v.gesprek.length > 6 || n < 110 || n > 300) f.push(`3 tot 6 stukjes, samen 110 tot 300 woorden (nu ${v.gesprek.length} en ${n})`);
   if (!praat(v).includes(v.citaat) || v.citaat.length > 110) f.push('citaat is een letterlijke zin uit het gesprek, hoogstens 110 tekens');
+  if (!/\?$/.test(v.vraag || '')) f.push('vraag is een vraag aan de lezer');
+  if (v.feit && !(v.feit.getal && v.feit.tekst && v.feit.bron?.[0] && /^https:\/\//.test(v.feit.bron[1]))) f.push('feit heeft een getal, een tekst en een bron met link nodig');
   if (!['gesprek', 'dagboek'].includes(v.vorm)) f.push('vorm is gesprek of dagboek');
   if (!FOTOS.some((x) => x.id === v.foto)) f.push(`foto bestaat niet: ${v.foto}`);
   if (!/^\/[a-z0-9/-]+\/$/.test(v.link[0])) f.push('link ongeldig');

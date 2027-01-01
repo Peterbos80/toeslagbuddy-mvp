@@ -2,7 +2,7 @@
 
 Elke week komen er twee bij, onderaan in `data/verhalen.json`. De weektaak (maandag) schrijft ze.
 Het voorbeeld zijn de geldrubrieken in kranten en weekbladen: een citaat als kop, namen met leeftijd, echte
-bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst of personen uit zulke artikelen overnemen.
+bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst, foto's of personen uit zulke artikelen overnemen: alleen de vorm.
 
 ## De grens: fictie mag, doen alsof niet
 
@@ -44,6 +44,10 @@ bedragen per maand, en mensen die vertellen hoe het ging. Nooit tekst of persone
 - `citaat`: de zin die blijft hangen, letterlijk uit het gesprek, hoogstens 110 tekens. Die staat groot in het verhaal.
 - `onderwerp`: zoals mensen het in Google typen ('zorgtoeslag met een koophuis'). Het staat op de kaart boven aan de pagina. Ook in `onder` staan de woorden waarop mensen zoeken.
 - Alles blijft op één pagina. Twaalf losse pagina's van 150 woorden zijn voor Google dunne inhoud; samen zijn ze één rijke pagina.
+- `feit`: één echt cijfer over hetzelfde onderwerp, met jaartal en link naar de bron (Rijksoverheid, CBS, CPB, ACM, Rekenkamer). Het staat groot
+  boven het gesprek, zoals in een nieuwsbericht. Alleen gebruiken als je het getal zelf op de pagina van de bron hebt gelezen. Geen goed cijfer?
+  Laat `feit` dan weg. Een cijfer zegt iets over veel mensen, nooit over de persoon in het verhaal.
+- `vraag`: de vraag waarmee de lezer zelf aan zet is ('Ga jij binnenkort meer werken?'). Kop boven `les`.
 - `maand`: het huishoudboekje. Bedragen netto per maand, passend bij loon, huur en gezin. Wat overblijft rekent de site uit en moet passen bij het verhaal.
 - `les`: wat de lezer doet, met de uiterste datum. `link`: één pagina van de site. Alleen feiten die daar al staan.
 

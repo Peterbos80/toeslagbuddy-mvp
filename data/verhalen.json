@@ -103,7 +103,16 @@
     "€ 600": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Ik heb die brief een week of drie laten liggen, daar ben ik niet trots op."
+   "citaat": "Ik heb die brief een week of drie laten liggen, daar ben ik niet trots op.",
+   "vraag": "Ga jij binnenkort meer werken?",
+   "feit": {
+    "getal": "23 miljoen keer",
+    "tekst": "moesten huishoudens tussen 2012 en 2017 toeslag terugbetalen.",
+    "bron": [
+     "Algemene Rekenkamer",
+     "https://www.rekenkamer.nl/publicaties/rapporten/2019/06/13/toeslagen-terugbetalen"
+    ]
+   }
   },
   {
    "id": "willem",
@@ -200,7 +209,16 @@
     "€ 27.000": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Mijn dochter begon te rekenen en toen heb ik gezegd: hou maar op."
+   "citaat": "Mijn dochter begon te rekenen en toen heb ik gezegd: hou maar op.",
+   "vraag": "Heb jij een eigen huis en AOW?",
+   "feit": {
+    "getal": "Ruim 55.000 huishoudens",
+    "tekst": "vroegen in 2024 alsnog zorgtoeslag aan nadat Dienst Toeslagen ze een brief stuurde.",
+    "bron": [
+     "Rijksoverheid",
+     "https://www.rijksoverheid.nl/actueel/nieuws/2025/07/16/actie-van-toeslagen-voor-200.000-huishoudens-die-zorgtoeslag-laten-liggen"
+    ]
+   }
   },
   {
    "id": "joyce",
@@ -320,7 +338,16 @@
     "€ 27.000": "verzonnen"
    },
    "vorm": "dagboek",
-   "citaat": "De oudste vroeg waarom ik zat te huilen en ik zei dat het goed nieuws was. Dat geloofde ze niet."
+   "citaat": "De oudste vroeg waarom ik zat te huilen en ik zei dat het goed nieuws was. Dat geloofde ze niet.",
+   "vraag": "Sta jij er net alleen voor?",
+   "feit": {
+    "getal": "43.000 kinderen",
+    "tekst": "onder de 18 maakten in 2024 mee dat hun ouders uit elkaar gingen.",
+    "bron": [
+     "CBS",
+     "https://www.cbs.nl/-/media/_pdf/2026/45/landelijke-jeugdmonitor-2026.pdf"
+    ]
+   }
   },
   {
    "id": "marieke",
@@ -420,7 +447,16 @@
     "€ 41.000": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Alleen hier had ik geen potje voor."
+   "citaat": "Alleen hier had ik geen potje voor.",
+   "vraag": "Klopt jouw schatting nog?",
+   "feit": {
+    "getal": "1 op de 5 zelfstandigen",
+    "tekst": "met recht op zorgtoeslag vraagt die niet aan. Een inkomen dat steeds wisselt, speelt daarbij waarschijnlijk mee.",
+    "bron": [
+     "CPB",
+     "https://www.cpb.nl/onbekend-en-onbenut"
+    ]
+   }
   },
   {
    "id": "fatima",
@@ -526,7 +562,8 @@
     "€ 200": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Mijn broer schoot het voor. Hij vond dat niet erg. Ik wel."
+   "citaat": "Mijn broer schoot het voor. Hij vond dat niet erg. Ik wel.",
+   "vraag": "Krijg jij binnenkort ook een aanslag?"
   },
   {
    "id": "sanne",
@@ -621,7 +658,16 @@
     "€ 9.500": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Je wordt achttien en dan komt alles tegelijk."
+   "citaat": "Je wordt achttien en dan komt alles tegelijk.",
+   "vraag": "Studeer jij, of word je dit jaar 18?",
+   "feit": {
+    "getal": "200.000 huishoudens",
+    "tekst": "kregen in de zomer van 2025 een brief omdat ze misschien nog recht hadden op zorgtoeslag.",
+    "bron": [
+     "Rijksoverheid",
+     "https://www.rijksoverheid.nl/actueel/nieuws/2025/07/16/actie-van-toeslagen-voor-200.000-huishoudens-die-zorgtoeslag-laten-liggen"
+    ]
+   }
   },
   {
    "id": "ans-en-rob",
@@ -735,7 +781,16 @@
     "€ 70": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Ik deed hem open en ik heb hem meteen weer dichtgedaan."
+   "citaat": "Ik deed hem open en ik heb hem meteen weer dichtgedaan.",
+   "vraag": "Kun jij je warmterekening niet betalen?",
+   "feit": {
+    "getal": "503.000 huishoudens",
+    "tekst": "leefden in 2025 in energiearmoede: weinig inkomen en hoge energiekosten, of een huis dat slecht is geïsoleerd.",
+    "bron": [
+     "CBS",
+     "https://www.cbs.nl/nl-nl/nieuws/2026/30/afname-energiearmoede-stagneert-in-2025"
+    ]
+   }
   },
   {
    "id": "lotte-en-daan",
@@ -860,7 +915,8 @@
     "€ 320": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Samenwonen wel. Maar ik had het van tevoren willen uitrekenen."
+   "citaat": "Samenwonen wel. Maar ik had het van tevoren willen uitrekenen.",
+   "vraag": "Ga jij samenwonen?"
   },
   {
    "id": "dennis",
@@ -962,7 +1018,16 @@
     "€ 1.900": "verzonnen"
    },
    "vorm": "dagboek",
-   "citaat": "Ik hoorde de la opengaan en ik wist het al."
+   "citaat": "Ik hoorde de la opengaan en ik wist het al.",
+   "vraag": "Ligt er bij jou ook post?",
+   "feit": {
+    "getal": "726.000 huishoudens",
+    "tekst": "hadden begin 2023 grote schulden. Dat is bijna 1 op de 11.",
+    "bron": [
+     "CBS",
+     "https://www.cbs.nl/nl-nl/longread/statistische-trends/2025/wie-zit-onder-en-wie-boven-de-armoedegrens-?onepage=true"
+    ]
+   }
   },
   {
    "id": "karin-en-paul",
@@ -1059,7 +1124,16 @@
     "€ 75": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Hij was een kwartier bezig, waarvan tien minuten in de wacht."
+   "citaat": "Hij was een kwartier bezig, waarvan tien minuten in de wacht.",
+   "vraag": "Wat betaal jij voor internet?",
+   "feit": {
+    "getal": "Bijna 8 op de 10",
+    "tekst": "vaste internetabonnementen zijn voorbij de eerste contractperiode. Een nieuw contract is dan vaak goedkoper.",
+    "bron": [
+     "ACM",
+     "https://www.acm.nl/nl/publicaties/acm-strenger-toezicht-op-informatieplicht-telecombedrijven-en-nader-onderzoek-prijzen-budgetsegment-internetdiensten"
+    ]
+   }
   },
   {
    "id": "youssef",
@@ -1162,7 +1236,8 @@
     "€ 35": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Een collega vroeg waarom ik het niet gespreid had betaald."
+   "citaat": "Een collega vroeg waarom ik het niet gespreid had betaald.",
+   "vraag": "Moet jij dit jaar naar het ziekenhuis?"
   },
   {
    "id": "greet-en-henk",
@@ -1272,7 +1347,16 @@
     "€ 200": "verzonnen"
    },
    "vorm": "gesprek",
-   "citaat": "Dus je krijgt er wat bij en je levert weer wat in."
+   "citaat": "Dus je krijgt er wat bij en je levert weer wat in.",
+   "vraag": "Gaat jouw pensioen omhoog?",
+   "feit": {
+    "getal": "720.000 gepensioneerden",
+    "tekst": "krijgen een of meer toeslagen. Dienst Toeslagen waarschuwde hen eind 2026 voor de gevolgen van een hoger pensioen.",
+    "bron": [
+     "Taxlive",
+     "https://www.taxlive.nl/nl/documenten/nieuws/dienst-toeslagen-voert-campagne-over-verhoging-pensioenen/"
+    ]
+   }
   }
  ]
 }

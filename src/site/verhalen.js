@@ -69,9 +69,9 @@ const blok = (v) => {
   return `<article class="verhaal" id="${v.id}" aria-labelledby="v-${v.id}">
 <h2 id="v-${v.id}">${v.kop}</h2>
 <p class="verhaal-wie">${v.onder}</p>
-${f ? `<div class="verhaal-foto">${img(f, '(max-width: 760px) 92vw, 790px', true)}</div>\n` : ''}${praat}
+${f ? `<div class="verhaal-foto">${img(f, '(max-width: 760px) 92vw, 790px', true)}</div>\n` : ''}${v.feit ? `<p class="verhaal-feit"><strong>${v.feit.getal}</strong> ${v.feit.tekst} <a href="${v.feit.bron[1]}" rel="noopener">Bron: ${v.feit.bron[0]}</a></p>\n` : ''}${praat}
 ${boekje(v.maand)}
-<div class="verhaal-les"><h3>En jij?</h3><p>${v.les}</p><p><a class="knop-licht" href="${v.link[0]}">${v.link[1]}</a></p></div>
+<div class="verhaal-les"><h3>${v.vraag}</h3><p>${v.les}</p><p><a class="knop-licht" href="${v.link[0]}">${v.link[1]}</a></p></div>
 </article>`;
 };
 // Helder mag uit een verzonnen verhaal geen antwoord halen: de vraagbaak slaat .voorbeelden over

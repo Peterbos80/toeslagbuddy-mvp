@@ -37,6 +37,8 @@ test('keuring houdt verzonnen echtheid, losse bedragen en herhaling tegen', () =
   assert.match(met({ onder: 'Jan, naam bekend bij de redactie' }), /mag niet/);
   assert.match(met({ onder: 'Jan betaalde € 999' }), /zonder herkomst/);
   assert.match(met({ foto: 'bestaat-niet' }), /foto/);
+  assert.match(met({ vraag: 'Doe dit.' }), /vraag aan de lezer/);
+  assert.match(met({ feit: { getal: '9 op de 10', tekst: 'mensen', bron: ['Iemand', ''] } }), /bron met link/);
   assert.match(met({ les: 'Je krijgt {nu.bestaatniet}.' }), /uit te rekenen/);
   assert.match(met({ maand: { ...v.maand, in: [['Loon', 100]] } }), /huishoudboekje/);
   assert.match(keurNieuw({ ...v, id: 'kopie' }, verhalen()).join(' '), /lijkt te veel/);
