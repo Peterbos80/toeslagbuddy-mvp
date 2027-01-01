@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { allesCheck, kinderbijslag, euro as euroNl } from '../calc/toeslagen.js';
 import { zzpCheck } from '../calc/zzp.js';
 import { NIEUWSTE_JAAR as RJ } from '../calc/params-officieel.js';
-import { FOTOS, img } from './fotos.js';
+import { FOTOS, PORTRETTEN, img } from './fotos.js';
 import config from '../../site.config.js';
 
 export const RUW = JSON.parse(readFileSync(new URL('../../data/verhalen.json', import.meta.url), 'utf8')).verhalen;
@@ -47,7 +47,7 @@ export function maakVerhaal(v) {
 export const verhalen = () => [...RUW].reverse().sort((a, b) => b.datum.localeCompare(a.datum)).map(maakVerhaal);
 const plekVan = (i) => (i < OP_PAGINA ? '/verhalen/' : '/verhalen/eerder/');
 
-const fotoVan = (v) => FOTOS.find((x) => x.id === v.foto);
+const fotoVan = (v) => PORTRETTEN.find((x) => x.id === v.foto) || FOTOS.find((x) => x.id === v.foto);
 const Hoofd = (s) => s[0].toUpperCase() + s.slice(1);
 const regels = (l, meest) => l.map(([naam, n]) => `<tr><th scope="row">${naam}<i style="--b:${Math.max(1, Math.round((n / meest) * 100))}%"></i></th><td>${eur(n)}</td></tr>`).join('');
 const boekje = (m) => {

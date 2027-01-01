@@ -1,6 +1,7 @@
 // Maakt van de gekozen foto's de bestanden voor de site (public/foto/):
 //   git fetch origin foto-gemaakt-<nummer van de run> && git archive FETCH_HEAD | tar -x -C <map>
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map>     alle opdrachten met "gekozen"
+//   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map> --lijst data/portretten.json   de portretten bij de verhalen
 //   CHROMIUM_PATH=… node scripts/foto-ophalen.js <map> --vel vel.jpg   overzicht om te beoordelen
 // Per foto: 960, 720 en 330 breed (3:2) voor de pagina, 1200×675 en 1080×1350 (jpg) om te delen.
 // "licht": 1.3 maakt een te donkere foto lichter. "midden": [x, y] in data/foto-opdrachten.json zegt waar het onderwerp zit (0 tot 1) bij het bijsnijden.
@@ -19,12 +20,14 @@ export function uitsnede(W, H, b, h, [mx, my] = [0.5, 0.5]) {
 export const VORMEN = [['', 960, 640, 'webp', 0.76], ['-midden', 720, 480, 'webp', 0.74], ['-klein', 330, 220, 'webp', 0.74], ['-delen', 1200, 675, 'jpeg', 0.86], ['-staand', 1080, 1350, 'jpeg', 0.86]];
 
 // Alleen voor een foto met "breed": true (de startpagina): over de volle breedte, en een lagere voor de telefoon
+// Portretten bij de verhalen: minder sterk samengeperst, anders wordt huid glad en oogt een gezicht nep
+export const VORMEN_PORTRET = [['', 960, 640, 'webp', 0.86], ['-midden', 720, 480, 'webp', 0.88], ['-klein', 330, 220, 'webp', 0.86]];
 export const VORMEN_BREED = [['-breed', 1536, 640, 'webp', 0.72], ['-breed-klein', 720, 352, 'webp', 0.62]];
 
 async function main() {
   const [map, vlag, vel] = process.argv.slice(2);
   if (!map || !existsSync(map)) { console.log('✗ Geef de map met foto’s op'); process.exit(1); }
-  const lijst = JSON.parse(readFileSync(join(ROOT, 'data/foto-opdrachten.json'), 'utf8')).opdrachten;
+  const lijst = JSON.parse(readFileSync(join(ROOT, vlag === '--lijst' ? vel : 'data/foto-opdrachten.json'), 'utf8')).opdrachten;
   const { chromium } = await import('playwright');
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const p = await browser.newPage();
@@ -39,7 +42,7 @@ async function main() {
     for (const o of lijst.filter((x) => x.gekozen)) {
       const bron = join(map, `${o.id}-${o.gekozen}.jpg`);
       if (!existsSync(bron)) { console.log(`– ${o.id}: niet in de map, de foto op de site blijft staan`); continue; }
-      for (const [eind, b, h, soort, q] of o.breed ? [...VORMEN, ...VORMEN_BREED] : VORMEN) {
+      for (const [eind, b, h, soort, q] of vlag === '--lijst' ? VORMEN_PORTRET : o.breed ? [...VORMEN, ...VORMEN_BREED] : VORMEN) {
         const maat = await p.evaluate(async ([src, wazig, licht]) => { const i = new Image(); i.src = src; await i.decode();
           // Onleesbare letters op een scherm of papier: dat vlak wordt wazig
           const c = Object.assign(document.createElement('canvas'), { width: i.naturalWidth, height: i.naturalHeight }), x = c.getContext('2d'); x.drawImage(i, 0, 0);

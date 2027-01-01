@@ -9,6 +9,8 @@ import { overstapMoment } from './overstap.js';
 const LIJST = JSON.parse(readFileSync(new URL('../../data/foto-opdrachten.json', import.meta.url), 'utf8')).opdrachten;
 const er = (naam) => existsSync(new URL(`../../public/foto/${naam}`, import.meta.url));
 export const FOTOS = LIJST.filter((f) => f.gekozen && er(`${f.bestand}.webp`));
+// Portretten bij de verhalen (docs/verhalen.md): dezelfde maten en dezelfde regels
+export const PORTRETTEN = JSON.parse(readFileSync(new URL('../../data/portretten.json', import.meta.url), 'utf8')).opdrachten.filter((f) => f.gekozen && er(`${f.bestand}.webp`));
 export const FOTO_MAAT = [960, 640];
 export const fotoVoorPagina = (slug) => FOTOS.find((f) => f.paginas.includes(slug)) || null;
 export const fotoOg = (f) => `/foto/${f.bestand}-delen.jpg`;
