@@ -24,7 +24,7 @@ export function leesRegels() {
   }
   return uit;
 }
-const INSTANTIE = { 'hetcak.nl': 'CAK', 'belastingdienst.nl': 'Belastingdienst', 'rijksoverheid.nl': 'Rijksoverheid', 'svb.nl': 'SVB' };
+const INSTANTIE = { 'hetcak.nl': 'CAK', 'belastingdienst.nl': 'Belastingdienst', 'rijksoverheid.nl': 'Rijksoverheid', 'svb.nl': 'SVB', 'zoek.officielebekendmakingen.nl': 'Staatscourant' };
 export function leesBronnen() {
   const index = existsSync(join(ROOT, 'data/familie/bronnen/index.json')) ? lees('data/familie/bronnen/index.json').bronnen : {};
   const uit = {};
@@ -190,6 +190,14 @@ function rekenhulpen() {
   const vooruit = REGELS[`vooruit-wlz-${w.jaar + 1}`];
   // Na 1 januari gelden de regels van vorig jaar niet meer, maar de nieuwe grenzen zijn er wel
   const vorig = !bruikbaar(w) && vooruit && bruikbaar(vooruit);
+  // Vergelijking met het jaar ervoor: de bezoeker ziet wat er is veranderd
+  const jaarEerder = REGELS[`wlz-${w.jaar - 1}`];
+  const paar = vooruit ? [w, vooruit] : jaarEerder ? [jaarEerder, w] : null;
+  const isIngegaan = vorig || !vooruit;
+  // Zorgkosten: de aangifte over vorig jaar én de kosten van dit jaar
+  const zDit = REGELS[`zorgkosten-${z.jaar + 1}`];
+  const zJaren = [z, ...(zDit && bruikbaar(zDit) ? [zDit] : [])];
+  const zNaam = zJaren.map((r) => r.jaar).join(' en ');
   const verkoop = new Date().getFullYear();
   const vast = (t) => t.replace(/€ /g, '€\u00a0'); // euroteken en bedrag op één regel
   const van = (r, laag, hoog) => vast(laag ? `${b(r, laag)} tot ${b(r, hoog)}` : `hoogstens ${b(r, hoog)}`);
@@ -220,15 +228,15 @@ ${veldEuro('arbeid', 'Inkomsten uit werk (als die er zijn)', 'Loon uit werk in d
 <li><strong>Hoge eigen bijdrage:</strong> meestal vanaf de vijfde maand in een instelling. In ${w.jaar} is dat maximaal ${b(w, 'hoogMax')} per maand.</li>
 </ul>
 <p>In sommige persoonlijke situaties blijft ook na 4 maanden de lage eigen bijdrage gelden. Wat voor jullie geldt, staat op de beschikking van het CAK.</p>
-${vooruit ? `<h2>${vorig ? `Wat is er in ${vooruit.jaar} anders?` : `Wat verandert er in ${vooruit.jaar}?`}</h2>
-<p>De bedragen ${vorig ? 'gingen' : 'gaan'} op 1 januari ${vooruit.jaar} iets omhoog. Het CAK rekent ${vorig ? 'nu' : 'dan'} met het inkomen en vermogen van ${vooruit.peiljaar}.</p>
-<div class="tabel-scroll" tabindex="0" role="region" aria-label="Eigen bijdrage Wlz ${w.jaar} en ${vooruit.jaar}"><table class="f-tabel"><thead><tr><th>Per maand</th><th>${w.jaar}</th><th>${vooruit.jaar}</th></tr></thead><tbody>
-<tr><td>Eerste 4 maanden in een instelling, of volledig pakket thuis</td><td>${van(w, 'laagMin', 'laagMax')}</td><td>${van(vooruit, 'laagMin', 'laagMax')}</td></tr>
-<tr><td>Zorg thuis: modulair pakket of pgb</td><td>${van(w, 'mptMin', 'mptMax')}</td><td>${van(vooruit, 'mptMin', 'mptMax')}</td></tr>
-<tr><td>Langer dan 4 maanden in een instelling</td><td>${van(w, '', 'hoogMax')}</td><td>${van(vooruit, '', 'hoogMax')}</td></tr>
-<tr><td>Vermogen dat niet meetelt (alleenstaand)</td><td>${b(w, 'toetsbedragAlleen', 0)}</td><td>${b(vooruit, 'toetsbedragAlleen', 0)}</td></tr>
-<tr><td>Vermogen dat niet meetelt (met partner)</td><td>${b(w, 'toetsbedragPartner', 0)}</td><td>${b(vooruit, 'toetsbedragPartner', 0)}</td></tr></tbody></table></div>
-<p>Krijgt je ouder met AOW een korting omdat de oude ouderentoeslag is vervallen? Die wordt kleiner: in ${vooruit.jaar} gaat er twee derde af, en vanaf 2028 vervalt hij. ${bronLink('cak-wlz-2027', 'CAK: veranderingen in 2027')}</p>` : ''}
+${paar ? `<h2>${isIngegaan ? `Wat is er in ${paar[1].jaar} anders?` : `Wat verandert er in ${paar[1].jaar}?`}</h2>
+<p>De bedragen ${isIngegaan ? 'gingen' : 'gaan'} op 1 januari ${paar[1].jaar} iets omhoog. Het CAK rekent ${isIngegaan ? 'nu' : 'dan'} met het inkomen en vermogen van ${paar[1].peiljaar}.</p>
+<div class="tabel-scroll" tabindex="0" role="region" aria-label="Eigen bijdrage Wlz ${paar[0].jaar} en ${paar[1].jaar}"><table class="f-tabel"><thead><tr><th>Per maand</th><th>${paar[0].jaar}</th><th>${paar[1].jaar}</th></tr></thead><tbody>
+<tr><td>Eerste 4 maanden in een instelling, of volledig pakket thuis</td><td>${van(paar[0], 'laagMin', 'laagMax')}</td><td>${van(paar[1], 'laagMin', 'laagMax')}</td></tr>
+<tr><td>Zorg thuis: modulair pakket of pgb</td><td>${van(paar[0], 'mptMin', 'mptMax')}</td><td>${van(paar[1], 'mptMin', 'mptMax')}</td></tr>
+<tr><td>Langer dan 4 maanden in een instelling</td><td>${van(paar[0], '', 'hoogMax')}</td><td>${van(paar[1], '', 'hoogMax')}</td></tr>
+<tr><td>Vermogen dat niet meetelt (alleenstaand)</td><td>${b(paar[0], 'toetsbedragAlleen', 0)}</td><td>${b(paar[1], 'toetsbedragAlleen', 0)}</td></tr>
+<tr><td>Vermogen dat niet meetelt (met partner)</td><td>${b(paar[0], 'toetsbedragPartner', 0)}</td><td>${b(paar[1], 'toetsbedragPartner', 0)}</td></tr></tbody></table></div>
+<p>Krijgt je ouder met AOW een korting omdat de oude ouderentoeslag is vervallen? Die wordt kleiner: in 2027 gaat er twee derde af, en vanaf 2028 vervalt hij. ${bronLink('cak-wlz-2027', 'CAK: veranderingen in 2027')}</p>` : ''}
 <div class="f-kern"><h2>Drie dingen die vaak verrassen</h2><ul>
 <li><strong>Het CAK kijkt 2 jaar terug.</strong> Voor ${w.jaar} telt het inkomen en vermogen van ${w.peiljaar}${vorig ? `, voor ${vooruit.jaar} dat van ${vooruit.peiljaar}` : ''}.</li>
 <li><strong>Spaargeld telt mee, maar niet alles.</strong> Tot ${b(w, 'toetsbedragAlleen', 0)} (alleenstaand) of ${b(w, 'toetsbedragPartner', 0)} (met partner) telt vermogen niet mee. Van wat daarboven zit, telt 4% mee als inkomen.</li>
@@ -247,12 +255,13 @@ ${vooruit ? `<h2>${vorig ? `Wat is er in ${vooruit.jaar} anders?` : `Wat verande
     rekenhulp({
       slug: '/familie/rekenhulp/zorgkosten/',
       soort: 'zorgkosten',
-      title: `Aftrek zorgkosten ${z.jaar} berekenen: haal je de drempel?`,
-      description: `Bereken de aftrek specifieke zorgkosten voor ${z.jaar}: de drempel bij jouw inkomen en de verhoging van 40% of 113%. Met de bedragen van de Belastingdienst.`,
+      title: `Aftrek zorgkosten ${zNaam}: haal je de drempel?`,
+      description: `Bereken de aftrek specifieke zorgkosten voor ${zNaam}: de drempel bij jouw inkomen en de verhoging van 40% of 113%. Met de officiële bedragen.`,
       h1: 'Aftrek zorgkosten berekenen',
       intro: `Veel ouderen laten de aftrek van zorgkosten liggen. Kijk of je ouder de drempel haalt over ${z.jaar}, en wat de verhoging doet. De aangifte over ${z.jaar} doe je in ${z.jaar + 1}.`,
-      regelIds: [z.id],
+      regelIds: zJaren.map((r) => r.id),
       formulier: `
+${zJaren.length > 1 ? veldKeuze('jaar', 'Over welk jaar?', zJaren.map((r) => [String(r.jaar), r === z ? `${r.jaar}, voor de aangifte van nu` : `${r.jaar}, de kosten van dit jaar`]), { gekozen: String(z.jaar) }) : ''}
 ${veldKeuze('partner', 'Is er het hele jaar een fiscale partner?', [['nee', 'Nee'], ['ja', 'Ja']], { gekozen: 'nee' })}
 ${veldKeuze('aow', 'AOW-leeftijd op 1 januari?', [['ja', 'Ja'], ['nee', 'Nee']], { gekozen: 'ja', hint: 'Met partner: het is genoeg als één van beiden de AOW-leeftijd heeft.' })}
 ${veldEuro('drempelinkomen', 'Drempelinkomen', 'Het totaal van de inkomsten en aftrekposten in box 1, 2 en 3, zonder de persoonsgebonden aftrek. Met partner: samen. Bij alleen AOW en pensioen is dit ongeveer het bruto jaarinkomen.')}
@@ -260,18 +269,20 @@ ${veldEuro('kostenMetVerhoging', 'Zorgkosten die meetellen voor de verhoging', '
 ${veldEuro('kostenZonderVerhoging', 'Kosten voor genees- en heelkundige hulp', 'Bijvoorbeeld tandarts of fysiotherapie die niet is vergoed, en reiskosten voor ziekenbezoek. Hiervoor geldt geen verhoging.')}`,
       uitleg: `
 <h2>Zo werkt de aftrek</h2>
-<p>Zorgkosten die niet zijn vergoed, mag je aftrekken voor zover ze boven een drempel komen. De drempel hangt af van het drempelinkomen. Niet alle zorgkosten tellen mee; de Belastingdienst heeft een overzicht van wat wel en niet aftrekbaar is.</p>
+<p>Zorgkosten die niet zijn vergoed, mag je aftrekken voor zover ze boven een drempel komen. De drempel hangt af van het drempelinkomen. Dit zijn de bedragen voor ${z.jaar}. Niet alle zorgkosten tellen mee; de Belastingdienst heeft een overzicht van wat wel en niet aftrekbaar is.</p>
 <div class="tabel-scroll" tabindex="0" role="region" aria-label="Drempel zorgkosten"><table class="f-tabel"><thead><tr><th>Drempelinkomen (zonder partner)</th><th>Drempel</th></tr></thead><tbody>
 <tr><td>tot en met ${b(z, 'grensLaagAlleen', 0)}</td><td>${b(z, 'drempelMinAlleen', 0)}</td></tr>
 <tr><td>tot en met ${b(z, 'grensHoog', 0)}</td><td>1,65% van het drempelinkomen</td></tr>
 <tr><td>daarboven</td><td>${b(z, 'drempelVastHoog', 0)} + 5,75% van het bedrag boven ${b(z, 'grensHoog', 0)}</td></tr></tbody></table></div>
 <p>Met een fiscale partner tel je kosten en inkomens bij elkaar op; de vaste drempel is dan ${b(z, 'drempelMinPartner', 0)} tot een drempelinkomen van ${b(z, 'grensLaagPartner', 0)}.</p>
+${zJaren[1] ? `<h3>En in ${zJaren[1].jaar}?</h3>
+<p>De bedragen gingen iets omhoog. Tot en met ${b(zJaren[1], 'grensLaagAlleen', 0)} is de drempel ${b(zJaren[1], 'drempelMinAlleen', 0)}, met een fiscale partner ${b(zJaren[1], 'drempelMinPartner', 0)} tot en met ${b(zJaren[1], 'grensLaagPartner', 0)}. Daarboven is het 1,65%, en boven ${b(zJaren[1], 'grensHoog', 0)} is het ${b(zJaren[1], 'drempelVastHoog', 0)} plus 5,75% van het meerdere. De verhoging geldt tot een drempelinkomen van ${b(zJaren[1], 'verhogingGrens', 0)}. ${bronLink('stcrt-belasting-2027', 'Staatscourant: belastingbedragen 2027')}</p>` : ''}
 <div class="f-kern"><h2>De verhoging: meer aftrekken dan je betaalde</h2><ul>
 <li>Is het drempelinkomen niet hoger dan ${b(z, 'verhogingGrens', 0)}? Dan mag je een deel van de kosten verhogen.</li>
 <li>Met de AOW-leeftijd op 1 januari: <strong>113%</strong> erbij. Jonger: 40%.</li>
 <li>De verhoging geldt niet voor genees- en heelkundige hulp en reiskosten ziekenbezoek.</li></ul></div>
 <p>Welke kosten precies meetellen en welke bewijzen je moet bewaren, staat bij de <a href="${esc(BRONNEN['bd-zorgkosten-overzicht']?.url || z.controleerBij)}" rel="noopener">Belastingdienst</a>.</p>`,
-      faq: [['Geldt dit ook voor eerdere jaren?', 'De drempels en grenzen verschillen per jaar. Deze rekenhulp rekent met de bedragen van het jaar dat erboven staat. De bedragen van eerdere jaren staan bij de Belastingdienst.']],
+      faq: [['Geldt dit ook voor eerdere jaren?', 'De drempels en grenzen verschillen per jaar. Deze rekenhulp rekent met de bedragen van het jaar dat je kiest. De bedragen van eerdere jaren staan bij de Belastingdienst.']],
     }),
     rekenhulp({
       slug: '/familie/rekenhulp/wmo/',

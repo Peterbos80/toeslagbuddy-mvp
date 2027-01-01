@@ -109,9 +109,12 @@ export const KINDERBIJSLAG = {
   // Bedragen per kwartaal vanaf 1 juli 2026 (SVB). Eerste helft 2026 tussen haakjes.
   perKwartaal: { tot6: 298.4, tot12: 362.35, tot18: 426.29 },
   perKwartaalEersteHelft: { tot6: 295.07, tot12: 358.3, tot18: 421.53 },
+  // Per nieuw jaar de bedragen per kwartaal vanaf 1 januari. De SVB past ze op 1 juli opnieuw aan.
+  jaren: { 2027: { tot6: 304.88, tot12: 370.21, tot18: 435.54 } },
   // Betaaldagen volgens de SVB (dezelfde bronpagina, gecontroleerd op 30 december 2026)
   betaaldagen: { jaar: 2027, dagen: [['4 januari', '4e kwartaal van 2026'], ['1 april', '1e kwartaal van 2027'], ['1 juli', '2e kwartaal van 2027'], ['4 oktober', '3e kwartaal van 2027']] },
   bronnen: [
+    ['Staatscourant 2026, 45674 – kinderbijslag vanaf 1 januari 2027', 'https://zoek.officielebekendmakingen.nl/stcrt-2026-45674.html'],
     ['SVB – Bedragen en betaaldagen kinderbijslag', 'https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag'],
   ],
 };

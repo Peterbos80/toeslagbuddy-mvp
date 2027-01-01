@@ -13,13 +13,14 @@ test('jaarcheck: per onderdeel klaar of niet, met tabel', () => {
   const klaar = Object.fromEntries(r.map((x) => [x.wat, x.klaar]));
   assert.equal(klaar['Zorgtoeslag, huurtoeslag en kinderopvangtoeslag'], true);
   assert.equal(klaar['Kindgebonden budget'], true);
-  assert.equal(klaar.Kinderbijslag, false, 'nog niet gepubliceerd');
+  assert.equal(klaar.Kinderbijslag, true, 'Staatscourant 2026, 45674');
   assert.equal(klaar['Eigen bijdrage verpleeghuis (CAK)'], true);
   assert.equal(klaar['Erfbelasting'], false);
   assert.equal(klaar['Aftrek zorgkosten'], false, 'nog niet bevestigd telt niet');
   assert.equal(klaar['Salderen'], true);
   assert.match(alsTabel(r, 2027), /\| Familie \| Erfbelasting \| 2026 \| \*\*nee\*\* \|/);
   assert.equal(check({ jaar: 2031, regels })[0].klaar, false);
+  assert.equal(Object.fromEntries(check({ jaar: 2031, regels }).map((x) => [x.wat, x.klaar])).Kinderbijslag, false, 'nog niet gepubliceerd');
 });
 
 test('actueel: op 1 januari vanzelf de nieuwe regel; zonder nieuwe de nieuwste', () => {

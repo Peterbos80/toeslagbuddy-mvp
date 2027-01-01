@@ -28,6 +28,9 @@ import { ZORGTOESLAG_2027_ALLEEN, ZORGTOESLAG_2027_PARTNER, HUURTOESLAG_2027, BR
 import { NIEUWSTE_JAAR, huurtoeslagParams, kinderopvangParams, zorgtoeslagParams, kgbVermogen, kgbParams, KGB_JAAR as KJ } from '../calc/params-officieel.js';
 // Huurtoeslag: rekenen met het nieuwste jaar waarvan alle bedragen officieel zijn
 const HJ = NIEUWSTE_JAAR;
+// Kinderbijslag: het nieuwste jaar waarvan de bedragen in de Staatscourant staan
+const KBJ = B.jaren[HJ] ? HJ : JAAR;
+const KBN = B.jaren[KBJ] || B.perKwartaal;
 const HN = huurtoeslagParams(HJ) || H;
 // Kinderopvangtoeslag: idem, met de volledige officiële tabel van dat jaar
 const ON = kinderopvangParams(HJ) || O;
@@ -402,20 +405,24 @@ ${alleCheckLink}`,
   {
     slug: '/kinderbijslag-berekenen/',
     kort: 'Kinderbijslag berekenen',
-    title: `Kinderbijslag ${JAAR} berekenen – bedragen per kwartaal`,
-    description: `Kinderbijslag ${JAAR}: ${e2(B.perKwartaal.tot6)} (0–5 jaar), ${e2(B.perKwartaal.tot12)} (6–11 jaar) en ${e2(B.perKwartaal.tot18)} (12–17 jaar) per kwartaal. Bereken hoeveel je krijgt.`,
-    h1: `Kinderbijslag berekenen ${JAAR}`,
+    title: `Kinderbijslag ${KBJ} berekenen – bedragen per kwartaal`,
+    description: `Kinderbijslag ${KBJ}: ${e2(KBN.tot6)} (0–5 jaar), ${e2(KBN.tot12)} (6–11 jaar) en ${e2(KBN.tot18)} (12–17 jaar) per kwartaal. Bereken hoeveel je krijgt.`,
+    h1: `Kinderbijslag berekenen ${KBJ}`,
     intro: 'Kinderbijslag krijg je van de SVB voor elk kind tot 18 jaar, ongeacht je inkomen. Bereken hoeveel je per kwartaal en per jaar krijgt.',
     calc: 'kinderbijslag',
     partner: 'belastinghulp',
     body: () => `
-<h2>Bedragen kinderbijslag ${JAAR}</h2>
-${tabel(['Leeftijd kind', 'Per kwartaal (vanaf 1 juli)', 'Per kwartaal (tot 1 juli)'], [
+<h2>Bedragen kinderbijslag ${KBJ}</h2>
+${KBJ > JAAR ? tabel(['Leeftijd kind', `Per kwartaal vanaf 1 januari ${KBJ}`, `Per kwartaal vanaf 1 juli ${JAAR}`], [
+  ['0 tot en met 5 jaar', e2(KBN.tot6), e2(B.perKwartaal.tot6)],
+  ['6 tot en met 11 jaar', e2(KBN.tot12), e2(B.perKwartaal.tot12)],
+  ['12 tot en met 17 jaar', e2(KBN.tot18), e2(B.perKwartaal.tot18)],
+]) : tabel(['Leeftijd kind', 'Per kwartaal (vanaf 1 juli)', 'Per kwartaal (tot 1 juli)'], [
   ['0 tot en met 5 jaar', e2(B.perKwartaal.tot6), e2(B.perKwartaalEersteHelft.tot6)],
   ['6 tot en met 11 jaar', e2(B.perKwartaal.tot12), e2(B.perKwartaalEersteHelft.tot12)],
   ['12 tot en met 17 jaar', e2(B.perKwartaal.tot18), e2(B.perKwartaalEersteHelft.tot18)],
 ])}
-<p>De SVB past de bedragen twee keer per jaar aan: op 1 januari en 1 juli. Onze rekenhulp gebruikt de bedragen vanaf 1 juli ${JAAR}.${HJ > JAAR ? ` De bedragen voor ${HJ} zijn bij onze laatste controle nog niet gepubliceerd. Kijk op svb.nl voor het nieuwste bedrag.` : ''}</p>
+<p>De SVB past de bedragen twee keer per jaar aan: op 1 januari en 1 juli. ${KBJ > JAAR ? `Voor ${KBJ} rekenen we met de bedragen vanaf 1 januari ${KBJ}. Je krijgt ze voor het eerst op ${B.betaaldagen.dagen[1][0]}. Op ${B.betaaldagen.dagen[0][0]} krijg je nog het bedrag van ${JAAR}, want dat is voor oktober, november en december. <span class="bron">Bron: <a href="${B.bronnen[0][1]}" rel="noopener">Staatscourant</a></span>` : `Onze rekenhulp gebruikt de bedragen vanaf 1 juli ${JAAR}.`}</p>
 ${new Date().getFullYear() <= B.betaaldagen.jaar ? `<h2>Betaaldagen kinderbijslag ${B.betaaldagen.jaar}</h2>
 <p>De SVB betaalt altijd ná afloop van een kwartaal.</p>
 ${tabel(['Betaaldag', 'Voor welke maanden'], B.betaaldagen.dagen.map(([dag, waarvoor]) => [`${dag} ${B.betaaldagen.jaar}`, waarvoor]))}
@@ -810,7 +817,7 @@ ${inklap(zorg2027Tabel())}
 <li>Een deel van de huur betaal je altijd zelf: ongeveer <strong>€ ${HUURTOESLAG_2027.eigenDeelOngeveer}</strong> per maand.</li>
 </ul>
 <p class="bron">Bron: <a href="${BRON_HUURTOESLAG_2027}" rel="noopener">Belastingdienst, hoeveel huurtoeslag</a> en <a href="${H27.bronnen[0][1]}" rel="noopener">Ministerie van VRO, huurtoeslagparameters</a>. Automatisch gecontroleerd op ${datumNL(GECONTROLEERD_2027)}.</p>
-<p class="let-op"><strong>Rekenen met ${VOLGEND}:</strong> onze rekenhulpen rekenen met de officiële bedragen van ${VOLGEND}. ${KG27 ? `Alleen voor de kinderbijslag zijn de bedragen voor ${VOLGEND}` : `Voor kindgebonden budget en kinderbijslag zijn de bedragen voor ${VOLGEND}`} nog niet gepubliceerd; daar rekenen we met ${JAAR} en dat staat bij de uitkomst.</p>
+<p class="let-op"><strong>Rekenen met ${VOLGEND}:</strong> onze rekenhulpen rekenen met de officiële bedragen van ${VOLGEND}. ${KG27 ? '' : `Voor het kindgebonden budget zijn de bedragen voor ${VOLGEND} nog niet gepubliceerd; daar rekenen we met ${JAAR} en dat staat bij de uitkomst.`}</p>
 <h2>Lagere vermogensgrens voor zorgtoeslag en kindgebonden budget</h2>
 <p>De vermogensgrens voor zorgtoeslag en kindgebonden budget is in ${VOLGEND} lager. Op 1 januari ${VOLGEND} mag je vermogen niet hoger zijn dan ${euro(Z27.vermogensgrensAlleen)} als je alleen bent, en ${euro(Z27.vermogensgrensPartner)} samen met je toeslagpartner (in ${JAAR}: ${euro(Z.vermogensgrensAlleen)} en ${euro(Z.vermogensgrensPartner)}). Voor huurtoeslag is de grens ${euro(H27.vermogensgrensPerPersoon)} per persoon, ook voor elke huisgenoot. Heb je op 1 januari meer? Stop je toeslag dan meteen in Mijn toeslagen, anders moet je later terugbetalen. <span class="bron">Bron: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-vermogen-zorgtoeslag" rel="noopener">Dienst Toeslagen</a></span></p>
 <h2>Kinderopvangtoeslag ${VOLGEND}</h2>
@@ -818,7 +825,8 @@ ${inklap(zorg2027Tabel())}
 ${KG27 ? `<h2>Kindgebonden budget ${VOLGEND}</h2>
 <p>Je krijgt maximaal <strong>${euro(KG27.bedragPerKind)} per kind per jaar</strong> (in ${JAAR}: ${euro(K.bedragPerKind)}). Is je kind 12 tot en met 15, dan is het ${euro(KG27.bedragPerKind + KG27.extra12tot15)}. Is je kind 16 of 17, dan is het ${euro(KG27.bedragPerKind + KG27.extra16tot17)}. Alleenstaande ouders krijgen er maximaal ${euro(KG27.alleenstaandeOuderkop)} bij (in ${JAAR}: ${euro(K.alleenstaandeOuderkop)}). Je krijgt het hoogste bedrag tot een inkomen van ${euro(KG27.drempelinkomenAlleen)}, of ${euro(KG27.drempelinkomenPartner)} met een toeslagpartner. Daarboven gaat er ${pct(KG27.afbouwpercentage)} van je extra inkomen af. <a href="/kindgebonden-budget-berekenen/">Reken je kindgebonden budget ${VOLGEND} uit</a>. <span class="bron">Bron: <a href="${KG27.bronnen[0][1]}" rel="noopener">Staatscourant</a></span></p>` : ''}
 <h2>Kinderbijslag</h2>
-<p>De kinderbijslag voor ${VOLGEND} is nog niet gepubliceerd. We rekenen met de bedragen die sinds 1 juli 2026 gelden. Er lag een plan om de kinderbijslag extra te verhogen en het kindgebonden budget te verlagen. Dat plan gaat voorlopig niet door: het kabinet werkt aan een nieuw voorstel. <span class="bron">Bron: <a href="https://zoek.officielebekendmakingen.nl/kst-36923-9.html" rel="noopener">brief van de minister aan de Tweede Kamer, 18 september 2026</a></span></p>
+<p>Vanaf 1 januari ${VOLGEND} krijg je per kwartaal <strong>${e2(B.jaren[VOLGEND].tot6)}</strong> voor een kind tot en met 5 jaar, <strong>${e2(B.jaren[VOLGEND].tot12)}</strong> voor een kind van 6 tot en met 11 jaar en <strong>${e2(B.jaren[VOLGEND].tot18)}</strong> voor een kind van 12 tot en met 17 jaar. Je krijgt dit voor het eerst op ${B.betaaldagen.dagen[1][0]}. <a href="/kinderbijslag-berekenen/">Reken je kinderbijslag ${VOLGEND} uit</a>. <span class="bron">Bron: <a href="${B.bronnen[0][1]}" rel="noopener">Staatscourant</a></span></p>
+<p>Er lag een plan om de kinderbijslag extra te verhogen en het kindgebonden budget te verlagen. Dat plan gaat voorlopig niet door: het kabinet werkt aan een nieuw voorstel. <span class="bron">Bron: <a href="https://zoek.officielebekendmakingen.nl/kst-36923-9.html" rel="noopener">brief van de minister aan de Tweede Kamer, 18 september 2026</a></span></p>
 <h2>Wie is je toeslagpartner in ${VOLGEND}?</h2>
 <p>Woon je met iemand samen en staat er een minderjarig kind van een van jullie op je adres? Vanaf 1 januari 2027 ben je daardoor geen toeslagpartners meer. Je kunt nog wel om een andere reden toeslagpartners zijn. <a href="/toeslagpartner/">Kijk wie jouw toeslagpartner is</a>. <span class="bron">Bron: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027" rel="noopener">Dienst Toeslagen</a></span></p>
 <h2>Belangrijke data</h2>
@@ -833,7 +841,7 @@ ${partnerBlok('energie', 'toeslagen-2027')}`,
     faq: [
       [`Hoeveel zorgtoeslag krijg ik in ${VOLGEND}?`, `Maximaal € ${ZORGTOESLAG_2027_ALLEEN[0][1]} per maand als je alleen bent en € ${ZORGTOESLAG_2027_PARTNER[0][1]} met een toeslagpartner. Hoeveel jij krijgt, hangt af van je inkomen: zie de officiële tabel op deze pagina.`],
       [`Wat is de maximale huur voor huurtoeslag in ${VOLGEND}?`, 'Over het deel van je huur boven € 959,71 krijg je geen huurtoeslag. Is iedereen in je huis jonger dan 21, dan is die grens € 517,14.'],
-      [`Wanneer zijn de toeslagbedragen voor ${VOLGEND} bekend?`, `De bedragen voor zorgtoeslag, huurtoeslag${KG27 ? ', kindgebonden budget' : ''} en kinderopvangtoeslag in ${VOLGEND} zijn bekend. Je vindt ze op deze pagina. Alleen de kinderbijslag voor ${VOLGEND} is nog niet gepubliceerd. In december krijg je een brief met je nieuwe voorschot.`],
+      [`Wanneer zijn de toeslagbedragen voor ${VOLGEND} bekend?`, `De bedragen voor zorgtoeslag, huurtoeslag${KG27 ? ', kindgebonden budget' : ''}, kinderopvangtoeslag en kinderbijslag in ${VOLGEND} zijn bekend. Je vindt ze op deze pagina. In december kreeg je een brief met je nieuwe voorschot.`],
     ],
   },
   {

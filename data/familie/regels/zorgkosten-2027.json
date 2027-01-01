@@ -1,0 +1,75 @@
+{
+ "id": "zorgkosten-2027",
+ "titel": "Aftrek specifieke zorgkosten 2027: drempel en verhoging",
+ "jaar": 2027,
+ "geldigVanaf": "2027-01-01",
+ "geldigTot": "2028-12-31",
+ "geldigTotUitleg": "Belastingjaar 2027: de aangifte doe je in 2028, dus de rekenhulp blijft dan nodig",
+ "gecontroleerdOp": "2027-01-01",
+ "status": "bevestigd",
+ "instantie": "Belastingdienst",
+ "controleerBij": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/relatie_familie_en_gezondheid/gezondheid/aftrek_zorgkosten/",
+ "bedragen": {
+  "drempelMinAlleen": {
+   "waarde": 168,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Drempel bij een laag drempelinkomen, zonder fiscale partner"
+  },
+  "grensLaagAlleen": {
+   "waarde": 9831,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Drempelinkomen tot waar de vaste drempel geldt, zonder partner"
+  },
+  "drempelMinPartner": {
+   "waarde": 336,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Drempel bij een laag drempelinkomen, met fiscale partner"
+  },
+  "grensLaagPartner": {
+   "waarde": 19662,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Drempelinkomen tot waar de vaste drempel geldt, met partner"
+  },
+  "grensHoog": {
+   "waarde": 52211,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Drempelinkomen waarboven het hoge percentage geldt"
+  },
+  "drempelVastHoog": {
+   "waarde": 861,
+   "bron": "stcrt-belasting-2027",
+   "afgeleidVan": [
+    "grensHoog",
+    "midden"
+   ],
+   "omschrijving": "Vast deel van de drempel boven de hoge grens: 1,65% van die grens, naar beneden afgerond"
+  },
+  "verhogingGrens": {
+   "waarde": 41763,
+   "bron": "bd-zorgkosten-verhoging",
+   "omschrijving": "Drempelinkomen tot waar de verhoging geldt"
+  }
+ },
+ "percentages": {
+  "midden": {
+   "waarde": 0.0165,
+   "tekst": "1,65% van het drempelinkomen",
+   "bron": "bd-zorgkosten-drempel"
+  },
+  "hoog": {
+   "waarde": 0.0575,
+   "tekst": "5,75% van het bedrag boven",
+   "bron": "bd-zorgkosten-drempel"
+  },
+  "verhogingAow": {
+   "waarde": 1.13,
+   "tekst": "113%",
+   "bron": "bd-zorgkosten-verhoging"
+  },
+  "verhogingJonger": {
+   "waarde": 0.4,
+   "tekst": "40%",
+   "bron": "bd-zorgkosten-verhoging"
+  }
+ }
+}

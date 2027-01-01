@@ -1,6 +1,6 @@
 Bron: https://www.hetcak.nl/veelgestelde-vragen/eigen-bijdrage/aftrek-beschikbaar-inkomen/
 Titel: Wat is de aftrek van het beschikbaar inkomen? | CAK
-Opgehaald: 2026-12-28T13:16:43.236Z
+Opgehaald: 2027-01-01T09:49:05.052Z
 
 # Wat is de aftrek van het beschikbaar inkomen?
 
@@ -64,6 +64,71 @@ Dan geldt er geen aftrek.
 ### Mijn beschikbaar inkomen is hoger dan de vrijstellingsgrens
 
 Dan trekken wij 25% van uw beschikbaar inkomen boven de vrijstellingsgrens af.
+
+
+## De vrijstellingsgrenzen in 2027
+
+
+
+Tabel niet getrouwd
+
+
+
+Ik ben niet getrouwd en heb in 2027: | 
+Vrijstellingsgrens | 
+
+
+
+
+- de AOW-leeftijd bereikt | 
+€ 12.278 | 
+
+
+
+- de AOW-leeftijd nog niet bereikt | 
+
+€ 9.748
+
+| 
+
+
+
+
+
+
+
+
+Tabel getrouwd
+
+
+
+Ik ben getrouwd en ik en/of mijn partner hebben in 2027: | 
+Vrijstellingsgrens | 
+
+
+
+
+
+- de AOW-leeftijd bereikt
+
+| 
+
+€ 14.596
+
+| 
+
+
+
+- de AOW-leeftijd nog niet bereikt | 
+
+€ 16.635
+
+| 
+
+
+
+
+
 
 
 ## De vrijstellingsgrenzen in 2026
@@ -187,71 +252,6 @@ Vrijstellingsgrens |
 - de AOW-leeftijd nog niet bereikt | 
 
 € 17.438
-
-| 
-
-
-
-
-
-
-
-## De vrijstellingsgrenzen in 2024
-
-
-
-Tabel niet getrouwd
-
-
-
-Ik ben niet getrouwd en heb in 2024: | 
-Vrijstellingsgrens | 
-
-
-
-
-- de AOW-leeftijd bereikt | 
-€ 10.028 | 
-
-
-
-- de AOW-leeftijd nog niet bereikt | 
-
-€ 7.555
-
-| 
-
-
-
-
-
-
-
-
-Tabel getrouwd
-
-
-
-Ik ben getrouwd en ik en/of mijn partner hebben in 2024: | 
-Vrijstellingsgrens | 
-
-
-
-
-
-- de AOW-leeftijd bereikt
-
-| 
-
-€ 11.766
-
-| 
-
-
-
-- de AOW-leeftijd nog niet bereikt | 
-
-€ 15.281
 
 | 
 

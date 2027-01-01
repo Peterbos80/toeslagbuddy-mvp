@@ -1,6 +1,6 @@
 Bron: https://www.hetcak.nl/zorg-vanuit-de-wlz/uitleg-eigen-bijdrage-wlz/berekening-hoge-eigen-bijdrage/
 Titel: Hoe berekent het CAK de hoge eigen bijdrage? | CAK
-Opgehaald: 2026-12-28T13:16:43.236Z
+Opgehaald: 2027-01-01T09:49:05.044Z
 
 # Hoe berekent het CAK de hoge eigen bijdrage?
 
@@ -37,7 +37,7 @@ Wij berekenen de hoge eigen bijdrage op basis van uw inkomen en een deel van uw 
 
 
 
-Wilt u zelf uw hoge eigen bijdrage narekenen? Hieronder staat de berekening voor 2026.
+Wilt u zelf uw hoge eigen bijdrage narekenen? Hieronder staat de berekening voor 2027.
 
 
 ## Stap 1. Bereken uw bijdrageplichtig inkomen
@@ -46,7 +46,7 @@ Heeft u een partner? Tel dan het inkomen en vermogen van uw partner ook mee.
 
 
 
-## Neem uw verzamelinkomen of belastbaar loon over 2024
+## Neem uw verzamelinkomen of belastbaar loon over 2025
 
 Het verzamelinkomen is het totaal van uw jaarinkomen uit de 3 belastingboxen van de Belastingdienst:
 
@@ -69,7 +69,7 @@ Heeft u geen aangifte inkomstenbelasting gedaan? Dan is van u alleen een belastb
 
 ### Trek hier de verschuldigde belasting vanaf
 
-Vul hier de belasting in die u in 2024 over uw verzamelinkomen moest betalen. Heeft u geen belastingaangifte gedaan? Vul dan de ingehouden loonheffing in. U vindt dit bedrag op uw jaaropgave.
+Vul hier de belasting in die u in 2025 over uw verzamelinkomen moest betalen. Heeft u geen belastingaangifte gedaan? Vul dan de ingehouden loonheffing in. U vindt dit bedrag op uw jaaropgave.
 
 
 
@@ -99,9 +99,9 @@ Deze aftrekpost zorgt ervoor dat u naast de eigen bijdrage voldoende inkomen ove
 
 
 
-- In 2026 is het zak- en kleedgeld € 4.925 (alleenstaand) en € 7.661 (met partner).
+- In 2027 is het zak- en kleedgeld € 5.157 (alleenstaand) en € 8.022 (met partner).
 
-- In 2025 was het zak- en kleedgeld € 4.583 (alleenstaand) en € 7.129 (met partner).
+- In 2026 was het zak- en kleedgeld € 4.925 (alleenstaand) en € 7.661 (met partner).
 
 
 Lees meer over de aftrekpost voor zak- en kleedgeld.
@@ -116,9 +116,9 @@ De aftrek niet-pensioengerechtigde leeftijd en de aftrek pensioengerechtigde lee
 
 
 
-- Voor pensioengerechtigden is de aftrek in 2026 € 1.294 en voor niet-pensioengerechtigden € 2.315.
+- Voor pensioengerechtigden is de aftrek in 2027 € 1.331 en voor niet-pensioengerechtigden € 2.381.
 
-- In 2025 was de aftrek voor pensioengerechtigden € 1.249 en voor niet-pensioengerechtigden € 2.234.
+- In 2026 was de aftrek voor pensioengerechtigden € 1.294 en voor niet-pensioengerechtigden € 2.315.
 
 
 Lees meer over de aftrek (niet-)pensioengerechtigde leeftijd.
@@ -156,7 +156,7 @@ Lees meer over de aftrek beschikbaar inkomen.
 
 Heeft u de AOW-leeftijd bereikt? En heeft u inkomen uit sparen of beleggen (vermogen)? Dan heeft u misschien recht op de compensatie vervallen ouderentoeslag. Dit is een extra aftrek van uw bijdrageplichtig inkomen. Uw eigen bijdrage wordt hierdoor lager.
 
-Wij trekken de compensatie vervallen ouderentoeslag automatisch af van uw bijdrageplichtig inkomen. U vindt de berekening op uw beschikking. De compensatie vervallen ouderentoeslag is in 2026 maximaal € 1.133 per persoon.
+Wij trekken de compensatie vervallen ouderentoeslag automatisch af van uw bijdrageplichtig inkomen. U vindt de berekening op uw beschikking. De compensatie vervallen ouderentoeslag is in 2026 maximaal € 566,67 per persoon.
 
 
 
@@ -164,7 +164,7 @@ Wij trekken de compensatie vervallen ouderentoeslag automatisch af van uw bijdra
 
 ### Tel hier 4% van het vermogen boven het toetsbedrag bij op
 
-Heeft u en/of uw partner vermogen in box 3 van de Belastingdienst? En was dat in 2024 meer dan het toetsbedrag van € 36.952 (alleenstaand) of € 73.904 (met partner)? Dan telt 4% van het vermogen boven het toetsbedrag mee voor het bijdrageplichtig inkomen.
+Heeft u en/of uw partner vermogen in box 3 van de Belastingdienst? En was dat in 2025 meer dan het toetsbedrag van € 37.395 (alleenstaand) of € 74.790 (met partner)? Dan telt 4% van het vermogen boven het toetsbedrag mee voor het bijdrageplichtig inkomen.
 
 
 
@@ -181,7 +181,7 @@ Heeft u en/of uw partner vermogen in box 3 van de Belastingdienst? En was dat in
 
 ## Maximum
 
-De overheid heeft besloten dat er een maximumbedrag is voor de hoge eigen bijdrage. U betaalt in 2026 nooit meer dan € 3.061,80 hoge eigen bijdrage per maand. In 2025 was dit € 2.954,40.
+De overheid heeft besloten dat er een maximumbedrag is voor de hoge eigen bijdrage. U betaalt in 2027 nooit meer dan € 3.149,40 hoge eigen bijdrage per maand. In 2026 was dit € 3.061,80.
 
 
 

@@ -93,7 +93,7 @@ ${f.partner === 'ja' && kinderen ? h`<p class="f-klein">De partner schiet de erf
   },
 
   zorgkosten(f) {
-    const regel = actueel(R, 'zorgkosten');
+    const regel = R[`zorgkosten-${f.jaar}`] || actueel(R, 'zorgkosten');
     const inkomen = getal(f.drempelinkomen);
     if (inkomen === null) return { fout: 'Vul het drempelinkomen in.', veld: 'drempelinkomen' };
     const r = aftrek(regel, { drempelinkomen: inkomen, partner: f.partner === 'ja', aow: f.aow === 'ja', kostenMetVerhoging: getal(f.kostenMetVerhoging) || 0, kostenZonderVerhoging: getal(f.kostenZonderVerhoging) || 0 });

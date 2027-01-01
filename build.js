@@ -152,12 +152,12 @@ function bronnenHtml() {
       ['Kinderopvangtoeslag', kinderopvangParams(NIEUWSTE_JAAR)],
     ])}`
     : '';
-  return `${nieuw}<h2>Bedragen ${params.JAAR}</h2><p>Laatst gecontroleerd: <strong>${datum(params.GECONTROLEERD_OP)}</strong>. Het kindgebonden budget is op 25 december 2026 opnieuw gecontroleerd en verbeterd: de bedragen voor kinderen vanaf 12 jaar en voor alleenstaande ouders waren te laag.</p>${lijst([
+  return `${nieuw}<h2>Bedragen ${params.JAAR}</h2><p>Laatst gecontroleerd: <strong>${datum(params.GECONTROLEERD_OP)}</strong>. De kinderbijslag voor 2027 is gecontroleerd op 1 januari 2027. Het kindgebonden budget is op 25 december 2026 opnieuw gecontroleerd en verbeterd: de bedragen voor kinderen vanaf 12 jaar en voor alleenstaande ouders waren te laag.</p>${lijst([
     ['Zorgtoeslag', params.ZORGTOESLAG],
     ['Huurtoeslag', params.HUURTOESLAG],
     ['Kindgebonden budget', params.KINDGEBONDEN_BUDGET],
     ['Kinderopvangtoeslag', params.KINDEROPVANGTOESLAG],
-    ['Kinderbijslag', params.KINDERBIJSLAG],
+    ['Kinderbijslag 2026 en 2027', params.KINDERBIJSLAG],
   ])}`;
 }
 

@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bedragStaatIn } from './tekst.js';
-import { regelStatus } from '../../src/familie/regels.js';
+import { regelStatus, waarde } from '../../src/familie/regels.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -38,12 +38,18 @@ export function controleer(regels, leesBron, vandaag = new Date()) {
     const meld = (soort, sleutel, bericht) => bevindingen.push({ regel: r.id, soort, sleutel, bericht });
     for (const veld of ['id', 'titel', 'gecontroleerdOp', 'status', 'instantie', 'controleerBij']) if (!r[veld]) meld('schema', veld, `veld ${veld} ontbreekt`);
     const st = regelStatus(r, vandaag);
+    // Voorbij: de bronpagina gaat nu over het nieuwe jaar, dus het oude bedrag hoort er niet meer te staan
+    if (st === 'verlopen') continue;
     if (st === 'te-controleren') meld('status', 'status', 'regel staat op te-controleren (of is langer dan 400 dagen niet gecontroleerd)');
     for (const [k, v] of Object.entries(r.bedragen || {})) {
       if (!v.bron) { meld('schema', k, 'bedrag zonder bron'); continue; }
       const t = bron(v.bron);
       if (t == null) meld('bron', k, `geen afdruk van bron ${v.bron}`);
-      else if (!bedragStaatIn(t, v.waarde)) meld('bedrag', k, `€ ${v.waarde} staat niet (meer) in bron ${v.bron}`);
+      // Volgens de wet een percentage van een ander bedrag: narekenen in plaats van opzoeken
+      else if (v.afgeleidVan) {
+        const uitkomst = Math.floor(waarde(r, v.afgeleidVan[0]) * waarde(r, v.afgeleidVan[1]));
+        if (uitkomst !== v.waarde) meld('bedrag', k, `€ ${v.waarde} hoort € ${uitkomst} te zijn (${v.afgeleidVan.join(' × ')})`);
+      } else if (!bedragStaatIn(t, v.waarde)) meld('bedrag', k, `€ ${v.waarde} staat niet (meer) in bron ${v.bron}`);
     }
     for (const [k, v] of Object.entries(r.percentages || {})) {
       if (!v.bron) { meld('schema', k, 'percentage zonder bron'); continue; }

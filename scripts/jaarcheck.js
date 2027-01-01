@@ -7,6 +7,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { KINDERBIJSLAG } from '../src/calc/params.js';
 import { isOfficieel, kgbParams, KGB_JAAR, NIEUWSTE_JAAR, BASISJAAR } from '../src/calc/params-officieel.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,12 +21,12 @@ export function familieRegels(map = REGELMAP) {
 export const JAARLIJKS = { wlz: 'Eigen bijdrage verpleeghuis (CAK)', erfbelasting: 'Erfbelasting', zorgkosten: 'Aftrek zorgkosten', wmo: 'Eigen bijdrage Wmo' };
 
 // Zorgtoeslag, huurtoeslag en kinderopvangtoeslag komen samen binnen (scripts/officieel.js),
-// het kindgebonden budget uit de Staatscourant; de kinderbijslag volgt later (params.js)
+// het kindgebonden budget en de kinderbijslag uit de Staatscourant (params-2027.js en params.js)
 export function toeslagen(jaar) {
   return [
     { wat: 'Zorgtoeslag, huurtoeslag en kinderopvangtoeslag', jaarNu: NIEUWSTE_JAAR, klaar: isOfficieel(jaar) },
     { wat: 'Kindgebonden budget', jaarNu: KGB_JAAR, klaar: !!kgbParams(jaar) },
-    { wat: 'Kinderbijslag', jaarNu: BASISJAAR, klaar: BASISJAAR >= jaar },
+    { wat: 'Kinderbijslag', jaarNu: Math.max(BASISJAAR, ...Object.keys(KINDERBIJSLAG.jaren).map(Number)), klaar: BASISJAAR >= jaar || !!KINDERBIJSLAG.jaren[jaar] },
   ];
 }
 

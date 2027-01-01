@@ -1,0 +1,87 @@
+{
+ "id": "erfbelasting-2027",
+ "titel": "Erfbelasting 2027: vrijstellingen en tarieven",
+ "jaar": 2027,
+ "geldigVanaf": "2027-01-01",
+ "geldigTot": "2027-12-31",
+ "gecontroleerdOp": "2027-01-01",
+ "status": "bevestigd",
+ "instantie": "Belastingdienst",
+ "controleerBij": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/hulpmiddel-erfbelasting-berekenen",
+ "bedragen": {
+  "vrijPartner": {
+   "waarde": 849564,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Vrijstelling echtgenoot, geregistreerde partner of samenwonende partner"
+  },
+  "vrijKind": {
+   "waarde": 26912,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Vrijstelling kind, pleegkind of stiefkind"
+  },
+  "vrijKleinkind": {
+   "waarde": 26912,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Vrijstelling kleinkind"
+  },
+  "vrijKindBeperking": {
+   "waarde": 80717,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Vrijstelling kind met een beperking (voorwaarden)"
+  },
+  "vrijOuder": {
+   "waarde": 63725,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Vrijstelling ouder (ouders samen)"
+  },
+  "vrijOverig": {
+   "waarde": 2841,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Vrijstelling andere erfgenaam"
+  },
+  "schijfgrens": {
+   "waarde": 158669,
+   "bron": "stcrt-belasting-2027",
+   "omschrijving": "Grens tussen het lage en het hoge tarief"
+  }
+ },
+ "tarieven": {
+  "partnerKind": {
+   "laag": 0.1,
+   "hoog": 0.2,
+   "bron": "bd-erf-tarieven"
+  },
+  "kleinkind": {
+   "laag": 0.18,
+   "hoog": 0.36,
+   "bron": "bd-erf-tarieven"
+  },
+  "overig": {
+   "laag": 0.3,
+   "hoog": 0.4,
+   "bron": "bd-erf-tarieven"
+  }
+ },
+ "feiten": [
+  {
+   "tekst": "Trek de vrijstelling eerst van uw erfenis af",
+   "bron": "bd-erf-tarieven"
+  },
+  {
+   "tekst": "10%",
+   "bron": "bd-erf-tarieven"
+  },
+  {
+   "tekst": "18%",
+   "bron": "bd-erf-tarieven"
+  },
+  {
+   "tekst": "36%",
+   "bron": "bd-erf-tarieven"
+  },
+  {
+   "tekst": "40%",
+   "bron": "bd-erf-tarieven"
+  }
+ ]
+}

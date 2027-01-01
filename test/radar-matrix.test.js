@@ -205,7 +205,7 @@ test('onvolledig ingevuld: de Radar zegt wat er mist en waar je het invult', () 
   assert.deepEqual(ids(alleen(20000, { wonen: 'koop', kinderen: [8, 5], geschat: [0], opvang: true })), ['leeftijden', 'opvang', 'plaats']);
   const u = radar(alleen(20000, { wonen: 'koop', kinderen: [8], geschat: [0] }), { nu: NU, jaar: JAAR });
   assert.ok(u.aannames.some((t) => /rekenen met 8 jaar/.test(t)), 'een geschatte leeftijd staat erbij');
-  assert.ok(van(u, 'kinderbijslag').noot.includes('2026'), 'kinderbijslag 2027 is nog niet bekend: dat staat erbij');
+  assert.ok(!van(u, 'kinderbijslag').noot, 'kinderbijslag 2027 staat in de Staatscourant: geen voorbehoud meer');
 });
 
 test('krijg je iets wat niet past bij je antwoorden, dan waarschuwt de Radar voor terugbetalen', () => {

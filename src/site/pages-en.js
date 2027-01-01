@@ -24,8 +24,10 @@ const e2 = (n) => euro(n, 2);
 const pct = (n) => `${(n * 100).toLocaleString('en-GB', { maximumFractionDigits: 3 })}%`;
 const pctKot = (p) => `${(p * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 })}%`;
 const VOLGEND = JAAR + 1;
-// Newest year with official amounts (same choice as the Dutch pages); child benefit follows later
+// Newest year with official amounts (same choice as the Dutch pages)
 const HJ = NIEUWSTE_JAAR;
+const KBJ = B.jaren[HJ] ? HJ : JAAR;
+const KBN = B.jaren[KBJ] || B.perKwartaal;
 const HN = huurtoeslagParams(HJ) || H;
 const ON = kinderopvangParams(HJ) || O;
 const ZV = zorgtoeslagParams(HJ) || Z;
@@ -358,19 +360,23 @@ ${checkLink}`,
     taal: 'en',
     nl: '/kinderbijslag-berekenen/',
     kort: 'Child benefit',
-    title: `Child benefit ${JAAR} (kinderbijslag): amounts per quarter`,
-    description: `Dutch child benefit (kinderbijslag) ${JAAR}: ${e2(B.perKwartaal.tot6)} (age 0–5), ${e2(B.perKwartaal.tot12)} (age 6–11) and ${e2(B.perKwartaal.tot18)} (age 12–17) per quarter. Calculate how much you get.`,
-    h1: `Child benefit calculator ${JAAR}`,
+    title: `Child benefit ${KBJ} (kinderbijslag): amounts per quarter`,
+    description: `Dutch child benefit (kinderbijslag) ${KBJ}: ${e2(KBN.tot6)} (age 0–5), ${e2(KBN.tot12)} (age 6–11) and ${e2(KBN.tot18)} (age 12–17) per quarter. Calculate how much you get.`,
+    h1: `Child benefit calculator ${KBJ}`,
     intro: 'The SVB pays child benefit (kinderbijslag) for every child under 18, whatever your income. Calculate how much you get per quarter and per year.',
     calc: 'kinderbijslag',
     body: () => `
-<h2>Child benefit amounts ${JAAR}</h2>
-${tabel(['Age of child', 'Per quarter (from 1 July)', 'Per quarter (before 1 July)'], [
+<h2>Child benefit amounts ${KBJ}</h2>
+${KBJ > JAAR ? tabel(['Age of child', `Per quarter from 1 January ${KBJ}`, `Per quarter from 1 July ${JAAR}`], [
+  ['0 to 5 years', e2(KBN.tot6), e2(B.perKwartaal.tot6)],
+  ['6 to 11 years', e2(KBN.tot12), e2(B.perKwartaal.tot12)],
+  ['12 to 17 years', e2(KBN.tot18), e2(B.perKwartaal.tot18)],
+]) : tabel(['Age of child', 'Per quarter (from 1 July)', 'Per quarter (before 1 July)'], [
   ['0 to 5 years', e2(B.perKwartaal.tot6), e2(B.perKwartaalEersteHelft.tot6)],
   ['6 to 11 years', e2(B.perKwartaal.tot12), e2(B.perKwartaalEersteHelft.tot12)],
   ['12 to 17 years', e2(B.perKwartaal.tot18), e2(B.perKwartaalEersteHelft.tot18)],
 ])}
-<p>The SVB adjusts the amounts twice a year: on 1 January and 1 July. Our calculator uses the amounts from 1 July ${JAAR}.${HJ > JAAR ? ` The amounts for ${HJ} had not been published when we last checked. See svb.nl for the latest amount.` : ''}</p>
+<p>The SVB adjusts the amounts twice a year: on 1 January and 1 July. ${KBJ > JAAR ? `For ${KBJ} we use the amounts from 1 January ${KBJ}. The first payment with the new amounts is in early April ${KBJ}; the January payment is still for the last quarter of ${JAAR}. <span class="bron">Source: <a href="${B.bronnen[0][1]}" rel="noopener">Staatscourant (government gazette)</a></span>` : `Our calculator uses the amounts from 1 July ${JAAR}.`}</p>
 <h2>Who can get child benefit?</h2>
 <ul>
 <li>Your child is under 18 and lives with you, or you contribute substantially to the costs.</li>
