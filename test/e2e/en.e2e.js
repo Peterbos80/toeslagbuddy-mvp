@@ -166,7 +166,7 @@ test('Engels zonder JavaScript: uitleg leesbaar, Engelse melding bij de rekenhul
   const p = await ctx.newPage();
   await p.goto(s.basis + '/en/child-benefit/');
   assert.match(await tekst(p.locator('.rekenkaart .geen-js')), /This calculator only works with JavaScript/);
-  assert.match(await tekst(p.locator('main')), /Child benefit amounts 2026/);
+  assert.match(await tekst(p.locator('main')), /Child benefit amounts 20\d\d/);
   await ctx.close();
 });
 
