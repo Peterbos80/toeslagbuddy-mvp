@@ -37,12 +37,12 @@ export const GIDSEN = [
 <h2>Waarom 2 jaar terug?</h2>
 <p>Het CAK rekent met het inkomen en vermogen van 2 jaar geleden, omdat die gegevens vaststaan. De Belastingdienst geeft ze door. In januari krijg je een beschikking met het bedrag per maand en de berekening.</p>
 <h2>Wat doet spaargeld?</h2>
-<p>Vermogen tot het toetsbedrag telt niet mee. Van het vermogen daarboven telt 4% mee als inkomen. Voorbeeld van het CAK: een echtpaar met € 90.000 spaargeld zit € 16.096 boven het toetsbedrag voor partners. Daarvan telt 4%, dus € 643,84, mee als inkomen.</p>
+<p>Vermogen tot het toetsbedrag telt niet mee. Van het vermogen daarboven telt 4% mee als inkomen. Voorbeeld van het CAK: een echtpaar met € 90.000 spaargeld zit in 2027 € 15.210 boven het toetsbedrag voor partners. Daarvan telt 4%, dus € 608,40, mee als inkomen.</p>
 <h2>En als het huis wordt verkocht?</h2>
 <p>De opbrengst wordt spaargeld. Dat telt mee vanaf het moment dat het op 1 januari op de bank staat, en het CAK kijkt 2 jaar terug. Je merkt een verkoop dus pas later in de eigen bijdrage. Reken het door met de rekenhulp.</p>
 <h2>Kun je de bijdrage niet betalen?</h2>
 <p>Neem contact op met het CAK. Is het inkomen nu veel lager dan 2 jaar geleden, dan kun je een aanpassing aanvragen. Soms is een vrijstelling of betalingsregeling mogelijk.</p>`,
-    bronnen: ['cak-wlz-2026', 'cak-toetsbedrag', 'cak-wlz-aanpassen'],
+    bronnen: ['cak-wlz-2027', 'cak-toetsbedrag', 'cak-wlz-aanpassen'],
     hulp: ['/familie/rekenhulp/verpleeghuis/', 'Bereken de eigen bijdrage'],
   },
   {

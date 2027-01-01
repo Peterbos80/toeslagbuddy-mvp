@@ -1,0 +1,209 @@
+{
+ "id": "wlz-2027",
+ "titel": "Eigen bijdrage Wet langdurige zorg (Wlz) 2027",
+ "jaar": 2027,
+ "peiljaar": 2025,
+ "geldigVanaf": "2027-01-01",
+ "geldigTot": "2027-12-31",
+ "gecontroleerdOp": "2027-01-01",
+ "status": "bevestigd",
+ "instantie": "CAK",
+ "controleerBij": "https://www.hetcak.nl/zelf-regelen/eigen-bijdrage-rekenhulp/",
+ "bedragen": {
+  "laagMin": {
+   "waarde": 218.6,
+   "bron": "cak-wlz-laag",
+   "omschrijving": "Lage eigen bijdrage, minimum per maand"
+  },
+  "laagMax": {
+   "waarde": 1147.8,
+   "bron": "cak-wlz-laag",
+   "omschrijving": "Lage eigen bijdrage, maximum per maand"
+  },
+  "hoogMax": {
+   "waarde": 3149.4,
+   "bron": "cak-wlz-hoog",
+   "omschrijving": "Hoge eigen bijdrage, maximum per maand"
+  },
+  "toetsbedragAlleen": {
+   "waarde": 37395,
+   "bron": "cak-wlz-laag",
+   "omschrijving": "Toetsbedrag vermogen, alleenstaand"
+  },
+  "toetsbedragPartner": {
+   "waarde": 74790,
+   "bron": "cak-wlz-laag",
+   "omschrijving": "Toetsbedrag vermogen, met partner"
+  },
+  "zakKleedgeldAlleen": {
+   "waarde": 5157,
+   "bron": "cak-wlz-hoog",
+   "omschrijving": "Zak- en kleedgeld per jaar, alleenstaand"
+  },
+  "zakKleedgeldPartner": {
+   "waarde": 8022,
+   "bron": "cak-wlz-hoog",
+   "omschrijving": "Zak- en kleedgeld per jaar, met partner"
+  },
+  "aftrekPensioen": {
+   "waarde": 1331,
+   "bron": "cak-wlz-hoog",
+   "omschrijving": "Aftrek pensioengerechtigde leeftijd per jaar"
+  },
+  "aftrekNietPensioen": {
+   "waarde": 2381,
+   "bron": "cak-wlz-hoog",
+   "omschrijving": "Aftrek niet-pensioengerechtigde leeftijd per jaar"
+  },
+  "ouderentoeslagMax": {
+   "waarde": 566.67,
+   "bron": "cak-wlz-laag",
+   "omschrijving": "Compensatie vervallen ouderentoeslag, maximum per persoon"
+  },
+  "mptInkomensaftrek": {
+   "waarde": 7948.6,
+   "bron": "cak-wlz-laag",
+   "omschrijving": "Inkomensaftrek bij mpt of pgb per jaar"
+  },
+  "mptAftrekMaand": {
+   "waarde": 187.4,
+   "bron": "cak-wlz-laag",
+   "omschrijving": "Mpt/pgb-aftrek per maand"
+  },
+  "mptMin": {
+   "waarde": 31.2,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Lage eigen bijdrage bij mpt of pgb, minimum per maand"
+  },
+  "mptMax": {
+   "waarde": 960.4,
+   "bron": "cak-wlz-2027",
+   "omschrijving": "Lage eigen bijdrage bij mpt of pgb, maximum per maand"
+  },
+  "zvwPremie": {
+   "waarde": 2112,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Standaardpremie basisverzekering 2025 per persoon per jaar"
+  },
+  "zvwMinNietPensioen": {
+   "waarde": 2112,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Aftrek Zvw stap 1, minimum per persoon, nog niet pensioengerechtigd"
+  },
+  "zvwMinAlleenPensioen": {
+   "waarde": 3183.84,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Aftrek Zvw stap 1, minimum per persoon, ongehuwd en pensioengerechtigd"
+  },
+  "zvwMinGehuwdPensioen": {
+   "waarde": 2847.46,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Aftrek Zvw stap 1, minimum per persoon, gehuwd en pensioengerechtigd"
+  },
+  "zvwMax": {
+   "waarde": 6102.45,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Aftrek Zvw stap 1, maximum per persoon"
+  },
+  "zorgtoeslagAlleen": {
+   "waarde": 1573,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Zorgtoeslag in de aftrek Zvw, ongehuwd"
+  },
+  "zorgtoeslagGehuwd": {
+   "waarde": 3146,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Zorgtoeslag in de aftrek Zvw, gehuwd (samen)"
+  },
+  "zorgtoeslagDrempel": {
+   "waarde": 28406,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Inkomen waarboven de zorgtoeslag in de aftrek Zvw daalt"
+  },
+  "zorgtoeslagVermogenAlleen": {
+   "waarde": 141896,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Vermogensgrens zorgtoeslag in de aftrek Zvw, alleen"
+  },
+  "zorgtoeslagVermogenPartner": {
+   "waarde": 179429,
+   "bron": "cak-aftrek-zvw",
+   "omschrijving": "Vermogensgrens zorgtoeslag in de aftrek Zvw, met partner"
+  },
+  "vrijstellingAlleenAow": {
+   "waarde": 12278,
+   "bron": "cak-aftrek-beschikbaar",
+   "omschrijving": "Vrijstellingsgrens beschikbaar inkomen, niet getrouwd, AOW-leeftijd"
+  },
+  "vrijstellingAlleenJonger": {
+   "waarde": 9748,
+   "bron": "cak-aftrek-beschikbaar",
+   "omschrijving": "Vrijstellingsgrens beschikbaar inkomen, niet getrouwd, nog geen AOW-leeftijd"
+  },
+  "vrijstellingGehuwdAow": {
+   "waarde": 14596,
+   "bron": "cak-aftrek-beschikbaar",
+   "omschrijving": "Vrijstellingsgrens beschikbaar inkomen, getrouwd, AOW-leeftijd"
+  },
+  "vrijstellingGehuwdJonger": {
+   "waarde": 16635,
+   "bron": "cak-aftrek-beschikbaar",
+   "omschrijving": "Vrijstellingsgrens beschikbaar inkomen, getrouwd, nog geen AOW-leeftijd"
+  }
+ },
+ "percentages": {
+  "laag": {
+   "waarde": 0.1,
+   "tekst": "Neem 10% van uw bijdrageplichtig inkomen",
+   "bron": "cak-wlz-laag"
+  },
+  "vermogen": {
+   "waarde": 0.04,
+   "tekst": "4% van het vermogen boven het toetsbedrag",
+   "bron": "cak-wlz-laag"
+  },
+  "arbeid": {
+   "waarde": 0.15,
+   "tekst": "15% van de inkomsten uit arbeid",
+   "bron": "cak-wlz-hoog"
+  },
+  "zvwBijdrage": {
+   "waarde": 0.0526,
+   "tekst": "5,26% van uw verzamelinkomen",
+   "bron": "cak-aftrek-zvw"
+  },
+  "zorgtoeslagAfbouw": {
+   "waarde": 0.1367,
+   "tekst": "13,67% van uw inkomen boven",
+   "bron": "cak-aftrek-zvw"
+  },
+  "beschikbaar": {
+   "waarde": 0.25,
+   "tekst": "25% van uw beschikbaar inkomen boven de vrijstellingsgrens",
+   "bron": "cak-aftrek-beschikbaar"
+  }
+ },
+ "feiten": [
+  {
+   "tekst": "We kijken naar de gegevens van 2 jaar geleden",
+   "bron": "cak-wlz-laag"
+  },
+  {
+   "tekst": "Per 1 januari 2027 gaat er 2/3 van de korting af",
+   "bron": "cak-wlz-2027"
+  },
+  {
+   "tekst": "Wij berekenen de eigen bijdrage voor 2027 met het inkomen en eventueel vermogen (zoals spaargeld) van 2025",
+   "bron": "cak-wlz-2027"
+  }
+ ],
+ "bronnen": [
+  "cak-wlz-2027",
+  "cak-wlz-laag",
+  "cak-wlz-hoog",
+  "cak-aftrek-zvw",
+  "cak-aftrek-beschikbaar",
+  "cak-toetsbedrag",
+  "cak-aftrek-pensioen"
+ ]
+}

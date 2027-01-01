@@ -1,6 +1,6 @@
 Bron: https://www.hetcak.nl/zorg-vanuit-de-wlz/uitleg-eigen-bijdrage-wlz/berekening-lage-eigen-bijdrage/
 Titel: Hoe berekent het CAK de lage eigen bijdrage? | CAK
-Opgehaald: 2026-12-28T13:16:43.236Z
+Opgehaald: 2027-01-01T09:49:05.043Z
 
 # Hoe berekent het CAK de lage eigen bijdrage?
 
@@ -37,7 +37,7 @@ Wij berekenen de lage eigen bijdrage op basis van uw inkomen en een deel van uw 
 
 
 
-Wilt u zelf uw lage eigen bijdrage narekenen? Hieronder staat de berekening voor 2026.
+Wilt u zelf uw lage eigen bijdrage narekenen? Hieronder staat de berekening voor 2027.
 
 
 ## Stap 1. Bereken uw bijdrageplichtig inkomen
@@ -46,7 +46,7 @@ Heeft u een partner? Tel dan het inkomen en vermogen van uw partner ook mee.
 
 
 
-### Neem uw verzamelinkomen of belastbaar loon over 2024
+### Neem uw verzamelinkomen of belastbaar loon over 2025
 
 Het verzamelinkomen is het totaal van uw jaarinkomen uit de 3 belastingboxen van de Belastingdienst:
 
@@ -71,7 +71,7 @@ Heeft u geen aangifte inkomstenbelasting gedaan? Dan is van u alleen een belastb
 
 Heeft u de AOW-leeftijd bereikt? En heeft u inkomen uit sparen of beleggen (vermogen)? Dan heeft u misschien recht op de compensatie vervallen ouderentoeslag. Dit is een extra aftrek van uw bijdrageplichtig inkomen. Uw eigen bijdrage wordt hierdoor lager.
 
-Wij trekken de compensatie vervallen ouderentoeslag automatisch af van uw bijdrageplichtig inkomen. U vindt de berekening op uw beschikking. De compensatie vervallen ouderentoeslag is in 2026 maximaal € 1.133 per persoon.
+Wij trekken de compensatie vervallen ouderentoeslag automatisch af van uw bijdrageplichtig inkomen. U vindt de berekening op uw beschikking. De compensatie vervallen ouderentoeslag is in 2027 maximaal € 566,67 per persoon.
 
 
 
@@ -85,9 +85,9 @@ En was dat in 2024 meer dan het toetsbedrag van:
 
 
 
-- € 36.952 (alleenstaand)
+- € 37.395 (alleenstaand)
 
-- € 73.904 (met partner)
+- € 74.790 (met partner)
 
 
 Dan telt 4% van het vermogen boven het toetsbedrag mee voor het bijdrageplichtig inkomen.
@@ -100,7 +100,7 @@ Dan telt 4% van het vermogen boven het toetsbedrag mee voor het bijdrageplichtig
 
 Heeft u zorg in de vorm van een modulair pakket thuis (mpt)? Of regelt u de zorg zelf met een persoonsgebonden budget (pgb)?
 
-Dan mag u € 7.727,60 aftrekken. Dit is de inkomensaftrek mpt/pgb.
+Dan mag u € 7.948,60 aftrekken. Dit is de inkomensaftrek mpt/pgb.
 
 
 
@@ -113,7 +113,7 @@ Dan mag u € 7.727,60 aftrekken. Dit is de inkomensaftrek mpt/pgb.
 
 - Deel dit door 12.
 
-- Mpt of pgb? Trek dan nog € 182,20 ervan af. Dit is de mpt/pgb-aftrek.
+- Mpt of pgb? Trek dan nog € 187,40 ervan af. Dit is de mpt/pgb-aftrek.
 
 
 
@@ -123,9 +123,9 @@ Er geldt een minimum en een maximum voor de lage eigen bijdrage.
 
 
 
-- U betaalt in 2026 minimaal € 212,60 en maximaal € 1.115,80 per maand.
+- U betaalt in 2027 minimaal € 218,60 en maximaal € 1.147,80 per maand.
 
-- In 2025 was dat minimaal € 205,00 en maximaal € 1.076,60 per maand.
+- In 2026 was dat minimaal € 212,60,00 en maximaal € 1.115, 80 per maand.
 
 
 

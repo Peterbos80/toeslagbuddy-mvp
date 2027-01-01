@@ -285,7 +285,7 @@ export function checkClient(rij, { jaar = BASISJAAR, feiten = null } = {}) {
 
   // Kinderbijslag: geen voorschotgegeven, alleen herinnering bij kinderen
   if (c.kinderen.length) {
-    const kb = kinderbijslag({ kinderen: c.kinderen });
+    const kb = kinderbijslag({ kinderen: c.kinderen, jaar });
     if (kb.recht) {
       signalen.push({ soort: 'info', prioriteit: 3, toeslag: 'Kinderbijslag', bedragJaar: 0, tekst: `Controleer of kinderbijslag (SVB) wordt ontvangen: ± € ${kb.perKwartaal.toFixed(2).replace('.', ',')} per kwartaal.` });
     }

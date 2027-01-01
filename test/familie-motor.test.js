@@ -16,20 +16,30 @@ const wlz = regels['wlz-2026'];
 const erf = regels['erfbelasting-2026'];
 
 test('regels: elk bedrag en elke zin staat letterlijk in de afdruk van zijn officiële bron', () => {
-  const b = controleer(regels, leesBronBestand, VANDAAG);
+  // Haalde de robot de pagina op ná onze laatste controle, dan is een afwijking nieuws (een melding
+  // in de wekelijkse controle) en geen fout: anders houdt een gewijzigde overheidspagina de site tegen.
+  const opgehaald = (id) => (leesBronBestand(id)?.match(/^Opgehaald: (\d{4}-\d\d-\d\d)/m) || [])[1] || '';
+  const b = controleer(regels, leesBronBestand).filter((x) => {
+    const r = regels[x.regel];
+    const v = [r.bedragen, r.percentages, r.tarieven, r.termijnen].map((g) => g?.[x.sleutel]).find(Boolean) || (r.feiten || [])[Number(String(x.sleutel).replace('feit ', '')) - 1];
+    return !(v?.bron && opgehaald(v.bron) > r.gecontroleerdOp);
+  });
   assert.deepEqual(b, [], JSON.stringify(b, null, 1));
 });
 
 test('regelcheck: een fout bedrag of een verdwenen zin wordt gevonden', () => {
-  const kopie = structuredClone(regels);
-  kopie['wlz-2026'].bedragen.laagMin.waarde = 212.61;
-  kopie['salderen'].feiten[0].tekst = 'De salderingsregeling blijft bestaan';
-  delete kopie['wmo-2026'].bedragen.abonnementstarief.bron;
-  const b = controleer(kopie, leesBronBestand, VANDAAG);
-  assert.ok(b.some((x) => x.regel === 'wlz-2026' && x.sleutel === 'laagMin' && x.soort === 'bedrag'));
-  assert.ok(b.some((x) => x.regel === 'salderen' && x.soort === 'feit'));
-  assert.ok(b.some((x) => x.regel === 'wmo-2026' && x.soort === 'schema'));
-  assert.equal(b.length, 3);
+  // Eigen regel en brontekst, zodat deze proef niet verandert als een echte pagina verandert
+  const regel = { id: 'proef-2026', titel: 'Proef', gecontroleerdOp: '2026-11-01', status: 'bevestigd', instantie: 'CAK', controleerBij: 'https://voorbeeld.nl', geldigTot: '2026-12-31', bedragen: { min: { waarde: 212.6, bron: 'x' }, grens: { waarde: 52211, bron: 'x' }, vast: { waarde: 861, bron: 'x', afgeleidVan: ['grens', 'midden'] } }, percentages: { midden: { waarde: 0.0165, tekst: '1,65% van het inkomen', bron: 'x' } }, feiten: [{ tekst: 'Salderen stopt', bron: 'x' }] };
+  const bron = () => 'U betaalt € 212,60. De grens is € 52.211. Dat is 1,65% van het inkomen. Salderen stopt.';
+  assert.deepEqual(controleer({ a: regel }, bron, VANDAAG), []);
+  const kopie = structuredClone(regel);
+  kopie.bedragen.min.waarde = 212.61;
+  kopie.bedragen.vast.waarde = 862;
+  kopie.feiten[0].tekst = 'Salderen blijft bestaan';
+  delete kopie.bedragen.grens.bron;
+  assert.deepEqual(controleer({ a: kopie }, bron, VANDAAG).map((x) => `${x.soort} ${x.sleutel}`), ['bedrag min', 'schema grens', 'bedrag vast', 'feit feit 1']);
+  // Na afloop van het jaar gaat de bronpagina over het nieuwe jaar: het oude bedrag is dan geen afwijking meer
+  assert.deepEqual(controleer({ a: kopie }, bron, new Date('2027-01-05')), []);
 });
 
 test('regels: veilig uitvallen als een regel te oud, onbevestigd of verlopen is', () => {
@@ -41,15 +51,17 @@ test('regels: veilig uitvallen als een regel te oud, onbevestigd of verlopen is'
   assert.throws(() => waarde(wlz, 'bestaatNiet'), /Onbekende regelwaarde/);
   assert.ok(bronnenVan(wlz).includes('cak-wlz-laag'));
   assert.equal(regelVoor(regels, 'wlz-', VANDAAG).id, 'wlz-2026');
-  assert.equal(regelVoor(regels, 'wlz-', new Date('2027-03-01')), null);
+  assert.equal(regelVoor(regels, 'wlz-', new Date('2027-03-01')).id, 'wlz-2027');
+  assert.equal(regelVoor(regels, 'wlz-', new Date('2030-03-01')), null);
 });
 
 test('jaarwisseling: het bedrag van de Wmo schakelt vanzelf om, zorgkosten blijven bruikbaar voor de aangifte', () => {
   assert.equal(actueel(regels, 'wmo', new Date('2026-12-31T12:00:00')).bedragen.abonnementstarief.waarde, 21.8);
   assert.equal(actueel(regels, 'wmo', new Date('2027-01-02T12:00:00')).bedragen.abonnementstarief.waarde, 22.4);
   assert.equal(regelStatus(actueel(regels, 'zorgkosten', new Date('2027-04-01')), new Date('2027-04-01')), 'bevestigd');
-  // Grenzen vooraf zijn nooit een rekenregel: ze tellen niet als 'wlz-2027'
-  assert.notEqual(actueel(regels, 'wlz', new Date('2027-01-02')).id, 'vooruit-wlz-2027');
+  assert.equal(actueel(regels, 'wlz', new Date('2027-01-02')).id, 'wlz-2027');
+  // Grenzen vooraf zijn nooit een rekenregel
+  assert.notEqual(actueel({ ...regels, 'vooruit-wlz-2031': { id: 'vooruit-wlz-2031', jaar: 2031 } }, 'wlz', new Date('2031-01-02')).id, 'vooruit-wlz-2031');
 });
 
 test('tekst: HTML naar tekst, bedragen en links', () => {
@@ -61,9 +73,9 @@ test('tekst: HTML naar tekst, bedragen en links', () => {
   assert.deepEqual(linksVan(html, 'https://voorbeeld.nl/a/'), [{ url: 'https://voorbeeld.nl/x', tekst: 'menu' }, { url: 'https://voorbeeld.nl/zorg', tekst: 'de uitleg' }]);
 });
 
-test('wlz: rekenvoorbeeld van het CAK (vermogen € 90.000 met partner → € 643,84 erbij)', () => {
-  // Bron cak-toetsbedrag: "€ 90.000 - € 73.904 = € 16.096; 4% = € 643,84"
-  assert.ok(leesBronBestand('cak-toetsbedrag').includes('643,84'));
+test('wlz: rekenvoorbeelden van het CAK (vermogen € 90.000 met partner)', () => {
+  // CAK, toetsbedrag 2027: "€ 90.000 - € 74.790 = € 15.210; 4% = € 608,40". In 2026 was dat € 643,84.
+  assert.deepEqual(vermogensbijtelling(regels['wlz-2027'], { vermogen: 90000, partner: true }), { toetsbedrag: 74790, boven: 15210, bijtelling: 608.4 });
   assert.deepEqual(vermogensbijtelling(wlz, { vermogen: 90000, partner: true }), { toetsbedrag: 73904, boven: 16096, bijtelling: 643.84 });
   assert.equal(vermogensbijtelling(wlz, { vermogen: 30000 }).bijtelling, 0);
 });
@@ -113,6 +125,34 @@ test('wlz: hoge eigen bijdrage volgt de stappen van het CAK', () => {
   assert.ok(v.perMaandLaagst < v.perMaand);
   // De stappen tellen op tot het jaarbedrag
   assert.ok(r.stappen.some((s) => s.tekst === 'Zak- en kleedgeld' && s.bedrag === -4925));
+});
+
+test('wlz 2027: hoge bijdrage met de bedragen van het CAK voor 2027', () => {
+  const r27 = regels['wlz-2027'];
+  const invoer = { verzamelinkomen: 30000, belasting: 3000, vermogen: 0, aow: true };
+  // stap 1: 2.112 + 5,26% × 30.000 = 3.690; zorgtoeslag: 1.573 − 13,67% × 1.594 = 1.355,10
+  assert.deepEqual(aftrekZvw(r27, invoer), { stap1: 3690, zorgtoeslag: 1355.1, aftrek: 2334.9 });
+  // bpi = 30.000 − 3.000 − 2.334,90 − 5.157 − 1.331 = 18.177,10
+  // beschikbaar = 30.000 − 3.000 − 2.112 − 5.157 − 1.331 = 18.400; boven 12.278 = 6.122; 25% = 1.530,50
+  const r = hogeBijdrage(r27, invoer);
+  assert.equal(r.bijdrageplichtigInkomen, 18177.1);
+  assert.equal(r.perJaar, 16646.6);
+  assert.equal(r.perMaand, 1387.22);
+  assert.equal(lageBijdrage(r27, { verzamelinkomen: 15000 }).perMaand, 218.6);
+  assert.equal(lageBijdrage(r27, { verzamelinkomen: 30000, mpt: true }).perMaand, 31.2);
+  assert.equal(lageBijdrage(r27, { verzamelinkomen: 30000, vermogen: 50000, aow: true }).compensatieMax, 566.67);
+});
+
+test('2027: erfbelasting en zorgkosten met de bedragen uit de Staatscourant', () => {
+  const e = regels['erfbelasting-2027'];
+  assert.equal(erfbelasting(e, { waarde: 100000, relatie: 'kind' }).belasting, Math.floor((100000 - 26912) * 0.1));
+  assert.equal(erfbelasting(e, { waarde: 849564, relatie: 'partner' }).belasting, 0);
+  const z = regels['zorgkosten-2027'];
+  assert.equal(drempel(z, { drempelinkomen: 9831 }), 168);
+  assert.equal(drempel(z, { drempelinkomen: 19662, partner: true }), 336);
+  assert.equal(drempel(z, { drempelinkomen: 62211 }), 861 + 575);
+  assert.equal(aftrek(z, { drempelinkomen: 41763, aow: true, kostenMetVerhoging: 1000 }).verhoging, 1130);
+  assert.equal(aftrek(z, { drempelinkomen: 41764, aow: true, kostenMetVerhoging: 1000 }).verhoging, 0);
 });
 
 test('erfbelasting 2026: vrijstelling en twee schijven per relatie', () => {

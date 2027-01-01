@@ -1,5 +1,6 @@
 // De stand van het bedrijf in totalen: voor de audit en de CEO in de werksessie.
-// Alleen aantallen. Geen namen, webadressen, mailadressen of teksten van organisaties.
+// Alleen aantallen, en de open bevindingen van de controleur (vaste zinnen met een aantal).
+// Geen namen, webadressen, mailadressen of teksten van organisaties.
 // Gaat alleen versleuteld door het openbare logboek (agents/bezoek.js).
 const per = (tabel, veld, waar = 'true') => `(select coalesce(jsonb_object_agg(k, n), '{}') from (select ${veld} as k, count(*)::int as n from ${tabel} where ${waar} group by 1) x)`;
 
@@ -16,4 +17,5 @@ export const VRAAG_BEDRIJF = `select jsonb_build_object(
   'rapporten', (select coalesce(jsonb_agg(jsonb_build_array(week, gemaild) order by week desc), '[]') from agents.rapporten),
   'geheugen', (select coalesce(jsonb_object_agg(sleutel, to_char(bijgewerkt, 'MM-DD HH24:MI')), '{}') from agents.geheugen),
   'fouten_week', (select count(*)::int from agents.logboek where niveau = 'fout' and op > now() - interval '7 days'),
+  'bevindingen', (select coalesce(jsonb_agg(jsonb_build_object('sleutel', sleutel, 'ernst', ernst, 'wat', wat, 'bewijs', bewijs, 'sinds', to_char(eerst, 'MM-DD HH24:MI')) order by eerst), '[]') from private.bevindingen where opgelost is null),
   'kantoren', ${per('public.organisaties', 'abonnement')}) as bedrijf`;

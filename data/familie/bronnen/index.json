@@ -16,26 +16,26 @@
   "cak-wlz-laag": {
    "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/uitleg-eigen-bijdrage-wlz/berekening-lage-eigen-bijdrage/",
    "onderwerp": "wlz",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.043Z",
    "status": "ok",
    "titel": "Hoe berekent het CAK de lage eigen bijdrage? | CAK",
-   "hash": "9acf7aa5d2cf8f61d2df56010eba8fc8b7655b2c44d9c783a5cb2a26c59455fc",
-   "tekens": 2995,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
-   "gewijzigd": false,
-   "gewijzigdOp": null
+   "hash": "47de3476dea1460d153832c244fff73bcacbbe4869ea22b0948a07ca2b11b53c",
+   "tekens": 3000,
+   "opgehaald": "2027-01-01T09:49:05.043Z",
+   "gewijzigd": true,
+   "gewijzigdOp": "2027-01-01T09:49:05.043Z"
   },
   "cak-wlz-hoog": {
    "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/uitleg-eigen-bijdrage-wlz/berekening-hoge-eigen-bijdrage/",
    "onderwerp": "wlz",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.044Z",
    "status": "ok",
    "titel": "Hoe berekent het CAK de hoge eigen bijdrage? | CAK",
-   "hash": "971fbd92482c6fe7372f077f9500d925312d7ff21580a36978c2b34f81bed8cf",
-   "tekens": 4851,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
-   "gewijzigd": false,
-   "gewijzigdOp": null
+   "hash": "46ce00faf343c807b30e84dc16670190c81b6aec6f74452daae42621781c57ee",
+   "tekens": 4852,
+   "opgehaald": "2027-01-01T09:49:05.044Z",
+   "gewijzigd": true,
+   "gewijzigdOp": "2027-01-01T09:49:05.044Z"
   },
   "cak-wlz-gegevens": {
    "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/welke-gegevens-bepaalt-cak-eigen",
@@ -270,14 +270,14 @@
   "bd-zorgkosten-verhoging": {
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/relatie_familie_en_gezondheid/gezondheid/aftrek_zorgkosten/hoe_berekent_u_uw_aftrek/verhoging_specifieke_zorgkosten",
    "onderwerp": "zorgkosten",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.049Z",
    "status": "ok",
    "titel": "Verhoging specifieke zorgkosten | Belastingdienst",
-   "hash": "2be48e6ddd83aa8d7fbdf6c8e762350adfffdb2081bf13856ce4dabc332ebcec",
+   "hash": "7772f5a9ddc4efdd7422295636d8f7f57b967d7ef8b33d34517062d267af9f14",
    "tekens": 1591,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
-   "gewijzigd": false,
-   "gewijzigdOp": null
+   "opgehaald": "2027-01-01T09:49:05.049Z",
+   "gewijzigd": true,
+   "gewijzigdOp": "2027-01-01T09:49:05.049Z"
   },
   "bd-toeslagen-definitief": {
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-na-een-overlijden/content/definitieve-berekening-toeslagen-na-een-overlijden",
@@ -368,50 +368,50 @@
   "cak-aftrek-zvw": {
    "url": "https://www.hetcak.nl/veelgestelde-vragen/eigen-bijdrage/aftrek-zorgverzekeringswet-beschikking/",
    "onderwerp": "wlz",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.050Z",
    "status": "ok",
    "titel": "Wat is de aftrek Zorgverzekeringswet op mijn beschikking? | CAK",
-   "hash": "a997e35794fa0d1de35b204b78b90a72eb474412a14660e3ab04606cd848ef47",
-   "tekens": 9408,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
-   "gewijzigd": false,
-   "gewijzigdOp": null
+   "hash": "eda1010609901ce7f979a7466cdaaa6d489330bc0886f789748bd3a1d241bb27",
+   "tekens": 9563,
+   "opgehaald": "2027-01-01T09:49:05.050Z",
+   "gewijzigd": true,
+   "gewijzigdOp": "2027-01-01T09:49:05.050Z"
   },
   "cak-aftrek-beschikbaar": {
    "url": "https://www.hetcak.nl/veelgestelde-vragen/eigen-bijdrage/aftrek-beschikbaar-inkomen/",
    "onderwerp": "wlz",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.052Z",
    "status": "ok",
    "titel": "Wat is de aftrek van het beschikbaar inkomen? | CAK",
-   "hash": "e9dae0809a66c5d76f4961afc9164723192a8c90bdf6d78c09ac8888d8538f1b",
+   "hash": "f7e9f7c7b258d118e86ea5074a4a44621402efc6b1a7be3ce0bc66851f28d6d3",
    "tekens": 2475,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
-   "gewijzigd": false,
-   "gewijzigdOp": null
+   "opgehaald": "2027-01-01T09:49:05.052Z",
+   "gewijzigd": true,
+   "gewijzigdOp": "2027-01-01T09:49:05.052Z"
   },
   "cak-aftrek-pensioen": {
    "url": "https://www.hetcak.nl/veelgestelde-vragen/eigen-bijdrage/aftrek-pensioengerechtigde-leeftijd/",
    "onderwerp": "wlz",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.052Z",
    "status": "ok",
    "titel": "Wat is de aftrek (niet-)pensioengerechtigde leeftijd? | CAK",
-   "hash": "a1f10fe5ce93123047fb726a2f43579cd04a76363dcb679839020dc75bea0a21",
+   "hash": "6593f0a091e70870a5784504b8947876adf3f39a4e8516b334805ab0b32e5d65",
    "tekens": 1146,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
-   "gewijzigd": false,
-   "gewijzigdOp": null
+   "opgehaald": "2027-01-01T09:49:05.052Z",
+   "gewijzigd": true,
+   "gewijzigdOp": "2027-01-01T09:49:05.052Z"
   },
   "cak-toetsbedrag": {
    "url": "https://www.hetcak.nl/veelgestelde-vragen/eigen-bijdrage/toetsbedrag-vermogen/",
    "onderwerp": "wlz",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.053Z",
    "status": "ok",
    "titel": "Wat is het toetsbedrag voor vermogen? | CAK",
-   "hash": "41130b78e978150c20d3a69d4ba4c1e122fe7e0002206753f0093bcfaeb7bc55",
+   "hash": "5236885ace44cd551d0906572f274cba9e738822583469dc20caca6407bc01b0",
    "tekens": 1313,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
-   "gewijzigd": false,
-   "gewijzigdOp": null
+   "opgehaald": "2027-01-01T09:49:05.053Z",
+   "gewijzigd": true,
+   "gewijzigdOp": "2027-01-01T09:49:05.053Z"
   },
   "cak-partner": {
    "url": "https://www.hetcak.nl/veelgestelde-vragen/eigen-bijdrage/partner-eigen-bijdrage/",
@@ -797,12 +797,12 @@
   "cak-wlz-2027": {
    "url": "https://www.hetcak.nl/zorg-vanuit-de-wlz/nieuws-wlz/wlz-beschermd-wonen-veranderingen-2027/",
    "onderwerp": "wlz",
-   "gecontroleerd": "2026-12-28T13:16:43.236Z",
+   "gecontroleerd": "2027-01-01T09:49:05.021Z",
    "status": "ok",
    "titel": "Wlz en beschermd wonen: wat verandert er in 2027? | CAK",
    "hash": "ce75980b1cc0ea51209be1f8538a002aa0b6282f4f12c18835abca13edc37b9b",
    "tekens": 2308,
-   "opgehaald": "2026-12-28T13:16:43.236Z",
+   "opgehaald": "2027-01-01T09:49:05.021Z",
    "gewijzigd": false,
    "gewijzigdOp": null
   },
@@ -827,6 +827,18 @@
    "hash": "d513260b19ff18c0830632cf808010c8ed0626329ecae66c3e4d5ce4d0f25cd4",
    "tekens": 2963,
    "opgehaald": "2026-12-28T13:16:43.236Z",
+   "gewijzigd": false,
+   "gewijzigdOp": null
+  },
+  "stcrt-belasting-2027": {
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html",
+   "onderwerp": "erfbelasting",
+   "gecontroleerd": "2027-01-01T09:49:05.045Z",
+   "status": "ok",
+   "titel": "Staatscourant 2026, 43889 | Overheid.nl > Officiële bekendmakingen",
+   "hash": "4fbbb9160f99a789a7aae94e891c64b13fe67a04f3f3ea10cd9bdc844095b0ad",
+   "tekens": 39271,
+   "opgehaald": "2027-01-01T09:49:05.045Z",
    "gewijzigd": false,
    "gewijzigdOp": null
   }

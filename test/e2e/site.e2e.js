@@ -4,6 +4,8 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { start, open, axeBron, paginas } from './helpers.js';
 import { zzpCheck } from '../../src/calc/zzp.js';
+import { KINDERBIJSLAG } from '../../src/calc/params.js';
+import { NIEUWSTE_JAAR } from '../../src/calc/params-officieel.js';
 
 let s;
 // Tekst ophalen met alle soorten spaties (ook vaste spaties in bedragen) als één spatie
@@ -80,7 +82,8 @@ test('rekenhulpen geven de officiële voorbeeldbedragen', async () => {
   await b.locator('[name=aantalKinderen]').fill('1');
   await b.locator('select[name=kind1]').selectOption('3');
   await b.locator('button[type=submit]').click();
-  assert.match(await tekst(b.locator('[data-result]')), /€ 298,40 per kwartaal/);
+  const kb = (KINDERBIJSLAG.jaren[NIEUWSTE_JAAR] || KINDERBIJSLAG.perKwartaal).tot6;
+  assert.ok((await tekst(b.locator('[data-result]'))).includes(`€ ${kb.toFixed(2).replace('.', ',')} per kwartaal`), `kinderbijslag € ${kb}`);
   // Toetsingsinkomen
   const t = await open(ctx, s.basis + '/toetsingsinkomen/', fouten);
   await t.locator('[name=brutoMaand]').fill('2.500');

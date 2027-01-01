@@ -104,6 +104,11 @@ test('kinderopvangtoeslag: percentages en maximale uurprijs', () => {
 test('kinderbijslag: bedragen per kwartaal vanaf juli 2026', () => {
   const r = kinderbijslag({ kinderen: [2, 8, 15] });
   assert.equal(r.perKwartaal, 298.4 + 362.35 + 426.29);
+  // Staatscourant 2026, 45674: vanaf 1 januari 2027
+  const n = kinderbijslag({ kinderen: [5, 6, 11, 12, 17, 18], jaar: 2027 });
+  assert.equal(n.perKwartaal, Math.round((304.88 + 2 * 370.21 + 2 * 435.54) * 100) / 100);
+  assert.equal(n.bedragenVan, 2027);
+  assert.equal(r.bedragenVan, 2026);
 });
 
 test('alles-check: telt alle toeslagen op', () => {

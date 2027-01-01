@@ -226,7 +226,7 @@ export function kinderopvangtoeslag(i) {
  * @param {{kinderen: number[], taal?: string}} i leeftijden
  */
 export function kinderbijslag(i) {
-  const p = KINDERBIJSLAG.perKwartaal;
+  const p = KINDERBIJSLAG.jaren[jaarVan(i)] || KINDERBIJSLAG.perKwartaal;
   const kinderen = (i.kinderen || []).map(num).filter((l) => l < 18);
   if (!kinderen.length) return resultaat(0, T(i).kbKinderen, {}, T(i));
   const kwartaal = kinderen.reduce((s, l) => s + (l < 6 ? p.tot6 : l < 12 ? p.tot12 : p.tot18), 0);
@@ -238,7 +238,7 @@ export function kinderbijslag(i) {
     perMaand: Math.round(jaar / 12),
     reden: null,
     jaar: jaarVan(i),
-    bedragenVan: BASISJAAR,
+    bedragenVan: KINDERBIJSLAG.jaren[jaarVan(i)] ? jaarVan(i) : BASISJAAR,
   };
 }
 

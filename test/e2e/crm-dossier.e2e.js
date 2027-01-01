@@ -175,7 +175,10 @@ test('brief als pdf: gelezen op dit apparaat, en met één klik bij schulden en 
 test('foto van een brief in het dossier: gelezen, met de waarschuwing om te vergelijken', async () => {
   const { ctx, d } = await open('/contacts/0/show?tab=details&d=post', { viewport: { width: 390, height: 844 } });
   await d.locator('input[type=file]').setInputFiles(new URL('../fixtures/brieffotos/foto-cjib-gewoon.jpg', import.meta.url).pathname);
-  await d.getByText('Gelezen van een foto. Vergelijk de datum en de bedragen met de brief.').waitFor({ timeout: 90000 }); assert.match(await tekst(d), /CJIB[\s\S]*11 januari 2027/); await ctx.close();
+  await d.getByText('Gelezen van een foto. Vergelijk de datum en de bedragen met de brief.').waitFor({ timeout: 90000 });
+  // De uitleg verschijnt net na de melding: erop wachten in plaats van meteen kijken
+  for (let i = 0; i < 50 && !/CJIB[\s\S]*11 januari 2027/.test(await tekst(d)); i++) await new Promise((r) => setTimeout(r, 200));
+  assert.match(await tekst(d), /CJIB[\s\S]*11 januari 2027/); await ctx.close();
 });
 
 test('lijst uit een ander pakket: kolommen herkend, zelf aan te passen, en voor elke cliënt een link', async () => {

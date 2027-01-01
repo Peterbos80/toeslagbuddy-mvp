@@ -1,6 +1,6 @@
 Bron: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/relatie_familie_en_gezondheid/gezondheid/aftrek_zorgkosten/hoe_berekent_u_uw_aftrek/verhoging_specifieke_zorgkosten
 Titel: Verhoging specifieke zorgkosten | Belastingdienst
-Opgehaald: 2026-12-28T13:16:43.236Z
+Opgehaald: 2027-01-01T09:49:05.049Z
 
 Lees voor
 
@@ -22,6 +22,18 @@ Het percentage waarmee u uw specifieke zorgkosten mag verhogen, hangt af van uw 
 
 Hebt u een fiscale partner en heeft 1 van u beiden de AOW-leeftijd bereikt, maar de ander nog niet? Dan geldt het hoge percentage voor u beiden.
 
+### Verhoging specifieke zorgkosten in 2027
+
+U hebt op 1 januari nog niet de AOW-leeftijd
+
+U hebt op 1 januari de AOW-leeftijd
+
+Uw gezamenlijke drempelinkomen is niet hoger dan € 41.763
+
+40%
+
+113%
+
 ### Verhoging specifieke zorgkosten in 2026
 
 U hebt op 1 januari nog niet de AOW-leeftijd
@@ -41,18 +53,6 @@ U hebt op 1 januari nog niet de AOW-leeftijd
 U hebt op 1 januari de AOW-leeftijd
 
 Uw gezamenlijke drempelinkomen is niet hoger dan € 40.502
-
-40%
-
-113%
-
-### Verhoging specifieke zorgkosten in 2024
-
-U hebt op 1 januari nog niet de AOW-leeftijd
-
-U hebt op 1 januari de AOW-leeftijd
-
-Uw gezamenlijke drempelinkomen is niet hoger dan € 40.021
 
 40%
 
