@@ -34,7 +34,7 @@ on:
         type: string
         default: ''
       wat:
-        description: Bij leessleutel - 'bedrijf' geeft ook de totalen van de organisatie, 'uitnodigingen' telt wie zelf om contact vraagt, 'post' toont de post (scripts/post.js)
+        description: Bij leessleutel - 'bedrijf' geeft ook de totalen van de organisatie, 'gedrag' wat bezoekers per stap doen, 'uitnodigingen' telt wie zelf om contact vraagt, 'post' toont de post (scripts/post.js)
         type: string
         default: ''
       bericht:

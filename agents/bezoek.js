@@ -7,6 +7,7 @@ import { constants, createCipheriv, createDecipheriv, createPublicKey, privateDe
 import { maakApi } from '../scripts/supabase-installeren.js';
 import { maakOpslag } from './opslag.js';
 import { VRAAG_BEDRIJF } from './bedrijf.js';
+import { VRAAG_GEDRAG } from './gedrag.js';
 
 const DAG = `(now() at time zone 'Europe/Amsterdam')::date`;
 const som = (soort, waar) => `coalesce(sum(aantal) filter (where soort = '${soort}' and ${waar}), 0)::int`;
@@ -47,5 +48,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } catch { console.log('Geen geldige leessleutel: er worden geen cijfers getoond.'); process.exit(1); }
   const api = maakApi({ token: process.env.SUPABASE_ACCESS_TOKEN, ref: process.env.SUPABASE_PROJECT_REF });
   const opslag = maakOpslag(async (query) => { const r = await api.sql(query); return Array.isArray(r) ? r : []; });
-  console.log(`VERSLEUTELD ${versleutel({ ...(await opslag.sql(VRAAG))[0], ...(process.env.WAT === 'bedrijf' ? (await opslag.sql(VRAAG_BEDRIJF))[0] : {}) }, process.env.LEES_SLEUTEL)}`);
+  console.log(`VERSLEUTELD ${versleutel({ ...(await opslag.sql(VRAAG))[0], ...(process.env.WAT === 'bedrijf' ? (await opslag.sql(VRAAG_BEDRIJF))[0] : process.env.WAT === 'gedrag' ? (await opslag.sql(VRAAG_GEDRAG))[0] : {}) }, process.env.LEES_SLEUTEL)}`);
 }
