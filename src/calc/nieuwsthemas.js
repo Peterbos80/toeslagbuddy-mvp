@@ -130,6 +130,15 @@ export const THEMAS = [
     check: ['/hoger-inkomen-toeslag/', 'Geldt dit voor mij?'], bron: ['Belastingdienst: mijn toeslag klopt niet', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/mijn-toeslag-klopt-niet'],
   },
   {
+    // Plan, nog geen wet: Kamerstuk 37 102. Wordt het wet of vervalt het, dan hier en op de pagina aanpassen
+    id: 'zorgtoeslag-plan', mensen: 200, bereik: 2, geld: 3, van: '2026-12-17', tot: '2027-12-31',
+    woorden: /(?=.*zorgtoeslag)(?=.*(verdwijn|afschaf|afgeschaft|schrap|vervalt|kwijt|vermogen|spaargeld|2028))/i,
+    kop: 'Plan voor 2028: minder spaargeld toegestaan voor zorgtoeslag', wie: 'Je krijgt zorgtoeslag en je hebt spaargeld',
+    wat: 'Het kabinet wil de grens voor spaargeld vanaf 2028 verlagen. Het is nog geen wet. In 2027 blijft je zorgtoeslag gewoon bestaan.',
+    doen: ['Nu hoef je niets te doen.', 'Kijk of je spaargeld boven de nieuwe grens zou komen.'],
+    check: ['/vermogensgrens-toeslagen/#plan-2028', 'Wat zou er veranderen?'], bron: ['Kamerstuk 37 102: wijziging van de Wet op de zorgtoeslag', 'https://zoek.officielebekendmakingen.nl/kst-1286368.html'],
+  },
+  {
     id: 'vermogen', bereik: 2, geld: 3, van: '2026-12-01', tot: '2027-01-01', datum: ['2027-01-01'],
     woorden: /vermogensgrens|spaargeld|\bbox ?3\b|vermogen/i,
     kop: 'Op 1 januari telt je spaargeld', wie: 'Je hebt spaargeld of beleggingen',

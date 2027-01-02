@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { themaVan } from '../src/calc/nieuwsthemas.js';
 import { analyseer, rapportMarkdown, KALENDER } from '../scripts/behoefte-lib.js';
 import { ONDERWERPEN, onderwerpenIn } from '../src/calc/onderwerpen.js';
 
@@ -39,6 +40,16 @@ test('momenten en oude titels', () => {
   assert.ok(r.momenten.some((m) => m.pagina === '/zorgverzekering-overstappen/' && !m.bestaat));
   for (const k of KALENDER) assert.ok(k.maanden.every((m) => m >= 1 && m <= 12));
   const md = rapportMarkdown(r, { metHelder: false });
-  assert.match(md, /GOATCOUNTER_TOKEN/);
+  assert.match(md, /eigen teller/);
   assert.match(md, /huurtoeslag-berekenen/);
+});
+
+test('gewoon nieuws over hogere bedragen is gedekt; een plan om af te schaffen krijgt een eigen antwoord', () => {
+  const kop = (titel) => ({ titel, datum: '2026-12-20T08:00:00Z', link: 'https://x/' + titel.length, bron: 'NOS' });
+  const gedekt = ['Duurdere vliegtickets, meer loon en hogere toeslagen: deze veranderingen merk je dit jaar', 'Deadline nadert: tot deze datum kun je nog toeslagen aanvragen', 'Ouders met kindgebonden budget krijgen vanaf 1 januari een hoger bedrag'];
+  const plan = 'Zorgtoeslag stijgt in 2027, maar verdwijnt mogelijk voor 4,8 miljoen huishoudens', open = 'Kabinet wil kinderbijslag vervangen door een hoger gezinsbudget';
+  const r = analyseer({ index, nieuws: [...gedekt, plan, open].map(kop), nieuwsteJaar: 2027, nu: NU });
+  assert.deepEqual(r.nieuws.map((n) => n.titel), [open]);
+  assert.equal(themaVan(kop(plan)).id, 'zorgtoeslag-plan');
+  assert.equal(themaVan(kop('Zorgtoeslag 2027: dit zijn de bedragen')).id, 'bedragen');
 });

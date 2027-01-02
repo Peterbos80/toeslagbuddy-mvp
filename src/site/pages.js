@@ -36,6 +36,8 @@ const HN = huurtoeslagParams(HJ) || H;
 const ON = kinderopvangParams(HJ) || O;
 // Vermogensgrenzen van het nieuwste jaar
 const ZV = zorgtoeslagParams(HJ) || Z;
+// Wetsvoorstel 37 102 (17 december 2026): de grens voor zorgtoeslag vanaf 1 januari 2028, nog te indexeren. Nog geen wet
+const PLAN_2028 = { alleen: 59357, partner: 118714 };
 const KV = kgbVermogen(HJ) ? { vermogensgrensAlleen: kgbVermogen(HJ).alleen, vermogensgrensPartner: kgbVermogen(HJ).partner } : K;
 // Kindgebonden budget: het nieuwste jaar waarvan alle bedragen in de Staatscourant staan
 const KN = kgbParams(KJ) || K;
@@ -226,6 +228,7 @@ ${alleCheckLink}`,
       [`Wat is de inkomensgrens voor zorgtoeslag in ${JAAR + 1}?`, `${euro(maxInkomenZorg(JAAR + 1, false))} per jaar voor alleenstaanden en ${euro(maxInkomenZorg(JAAR + 1, true))} voor jou en je toeslagpartner samen. In ${JAAR} was dat ${euro(Z.maxInkomenAlleen)} en ${euro(Z.maxInkomenPartner)}.`],
       ['Krijgen studenten zorgtoeslag?', 'Ja, vanaf 18 jaar. Studiefinanciering telt niet als inkomen, een bijbaan wel. Let op: verdien je in het jaar dat je afstudeert veel, dan moet je misschien terugbetalen. Geef een nieuw inkomen dus op tijd door.'],
       [`Kan ik zorgtoeslag over ${new Date().getFullYear() - 1} nog aanvragen?`, `Ja, tot en met ${aanvraagTot(new Date().getFullYear() - 1)}, ook als je nooit eerder zorgtoeslag had. Had je er recht op, dan krijg je het geld van dat jaar alsnog. <a href="/toeslagen-aanvragen/#terug">Zo vraag je het aan</a>.`],
+      ...(HJ === 2027 ? [['Verdwijnt de zorgtoeslag?', `In 2027 niet: je krijgt gewoon zorgtoeslag. In het nieuws gaat het soms over het idee om de zorgtoeslag voor iedereen te schrappen en de zorgpremie te verlagen. Dat is geen wet, en we vonden op 2 januari 2027 ook geen wetsvoorstel daarvoor. Er ligt wel een wetsvoorstel om de grens voor spaargeld vanaf 2028 te verlagen naar ${euro(PLAN_2028.alleen)} (samen ${euro(PLAN_2028.partner)}). <a href="/vermogensgrens-toeslagen/#plan-2028">Lees wat dat betekent</a>.`]] : []),
       ['Wanneer wordt zorgtoeslag uitbetaald?', 'Dienst Toeslagen betaalt elke maand een voorschot, meestal rond de 20e, voor de maand erna. De precieze dagen staan op onze pagina met uitbetaaldata.'],
       ['Moet ik zorgtoeslag terugbetalen als mijn inkomen stijgt?', 'Ja, als je inkomen hoger uitvalt dan je hebt doorgegeven. Geef veranderingen daarom meteen door via Mijn toeslagen.'],
     ],
@@ -667,6 +670,15 @@ ${ZV.vermogensgrensAlleen < Z.vermogensgrensAlleen ? `<p class="let-op"><strong>
 <div data-vc-uitkomst aria-live="polite"></div>
 </section>
 <p class="subtiel">Voor ${HJ + 1} zijn nog geen officiële vermogensgrenzen bekend. Zodra Dienst Toeslagen ze publiceert, staan ze hier; we controleren dat elke dag.</p>
+${HJ === 2027 ? `<h2 id="plan-2028">Plan voor 2028: lagere grens voor zorgtoeslag</h2>
+<p>Het kabinet wil dat je vanaf 1 januari 2028 minder spaargeld mag hebben voor zorgtoeslag. <strong>Dit is nog geen wet.</strong> De Tweede en Eerste Kamer moeten het eerst goedkeuren.</p>
+${tabel(['Zorgtoeslag', 'Nu, in 2027', 'Plan voor 2028'], [
+  ['Alleenstaand', euro(ZV.vermogensgrensAlleen), euro(PLAN_2028.alleen)],
+  ['Met toeslagpartner', euro(ZV.vermogensgrensPartner), euro(PLAN_2028.partner)],
+])}
+<p>De bedragen voor 2028 worden nog een keer aangepast aan de prijzen. Het kabinet verwacht dat ongeveer 200.000 huishoudens hierdoor geen zorgtoeslag meer krijgen. Voor huurtoeslag en kindgebonden budget verandert dit plan niets.</p>
+<p>Je hoeft nu niets te doen: in 2027 gelden de grenzen bovenaan deze pagina. Gaat het plan door, dan telt je vermogen op 1 januari 2028.</p>
+<p class="bron">Bron: <a href="https://zoek.officielebekendmakingen.nl/kst-1286368.html" rel="noopener">voorstel van wet</a> en <a href="https://zoek.officielebekendmakingen.nl/kst-1286372.html" rel="noopener">toelichting</a>, Kamerstuk 37 102, 17 december 2026.</p>` : ''}
 <h2>Wat telt als vermogen?</h2>
 <p>Dienst Toeslagen kijkt naar je vermogen in box 3 op <strong>1 januari</strong>: spaargeld, beleggingen, een tweede huis en andere bezittingen, min je schulden. Je eigen woning waarin je woont telt niet mee. Er geldt een drempel voor schulden: kleine schulden mag je niet aftrekken. Het vermogen van je kinderen onder de 18 telt bij jou mee.</p>
 <p class="let-op">Zit je vermogen op 1 januari boven de grens, dan heb je dat <strong>hele jaar</strong> geen recht op die toeslag. Ook niet als je later in het jaar minder hebt.</p>
@@ -677,6 +689,7 @@ ${alleCheckLink}`,
       [`Hoeveel spaargeld mag je hebben voor zorgtoeslag in ${HJ}?`, `${euro(ZV.vermogensgrensAlleen)} als je alleen bent, ${euro(ZV.vermogensgrensPartner)} samen met je toeslagpartner. Het gaat om je vermogen op 1 januari ${HJ}.${ZV.vermogensgrensAlleen < Z.vermogensgrensAlleen ? ` In ${HJ - 1} was dat nog ${euro(Z.vermogensgrensAlleen)}.` : ''}`],
       [`Hoeveel spaargeld mag je hebben voor huurtoeslag in ${HJ}?`, `${euro(HN.vermogensgrensPerPersoon)} per persoon, ${euro(HN.vermogensgrensPerPersoon * 2)} samen met je toeslagpartner. Elke andere medebewoner mag zelf ook niet meer dan ${euro(HN.vermogensgrensPerPersoon)} hebben.`],
       [`Wat moet ik doen als mijn vermogen in ${HJ} boven de grens zit?`, `Stop die toeslag zelf in Mijn toeslagen of de app Toeslagen. Krijg je hem toch, dan moet je hem na afloop van het jaar terugbetalen.`],
+      ...(HJ === 2027 ? [['Gaat de vermogensgrens voor zorgtoeslag in 2028 omlaag?', `Dat wil het kabinet: naar ${euro(PLAN_2028.alleen)} als je alleen bent en ${euro(PLAN_2028.partner)} samen. Het is een wetsvoorstel van 17 december 2026. De Tweede en Eerste Kamer moeten het nog goedkeuren. <a href="/vermogensgrens-toeslagen/#plan-2028">Lees wat er verandert</a>.`]] : []),
       ['Telt mijn auto mee als vermogen?', 'Een auto voor eigen gebruik telt meestal niet mee als vermogen in box 3.'],
     ],
   },

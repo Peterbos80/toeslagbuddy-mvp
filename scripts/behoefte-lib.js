@@ -64,6 +64,8 @@ export function analyseer({ index, nieuws = [], kandidaten = [], hits = [], tite
     if ((thema && thema.id !== 'bedragen') || nietVoorBezoekers(n)) continue;
     // "Toeslagen 2027: ..." gaat over de bedragen van dat jaar, en die staan op de site
     if (thema && new RegExp(`toeslag(en)?\\s+${nieuwsteJaar}`, 'i').test(n.titel)) continue;
+    // Een bericht dat bedragen stijgen of dat een termijn afloopt, is ook gedekt; een plan om iets af te schaffen niet
+    if (thema && GEWOON.test(n.titel) && !INGRIJPEND.test(n.titel)) continue;
     const r = beantwoord(n.titel, zoeker, {}, nu);
     if (r.soort === 'antwoord' && !r.brief) continue;
     nieuwsGaten.push({ titel: n.titel, link: n.link, bron: n.bron, datum: String(n.datum).slice(0, 10), onderwerpen: onderwerpenIn(`${n.titel} ${n.samenvatting || ''}`, 4), beste: r.beste?.u || null, soort: r.soort });
@@ -98,11 +100,15 @@ export function analyseer({ index, nieuws = [], kandidaten = [], hits = [], tite
   return { gemaakt: nu.toISOString().slice(0, 10), helder: helderLijst.slice(0, 25), nieuws: nieuwsGaten.slice(0, 30), themas, officieel, momenten, oud: oud.sort((a, b) => a.slug.localeCompare(b.slug)) };
 }
 
+/** Gewoon nieuws over hogere bedragen en termijnen: dat staat op de site. */
+const GEWOON = /(hoger|stijg|omhoog)[^.]*(toeslag|budget|kinderbijslag|bedrag)|(toeslag|budget|kinderbijslag)[^.]*(hoger|stijg|omhoog)|deadline[^.]*toeslag|toeslag[^.]*deadline/i;
+const INGRIJPEND = /verdwijn|afschaf|afgeschaft|schrap|nieuwe (regeling|toeslag|subsidie)|wetsvoorstel|vervang/i;
+
 /** Het rapport als Markdown, voor het GitHub-issue. */
 export function rapportMarkdown(r, { metHelder }) {
   const regels = [`Automatische behoeftescan van ${r.gemaakt}. Dit issue wordt elke dag bijgewerkt; de werksessie pakt de punten op en voegt antwoorden toe met officiële bronnen.`, ''];
   regels.push('## 1. Vragen die Helder niet kon beantwoorden (afgelopen 7 dagen)');
-  if (!metHelder) regels.push('_Nog geen gegevens: zet een GoatCounter API-sleutel als secret `GOATCOUNTER_TOKEN`._');
+  if (!metHelder) regels.push('_De eigen teller houdt dit bij. Onderwerpen die vaak terugkomen, staan als opdracht op het opdrachtenbord (issue 10)._');
   else if (!r.helder.length) regels.push('Geen onbeantwoorde onderwerpen.');
   else for (const h of r.helder) regels.push(`- [ ] **${h.onderwerp}**: ${h.geen}× geen antwoord, ${h.twijfel}× twijfel`);
   regels.push('', '## 2. Nieuws waar de site nog geen goed antwoord op heeft');
