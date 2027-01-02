@@ -1,16 +1,71 @@
 {
- "bijgewerkt": "2027-01-01",
+ "bijgewerkt": "2027-01-02",
  "links": {
   "energie": {
    "url": "https://partner.energiek.nl/c?c=39778&m=0&a=494102&r=&u=",
    "campagne": "Energiek.nl",
    "id": 39778,
+   "vergelijker": false,
+   "opties": [
+    {
+     "url": "https://partner.energie.vanons.org/c?c=39364&m=0&a=494102&r=&u=",
+     "campagne": "energie.vanons.org",
+     "id": 39364
+    },
+    {
+     "url": "https://deals.energiemarkt.nl/c?c=39171&m=0&a=494102&r=&u=",
+     "campagne": "Energiemarkt.nl",
+     "id": 39171
+    }
+   ]
+  },
+  "verduurzamen": {
+   "url": "https://www.ep.nl/trade/?tt=16964_0_494102_&r=",
+   "campagne": "Ep.nl",
+   "id": 16964,
    "vergelijker": false
   },
   "internet": {
-   "url": "https://deals.fritzshop.nl/c?c=39445&m=0&a=494102&r=&u=",
-   "campagne": "Fritzshop.nl",
-   "id": 39445,
+   "url": "https://partner.automatischoverstappen.nl/c?c=39413&m=0&a=494102&r=&u=",
+   "campagne": "automatischoverstappen.nl",
+   "id": 39413,
+   "vergelijker": true,
+   "opties": [
+    {
+     "url": "https://deals.fritzshop.nl/c?c=39445&m=0&a=494102&r=&u=",
+     "campagne": "Fritzshop.nl",
+     "id": 39445
+    }
+   ]
+  },
+  "verzekeringen": {
+   "url": "https://partner.automatischoverstappen.nl/c?c=39413&m=0&a=494102&r=&u=",
+   "campagne": "automatischoverstappen.nl",
+   "id": 39413,
+   "vergelijker": true
+  },
+  "laadpaal": {
+   "url": "https://analytics.groenpand.nl/c?c=40779&m=0&a=494102&r=&u=",
+   "campagne": "Groenpand.nl",
+   "id": 40779,
+   "vergelijker": false
+  },
+  "verhuizen": {
+   "url": "https://partner.handyhand.nl/c?c=41406&m=0&a=494102&r=&u=",
+   "campagne": "Handyhand.nl",
+   "id": 41406,
+   "vergelijker": false
+  },
+  "boekhouden": {
+   "url": "https://partner.slimboekhouden.online/c?c=40642&m=0&a=494102&r=&u=",
+   "campagne": "Slimboekhouden.online",
+   "id": 40642,
+   "vergelijker": false
+  },
+  "belastinghulp": {
+   "url": "https://partner.slimboekhouden.online/c?c=40642&m=0&a=494102&r=&u=",
+   "campagne": "Slimboekhouden.online",
+   "id": 40642,
    "vergelijker": false
   }
  }
