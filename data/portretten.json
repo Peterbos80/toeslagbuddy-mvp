@@ -159,29 +159,32 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-ruud"
+   "bestand": "portret-ruud",
+   "gekozen": 51
   },
   {
    "id": "hatice",
-   "persoon": "Hatice (39)",
+   "persoon": "Hatice (34)",
    "voor": "",
    "alt": "Portret van een vrouw met hoofddoek in haar keuken.",
    "prompt": "Portrait of a thirty-nine-year-old Turkish-Dutch woman wearing a soft blue headscarf and a cream coloured blouse, leaning against the counter of a bright family kitchen with lunch boxes lined up behind her, looking straight into the camera with a warm confident smile.",
    "zaden": [
     51
    ],
-   "bestand": "portret-hatice"
+   "bestand": "portret-hatice",
+   "gekozen": 51
   },
   {
    "id": "marlon",
-   "persoon": "Marlon (48)",
+   "persoon": "Marlon (54)",
    "voor": "",
    "alt": "Portret van een buschauffeur aan zijn eettafel.",
    "prompt": "Portrait of a forty-eight-year-old Surinamese-Dutch man with a shaved head and a short greying beard, in a light blue uniform shirt without any logo, sitting at his dining table with a thermos flask in front of him, relaxed, looking straight into the camera with a broad friendly smile.",
    "zaden": [
     51
    ],
-   "bestand": "portret-marlon"
+   "bestand": "portret-marlon",
+   "gekozen": 51
   },
   {
    "id": "ria",
@@ -192,7 +195,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-ria"
+   "bestand": "portret-ria",
+   "gekozen": 51
   },
   {
    "id": "kevin-en-priya",
@@ -204,7 +208,8 @@
     51,
     52
    ],
-   "bestand": "portret-kevin-en-priya"
+   "bestand": "portret-kevin-en-priya",
+   "gekozen": 52
   },
   {
    "id": "esmee",
@@ -215,7 +220,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-esmee"
+   "bestand": "portret-esmee",
+   "gekozen": 51
   },
   {
    "id": "jan-willem",
@@ -226,18 +232,20 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-jan-willem"
+   "bestand": "portret-jan-willem",
+   "gekozen": 51
   },
   {
    "id": "ingrid",
-   "persoon": "Ingrid (55)",
+   "persoon": "Ingrid (61)",
    "voor": "",
    "alt": "Portret van een vrouw in de hal met haar jas aan.",
    "prompt": "Portrait of a fifty-five-year-old Dutch woman with wavy grey-blonde hair and a red winter coat, standing in a narrow hallway with a walking frame folded against the wall behind her, keys in her hand, looking straight into the camera, tired but determined.",
    "zaden": [
     51
    ],
-   "bestand": "portret-ingrid"
+   "bestand": "portret-ingrid",
+   "gekozen": 51
   },
   {
    "id": "truus",
@@ -248,7 +256,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-truus"
+   "bestand": "portret-truus",
+   "gekozen": 51
   },
   {
    "id": "piotr-en-ania",
@@ -260,7 +269,8 @@
     51,
     52
    ],
-   "bestand": "portret-piotr-en-ania"
+   "bestand": "portret-piotr-en-ania",
+   "gekozen": 51
   },
   {
    "id": "linh",
@@ -271,7 +281,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-linh"
+   "bestand": "portret-linh",
+   "gekozen": 51
   },
   {
    "id": "bram",
@@ -282,7 +293,8 @@
    "zaden": [
     51
    ],
-   "bestand": "portret-bram"
+   "bestand": "portret-bram",
+   "gekozen": 51
   }
  ]
 }
